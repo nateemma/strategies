@@ -1,0 +1,30 @@
+{
+ "title": "040 addendum (user request 2026-10-27): stacked 'signal' head screen. Does a combiner over the heads-trained NNMT's 18 head probabilities, fitted to a look-ahead label, rank width-book trades better than the trading head alone and than ARO's p_buy?",
+ "date": "2026-10-27",
+ "label": "PROVISIONAL screen. Committed before any combiner is fitted or scored. Screens can only ELIMINATE; a pass earns a spec for the full stacked model (separate trunks), nothing more. Early half only; the late half stays blind.",
+ "model_tables": "MT_LR_RI_AH_fNN (research/nnnc_framework/signals; test windows only; shared trunk, all heads trained, task weights 4/1/1/1/1/1)",
+ "features": ["p_sell", "p_hold", "p_buy", "p_regime_bear", "p_regime_side", "p_regime_bull", "p_risk_low", "p_risk_normal", "p_risk_high", "p_momentum_down", "p_momentum_stable", "p_momentum_up", "p_flow_down", "p_flow_neutral", "p_flow_up", "p_profit_loss", "p_profit_neutral", "p_profit_profit"],
+ "targets": {
+  "tb": "label:tb_buy (037 cache; 034's triple barrier: horizon 48, +2% before -5%)",
+  "tbatr": "label:tbatr_buy (037 cache; symmetric +-4 x ATR barriers, direction of resolution; timeouts NaN)"
+ },
+ "learners": {
+  "logit": "sklearn LogisticRegression(C=1.0, max_iter=1000) on standardised features",
+  "hgb": "sklearn HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=200, random_state=0)"
+ },
+ "out_of_fold": "Expanding window over folds: the combiner for fold k is fitted on the test-window rows of folds f00..f(k-1) (volume > 0, target not NaN), dropping the last 48 bars of each pair in f(k-1) (label horizon purge). f00 has no prior rows and is not scored. Never fitted on fold k or later.",
+ "population": "the 412 early width-book trades (research.new_inputs.trades.trades(); refuses unless count and the 0.1004 control-at-share gap reproduce), score = combiner P(target = 1) at each trade's signal bar",
+ "candidates": ["tb/logit", "tb/hgb", "tbatr/logit", "tbatr/hgb"],
+ "references": {
+  "trading_head": "p_buy of MT_LR_RI_AH, same trades, same metrics (f01-f07 for the comparison)",
+  "aro": "p_ctl (ARO's p_buy, cs_aro's control), same trades, same metrics (f01-f07 for the comparison)"
+ },
+ "rule": {
+  "metrics": "040 relevance metrics unchanged (research.nnpredict.screen.score): gap_share50, partial Spearman given bb_width, sign_folds",
+  "direction": "+ only",
+  "min_gap_share50": 0.05,
+  "min_sign_folds": 5,
+  "pass": "gap_share50 >= 0.05 AND partial > 0 AND sign_folds >= 5 (of the 7 scored folds) AND gap_share50 above BOTH references' gap_share50 on the same f01-f07 trades"
+ },
+ "multiplicity": "4 candidates; a pass by exactly one is reported as such, not as a finding."
+}
