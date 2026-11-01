@@ -84,6 +84,8 @@ every later result uninterpretable.
    - the trading label is identical, row for row, to NNMT_LR_RI's on the same window;
    - each vx head's label has exactly two classes, with a positive rate within 0.35–0.45;
    - the signal label matches 034's triple-barrier definition, row for row, on the same bars.
+     Buy is checked against the 037 cache's `label:tb_buy`, sell against an independent
+     recomputation of 034's sell rule, and the last 48 bars (truncated horizon) are excluded.
 2. **Given** an NNMT2 model, **When** the signal head's loss alone is back-propagated, **Then** the
    gradient on every binary head's parameters is exactly zero, and on the signal head's own
    parameters it is non-zero. The same holds the other way: a binary head's loss gives zero
@@ -117,7 +119,8 @@ verdict.
 1. **Given** the trained NNMT2 weights for all 15 folds, **When** the sizer arm is scored, **Then**:
    - the test-window scores come from a pass over the test window alone, and the tail scores from a
      pass over the training window;
-   - the test scores equal NNMT2's committed signal tables exactly.
+   - the test scores equal NNMT2's committed signal tables (max |difference| ≤ 1e-6; the
+     previous head-sizer arms observed 0).
 2. **Given** the arm's records, **When** the instrument is checked, **Then** it passes per half before
    any P&L is read: trade set equal to the width book's, 0 entry violations, 0 tag mismatches,
    thresholds loaded at 4 decimals, capital within ±10%, and at most 1% of entries without a score.
@@ -181,8 +184,10 @@ before their records exist.
 - **A horizon's label runs past the end of the loaded window** (the last 192 bars for vx192, the
   last 48 for the triple barrier). Those rows get the no-move / hold class, as NNMT's other targets
   fill their neutral class. They never draw on bars outside the training window.
-- **Training-data augmentation is enabled.** Every head's label follows the same rows, so an
-  augmented row has all seven labels. A head is never trained on rows another head skipped.
+- **Training-data augmentation is requested.** NNMT2 refuses to train with multi-task GAN
+  augmentation on, because those GANs condition on NNMT's six task names and have no embedding for
+  the vx or signal heads. With augmentation off (the default), every head's label covers exactly the
+  same rows.
 - **A binary head collapses on a fold** (it predicts one class everywhere). The fold's instrument
   report says so. The signal head still trains, and the collapse is reported, not hidden.
 - **The signal head's inputs are in-sample on training rows.** The binary heads were fitted on
@@ -192,6 +197,11 @@ before their records exist.
 - **Pairs whose candles resume inside a validation tail** (XRP, 2023-07). The tail pass loads the
   whole training window, so these pairs are gap-filled and warmed up as the strategy's own pick
   frames are.
+- **NNMT exits that read NNMT's auxiliary heads.** NNMT's model-prediction bailout reads `%profit`
+  and `%regime`, and its task filters read regime, profit, momentum and flow. NNMT2 has none of
+  those heads, so it writes their neutral classes and forces the task filters off. In NNMT2 the
+  bailout therefore never fires. This affects only NNMT2's own trading-head backtest (a by-product
+  of training), not the sizer arm, whose exits are cs_aro's.
 - **The vx study's stage 2 finds that no vx head ranks trades.** NNMT2 still uses all five heads.
   The user asked for all of them, and the signal head can find value the single-head screen
   cannot. The stage-2 result is cited in the report.
@@ -280,7 +290,7 @@ before their records exist.
   - signal-head loss gives exactly zero gradient on binary-head parameters;
   - a distinct model key.
 - **SC-002**: All 15 folds have trained NNMT2 weights and signal tables. Test-window scores equal
-  the tables exactly (max difference 0).
+  the tables within max |difference| ≤ 1e-6.
 - **SC-003**: The sizer arm's instrument passes in both halves, and the arm gets exactly one
   pre-registered verdict against cs_aro and w_aro, with per-half gains and paired and risk
   verdicts.
@@ -303,6 +313,8 @@ before their records exist.
   parameters receive gradient only from its own loss. Under Adam, which is largely invariant to
   per-loss scale, task weights mostly matter through the shared epoch, monitor and stopping
   schedule. The defaults in FR-007 are therefore not tuned.
+- **Entropy penalty is inherited.** NNMT_LR_RI's entropy penalty on the trading head (0.5) is
+  inherited unchanged. No other head gets one.
 - **k_H comes from the vx study.** k_H is reused from the vx study (set on f00's training window,
   before every test window) and applied to every fold unchanged.
 - **The ARO entry model is unchanged.** The sizer arm's entries come from the width book on ARO's

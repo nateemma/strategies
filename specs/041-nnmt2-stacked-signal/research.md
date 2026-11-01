@@ -88,9 +88,15 @@ user declined both.
      `label:tb_buy` uses the same buy call). Classes: 2 = buy, 0 = sell, 1 = hold. Sell wins where both
      fire, as in 034.
 
-Class weights per head come from a `get_class_weights` that tolerates any class count: balanced weights
-over the classes present, indexed over the head's class count. It is identical to the parent's when all
-classes are present (checked in the vx study).
+**Class weights.** `get_class_weights(arr, n_classes)` gives balanced weights over the classes present,
+indexed over `n_classes`. It is identical to the parent's when all classes are present (checked in the
+vx study).
+
+NNMT also re-derives the weights after windowing in `get_training_class_weights`, and it uses
+`bincount(minlength=3)`. That dict is passed to `classifier.train(class_weights=...)`
+(`Framework/TrainingEngine.py`), so a binary head would get a 3-element alpha and the loss would fail
+on shape. NNMT2 overrides `get_training_class_weights` to size each head's weights by
+`_task_num_classes(task)` (analysis finding C1).
 
 **Rationale**: FR-002 (trading label unchanged), FR-003 and FR-004. The labels never read beyond the
 loaded frame, so no training label can see a test bar (constitution XI).
@@ -98,8 +104,10 @@ loaded frame, so no training label can see a test bar (constitution XI).
 **Audit (instrument)**: on f00's training window, for 3 pairs:
 - the trading label is identical, row for row, to `NNMT_LR_RI`'s;
 - the vx positive rates are within 0.35–0.45;
-- the signal buy label equals the 037 cache's `label:tb_buy` on the same bars (horizon-truncated tail
-  excluded).
+- the signal buy label equals the 037 cache's `label:tb_buy` on the same bars;
+- the sell label equals an independent call of `labels_triple_barrier_sell(horizon=48, pt=0.05,
+  sl=0.02)` on the cached OHLC, with the sell-over-buy rule applied;
+- the horizon-truncated last 48 bars are excluded from both checks.
 
 ## R4. Strategy hooks: minimal and identical by default
 
@@ -113,7 +121,10 @@ loaded frame, so no training label can see a test bar (constitution XI).
   - `get_predictions`: one generic loop over `HEAD_SPECS`. The trading head goes through NNMT's
     `argmax_with_threshold` exactly as now. Every head's probabilities go into `_head_probs`;
   - `process_predictions`: entries from the trading head only. `apply_task_filters` is forced off, since
-    NNMT's filters need regime/profit heads that NNMT2 doesn't have;
+    NNMT's filters need regime/profit heads that NNMT2 doesn't have. The legacy `%regime`, `%risk`,
+    `%momentum`, `%flow` and `%profit` columns are written as their NEUTRAL classes, so NNMT's
+    model-prediction bailout (which reads `%profit` / `%regime`) never fires. A unit test checks the
+    bailout returns None;
   - `HEAD_CLASSES`: `vxH → ("nomove", "move")`, `signal → ("sell", "hold", "buy")`.
 - **`_write_head_probabilities`** (already generic over `HEAD_CLASSES`) then writes `%p_vx8_move` …
   `%p_signal_buy`.
@@ -133,6 +144,10 @@ redefined wholesale:
 - `_CLASSIFIER_ENTROPY_PENALTY` (the parent's `{"trading": 0.5}` is kept; the entropy guard drops it
   only for zero-weight heads).
 
+The trainer normalises task weights over `task_names` only and ignores keys outside it. The merged dict
+can therefore carry NNMT's inherited keys (regime … profit, merge-from-parent) without diluting NNMT2's
+weights. For NNMT, whose override keys equal `TASK_NAMES`, normalisation is unchanged (finding H3).
+
 `_apply_classifier_overrides` (an NNMT2 override that calls the parent) sets:
 - `clf.task_names`, `clf.task_classes` and `clf.task_target_class` (binary heads: 1; trading and
   signal: 2);
@@ -141,7 +156,8 @@ redefined wholesale:
 
 **Model key**:
 - `MODEL_KEY_ATTRIBUTES += ("HEAD_SPECS",)`; `_CLASSIFIER_TASK_WEIGHTS` is already keyed.
-- `MODEL_KEY_METHODS += ("get_training_labels", "get_class_weights", "_task_num_classes")`.
+- `MODEL_KEY_METHODS += ("get_training_labels", "get_class_weights", "get_training_class_weights",
+  "_task_num_classes")`.
 - `classifier_type = LSTM_HEADS` is keyed.
 
 Post-model settings (thresholds, guards, exits, sizer settings) stay out of the key. Tests check:

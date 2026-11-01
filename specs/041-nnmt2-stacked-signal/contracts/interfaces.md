@@ -16,13 +16,13 @@ The rest is unchanged:
   name in `task_names`.
 - **`predict(data)`:** returns a dict with one entry per name in `task_names`, each `(N, n_classes)`.
 - **`_task_weights()`:** when `task_weights_override` is set, it must cover every `task_names` entry, or
-  the call raises.
+  the call raises. Weights are normalised over `task_names` only; keys outside it are ignored.
 
 ## Classifier type (`NNMT/NNMTClassifierMLX.py`)
 
 - **`ClassifierTypeMLX.LSTM_HEADS = NNMTClassifierMLX_LSTM_Heads`.**
-- **`NNMTClassifierMLX_LSTM_Heads.head_specs`:** an ordered dict of `{name: {"classes": int, "inputs":
-  tuple[str, ...]}}`, set by the strategy before `create_model`.
+- **`NNMTClassifierMLX_LSTM_Heads.head_specs`:** the strategy's `HEAD_SPECS`, set before `create_model`.
+  The model reads only `classes` and `inputs`.
 - **`create_model(seq_len, num_features)`** returns a `_NNMTHeadsLSTMModel` whose call
   `(B, S, F) -> {name: (B, classes)}` follows `head_specs`.
 - **`create_classifier_mlx(LSTM_HEADS, pair, nfeatures, seq_len)`:** unchanged signature.
@@ -31,11 +31,13 @@ The rest is unchanged:
 
 | name | kind | keyed | contract |
 |---|---|---|---|
-| `HEAD_SPECS` | class attr (ordered dict) | yes | see data-model.md; merged from the parent |
+| `HEAD_SPECS` | class attr (ordered dict) | yes | `{name: {"classes": int, "target": int, "inputs": tuple, "horizon": int or None, "k": float or None}}`; see data-model.md; merged from the parent |
 | `_CLASSIFIER_TASK_WEIGHTS` | class attr | yes (existing) | covers every head |
 | `classifier_type` | class attr | yes | `ClassifierTypeMLX.LSTM_HEADS` |
 | `get_training_labels(df)` | method | yes | `{head: int array}`; trading identical to NNMT |
-| `get_class_weights(arr)` | method | yes | balanced over present classes, indexed over the head's class count |
+| `get_class_weights(arr, n_classes=3)` | method | yes | balanced over present classes, indexed over `n_classes` |
+| `get_training_class_weights(train_labels, validation_labels)` | method | yes | per head, `get_class_weights(argmax(one_hot), _task_num_classes(task))` |
+| `process_predictions(df, preds)` | method | no (inference) | trading entries; legacy `%regime/%risk/%momentum/%flow/%profit` written NEUTRAL (bailout inert); task filters off |
 | `_task_num_classes(task)` | method | yes | `HEAD_SPECS[task]["classes"]` |
 | `get_predictions(df, clf)` | method | no (inference) | trading → `argmax_with_threshold`, all heads → `_head_probs` |
 | `HEAD_CLASSES` | class attr | no (existing ignored) | `vxH → (nomove, move)`, `signal → (sell, hold, buy)` |

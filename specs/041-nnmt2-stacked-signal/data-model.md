@@ -15,6 +15,10 @@ dict's order.
 | vx192 | 2 | H=192, k=17.136 | same | 1 | yes |
 | signal | 3 | triple barrier, horizon 48; buy +2%/−5% (min_gain 0.02), sell −2%/+5%; sell wins | 0 sell, 1 hold, 2 buy | 2 | reads the five p(move) |
 
+**Fields per entry**: `classes`, `target` (the metric target class), `inputs` (signal only), and
+`horizon` and `k` (vx heads only; `None` otherwise). Label sources follow from the name: `trading`,
+`vx<H>` and `signal`. All values are JSON-serialisable, so the model key can include them.
+
 **Validation rules**:
 - Head names are unique.
 - Every name in `signal.inputs` is a 2-class head declared before `signal`.

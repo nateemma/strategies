@@ -32,7 +32,7 @@ equality and model-key distinctness.
   - instance attributes `task_names` (default `TASK_NAMES`), `task_classes` (default 3) and `task_target_class` (default 2);
   - every `TASK_NAMES` loop and hard-coded class count in `train`, `predict` and `_build_task_loss_fns` reads them, including `default_alpha`, the `compute_val_metrics` arguments and the label-dict comprehensions;
   - the epoch print keeps the exact current line when `task_names == TASK_NAMES`, and uses a generic per-task MCC line otherwise;
-  - `_task_weights()` raises if an override is set and misses a task
+  - `_task_weights()` raises if an override is set and misses a task, and normalises over `task_names` only (extra keys ignored; unchanged for NNMT, whose keys equal `TASK_NAMES`)
 - [ ] T005 Re-run T003's test (the hash must equal the golden one) and the full NNMT suite (the T002 count must still pass). Record both in `research/nnmt2/baseline_tests.txt`
 - [ ] T006 Add the hook `NNMTStrategy._task_num_classes(task) -> 3` in `NNMT/NNMTStrategy.py` and use it in place of the hard-coded `3` in both `one_hot_encode` calls of the training-data builder. Re-run the NNMT suite (it must pass unchanged)
 - [ ] T007 Widen the head-probability regex in `research/nnnc_framework/signals.py` to `^%p_([a-z0-9]+)_([a-z]+)$`. Check that an existing NNMT table (MT_LR_RI_AH f00) regenerates the same columns: compare the column list only, no rebuild needed
@@ -52,7 +52,8 @@ equality and model-key distinctness.
   - the ablation spec (signal inputs `()`) builds a signal decode with `in = nf`
 - [ ] T009 [P] [US1] In `NNMT/tests/test_nnmt2.py`, write strategy tests:
   - `HEAD_SPECS` k values equal `research/vx_heads/stage0.json`;
-  - `get_class_weights` equals `NNMTStrategy.get_class_weights` on 3-class arrays and handles {0, 1};
+  - `get_class_weights(arr, n)` equals `NNMTStrategy.get_class_weights` on 3-class arrays and returns length 2 for binary heads; `get_training_class_weights` returns, per head, an array of that head's class count (finding C1);
+  - `process_predictions` writes the legacy `%regime/%risk/%momentum/%flow/%profit` columns as their neutral classes, and the model-prediction bailout returns None on an underwater trade;
   - `_task_num_classes` follows `HEAD_SPECS`;
   - `_CLASSIFIER_TASK_WEIGHTS` covers every head and includes the merged parent keys;
   - model key: NNMT2_LR_RI's pinned key differs from NNMT_LR_RI's, NNMT_LR_RI_AH's and NNMT_LR_RI_VX's; two classes differing only in `prediction_threshold` share a key; an unpinned NNMT2_LR_RI resolves to `mainline`;
@@ -66,14 +67,15 @@ equality and model-key distinctness.
   - also add `NNMTClassifierMLX_LSTM_Heads` (with `head_specs` attribute and `create_model`) and `ClassifierTypeMLX.LSTM_HEADS`
 - [ ] T011 [US1] Create `NNMT/NNMT2Strategy.py` with `class NNMT2Strategy(NNMTStrategy)` (research R3–R5, R7):
   - **declarations:** `HEAD_SPECS` (data-model.md); `_CLASSIFIER_TASK_WEIGHTS` merged from `NNMTStrategy`'s keys (the trainer uses only `task_names`) plus the seven heads; `HEAD_CLASSES`; `MODEL_KEY_ATTRIBUTES`; `MODEL_KEY_METHODS`;
-  - **methods:** `get_training_labels` (parent call; keep trading; add vx and signal); `get_class_weights`; `_task_num_classes`; `get_predictions` / `process_predictions` (trading-driven entries, `_head_probs` for every head, `apply_task_filters` forced off); `_apply_classifier_overrides` (super, then task_names / task_classes / task_target_class / head_specs / monitor_key `val_signal_mcc`);
+  - **methods:** `get_training_labels` (parent call; keep trading; add vx and signal); `get_class_weights(arr, n_classes)`; `get_training_class_weights` (per-head class count); `_task_num_classes`; `get_predictions` / `process_predictions` (trading-driven entries, `_head_probs` for every head, `apply_task_filters` forced off, legacy task columns neutral); `_apply_classifier_overrides` (super, then task_names / task_classes / task_target_class / head_specs / monitor_key `val_signal_mcc`);
   - **GAN refusal**
 - [ ] T012 [US1] Create `NNMT/NNMT2_LR_RI.py`: `class NNMT2_LR_RI(NNMT2Strategy, NNMT_LR_RI)` with `classifier_type = ClassifierTypeMLX.LSTM_HEADS`, and an MLX-absent import guard as in `NNMT/NNMT_LR_RI.py`. Then make T008 and T009 pass (`cd NNMT && pytest tests/test_nnmt2.py -q`), plus the whole NNMT suite
-- [ ] T013 [US1] Write `research/nnmt2/instrument.py` (`--fold f00`), which writes `research/nnmt2/instrument_f00.json`. On f00's training window it loads 3 pairs (BTC excluded, the first 3 of config_wf) and runs `populate_indicators` for NNMT2_LR_RI and NNMT_LR_RI. It then checks:
+- [ ] T013 [US1] Write `research/nnmt2/instrument.py` (`--fold f00`), which writes `research/nnmt2/instrument_f00.json`. On f00's training window it loads the first 3 config_wf pairs and runs `populate_indicators` for NNMT2_LR_RI and NNMT_LR_RI. It then checks:
   - trading labels equal, row for row;
   - vx positive rates within 0.35–0.45;
-  - signal buy label equal to the 037 cache's `label:tb_buy` on shared bars (the last 48 bars excluded);
-  - signal sell share and overlap reported;
+  - signal buy label equal to the 037 cache's `label:tb_buy` on shared bars;
+  - signal sell label equal to an independent `labels_triple_barrier_sell(horizon=48, pt=0.05, sl=0.02)` on the cached OHLC, with sell-over-buy applied;
+  - the last 48 bars are excluded from both checks, and the overlap count is reported;
   - the model key distinct.
   Run it and commit the JSON
 
@@ -123,7 +125,7 @@ equality and model-key distinctness.
 
 ## Phase 7: Polish
 
-- [ ] T024 Write `research/nnmt2/report.md`: instrument, verdict, diagnostics, gated runs and labels (PROVISIONAL / descriptive). Update `NNMT/README.md` (NNMT2 section) and `AGENT_GUIDE.md` (where to find NNMT2)
+- [ ] T024 Write `research/nnmt2/report.md`: instrument, verdict, diagnostics, gated runs and labels (PROVISIONAL / descriptive), citing the vx study's stage-2 result (`research/vx_heads/stage2.json`) per the spec's edge case. Update `NNMT/README.md` (NNMT2 section) and `AGENT_GUIDE.md` (where to find NNMT2)
 - [ ] T025 Save the outcome to project memory (a new `project_041_nnmt2.md`, plus a pointer in `index_models.md`), with the verdict and the open follow-ups
 - [ ] T026 Final checks: the NNMT suite passes; both bots are alive (pid 2661, the live NNNC pid); `git status` shows only intended files. Commit
 
