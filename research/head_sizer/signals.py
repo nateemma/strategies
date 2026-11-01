@@ -110,7 +110,9 @@ def run(arm: str, fid: str) -> dict:
     # f00-f02 test tables but has a validation tail (in 2021-01) where the pick reads its width-book run starts
     pairs = sorted(H.base_config()["exchange"]["pair_whitelist"])
     fold, ts = tails(fid, pairs)
-    start = (min(ts.values()) - pd.Timedelta(days=5)).normalize()
+    # the tail pass loads the whole training window, as the strategy's own pick frames (and cs_aro's pick) do:
+    # a pair whose candles resume inside the tail (XRP 2023-07) is then gap-filled and warmed up the same way
+    start = fold.train_start
     ah = two_pass(f"MT_LR_RI_AH_{fid}", "NNMT", fold, start)
     info = {"fold": fid, "tail_pass_start": str(start), "tail_starts": {p: str(v) for p, v in ts.items()}}
     info["ah_test_max_diff"] = _check(ah, pd.read_parquet(SIG / f"MT_LR_RI_AH_{fid}.parquet"),
