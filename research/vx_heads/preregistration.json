@@ -1,0 +1,38 @@
+{
+ "title": "Vol-expansion binary heads (user request 2026-10-31, option 3): NNMT_LR_RI with the five auxiliary heads replaced by a move/no-move ladder vx8/vx16/vx48/vx96/vx192",
+ "date": "2026-11-01",
+ "label": "PROVISIONAL; one era (2023-26). Committed before any vx label, model or score exists. Screens can only ELIMINATE. Early half f00-f07 for every screen; the late half f08-f14 stays blind until a stage-3 backtest. Adoption is the user's call.",
+ "label_definition": {
+  "atr_pct": "Wilder ATR(14) of the raw candles (true range, ewm alpha 1/14, adjust False -- NNMTStrategy.get_profit_target's) / close, at bar t",
+  "excursion_H": "max over bars t+1..t+H of max(high/close_t - 1, 1 - low/close_t)",
+  "ratio_H": "excursion_H / atr_pct(t)",
+  "vx_H": "1 (move) if ratio_H >= k_H else 0 (no move); NaN for the last H bars of the data",
+  "horizons": [8, 16, 48, 96, 192],
+  "k_H": "the 0.60 quantile of ratio_H over f00's training window [2021-01-01, 2023-01-01), all 10 config_wf pairs pooled, volume > 0 (positive rate 0.40); fixed for every fold and recorded in stage0.json before any stage-0 score"
+ },
+ "stage0": {
+  "what": "no model: the REALISED vx_H at each of the 412 early width-book trades' signal bars (research.new_inputs.trades.trades(); refuses unless count and the 0.1004 control gap reproduce)",
+  "metrics": {
+   "oracle_gap": "pp per trade of trades with vx_H = 1 minus vx_H = 0",
+   "oracle_partial_vol": "partial Spearman of ratio_H with pp given bb_width and atr_pct_roll (the signal table's), pooled, and its sign per fold",
+   "persistence_auc": "descriptive: AUC of the trailing analogue (excursion over t-H..t-1 relative to atr_pct(t-H), i.e. 'it moved last H bars') for vx_H on all early test-window bars"
+  },
+  "pass_per_horizon": "|oracle_gap| >= 0.05 AND oracle_partial_vol has the same sign as oracle_gap AND that sign in >= 5 of 8 folds; the passing sign is that horizon's declared DIRECTION for stages 2-3",
+  "gate": "stage 1 runs only if at least one horizon passes"
+ },
+ "stage1": {
+  "model": "NNMT_LR_RI (LSTM_RAW multi-task on the 24 indicators + raw8) with every head trained, task weights trading 4 / each vx 1 (MT_LR_RI_AH's), seed 1, 15 folds of plan_mt_lr_ri_ah's windows, trading label gbb_path unchanged",
+  "slots": {"regime": "vx8", "risk": "vx16", "momentum": "vx48", "flow": "vx96", "profit": "vx192"},
+  "encoding": "the existing 3-class heads: no move = class 1 (the middle class), move = class 2, class 0 never labelled; so 'move' = 1 - p(middle) as in the not-neutral screen; class weights / focal alpha / gamma from the classifier's own rules unchanged",
+  "instrument": "model key differs from MT_LR_RI_AH's; label audit on f00 (positive rates within 0.35-0.45 per horizon on the training window, class 0 count 0); every fold's weights present; signal tables for the 15 test windows"
+ },
+ "stage2": {
+  "what": "trained-head screen on the 412 early trades: score = 1 - p(middle) of each vx head, in the stage-0 DIRECTION",
+  "pass": "the not-neutral screen's rule unchanged (research/nnmt/preregistration_notneutral.json): gap_share50 >= 0.05 AND partial given bb_width > 0 AND >= 5 of 8 folds AND partial given bb_width + atr_pct_roll > 0 in >= 5 of 8 folds",
+  "reference": "ARO p_buy and MT_LR_RI_AH's profit not-neutral (cs_prof's score) on the same trades, reported"
+ },
+ "stage3": {
+  "what": "for the stage-2 pass with the largest gap_share50 (ties: beyond-ATR partial): a cs_aro-design sizer arm cs_vx<H> exactly as research/head_sizer (score parquet, cs_aro's tail pick, HGB instrument, two-pass scoring), its own committed pre-registration copying research/head_sizer/prof/preregistration.json's rules (PASS = judge_one vs cs_aro AND vs w_aro; < 1 pp half gain vs cs_aro = INCONCLUSIVE; seed 2 before any claim)"
+ },
+ "never": "no threshold, k, horizon, weight or encoding is changed after its stage's scores are read; a horizon that fails a stage is not re-tried at that stage"
+}
