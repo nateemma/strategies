@@ -87,11 +87,11 @@ equality and model-key distinctness.
 
 **Independent test**: `research/head_sizer/nnmt2/verdicts.json` with an instrument-passing decision.
 
-- [ ] T014 [US2] Write `research/head_sizer/nnmt2/preregistration.json`: copy `research/head_sizer/prof/preregistration.json`'s rules, with `arm cs_nnmt2`, `arm_class NNNC_CS_NNMT2`, `dir head_sizer_nnmt2`, the score `p_signal_buy of MT2_fNN`, the head_model `MT2_fNN (plan_mt2, seed 1)`, and the seen_before/label text updated (the late half is blind; the early half was only screened indirectly). COMMIT it before T017
-- [ ] T015 [P] [US2] Extend `research/head_sizer/signals.py`, `pick.py`, `instrument.py` and `judge.py` with arm `nnmt2`:
+- [X] T014 [US2] Write `research/head_sizer/nnmt2/preregistration.json`: copy `research/head_sizer/prof/preregistration.json`'s rules, with `arm cs_nnmt2`, `arm_class NNNC_CS_NNMT2`, `dir head_sizer_nnmt2`, the score `p_signal_buy of MT2_fNN`, the head_model `MT2_fNN (plan_mt2, seed 1)`, and the seen_before/label text updated (the late half is blind; the early half was only screened indirectly). COMMIT it before T017
+- [X] T015 [P] [US2] Extend `research/head_sizer/signals.py`, `pick.py`, `instrument.py` and `judge.py` with arm `nnmt2`:
   - `--arm` choices gain `nnmt2`;
   - signals: `two_pass("MT2_fNN", "NNMT")`; the test rows must equal `MT2_fNN`'s `p_signal_buy` (max diff ≤ 1e-6); score = `p_signal_buy`
-- [ ] T016 [P] [US2] Create `NNNC/NNNC_CS_NNMT2.py` and `NNNC/NNNC_CS_NNMT2.json` (the `NNNC_CS_PROF` pattern, at `head_sizer_nnmt2`), plus `evaluation/folds/plan_cs_nnmt2.json` (copied from `plan_cs_prof.json` with no thresholds) and `evaluation/folds/plan_mt2.json` via `research.nnmt.build_arms.plan("mt2", "NNMT2_LR_RI", …)`. Check that the windows equal `plan_mt_lr_ri_ah`'s. Commit T014–T016 together, with the pre-registration committed first or in the same commit before any record
+- [X] T016 [P] [US2] Create `NNNC/NNNC_CS_NNMT2.py` and `NNNC/NNNC_CS_NNMT2.json` (the `NNNC_CS_PROF` pattern, at `head_sizer_nnmt2`), plus `evaluation/folds/plan_cs_nnmt2.json` (copied from `plan_cs_prof.json` with no thresholds) and `evaluation/folds/plan_mt2.json` via `research.nnmt.build_arms.plan("mt2", "NNMT2_LR_RI", …)`. Check that the windows equal `plan_mt_lr_ri_ah`'s. Commit T014–T016 together, with the pre-registration committed first or in the same commit before any record
 - [ ] T017 [US2] **WAIT** until the vx chain has finished (no `run_folds` in `ps`). Then train f00 only: `run_folds --plan plan_mt2.json --folds f00`. Check `/tmp/wf_train_MT2_f00.log` for:
   - 7 task distributions;
   - vx heads with 2 classes;

@@ -9,7 +9,7 @@ model keys, never trains). Their test-window rows must equal the committed signa
   user_data/data/head_sizer_<arm>/HGB_fNN.json      meta (fit_last empty: nothing is fitted on labels)
   user_data/data/head_sizer_<arm>/signals_fNN.parquet  the ARO_fNN test table with p_buy replaced
 
-    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.head_sizer.signals --arm prof|flmix --fold f00
+    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.head_sizer.signals --arm prof|flmix|nnmt2 --fold f00
 """
 from __future__ import annotations
 
@@ -113,8 +113,13 @@ def run(arm: str, fid: str) -> dict:
     # the tail pass loads the whole training window, as the strategy's own pick frames (and cs_aro's pick) do:
     # a pair whose candles resume inside the tail (XRP 2023-07) is then gap-filled and warmed up the same way
     start = fold.train_start
-    ah = two_pass(f"MT_LR_RI_AH_{fid}", "NNMT", fold, start)
     info = {"fold": fid, "tail_pass_start": str(start), "tail_starts": {p: str(v) for p, v in ts.items()}}
+    if arm == "nnmt2":  # 041: the stacked signal head of NNMT2_LR_RI (plan_mt2)
+        m2 = two_pass(f"MT2_{fid}", "NNMT", fold, start)
+        info["mt2_test_max_diff"] = _check(m2, pd.read_parquet(SIG / f"MT2_{fid}.parquet"), ["p_signal_buy"], "MT2")
+        tab = m2[["date", "pair"]].assign(p_buy=m2["p_signal_buy"].to_numpy(float))
+        return _write(arm, fid, tab, aro_ref, info)
+    ah = two_pass(f"MT_LR_RI_AH_{fid}", "NNMT", fold, start)
     info["ah_test_max_diff"] = _check(ah, pd.read_parquet(SIG / f"MT_LR_RI_AH_{fid}.parquet"),
                                       ["p_profit_neutral", "p_flow_neutral"], "MT_LR_RI_AH")
     if arm == "prof":
@@ -130,6 +135,10 @@ def run(arm: str, fid: str) -> dict:
         fa, ff = ecdf(aro_p[fit]), ecdf(flow[fit])
         tab = m[["date", "pair"]].assign(p_buy=0.5 * fa(aro_p) + 0.5 * ff(flow))
         info["ecdf_fit_rows"] = int(fit.sum())
+    return _write(arm, fid, tab, aro_ref, info)
+
+
+def _write(arm: str, fid: str, tab: pd.DataFrame, aro_ref: pd.DataFrame, info: dict) -> dict:
     tab = tab.dropna(subset=["p_buy"]).reset_index(drop=True)
     out = out_dir(arm)
     out.mkdir(parents=True, exist_ok=True)
@@ -144,7 +153,7 @@ def run(arm: str, fid: str) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", required=True, choices=["prof", "flmix"])
+    ap.add_argument("--arm", required=True, choices=["prof", "flmix", "nnmt2"])
     ap.add_argument("--fold", required=True)
     a = ap.parse_args(argv)
     r = run(a.arm, a.fold)
