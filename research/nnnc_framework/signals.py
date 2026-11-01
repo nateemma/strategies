@@ -99,6 +99,9 @@ def fold_table(cls: str, test_timerange: str, family: str = "NNNC") -> pd.DataFr
     # guards) is not applied there -- harmless for a probability distribution, wrong for
     # enter_long. Apply it exactly as ft_bot_start does.
     strat.ft_load_hyper_params(False)
+    # 041: the transition stand-in (TrScaleMixin, on NNMT_LR_RI and its descendants) reads BTC through
+    # dp.get_pair_dataframe -> historic_ohlcv, which needs the data format the backtest config carries
+    strat.dp._config.setdefault("dataformat_ohlcv", cfg.get("dataformat_ohlcv", "feather"))
     tr = TimeRange.parse_timerange(test_timerange)
     data = history.load_data(
         datadir=cfg["datadir"], pairs=cfg["exchange"]["pair_whitelist"], timeframe=cfg["timeframe"],
