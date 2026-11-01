@@ -1,0 +1,2 @@
+041 baseline (2026-11-01, before any 041 code change)
+NNMT/tests: 54 passed, 0 failed (cd NNMT && pytest tests -q)
