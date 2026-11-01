@@ -1,0 +1,92 @@
+{
+ "date": "2026-11-01",
+ "label": "PROVISIONAL -- one era (2023-26). Committed before any NNMT2 weight, table or score exists. The late half f08-f14 is BLIND (nothing from NNMT2 has been seen); the early half is not blind for the INGREDIENTS (the stack screen, the not-neutral screen, the profit/flow sizer arms and vx stage 0 read the early 412 width-book trades), never for NNMT2 itself. Nothing is adopted; adoption is the user's call.",
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "base": "NNNC_CS_HGB's score lookup (cs_aro with sizer_score read from user_data/data/<dir>/HGB_fNN.parquet): entries = the width book, ARO weights (model keys equal cs_aro's), AGREE_SHARE 0.5, 1.333x agree / 0.667x disagree, held-pair add off. A width-book entry without a row scores 0 (disagree).",
+ "head_model": "MT2_fNN fold classes (plan_mt2; seed 1; trained by run_folds after this file is committed), forward pass via research.nnnc_framework.signals.fold_table in two passes (training window; test window alone); test-window rows must equal the committed MT2_fNN signal table (max |diff| <= 1e-6), else the fold is INCONCLUSIVE",
+ "thresholds": "per fold, research.hgb_sizer.pick (cs_aro's rule): first bar of each width-book run in the fold's validation tail, (1 - 0.5) quantile of the score, 4 dp; verify every fold (tag mismatches 0, loaded == stored)",
+ "comparators": {
+  "incumbent_sizer": "cs_aro",
+  "width": "w_aro"
+ },
+ "instrument": {
+  "per_half": "the HGB sizer's checks unchanged (research/hgb_sizer/instrument.py): trade set == w_aro in all but <= 2 folds; 0 entry violations; 0 tag mismatches; thresholds loaded at 4 dp; capital ratio vs w_aro within +-10%; no zero-trade fold; width-book entries without a score <= 1%",
+  "fail": "INCONCLUSIVE, no P&L read"
+ },
+ "pass": "judge_one(arm, cs_aro) PASS AND judge_one(arm, w_aro) PASS (research.nnnc_switches.judge.judge_one, rule below)",
+ "small_margin_pp": 1.0,
+ "small_margin_rule": "if either half gain vs cs_aro is < 1 pp, a PASS is INCONCLUSIVE pending a seed-2 repeat (seed-2 NNMT2 weights; cs_aro's own seed-1 weights stay the comparator)",
+ "second_seed": "any PASS is PROVISIONAL until repeated on seed 2 (every half margin > 0 on both seeds)",
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "decisions": [
+  "PASS (PROVISIONAL)",
+  "FAIL",
+  "INCONCLUSIVE"
+ ],
+ "seen_before": [
+  "research/nnmt/screens_notneutral.json (early 412 width-book trades): profit not-neutral gap 0.063 vs ARO 0.065, partial 0.183 vs 0.119; flow not-neutral gap 0.024, partial 0.103, partial beyond ATR 0.118, rho with ARO -0.02",
+  "research/nnmt/screens_stack.json",
+  "cs_aro 59.95 / w_aro 51.44 on all 15 folds",
+  "research/head_sizer/prof (cs_prof 60.31: FAIL vs cs_aro, early -1.35 / late +1.71) and research/head_sizer/flmix (cs_flmix 56.41: FAIL, both halves)",
+  "research/vx_heads/stage0.json (realised vx192 separates early width-book trades; vx8-vx96 fail the oracle gate)"
+ ],
+ "title": "041 NNMT2: the stacked signal head's p_buy as the width-book sizer (cs_nnmt2)",
+ "arm": "cs_nnmt2",
+ "dir": "head_sizer_nnmt2",
+ "arm_class": "NNNC_CS_NNMT2",
+ "score": "p_signal_buy of MT2_fNN (NNMT2_LR_RI, plan_mt2, seed 1): the signal head (034's triple barrier, horizon 48) decoding its own LSTM encoding plus the five vx heads' p(move) behind a stop-gradient; every bar from each pair's training-window start (tail pass) to the test end (test pass alone)",
+ "question": "does a stacked signal head -- trained on 034's path-aware triple barrier from its own encoding plus five stop-gradient move/no-move probabilities -- size width-book trades better than ARO (cs_aro) and the unsized width book (w_aro)?",
+ "gated_followups": "User Story 4: the ablation twin (NNMT2_LR_RI_NoStack, signal inputs ()) and seed 2 run only if this arm is PASS or margin-INCONCLUSIVE, each under its own pre-registration committed before its records"
+}
