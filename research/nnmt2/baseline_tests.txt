@@ -1,2 +1,3 @@
 041 baseline (2026-11-01, before any 041 code change)
 NNMT/tests: 54 passed, 0 failed (cd NNMT && pytest tests -q)
+after T004-T006 (trainer generalised, _task_num_classes hook): NNMT/tests 55 passed (54 + identity); identity hash == GOLDEN; NNMT_LR_RI_AH f00 key unchanged 4a68b0a09adeb66d

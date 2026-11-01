@@ -82,7 +82,7 @@ NNMT_PLANS = _nnmt_plans()
 #: plan name -> strategy family directory (default NNNC)
 PLAN_FAMILY = {plan: "NNPredict" for plan in NNP_PLANS.values()} | {plan: "NNMT" for plan in NNMT_PLANS.values()}
 #: 040: NNMT auxiliary-head probability columns (NNMTStrategy._write_head_probabilities)
-HEAD_PROB = re.compile(r"^%p_(regime|risk|momentum|flow|profit)_[a-z]+$")
+HEAD_PROB = re.compile(r"^%p_([a-z0-9]+)_([a-z]+)$")  # 041: any head (NNMT2: vxH, signal)
 KEEP = ["volume", "close", "rvol", "atr_pct_roll", "guard_metric", "close_norm", "adx",
         "bb_width"]
 PROB_COLS = ["%predict_prob_sell", "%predict_prob_hold", "%predict_prob_buy"]

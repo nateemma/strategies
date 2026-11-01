@@ -777,6 +777,10 @@ class NNMTStrategy(TrScaleMixin, StakeWeightMixin, EntryFrameworkMixin, BaseNNSt
 
     # -----------
 
+    def _task_num_classes(self, task: str) -> int:
+        """041: the class count of a task's label (the one-hot width). Every NNMT task has 3; NNMT2 overrides."""
+        return 3
+
     def get_training_class_weights(self, train_labels=None, validation_labels=None):
         """Get the class weights for the training data
 
@@ -900,13 +904,13 @@ class NNMTStrategy(TrScaleMixin, StakeWeightMixin, EntryFrameworkMixin, BaseNNSt
 
             train_one_hot = {
                 task: self.dataframeUtils.one_hot_encode(
-                    np.asarray(vals).astype(int), 3
+                    np.asarray(vals).astype(int), self._task_num_classes(task)
                 )
                 for task, vals in train_label_segment.items()
             }
             test_one_hot = {
                 task: self.dataframeUtils.one_hot_encode(
-                    np.asarray(vals).astype(int), 3
+                    np.asarray(vals).astype(int), self._task_num_classes(task)
                 )
                 for task, vals in test_label_segment.items()
             }

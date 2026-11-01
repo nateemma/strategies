@@ -216,13 +216,26 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
     #
     # Accepts either a float or a dict:
     #   * float — same penalty across all six task heads (legacy form).
-    #   * Dict[str, float] keyed by task name (subset of TASK_NAMES) —
+    #   * Dict[str, float] keyed by task name (subset of task_names) —
     #     per-task penalty so pressure can be concentrated on heads the
     #     strategy actually depends on (typically trading + profit).
     #     Missing keys default to 0.0 (no penalty on that task).
     #
     # Default 0.0 disables. Useful values 0.01-0.5 per task.
     entropy_penalty_weight: Union[float, Dict[str, float]] = 0.0
+
+    # 041 R1: the heads this instance trains, evaluates and returns, in order; the class count per head
+    # (default 3) and the class the precision / F1 metrics treat as positive (default 2). The defaults are
+    # NNMT's six 3-class tasks; NNMT2 sets all three from its HEAD_SPECS.
+    task_names: Tuple[str, ...] = TASK_NAMES
+    task_classes: Dict[str, int] = {}
+    task_target_class: Dict[str, int] = {}
+
+    def _n_classes(self, task: str) -> int:
+        return int(self.task_classes.get(task, 3))
+
+    def _target_class(self, task: str) -> int:
+        return int(self.task_target_class.get(task, 2))
 
     def __init__(self, pair, seq_len, num_features, tag=""):
         super().__init__(pair, seq_len, num_features, tag)
@@ -236,11 +249,21 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
         Returns ``task_weights_override`` if set (renormalised), otherwise
         the module-level ``TASK_WEIGHTS`` default.
         """
+        default = tuple(self.task_names) == TASK_NAMES
         if self.task_weights_override is None:
+            if not default:
+                raise ValueError(f"{type(self).__name__}: task_weights_override is required for heads {self.task_names}")
             return TASK_WEIGHTS
-        raw = dict(self.task_weights_override)
+        missing = [t for t in self.task_names if t not in self.task_weights_override]
+        if missing:
+            raise ValueError(f"task_weights_override is missing heads {missing} (heads: {list(self.task_names)})")
+        # normalised over the trained heads only; keys outside task_names (e.g. NNMT's inherited task keys on
+        # an NNMT2 strategy) are ignored -- for NNMT the keys ARE task_names, so this is unchanged
+        raw = {t: self.task_weights_override[t] for t in self.task_names}
         total = sum(raw.values())
         if total <= 0:
+            if not default:
+                raise ValueError(f"task weights sum to {total} for heads {self.task_names}")
             return TASK_WEIGHTS
         return {k: v / total for k, v in raw.items()}
 
@@ -261,7 +284,8 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
         total = sum(weights) if weights is not None else 0.0
         if total > 0:
             return [w / total for w in weights]
-        return [1.0 / 3] * 3
+        k = len(weights) if weights is not None else 3
+        return [1.0 / k] * k
 
     def calculate_gamma(self, alpha) -> float:
         alpha = np.asarray(alpha)
@@ -288,12 +312,11 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
         an explicit ``is not None`` check rather than truthiness so a
         numpy array doesn't trigger the "ambiguous truth value" error.
         """
-        default_alpha = [1.0 / 3, 1.0 / 3, 1.0 / 3]
         loss_fns: Dict[str, callable] = {}
-        for task in TASK_NAMES:
+        for task in self.task_names:
             raw = class_weights.get(task) if class_weights else None
             if raw is None:
-                raw = default_alpha
+                raw = [1.0 / self._n_classes(task)] * self._n_classes(task)
             alpha = self.calculate_alpha(raw)
             gamma = self.calculate_gamma(alpha)
             loss_fns[task] = multi_class_focal_loss_mlx(gamma=gamma, alpha_vector=alpha)
@@ -324,11 +347,11 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
                 "test_results to be dicts keyed by task name "
                 f"(got {type(train_results)} and {type(test_results)})"
             )
-        missing = [t for t in TASK_NAMES if t not in train_results]
+        missing = [t for t in self.task_names if t not in train_results]
         if missing:
             raise ValueError(
                 f"train_results is missing tasks: {missing} "
-                f"(expected {list(TASK_NAMES)})"
+                f"(expected {list(self.task_names)})"
             )
 
         # --- lazy load existing model ---
@@ -361,11 +384,11 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
         # Ensure all label arrays are float32 numpy
         train_labels_np: Dict[str, np.ndarray] = {
             task: np.asarray(train_results[task], dtype=np.float32)
-            for task in TASK_NAMES
+            for task in self.task_names
         }
         test_labels_np: Dict[str, np.ndarray] = {
             task: np.asarray(test_results[task], dtype=np.float32)
-            for task in TASK_NAMES
+            for task in self.task_names
         }
 
         # Drop rows containing NaN/Inf before training begins.  This is a
@@ -394,7 +417,7 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
             if class_weights is None:
                 class_weights = {
                     task: list(self._calculate_class_weights(test_labels_np[task]))
-                    for task in TASK_NAMES
+                    for task in self.task_names
                 }
             self.class_weights = class_weights
 
@@ -405,7 +428,7 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
 
         # --- build per-task loss functions and global task weights ---
         loss_fns = self._build_task_loss_fns(self.class_weights)
-        task_weight_keys = list(TASK_NAMES)
+        task_weight_keys = list(self.task_names)
         active_task_weights = self._task_weights()
         task_weight_arr = mx.array(
             [active_task_weights[t] for t in task_weight_keys], dtype=mx.float32
@@ -429,10 +452,10 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
         ew_raw = getattr(self, "entropy_penalty_weight", 0.0)
         if isinstance(ew_raw, dict):
             entropy_per_task: Dict[str, float] = {
-                t: float(ew_raw.get(t, 0.0)) for t in TASK_NAMES
+                t: float(ew_raw.get(t, 0.0)) for t in self.task_names
             }
         else:
-            entropy_per_task = {t: float(ew_raw) for t in TASK_NAMES}
+            entropy_per_task = {t: float(ew_raw) for t in self.task_names}
 
         # GUARD (2026-09-08): never apply entropy pressure to a head that
         # carries NO loss weight.
@@ -492,7 +515,7 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
             # model predicts a class with probability 0.
             if entropy_active:
                 eps = 1e-8
-                for task in TASK_NAMES:
+                for task in self.task_names:
                     lam = entropy_per_task[task]
                     if lam <= 0.0:
                         continue
@@ -637,7 +660,7 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
             val_X = mx.array(test_tensor, dtype=mx.float32)
             val_y = {
                 task: mx.array(test_labels_np[task], dtype=mx.float32)
-                for task in TASK_NAMES
+                for task in self.task_names
             }
 
             with mx.no_grad() if hasattr(mx, "no_grad") else _nullctx():
@@ -649,11 +672,11 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
                     )
                 val_loss = val_loss.item()
 
-            mx.eval(*[val_preds[t] for t in TASK_NAMES])
+            mx.eval(*[val_preds[t] for t in self.task_names])
 
             # Per-task metrics: trading gets the full set, others just MCC.
             per_task_metrics: Dict[str, dict] = {}
-            for task in TASK_NAMES:
+            for task in self.task_names:
                 # 040: an all-zero label row is "no label" (zero loss); score the labelled rows only
                 labelled = np.asarray(test_labels_np[task]).sum(axis=-1) > 0
                 if labelled.all():
@@ -662,7 +685,7 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
                     ix = mx.array(np.flatnonzero(labelled))
                     yt, yp = val_y[task][ix], val_preds[task][ix]
                 per_task_metrics[task] = compute_val_metrics(
-                    yt, yp, target_class=2, num_classes=3
+                    yt, yp, target_class=self._target_class(task), num_classes=self._n_classes(task)
                 )
 
             # Mean max-class probability across tasks — measures softmax
@@ -671,7 +694,7 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
             # ~ diffuse). The strategy's filter benefits from sharper
             # outputs, so we add a confidence-weighted monitor below.
             max_probs_per_task: List[float] = []
-            for task in TASK_NAMES:
+            for task in self.task_names:
                 max_probs_per_task.append(
                     float(mx.mean(mx.max(val_preds[task], axis=-1)).item())
                 )
@@ -688,20 +711,28 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
             current_metric = metrics_flat[monitor_key]
 
             clip_note = f"  clips:{epoch_clips}" if epoch_clips else ""
-            print(
-                f"    Epoch {epoch + 1:3d}/{max_epochs} — "
-                f"loss: {train_loss:.4f}  val_loss: {val_loss:.4f}  "
-                f"val_trading_precision: {metrics_flat['val_trading_precision']:.4f}  "
-                f"val_trading_f1_class_2: {metrics_flat['val_trading_f1_class_2']:.4f}  "
-                f"val_trading_mcc: {metrics_flat['val_trading_mcc']:.4f}  "
-                f"val_profit_mcc: {metrics_flat['val_profit_mcc']:.4f}  "
-                f"[reg: {metrics_flat['val_regime_mcc']:.3f} risk: {metrics_flat['val_risk_mcc']:.3f} "
-                f"mom: {metrics_flat['val_momentum_mcc']:.3f} flow: {metrics_flat['val_flow_mcc']:.3f}]  "
-                f"val_avg_mcc: {metrics_flat['val_avg_mcc']:.4f}  "
-                f"conf: {metrics_flat['val_mean_max_prob']:.4f}  "
-                f"avg_mcc×conf: {metrics_flat['val_avg_mcc_x_conf']:.4f}"
-                f"{clip_note}"
-            )
+            if tuple(self.task_names) != TASK_NAMES:  # 041: any other head set -- one MCC per head
+                print(
+                    f"    Epoch {epoch + 1:3d}/{max_epochs} — "
+                    f"loss: {train_loss:.4f}  val_loss: {val_loss:.4f}  "
+                    + "  ".join(f"{t}: {metrics_flat[f'val_{t}_mcc']:.3f}" for t in self.task_names)
+                    + f"  conf: {metrics_flat['val_mean_max_prob']:.4f}{clip_note}"
+                )
+            else:
+                print(
+                    f"    Epoch {epoch + 1:3d}/{max_epochs} — "
+                    f"loss: {train_loss:.4f}  val_loss: {val_loss:.4f}  "
+                    f"val_trading_precision: {metrics_flat['val_trading_precision']:.4f}  "
+                    f"val_trading_f1_class_2: {metrics_flat['val_trading_f1_class_2']:.4f}  "
+                    f"val_trading_mcc: {metrics_flat['val_trading_mcc']:.4f}  "
+                    f"val_profit_mcc: {metrics_flat['val_profit_mcc']:.4f}  "
+                    f"[reg: {metrics_flat['val_regime_mcc']:.3f} risk: {metrics_flat['val_risk_mcc']:.3f} "
+                    f"mom: {metrics_flat['val_momentum_mcc']:.3f} flow: {metrics_flat['val_flow_mcc']:.3f}]  "
+                    f"val_avg_mcc: {metrics_flat['val_avg_mcc']:.4f}  "
+                    f"conf: {metrics_flat['val_mean_max_prob']:.4f}  "
+                    f"avg_mcc×conf: {metrics_flat['val_avg_mcc_x_conf']:.4f}"
+                    f"{clip_note}"
+                )
 
             # ---- ModelCheckpoint (save best) ----
             improved = (monitor_mode == "max" and current_metric > best_metric) or (
@@ -770,8 +801,8 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
         self.model.eval()
         X = mx.array(tensor, dtype=mx.float32)
         preds = self.model(X)
-        mx.eval(*[preds[t] for t in TASK_NAMES])
-        return {task: np.asarray(preds[task]) for task in TASK_NAMES}
+        mx.eval(*[preds[t] for t in self.task_names])
+        return {task: np.asarray(preds[task]) for task in self.task_names}
 
     # -----------------------------------------------------------------------
     # Class-weight + metric helpers
