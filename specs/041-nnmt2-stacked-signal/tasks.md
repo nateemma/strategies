@@ -92,7 +92,7 @@ equality and model-key distinctness.
   - `--arm` choices gain `nnmt2`;
   - signals: `two_pass("MT2_fNN", "NNMT")`; the test rows must equal `MT2_fNN`'s `p_signal_buy` (max diff ≤ 1e-6); score = `p_signal_buy`
 - [X] T016 [P] [US2] Create `NNNC/NNNC_CS_NNMT2.py` and `NNNC/NNNC_CS_NNMT2.json` (the `NNNC_CS_PROF` pattern, at `head_sizer_nnmt2`), plus `evaluation/folds/plan_cs_nnmt2.json` (copied from `plan_cs_prof.json` with no thresholds) and `evaluation/folds/plan_mt2.json` via `research.nnmt.build_arms.plan("mt2", "NNMT2_LR_RI", …)`. Check that the windows equal `plan_mt_lr_ri_ah`'s. Commit T014–T016 together, with the pre-registration committed first or in the same commit before any record
-- [ ] T017 [US2] **WAIT** until the vx chain has finished (no `run_folds` in `ps`). Then train f00 only: `run_folds --plan plan_mt2.json --folds f00`. Check `/tmp/wf_train_MT2_f00.log` for:
+- [X] T017 [US2] **WAIT** until the vx chain has finished (no `run_folds` in `ps`). Then train f00 only: `run_folds --plan plan_mt2.json --folds f00`. Check `/tmp/wf_train_MT2_f00.log` for:
   - 7 task distributions;
   - vx heads with 2 classes;
   - monitor `val_signal_mcc`;
