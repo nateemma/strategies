@@ -1,0 +1,190 @@
+{
+ "label": "PROVISIONAL -- one era (2023-26). The late half f08-f14 is BLIND for both scores (the screens, research/nnmt/screens_notneutral.json, read the early half only); the early half is NOT blind (both scores were screened on the early width-book trades). Nothing is adopted or promoted; adoption is the user's call.",
+ "decision": {
+  "decision": "FAIL",
+  "reason": "judge_one {'cs_aro': 'FAIL', 'w_aro': 'PASS'}",
+  "gains": {
+   "cs_aro_early": -1.9269999999999996,
+   "cs_aro_late": -1.6129999999999995,
+   "w_aro_early": 2.923000000000002,
+   "w_aro_late": 2.043000000000001
+  }
+ },
+ "vs_cs_aro": {
+  "arm": "cs_flmix",
+  "control": "cs_aro",
+  "verdict": "FAIL",
+  "failed": [
+   "early gain",
+   "late gain"
+  ],
+  "arm_trades": 930,
+  "ctl_trades": 930,
+  "arm_pp": 56.409,
+  "ctl_pp": 59.949,
+  "early_gain_pp": -1.9269999999999996,
+  "late_gain_pp": -1.6129999999999995,
+  "folds_changed": 10,
+  "paired": {
+   "verdict": "UNCHANGED",
+   "delta_pp": -3.5371347596567757,
+   "ci_pp_yr": [
+    -2.6136221006093163,
+    0.5954976786105751
+   ],
+   "p": 0.2313
+  },
+  "risk": {
+   "days": 1343,
+   "arm": {
+    "sharpe": 2.6425184580482526,
+    "maxdd": 3.776554366642042,
+    "daily_sd": 0.30366923177764654
+   },
+   "ctl": {
+    "sharpe": 2.588177302461619,
+    "maxdd": 4.489445186897925,
+    "daily_sd": 0.3295022150154822
+   },
+   "sharpe_delta": 0.05434115558663377,
+   "sharpe_ci": [
+    -0.3077116453865169,
+    0.3985337557218935
+   ],
+   "sharpe_p": 0.681,
+   "verdict_sharpe": "UNCHANGED",
+   "maxdd_delta": -0.7128908202558826,
+   "maxdd_ci": [
+    -1.4011917343602909,
+    1.1759683246502732
+   ],
+   "maxdd_p": 0.564,
+   "verdict_maxdd": "UNCHANGED"
+  },
+  "halves": {
+   "early": {
+    "verdict": "UNCHANGED",
+    "p": 0.223,
+    "risk": [
+     "UNCHANGED",
+     "UNCHANGED"
+    ]
+   },
+   "late": {
+    "verdict": "UNCHANGED",
+    "p": 0.5415,
+    "risk": [
+     "UNCHANGED",
+     "UNCHANGED"
+    ]
+   }
+  },
+  "exits_arm": {
+   "take_profit": 557,
+   "trailing_stop_loss": 151,
+   "unclog_12h": 165,
+   "unclog_1d": 19,
+   "roi": 18,
+   "force_exit": 5,
+   "stop_loss": 13,
+   "metric_overbought": 2
+  },
+  "exits_ctl": {
+   "take_profit": 557,
+   "trailing_stop_loss": 151,
+   "unclog_12h": 165,
+   "unclog_1d": 19,
+   "roi": 18,
+   "force_exit": 5,
+   "stop_loss": 13,
+   "metric_overbought": 2
+  }
+ },
+ "vs_w_aro": {
+  "arm": "cs_flmix",
+  "control": "w_aro",
+  "verdict": "PASS",
+  "failed": [],
+  "arm_trades": 930,
+  "ctl_trades": 930,
+  "arm_pp": 56.409,
+  "ctl_pp": 51.443,
+  "early_gain_pp": 2.923000000000002,
+  "late_gain_pp": 2.043000000000001,
+  "folds_changed": 14,
+  "paired": {
+   "verdict": "UNCHANGED",
+   "delta_pp": 4.965948441141197,
+   "ci_pp_yr": [
+    -0.03700384583880742,
+    2.742518491511957
+   ],
+   "p": 0.0559
+  },
+  "risk": {
+   "days": 1343,
+   "arm": {
+    "sharpe": 2.6425184580482526,
+    "maxdd": 3.776554366642042,
+    "daily_sd": 0.30366923177764654
+   },
+   "ctl": {
+    "sharpe": 2.4123463526189473,
+    "maxdd": 4.876079241340705,
+    "daily_sd": 0.3033591125568981
+   },
+   "sharpe_delta": 0.23017210542930533,
+   "sharpe_ci": [
+    0.002510299327909715,
+    0.45117318371801823
+   ],
+   "sharpe_p": 0.049,
+   "verdict_sharpe": "IMPROVED",
+   "maxdd_delta": -1.0995248746986626,
+   "maxdd_ci": [
+    -1.4775991246916251,
+    0.7679207533629393
+   ],
+   "maxdd_p": 0.326,
+   "verdict_maxdd": "UNCHANGED"
+  },
+  "halves": {
+   "early": {
+    "verdict": "IMPROVED",
+    "p": 0.0465,
+    "risk": [
+     "UNCHANGED",
+     "IMPROVED"
+    ]
+   },
+   "late": {
+    "verdict": "UNCHANGED",
+    "p": 0.3336,
+    "risk": [
+     "UNCHANGED",
+     "UNCHANGED"
+    ]
+   }
+  },
+  "exits_arm": {
+   "take_profit": 557,
+   "trailing_stop_loss": 151,
+   "unclog_12h": 165,
+   "unclog_1d": 19,
+   "roi": 18,
+   "force_exit": 5,
+   "stop_loss": 13,
+   "metric_overbought": 2
+  },
+  "exits_ctl": {
+   "take_profit": 557,
+   "trailing_stop_loss": 152,
+   "unclog_12h": 164,
+   "unclog_1d": 19,
+   "roi": 18,
+   "force_exit": 5,
+   "stop_loss": 13,
+   "metric_overbought": 2
+  }
+ }
+}

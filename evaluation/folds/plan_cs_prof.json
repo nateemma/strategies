@@ -225,5 +225,144 @@
   }
  ],
  "namespacing_note": "renamed off the default NNNC_WF_* so this plan cannot inherit another strategy's models: run_folds namespaces by seed only and get_model_path keys off the class name.",
- "cs_note": "head sizer study (research/head_sizer/prof): cs_aro with the agree score = the heads-trained NNMT's profit-head 'not neutral' probability (1 - p_profit_neutral) (user_data/data/head_sizer_prof/HGB_fNN.parquet); same weights, entries, stakes and threshold rule."
+ "cs_note": "head sizer study (research/head_sizer/prof): cs_aro with the agree score = the heads-trained NNMT's profit-head 'not neutral' probability (1 - p_profit_neutral) (user_data/data/head_sizer_prof/HGB_fNN.parquet); same weights, entries, stakes and threshold rule.",
+ "thresholds": {
+  "f00": 0.8782,
+  "f01": 0.8652,
+  "f02": 0.8968,
+  "f03": 0.8734,
+  "f04": 0.844,
+  "f05": 0.8765,
+  "f06": 0.8719,
+  "f07": 0.8822,
+  "f08": 0.8755,
+  "f09": 0.8764,
+  "f10": 0.8915,
+  "f11": 0.8646,
+  "f12": 0.8766,
+  "f13": 0.8556,
+  "f14": 0.8279
+ },
+ "threshold_picks": {
+  "f00": {
+   "target_share": 0.5,
+   "achieved_share": 0.4946,
+   "run_starts": 93,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "2fe831f9c958c9a961cbf11023c11af3bd81fdc75832a4a8d0bb00432a52b06e"
+  },
+  "f01": {
+   "target_share": 0.5,
+   "achieved_share": 0.5052,
+   "run_starts": 97,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "c84b71ebcd5edc847ab140ebe140bcf52b91d4083c11f08f894bab284c804ad0"
+  },
+  "f02": {
+   "target_share": 0.5,
+   "achieved_share": 0.5,
+   "run_starts": 66,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "1d67699c4912da726591e9ffa2ee0546ab0679a4c2cf8599ddc858d178f6afc4"
+  },
+  "f03": {
+   "target_share": 0.5,
+   "achieved_share": 0.5056,
+   "run_starts": 89,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "778ef58d9c8a13dcd1a13f41ee53f4b6239098b4faea29d01b35ad1168cc3074"
+  },
+  "f04": {
+   "target_share": 0.5,
+   "achieved_share": 0.5021,
+   "run_starts": 237,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "a9f98f75392e44db8f4af910f8f035d54571e54b3aee93a2f4cccfcdedac5819"
+  },
+  "f05": {
+   "target_share": 0.5,
+   "achieved_share": 0.5029,
+   "run_starts": 173,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "17d3265ab3c8a341d5490cf97da40652cef98f88733feb05bee2fd06fd84d916"
+  },
+  "f06": {
+   "target_share": 0.5,
+   "achieved_share": 0.5,
+   "run_starts": 254,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "564746c2462b526e24b426fd812d272779b87f5001e7281ec8e4dc695148b3dd"
+  },
+  "f07": {
+   "target_share": 0.5,
+   "achieved_share": 0.4982,
+   "run_starts": 273,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "d37f2e1fc450ea7ac4a18487aa4e7291f63cedb38d6722078e36a00d9809fe2f"
+  },
+  "f08": {
+   "target_share": 0.5,
+   "achieved_share": 0.5007,
+   "run_starts": 695,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "39409909e4688341828ae9331e376530ee61bd0fb1c000da9ac3cb2e7847f07e"
+  },
+  "f09": {
+   "target_share": 0.5,
+   "achieved_share": 0.5006,
+   "run_starts": 795,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "e2dc5953e003d36bcb094f263d09a2448938f9db34a736518c6762004a80486f"
+  },
+  "f10": {
+   "target_share": 0.5,
+   "achieved_share": 0.5009,
+   "run_starts": 531,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "cd685b91c985b9ba0ee6fcda7e56f9392e8502f9a92e1aadb09378ec64655070"
+  },
+  "f11": {
+   "target_share": 0.5,
+   "achieved_share": 0.501,
+   "run_starts": 972,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "1db07fe1c088c0b35ecc964fab99a8945bd9eb981e95f9a9fdd188e50ffea861"
+  },
+  "f12": {
+   "target_share": 0.5,
+   "achieved_share": 0.5009,
+   "run_starts": 565,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "929a5404df252372c9945a54f5e33fb20f068fa53279ac9925103eb385dfb427"
+  },
+  "f13": {
+   "target_share": 0.5,
+   "achieved_share": 0.5,
+   "run_starts": 520,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "78c7b3313b8139d8eb80571afdd895cb49c8f7006c958f876826dd25ee96ec21"
+  },
+  "f14": {
+   "target_share": 0.5,
+   "achieved_share": 0.4996,
+   "run_starts": 1245,
+   "run_starts_without_hgb_p": 0,
+   "tail_leak_pairs": [],
+   "hgb_sha256": "7cbc3963241b7695e4cdb59e6768e7dd033f9c4cf6185d4a78416d9fdb01e766"
+  }
+ }
 }
