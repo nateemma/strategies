@@ -1,0 +1,23 @@
+{
+ "title": "040 addendum (user request 2026-10-31): per-head 'not neutral' screen. Does 1 - p(middle class) of each auxiliary head of MT_LR_RI_AH rank the early width-book trades, and does it carry information beyond volatility?",
+ "date": "2026-10-31",
+ "label": "PROVISIONAL screen; nothing fitted. Committed before any score. Can only ELIMINATE; a pass earns consideration as a binary (move / no-move) head in a later variant, nothing more. Early half only; late stays blind.",
+ "model_tables": "MT_LR_RI_AH_fNN (test windows)",
+ "scores": {
+  "regime": "1 - p_regime_side",
+  "risk": "1 - p_risk_normal",
+  "momentum": "1 - p_momentum_stable",
+  "flow": "1 - p_flow_neutral",
+  "profit": "1 - p_profit_neutral"
+ },
+ "direction": "+ only (higher = more likely to move)",
+ "population": "the 412 early width-book trades f00-f07 (research.new_inputs.trades.trades(); refuses unless 412 trades and the 0.1004 control-at-share gap reproduce)",
+ "reference": "ARO p_buy (p_ctl) on the same trades, same metrics",
+ "rule": {
+  "relevance": "040 relevance rule unchanged: gap_share50 >= 0.05 AND partial Spearman given bb_width > 0 AND sign in >= 5 of 8 folds",
+  "beyond_volatility": "partial Spearman given bb_width AND atr_pct_roll (the signal table's column at the signal bar) > 0 in the pooled trades AND sign in >= 5 of 8 folds",
+  "pass": "relevance AND beyond_volatility"
+ },
+ "reported_not_judged": "ARO's same metrics; Spearman of each score with atr_pct_roll and with ARO's p_buy",
+ "multiplicity": "5 heads; a single pass is reported as such."
+}
