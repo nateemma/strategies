@@ -1,0 +1,577 @@
+{
+ "fold": "f00",
+ "pairs": [
+  "AAVE/USDT",
+  "AVAX/USDT",
+  "BCH/USDT",
+  "DOT/USDT",
+  "LINK/USDT",
+  "LTC/USDT",
+  "NEAR/USDT",
+  "SOL/USDT",
+  "XRP/USDT",
+  "ZEC/USDT"
+ ],
+ "class": "MT_LR_RI_f00",
+ "per_pair": {
+  "AAVE/USDT": {
+   "rows": 51309,
+   "trading_mismatches": 0,
+   "vx8_classes": [
+    0,
+    1
+   ],
+   "vx8_positive_rate": 0.5177,
+   "vx16_classes": [
+    0,
+    1
+   ],
+   "vx16_positive_rate": 0.5327,
+   "vx48_classes": [
+    0,
+    1
+   ],
+   "vx48_positive_rate": 0.5433,
+   "vx96_classes": [
+    0,
+    1
+   ],
+   "vx96_positive_rate": 0.55,
+   "vx192_classes": [
+    0,
+    1
+   ],
+   "vx192_positive_rate": 0.5286,
+   "vx8_compared": 51301,
+   "vx8_mismatches": 0,
+   "vx8_cache_positive_rate_same_bars": 0.5178,
+   "vx16_compared": 51293,
+   "vx16_mismatches": 0,
+   "vx16_cache_positive_rate_same_bars": 0.5329,
+   "vx48_compared": 51261,
+   "vx48_mismatches": 0,
+   "vx48_cache_positive_rate_same_bars": 0.5438,
+   "vx96_compared": 51213,
+   "vx96_mismatches": 0,
+   "vx96_cache_positive_rate_same_bars": 0.5511,
+   "vx192_compared": 51117,
+   "vx192_mismatches": 0,
+   "vx192_cache_positive_rate_same_bars": 0.5306,
+   "frame_zero_volume_share": 0.2788,
+   "signal_compared": 51261,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "sell": 0.5145,
+    "hold": 0.1408,
+    "buy": 0.3447
+   },
+   "pass": true
+  },
+  "AVAX/USDT": {
+   "rows": 39213,
+   "trading_mismatches": 0,
+   "vx8_classes": [
+    0,
+    1
+   ],
+   "vx8_positive_rate": 0.3749,
+   "vx16_classes": [
+    0,
+    1
+   ],
+   "vx16_positive_rate": 0.3754,
+   "vx48_classes": [
+    0,
+    1
+   ],
+   "vx48_positive_rate": 0.3778,
+   "vx96_classes": [
+    0,
+    1
+   ],
+   "vx96_positive_rate": 0.3832,
+   "vx192_classes": [
+    0,
+    1
+   ],
+   "vx192_positive_rate": 0.3885,
+   "vx8_compared": 39205,
+   "vx8_mismatches": 0,
+   "vx8_cache_positive_rate_same_bars": 0.375,
+   "vx16_compared": 39197,
+   "vx16_mismatches": 0,
+   "vx16_cache_positive_rate_same_bars": 0.3755,
+   "vx48_compared": 39165,
+   "vx48_mismatches": 0,
+   "vx48_cache_positive_rate_same_bars": 0.3782,
+   "vx96_compared": 39117,
+   "vx96_mismatches": 0,
+   "vx96_cache_positive_rate_same_bars": 0.3841,
+   "vx192_compared": 39021,
+   "vx192_mismatches": 0,
+   "vx192_cache_positive_rate_same_bars": 0.3904,
+   "frame_zero_volume_share": 0.0764,
+   "signal_compared": 39165,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "sell": 0.5,
+    "hold": 0.1827,
+    "buy": 0.3173
+   },
+   "pass": true
+  },
+  "BCH/USDT": {
+   "rows": 70081,
+   "trading_mismatches": 0,
+   "vx8_classes": [
+    0,
+    1
+   ],
+   "vx8_positive_rate": 0.4797,
+   "vx16_classes": [
+    0,
+    1
+   ],
+   "vx16_positive_rate": 0.5039,
+   "vx48_classes": [
+    0,
+    1
+   ],
+   "vx48_positive_rate": 0.5265,
+   "vx96_classes": [
+    0,
+    1
+   ],
+   "vx96_positive_rate": 0.5246,
+   "vx192_classes": [
+    0,
+    1
+   ],
+   "vx192_positive_rate": 0.5332,
+   "vx8_compared": 70073,
+   "vx8_mismatches": 0,
+   "vx8_cache_positive_rate_same_bars": 0.4798,
+   "vx16_compared": 70065,
+   "vx16_mismatches": 0,
+   "vx16_cache_positive_rate_same_bars": 0.504,
+   "vx48_compared": 70033,
+   "vx48_mismatches": 0,
+   "vx48_cache_positive_rate_same_bars": 0.5268,
+   "vx96_compared": 69985,
+   "vx96_mismatches": 0,
+   "vx96_cache_positive_rate_same_bars": 0.5254,
+   "vx192_compared": 69889,
+   "vx192_mismatches": 0,
+   "vx192_cache_positive_rate_same_bars": 0.5347,
+   "frame_zero_volume_share": 0.2763,
+   "signal_compared": 70033,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "sell": 0.4109,
+    "hold": 0.2659,
+    "buy": 0.3232
+   },
+   "pass": true
+  },
+  "DOT/USDT": {
+   "rows": 37869,
+   "trading_mismatches": 0,
+   "vx8_classes": [
+    0,
+    1
+   ],
+   "vx8_positive_rate": 0.4679,
+   "vx16_classes": [
+    0,
+    1
+   ],
+   "vx16_positive_rate": 0.4677,
+   "vx48_classes": [
+    0,
+    1
+   ],
+   "vx48_positive_rate": 0.4634,
+   "vx96_classes": [
+    0,
+    1
+   ],
+   "vx96_positive_rate": 0.468,
+   "vx192_classes": [
+    0,
+    1
+   ],
+   "vx192_positive_rate": 0.4648,
+   "vx8_compared": 37861,
+   "vx8_mismatches": 0,
+   "vx8_cache_positive_rate_same_bars": 0.468,
+   "vx16_compared": 37853,
+   "vx16_mismatches": 0,
+   "vx16_cache_positive_rate_same_bars": 0.4679,
+   "vx48_compared": 37821,
+   "vx48_mismatches": 0,
+   "vx48_cache_positive_rate_same_bars": 0.464,
+   "vx96_compared": 37773,
+   "vx96_mismatches": 0,
+   "vx96_cache_positive_rate_same_bars": 0.4692,
+   "vx192_compared": 37677,
+   "vx192_mismatches": 0,
+   "vx192_cache_positive_rate_same_bars": 0.4672,
+   "frame_zero_volume_share": 0.2118,
+   "signal_compared": 37821,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "sell": 0.435,
+    "hold": 0.2589,
+    "buy": 0.3061
+   },
+   "pass": true
+  },
+  "LINK/USDT": {
+   "rows": 33789,
+   "trading_mismatches": 0,
+   "vx8_classes": [
+    0,
+    1
+   ],
+   "vx8_positive_rate": 0.5242,
+   "vx16_classes": [
+    0,
+    1
+   ],
+   "vx16_positive_rate": 0.5296,
+   "vx48_classes": [
+    0,
+    1
+   ],
+   "vx48_positive_rate": 0.5272,
+   "vx96_classes": [
+    0,
+    1
+   ],
+   "vx96_positive_rate": 0.5291,
+   "vx192_classes": [
+    0,
+    1
+   ],
+   "vx192_positive_rate": 0.5248,
+   "vx8_compared": 33781,
+   "vx8_mismatches": 0,
+   "vx8_cache_positive_rate_same_bars": 0.5243,
+   "vx16_compared": 33773,
+   "vx16_mismatches": 0,
+   "vx16_cache_positive_rate_same_bars": 0.5298,
+   "vx48_compared": 33741,
+   "vx48_mismatches": 0,
+   "vx48_cache_positive_rate_same_bars": 0.5279,
+   "vx96_compared": 33693,
+   "vx96_mismatches": 0,
+   "vx96_cache_positive_rate_same_bars": 0.5306,
+   "vx192_compared": 33597,
+   "vx192_mismatches": 0,
+   "vx192_cache_positive_rate_same_bars": 0.5278,
+   "frame_zero_volume_share": 0.2741,
+   "signal_compared": 33741,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "sell": 0.4607,
+    "hold": 0.1996,
+    "buy": 0.3398
+   },
+   "pass": true
+  },
+  "LTC/USDT": {
+   "rows": 70081,
+   "trading_mismatches": 0,
+   "vx8_classes": [
+    0,
+    1
+   ],
+   "vx8_positive_rate": 0.3693,
+   "vx16_classes": [
+    0,
+    1
+   ],
+   "vx16_positive_rate": 0.3677,
+   "vx48_classes": [
+    0,
+    1
+   ],
+   "vx48_positive_rate": 0.3603,
+   "vx96_classes": [
+    0,
+    1
+   ],
+   "vx96_positive_rate": 0.3571,
+   "vx192_classes": [
+    0,
+    1
+   ],
+   "vx192_positive_rate": 0.3607,
+   "vx8_compared": 70073,
+   "vx8_mismatches": 0,
+   "vx8_cache_positive_rate_same_bars": 0.3694,
+   "vx16_compared": 70065,
+   "vx16_mismatches": 0,
+   "vx16_cache_positive_rate_same_bars": 0.3678,
+   "vx48_compared": 70033,
+   "vx48_mismatches": 0,
+   "vx48_cache_positive_rate_same_bars": 0.3605,
+   "vx96_compared": 69985,
+   "vx96_mismatches": 0,
+   "vx96_cache_positive_rate_same_bars": 0.3576,
+   "vx192_compared": 69889,
+   "vx192_mismatches": 0,
+   "vx192_cache_positive_rate_same_bars": 0.3617,
+   "frame_zero_volume_share": 0.0755,
+   "signal_compared": 70033,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "sell": 0.4391,
+    "hold": 0.2195,
+    "buy": 0.3414
+   },
+   "pass": true
+  },
+  "NEAR/USDT": {
+   "rows": 33213,
+   "trading_mismatches": 0,
+   "vx8_classes": [
+    0,
+    1
+   ],
+   "vx8_positive_rate": 0.5651,
+   "vx16_classes": [
+    0,
+    1
+   ],
+   "vx16_positive_rate": 0.5986,
+   "vx48_classes": [
+    0,
+    1
+   ],
+   "vx48_positive_rate": 0.616,
+   "vx96_classes": [
+    0,
+    1
+   ],
+   "vx96_positive_rate": 0.6128,
+   "vx192_classes": [
+    0,
+    1
+   ],
+   "vx192_positive_rate": 0.6164,
+   "vx8_compared": 33205,
+   "vx8_mismatches": 0,
+   "vx8_cache_positive_rate_same_bars": 0.5652,
+   "vx16_compared": 33197,
+   "vx16_mismatches": 0,
+   "vx16_cache_positive_rate_same_bars": 0.5989,
+   "vx48_compared": 33165,
+   "vx48_mismatches": 0,
+   "vx48_cache_positive_rate_same_bars": 0.6169,
+   "vx96_compared": 33117,
+   "vx96_mismatches": 0,
+   "vx96_cache_positive_rate_same_bars": 0.6146,
+   "vx192_compared": 33021,
+   "vx192_mismatches": 0,
+   "vx192_cache_positive_rate_same_bars": 0.6199,
+   "frame_zero_volume_share": 0.3587,
+   "signal_compared": 33165,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "sell": 0.5115,
+    "hold": 0.1564,
+    "buy": 0.3322
+   },
+   "pass": true
+  },
+  "SOL/USDT": {
+   "rows": 70081,
+   "trading_mismatches": 0,
+   "vx8_classes": [
+    0,
+    1
+   ],
+   "vx8_positive_rate": 0.326,
+   "vx16_classes": [
+    0,
+    1
+   ],
+   "vx16_positive_rate": 0.3217,
+   "vx48_classes": [
+    0,
+    1
+   ],
+   "vx48_positive_rate": 0.3229,
+   "vx96_classes": [
+    0,
+    1
+   ],
+   "vx96_positive_rate": 0.3252,
+   "vx192_classes": [
+    0,
+    1
+   ],
+   "vx192_positive_rate": 0.3333,
+   "vx8_compared": 70071,
+   "vx8_mismatches": 0,
+   "vx8_cache_positive_rate_same_bars": 0.3261,
+   "vx16_compared": 70063,
+   "vx16_mismatches": 0,
+   "vx16_cache_positive_rate_same_bars": 0.3218,
+   "vx48_compared": 70031,
+   "vx48_mismatches": 0,
+   "vx48_cache_positive_rate_same_bars": 0.3231,
+   "vx96_compared": 69983,
+   "vx96_mismatches": 0,
+   "vx96_cache_positive_rate_same_bars": 0.3256,
+   "vx192_compared": 69887,
+   "vx192_mismatches": 0,
+   "vx192_cache_positive_rate_same_bars": 0.3342,
+   "frame_zero_volume_share": 0.0191,
+   "signal_compared": 70033,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "sell": 0.5232,
+    "hold": 0.1156,
+    "buy": 0.3612
+   },
+   "pass": true
+  },
+  "XRP/USDT": {
+   "rows": 1212,
+   "trading_mismatches": 0,
+   "vx8_classes": [
+    0,
+    1
+   ],
+   "vx8_positive_rate": 0.2781,
+   "vx16_classes": [
+    0,
+    1
+   ],
+   "vx16_positive_rate": 0.2847,
+   "vx48_classes": [
+    0,
+    1
+   ],
+   "vx48_positive_rate": 0.288,
+   "vx96_classes": [
+    0,
+    1
+   ],
+   "vx96_positive_rate": 0.2624,
+   "vx192_classes": [
+    0,
+    1
+   ],
+   "vx192_positive_rate": 0.2772,
+   "vx8_compared": 1204,
+   "vx8_mismatches": 0,
+   "vx8_cache_positive_rate_same_bars": 0.2799,
+   "vx16_compared": 1196,
+   "vx16_mismatches": 0,
+   "vx16_cache_positive_rate_same_bars": 0.2885,
+   "vx48_compared": 1164,
+   "vx48_mismatches": 0,
+   "vx48_cache_positive_rate_same_bars": 0.2998,
+   "vx96_compared": 1116,
+   "vx96_mismatches": 0,
+   "vx96_cache_positive_rate_same_bars": 0.2849,
+   "vx192_compared": 1020,
+   "vx192_mismatches": 0,
+   "vx192_cache_positive_rate_same_bars": 0.3294,
+   "frame_zero_volume_share": 0.0116,
+   "signal_compared": 1164,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "sell": 0.4983,
+    "hold": 0.0371,
+    "buy": 0.4645
+   },
+   "pass": true
+  },
+  "ZEC/USDT": {
+   "rows": 33884,
+   "trading_mismatches": 0,
+   "vx8_classes": [
+    0,
+    1
+   ],
+   "vx8_positive_rate": 0.5455,
+   "vx16_classes": [
+    0,
+    1
+   ],
+   "vx16_positive_rate": 0.6448,
+   "vx48_classes": [
+    0,
+    1
+   ],
+   "vx48_positive_rate": 0.7601,
+   "vx96_classes": [
+    0,
+    1
+   ],
+   "vx96_positive_rate": 0.7751,
+   "vx192_classes": [
+    0,
+    1
+   ],
+   "vx192_positive_rate": 0.7685,
+   "vx8_compared": 33876,
+   "vx8_mismatches": 0,
+   "vx8_cache_positive_rate_same_bars": 0.5456,
+   "vx16_compared": 33868,
+   "vx16_mismatches": 0,
+   "vx16_cache_positive_rate_same_bars": 0.6451,
+   "vx48_compared": 33836,
+   "vx48_mismatches": 0,
+   "vx48_cache_positive_rate_same_bars": 0.7612,
+   "vx96_compared": 33788,
+   "vx96_mismatches": 0,
+   "vx96_cache_positive_rate_same_bars": 0.7773,
+   "vx192_compared": 33692,
+   "vx192_mismatches": 0,
+   "vx192_cache_positive_rate_same_bars": 0.7729,
+   "frame_zero_volume_share": 0.6495,
+   "signal_compared": 33836,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "sell": 0.4193,
+    "hold": 0.2542,
+    "buy": 0.3265
+   },
+   "pass": true
+  }
+ },
+ "vx_positive_rate_pooled": {
+  "vx8": 0.3999,
+  "vx16": 0.3999,
+  "vx48": 0.3997,
+  "vx96": 0.3994,
+  "vx192": 0.3987
+ },
+ "gradient": {
+  "grad_sq_norm_from_signal_loss": {
+   "trading": 0.0,
+   "vx8": 0.0,
+   "vx16": 0.0,
+   "vx48": 0.0,
+   "vx96": 0.0,
+   "vx192": 0.0,
+   "signal": 0.19390861803549342
+  },
+  "pass": true
+ },
+ "keys": {
+  "hashes": {
+   "NNMT2_LR_RI": "a71a670e4443c0c5",
+   "NNMT_LR_RI": "eec4f5a67e113af0",
+   "NNMT_LR_RI_AH": "4a68b0a09adeb66d",
+   "NNMT_LR_RI_VX": "ee22a04c7ab9eb39"
+  },
+  "pass": true
+ },
+ "pass": true
+}

@@ -22,20 +22,20 @@ equality and model-key distinctness.
 
 ## Phase 1: Setup
 
-- [ ] T001 Create `research/nnmt2/__init__.py` and confirm `NNMT/tests/__init__.py` exists
-- [ ] T002 Run the NNMT test suite as a baseline (`cd NNMT && pytest tests -q`) and record the pass count and pre-existing failures in `research/nnmt2/baseline_tests.txt`
+- [X] T001 Create `research/nnmt2/__init__.py` and confirm `NNMT/tests/__init__.py` exists
+- [X] T002 Run the NNMT test suite as a baseline (`cd NNMT && pytest tests -q`) and record the pass count and pre-existing failures in `research/nnmt2/baseline_tests.txt`
 
 ## Phase 2: Foundational (blocks every story)
 
-- [ ] T003 Write `NNMT/tests/test_multitask_identity.py`. On a fixed synthetic tensor (seed 0, 512 × 16 × 32, six one-hot 3-class tasks), it trains `NNMTClassifierMLX_LSTM_Raw` for 2 epochs (max_epochs 2, checkpoint under tmp) and hashes the sorted weights. Run it on the UNCHANGED trainer and store the hash as the golden constant in the test file
-- [ ] T004 Generalise `Predictors/MLXClassifierMultiTask.py` (research R1):
+- [X] T003 Write `NNMT/tests/test_multitask_identity.py`. On a fixed synthetic tensor (seed 0, 512 × 16 × 32, six one-hot 3-class tasks), it trains `NNMTClassifierMLX_LSTM_Raw` for 2 epochs (max_epochs 2, checkpoint under tmp) and hashes the sorted weights. Run it on the UNCHANGED trainer and store the hash as the golden constant in the test file
+- [X] T004 Generalise `Predictors/MLXClassifierMultiTask.py` (research R1):
   - instance attributes `task_names` (default `TASK_NAMES`), `task_classes` (default 3) and `task_target_class` (default 2);
   - every `TASK_NAMES` loop and hard-coded class count in `train`, `predict` and `_build_task_loss_fns` reads them, including `default_alpha`, the `compute_val_metrics` arguments and the label-dict comprehensions;
   - the epoch print keeps the exact current line when `task_names == TASK_NAMES`, and uses a generic per-task MCC line otherwise;
   - `_task_weights()` raises if an override is set and misses a task, and normalises over `task_names` only (extra keys ignored; unchanged for NNMT, whose keys equal `TASK_NAMES`)
-- [ ] T005 Re-run T003's test (the hash must equal the golden one) and the full NNMT suite (the T002 count must still pass). Record both in `research/nnmt2/baseline_tests.txt`
-- [ ] T006 Add the hook `NNMTStrategy._task_num_classes(task) -> 3` in `NNMT/NNMTStrategy.py` and use it in place of the hard-coded `3` in both `one_hot_encode` calls of the training-data builder. Re-run the NNMT suite (it must pass unchanged)
-- [ ] T007 Widen the head-probability regex in `research/nnnc_framework/signals.py` to `^%p_([a-z0-9]+)_([a-z]+)$`. Check that an existing NNMT table (MT_LR_RI_AH f00) regenerates the same columns: compare the column list only, no rebuild needed
+- [X] T005 Re-run T003's test (the hash must equal the golden one) and the full NNMT suite (the T002 count must still pass). Record both in `research/nnmt2/baseline_tests.txt`
+- [X] T006 Add the hook `NNMTStrategy._task_num_classes(task) -> 3` in `NNMT/NNMTStrategy.py` and use it in place of the hard-coded `3` in both `one_hot_encode` calls of the training-data builder. Re-run the NNMT suite (it must pass unchanged)
+- [X] T007 Widen the head-probability regex in `research/nnnc_framework/signals.py` to `^%p_([a-z0-9]+)_([a-z]+)$`. Check that an existing NNMT table (MT_LR_RI_AH f00) regenerates the same columns: compare the column list only, no rebuild needed
 
 ## Phase 3: User Story 1 — NNMT2 trains the declared heads, and only those (P1) 🎯 MVP
 
@@ -45,12 +45,12 @@ equality and model-key distinctness.
 
 ### Tests for User Story 1
 
-- [ ] T008 [P] [US1] In `NNMT/tests/test_nnmt2.py`, write model tests on synthetic input:
+- [X] T008 [P] [US1] In `NNMT/tests/test_nnmt2.py`, write model tests on synthetic input:
   - output dict keys and shapes follow a `HEAD_SPECS`;
   - **gradient cut:** `value_and_grad` of the signal-head loss alone gives exactly 0 on every vx head's parameters (LSTM, LayerNorm, decode) and non-zero on the signal head's;
   - a vx head's loss gives exactly 0 on every other head;
   - the ablation spec (signal inputs `()`) builds a signal decode with `in = nf`
-- [ ] T009 [P] [US1] In `NNMT/tests/test_nnmt2.py`, write strategy tests:
+- [X] T009 [P] [US1] In `NNMT/tests/test_nnmt2.py`, write strategy tests:
   - `HEAD_SPECS` k values equal `research/vx_heads/stage0.json`;
   - `get_class_weights(arr, n)` equals `NNMTStrategy.get_class_weights` on 3-class arrays and returns length 2 for binary heads; `get_training_class_weights` returns, per head, an array of that head's class count (finding C1);
   - `process_predictions` writes the legacy `%regime/%risk/%momentum/%flow/%profit` columns as their neutral classes, and the model-prediction bailout returns None on an underwater trade;
@@ -61,16 +61,16 @@ equality and model-key distinctness.
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] In `NNMT/NNMTClassifierMLX.py`, add `_NNMTHeadsLSTMModel(num_features, num_filters, head_specs)`:
+- [X] T010 [US1] In `NNMT/NNMTClassifierMLX.py`, add `_NNMTHeadsLSTMModel(num_features, num_filters, head_specs)`:
   - per head: an LSTM_RAW-style encoder and `_RawLSTMTaskHead`, generalised to `in_dim` / `n_classes` (a new `_RawLSTMHead` class; the existing `_RawLSTMTaskHead` is left untouched);
   - the signal head takes `concat(h, mx.stop_gradient(stack(p_move)))`, with the binary heads computed first;
   - also add `NNMTClassifierMLX_LSTM_Heads` (with `head_specs` attribute and `create_model`) and `ClassifierTypeMLX.LSTM_HEADS`
-- [ ] T011 [US1] Create `NNMT/NNMT2Strategy.py` with `class NNMT2Strategy(NNMTStrategy)` (research R3–R5, R7):
+- [X] T011 [US1] Create `NNMT/NNMT2Strategy.py` with `class NNMT2Strategy(NNMTStrategy)` (research R3–R5, R7):
   - **declarations:** `HEAD_SPECS` (data-model.md); `_CLASSIFIER_TASK_WEIGHTS` merged from `NNMTStrategy`'s keys (the trainer uses only `task_names`) plus the seven heads; `HEAD_CLASSES`; `MODEL_KEY_ATTRIBUTES`; `MODEL_KEY_METHODS`;
   - **methods:** `get_training_labels` (parent call; keep trading; add vx and signal); `get_class_weights(arr, n_classes)`; `get_training_class_weights` (per-head class count); `_task_num_classes`; `get_predictions` / `process_predictions` (trading-driven entries, `_head_probs` for every head, `apply_task_filters` forced off, legacy task columns neutral); `_apply_classifier_overrides` (super, then task_names / task_classes / task_target_class / head_specs / monitor_key `val_signal_mcc`);
   - **GAN refusal**
-- [ ] T012 [US1] Create `NNMT/NNMT2_LR_RI.py`: `class NNMT2_LR_RI(NNMT2Strategy, NNMT_LR_RI)` with `classifier_type = ClassifierTypeMLX.LSTM_HEADS`, and an MLX-absent import guard as in `NNMT/NNMT_LR_RI.py`. Then make T008 and T009 pass (`cd NNMT && pytest tests/test_nnmt2.py -q`), plus the whole NNMT suite
-- [ ] T013 [US1] Write `research/nnmt2/instrument.py` (`--fold f00`), which writes `research/nnmt2/instrument_f00.json`. On f00's training window it loads the first 3 config_wf pairs and runs `populate_indicators` for NNMT2_LR_RI and NNMT_LR_RI. It then checks:
+- [X] T012 [US1] Create `NNMT/NNMT2_LR_RI.py`: `class NNMT2_LR_RI(NNMT2Strategy, NNMT_LR_RI)` with `classifier_type = ClassifierTypeMLX.LSTM_HEADS`, and an MLX-absent import guard as in `NNMT/NNMT_LR_RI.py`. Then make T008 and T009 pass (`cd NNMT && pytest tests/test_nnmt2.py -q`), plus the whole NNMT suite
+- [X] T013 [US1] Write `research/nnmt2/instrument.py` (`--fold f00`), which writes `research/nnmt2/instrument_f00.json`. On f00's training window it loads the first 3 config_wf pairs and runs `populate_indicators` for NNMT2_LR_RI and NNMT_LR_RI. It then checks:
   - trading labels equal, row for row;
   - vx positive rates within 0.35–0.45;
   - signal buy label equal to the 037 cache's `label:tb_buy` on shared bars;

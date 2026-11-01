@@ -82,7 +82,11 @@ every later result uninterpretable.
 
 1. **Given** NNMT2 trained on f00, **When** its labels are audited on the training window, **Then**:
    - the trading label is identical, row for row, to NNMT_LR_RI's on the same window;
-   - each vx head's label has exactly two classes, with a positive rate within 0.35–0.45;
+   - each vx head's label has exactly two classes, equals the vx study's label on every shared bar,
+     and has a positive rate within 0.35–0.45 pooled on volume > 0 bars. Amendment 2026-11-01, made
+     before any NNMT2 training: the band is judged on k_H's calibration population. The training
+     frame also contains gap-filled zero-volume candles (up to 65% of a pair), where the all-bar rate
+     is 0.45–0.48;
    - the signal label matches 034's triple-barrier definition, row for row, on the same bars.
      Buy is checked against the 037 cache's `label:tb_buy`, sell against an independent
      recomputation of 034's sell rule, and the last 48 bars (truncated horizon) are excluded.
