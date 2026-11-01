@@ -921,6 +921,66 @@ class NNMTClassifierMLX_LSTM_Stack(NNMTClassifierMLX_Base):
         return _NNMTStackedLSTMModel(num_features, num_filters)
 
 
+# 041 (specs/041-nnmt2-stacked-signal, research R2): one LSTM per head and no shared trunk. Heads are declared by
+# the strategy (NNMT2Strategy.HEAD_SPECS: classes, inputs). A head with inputs (the stacked 'signal' head) decodes
+# its own encoding concatenated with the class-1 probability of each input head, behind mx.stop_gradient, so its
+# loss never trains them; heads with inputs are computed after the others.
+class _RawLSTMHead(nn.Module):
+    """ARO's decode generalised: (B, in_dim) -> Linear(in_dim -> nf) -> ELU -> Dropout -> Linear(nf -> n) -> softmax."""
+
+    def __init__(self, in_dim: int, num_filters: int, n_classes: int):
+        super().__init__()
+        self.bottleneck = nn.Linear(in_dim, num_filters)
+        self.drop = nn.Dropout(RAW_DROPOUT)
+        self.out = nn.Linear(num_filters, n_classes)
+
+    def __call__(self, h: mx.array) -> mx.array:
+        return mx.softmax(self.out(self.drop(nn.elu(self.bottleneck(h)))), axis=-1)
+
+
+class _NNMTHeadsLSTMModel(nn.Module):
+    """Input (B, S, F) -> per head: LSTM(F -> nf) -> last step -> LayerNorm -> Dropout -> decode (+ stopped inputs)."""
+
+    def __init__(self, num_features: int, num_filters: int, head_specs: dict):
+        super().__init__()
+        self.head_names = tuple(head_specs)
+        self.head_inputs = {h: tuple(spec.get("inputs") or ()) for h, spec in head_specs.items()}
+        for h, ins in self.head_inputs.items():
+            bad = [i for i in ins if i not in head_specs or head_specs[i]["classes"] != 2 or self.head_inputs.get(i)]
+            if bad:
+                raise ValueError(f"head {h!r}: inputs {bad} must be declared 2-class heads without inputs of their own")
+        self.lstms = [nn.LSTM(num_features, num_filters) for _ in self.head_names]
+        self.lns = [nn.LayerNorm(num_filters) for _ in self.head_names]
+        self.drop = nn.Dropout(RAW_DROPOUT)
+        self.heads = [_RawLSTMHead(num_filters + len(self.head_inputs[h]), num_filters, int(head_specs[h]["classes"]))
+                      for h in self.head_names]
+
+    def __call__(self, x: mx.array):  # type: ignore[override]
+        out = {}
+        order = sorted(range(len(self.head_names)), key=lambda i: bool(self.head_inputs[self.head_names[i]]))
+        for i in order:
+            h = self.head_names[i]
+            seq, _ = self.lstms[i](x)
+            z = self.drop(self.lns[i](seq[:, -1, :]))
+            ins = self.head_inputs[h]
+            if ins:
+                z = mx.concatenate([z, mx.stop_gradient(mx.stack([out[j][:, 1] for j in ins], axis=-1))], axis=-1)
+            out[h] = self.heads[i](z)
+        return {h: out[h] for h in self.head_names}
+
+
+class NNMTClassifierMLX_LSTM_Heads(NNMTClassifierMLX_Base):
+    """041 NNMT2: an LSTM per declared head (head_specs, set by the strategy before create_model)."""
+
+    head_specs: dict = {}
+
+    def create_model(self, seq_len: int, num_features: int) -> nn.Module:
+        if not self.head_specs:
+            raise ValueError("NNMTClassifierMLX_LSTM_Heads.head_specs is empty: set it from the strategy's HEAD_SPECS")
+        num_filters = max(MIN_FILTER, nearest_power_of_2(num_features - 1))
+        return _NNMTHeadsLSTMModel(num_features, num_filters, self.head_specs)
+
+
 # ---------------------------------------------------------------------------
 # ClassifierTypeMLX enum + factory
 # ---------------------------------------------------------------------------
@@ -943,6 +1003,7 @@ class ClassifierTypeMLX(Enum):
     Multi_Transformer = NNMTClassifierMLX_Multi_Transformer
     LSTM_RAW = NNMTClassifierMLX_LSTM_Raw
     LSTM_STACK = NNMTClassifierMLX_LSTM_Stack
+    LSTM_HEADS = NNMTClassifierMLX_LSTM_Heads
 
 
 def create_classifier_mlx(
