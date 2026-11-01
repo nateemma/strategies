@@ -102,9 +102,13 @@ def two_pass(cls: str, family: str, fold, start: pd.Timestamp) -> pd.DataFrame:
 
 
 def run(arm: str, fid: str) -> dict:
+    from research.indicator_screen import harvest as H
+
     _no_transition()
     aro_ref = pd.read_parquet(SIG / f"ARO_{fid}.parquet")
-    pairs = sorted(aro_ref["pair"].unique())
+    # the config's pairs, not the test table's: XRP has no candles 2021-01 -> 2023-07, so it is absent from the
+    # f00-f02 test tables but has a validation tail (in 2021-01) where the pick reads its width-book run starts
+    pairs = sorted(H.base_config()["exchange"]["pair_whitelist"])
     fold, ts = tails(fid, pairs)
     start = (min(ts.values()) - pd.Timedelta(days=5)).normalize()
     ah = two_pass(f"MT_LR_RI_AH_{fid}", "NNMT", fold, start)
