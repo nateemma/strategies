@@ -1,0 +1,18 @@
+{
+ "date": "2026-11-02",
+ "status": "Addendum to preregistration.json (unchanged, commit 24fbbec7). Committed before MT2A f02-f14 are trained and before any cs_nnmt2a score, threshold or backtest exists.",
+ "resume": "User request 2026-11-02: finish MT2A and compare. MT2A f00 and f01 weights (trained 2026-11-01 before the chain was stopped) are kept: training is deterministic per seed, so a retrain would be bit-identical. The f02 run was killed at epoch 4 and saved no weights; its stale .training.lock (pid 22157, dead) was removed. run_folds resumes at f02.",
+ "already_seen": [
+  "MT2A standalone (trading-head entries, not the sizer arm): f00 439 trades, val signal MCC 0.154; f01 237 trades",
+  "cs_nnmt2b full verdict (research/head_sizer/nnmt2b/verdicts.json): 51.70, FAIL vs cs_aro (-5.07 / -3.18) and w_aro (-0.22 / +0.48). The late half is therefore no longer blind in the sense that a sibling model's late result is known; MT2A's own late scores are unseen."
+ ],
+ "primary_verdict": "unchanged: preregistration.json's rule (judge_one vs cs_aro AND w_aro, small margin, seed 2 gate)",
+ "attribution_comparisons": {
+  "descriptive": "judge_one with the same rule, written to research/nnmt2/compare_tba.json; for attribution only, never adoption",
+  "pairs": {
+   "cs_nnmt2b vs cs_nnmt2a": "effect of the binary trading input (same ATR signal label)",
+   "cs_nnmt2a vs cs_nnmt2": "effect of the ATR signal label vs the fixed-% TB label (no trading input in either)"
+  },
+  "reading": "a pair counts as a difference only if judge_one is PASS (arm better) or FAIL with paired WORSENED; otherwise 'no difference shown'"
+ }
+}
