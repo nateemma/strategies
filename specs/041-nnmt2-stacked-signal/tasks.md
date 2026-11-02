@@ -98,9 +98,9 @@ equality and model-key distinctness.
   - monitor `val_signal_mcc`;
   - no NaN abort.
   Record the training time
-- [ ] T018 [US2] Train folds f01–f14 as one sequential chain (`run_folds --plan plan_mt2.json`), then build the tables: `signals --models MT2` (from `user_data/strategies`, `PYTHONPATH=.`)
-- [ ] T019 [US2] For each fold f00–f14: `head_sizer.signals --arm nnmt2`, then `head_sizer.pick --arm nnmt2`, then `--verify`. Stop at the first failure (unscored run starts > 0, tail leak, tag mismatch, or the test-row difference)
-- [ ] T020 [US2] Run `run_folds --plan plan_cs_nnmt2.json`, then `head_sizer.instrument --arm nnmt2`, then `head_sizer.judge --arm nnmt2`. Commit the instrument and verdict JSONs and the plan with thresholds
+- [X] T018 [US2] Train folds f01–f14 as one sequential chain (`run_folds --plan plan_mt2.json`), then build the tables: `signals --models MT2` (from `user_data/strategies`, `PYTHONPATH=.`)
+- [X] T019 [US2] For each fold f00–f14: `head_sizer.signals --arm nnmt2`, then `head_sizer.pick --arm nnmt2`, then `--verify`. Stop at the first failure (unscored run starts > 0, tail leak, tag mismatch, or the test-row difference)
+- [X] T020 [US2] Run `run_folds --plan plan_cs_nnmt2.json`, then `head_sizer.instrument --arm nnmt2`, then `head_sizer.judge --arm nnmt2`. Commit the instrument and verdict JSONs and the plan with thresholds
 
 **Checkpoint**: one verdict.
 
@@ -110,7 +110,7 @@ equality and model-key distinctness.
 
 **Independent test**: `research/nnmt2/diagnostics.json` covering 5 heads and 3 scores per half.
 
-- [ ] T021 [US3] Write `research/nnmt2/diagnostics.py`:
+- [X] T021 [US3] Write `research/nnmt2/diagnostics.py`:
   - per vx head and half: AUC against the realised `vx_label` (037 cache OHLC) and the persistence AUC (`past_ratio`);
   - on the 412 early trades, for `p_signal_buy`, an OOF logistic combiner (the five `p_vx*_move` → `label:tb_buy`, the expanding window and 48-bar purge from `research/nnmt/stack_screen.py`) and ARO: `score()` and `beyond_vol()` metrics, plus Spearman with ARO's p_buy and `atr_pct_roll` (Principle IX);
   - output labelled descriptive.
@@ -120,8 +120,8 @@ equality and model-key distinctness.
 
 **Goal**: run only if T020 is PASS or margin-INCONCLUSIVE.
 
-- [ ] T022 [US4] If gated in: create `NNMT/NNMT2_LR_RI_NoStack.py` (`HEAD_SPECS` merged, signal inputs `()`), `plan_mt2_ns.json`, `plan_cs_nnmt2_ns.json` and the pre-registration `research/head_sizer/nnmt2_ns/preregistration.json` (judged against cs_nnmt2: stacking helps only if the main arm is ahead in both halves). Commit, then train, score and judge as T017–T020. If gated out, record "not run: T020 = FAIL" in the report
-- [ ] T023 [US4] If T020 is PASS: train seed 2 (`run_folds --seed 2`), score, pick and judge under a seed-2 pre-registration. The claim stands only if every half margin against cs_aro is positive on both seeds. Otherwise record "not run"
+- [X] T022 [US4] If gated in: create `NNMT/NNMT2_LR_RI_NoStack.py` (`HEAD_SPECS` merged, signal inputs `()`), `plan_mt2_ns.json`, `plan_cs_nnmt2_ns.json` and the pre-registration `research/head_sizer/nnmt2_ns/preregistration.json` (judged against cs_nnmt2: stacking helps only if the main arm is ahead in both halves). Commit, then train, score and judge as T017–T020. If gated out, record "not run: T020 = FAIL" in the report — **gated out (T020 = FAIL, 2026-11-01): not run**
+- [X] T023 [US4] If T020 is PASS: train seed 2 (`run_folds --seed 2`), score, pick and judge under a seed-2 pre-registration. The claim stands only if every half margin against cs_aro is positive on both seeds. Otherwise record "not run" — **not run (T020 = FAIL)**
 
 ## Phase 7: Polish
 

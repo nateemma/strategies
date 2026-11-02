@@ -1,0 +1,135 @@
+{
+ "label": "DESCRIPTIVE (specs/041 User Story 3): decides nothing",
+ "vx_head_skill": {
+  "vx8": {
+   "early": {
+    "auc_head": 0.6633,
+    "auc_persistence": 0.5586
+   },
+   "late": {
+    "auc_head": 0.6554,
+    "auc_persistence": 0.5669
+   }
+  },
+  "vx16": {
+   "early": {
+    "auc_head": 0.6882,
+    "auc_persistence": 0.5144
+   },
+   "late": {
+    "auc_head": 0.6854,
+    "auc_persistence": 0.525
+   }
+  },
+  "vx48": {
+   "early": {
+    "auc_head": 0.7248,
+    "auc_persistence": 0.456
+   },
+   "late": {
+    "auc_head": 0.7263,
+    "auc_persistence": 0.4597
+   }
+  },
+  "vx96": {
+   "early": {
+    "auc_head": 0.7372,
+    "auc_persistence": 0.5006
+   },
+   "late": {
+    "auc_head": 0.7347,
+    "auc_persistence": 0.5147
+   }
+  },
+  "vx192": {
+   "early": {
+    "auc_head": 0.7582,
+    "auc_persistence": 0.4998
+   },
+   "late": {
+    "auc_head": 0.7598,
+    "auc_persistence": 0.4974
+   }
+  }
+ },
+ "trade_scores": {
+  "signal/f00-f07": {
+   "trades": 412,
+   "covered": 412,
+   "coverage": 1.0,
+   "gap_share50": 0.01744,
+   "partial": 0.002432079227171867,
+   "sign_folds": 5,
+   "rho_pctl": 0.20935584572199356,
+   "partial_vol": 0.05689930935279239,
+   "sign_folds_vol": 6,
+   "rho_atr": -0.2613176092767084,
+   "rho_aro": 0.20935584572199356
+  },
+  "signal/f01-f07": {
+   "trades": 385,
+   "covered": 385,
+   "coverage": 1.0,
+   "gap_share50": 0.00638,
+   "partial": 0.00636132611662086,
+   "sign_folds": 4,
+   "rho_pctl": 0.12022050164861045,
+   "partial_vol": 0.07353051236591605,
+   "sign_folds_vol": 5,
+   "rho_atr": -0.32793175089159543,
+   "rho_aro": 0.12022050164861045
+  },
+  "logit/f00-f07": {
+   "trades": 412,
+   "covered": 385,
+   "coverage": 0.9345,
+   "gap_share50": 0.04655,
+   "partial": 0.10006752623924405,
+   "sign_folds": 3,
+   "rho_pctl": 0.29627632729964337,
+   "partial_vol": 0.10188676799930368,
+   "sign_folds_vol": 4,
+   "rho_atr": 0.0012658973151201131,
+   "rho_aro": 0.29627632729964337
+  },
+  "logit/f01-f07": {
+   "trades": 385,
+   "covered": 385,
+   "coverage": 1.0,
+   "gap_share50": 0.04655,
+   "partial": 0.10006752623924405,
+   "sign_folds": 3,
+   "rho_pctl": 0.29627632729964337,
+   "partial_vol": 0.10188676799930368,
+   "sign_folds_vol": 4,
+   "rho_atr": 0.0012658973151201131,
+   "rho_aro": 0.29627632729964337
+  },
+  "aro/f00-f07": {
+   "trades": 412,
+   "covered": 412,
+   "coverage": 1.0,
+   "gap_share50": 0.06527,
+   "partial": 0.11919665391800702,
+   "sign_folds": 7,
+   "rho_pctl": 1.0,
+   "partial_vol": 0.05995564065177622,
+   "sign_folds_vol": 7,
+   "rho_atr": 0.318766480153978,
+   "rho_aro": 1.0
+  },
+  "aro/f01-f07": {
+   "trades": 385,
+   "covered": 385,
+   "coverage": 1.0,
+   "gap_share50": 0.05749,
+   "partial": 0.12983424484450526,
+   "sign_folds": 6,
+   "rho_pctl": 1.0,
+   "partial_vol": 0.07332977930088524,
+   "sign_folds_vol": 6,
+   "rho_atr": 0.32734169975102617,
+   "rho_aro": 1.0
+  }
+ }
+}
