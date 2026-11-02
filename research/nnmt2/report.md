@@ -75,3 +75,32 @@ more to hold.
 - The signal head's sign against atr_pct_roll suggests the TB label (fixed % barriers) rewards calm pairs;
   an ATR-scaled barrier would remove that tilt (prior art: the ATR-barrier study, `research/tb_model`, whose
   tb sizer arms failed as plain trained-in labels, not as a stacked head).
+
+## Follow-ups run 2026-11-01
+
+### tbatr screen (`screen_tbatr.json`, pre-registered `preregistration_tbatr.json`): no candidate passes
+
+OOF combiners over the vx heads (and the signal head) fitted to the ATR triple barrier `label:tbatr_buy`, scored
+on the 385 early width-book trades (f01-f07). Best: vx/logit gap 0.063 but sign_folds 4; vxsig/hgb partial 0.182
+but gap 0.038 (ARO reference gap 0.0575).
+
+### MT2A (`NNMT2_LR_RI_TBA`, signal head on the ATR barrier): stopped during f01, never scored
+
+f00 only: signal labels 40.4 / 20.6 / 39.0 (sell / hold / buy), val signal MCC 0.154. Superseded by MT2B at the
+user's request.
+
+### MT2B (`NNMT2_LR_RI_TBA_BT`): ATR-barrier signal head + binary trading head (trade = buy or sell) as a signal input
+
+Instrument `instrument_tba_bt_f00.json` PASS; f00 trading 77.0 / 23.0 (no-trade / trade), val signal MCC 0.162.
+Sizer score = (p_signal_buy - p_signal_sell + 1) / 2 on the width book, cs_aro design
+(`research/head_sizer/nnmt2b/`, pre-registered before any MT2B weight existed; instrument PASS both halves).
+
+| vs | arm | control | early gain | late gain | paired |
+|---|---:|---:|---:|---:|---|
+| cs_aro | 51.70 | 59.95 | -5.07 | -3.18 | WORSENED, p 0.02 |
+| w_aro | 51.70 | 51.44 | -0.22 | +0.48 | UNCHANGED, p 0.93 |
+
+**FAIL** (judge_one fails against both). It sizes no better than an even stake, and does worse than cs_nnmt2
+(53.85, the fixed-% TB signal head). Risk is unchanged against cs_aro (Sharpe 2.44 vs 2.59, maxDD 5.06 vs 4.49,
+both n.s.). Seed 2 not run (gated on PASS / margin-INCONCLUSIVE). The verdict can't be split between the two
+changes (label, trading input), because MT2A was never scored.
