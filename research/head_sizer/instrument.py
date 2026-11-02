@@ -14,7 +14,7 @@ from research.hgb_sizer import instrument as HI
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", required=True, choices=["prof", "flmix", "nnmt2", "nnmt2a", "nnmt2b"])
+    ap.add_argument("--arm", required=True, choices=["prof", "flmix", "nnmt2", "nnmt2a", "nnmt2b", "nnmt2d"])
     a = ap.parse_args(argv)
     HI.OUT, HI.HERE = out_dir(a.arm), Path(__file__).resolve().parent / a.arm
     return HI.main()

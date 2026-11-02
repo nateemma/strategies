@@ -1,0 +1,206 @@
+{
+ "fold": "f00",
+ "per_pair": {
+  "AAVE/USDT": {
+   "rows": 51309,
+   "signal_compared": 51061,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "down": 0.4502,
+    "up": 0.4176,
+    "masked": 0.1322
+   },
+   "other_head_mismatches": {
+    "trading": 0,
+    "vx8": 0,
+    "vx16": 0,
+    "vx48": 0,
+    "vx96": 0,
+    "vx192": 0
+   },
+   "pass": true
+  },
+  "AVAX/USDT": {
+   "rows": 39213,
+   "signal_compared": 38965,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "down": 0.3916,
+    "up": 0.3607,
+    "masked": 0.2477
+   },
+   "other_head_mismatches": {
+    "trading": 0,
+    "vx8": 0,
+    "vx16": 0,
+    "vx48": 0,
+    "vx96": 0,
+    "vx192": 0
+   },
+   "pass": true
+  },
+  "BCH/USDT": {
+   "rows": 70081,
+   "signal_compared": 69833,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "down": 0.4219,
+    "up": 0.4154,
+    "masked": 0.1627
+   },
+   "other_head_mismatches": {
+    "trading": 0,
+    "vx8": 0,
+    "vx16": 0,
+    "vx48": 0,
+    "vx96": 0,
+    "vx192": 0
+   },
+   "pass": true
+  },
+  "DOT/USDT": {
+   "rows": 37869,
+   "signal_compared": 37621,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "down": 0.4306,
+    "up": 0.3891,
+    "masked": 0.1803
+   },
+   "other_head_mismatches": {
+    "trading": 0,
+    "vx8": 0,
+    "vx16": 0,
+    "vx48": 0,
+    "vx96": 0,
+    "vx192": 0
+   },
+   "pass": true
+  },
+  "LINK/USDT": {
+   "rows": 33789,
+   "signal_compared": 33541,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "down": 0.439,
+    "up": 0.4309,
+    "masked": 0.1301
+   },
+   "other_head_mismatches": {
+    "trading": 0,
+    "vx8": 0,
+    "vx16": 0,
+    "vx48": 0,
+    "vx96": 0,
+    "vx192": 0
+   },
+   "pass": true
+  },
+  "LTC/USDT": {
+   "rows": 70081,
+   "signal_compared": 69833,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "down": 0.3684,
+    "up": 0.363,
+    "masked": 0.2686
+   },
+   "other_head_mismatches": {
+    "trading": 0,
+    "vx8": 0,
+    "vx16": 0,
+    "vx48": 0,
+    "vx96": 0,
+    "vx192": 0
+   },
+   "pass": true
+  },
+  "NEAR/USDT": {
+   "rows": 33213,
+   "signal_compared": 32965,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "down": 0.4625,
+    "up": 0.4402,
+    "masked": 0.0972
+   },
+   "other_head_mismatches": {
+    "trading": 0,
+    "vx8": 0,
+    "vx16": 0,
+    "vx48": 0,
+    "vx96": 0,
+    "vx192": 0
+   },
+   "pass": true
+  },
+  "SOL/USDT": {
+   "rows": 70081,
+   "signal_compared": 69833,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "down": 0.3523,
+    "up": 0.3509,
+    "masked": 0.2968
+   },
+   "other_head_mismatches": {
+    "trading": 0,
+    "vx8": 0,
+    "vx16": 0,
+    "vx48": 0,
+    "vx96": 0,
+    "vx192": 0
+   },
+   "pass": true
+  },
+  "XRP/USDT": {
+   "rows": 1212,
+   "signal_compared": 964,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "down": 0.2046,
+    "up": 0.3292,
+    "masked": 0.4662
+   },
+   "other_head_mismatches": {
+    "trading": 0,
+    "vx8": 0,
+    "vx16": 0,
+    "vx48": 0,
+    "vx96": 0,
+    "vx192": 0
+   },
+   "pass": true
+  },
+  "ZEC/USDT": {
+   "rows": 33884,
+   "signal_compared": 33636,
+   "signal_mismatches": 0,
+   "signal_shares": {
+    "down": 0.4735,
+    "up": 0.4581,
+    "masked": 0.0684
+   },
+   "other_head_mismatches": {
+    "trading": 0,
+    "vx8": 0,
+    "vx16": 0,
+    "vx48": 0,
+    "vx96": 0,
+    "vx192": 0
+   },
+   "pass": true
+  }
+ },
+ "keys": {
+  "hashes": {
+   "NNMT2_LR_RI_TBA_BT_DIR": "5ee9ab71c607abe6",
+   "NNMT2_LR_RI_TBA_BT": "d758d60b5819892e",
+   "NNMT2_LR_RI_TBA": "23bf4de50a771cc5",
+   "NNMT2_LR_RI": "a71a670e4443c0c5",
+   "NNMT_LR_RI": "eec4f5a67e113af0"
+  },
+  "pass": true
+ },
+ "pass": true
+}

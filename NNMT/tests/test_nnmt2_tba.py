@@ -113,3 +113,69 @@ def test_bt_key_distinct_and_nnmt2_key_unchanged():
 
     assert _key(BT) not in (_key(NNMT2_LR_RI_TBA), _key(NNMT2_LR_RI))
     assert _key(NNMT2_LR_RI) == "a71a670e4443c0c5"      # MT2's trained weights stay found
+
+
+# --- NNMT2_LR_RI_TBA_BT_DIR: direction-only signal head (up / down; timeouts masked out of the loss)
+
+def test_dir_labels_mask_timeouts():
+    from NNMT2_LR_RI_TBA_BT_DIR import NNMT2_LR_RI_TBA_BT_DIR as D
+
+    s = D.__new__(D)
+    rng = np.random.default_rng(0)
+    base = 100 * np.exp(np.cumsum(rng.normal(0, 0.001, 200)))
+    up = np.r_[base[:100], base[99] * np.linspace(1, 1.05, 10), np.full(100, base[99] * 1.05)]
+    dn = np.r_[base[:100], base[99] * np.linspace(1, 0.95, 10), np.full(100, base[99] * 0.95)]
+    flat = np.r_[base[:100], np.full(110, base[99])]
+    assert s.signal_labels(_bars(up))[99] == 1
+    assert s.signal_labels(_bars(dn))[99] == 0
+    assert s.signal_labels(_bars(flat))[150] == -1
+    assert D.HEAD_SPECS["signal"]["classes"] == 2 and D.HEAD_SPECS["signal"]["inputs"][-1] == "trading"
+
+
+def test_dir_matches_the_037_cache_label():
+    from NNMT2_LR_RI_TBA_BT_DIR import NNMT2_LR_RI_TBA_BT_DIR as D
+    from research.indicator_screen import harvest as H
+
+    c = H.read_cache("SOL/USDT", ["open", "high", "low", "close", "label:tbatr_buy"]).iloc[-6000:].reset_index(drop=True)
+    y = D.__new__(D).signal_labels(c)
+    ref = c["label:tbatr_buy"].to_numpy(float)
+    ok = (np.arange(len(c)) >= 100) & (np.arange(len(c)) < len(c) - 48)
+    exp = np.where(np.isnan(ref), -1, np.where(ref > 0.5, 1, 0))
+    assert (y[ok] == exp[ok]).mean() == 1.0
+
+
+def test_dir_masked_rows_carry_no_weight():
+    from _regime_state import _MaskedOneHot
+    from NNMT2_LR_RI_TBA_BT_DIR import NNMT2_LR_RI_TBA_BT_DIR as D
+
+    s = D.__new__(D)
+    y = np.array([1, -1, 0, 1, -1, 1])
+    assert np.allclose(s.get_class_weights(y, 2), s.get_class_weights(np.array([1, 0, 1, 1]), 2))
+    oh = _MaskedOneHot.__new__(_MaskedOneHot).one_hot_encode(y, 2)
+    assert oh[1].sum() == 0 and oh[4].sum() == 0 and oh[0, 1] == 1 and oh[2, 0] == 1
+    s.class_weights = {}
+    w = s.get_training_class_weights({"signal": oh})
+    assert np.allclose(w["signal"], s.get_class_weights(np.array([1, 0, 1, 1]), 2))
+
+
+def test_dir_key_distinct_and_others_unchanged():
+    from NNMT2_LR_RI_TBA_BT import NNMT2_LR_RI_TBA_BT as BT
+    from NNMT2_LR_RI_TBA_BT_DIR import NNMT2_LR_RI_TBA_BT_DIR as D
+
+    assert _key(D) not in (_key(BT), _key(NNMT2_LR_RI_TBA), _key(NNMT2_LR_RI))
+    assert _key(BT) == "d758d60b5819892e" and _key(NNMT2_LR_RI) == "a71a670e4443c0c5"
+
+
+def test_dir_model_builds_two_class_signal():
+    import mlx.core as mx
+
+    from NNMT.NNMTClassifierMLX import _NNMTHeadsLSTMModel
+    from NNMT2_LR_RI_TBA_BT_DIR import NNMT2_LR_RI_TBA_BT_DIR as D
+
+    mx.random.seed(0)
+    m = _NNMTHeadsLSTMModel(12, 32, D.HEAD_SPECS)
+    m.eval()
+    i = m.head_names.index("signal")
+    assert m.heads[i].bottleneck.weight.shape[1] == 32 + 6
+    out = m(mx.array(np.zeros((4, 16, 12), np.float32)))
+    assert out["signal"].shape == (4, 2)

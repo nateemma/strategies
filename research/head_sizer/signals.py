@@ -9,7 +9,7 @@ model keys, never trains). Their test-window rows must equal the committed signa
   user_data/data/head_sizer_<arm>/HGB_fNN.json      meta (fit_last empty: nothing is fitted on labels)
   user_data/data/head_sizer_<arm>/signals_fNN.parquet  the ARO_fNN test table with p_buy replaced
 
-    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.head_sizer.signals --arm prof|flmix|nnmt2|nnmt2a|nnmt2b --fold f00
+    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.head_sizer.signals --arm prof|flmix|nnmt2|nnmt2a|nnmt2b|nnmt2d --fold f00
 """
 from __future__ import annotations
 
@@ -128,6 +128,11 @@ def run(arm: str, fid: str) -> dict:
         d = m2["p_signal_buy"].to_numpy(float) - m2["p_signal_sell"].to_numpy(float)
         tab = m2[["date", "pair"]].assign(p_buy=0.5 * (d + 1.0))
         return _write(arm, fid, tab, aro_ref, info)
+    if arm == "nnmt2d":  # 041 follow-up: the direction-only signal head (plan_mt2d); score = p(up)
+        m2 = two_pass(f"MT2D_{fid}", "NNMT", fold, start)
+        info["mt2d_test_max_diff"] = _check(m2, pd.read_parquet(SIG / f"MT2D_{fid}.parquet"), ["p_signal_up"], "MT2D")
+        tab = m2[["date", "pair"]].assign(p_buy=m2["p_signal_up"].to_numpy(float))
+        return _write(arm, fid, tab, aro_ref, info)
     ah = two_pass(f"MT_LR_RI_AH_{fid}", "NNMT", fold, start)
     info["ah_test_max_diff"] = _check(ah, pd.read_parquet(SIG / f"MT_LR_RI_AH_{fid}.parquet"),
                                       ["p_profit_neutral", "p_flow_neutral"], "MT_LR_RI_AH")
@@ -162,7 +167,7 @@ def _write(arm: str, fid: str, tab: pd.DataFrame, aro_ref: pd.DataFrame, info: d
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", required=True, choices=["prof", "flmix", "nnmt2", "nnmt2a", "nnmt2b"])
+    ap.add_argument("--arm", required=True, choices=["prof", "flmix", "nnmt2", "nnmt2a", "nnmt2b", "nnmt2d"])
     ap.add_argument("--fold", required=True)
     a = ap.parse_args(argv)
     r = run(a.arm, a.fold)
