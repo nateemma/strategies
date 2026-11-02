@@ -84,10 +84,10 @@ OOF combiners over the vx heads (and the signal head) fitted to the ATR triple b
 on the 385 early width-book trades (f01-f07). Best: vx/logit gap 0.063 but sign_folds 4; vxsig/hgb partial 0.182
 but gap 0.038 (ARO reference gap 0.0575).
 
-### MT2A (`NNMT2_LR_RI_TBA`, signal head on the ATR barrier): stopped during f01, never scored
+### MT2A (`NNMT2_LR_RI_TBA`, signal head on the ATR barrier)
 
-f00 only: signal labels 40.4 / 20.6 / 39.0 (sell / hold / buy), val signal MCC 0.154. Superseded by MT2B at the
-user's request.
+f00: signal labels 40.4 / 20.6 / 39.0 (sell / hold / buy), val signal MCC 0.154. First stopped during f01 for MT2B;
+resumed 2026-11-02 at the user's request and scored after cs_nnmt2b's result was known (see the addendum below).
 
 ### MT2B (`NNMT2_LR_RI_TBA_BT`): ATR-barrier signal head + binary trading head (trade = buy or sell) as a signal input
 
@@ -102,5 +102,28 @@ Sizer score = (p_signal_buy - p_signal_sell + 1) / 2 on the width book, cs_aro d
 
 **FAIL** (judge_one fails against both). It sizes no better than an even stake, and does worse than cs_nnmt2
 (53.85, the fixed-% TB signal head). Risk is unchanged against cs_aro (Sharpe 2.44 vs 2.59, maxDD 5.06 vs 4.49,
-both n.s.). Seed 2 not run (gated on PASS / margin-INCONCLUSIVE). The verdict can't be split between the two
-changes (label, trading input), because MT2A was never scored.
+both n.s.). Seed 2 not run (gated on PASS / margin-INCONCLUSIVE). MT2A (below) splits it.
+
+### MT2A scored 2026-11-02 (`research/head_sizer/nnmt2a/`, resume rationale `addendum_resume.json`)
+
+Same sizer readout as MT2B. The late half is blind for this arm; f00/f01 weights were kept from the first run.
+Instrument PASS both halves.
+
+| vs | arm | control | early gain | late gain | paired |
+|---|---:|---:|---:|---:|---|
+| cs_aro | 55.38 | 59.95 | -4.54 | -0.03 | UNCHANGED, p 0.13 (early WORSENED, p 0.008) |
+| w_aro | 55.38 | 51.44 | +0.31 | +3.63 | UNCHANGED, p 0.12 |
+
+**FAIL** (judge_one: FAIL vs cs_aro, PASS vs w_aro). Risk unchanged vs cs_aro (Sharpe 2.56 vs 2.59, maxDD 5.05 vs
+4.49, both n.s.). Seed 2 not run.
+
+Attribution (`compare_tba.json`, descriptive, judge_one with the prereg rule):
+
+| arm | control | arm pp | control pp | early | late | paired |
+|---|---|---:|---:|---:|---:|---|
+| cs_nnmt2b | cs_nnmt2a | 51.70 | 55.38 | -0.53 | -3.15 | UNCHANGED, p 0.11 |
+| cs_nnmt2a | cs_nnmt2 | 55.38 | 53.85 | -0.46 | +1.99 | UNCHANGED, p 0.67 |
+| cs_nnmt2b | cs_nnmt2 | 51.70 | 53.85 | -0.99 | -1.16 | UNCHANGED, p 0.55 |
+
+Reading: the ATR-barrier label is roughly neutral against the fixed-% TB label (late +2.0, early -0.5, n.s.), and
+adding the binary trading input costs about 3.7 pp (mostly late). None of the differences is significant.

@@ -1,0 +1,52 @@
+{
+ "cs_nnmt2b vs cs_nnmt2a": {
+  "verdict": "FAIL",
+  "failed": [
+   "early gain",
+   "late gain"
+  ],
+  "arm_pp": 51.703,
+  "ctl_pp": 55.383,
+  "early_gain_pp": -0.5300000000000011,
+  "late_gain_pp": -3.1499999999999986,
+  "folds_changed": 8,
+  "paired": {
+   "verdict": "UNCHANGED",
+   "delta_pp": -3.6788111860044554,
+   "p": 0.1125
+  }
+ },
+ "cs_nnmt2a vs cs_nnmt2": {
+  "verdict": "FAIL",
+  "failed": [
+   "early gain"
+  ],
+  "arm_pp": 55.383,
+  "ctl_pp": 53.854,
+  "early_gain_pp": -0.46299999999999386,
+  "late_gain_pp": 1.9920000000000009,
+  "folds_changed": 9,
+  "paired": {
+   "verdict": "UNCHANGED",
+   "delta_pp": 1.5289975974263497,
+   "p": 0.6717
+  }
+ },
+ "cs_nnmt2b vs cs_nnmt2": {
+  "verdict": "FAIL",
+  "failed": [
+   "early gain",
+   "late gain"
+  ],
+  "arm_pp": 51.703,
+  "ctl_pp": 53.854,
+  "early_gain_pp": -0.992999999999995,
+  "late_gain_pp": -1.1579999999999977,
+  "folds_changed": 8,
+  "paired": {
+   "verdict": "UNCHANGED",
+   "delta_pp": -2.1498135885781062,
+   "p": 0.5503
+  }
+ }
+}
