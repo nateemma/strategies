@@ -1,9 +1,10 @@
 """041 follow-up: NNMT2_LR_RI_TBA's labels on one fold's training frames (no training). On all 10 config_wf pairs:
 the signal label equals the 037 cache's label:tbatr_buy (2 where 1, 0 where 0, 1 where NaN) on every shared bar past
-the ATR warm-up with a full horizon; every other head equals NNMT2_LR_RI's labels row for row; model key distinct.
-Writes research/nnmt2/instrument_tba_<fold>.json.
+the ATR warm-up with a full horizon; every other head equals NNMT2_LR_RI's labels row for row (--cls
+NNMT2_LR_RI_TBA_BT: the trading head equals NNMT2_LR_RI's trading label != hold); model key distinct.
+Writes research/nnmt2/instrument_<tba|tba_bt>_<fold>.json.
 
-    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.nnmt2.instrument_tba --fold f00
+    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.nnmt2.instrument_tba --fold f00 [--cls NNMT2_LR_RI_TBA_BT]
 """
 from __future__ import annotations
 
@@ -24,10 +25,12 @@ def main(argv=None) -> int:
     from Framework import ModelKey as MK
     from NNMT2_LR_RI import NNMT2_LR_RI
     from NNMT2_LR_RI_TBA import NNMT2_LR_RI_TBA
+    from NNMT2_LR_RI_TBA_BT import NNMT2_LR_RI_TBA_BT
     from research.indicator_screen import harvest as H
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--fold", default="f00")
+    ap.add_argument("--cls", default="NNMT2_LR_RI_TBA", choices=["NNMT2_LR_RI_TBA", "NNMT2_LR_RI_TBA_BT"])
     a = ap.parse_args(argv)
     plan = json.loads((STRAT / "evaluation" / "folds" / "plan_mt_lr_ri.json").read_text())
     fold = next(f for f in plan["folds"] if f["fold_id"] == a.fold)
@@ -37,12 +40,14 @@ def main(argv=None) -> int:
     res, ok = {"fold": a.fold, "per_pair": {}}, True
     for p, df in frames.items():
         out = {}
-        for cls in (NNMT2_LR_RI, NNMT2_LR_RI_TBA):
+        for cls in (NNMT2_LR_RI, {"NNMT2_LR_RI_TBA": NNMT2_LR_RI_TBA, "NNMT2_LR_RI_TBA_BT": NNMT2_LR_RI_TBA_BT}[a.cls]):
             s = cls.__new__(cls)
             s.__dict__.update(strat.__dict__)
             s.dbg_curr_df = df.copy()
             out[cls.__name__] = s.get_training_labels(df.copy())
-        new, old = out["NNMT2_LR_RI_TBA"], out["NNMT2_LR_RI"]
+        new, old = out[a.cls], dict(out["NNMT2_LR_RI"])
+        if a.cls.endswith("_BT"):
+            old["trading"] = (np.asarray(old["trading"]) != 1).astype(int)
         n = len(new["signal"])
         frame = df.iloc[len(df) - n:].reset_index(drop=True)
         dates = pd.to_datetime(frame["date"], utc=True)
@@ -64,16 +69,16 @@ def main(argv=None) -> int:
     cfg = load_config(STRAT / "config" / "config_wf.json")
     strict = os.environ.pop("FT_MODEL_EVAL_STRICT", None)  # no weights yet
     hashes = {}
-    for nm in ("NNMT2_LR_RI_TBA", "NNMT2_LR_RI", "NNMT_LR_RI"):
+    for nm in ("NNMT2_LR_RI_TBA_BT", "NNMT2_LR_RI_TBA", "NNMT2_LR_RI", "NNMT_LR_RI"):
         k0 = load_strategy_class(nm)
         k = type(f"{nm}_k", (k0,), {"MODEL_TRAIN_TIMERANGE": "20210101-20230101", "MODEL_SEED": 1,
                                     "__module__": k0.__module__})
         hashes[nm] = MK.locate_for(k, cfg, k.__name__).hash
     if strict is not None:
         os.environ["FT_MODEL_EVAL_STRICT"] = strict
-    res["keys"] = {"hashes": hashes, "pass": list(hashes.values()).count(hashes["NNMT2_LR_RI_TBA"]) == 1}
+    res["keys"] = {"hashes": hashes, "pass": len(set(hashes.values())) == len(hashes)}
     res["pass"] = bool(ok and res["keys"]["pass"])
-    (HERE / f"instrument_tba_{a.fold}.json").write_text(json.dumps(res, indent=1, default=str))
+    (HERE / f"instrument_{'tba_bt' if a.cls.endswith('_BT') else 'tba'}_{a.fold}.json").write_text(json.dumps(res, indent=1, default=str))
     print(json.dumps({"pass": res["pass"], "keys": res["keys"]}))
     return 0 if res["pass"] else 1
 

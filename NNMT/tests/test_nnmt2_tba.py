@@ -62,3 +62,54 @@ def test_key_distinct_and_parent_key_kept():
     assert _key(NNMT2_LR_RI_TBA) != _key(NNMT2_LR_RI)
     attrs = getattr(NNMT2_LR_RI_TBA, "MODEL_KEY_ATTRIBUTES")
     assert "SIGNAL_TBATR" in attrs
+
+
+# --- NNMT2_LR_RI_TBA_BT: binary trading head (trade = buy or sell) fed into the signal head
+
+def test_bt_trading_label_and_specs():
+    from NNMT2_LR_RI_TBA_BT import NNMT2_LR_RI_TBA_BT as BT
+
+    s = BT.__new__(BT)
+    assert s.trading_labels(np.array([0, 1, 2, 1, 0])).tolist() == [1, 0, 1, 0, 1]
+    assert BT.HEAD_SPECS["trading"]["classes"] == 2 and BT.HEAD_SPECS["signal"]["inputs"][-1] == "trading"
+    assert NNMT2_LR_RI.HEAD_SPECS["trading"]["classes"] == 3                     # parent untouched
+    assert "trading" not in NNMT2_LR_RI.HEAD_SPECS["signal"]["inputs"]
+
+
+def test_bt_signal_loss_does_not_reach_the_trading_head():
+    import mlx.core as mx
+    import mlx.nn as nn
+    from mlx.utils import tree_flatten
+
+    from NNMT.NNMTClassifierMLX import _NNMTHeadsLSTMModel
+    from NNMT2_LR_RI_TBA_BT import NNMT2_LR_RI_TBA_BT as BT
+
+    mx.random.seed(0)
+    m = _NNMTHeadsLSTMModel(12, 32, BT.HEAD_SPECS)
+    m.eval()
+    i = m.head_names.index("signal")
+    assert m.heads[i].bottleneck.weight.shape[1] == 32 + 6
+    x = mx.array(np.random.default_rng(1).normal(size=(64, 16, 12)).astype(np.float32))
+    y = mx.array(np.eye(3, dtype=np.float32)[np.arange(64) % 3])
+    g = nn.value_and_grad(m, lambda mm: -mx.mean(mx.sum(y * mx.log(mm(x)["signal"] + 1e-7), axis=-1)))(m)[1]
+    norms = {}
+    for k, v in tree_flatten(g):
+        h = m.head_names[int(k.split(".")[1])]
+        norms[h] = norms.get(h, 0.0) + float(mx.sum(v * v).item())
+    assert norms["signal"] > 0 and all(v == 0.0 for h, v in norms.items() if h != "signal")
+
+
+def test_bt_entries_from_p_trade():
+    from NNMT2_LR_RI_TBA_BT import NNMT2_LR_RI_TBA_BT as BT
+
+    s = BT.__new__(BT)
+    s.print_probability_stats = lambda *a, **k: None
+    p = np.array([[0.9, 0.1], [0.2, 0.8], [0.5, 0.5]])
+    assert s._trading_actions(p, 0.5).tolist() == [1, 2, 2]
+
+
+def test_bt_key_distinct_and_nnmt2_key_unchanged():
+    from NNMT2_LR_RI_TBA_BT import NNMT2_LR_RI_TBA_BT as BT
+
+    assert _key(BT) not in (_key(NNMT2_LR_RI_TBA), _key(NNMT2_LR_RI))
+    assert _key(NNMT2_LR_RI) == "a71a670e4443c0c5"      # MT2's trained weights stay found

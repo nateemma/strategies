@@ -92,7 +92,7 @@ class NNMT2Strategy(NNMTStrategy):
         labels = {}
         for head, spec in self.HEAD_SPECS.items():
             if head == "trading":
-                y = np.asarray(parent["trading"], dtype=int)
+                y = self.trading_labels(np.asarray(parent["trading"], dtype=int))
             elif head == "signal":
                 y = self.signal_labels(frame.reset_index(drop=True))
             else:
@@ -104,6 +104,11 @@ class NNMT2Strategy(NNMTStrategy):
             if head != "trading":
                 self.dbg_curr_df.loc[off:, f"%train_{head}"] = labels[head]
         return labels
+
+    def trading_labels(self, y: np.ndarray) -> np.ndarray:
+        """The trading head's label from NNMT's gbb_path classes (sell / hold / buy). Identity here; a variant
+        that redefines it must key it (MODEL_KEY_METHODS)."""
+        return y
 
     def get_class_weights(self, category_array, n_classes: int = 3):
         """NNMTStrategy's balanced weights over the classes PRESENT, indexed over n_classes (identical to the
@@ -158,16 +163,18 @@ class NNMT2Strategy(NNMTStrategy):
         preds = classifier.predict(tensor)
         probs = {h: np.nan_to_num(np.asarray(preds[h]), nan=0.0, posinf=0.0, neginf=0.0) for h in self.HEAD_SPECS}
         self._head_probs = probs
-        trading = probs["trading"]
-        threshold = self.prediction_threshold.value
-        out = {"trading": self.argmax_with_threshold(trading, threshold=threshold, default_class=TradingAction.HOLD)}
+        out = {"trading": self._trading_actions(probs["trading"], self.prediction_threshold.value)}
         m = len(out["trading"])
         for task, cls in neutral.items():
             out[task] = np.full(m, cls, dtype=int)
-        self.print_probability_stats("Trading", "Buy", trading[:, TradingAction.BUY], threshold)
         if n < m:
             log.warning(f"NNMT2: {m} predictions for {n} rows")
         return out
+
+    def _trading_actions(self, trading: np.ndarray, threshold: float) -> np.ndarray:
+        """NNMT2's own entries from the trading head's probabilities (sell / hold / buy)."""
+        self.print_probability_stats("Trading", "Buy", trading[:, TradingAction.BUY], threshold)
+        return self.argmax_with_threshold(trading, threshold=threshold, default_class=TradingAction.HOLD)
 
     def process_predictions(self, dataframe: DataFrame, predictions):
         if self.apply_task_filters.value:
