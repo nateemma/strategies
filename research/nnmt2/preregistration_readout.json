@@ -1,0 +1,22 @@
+{
+ "title": "041 follow-up (user request 2026-11-02): would a direction-only or a two-stage signal readout rank width-book trades better than MT2B's p_buy - p_sell? Tested without training.",
+ "date": "2026-11-02",
+ "label": "PROVISIONAL screen, no training. Committed before any readout below is computed on the trades. Screens only ELIMINATE; a pass earns a spec for a trained variant (direction-only or two-stage signal head), nothing more. NOT blind: cs_nnmt2b's early and late P&L is known (FAIL); the early width-book trades were read by every earlier screen. Late half unread here.",
+ "nesting": "For a 3-class barrier head, p_move = p_buy + p_sell and p(up | move) = p_buy / p_move, so the two-stage product p_move x (2 p(up|move) - 1) equals p_buy - p_sell: MT2B's current readout already IS the two-stage readout with the head's own move estimate. The untrained proxies therefore are: drop the move factor (direction-only), or swap in another head's move estimate (vx48 / vx192). A trained dedicated head can differ from these proxies (own capacity, loss not shared with hold); this screen cannot measure that part.",
+ "model_tables": "MT2B_fNN (research/nnnc_framework/signals; test windows; NNMT2_LR_RI_TBA_BT seed 1)",
+ "candidates": {
+  "diff": "p_signal_buy - p_signal_sell (cs_nnmt2b's score; also a reference)",
+  "cond": "direction-only proxy: p_signal_buy / (p_signal_buy + p_signal_sell)",
+  "vx48x": "two-stage with vx48: p_vx48_move x (2 cond - 1)",
+  "vx192x": "two-stage with vx192: p_vx192_move x (2 cond - 1)",
+  "dir/logit": "learned direction-only proxy: OOF combiner (research.nnmt.stack_screen.oof_scores, 48-bar purge, f00 unscored) on MT2B's p_vx*_move, p_signal_sell/hold/buy, p_trading_trade, target label:tbatr_buy with timeouts dropped from fitting",
+  "dir/hgb": "as dir/logit with the hgb learner"
+ },
+ "population": "the early width-book trades f01-f07 (research.new_inputs.trades; refuses unless the 412-trade count and the 0.1004 control-at-share gap reproduce; f00 dropped so every candidate is scored on the same 385 trades)",
+ "references": {"aro": "p_ctl", "diff": "the current readout"},
+ "rule": {
+  "metrics": "research.nnpredict.screen.score (gap_share50, partial Spearman given bb_width, sign_folds); beyond_vol (research.nnmt.notneutral_screen) and rho with atr_pct_roll reported, descriptive",
+  "pass": "gap_share50 >= 0.05 AND partial > 0 AND sign_folds >= 5 (of 7) AND gap_share50 above BOTH references (aro and diff) on the same trades"
+ },
+ "multiplicity": "5 candidates (diff is a reference); a single pass is reported as such, not as a finding."
+}
