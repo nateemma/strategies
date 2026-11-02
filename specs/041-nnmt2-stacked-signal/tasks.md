@@ -125,9 +125,9 @@ equality and model-key distinctness.
 
 ## Phase 7: Polish
 
-- [ ] T024 Write `research/nnmt2/report.md`: instrument, verdict, diagnostics, gated runs and labels (PROVISIONAL / descriptive), citing the vx study's stage-2 result (`research/vx_heads/stage2.json`) per the spec's edge case. Update `NNMT/README.md` (NNMT2 section) and `AGENT_GUIDE.md` (where to find NNMT2)
-- [ ] T025 Save the outcome to project memory (a new `project_041_nnmt2.md`, plus a pointer in `index_models.md`), with the verdict and the open follow-ups
-- [ ] T026 Final checks: the NNMT suite passes; both bots are alive (pid 2661, the live NNNC pid); `git status` shows only intended files. Commit
+- [X] T024 Write `research/nnmt2/report.md`: instrument, verdict, diagnostics, gated runs and labels (PROVISIONAL / descriptive), citing the vx study's stage-2 result (`research/vx_heads/stage2.json`) per the spec's edge case. Update `NNMT/README.md` (NNMT2 section) and `AGENT_GUIDE.md` (where to find NNMT2)
+- [X] T025 Save the outcome to project memory (a new `project_041_nnmt2.md`, plus a pointer in `index_models.md`), with the verdict and the open follow-ups
+- [X] T026 Final checks: the NNMT suite passes; both bots are alive (pid 2661, the live NNNC pid); `git status` shows only intended files. Commit
 
 ## Dependencies & execution order
 

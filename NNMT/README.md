@@ -38,6 +38,17 @@ Full results: `research/nnmt/report.md`.
   exposure scaler on `cs_aro` (`tr_scale`) passes both seeds; a standalone long (`tr_long`) is positive
   both seeds. Gate and exit uses fail.
 
+## NNMT2 (feature 041, 2026-11-01; PROVISIONAL)
+
+Full results: `research/nnmt2/report.md`. `NNMT2Strategy.py` / `NNMT2_LR_RI.py`: one LSTM per head (no
+shared trunk, `ClassifierTypeMLX.LSTM_HEADS`), heads declared in `HEAD_SPECS` — trading (gbb_path, 3-class),
+five binary vol-expansion heads vx8–vx192 (`_vx_labels.py`), and a `signal` head (034 triple barrier) fed by
+the vx probabilities under stop-gradient. Monitor `val_signal_mcc`.
+
+- vx heads learn (AUC 0.66–0.76 vs persistence ~0.5); the signal head's MCC (0.19 on f00) equals a
+  single-task model on the same label (the label's ceiling).
+- As a width-book sizer (`cs_nnmt2`): **FAIL** vs `cs_aro` (−4.1 / −2.0 pp), PASS vs `w_aro`. Nothing adopted.
+
 ## Main files
 
 | File | What it does |

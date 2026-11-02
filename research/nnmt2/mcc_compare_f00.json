@@ -1,0 +1,44 @@
+{
+ "fold": "f00",
+ "rows": 54819,
+ "label_shares": {
+  "sell": 0.3727,
+  "hold": 0.3471,
+  "buy": 0.2802
+ },
+ "label": "DESCRIPTIVE: fit metrics decide nothing",
+ "models": {
+  "nnmt2_signal": {
+   "class": "MT2_f00",
+   "rows": 54819,
+   "mcc": 0.1923,
+   "recall": {
+    "sell": 0.2433,
+    "hold": 0.8631,
+    "buy": 0.2099
+   },
+   "pred_shares": {
+    "sell": 0.1608,
+    "hold": 0.6918,
+    "buy": 0.1474
+   },
+   "buy_auc": 0.5937
+  },
+  "ls_tb": {
+   "class": "NNNC_LS_TB_ES_f00",
+   "rows": 54819,
+   "mcc": 0.1835,
+   "recall": {
+    "sell": 0.2267,
+    "hold": 0.769,
+    "buy": 0.336
+   },
+   "pred_shares": {
+    "sell": 0.1508,
+    "hold": 0.5878,
+    "buy": 0.2614
+   },
+   "buy_auc": 0.5943
+  }
+ }
+}
