@@ -1,0 +1,92 @@
+{
+ "label": "PROVISIONAL screen, no training. Committed before any combiner is fitted or scored. Screens only ELIMINATE; a pass earns a spec for an NNMT2 variant whose signal head is trained on tbatr, nothing more. Early half only (f01-f07 scored); the late half stays blind.",
+ "target": "label:tbatr_buy",
+ "fit_rows_target_share": 0.4956,
+ "references": {
+  "aro": {
+   "trades": 385,
+   "covered": 385,
+   "coverage": 1.0,
+   "gap_share50": 0.05749,
+   "partial": 0.12983424484450526,
+   "sign_folds": 6,
+   "rho_pctl": 1.0,
+   "partial_vol": 0.07332977930088524,
+   "sign_folds_vol": 6,
+   "rho_atr": 0.32734169975102617,
+   "rho_aro": 1.0
+  },
+  "signal_head": {
+   "trades": 385,
+   "covered": 385,
+   "coverage": 1.0,
+   "gap_share50": 0.00638,
+   "partial": 0.00636132611662086,
+   "sign_folds": 4,
+   "rho_pctl": 0.12022050164861045,
+   "partial_vol": 0.07353051236591605,
+   "sign_folds_vol": 5,
+   "rho_atr": -0.32793175089159543,
+   "rho_aro": 0.12022050164861045
+  }
+ },
+ "candidates": {
+  "vx/logit": {
+   "trades": 385,
+   "covered": 385,
+   "coverage": 1.0,
+   "gap_share50": 0.06271,
+   "partial": 0.08390162896270749,
+   "sign_folds": 4,
+   "rho_pctl": 0.0022510682322858487,
+   "partial_vol": 0.11780898756690777,
+   "sign_folds_vol": 3,
+   "rho_atr": -0.17230061065877128,
+   "rho_aro": 0.0022510682322858487,
+   "pass": false
+  },
+  "vx/hgb": {
+   "trades": 385,
+   "covered": 385,
+   "coverage": 1.0,
+   "gap_share50": -0.00445,
+   "partial": 0.08853953336263992,
+   "sign_folds": 5,
+   "rho_pctl": 0.08808662037007121,
+   "partial_vol": 0.05548328315972532,
+   "sign_folds_vol": 3,
+   "rho_atr": 0.1925189535312645,
+   "rho_aro": 0.08808662037007121,
+   "pass": false
+  },
+  "vxsig/logit": {
+   "trades": 385,
+   "covered": 385,
+   "coverage": 1.0,
+   "gap_share50": -0.01024,
+   "partial": -0.07598312845051071,
+   "sign_folds": 3,
+   "rho_pctl": -0.25933147163717113,
+   "partial_vol": 0.049074383783557635,
+   "sign_folds_vol": 4,
+   "rho_atr": -0.5770756930892941,
+   "rho_aro": -0.25933147163717113,
+   "pass": false
+  },
+  "vxsig/hgb": {
+   "trades": 385,
+   "covered": 385,
+   "coverage": 1.0,
+   "gap_share50": 0.03813,
+   "partial": 0.1818709217885579,
+   "sign_folds": 5,
+   "rho_pctl": 0.2545018664943569,
+   "partial_vol": 0.1506514451129401,
+   "sign_folds_vol": 6,
+   "rho_atr": 0.19894407958835494,
+   "rho_aro": 0.2545018664943569,
+   "pass": false
+  }
+ },
+ "verdict": "no candidate passes"
+}
