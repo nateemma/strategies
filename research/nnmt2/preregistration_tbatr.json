@@ -1,0 +1,22 @@
+{
+ "title": "041 follow-up (user request 2026-11-01): does NNMT2's stacked information rank width-book trades when the signal target is the ATR triple barrier (label:tbatr_buy) instead of 034's fixed-% barrier?",
+ "date": "2026-11-01",
+ "label": "PROVISIONAL screen, no training. Committed before any combiner is fitted or scored. Screens only ELIMINATE; a pass earns a spec for an NNMT2 variant whose signal head is trained on tbatr, nothing more. Early half only (f01-f07 scored); the late half stays blind.",
+ "prior_art": "tbatr already FAILED as ARO's trained-in label (research/tb_model: S1, direction readout cs_tba_d 48.06, direction-only cs_tbd) and as the target of the 040 combiner over MT_LR_RI_AH heads (research/nnmt/screens_stack.json: tbatr/logit gap -0.015, tbatr/hgb 0.017). Untested: NNMT2's vx heads and signal head as the combiner's inputs.",
+ "model_tables": "MT2_fNN (research/nnnc_framework/signals; test windows; NNMT2_LR_RI seed 1)",
+ "target": "label:tbatr_buy (037 cache; symmetric +-4 x ATR barriers, 1 = upper barrier first; timeouts NaN, dropped from fitting)",
+ "feature_sets": {
+  "vx": ["p_vx8_move", "p_vx16_move", "p_vx48_move", "p_vx96_move", "p_vx192_move"],
+  "vxsig": ["p_vx8_move", "p_vx16_move", "p_vx48_move", "p_vx96_move", "p_vx192_move", "p_signal_sell", "p_signal_hold", "p_signal_buy"]
+ },
+ "learners": "logit and hgb exactly as research/nnmt/preregistration_stack.json",
+ "out_of_fold": "as research/nnmt/preregistration_stack.json (research.nnmt.stack_screen.oof_scores: expanding window over folds' test windows, 48-bar purge; f00 unscored)",
+ "population": "the 412 early width-book trades (research.new_inputs.trades; refuses unless the count and the 0.1004 control-at-share gap reproduce); score = P(tbatr_buy = 1) at each trade's signal bar",
+ "candidates": ["vx/logit", "vx/hgb", "vxsig/logit", "vxsig/hgb"],
+ "references": {"aro": "p_ctl, f01-f07 (diagnostics.json: gap 0.0575)", "signal_head": "p_signal_buy, f01-f07 (diagnostics.json: gap 0.0064)"},
+ "rule": {
+  "metrics": "research.nnpredict.screen.score (gap_share50, partial Spearman given bb_width, sign_folds); beyond_vol (research.nnmt.notneutral_screen) reported, descriptive",
+  "pass": "gap_share50 >= 0.05 AND partial > 0 AND sign_folds >= 5 (of 7) AND gap_share50 above BOTH references on the same f01-f07 trades"
+ },
+ "multiplicity": "4 candidates; a single pass is reported as such, not as a finding."
+}
