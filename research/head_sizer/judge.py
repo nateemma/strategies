@@ -53,7 +53,7 @@ def main(argv=None) -> int:
     from research.nnnc_switches.judge import judge_one
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", required=True, choices=["prof", "flmix", "nnmt2"])
+    ap.add_argument("--arm", required=True, choices=["prof", "flmix", "nnmt2", "nnmt2a"])
     a = ap.parse_args(argv)
     d = HERE / a.arm
     prereg = d / "preregistration.json"
