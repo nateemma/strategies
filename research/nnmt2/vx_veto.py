@@ -113,9 +113,11 @@ def build() -> int:
 
 def pick(arm: str, fid: str) -> int:
     import run_folds as rf
+    from research.head_sizer import signals as HSS
     from research.width_relative import pick as WP
 
     os.environ["FT_VETO_OFF"] = "1"
+    HSS._no_transition()  # tr_scale needs a DataProvider offline; it re-tags / re-stakes, never changes the entry mask
     plan = _plan(arm)
     f = next(x for x in plan["folds"] if x["fold_id"] == fid)
     rf.generate_fold(f, plan["base_strategy"], plan["family"], None, threshold=(plan.get("thresholds") or {}).get(fid), seed=1)

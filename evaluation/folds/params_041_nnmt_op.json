@@ -1,0 +1,6 @@
+{
+    "strategy_name": "NNMT2_LR_RI_TBE",
+    "params": {
+        "buy": {}
+    }
+}

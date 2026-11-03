@@ -26,6 +26,8 @@ from pandas import DataFrame
 sys.path.append(str(Path(__file__).parent))
 sys.path.append(str(Path(__file__).parent.parent))
 
+from freqtrade.strategy import DecimalParameter
+
 from Framework.BaseStrategy import TradingAction
 from Framework.TrainingSignals import labels_triple_barrier, labels_triple_barrier_sell
 from NNMT2_LR_RI_TBA_BT_DIR import NNMT2_LR_RI_TBA_BT_DIR
@@ -40,6 +42,8 @@ class NNMT2_LR_RI_TBE(NNMT2_LR_RI_TBA_BT_DIR):
     HEAD_CLASSES = {**NNMT2_LR_RI_TBA_BT_DIR.HEAD_CLASSES, "hit": ("nohit", "hit")}
     _CLASSIFIER_TASK_WEIGHTS = {**NNMT2_LR_RI_TBA_BT_DIR._CLASSIFIER_TASK_WEIGHTS, "hit": 1.0}
     MODEL_KEY_METHODS = ("hit_labels", "get_training_labels")
+    # the per-fold pick is 4 dp (research/nnmt2/pick_mt2t.py); the base parameter's decimals=2 would round it
+    prediction_threshold = DecimalParameter(0.2, 0.9, default=0.5, decimals=4, space="buy", load=True, optimize=False)
 
     def hit_labels(self, dataframe: DataFrame) -> np.ndarray:
         """1 where either barrier is reached within the horizon (the signal label's up | down), else 0."""
