@@ -1,87 +1,295 @@
-# NNMT — Neural Network Multi-Task Classification Strategies
+# NNMT — multi-task neural-network strategies
 
-Multi-task classifiers — instead of predicting only the trading action,
-the model predicts six related labels at once: trading, regime, risk,
-momentum, flow, profit.  Forcing the network to balance across multiple
-heads acts as a regulariser and produces a model that's less prone to
-overfitting any single task.
+NNMT is the strategy family whose model predicts several things at once instead of just "buy / hold / sell".
+It began as a way to get a more general, less over-fitted model. It has since become the test bed for two
+questions:
 
-Inherits from `BaseNNStrategy` (`Framework/BaseNNStrategy.py`) via `NNMTStrategy`
-(`NNMT/NNMTStrategy.py`): `NNMTStrategy` → `BaseNNStrategy`. The former `BaseNNMTStrategy` was
-merged into `NNMTStrategy` (2026-06-12), which now holds the multi-task scaffolding (target
-calculators, pipeline overrides, task filtering, multi-task class attributes) as well as the
-strategy-specific parts (plot config, classifier choice, diagnostics, profit-scaling helpers).
+1. can the model's extra heads make NNNC's trades better (the **sizer** work), and
+2. can NNMT be a good strategy **on its own**, with entries from triple-barrier labels instead of NNNC's gbb label
+   (the **NNMT2** work, in progress)?
 
-## Status (feature 040, 2026-10-24; PROVISIONAL)
+This page is the human guide: what was tried, in what order, what it found, and a key to the classes. The
+detailed numbers live in `research/nnmt/report.md` (feature 040) and `research/nnmt2/report.md` (feature 041).
+Everything below is **PROVISIONAL**: one market era (2023-26), mostly one training seed, and nothing in this
+family has been adopted for live trading.
 
-Full results: `research/nnmt/report.md`.
+---
 
-- **Framework parity.** `NNMTStrategy` carries `EntryFrameworkMixin` (`ENTRY_MODE = "model"`,
-  `MODEL_ENTRY_FAMILY = None`, `HELD_PAIR_ADD = None`); trade-identical to the pre-port NNMT on 15/15
-  folds. Every NNNC switch is declarable but off.
-- **As it stands NNMT is guard-decided:** model-decided share 0.001 (21.00 pp over the 15 folds vs
-  `cs_aro` 59.95). At the operating point (guards open) the model decides (share 0.84) but the late half
-  loses (−18 pp).
-- **Model variants:** `NNMT_LR_RI` (plain LSTM on raw8 + the 24 indicators, `_nnmt_inputs.py`, at ARO's
-  operating point) is the selected base, confirmed at seed 2 but only "no worse, slightly better" than the
-  old network (now `NNMT_MLX_Conv`) at the operating point. Raw-only inputs lose ~20 pp early.
-- **`NNMT_MLX` IS `NNMT_LR_RI` since 2026-10-26** (user decision; same model key, shared weights; also much
-  faster to train). The pre-2026-10-26 network (Conv preamble + LSTM, LSTM head per task, NNMT guards) is
-  `NNMT_MLX_Conv`; every class and record that used it now inherits it from there (keys unchanged).
-- **Defaults adopted 2026-10-24 (on `NNMTStrategy`):** 24 h stop-loss grace (`mt_lr_ri_g24`, PASS both
-  seeds, 40.9 / 42.2) and the `tr_scale` exposure scaler (PASS both seeds); 040 records pin the old
-  values (`_pre_g24.py`). Held-pair add, gbb gate (near-inert here), C2 take-profit FAIL.
-- **Auxiliary heads: don't use.** Each beats its persistence baseline, none ranks width-book trades; a
-  trading-head-only twin shows no evidence multi-task training helps. The `p_buy` sizer on `w_aro`'s book
-  passes at seed 1 and fails at seed 2.
-- **Regime transition:** a stand-in model (not an NNMT head; the NNMT head does not match it) used as an
-  exposure scaler on `cs_aro` (`tr_scale`) passes both seeds; a standalone long (`tr_long`) is positive
-  both seeds. Gate and exit uses fail.
+## At a glance (2026-11-03)
 
-## NNMT2 (feature 041, 2026-11-01; PROVISIONAL)
-
-Full results: `research/nnmt2/report.md`. `NNMT2Strategy.py` / `NNMT2_LR_RI.py`: one LSTM per head (no
-shared trunk, `ClassifierTypeMLX.LSTM_HEADS`), heads declared in `HEAD_SPECS` — trading (gbb_path, 3-class),
-five binary vol-expansion heads vx8–vx192 (`_vx_labels.py`), and a `signal` head (034 triple barrier) fed by
-the vx probabilities under stop-gradient. Monitor `val_signal_mcc`.
-
-- vx heads learn (AUC 0.66–0.76 vs persistence ~0.5); the signal head's MCC (0.19 on f00) equals a
-  single-task model on the same label (the label's ceiling).
-- As a width-book sizer (`cs_nnmt2`): **FAIL** vs `cs_aro` (−4.1 / −2.0 pp), PASS vs `w_aro`. Nothing adopted.
-
-## Main files
-
-| File | What it does |
+| Question | Current answer |
 |---|---|
-| `NNMTStrategy.py` | Family base class.  Builds the multi-task label dict (`{"trading": …, "regime": …, …}`) and wires the multi-task classifier into the standard NN pipeline.  Tabular multi-task GAN augmentation (e.g. `MT_CTAB_GAN`) flows through `BaseNNStrategy.enhance_training_data` — set `gan_type = GANType.MT_CTAB_GAN` on the subclass and the dispatcher routes through `GANs.balance.balance_multi_task` automatically. |
-| `NNMTClassifier.py` | TF/Keras multi-task classifier factory.  `ClassifierType` enum + `create_classifier()`; 14 architecture variants split into "Normal" (LSTM, Transformer, CNN, GRU, Wavenet, Wavenet_Fast, Attention) which override the shared backbone, and "Multi_*" variants which override every per-task head. |
-| `NNMTClassifierMLX.py` | Apple-MLX multi-task classifier factory.  `ClassifierTypeMLX` enum + `create_classifier_mlx()`.  Mirrors the TF version's 14 architectures, but every Multi_\* variant uses the same head architecture for all six tasks (no per-task branching). |
-| `NNMT_CGP.py`, `NNMT_CGP_Attention.py` | Concrete strategies using CTAB-GAN+ multi-task augmentation. |
-| `NNMT_WGAN.py`, `NNMT_WGAN_MLX.py` | Concrete strategies using multi-task WGAN-GP augmentation. |
+| Default NNMT model | `NNMT_MLX` = `NNMT_LR_RI`: one shared LSTM on 24 indicators + 8 raw price inputs, a small head per task |
+| Does multi-task training help? | No evidence. A trading-head-only twin does as well |
+| Do the auxiliary heads (regime, risk, …) help trading? | They learn their own targets, but none ranks trades usefully. Don't use them |
+| Best NNMT standalone so far | `mt2b`: NNMT2 with a **binary** gbb trade / no-trade head, 52.3 pp over 15 folds (unjudged sum) |
+| Best NNMT sizer for NNNC's trades | `cs_nnmt2d` 57.6 pp, still below NNNC's own sizer `cs_aro` 59.9 (not a significant gap) |
+| Running now | **MT2T**: entries from two binary triple-barrier heads (`NNMT2_LR_RI_TBE`), judged against `mt2b` |
 
-## Multi-task label format
+---
 
-The trainer expects labels as a dict, not a single one-hot array:
+## Vocabulary you need first
+
+Most of this work is judged on the same walk-forward harness and against the same few yardsticks.
+
+**Walk-forward folds.** 15 folds, `f00`–`f14`. Each trains on everything from 2021-01 up to the fold's start and
+tests on the next 90 days (2023-01 → 2026-09). "Early" = f00–f07, "late" = f08–f14. Results are summed wallet
+profit % over the 15 test windows ("pp"). An edge has to show in **both** halves.
+
+**Standalone run.** The strategy's own model decides entries. Tags like `mt`, `mt_lr_ri_g24`, `mt2b` are
+standalone NNMT runs (records in `regime/arms/<tag>_fNN_FNN.json`).
+
+**Operating point.** Which gates sit in front of the model. NNMT originally had a chain of entry guards (rvol,
+ATR, ADX, band width, …). They turned out to decide almost every entry, so the model barely mattered (the
+model-decided share of entries was 0.001). Since feature 040, NNMT models run at ARO's operating point
+(`_nnmt_operating_point.py`): guards opened, model threshold 0.80. **The model decides the entries.**
+
+### Books
+
+A **book** is just the set of trades a rule produces. It is *not* an order book: no order-book data is used.
+
+- **gbb trigger.** NNNC's entry rule: a Bollinger-band reversion setup, which is also the source of NNNC's
+  `gbb_path` training label.
+- **Width book (`w_aro`).** In 2026-10 we found that, among gbb-eligible bars, NNNC's model mostly sorts by
+  Bollinger-band **width**. A model-free book (gbb rule + "band width above a cut") matched all four NNNC model
+  books. So the width book became the baseline every model has to beat. `w_aro` takes its cut from the ARO
+  model's entry count. It has 930 trades and makes **51.44 pp**.
+- **`w_free`** is the model-free version (cut from a trailing 90-day width quantile), **57.37 pp**. It became the
+  width yardstick for new NNNC work on 2026-10-25. The NNMT sizer studies kept `w_aro` so they stayed
+  comparable with each other.
+
+### Sizers
+
+A **sizer** keeps a book's trades exactly as they are and changes only **how much is staked** on each one. That
+way, a score is judged on whether it ranks trades well, without also changing which trades happen.
+
+The design used everywhere here, named after `cs_aro` ("control sizer, ARO"):
+
+- entries = the width book (`w_aro`), unchanged;
+- on each entry, read a score. If it is at or above the fold's threshold, stake **1.333×**, otherwise **0.667×**;
+- the threshold is set on each fold's **validation tail** (the end of its training window, never test data) so
+  that half the entries "agree". With a 50/50 split the two stakes average 1×, so capital use matches the width book.
+
+| Sizer | Score | 15-fold pp | Note |
+|---|---|---:|---|
+| `w_aro` | none (all 1×) | 51.44 | the unsized book |
+| **`cs_aro`** | NNNC's ARO model p(buy) | **59.95** | the bar every NNMT sizer was pre-registered against |
+| `cs_aro_tr`, `cs_free`, `cs_free_tr` | ARO, + regime-transition scaler / on `w_free`'s book | 65.4 / 67.2 / 76.1 | later NNNC references (not used as NNMT bars) |
+| `NNMT_LR_RI_CS` | NNMT trading head p(buy) | 59.3 / 54.4 | seed 1 passed, seed 2 failed |
+| `cs_nnmt2` | NNMT2 signal head, fixed-% triple barrier | 53.85 | FAIL vs `cs_aro` |
+| `cs_nnmt2a` | NNMT2 signal head, ATR barrier, 3-class | 55.38 | FAIL vs `cs_aro`, PASS vs `w_aro` |
+| `cs_nnmt2b` | as 2a + binary trading head as input | 51.70 | FAIL vs both |
+| **`cs_nnmt2d`** | direction-only head + trading input | **57.62** | FAIL vs `cs_aro` (−2.3 pp, not significant), PASS vs `w_aro` |
+| `cs_nnmt2e` | direction-only head, no trading input | 54.89 | FAIL vs `cs_aro` |
+
+A sizer arm is an NNNC strategy (`NNNC/NNNC_CS_<X>.py`) that reads a per-bar score table written by
+`research/head_sizer/signals.py`. NNMT only supplies the score.
+
+**How a verdict is reached.** Each arm has a pre-registration, committed before any of its results exist. The
+verdict comes from `judge_one` (`research/nnnc_switches/judge.py`):
+
+- **PASS** needs a gain in both halves, a paired bootstrap that is not significantly worse, and risk (Sharpe,
+  max drawdown) that is not worse;
+- a margin under 1 pp in either half makes a PASS **INCONCLUSIVE** until a second seed confirms it;
+- any PASS stays PROVISIONAL until a seed-2 repeat.
+
+---
+
+## History
+
+### 1. A multi-task model (2026-04 → 2026-06)
+
+The idea: predict six related labels from one network, so that balancing them acts as a regulariser and gives a
+more general model. The labels are trading (sell / hold / buy, the gbb_path label), regime, risk, momentum, flow
+and profit.
+
+- Built TensorFlow and MLX factories with 14 architectures (`NNMTClassifier.py`, `NNMTClassifierMLX.py`).
+- Added multi-task GAN augmentation (CTAB-GAN+ `NNMT_CGP*`, WGAN-GP `NNMT_WGAN*`, DDPM `NNMT_DDPM*`). The
+  repo-wide verdict on GANs: augmentation does not improve P&L.
+- `BaseNNMTStrategy` was folded into `NNMTStrategy` (2026-06-12).
+
+### 2. Diagnosis: the guards were deciding (2026-09)
+
+- **Task ablations and head balancing** (`NNMT_MLX_noflow`, `_nomom`, `_norisk`, `_tronly`, `_trprofit`, …): no
+  combination of heads was distinguishable. The model was squeezed out of both entry and exit decisions.
+- **Operating-point study** (feature 005, `regime/NNMT_OPERATING_POINT.md`): with the guards on, even a perfect
+  entry signal (`NNMT_Oracle`) was worth less than no model at all (`NNMT_NoModel`). Model, label and GAN work
+  was foreclosed at that gate. The one positive result was on the exit side.
+
+### 3. Parity, a simpler model and the head study (feature 040, 2026-10)
+
+- **Framework port.** `NNMTStrategy` now shares NNNC's entry framework (`EntryFrameworkMixin`). It is
+  trade-identical to the old NNMT on 15/15 folds.
+- **Baseline as it was:** `mt` = 21.0 pp (guard-decided).
+- **Operating point opened** (guards off, model threshold 0.80) and a plain shared-LSTM model selected:
+  `NNMT_LR_RI`, on 24 indicators + raw8 (`_nnmt_inputs.py`). Since 2026-10-26 it **is** `NNMT_MLX`. The old
+  Conv+LSTM network is `NNMT_MLX_Conv`.
+- **Adopted NNMT defaults (2026-10-24):**
+  - 24 h stop-loss grace: `mt_lr_ri_g24`, 40.9 / 42.2 pp on two seeds, versus 9.5 at 2.6 h;
+  - the regime-transition exposure scaler `tr_scale`: 44.9 / 49.5 on NNMT.
+
+  The late half is still about break-even. Old records are pinned to the old values through `_pre_g24.py`
+  (`*_PreG24`, `*_PreTR` classes).
+- **Auxiliary heads.** Each beats its persistence baseline (it learns), but none ranks width-book trades (it
+  isn't relevant to trading). A trading-head-only twin (`NNMT_LR_RI_TR`) showed no benefit from multi-task
+  training.
+- **Heads as an entry veto on NNMT's own trades.** The heads-trained model's P(profit) ranked trades
+  (`NNMT_LR_RI_G24_HDP`), but a model-free twin vetoing on low ATR (`NNMT_LR_RI_G24_ATRV`) did better and passed
+  on both seeds. It is a candidate NNMT entry filter.
+- **Vol-expansion heads** (`NNMT_LR_RI_VX`, `_vx_labels.py`): binary "will price move ≥ k×ATR within H bars",
+  for H = 8 … 192. These learn well (AUC 0.66–0.76) and led directly to NNMT2.
+
+### 4. NNMT2: binary heads and triple-barrier labels (feature 041, 2026-11)
+
+**Why.** The gbb label is very learnable but is NNNC's rule in disguise. Triple-barrier labels ("does price hit
++x before −x within N bars?") describe a trade more directly. But as one tri-state head (up / timeout / down)
+they had learned poorly. NNMT2 splits the problem into **binary** heads.
+
+**Architecture** (`NNMT2Strategy.py`, `NNMT2_LR_RI.py`):
+
+- **No shared trunk:** each head has its own LSTM (`ClassifierTypeMLX.LSTM_HEADS`). Heads are declared in
+  `HEAD_SPECS`.
+- **A stacked `signal` head** reads the five vx heads' probabilities through a stop-gradient. Its own loss never
+  trains them, but their training-row outputs are in-sample, which is a known risk.
+- **The checkpoint epoch** is picked by `val_signal_mcc`.
+
+**As a sizer for NNNC's trades** (the table above). The ATR-scaled barrier (±4×ATR, 48 bars; MT2A) was roughly
+neutral against the fixed-% barrier (MT2). The useful finding is an **interaction**:
+
+| | 3-class signal head | direction-only head (up/down, timeouts masked) |
+|---|---:|---:|
+| no trading input | 55.38 (MT2A) | 54.89 (MT2E) |
+| binary gbb p(trade) as input | 51.70 (MT2B) | **57.62 (MT2D)** |
+
+The direction-only head only works when p(trade) supplies the "will it move" part, which it cannot learn itself
+because timeouts are masked out of its loss.
+
+**As its own strategy** (standalone sums, not yet judged):
+
+| run | entries from | total | early | late |
+|---|---|---:|---:|---:|
+| `mt_lr_ri_g24` | 3-class gbb head | 40.86 | 43.22 | −2.35 |
+| `mt2` / `mt2a` / `mt2e` | 3-class gbb head | 32–36 | 35–39 | −3 to −1 |
+| **`mt2b`** | **binary** gbb head, p(trade) ≥ 0.80 | **52.31** | 38.26 | **+14.06** |
+| `mt2d` | binary gbb head | 46.05 | 40.92 | +5.13 |
+
+Making the gbb head binary is the first change that made NNMT's late half clearly positive.
+
+**In progress: MT2T** (`NNMT2_LR_RI_TBE`). This tests the hypothesis that entries from triple-barrier labels make
+a better NNMT than entries from gbb. Entries come from two binary barrier heads:
+
+- **`hit`:** will a ±4×ATR barrier be reached within 48 bars? It reads the vx heads only.
+- **`signal`:** given a hit, up or down? This is MT2D's head, reading the vx heads plus p(trade).
+- **The entry:** buy where p(hit) × p(up) — the probability that the upper barrier is hit first — clears a
+  per-fold threshold. The threshold is picked on the validation tail so MT2T enters on the same share of bars
+  as MT2B (`research/nnmt2/pick_mt2t.py`).
+- **The bar:** beat `mt2b` with `judge_one` (`research/nnmt2/mt2t/preregistration.json`).
+- **Queued:** a direction label from the 48-bar return sign instead of first touch (the two agree on 78% of hit
+  bars); seed 2 of MT2D; a composite MT2D × ARO score.
+
+---
+
+## Key to the main classes
+
+There are about 770 files here. About 650 of them are **generated fold classes** (`<TAG>_fNN.py`, e.g.
+`MT2B_f08`, `NNMT_LR_RI_G24_f03_s2`): one per fold, pinned to its training window and seed. Never edit those;
+`evaluation/run_folds.py` writes them from a plan in `evaluation/folds/plan_*.json`.
+
+### Family bases and infrastructure
+
+| File | What it is |
+|---|---|
+| `NNMTStrategy.py` | Family base: the six-task label dict, multi-task pipeline, exits, defaults (24 h grace, `tr_scale`) |
+| `NNMTClassifierMLX.py` / `NNMTClassifier.py` / `NNMTClassifierTF.py` | Model factories (MLX = production on Apple Silicon; TF/Keras for other hosts) |
+| `NNMT2Strategy.py` | NNMT2 base: heads from `HEAD_SPECS`, one LSTM each; the aux tasks are written as neutral |
+| `_nnmt_inputs.py` | Input sets (24 indicators, raw8, both) |
+| `_nnmt_operating_point.py` | ARO's operating point: guards open, threshold 0.80 |
+| `_vx_labels.py` | Vol-expansion (move / no-move) labels |
+| `_regime_state.py` | Regime-state retarget; also the masked one-hot (label −1 → no loss) the direction heads use |
+| `_transition.py`, `_head_veto.py`, `_stake_weight.py` | Transition-label retarget; per-fold entry veto; unit stake for post-model scalers |
+| `_pre_g24.py` | Pins pre-2026-10-24 defaults on old record classes |
+
+### NNMT (six-task) models
+
+| Class | What it is |
+|---|---|
+| **`NNMT_MLX`** = `NNMT_LR_RI` | The default: plain shared LSTM, 24 indicators + raw8, at the operating point |
+| `NNMT_MLX_Conv` | The pre-2026-10-26 network (Conv preamble + LSTM, guards on) |
+| `NNMT_LR`, `NNMT_LR_Raw`, `NNMT_Raw`, `NNMT_LS`, `NNMT_MLX_OP` | 040 model / input / architecture variants |
+| `NNMT_LR_RI_TF` | TensorFlow twin of `NNMT_LR_RI` |
+| `NNMT_LR_RI_AH` | Every auxiliary head trained (the "heads" model for the head studies) |
+| `NNMT_LR_RI_VX` | Aux heads retargeted to the vol-expansion ladder |
+
+### 040 arms on `NNMT_LR_RI`
+
+| Class | Arm |
+|---|---|
+| `_G24` | 24 h stop-loss grace (adopted) |
+| `_TRS*`, `_TR*` | `tr_scale` exposure scaler; `_TR` = trading-head-only twin; `_TRH96`/`_TRH672` transition cells |
+| `_GATE`, `_HPA`, `_TP` | gbb gate, held-pair add, ATR take-profit: none adopted |
+| `_CS`, `_CS2`, `_WB` | p(buy) sizer on the width book (seed 1 / 2); width-book identity twin |
+| `_RG`, `_RGM` | Regime-state heads |
+| `_G24_HDP`, `_G24_ATRV` | Entry veto by P(profit) of the heads model; model-free ATR veto (candidate filter) |
+
+### NNMT2 models (feature 041)
+
+| Class | Folds | Signal head | Trading head | Entries |
+|---|---|---|---|---|
+| `NNMT2_LR_RI` | MT2 | 3-class, fixed-% barrier | 3-class gbb | gbb head |
+| `NNMT2_LR_RI_TBA` | MT2A | 3-class, ±4×ATR barrier | 3-class gbb | gbb head |
+| `NNMT2_LR_RI_TBA_BT` | MT2B | 3-class, ATR + p(trade) input | **binary** gbb | p(trade) ≥ 0.80 |
+| `NNMT2_LR_RI_TBA_BT_DIR` | MT2D | **direction-only**, + p(trade) | binary gbb | p(trade) ≥ 0.80 |
+| `NNMT2_LR_RI_TBA_DIR` | MT2E | direction-only, no trading input | 3-class gbb | gbb head |
+| **`NNMT2_LR_RI_TBE`** | MT2T | direction-only + p(trade), **plus a `hit` head** | binary gbb | **p(hit) × p(up) ≥ per-fold threshold** |
+
+Every NNMT2 model also has the five vx heads (vx8 … vx192) feeding its barrier heads.
+
+### Diagnostics, ablations and older variants
+
+| Class | What it is |
+|---|---|
+| `NNMT_Oracle*`, `NNMT_Ora_*` | Lookahead ceilings: the training label used as the entry signal |
+| `NNMT_NoModel` | Guard chain alone, model bypassed |
+| `NNMT_MLX_tronly`, `_trprofit`, `_noflow`, `_nomom`, `_norisk`, `_profit`, `_ctrl` | 2026-09 task ablations |
+| `NNMT_Band*`, `NNMT_Cap*`, `NNMT_Lbl02_*`, `NNMT_Path_*`, `NNMT_Ctl_*`, `NNMT_RvL02` | Older band / cap / label / seed studies |
+| `NNMT_CGP*`, `NNMT_WGAN*`, `NNMT_DDPM*` | GAN-augmented variants (no P&L benefit) |
+| `NNMT_MLX_MultiLSTM`, `_MultiAttention`, `_Transformer`, `NNMT_MLX_Base` | Older architecture variants |
+
+---
+
+## Working on NNMT
+
+- **Model keys.** Weights are found by a hash of everything that shapes them (`Framework/ModelKey.py`). Put new
+  label methods in `MODEL_KEY_METHODS` and new label attributes in `MODEL_KEY_ATTRIBUTES`; post-model settings
+  (thresholds, guards, exits) don't change the key, so a variant that only changes those reuses its base's
+  weights. Evaluation is strict: a missing model is an error, never a silent retrain.
+- **Param dicts merge from the parent** (`{**Parent.X, ...}`). A fresh dict silently drops the parent's keys.
+- **Adding a variant:** subclass the closest class, override only what changes, add a test in `tests/`, then
+  write a plan and train with `evaluation/run_folds.py`. Pre-register the verdict rule before any result exists.
+- **NNMT2 heads:** declare them in `HEAD_SPECS` (classes, target class, input heads, horizon, k) and their class
+  names in `HEAD_CLASSES`. Head probabilities appear in the dataframe as `%p_<head>_<class>`.
+- **One trainer at a time** on this machine (MLX memory).
+
+### Six-task label format (NNMT)
 
 ```python
 {
-    "trading":  one_hot,  # (N, 3) sell/hold/buy
-    "regime":   one_hot,  # (N, 3) bear/sideways/bull
-    "risk":     one_hot,  # (N, 3) low/normal/high
-    "momentum": one_hot,  # (N, 3) negative/stable/positive
-    "flow":     one_hot,  # (N, 3) decrease/neutral/increase
-    "profit":   one_hot,  # (N, 3) loss/neutral/profit
+    "trading":  one_hot,  # (N, 3) sell / hold / buy   -- gbb_path
+    "regime":   one_hot,  # (N, 3) bear / sideways / bull
+    "risk":     one_hot,  # (N, 3) low / normal / high
+    "momentum": one_hot,  # (N, 3) negative / stable / positive
+    "flow":     one_hot,  # (N, 3) decrease / neutral / increase
+    "profit":   one_hot,  # (N, 3) loss / neutral / profit
 }
 ```
 
-This is what the classifiers (`NNMTClassifier` / `NNMTClassifierMLX`)
-and the multi-task GANs (`MT_WGAN`, `MT_CTAB_GAN`) all consume.
+NNMT2 uses the same dict shape, keyed by its `HEAD_SPECS` heads (binary heads are `(N, 2)`; an all-zero row
+means "no label" and carries no loss).
 
-## Adding a new variant
+## Further reading
 
-1. Create `NNMT_<Name>.py` here.
-2. Inherit from `NNMTStrategy` (or one of the `NNMT_CGP*` / `NNMT_WGAN*`
-   shims if the augmentation is the same).
-3. Override `get_classifier_type()` to pick a `ClassifierType` /
-   `ClassifierTypeMLX` value.
-4. Run a long-timerange backtest to train and save.
+- `research/nnmt/report.md`: feature 040 in full (parity, models, heads, transition).
+- `research/nnmt2/report.md`: feature 041 in full (NNMT2, every sizer arm, the 2×2).
+- `regime/NNMT_OPERATING_POINT.md`: the 2026-09 headroom study.
+- `research/control_sizer/report.md`: where the `cs_aro` sizer design comes from.
+- `research/model_calibration/findings.md`: the "model ≈ band-width sort" finding behind the width book.
