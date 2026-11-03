@@ -1,0 +1,86 @@
+{
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "decisions": [
+  "PASS (PROVISIONAL)",
+  "FAIL",
+  "INCONCLUSIVE"
+ ],
+ "date": "2026-11-03",
+ "title": "041 follow-up: NNMT2 as its own strategy with TRIPLE-BARRIER ENTRIES (MT2T): BUY where p(hit) x p(up | hit) >= a per-fold threshold",
+ "label": "PROVISIONAL -- one era (2023-26). Committed before any NNMT2_LR_RI_TBE weight, table or score exists. NOT blind: the standalone sums of mt_lr_ri_g24 / mt2 / mt2a / mt2b / mt2d / mt2e (early and late, not judged) and every cs_nnmt2* verdict are known; this arm was designed after them. MT2T's own scores are unseen. Nothing is adopted; adoption is the user's call.",
+ "hypothesis": "user, 2026-11-03: entries from triple-barrier labels make a better NNMT strategy than entries from gbb_path, now that the barrier is split into two binary heads (hit, direction) instead of one tri-state head",
+ "model": "NNMT2_LR_RI_TBE, plan_mt2t (seed 1; MT2T_fNN). Heads: trading = MT2B's binary gbb trade / no-trade (auxiliary, input to signal only); vx8..vx192; hit = 2-class barrier reached within 48 bars (+-4 x ATR(14)/close; = 037 label:tbatr_buy not NaN, research/nnmt2/instrument_tbe_f00.json PASS); signal = MT2D's direction-only head (up / down given a hit, timeouts masked; inputs vx + p(trade)). Guards, exits, inputs = NNMT2_LR_RI's. Checkpoint epoch by val_signal_mcc.",
+ "arm": "mt2tr (plan_mt2tr, MT2TR_fNN: MT2T's weights via model_source, never trains)",
+ "entry": "BUY where p_hit_hit x p_signal_up >= threshold[fold]; every other entry condition (guards) is NNMT's",
+ "thresholds": "per fold, research/nnmt2/pick_mt2t.py, committed rule: on the validation tail (research.hgb_sizer tail starts .. fold start, volume > 0), target rate = MT2B's share of bars with p(trade) >= 0.5 (its standalone threshold); MT2T threshold = (1 - rate) quantile of its score, 4 dp. Test rows of both two-pass tables must equal the committed MT2B_fNN / MT2T_fNN tables (max |diff| <= 1e-6), else the fold is INCONCLUSIVE.",
+ "instrument": {
+  "per_fold": "research/nnmt2/instrument_mt2t.py: generated MT2TR_fNN.json threshold == picked (4 dp); every trade's signal bar (open_date - 15m; convention checked on mt2b: 0 of 3293 entries below p(trade) 0.5) has score >= threshold in the committed MT2T table; no zero-trade fold; no entry without a score",
+  "fail": "INCONCLUSIVE, no P&L read"
+ },
+ "comparators": {
+  "bar": "mt2b (NNMT2_LR_RI_TBA_BT standalone, gbb binary p(trade) >= 0.5 entries; 52.31 unjudged sum)"
+ },
+ "pass": "judge_one(mt2tr, mt2b) PASS (research.nnnc_switches.judge.judge_one, rule below)",
+ "small_margin_rule": "if either half gain vs mt2b is < 1 pp, a PASS is INCONCLUSIVE pending a seed-2 repeat of both MT2T and MT2B",
+ "second_seed": "any PASS is PROVISIONAL until repeated on seed 2 (every half margin > 0 on both seeds)",
+ "descriptive": "judge_one(mt2tr, mt_lr_ri_g24) (the adopted NNMT candidate), judge_one(mt2tr, mt2d) (same direction head, gbb entries), judge_one(mt2tr, mt2t) (the 0.5 default threshold), and the cs_aro / w_aro sums for context. Never adoption.",
+ "seen_before": [
+  "regime/arms standalone sums (wallet_profit_pct): mt_lr_ri_g24 40.86 (43.22 / -2.35), mt2 35.99, mt2a 32.12, mt2b 52.31 (38.26 / +14.06), mt2d 46.05 (40.92 / +5.13), mt2e 35.32; cs_aro 59.95, w_aro 51.44",
+  "all cs_nnmt2 / 2a / 2b / 2d / 2e verdicts (research/head_sizer/*/verdicts.json) and research/nnmt2/report.md",
+  "first-touch vs 48-bar-return direction agree on 78% of hit bars (cache, all history; descriptive)"
+ ]
+}

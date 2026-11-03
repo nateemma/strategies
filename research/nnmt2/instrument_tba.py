@@ -3,7 +3,8 @@ the signal label equals the 037 cache's label:tbatr_buy (2 where 1, 0 where 0, 1
 the ATR warm-up with a full horizon; every other head equals NNMT2_LR_RI's labels row for row (--cls
 NNMT2_LR_RI_TBA_BT: the trading head equals NNMT2_LR_RI's trading label != hold; --cls NNMT2_LR_RI_TBA_BT_DIR:
 the same, and the signal label is 1 / 0 / -1 (masked) where the cache has 1 / 0 / NaN; --cls NNMT2_LR_RI_TBA_DIR:
-that signal label, every other head as NNMT2_LR_RI); model key distinct.
+that signal label, every other head as NNMT2_LR_RI; --cls NNMT2_LR_RI_TBE: the _BT_DIR checks, and the hit head is 1
+exactly where the cache label is not NaN); model key distinct.
 Writes research/nnmt2/instrument_<tba|tba_bt|tba_bt_dir>_<fold>.json.
 
     PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.nnmt2.instrument_tba --fold f00 [--cls NNMT2_LR_RI_TBA_BT]
@@ -30,12 +31,14 @@ def main(argv=None) -> int:
     from NNMT2_LR_RI_TBA_BT import NNMT2_LR_RI_TBA_BT
     from NNMT2_LR_RI_TBA_BT_DIR import NNMT2_LR_RI_TBA_BT_DIR
     from NNMT2_LR_RI_TBA_DIR import NNMT2_LR_RI_TBA_DIR
+    from NNMT2_LR_RI_TBE import NNMT2_LR_RI_TBE
     from research.indicator_screen import harvest as H
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--fold", default="f00")
     ap.add_argument("--cls", default="NNMT2_LR_RI_TBA", choices=["NNMT2_LR_RI_TBA", "NNMT2_LR_RI_TBA_BT",
-                                                                     "NNMT2_LR_RI_TBA_BT_DIR", "NNMT2_LR_RI_TBA_DIR"])
+                                                                     "NNMT2_LR_RI_TBA_BT_DIR", "NNMT2_LR_RI_TBA_DIR",
+                                                                     "NNMT2_LR_RI_TBE"])
     a = ap.parse_args(argv)
     plan = json.loads((STRAT / "evaluation" / "folds" / "plan_mt_lr_ri.json").read_text())
     fold = next(f for f in plan["folds"] if f["fold_id"] == a.fold)
@@ -47,13 +50,14 @@ def main(argv=None) -> int:
         out = {}
         for cls in (NNMT2_LR_RI, {"NNMT2_LR_RI_TBA": NNMT2_LR_RI_TBA, "NNMT2_LR_RI_TBA_BT": NNMT2_LR_RI_TBA_BT,
                                     "NNMT2_LR_RI_TBA_BT_DIR": NNMT2_LR_RI_TBA_BT_DIR,
-                                    "NNMT2_LR_RI_TBA_DIR": NNMT2_LR_RI_TBA_DIR}[a.cls]):
+                                    "NNMT2_LR_RI_TBA_DIR": NNMT2_LR_RI_TBA_DIR,
+                                    "NNMT2_LR_RI_TBE": NNMT2_LR_RI_TBE}[a.cls]):
             s = cls.__new__(cls)
             s.__dict__.update(strat.__dict__)
             s.dbg_curr_df = df.copy()
             out[cls.__name__] = s.get_training_labels(df.copy())
         new, old = out[a.cls], dict(out["NNMT2_LR_RI"])
-        if "_BT" in a.cls:
+        if "_BT" in a.cls or a.cls.endswith("_TBE"):
             old["trading"] = (np.asarray(old["trading"]) != 1).astype(int)
         n = len(new["signal"])
         frame = df.iloc[len(df) - n:].reset_index(drop=True)
@@ -63,7 +67,7 @@ def main(argv=None) -> int:
         ref = c.set_index("date")["label:tbatr_buy"].reindex(dates).to_numpy(float)
         idx = np.arange(n)
         m = (idx >= WARMUP) & (idx < n - hz) & dates.isin(c["date"]).to_numpy()
-        if a.cls.endswith("_DIR"):
+        if a.cls.endswith(("_DIR", "_TBE")):
             exp = np.where(np.isnan(ref), -1, np.where(ref > 0.5, 1, 0))
             classes = (("down", 0), ("up", 1), ("masked", -1))
         else:
@@ -73,15 +77,20 @@ def main(argv=None) -> int:
         r = {"rows": n, "signal_compared": int(m.sum()), "signal_mismatches": int(np.sum(sig[m] != exp[m])),
              "signal_shares": {k: round(float(np.mean(sig == v)), 4) for k, v in classes},
              "other_head_mismatches": {h: int(np.sum(np.asarray(new[h]) != np.asarray(old[h])))
-                                       for h in new if h != "signal"}}
-        r["pass"] = r["signal_mismatches"] == 0 and not any(r["other_head_mismatches"].values())
+                                       for h in new if h not in ("signal", "hit")}}
+        if "hit" in new:  # a barrier is reached <=> the cache label is not NaN
+            hit = np.asarray(new["hit"])
+            r["hit_mismatches"] = int(np.sum(hit[m] != (~np.isnan(ref[m])).astype(int)))
+            r["hit_share"] = round(float(np.mean(hit)), 4)
+        r["pass"] = r["signal_mismatches"] == 0 and not any(r["other_head_mismatches"].values()) \
+            and not r.get("hit_mismatches", 0)
         ok &= r["pass"]
         res["per_pair"][p] = r
         print(p, json.dumps(r), flush=True)
     cfg = load_config(STRAT / "config" / "config_wf.json")
     strict = os.environ.pop("FT_MODEL_EVAL_STRICT", None)  # no weights yet
     hashes = {}
-    for nm in ("NNMT2_LR_RI_TBA_DIR", "NNMT2_LR_RI_TBA_BT_DIR", "NNMT2_LR_RI_TBA_BT", "NNMT2_LR_RI_TBA", "NNMT2_LR_RI", "NNMT_LR_RI"):
+    for nm in ("NNMT2_LR_RI_TBE", "NNMT2_LR_RI_TBA_DIR", "NNMT2_LR_RI_TBA_BT_DIR", "NNMT2_LR_RI_TBA_BT", "NNMT2_LR_RI_TBA", "NNMT2_LR_RI", "NNMT_LR_RI"):
         k0 = load_strategy_class(nm)
         k = type(f"{nm}_k", (k0,), {"MODEL_TRAIN_TIMERANGE": "20210101-20230101", "MODEL_SEED": 1,
                                     "__module__": k0.__module__})

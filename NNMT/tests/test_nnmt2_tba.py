@@ -232,3 +232,79 @@ def test_tdir_model_builds_two_class_signal():
     assert m.heads[i].bottleneck.weight.shape[1] == 32 + 5
     out = m(mx.array(np.zeros((4, 16, 12), np.float32)))
     assert out["signal"].shape == (4, 2) and out["trading"].shape == (4, 3)
+
+
+# --- NNMT2_LR_RI_TBE (MT2T): triple-barrier entries from a hit head x the direction-only head
+
+def test_tbe_hit_label_is_up_or_down():
+    from NNMT2_LR_RI_TBA_BT_DIR import NNMT2_LR_RI_TBA_BT_DIR as D
+    from NNMT2_LR_RI_TBE import NNMT2_LR_RI_TBE as T
+
+    rng = np.random.default_rng(2)
+    b = _bars(100 * np.exp(np.cumsum(rng.normal(0, 0.004, 3000))))
+    hit, d = T.__new__(T).hit_labels(b), D.__new__(D).signal_labels(b)
+    assert (hit == (d != -1)).all() and 0.2 < hit.mean() < 0.98
+
+
+def test_tbe_specs_entries_from_barrier_heads_only():
+    from NNMT2_LR_RI_TBA_BT import NNMT2_LR_RI_TBA_BT as BT
+    from NNMT2_LR_RI_TBE import NNMT2_LR_RI_TBE as T
+
+    vx = ("vx8", "vx16", "vx48", "vx96", "vx192")
+    from NNMT2_LR_RI_TBA_BT_DIR import NNMT2_LR_RI_TBA_BT_DIR as D
+
+    assert T.HEAD_SPECS["hit"]["inputs"] == vx and "trading" not in T.HEAD_SPECS["hit"]["inputs"]
+    assert T.HEAD_SPECS["signal"] == D.HEAD_SPECS["signal"] and T.HEAD_SPECS["signal"]["inputs"] == (*vx, "trading")
+    assert T.HEAD_SPECS["trading"] == BT.HEAD_SPECS["trading"]
+    assert list(T.HEAD_SPECS)[-2:] == ["hit", "signal"]
+    s = T.__new__(T)
+    s.print_probability_stats = lambda *a, **k: None
+    s._head_probs = {"hit": np.array([[0.1, 0.9], [0.5, 0.5], [0.2, 0.8]]),
+                     "signal": np.array([[0.3, 0.7], [0.0, 1.0], [0.6, 0.4]])}
+    trading = np.array([[0.0, 1.0]] * 3)  # p(trade) = 1 everywhere: must not matter
+    assert list(s._trading_actions(trading, 0.6)) == [2, 1, 1]  # 0.63 / 0.50 / 0.32
+
+
+def test_tbe_training_labels_add_hit_and_keep_the_rest(monkeypatch):
+    from NNMT2_LR_RI_TBA_BT_DIR import NNMT2_LR_RI_TBA_BT_DIR as D
+    from NNMT2_LR_RI_TBE import NNMT2_LR_RI_TBE as T
+
+    rng = np.random.default_rng(3)
+    b = _bars(100 * np.exp(np.cumsum(rng.normal(0, 0.004, 1500))))
+    base = {"trading": np.ones(1400, int)}
+    monkeypatch.setattr("NNMT2Strategy.NNMTStrategy.get_training_labels", lambda self, df: dict(base))
+    out = {}
+    for cls in (D, T):
+        s = cls.__new__(cls)
+        s.dataframeUtils = None
+        s.dbg_curr_df = b.copy()
+        out[cls.__name__] = s.get_training_labels(b.copy())
+    t, d = out["NNMT2_LR_RI_TBE"], out["NNMT2_LR_RI_TBA_BT_DIR"]
+    assert list(t) == list(T.HEAD_SPECS)
+    assert all((np.asarray(t[h]) == np.asarray(d[h])).all() for h in d)
+    assert (t["hit"] == T.__new__(T).hit_labels(b.iloc[100:].reset_index(drop=True))).all()
+    assert "HEAD_SPECS" not in T.__new__(T).__dict__
+
+
+def test_tbe_key_distinct_and_others_unchanged():
+    from NNMT2_LR_RI_TBA_BT_DIR import NNMT2_LR_RI_TBA_BT_DIR as D
+    from NNMT2_LR_RI_TBA_DIR import NNMT2_LR_RI_TBA_DIR as E
+    from NNMT2_LR_RI_TBE import NNMT2_LR_RI_TBE as T
+
+    assert _key(T) not in (_key(D), _key(E), _key(NNMT2_LR_RI_TBA), _key(NNMT2_LR_RI))
+    assert _key(D) == "5ee9ab71c607abe6" and _key(E) == "d9c1e1d738452a30"
+
+
+def test_tbe_model_builds():
+    import mlx.core as mx
+
+    from NNMT.NNMTClassifierMLX import _NNMTHeadsLSTMModel
+    from NNMT2_LR_RI_TBE import NNMT2_LR_RI_TBE as T
+
+    mx.random.seed(0)
+    m = _NNMTHeadsLSTMModel(12, 32, T.HEAD_SPECS)
+    m.eval()
+    assert m.heads[m.head_names.index("hit")].bottleneck.weight.shape[1] == 32 + 5
+    assert m.heads[m.head_names.index("signal")].bottleneck.weight.shape[1] == 32 + 6
+    out = m(mx.array(np.zeros((4, 16, 12), np.float32)))
+    assert out["hit"].shape == (4, 2) and out["signal"].shape == (4, 2) and out["trading"].shape == (4, 2)
