@@ -308,3 +308,25 @@ def test_tbe_model_builds():
     assert m.heads[m.head_names.index("signal")].bottleneck.weight.shape[1] == 32 + 6
     out = m(mx.array(np.zeros((4, 16, 12), np.float32)))
     assert out["hit"].shape == (4, 2) and out["signal"].shape == (4, 2) and out["trading"].shape == (4, 2)
+
+
+# --- vx48 veto arms (research/nnmt2/vx_veto)
+
+def test_vx_veto_score_is_one_minus_p_move_aligned_to_the_end():
+    from NNMT2_LR_RI_TBA_BT_VXV import NNMT2_LR_RI_TBA_BT_VXV as V
+
+    s = V.__new__(V)
+    s._head_probs = {"vx48": np.array([[0.9, 0.1], [0.3, 0.7], [0.6, 0.4]])}
+    out = s._veto_score(pd.DataFrame({"x": range(5)}))
+    assert np.isnan(out[:2]).all() and np.allclose(out[2:], [0.9, 0.3, 0.6])
+    s._head_probs = {"vx48": np.array([[0.5, 0.5]] * 7)}
+    assert np.allclose(s._veto_score(pd.DataFrame({"x": range(4)})), 0.5)
+
+
+def test_vx_veto_keys_equal_their_bases():
+    from NNMT2_LR_RI_TBA_BT import NNMT2_LR_RI_TBA_BT as BT
+    from NNMT2_LR_RI_TBA_BT_VXV import NNMT2_LR_RI_TBA_BT_VXV as BV
+    from NNMT2_LR_RI_TBE import NNMT2_LR_RI_TBE as T
+    from NNMT2_LR_RI_TBE_VXV import NNMT2_LR_RI_TBE_VXV as TV
+
+    assert _key(BV) == _key(BT) == "d758d60b5819892e" and _key(TV) == _key(T) == "a7607db71629789a"

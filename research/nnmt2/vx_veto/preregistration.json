@@ -1,0 +1,92 @@
+{
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "decisions": [
+  "PASS (PROVISIONAL)",
+  "FAIL",
+  "INCONCLUSIVE"
+ ],
+ "date": "2026-11-03",
+ "title": "041 follow-up: vx48 entry veto on NNMT2's own entries -- skip entries whose own P(vx48 move) is in the fold's top 20%; on mt2b and on mt2tr",
+ "label": "PROVISIONAL -- one era. Committed before any veto threshold, arm record or MT2T score exists. mt2b_vxv's EARLY half is NOT blind: the veto (column, direction, 20%) was chosen from research/nnmt2/vol_oracle descriptive numbers on mt2b's early trades (skipping the top 20% of p_vx48_move: +0.39 pp per trade); its late half is blind. mt2tr_vxv is blind in both halves (no MT2T trade has been seen). Nothing is adopted; adoption is the user's call.",
+ "why": "user request 2026-11-03, after the volatility oracle screen: future vol expansion hurts NNMT's own entries, and the existing vx heads already lean that way",
+ "arms": {
+  "mt2b_vxv": {
+   "class": "NNMT2_LR_RI_TBA_BT_VXV (VxVetoMixin on NNMT2_LR_RI_TBA_BT; same model key d758d60b5819892e)",
+   "plan": "plan_mt2b_vxv (model_source: never trains)",
+   "control": "mt2b"
+  },
+  "mt2tr_vxv": {
+   "class": "NNMT2_LR_RI_TBE_VXV (VxVetoMixin on NNMT2_LR_RI_TBE; same key a7607db71629789a)",
+   "plan": "plan_mt2tr_vxv: mt2tr's per-fold entry thresholds carried over (model_source)",
+   "control": "mt2tr"
+  }
+ },
+ "veto": "no entry where 1 - p_vx48_move (the model's own vx48 head) < the fold's threshold; NaN vetoes (NNMT/_vx_veto.py)",
+ "thresholds": "per fold and arm: 20th percentile of 1 - p_vx48_move over the fold's validation-tail entry bars with the veto off (research/width_relative/pick._frames: the last (1 - TRAIN_DATA_SPLIT) of the training window), 4 dp; research/nnmt2/vx_veto.py pick",
+ "instrument": {
+  "per_fold": "research/nnmt2/vx_veto.py check: the generated class loads the entry threshold (mt2b 0.80; mt2tr its picked value) and the picked veto threshold; every trade's signal bar (open_date - 15m) meets the base entry rule AND the veto in the committed signal table (MT2B_fNN / MT2T_fNN); no zero-trade fold",
+  "fail": "INCONCLUSIVE, no P&L read"
+ },
+ "pass": "per arm, judge_one(arm, control) PASS; either half gain < 1 pp -> INCONCLUSIVE pending seed 2",
+ "second_seed": "any PASS is PROVISIONAL until repeated on seed 2",
+ "reading": "the arms are judged separately. mt2tr_vxv is the clean test (blind); mt2b_vxv's evidence is its late half. Vetoing frees wallet slots, so the trade sets are not subsets of the controls'.",
+ "seen_before": [
+  "research/nnmt2/vol_oracle/screen.json and the descriptive vx-head filter gaps on mt2b's early trades",
+  "mt2b standalone sums (52.31; 38.26 / 14.06)",
+  "040 hd_atr_g24 (model-free ATR veto) PASS both seeds on mt_lr_ri_g24"
+ ]
+}
