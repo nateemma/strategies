@@ -1,6 +1,6 @@
 """041 MT2T standalone arm instrument (research/nnmt2/mt2t/preregistration.json): does mt2tr do what it claims?
 
-Per fold: the generated MT2TR_fNN.json carries the picked threshold (4 dp); every trade's signal bar (open_date - one
+Per fold: the generated MT2TR_fNN.json carries the picked threshold (4 dp) and the loaded strategy uses it; every trade's signal bar (open_date - one
 15m candle) has p(hit) x p(up) >= that threshold in the committed MT2T_fNN table (entry violations); no zero-trade
 fold. Writes research/nnmt2/mt2t/instrument.json.
 
@@ -12,7 +12,7 @@ import json
 
 import pandas as pd
 
-from research.nnmt2.pick_mt2t import HERE, PLAN, STRAT
+from research.nnmt2.pick_mt2t import HERE, PLAN, STRAT, loaded_threshold
 
 SIG = STRAT / "research" / "nnnc_framework" / "signals"
 USER = STRAT.parent
@@ -33,8 +33,10 @@ def main(argv=None) -> int:
         s = pd.read_parquet(SIG / f"MT2T_{fid}.parquet")
         s = s.assign(date=pd.to_datetime(s["date"], utc=True), score=s["p_hit_hit"] * s["p_signal_up"])
         m = t[["pair", "date"]].merge(s[["pair", "date", "score"]], on=["pair", "date"], how="left")
-        r = {"n_trades": len(t), "threshold": thr,
-             "threshold_loaded_ok": round(float(loaded.get("prediction_threshold", -1)), 4) == round(thr, 4),
+        rt = loaded_threshold(f["strategy_class"])
+        r = {"n_trades": len(t), "threshold": thr, "runtime_threshold": rt,
+             "threshold_loaded_ok": round(float(loaded.get("prediction_threshold", -1)), 4) == round(thr, 4)
+             and round(rt, 4) == round(thr, 4),
              "entries_without_score": int(m["score"].isna().sum()),
              "entry_violations": int((m["score"] < thr - 1e-9).sum()),
              "entry_score_min": round(float(m["score"].min()), 4) if len(m) else None}

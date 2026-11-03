@@ -12,7 +12,7 @@ Barrier: +-4 x ATR(14)/close within 48 bars (SIGNAL_TBATR, the 037 label:tbatr_b
 - trading the binary gbb trade / no-trade head (MT2B's), trained only by its own label (stop-gradient); an input to
           signal but NOT to hit, so "will it reach a barrier" comes from the barrier label alone.
 - entries: BUY where p(hit) x p(up | hit) = P(upper barrier first) >= prediction_threshold. The threshold is picked
-  per fold (research/nnmt2/pick_mt2t.py), not the 0.5 default.
+  per fold (research/nnmt2/pick_mt2t.py), not the inherited 0.80 (ARO operating point).
 - checkpoint epoch: val_signal_mcc, as MT2D (the hit head is kept at the direction head's best epoch).
 Guards, exits and inputs are NNMT2_LR_RI's.
 """

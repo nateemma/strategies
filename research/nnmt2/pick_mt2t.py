@@ -2,9 +2,9 @@
 p(hit) x p(up | hit), rate-matched to MT2B's own entry signal on the fold's validation tail (no test data).
 
 On the tail bars (each pair's validation-tail start .. fold start, volume > 0; research.hgb_sizer's tails), the target
-rate is MT2B's share of bars with p(trade) >= its prediction_threshold (0.5, NNMTStrategy's default, which the mt2b
-standalone ran at); MT2T's threshold is the (1 - rate) quantile of its score there, 4 dp. Both models are scored with
-the head sizer's two-pass forward pass, whose test rows must equal the committed MT2B_fNN / MT2T_fNN tables.
+rate is MT2B's share of bars with p(trade) >= its prediction_threshold as the loaded MT2B_fNN strategy has it
+(0.80, ARO's operating point via NNMT_LR_RI; every mt2b entry has p(trade) >= 0.80); MT2T's threshold is the
+(1 - rate) quantile of its score there, 4 dp. Both models are scored with the head sizer's two-pass forward pass, whose test rows must equal the committed MT2B_fNN / MT2T_fNN tables.
 
 Writes the thresholds into evaluation/folds/plan_mt2tr.json (+ threshold_picks) and research/nnmt2/mt2t/picks.json.
 
@@ -23,7 +23,16 @@ from research.head_sizer import signals as HSS
 STRAT = HSS.STRAT
 HERE = STRAT / "research" / "nnmt2" / "mt2t"
 PLAN = STRAT / "evaluation" / "folds" / "plan_mt2tr.json"
-MT2B_THRESHOLD = 0.5
+CONFIG = "user_data/strategies/config/config_wf.json"
+
+
+def loaded_threshold(cls: str) -> float:
+    """prediction_threshold as freqtrade loads the fold class (its generated .json over the class buy_params)."""
+    from pick_threshold import _load_fold_context
+
+    strat, _ = _load_fold_context(cls, "NNMT", CONFIG)
+    strat.ft_load_hyper_params(False)  # what bot start does; the offline context alone leaves the 0.5 default
+    return float(strat.prediction_threshold.value)
 
 
 def tail_rows(t: pd.DataFrame, ts: dict, fold) -> pd.DataFrame:
@@ -44,7 +53,8 @@ def pick(fid: str) -> dict:
         out[f"{mdl.lower()}_test_max_diff"] = HSS._check(t, pd.read_parquet(HSS.SIG / f"{mdl}_{fid}.parquet"), cols, mdl)
         tabs[mdl] = tail_rows(t, ts, fold)
     b, m = tabs["MT2B"], tabs["MT2T"]
-    rate = float(np.mean(b["p_trading_trade"].to_numpy(float) >= MT2B_THRESHOLD))
+    out["mt2b_threshold"] = bt = loaded_threshold(f"MT2B_{fid}")
+    rate = float(np.mean(b["p_trading_trade"].to_numpy(float) >= bt))
     score = m["p_hit_hit"].to_numpy(float) * m["p_signal_up"].to_numpy(float)
     score = score[np.isfinite(score)]
     thr = round(float(np.quantile(score, 1.0 - rate)), 4)
