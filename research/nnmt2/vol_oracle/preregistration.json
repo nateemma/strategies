@@ -1,0 +1,42 @@
+{
+ "title": "041 follow-up screen: would a VOLATILITY head help NNMT's own trades? Oracle gate on mt2b's standalone trades (no training)",
+ "date": "2026-11-03",
+ "why": "user question 2026-11-03: volatility as a multi-task head ('something will happen, not what'). Already tracked: ATR inputs, the six-task risk head (future vol regime; FAIL on own trades 2026-10-26), the vx heads (vol expansion relative to ATR; vx oracle gate on WIDTH-BOOK trades: only vx192 passed, negative). Not yet checked on NNMT's own standalone trades.",
+ "label": "PROVISIONAL -- one era. Committed before any future-volatility value is attached to any mt2b trade. Reads the EARLY half only (f00-f07); the late half stays unread for any arm that follows (mt2b's own late P&L sum is known). A screen can only ELIMINATE: a pass earns a training run, nothing more.",
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "population": {
+  "trades": "every pooled trade of plan_mt2b (seed 1) in f00-f07 (evaluation.pool)",
+  "outcome": "pp = 100 * profit_ratio (per-trade %, stake-independent)",
+  "signal_bar": "open_date - 15 min (checked: all 3293 mt2b entries have p(trade) >= 0.80 there)"
+ },
+ "oracles": {
+  "fvol48": "realised volatility AFTER the signal bar: std of 15m log returns over bars t+1..t+48 (lookahead, deliberately)",
+  "fvol192": "the same over t+1..t+192",
+  "fratio48": "fvol48 / pvol48, pvol48 = std of log returns over t-47..t (expansion vs the recent past)",
+  "fratio192": "fvol192 / pvol192"
+ },
+ "controls": "atr_pct(t) (Wilder ATR(14)/close, NNMT/_vx_labels.atr_pct) and pvol48: the volatility the model can already see",
+ "metrics": {
+  "gap_bottom20": "within each fold, mean pp of trades above that fold's 20th percentile of the signed oracle minus those at or below; trade-weighted over folds (research/nnmt/own_trade_screen.py)",
+  "p_value": "one-sided fold-stratified permutation test of gap_bottom20, 10,000 permutations, numpy default_rng(0)",
+  "partial": "Spearman partial of the signed oracle with pp given the controls, pooled and per fold"
+ },
+ "directions": "both signs tested for each oracle (high future vol good '+', or bad '-'): 8 tests",
+ "pass": "for an oracle and direction: gap_bottom20 > 0 AND p_value <= 0.00625 (0.05 / 8, Bonferroni) AND partial > 0 AND the partial's sign in >= 5 of 8 folds",
+ "stage2_if_any_pass": "descriptive, same trades: (a) is it already captured? partial Spearman of the passing oracle with pp given the controls AND MT2B's five p_vx*_move (signal tables MT2B_fNN); (b) is it predictable? Spearman of the oracle with each p_vx*_move and with pvol48. A worthwhile head needs (a) still clearly non-zero and (b) well above 0. Reported, not a verdict; the training decision is the user's.",
+ "if_none_pass": "no volatility head for NNMT's standalone trades: even perfect hindsight about future volatility does not separate them beyond the vol the model already sees.",
+ "seen_before": [
+  "research/vx_heads/stage0.json (width-book oracle gate)",
+  "research/nnmt/screens_heads_own.json (risk head FAIL on mt_lr_ri_g24's own trades)",
+  "mt2b standalone sums (52.31; 38.26 early / 14.06 late)"
+ ]
+}
