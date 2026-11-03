@@ -15,7 +15,7 @@ from research.hgb_sizer import pick as HP
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", required=True, choices=["prof", "flmix", "nnmt2", "nnmt2a", "nnmt2b", "nnmt2d"])
+    ap.add_argument("--arm", required=True, choices=["prof", "flmix", "nnmt2", "nnmt2a", "nnmt2b", "nnmt2d", "nnmt2e"])
     ap.add_argument("--fold", required=True, help="exactly one fold id")
     ap.add_argument("--verify", action="store_true")
     a = ap.parse_args(argv)

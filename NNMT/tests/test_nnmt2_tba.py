@@ -179,3 +179,56 @@ def test_dir_model_builds_two_class_signal():
     assert m.heads[i].bottleneck.weight.shape[1] == 32 + 6
     out = m(mx.array(np.zeros((4, 16, 12), np.float32)))
     assert out["signal"].shape == (4, 2)
+
+
+# --- NNMT2_LR_RI_TBA_DIR: direction-only signal head on MT2A (no trading input)
+
+def test_tdir_labels_and_specs_match_mt2d_without_trading_input():
+    from NNMT2_LR_RI_TBA_BT_DIR import NNMT2_LR_RI_TBA_BT_DIR as D
+    from NNMT2_LR_RI_TBA_DIR import NNMT2_LR_RI_TBA_DIR as E
+
+    rng = np.random.default_rng(1)
+    close = 100 * np.exp(np.cumsum(rng.normal(0, 0.004, 3000)))
+    b = _bars(close)
+    assert (E.__new__(E).signal_labels(b) == D.__new__(D).signal_labels(b)).all()
+    assert E.HEAD_SPECS["signal"]["classes"] == 2
+    assert E.HEAD_SPECS["signal"]["inputs"] == NNMT2_LR_RI_TBA.HEAD_SPECS["signal"]["inputs"]
+    assert "trading" not in E.HEAD_SPECS["signal"]["inputs"]
+    assert E.HEAD_SPECS["trading"] == NNMT2_LR_RI_TBA.HEAD_SPECS["trading"]
+
+
+def test_tdir_masked_rows_carry_no_weight():
+    from _regime_state import _MaskedOneHot
+    from NNMT2_LR_RI_TBA_DIR import NNMT2_LR_RI_TBA_DIR as E
+
+    s = E.__new__(E)
+    y = np.array([1, -1, 0, 1, -1, 1])
+    assert np.allclose(s.get_class_weights(y, 2), s.get_class_weights(np.array([1, 0, 1, 1]), 2))
+    oh = _MaskedOneHot.__new__(_MaskedOneHot).one_hot_encode(y, 2)
+    s.class_weights = {}
+    w = s.get_training_class_weights({"signal": oh})
+    assert np.allclose(w["signal"], s.get_class_weights(np.array([1, 0, 1, 1]), 2))
+
+
+def test_tdir_key_distinct_and_others_unchanged():
+    from NNMT2_LR_RI_TBA_BT import NNMT2_LR_RI_TBA_BT as BT
+    from NNMT2_LR_RI_TBA_BT_DIR import NNMT2_LR_RI_TBA_BT_DIR as D
+    from NNMT2_LR_RI_TBA_DIR import NNMT2_LR_RI_TBA_DIR as E
+
+    assert _key(E) not in (_key(D), _key(BT), _key(NNMT2_LR_RI_TBA), _key(NNMT2_LR_RI))
+    assert _key(D) == "5ee9ab71c607abe6" and _key(BT) == "d758d60b5819892e" and _key(NNMT2_LR_RI) == "a71a670e4443c0c5"
+
+
+def test_tdir_model_builds_two_class_signal():
+    import mlx.core as mx
+
+    from NNMT.NNMTClassifierMLX import _NNMTHeadsLSTMModel
+    from NNMT2_LR_RI_TBA_DIR import NNMT2_LR_RI_TBA_DIR as E
+
+    mx.random.seed(0)
+    m = _NNMTHeadsLSTMModel(12, 32, E.HEAD_SPECS)
+    m.eval()
+    i = m.head_names.index("signal")
+    assert m.heads[i].bottleneck.weight.shape[1] == 32 + 5
+    out = m(mx.array(np.zeros((4, 16, 12), np.float32)))
+    assert out["signal"].shape == (4, 2) and out["trading"].shape == (4, 3)
