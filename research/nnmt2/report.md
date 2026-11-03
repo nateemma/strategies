@@ -127,3 +127,21 @@ Attribution (`compare_tba.json`, descriptive, judge_one with the prereg rule):
 
 Reading: the ATR-barrier label is roughly neutral against the fixed-% TB label (late +2.0, early -0.5, n.s.), and
 adding the binary trading input costs about 3.7 pp (mostly late). None of the differences is significant.
+
+### MT2D scored 2026-11-02 (`NNMT2_LR_RI_TBA_BT_DIR`, `research/head_sizer/nnmt2d/`)
+
+MT2B with a direction-only 2-class signal head (up / down on the ATR barrier; timeouts masked: no loss, excluded
+from val MCC). Sizer score = p_signal_up. Instrument `instrument_tba_bt_dir_f00.json` PASS; arm instrument PASS both
+halves (f04: 2 of 128 trades differ from the width book, within tolerance). f00 signal labels 50.9 / 49.1 (down / up),
+best val signal MCC 0.062 (barrier-hit rows only; not comparable with the 3-class heads' MCC).
+
+| vs | arm | control | early gain | late gain | paired |
+|---|---:|---:|---:|---:|---|
+| cs_aro | 57.62 | 59.95 | -1.71 | -0.62 | UNCHANGED, p 0.49 |
+| w_aro | 57.62 | 51.44 | +3.14 | +3.03 | IMPROVED, p 0.016 (early IMPROVED p 0.03, late n.s.) |
+| cs_nnmt2b (descriptive) | 57.62 | 51.70 | +3.36 | +2.55 | IMPROVED, p 0.003 |
+
+**FAIL** (judge_one: FAIL vs cs_aro, PASS vs w_aro). Best of the NNMT2 sizers, and the direction-only head is a
+significant improvement over MT2B's 3-class head (same model otherwise). Risk vs cs_aro: Sharpe 2.68 vs 2.59, maxDD
+4.13 vs 4.49 (both n.s.); vs w_aro maxDD IMPROVED (4.13 vs 4.88). Seed 2 not run (gated on PASS / margin-INCONCLUSIVE;
+the cs_aro gaps are 1.7 / 0.6 pp, so neither half is within the 1 pp margin rule's PASS condition).

@@ -1,0 +1,13 @@
+{
+ "verdict": "PASS",
+ "failed": [],
+ "arm_pp": 57.619,
+ "ctl_pp": 51.703,
+ "early_gain_pp": 3.3619999999999948,
+ "late_gain_pp": 2.5539999999999985,
+ "paired": {
+  "verdict": "IMPROVED",
+  "delta_pp": 5.91752321071391,
+  "p": 0.003
+ }
+}
