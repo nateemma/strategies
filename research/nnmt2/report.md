@@ -145,3 +145,33 @@ best val signal MCC 0.062 (barrier-hit rows only; not comparable with the 3-clas
 significant improvement over MT2B's 3-class head (same model otherwise). Risk vs cs_aro: Sharpe 2.68 vs 2.59, maxDD
 4.13 vs 4.49 (both n.s.); vs w_aro maxDD IMPROVED (4.13 vs 4.88). Seed 2 not run (gated on PASS / margin-INCONCLUSIVE;
 the cs_aro gaps are 1.7 / 0.6 pp, so neither half is within the 1 pp margin rule's PASS condition).
+
+### MT2E scored 2026-11-03 (`NNMT2_LR_RI_TBA_DIR`, `research/head_sizer/nnmt2e/`)
+
+MT2A (no trading input, 3-class gbb trading head) with MT2D's direction-only signal head. Sizer score = p_signal_up.
+Label instrument `instrument_tba_dir_f00.json` PASS; arm instrument PASS both halves (trade set = width book in every
+fold). f00 best val signal MCC 0.077 (MT2D 0.062).
+
+| vs | arm | control | early gain | late gain | paired |
+|---|---:|---:|---:|---:|---|
+| cs_aro | 54.89 | 59.95 | -4.28 | -0.78 | UNCHANGED, p 0.15 (early WORSENED, p 0.017) |
+| w_aro | 54.89 | 51.44 | +0.57 | +2.88 | UNCHANGED, p 0.17 |
+| cs_nnmt2d (descriptive) | 54.89 | 57.62 | -2.58 | -0.16 | WORSENED, p 0.006 |
+| cs_nnmt2a (descriptive) | 54.89 | 55.38 | +0.26 | -0.75 | UNCHANGED, p 0.89 |
+
+**FAIL** (judge_one: FAIL vs cs_aro, PASS vs w_aro). Risk vs cs_aro unchanged (Sharpe 2.59 vs 2.59, maxDD 4.21 vs
+4.49). Seed 2 not run.
+
+Attribution across the four ATR-label arms (2 x 2: head type x trading input):
+
+| | 3-class head | direction-only head |
+|---|---:|---:|
+| no trading input | 55.38 (MT2A) | 54.89 (MT2E) |
+| binary trading input | 51.70 (MT2B) | 57.62 (MT2D) |
+
+The two factors interact: the direction-only head helps only with the trading input (+5.9 pp, p 0.003), and the
+trading input helps only with the direction-only head (+2.7 pp, p 0.006; with the 3-class head it costs 3.7 pp,
+n.s.). Without the trading input the head type makes no difference (-0.5 pp, p 0.89). So the earlier reading
+("the trading input costs ~3.7 pp") holds only for the 3-class head. A reading consistent with this: p(trade)
+supplies the "will it move" part, which the 3-class head already learns from its own label (redundant / noisy
+there), and which the direction-only head cannot learn because its timeouts are masked.

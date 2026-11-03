@@ -1,0 +1,35 @@
+{
+ "cs_nnmt2d": {
+  "verdict": "FAIL",
+  "failed": [
+   "early gain",
+   "late gain",
+   "paired",
+   "risk"
+  ],
+  "arm_pp": 54.887,
+  "ctl_pp": 57.619,
+  "early_gain_pp": -2.5749999999999957,
+  "late_gain_pp": -0.15700000000000003,
+  "paired": {
+   "verdict": "WORSENED",
+   "delta_pp": -2.733431474476566,
+   "p": 0.0058
+  }
+ },
+ "cs_nnmt2a": {
+  "verdict": "FAIL",
+  "failed": [
+   "late gain"
+  ],
+  "arm_pp": 54.887,
+  "ctl_pp": 55.383,
+  "early_gain_pp": 0.2569999999999979,
+  "late_gain_pp": -0.7530000000000001,
+  "paired": {
+   "verdict": "UNCHANGED",
+   "delta_pp": -0.49585327714316413,
+   "p": 0.8917
+  }
+ }
+}
