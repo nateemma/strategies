@@ -74,12 +74,16 @@ def main(argv=None) -> int:
     for fid in a.folds:
         rec[fid] = pick(fid)
         print(json.dumps(rec[fid]), flush=True)
+        save(rec)  # per fold, so a killed run loses at most the fold in progress
+    return 0
+
+
+def save(rec: dict) -> None:
     (HERE / "picks.json").write_text(json.dumps(rec, indent=1))
     plan = json.loads(PLAN.read_text())
     plan["thresholds"] = {f: r["threshold"] for f, r in sorted(rec.items())}
     plan["threshold_picks"] = {f: {k: v for k, v in r.items() if k != "fold"} for f, r in sorted(rec.items())}
     PLAN.write_text(json.dumps(plan, indent=2))
-    return 0
 
 
 if __name__ == "__main__":
