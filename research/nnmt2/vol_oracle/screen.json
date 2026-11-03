@@ -1,0 +1,72 @@
+{
+ "trades": 2012,
+ "mean_pp": 0.287,
+ "sd_pp": 4.1431,
+ "tests": {
+  "fvol48+": {
+   "gap_bottom20": -0.0777,
+   "p_value": 1.0,
+   "partial": 0.1521445231644411,
+   "sign_folds": 8,
+   "gap_share50": 0.2329,
+   "pass": false
+  },
+  "fvol48-": {
+   "gap_bottom20": -0.1064,
+   "p_value": 1.0,
+   "partial": -0.15214452316444108,
+   "sign_folds": 8,
+   "gap_share50": -0.2254,
+   "pass": false
+  },
+  "fvol192+": {
+   "gap_bottom20": 0.0351,
+   "p_value": 0.42916,
+   "partial": 0.08559094297630448,
+   "sign_folds": 7,
+   "gap_share50": -0.213,
+   "pass": false
+  },
+  "fvol192-": {
+   "gap_bottom20": 0.3984,
+   "p_value": 0.0447,
+   "partial": -0.08559094297630444,
+   "sign_folds": 7,
+   "gap_share50": 0.1993,
+   "pass": false
+  },
+  "fratio48+": {
+   "gap_bottom20": -0.5877,
+   "p_value": 1.0,
+   "partial": 0.14721866655671603,
+   "sign_folds": 8,
+   "gap_share50": -0.5087,
+   "pass": false
+  },
+  "fratio48-": {
+   "gap_bottom20": 0.6159,
+   "p_value": 0.0043,
+   "partial": -0.14721866655671603,
+   "sign_folds": 8,
+   "gap_share50": 0.5138,
+   "pass": false
+  },
+  "fratio192+": {
+   "gap_bottom20": -0.2929,
+   "p_value": 1.0,
+   "partial": 0.05820602064123171,
+   "sign_folds": 5,
+   "gap_share50": -0.5221,
+   "pass": false
+  },
+  "fratio192-": {
+   "gap_bottom20": 1.5749,
+   "p_value": 0.0001,
+   "partial": -0.058206020641231655,
+   "sign_folds": 5,
+   "gap_share50": 0.519,
+   "pass": false
+  }
+ },
+ "passed": []
+}
