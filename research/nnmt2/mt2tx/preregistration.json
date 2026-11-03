@@ -1,0 +1,89 @@
+{
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "decisions": [
+  "PASS (PROVISIONAL)",
+  "FAIL",
+  "INCONCLUSIVE"
+ ],
+ "date": "2026-11-03",
+ "title": "041 follow-up: MT2T with BARRIER EXITS (mt2tx) -- trade the triple-barrier label's own exit rule",
+ "label": "PROVISIONAL -- one era (2023-26). Committed before any barrier-exit backtest exists. NOT blind: mt2tr's result (-25.85, FAIL vs mt2b) and its diagnosis (entries on calm bars; a 4xATR hit there is far below the fixed 2.2% take-profit) motivated this arm; the user chose option 1 (exits matching the label). Nothing is adopted; adoption is the user's call.",
+ "hypothesis": "user, 2026-11-03: triple-barrier entries beat gbb entries. mt2tr failed because the ATR-scaled label was paired with fixed-% exits; trading the label's own exits tests the entries on the rule they were trained for",
+ "model": "MT2T's weights (NNMT2_LR_RI_TBE, key a7607db71629789a) and MT2B's (NNMT2_LR_RI_TBA_BT, d758d60b5819892e); never trains (model_source)",
+ "exits": "NNMT/_barrier_exits.py BarrierExitMixin: barriers from the signal bar (open_date - 15m): upper/lower = close x (1 +/- 4 x ATR14/close) (TrainingSignals._atr, the label's own), horizon 48 bars = SIGNAL_TBATR. On each candle, from the last closed candle: close >= upper -> barrier_up, close <= lower -> barrier_down, else 48th candle after the signal bar -> barrier_time; fills at the next open. Off: custom_exit take-profit / unclog / max-hold, exit signal (enable_exit_signal False), ROI (minimal_roi 100). Barrier exits skip the 1 h discretionary hold. custom_stoploss unchanged (grace -17% for 24 h = catastrophe stop only). Entries, guards, stake, adds unchanged.",
+ "arms": {
+  "mt2tx": "plan_mt2tx (MT2TX_fNN = NNMT2_LR_RI_TBE_BX): mt2tr's entries (same per-fold thresholds, research/nnmt2/mt2t/picks.json) + barrier exits",
+  "mt2bx": "plan_mt2bx (MT2BX_fNN = NNMT2_LR_RI_TBA_BT_BX): mt2b's entries (p(trade) >= 0.80) + barrier exits -- attribution only"
+ },
+ "instrument": {
+  "per_fold": "research/nnmt2/mt2tx.py check, both arms: (a) thresholds loaded as planned (mt2tx: picked 4 dp; mt2bx 0.80) and 0 entry violations against the committed signal tables (as instrument_mt2t); (b) exit reasons only barrier_up / barrier_down / barrier_time / stop_loss / trailing_stop_loss (the catastrophe stop) / force_exit (end of window); (c) replay: from the OHLC cache, recompute each trade's barriers and expected exit (first closed candle k in 1..48 past a barrier, else 48; fill = the next candle's open) -- reason and close_date must agree on >= 99% of barrier-exit trades per arm (ATR's EWM start differs between the cache and the backtest frame); (d) no zero-trade fold",
+  "fail": "INCONCLUSIVE, no P&L read"
+ },
+ "comparators": {
+  "bar": "mt2b (NNMT2_LR_RI_TBA_BT standalone, its own exits; 52.31 unjudged sum)"
+ },
+ "pass": "judge_one(mt2tx, mt2b) PASS",
+ "small_margin_rule": "if either half gain vs mt2b is < 1 pp, a PASS is INCONCLUSIVE pending a seed-2 repeat of both MT2T and MT2B",
+ "second_seed": "any PASS is PROVISIONAL until repeated on seed 2 (every half margin > 0 on both seeds)",
+ "descriptive": "judge_one(mt2tx, mt2tr) (the exit effect on triple-barrier entries); judge_one(mt2bx, mt2b) (the exit effect on gbb entries); judge_one(mt2tx, mt2bx) (the entry effect under barrier exits); exit-reason mix and per-trade pp by reason. Never adoption.",
+ "seen_before": [
+  "regime/arms standalone sums (wallet_profit_pct): mt_lr_ri_g24 40.86 (43.22 / -2.35), mt2 35.99, mt2a 32.12, mt2b 52.31 (38.26 / +14.06), mt2d 46.05 (40.92 / +5.13), mt2e 35.32; cs_aro 59.95, w_aro 51.44",
+  "all cs_nnmt2 / 2a / 2b / 2d / 2e verdicts (research/head_sizer/*/verdicts.json) and research/nnmt2/report.md",
+  "first-touch vs 48-bar-return direction agree on 78% of hit bars (cache, all history; descriptive)",
+  "mt2tr -25.85 (-49.35 / -28.82 vs mt2b), research/nnmt2/mt2t/verdicts.json; its exit-reason mix and calm-bar diagnosis (report.md MT2T section)"
+ ]
+}
