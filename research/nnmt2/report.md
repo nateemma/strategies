@@ -175,3 +175,26 @@ n.s.). Without the trading input the head type makes no difference (-0.5 pp, p 0
 ("the trading input costs ~3.7 pp") holds only for the 3-class head. A reading consistent with this: p(trade)
 supplies the "will it move" part, which the 3-class head already learns from its own label (redundant / noisy
 there), and which the direction-only head cannot learn because its timeouts are masked.
+
+### MT2T scored 2026-11-03 (`NNMT2_LR_RI_TBE` standalone, `research/nnmt2/mt2t/`)
+
+NNMT as its own strategy, triple-barrier entries: enter where p(hit) x p(up | hit) >= the fold's threshold, rate-matched
+to MT2B's p(trade) >= 0.80 on the validation tail (picks 0.37-0.43, `picks.json`). Heads: gbb trading head kept; hit
+head (either 4xATR barrier within 48 bars) reads the vx heads; direction head reads vx + trading. Same exits as MT2B.
+Instrument PASS 15/15 (thresholds loaded at 4 dp, 0 entry violations). Run notes: a memory kill during the pick, then
+two set-up bugs caught by the instrument before any P&L read (no params snapshot -> thresholds not applied; 2 dp rounding).
+
+| vs | arm | control | early gain | late gain | paired |
+|---|---:|---:|---:|---:|---|
+| mt2b (rule) | -25.85 | 52.31 | -49.35 | -28.82 | arm loses, p 0.000 |
+| mt_lr_ri_g24 (descriptive) | -25.85 | 40.86 | -54.31 | -12.41 | arm loses, p 0.0001 |
+| mt2d (descriptive) | -25.85 | 46.05 | -52.01 | -19.89 | arm loses, p 0.0002 |
+
+**FAIL.** 2244 trades (mt2b 3293), -0.35 pp/trade (mt2b +0.21), win rate 0.69 (0.75); losing in 12 of 15 folds.
+
+Why (descriptive): the score selects **calm** bars. Median ATR% at entry 0.002 vs mt2b 0.008 (4x lower); median p_vx48
+0.80 vs 0.30; realised vol does expand after entry (fratio48 1.12 vs 0.91). The barrier is 4 x ATR, so on a calm bar a
+"hit" is a ~0.8% move -- far short of the fixed 2.2% take-profit: take_profit exits 19% of trades (mt2b 40%), most
+exits are unclog_12h / trailing stops (-3.8 pp). Within mt2tr neither factor ranks P&L (p_hit, p_up quintiles flat);
+for mt2b, ATR% quintiles are monotone (-0.16 -> +0.81). So the label is learnable and the model predicts it, but an
+ATR-scaled label paired with fixed-% exits rewards the wrong bars: the label and the exits disagree on what a win is.

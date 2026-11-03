@@ -29,6 +29,14 @@ def refusals(pr: dict) -> list[str]:
                   if (p := _rec_path("mt2tr", f)).is_file() and p.stat().st_mtime <= float(ts)]
 
 
+def _descriptive(judge_one, pr: dict, ctl: str) -> dict:
+    """judge_one(mt2tr, ctl), or a note when ctl has no trades to pair with (mt2t at the inherited 0.80)."""
+    try:
+        return judge_one(pr, "mt2tr", ctl)
+    except IndexError:
+        return {"note": f"{ctl} has no trades on any fold; nothing to compare"}
+
+
 def main(argv=None) -> int:
     from research.nnnc_switches.judge import judge_one
 
@@ -44,9 +52,12 @@ def main(argv=None) -> int:
     res = {"label": pr["label"], "decision": {"decision": "PASS (PROVISIONAL)" if v == "PASS" else v,
                                               "reason": f"judge_one vs mt2b {bar['verdict']}"},
            "vs_mt2b": bar,
-           "descriptive": {c: judge_one(pr, "mt2tr", c) for c in ("mt_lr_ri_g24", "mt2d", "mt2t")}}
+           "descriptive": {c: _descriptive(judge_one, pr, c) for c in ("mt_lr_ri_g24", "mt2d", "mt2t")}}
     (HERE / "verdicts.json").write_text(json.dumps(res, indent=1, default=str))
     for k, r in [("mt2b", bar), *res["descriptive"].items()]:
+        if "note" in r:
+            print(f"vs {k}: {r['note']}")
+            continue
         print(f"vs {k}: {r['verdict']} arm {r['arm_pp']:.2f} ctl {r['ctl_pp']:.2f} early {r['early_gain_pp']:+.2f} "
               f"late {r['late_gain_pp']:+.2f} paired {r['paired']['verdict']} p {r['paired']['p']}")
     print("decision:", res["decision"])

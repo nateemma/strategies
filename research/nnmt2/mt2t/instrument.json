@@ -1,0 +1,155 @@
+{
+ "folds": {
+  "f00": {
+   "n_trades": 71,
+   "threshold": 0.4022,
+   "runtime_threshold": 0.4022,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.4023,
+   "pass": true
+  },
+  "f01": {
+   "n_trades": 137,
+   "threshold": 0.3686,
+   "runtime_threshold": 0.3686,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.3688,
+   "pass": true
+  },
+  "f02": {
+   "n_trades": 108,
+   "threshold": 0.3727,
+   "runtime_threshold": 0.3727,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.3728,
+   "pass": true
+  },
+  "f03": {
+   "n_trades": 21,
+   "threshold": 0.4213,
+   "runtime_threshold": 0.4213,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.4215,
+   "pass": true
+  },
+  "f04": {
+   "n_trades": 37,
+   "threshold": 0.4248,
+   "runtime_threshold": 0.4248,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.4249,
+   "pass": true
+  },
+  "f05": {
+   "n_trades": 256,
+   "threshold": 0.4113,
+   "runtime_threshold": 0.4113,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.4114,
+   "pass": true
+  },
+  "f06": {
+   "n_trades": 227,
+   "threshold": 0.392,
+   "runtime_threshold": 0.392,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.3921,
+   "pass": true
+  },
+  "f07": {
+   "n_trades": 175,
+   "threshold": 0.4034,
+   "runtime_threshold": 0.4034,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.4034,
+   "pass": true
+  },
+  "f08": {
+   "n_trades": 161,
+   "threshold": 0.4082,
+   "runtime_threshold": 0.4082,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.4083,
+   "pass": true
+  },
+  "f09": {
+   "n_trades": 222,
+   "threshold": 0.3963,
+   "runtime_threshold": 0.3963,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.3963,
+   "pass": true
+  },
+  "f10": {
+   "n_trades": 249,
+   "threshold": 0.3929,
+   "runtime_threshold": 0.3929,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.3929,
+   "pass": true
+  },
+  "f11": {
+   "n_trades": 201,
+   "threshold": 0.409,
+   "runtime_threshold": 0.409,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.409,
+   "pass": true
+  },
+  "f12": {
+   "n_trades": 121,
+   "threshold": 0.4253,
+   "runtime_threshold": 0.4253,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.4253,
+   "pass": true
+  },
+  "f13": {
+   "n_trades": 126,
+   "threshold": 0.4202,
+   "runtime_threshold": 0.4202,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.4204,
+   "pass": true
+  },
+  "f14": {
+   "n_trades": 132,
+   "threshold": 0.4268,
+   "runtime_threshold": 0.4268,
+   "threshold_loaded_ok": true,
+   "entries_without_score": 0,
+   "entry_violations": 0,
+   "entry_score_min": 0.427,
+   "pass": true
+  }
+ },
+ "pass": true
+}

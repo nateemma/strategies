@@ -120,8 +120,11 @@ def pick(arm: str, fid: str) -> int:
     HSS._no_transition()  # tr_scale needs a DataProvider offline; it re-tags / re-stakes, never changes the entry mask
     plan = _plan(arm)
     f = next(x for x in plan["folds"] if x["fold_id"] == fid)
-    rf.generate_fold(f, plan["base_strategy"], plan["family"], None, threshold=(plan.get("thresholds") or {}).get(fid), seed=1)
-    frames, strat = WP._frames(plan, fid, None)
+    et = (plan.get("thresholds") or {}).get(fid)  # mt2tr's picked entry threshold; None = the class's 0.80 (mt2b)
+    snap = plan.get("params_snapshot")
+    params = json.loads((USER.parent / snap).read_text()) if snap else None
+    rf.generate_fold(f, plan["base_strategy"], plan["family"], params, threshold=et, seed=1)
+    frames, strat = WP._frames(plan, fid, et)
     sc = np.concatenate([s["veto_score"].to_numpy(float)[s["enter_long"].fillna(0).to_numpy() == 1] for s in frames.values()])
     fin = sc[np.isfinite(sc)]
     t = round(float(np.quantile(fin, 0.2)), 4)
