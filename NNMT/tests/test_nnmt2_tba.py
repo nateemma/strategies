@@ -330,3 +330,62 @@ def test_vx_veto_keys_equal_their_bases():
     from NNMT2_LR_RI_TBE_VXV import NNMT2_LR_RI_TBE_VXV as TV
 
     assert _key(BV) == _key(BT) == "d758d60b5819892e" and _key(TV) == _key(T) == "a7607db71629789a"
+
+
+# --- barrier exits (research/nnmt2/mt2tx)
+
+class _Trade:
+    def __init__(self, open_date):
+        self.id, self.pair, self.open_date_utc = 1, "X/USDT", open_date
+
+
+class _DP:
+    def __init__(self, df):
+        self.df = df
+
+    def get_analyzed_dataframe(self, pair, timeframe):
+        return self.df, None
+
+
+def _bx_frame(path):
+    d = _bars(path)
+    d["date"] = pd.date_range("2024-01-01", periods=len(d), freq="15min", tz="UTC")
+    return d
+
+
+def _bx_exit(s, d, signal_i, last_i):
+    s.dp = _DP(d.iloc[: last_i + 1])
+    return s.custom_exit("X/USDT", _Trade(d["date"].iloc[signal_i] + pd.Timedelta("15min")), None, 0, 0)
+
+
+def test_bx_exits_match_the_label_barriers():
+    from Framework import TrainingSignals as TS
+    from NNMT2_LR_RI_TBE_BX import NNMT2_LR_RI_TBE_BX as X
+
+    rng = np.random.default_rng(0)
+    base = 100 * np.exp(np.cumsum(rng.normal(0, 0.001, 200)))
+    up = _bx_frame(np.r_[base[:100], base[99] * np.linspace(1, 1.05, 10), np.full(100, base[99] * 1.05)])
+    w = 4 * TS._atr(up.iloc[:100])[-1] / up["close"].iloc[99]
+    first = 100 + int(np.argmax(up["close"].to_numpy()[100:] >= up["close"].iloc[99] * (1 + w)))
+    s = X.__new__(X)
+    assert _bx_exit(s, up, 99, first - 1) is None and _bx_exit(X.__new__(X), up, 99, first) == "barrier_up"
+    dn = _bx_frame(np.r_[base[:100], base[99] * np.linspace(1, 0.95, 10), np.full(100, base[99] * 0.95)])
+    assert _bx_exit(X.__new__(X), dn, 99, 110) == "barrier_down"
+    flat = _bx_frame(np.r_[base[:100], np.full(110, base[99])])
+    assert _bx_exit(X.__new__(X), flat, 99, 146) is None and _bx_exit(X.__new__(X), flat, 99, 147) == "barrier_time"
+
+
+def test_bx_other_exits_off_and_keys_equal_their_bases():
+    from NNMT2_LR_RI_TBA_BT import NNMT2_LR_RI_TBA_BT as BT
+    from NNMT2_LR_RI_TBA_BT_BX import NNMT2_LR_RI_TBA_BT_BX as BX
+    from NNMT2_LR_RI_TBE import NNMT2_LR_RI_TBE as T
+    from NNMT2_LR_RI_TBE_BX import NNMT2_LR_RI_TBE_BX as TX
+
+    for x, b in ((TX, T), (BX, BT)):
+        assert x.sell_params["enable_exit_signal"] is False and b.sell_params["enable_exit_signal"] is True
+        assert {k: v for k, v in x.sell_params.items() if k != "enable_exit_signal"} == \
+               {k: v for k, v in b.sell_params.items() if k != "enable_exit_signal"}
+        assert x.buy_params == b.buy_params and x.minimal_roi == {"0": 100.0}
+    s = TX.__new__(TX)
+    assert s.confirm_trade_exit("X/USDT", None, "market", 1, 1, "gtc", "barrier_down", None)
+    assert _key(BX) == _key(BT) == "d758d60b5819892e" and _key(TX) == _key(T) == "a7607db71629789a"
