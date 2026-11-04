@@ -1,0 +1,94 @@
+{
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "decisions": [
+  "PASS (PROVISIONAL)",
+  "FAIL",
+  "INCONCLUSIVE"
+ ],
+ "date": "2026-11-03",
+ "title": "041 follow-up: MT2T retrained on a FLOORED barrier, max(2%, 4 x ATR14/close) (MT2F); EV-ranked entries with mt2b's own exits (mt2fevo)",
+ "label": "PROVISIONAL -- one era (2023-26). Committed before any NNMT2_LR_RI_TBF weight, table, pick or backtest exists. NOT blind: every MT2T arm's result is known (mt2tr -25.85, mt2tx -20.14, mt2tev 35.21, mt2tevo 40.64, all FAIL vs mt2b 52.31) and motivated it; the user chose this option (floor the label's barrier and retrain). Nothing is adopted; adoption is the user's call.",
+ "hypothesis": "user, 2026-11-03: triple-barrier entries beat gbb entries. Here the heads learn only tradeable-size barriers (the floor) instead of the EV ranking filtering calm bars out after training (mt2tr's entries: median barrier 0.83%, P(up | hit) 0.516).",
+ "model": "NNMT2_LR_RI_TBF (NNMT/NNMT2_LR_RI_TBF.py), plan_mt2f (seed 1; MT2F_fNN; same windows as plan_mt2t), key b9d535a9fc4190ca (!= MT2T a7607db71629789a). Identical to NNMT2_LR_RI_TBE except both barrier labels (hit, signal) use the framework labelers' pt = sl = 0.02 floor: barrier = max(0.02, 4 x ATR14/close), first close past either within 48 bars. Checkpoint epoch by val_signal_mcc, as MT2T.",
+ "floor_choice": "0.02 = 10 x the 0.2% round trip, declared before training from label statistics only (f00 training window 2021-01-01..2022-12-31, 9 pairs with data; XRP absent): floor binds on ~51% of bars (3%: ~75%), hit share 0.70 vs 0.80 unfloored (3%: 0.58), P(up | hit) 0.497. 2% keeps both hit classes populated while removing sub-cost barriers.",
+ "training_checks": "f00 trains first; the chain stops unless the train log shows 2-class hit and signal distributions and no ABORT (as MT2T's chain)",
+ "score": "EV = p_hit_hit x w x (2 p_signal_up - 1) - 0.002, w = max(0.02, 4 x ATR14/close) of the signal bar (EVEntryMixin with the floor; MT2F's own barrier)",
+ "thresholds": "per fold, research/nnmt2/mt2f.py pick, committed rule: validation tail as pick_mt2t / mt2tev (two-pass MT2F table whose test rows must equal the committed MT2F_fNN table, max |diff| <= 1e-6; research.hgb_sizer tails, volume > 0); target rate = MT2B's (research/nnmt2/mt2t/picks.json target_rate, the same tails); EV threshold = (1 - rate) quantile of EV, 6 dp (mt2fevo, mt2fev); score threshold = (1 - rate) quantile of p_hit x p_up, 4 dp (mt2fr)",
+ "arm": "mt2fevo (plan_mt2fevo, MT2FEVO_fNN = NNMT2_LR_RI_TBF_EVO: EV entries, NNMT2_LR_RI_TBE's own exits = mt2b's; never trains)",
+ "exits": "mt2fevo, mt2fr: the base's own exits (mt2b's vocabulary, research.nnmt2.mt2tev.OWN_EXITS). mt2fev: BarrierExitMixin on the floored barrier (stop / trailing / force_exit otherwise)",
+ "comparators": {
+  "bar": "mt2b (52.31 unjudged sum)"
+ },
+ "pass": "judge_one(mt2fevo, mt2b) PASS (research.nnnc_switches.judge.judge_one, rule above)",
+ "small_margin_rule": "if either half gain vs mt2b is < 1 pp, a PASS is INCONCLUSIVE pending a seed-2 repeat of both MT2F and MT2B",
+ "second_seed": "any PASS is PROVISIONAL until repeated on seed 2 (every half margin > 0 on both seeds)",
+ "instrument": {
+  "per_fold": "research/nnmt2/mt2f.py check, all three arms: runtime threshold == picked (6 dp); runtime SIGNAL_TBATR floor == 0.02; every trade's score (committed MT2F table; EV with cache ATR, tolerance 1e-5; p_hit x p_up, tolerance 1e-6) >= threshold; no entry without a score; exit reasons only the arm's vocabulary; no zero-trade fold; mt2fev barrier-exit replay (floored) agrees >= 99%",
+  "fail": "INCONCLUSIVE, no P&L read"
+ },
+ "descriptive": "judge_one(mt2fevo, mt2tevo) (the floor's effect, same design and exits); judge_one(mt2fr, mt2b) and (mt2fr, mt2tr) (does the floor fix the plain p(hit) x p(up) score); judge_one(mt2fev, mt2b) and (mt2fev, mt2tev) (barrier exits); judge_one(mt2fevo, mt2bx). Never adoption; only mt2fevo vs mt2b is the rule.",
+ "seen_before": [
+  "regime/arms standalone sums (wallet_profit_pct): mt_lr_ri_g24 40.86 (43.22 / -2.35), mt2 35.99, mt2a 32.12, mt2b 52.31 (38.26 / +14.06), mt2d 46.05 (40.92 / +5.13), mt2e 35.32; cs_aro 59.95, w_aro 51.44",
+  "all cs_nnmt2 / 2a / 2b / 2d / 2e verdicts (research/head_sizer/*/verdicts.json) and research/nnmt2/report.md",
+  "first-touch vs 48-bar-return direction agree on 78% of hit bars (cache, all history; descriptive)",
+  "mt2tr -25.85 (-49.35 / -28.82 vs mt2b), research/nnmt2/mt2t/verdicts.json; its exit-reason mix and calm-bar diagnosis (report.md MT2T section)",
+  "mt2tx -20.14 and mt2bx 43.13 (research/nnmt2/mt2tx/verdicts.json); their exit-reason / barrier-width / P(up|hit) breakdown (report.md mt2tx section); vx veto arms FAIL",
+  "mt2tev 35.21 (-14.13 / -2.97 vs mt2b; +32.52 / +22.82 vs mt2tx), research/nnmt2/mt2tev/verdicts.json; mt2tev picks (rate-matched EV thresholds near 0)",
+  "mt2tevo 40.64 (22.68 / 17.97; vs mt2b -15.58 / +3.91, UNCHANGED p 0.57), research/nnmt2/mt2tevo/verdicts.json",
+  "floor label statistics on f00's training window (floor_choice above; no P&L)"
+ ]
+}

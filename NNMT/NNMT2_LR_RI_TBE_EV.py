@@ -43,7 +43,9 @@ class EVEntryMixin:
     def _ev_score(self, n: int) -> np.ndarray:
         """EV for the last n rows of the frame being predicted (predictions align to the frame's end)."""
         df = self._ev_frame
-        w = self.SIGNAL_TBATR["atr_scale"] * TrainingSignals._atr(df) / np.maximum(df["close"].to_numpy(float), 1e-12)
+        tb = self.SIGNAL_TBATR
+        w = tb["atr_scale"] * TrainingSignals._atr(df) / np.maximum(df["close"].to_numpy(float), 1e-12)
+        w = np.maximum(w, tb.get("floor", 0.0))  # MT2F's floored barrier (NNMT2_LR_RI_TBF)
         return ev_score(self._head_probs["hit"][:, 1], self._head_probs["signal"][:, 1], w[len(w) - n:], self.EV_COST)
 
     def _trading_actions(self, trading, threshold):

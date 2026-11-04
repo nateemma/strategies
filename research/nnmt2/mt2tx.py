@@ -86,7 +86,7 @@ def replay(t: pd.DataFrame, spec: dict, cache: dict) -> pd.DataFrame:
             continue
         i = int(i[0])
         cl = c["close"].to_numpy(float)
-        w = max(1e-9, spec["atr_scale"] * c["atr"].iloc[i] / cl[i])
+        w = max(spec.get("floor", 1e-9), spec["atr_scale"] * c["atr"].iloc[i] / cl[i])
         fut = cl[i + 1: i + spec["horizon"] + 1]
         hit = np.flatnonzero((fut >= cl[i] * (1 + w)) | (fut <= cl[i] * (1 - w)))
         k = int(hit[0]) + 1 if len(hit) else spec["horizon"]

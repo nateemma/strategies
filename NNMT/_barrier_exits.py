@@ -27,7 +27,7 @@ REASONS = ("barrier_up", "barrier_down", "barrier_time")
 class BarrierExitMixin:
     MODEL_KEY_IGNORED = ("BARRIER_EXIT", "minimal_roi", "sell_params")
     MODEL_KEY_METHODS_IGNORED = ("custom_exit", "confirm_trade_exit", "_barrier")
-    BARRIER_EXIT = None  # {"horizon": bars, "atr_scale": k}; None -> the class's SIGNAL_TBATR
+    BARRIER_EXIT = None  # {"horizon": bars, "atr_scale": k[, "floor": f]}; None -> the class's SIGNAL_TBATR
     minimal_roi = {"0": 100.0}
 
     def __init_subclass__(cls, **kwargs):
@@ -48,7 +48,7 @@ class BarrierExitMixin:
                 return None
             spec = self.BARRIER_EXIT or self.SIGNAL_TBATR
             c = float(df["close"].iloc[i[-1]])
-            w = max(1e-9, spec["atr_scale"] * TrainingSignals._atr(df.iloc[: i[-1] + 1])[-1] / max(c, 1e-12))
+            w = max(spec.get("floor", 1e-9), spec["atr_scale"] * TrainingSignals._atr(df.iloc[: i[-1] + 1])[-1] / max(c, 1e-12))
             cache[key] = (signal, c * (1.0 + w), c * (1.0 - w))
         return cache[key]
 

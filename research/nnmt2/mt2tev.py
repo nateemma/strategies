@@ -43,16 +43,19 @@ OWN_EXITS = {"take_profit", "trailing_stop_loss", "unclog_12h", "unclog_1d", "ro
 EV_TOL = 1e-5  # ATR's EWM start differs between the cache and the backtest frame
 
 
-def _ev(t: pd.DataFrame, cache: dict) -> np.ndarray:
-    """EV per row (pair, date, p_hit_hit, p_signal_up) with ATR14 from the OHLC cache."""
+def _ev(t: pd.DataFrame, cache: dict, spec: dict | None = None) -> np.ndarray:
+    """EV per row (pair, date, p_hit_hit, p_signal_up) with ATR14 from the OHLC cache; spec = the barrier
+    (SIGNAL_TBATR; default MT2T's)."""
     from NNMT2_LR_RI_TBE_EV import NNMT2_LR_RI_TBE_EV as X, ev_score
     from research.nnmt2.mt2tx import _ohlc
 
+    spec = spec or X.SIGNAL_TBATR
     w = []
     for pair, g in t.groupby("pair", sort=False):
         c = cache.setdefault(pair, _ohlc(pair))
         m = g[["date"]].merge(c[["date", "atr", "close"]], on="date", how="left")
-        w.append(pd.Series((X.SIGNAL_TBATR["atr_scale"] * m["atr"] / m["close"]).to_numpy(), index=g.index))
+        w.append(pd.Series(np.maximum(spec["atr_scale"] * m["atr"] / m["close"], spec.get("floor", 0.0)).to_numpy(),
+                           index=g.index))
     w = pd.concat(w).reindex(t.index).to_numpy(float)
     return ev_score(t["p_hit_hit"].to_numpy(float), t["p_signal_up"].to_numpy(float), w, X.EV_COST)
 

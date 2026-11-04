@@ -416,3 +416,67 @@ def test_ev_key_equals_mt2t_and_barrier_exits_on():
 
     assert _key(X) == _key(T) == "a7607db71629789a"
     assert X.sell_params["enable_exit_signal"] is False and X.minimal_roi == {"0": 100.0}
+
+
+# --- NNMT2_LR_RI_TBF (MT2F): MT2T on a floored barrier, max(2%, 4 x ATR14/close) (research/nnmt2/mt2f)
+
+def _brute_first(close, w, horizon=48):
+    up, dn = np.zeros(len(close), bool), np.zeros(len(close), bool)
+    for t in range(len(close) - 1):
+        fut = close[t + 1: t + horizon + 1]
+        u = np.flatnonzero(fut >= close[t] * (1 + w[t]))
+        d = np.flatnonzero(fut <= close[t] * (1 - w[t]))
+        iu, idn = (u[0] if len(u) else 10**9), (d[0] if len(d) else 10**9)
+        up[t], dn[t] = iu < idn, idn < iu
+    return up, dn
+
+
+def test_tbf_labels_follow_the_floored_barrier():
+    from Framework import TrainingSignals as TS
+    from NNMT2_LR_RI_TBF import NNMT2_LR_RI_TBF as F
+
+    rng = np.random.default_rng(4)
+    b = _bars(100 * np.exp(np.cumsum(np.r_[rng.normal(0, 0.002, 750), rng.normal(0, 0.008, 750)])))  # calm, then wild
+    c = b["close"].to_numpy()
+    w = np.maximum(0.02, 4 * TS._atr(b) / c)
+    assert 0.2 < (w == 0.02).mean() < 0.98                     # the floor binds on some bars, not all
+    up, dn = _brute_first(c, w)
+    s = F.__new__(F)
+    y, hit = s.signal_labels(b), s.hit_labels(b)
+    assert (hit == (up | dn)).all() and (y[up] == 1).all() and (y[dn] == 0).all() and (y[~(up | dn)] == -1).all()
+    # a 1.5% move in a calm market: MT2T's barrier (~1%) is hit, MT2F's 2% floor is not
+    from NNMT2_LR_RI_TBE import NNMT2_LR_RI_TBE as T
+
+    base = 100 * np.exp(np.cumsum(rng.normal(0, 0.001, 200)))
+    small = _bars(np.r_[base[:100], base[99] * np.linspace(1, 1.015, 10), np.full(100, base[99] * 1.015)])
+    assert T.__new__(T).hit_labels(small)[99] == 1 and s.hit_labels(small)[99] == 0
+
+
+def test_tbf_keys_distinct_and_arms_share_it():
+    from NNMT2_LR_RI_TBE import NNMT2_LR_RI_TBE as T
+    from NNMT2_LR_RI_TBF import NNMT2_LR_RI_TBF as F
+    from NNMT2_LR_RI_TBF_EV import NNMT2_LR_RI_TBF_EV as FEV
+    from NNMT2_LR_RI_TBF_EVO import NNMT2_LR_RI_TBF_EVO as FEVO
+
+    assert _key(T) == "a7607db71629789a" and _key(F) != _key(T)
+    assert _key(FEV) == _key(FEVO) == _key(F)
+    assert F.HEAD_SPECS == T.HEAD_SPECS and F.SIGNAL_TBATR == {"horizon": 48, "atr_scale": 4.0, "floor": 0.02}
+    assert FEV.sell_params["enable_exit_signal"] is False and FEVO.sell_params == F.sell_params
+
+
+def test_tbf_ev_and_barrier_exits_use_the_floor():
+    from Framework import TrainingSignals as TS
+    from NNMT2_LR_RI_TBF_EV import NNMT2_LR_RI_TBF_EV as X
+
+    rng = np.random.default_rng(1)
+    d = _bars(100 * np.exp(np.cumsum(rng.normal(0, 0.001, 60))))
+    s = X.__new__(X)
+    s._ev_frame = d
+    p_hit, p_up = np.full(10, 0.9), np.linspace(0.3, 0.9, 10)
+    s._head_probs = {"hit": np.c_[1 - p_hit, p_hit], "signal": np.c_[1 - p_up, p_up]}
+    w = np.maximum(0.02, 4 * TS._atr(d) / d["close"].to_numpy())
+    assert (w[-10:] == 0.02).all() and np.allclose(s._ev_score(10), 0.9 * 0.02 * (2 * p_up - 1) - 0.002)
+    base = 100 * np.exp(np.cumsum(rng.normal(0, 0.001, 200)))
+    up = _bx_frame(np.r_[base[:100], base[99] * np.linspace(1, 1.03, 10), np.full(100, base[99] * 1.03)])
+    first = 100 + int(np.argmax(up["close"].to_numpy()[100:] >= up["close"].iloc[99] * 1.02))
+    assert _bx_exit(X.__new__(X), up, 99, first - 1) is None and _bx_exit(X.__new__(X), up, 99, first) == "barrier_up"
