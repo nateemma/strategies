@@ -8,6 +8,12 @@ questions:
 2. can NNMT be a good strategy **on its own**, with entries from triple-barrier labels instead of NNNC's gbb label
    (the **NNMT2** work, in progress)?
 
+> **ARO** — the name used all over this page — is NNNC's reference model, `NNNC/NNNC_A_Raw_Open.py` ("**A**
+> **R**aw, **O**pen"): a bare LSTM (`LSTM_RAW`) trained on the gbb_path label from 24 indicators, run at the
+> guards-**open**, threshold-0.80 operating point. Its p(buy) is the score in `cs_aro`, its operating point is the
+> one NNMT models run at, and `w_aro` takes its width cut from ARO's entry count. Its walk-forward plan is
+> `evaluation/folds/plan_wf_aro_b030.json`; its signal tables are `ARO_fNN` in `research/nnnc_framework/signals/`.
+
 This page is the human guide: what was tried, in what order, what it found, and a key to the classes. The
 detailed numbers live in `research/nnmt/report.md` (feature 040) and `research/nnmt2/report.md` (feature 041).
 Everything below is **PROVISIONAL**: one market era (2023-26), mostly one training seed, and nothing in this
@@ -33,8 +39,30 @@ family has been adopted for live trading.
 Most of this work is judged on the same walk-forward harness and against the same few yardsticks.
 
 **Walk-forward folds.** 15 folds, `f00`–`f14`. Each trains on everything from 2021-01 up to the fold's start and
-tests on the next 90 days (2023-01 → 2026-09). "Early" = f00–f07, "late" = f08–f14. Results are summed wallet
-profit % over the 15 test windows ("pp"). An edge has to show in **both** halves.
+tests on the next 90 days. "Early" = f00–f07, "late" = f08–f14. An edge has to show in **both** halves.
+
+**What the profit numbers mean ("pp").** Each fold is a separate backtest that starts from a fresh **10,000 USDT**
+wallet (`config/config_wf.json`: 900 USDT stake, at most 10 open trades, 0.1% fee each side; no slippage model
+yet). A fold's result is its profit as a % of that 10,000 (`wallet_profit_pct`), and a quoted figure is the
+**sum over the 15 test windows**, not a compounded return. The windows cover:
+
+| | folds | test period | days | years |
+|---|---|---|---:|---:|
+| all | f00–f14 | 2023-01-01 → 2026-09-07 | 1,345 | 3.68 |
+| early | f00–f07 | 2023-01-01 → 2024-12-21 | 720 | 1.97 |
+| late | f08–f14 | 2024-12-21 → 2026-09-07 | 625 | 1.71 |
+
+So **divide a 15-fold figure by 3.68 for a simple yearly rate.** Examples:
+
+| run | 15-fold pp | ≈ per year | on a 10,000 USDT wallet |
+|---|---:|---:|---:|
+| `mt2b` (best NNMT standalone) | 52.31 | 14.2% | ≈ +1,420 USDT / yr |
+| — its early half | 38.26 | 19.4% | ≈ +1,940 USDT / yr |
+| — its late half | 14.06 | 8.2% | ≈ +820 USDT / yr |
+| `cs_aro` (NNNC reference sizer) | 59.95 | 16.3% | ≈ +1,630 USDT / yr |
+| `w_aro` (width book) | 51.44 | 14.0% | ≈ +1,400 USDT / yr |
+
+These are backtest figures before slippage. The live cost model (`research/live_pnl`) has not been applied yet.
 
 **Standalone run.** The strategy's own model decides entries. Tags like `mt`, `mt_lr_ri_g24`, `mt2b` are
 standalone NNMT runs (records in `regime/arms/<tag>_fNN_FNN.json`).
