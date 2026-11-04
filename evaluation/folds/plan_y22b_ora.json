@@ -1,7 +1,7 @@
 {
   "run_id": "y22b_ora",
   "family": "NNMT",
-  "base_strategy": "NNMT2_LR_RI_TBA_BT_ORA",
+  "base_strategy": "NNMT2_LR_RI_TBA_BT_ORA_Y22",
   "anchored": false,
   "min_train_days": 730,
   "test_days": 90,
@@ -12,7 +12,7 @@
   "validated": true,
   "validation_errors": [],
   "params_sha": null,
-  "note": "label ORACLE (lookahead ceiling, research/bear2022; user 2026-11-04): NNMT2_LR_RI_TBA_BT_ORA on plan_y22b's windows",
+  "note": "label ORACLE (lookahead ceiling, research/bear2022; user 2026-11-04): NNMT2_LR_RI_TBA_BT_ORA on plan_y22b's windows Stand-in: saved_data/transition_v2_y22 (fit 2023-01-02..2026-09-07, never saw 2022).",
   "folds": [
     {
       "fold_id": "f00",

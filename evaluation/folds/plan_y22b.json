@@ -1,7 +1,7 @@
 {
   "run_id": "y22_y22b",
   "family": "NNMT",
-  "base_strategy": "NNMT2_LR_RI_TBA_BT",
+  "base_strategy": "NNMT2_LR_RI_TBA_BT_Y22",
   "anchored": false,
   "min_train_days": 730,
   "test_days": 90,
@@ -12,7 +12,7 @@
   "validated": true,
   "validation_errors": [],
   "params_sha": null,
-  "note": "2022 bear-market check (user 2026-11-04, option 2; DESCRIPTIVE, not walk-forward): NNMT2_LR_RI_TBA_BT trained on 2023-01-02..2026-09-07 (after the test era), tested on 2022 quarters. Same base, config and params as plan_mt2b.",
+  "note": "2022 bear-market check (user 2026-11-04, option 2; DESCRIPTIVE, not walk-forward): NNMT2_LR_RI_TBA_BT trained on 2023-01-02..2026-09-07 (after the test era), tested on 2022 quarters. Same base, config and params as plan_mt2b. Stand-in: saved_data/transition_v2_y22 (fit 2023-01-02..2026-09-07, never saw 2022).",
   "folds": [
     {
       "fold_id": "f00",

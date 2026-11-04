@@ -648,11 +648,13 @@ def standin_frames(end: pd.Timestamp, decimals: int | None = None, source: str =
 
 
 def fit_standin(cutoff: pd.Timestamp, check_fold: str | None = None, decimals: int | None = None,
-                root: str = "transition", bootstrap: int | None = None, source: str = "dataframe") -> dict:
+                root: str = "transition", bootstrap: int | None = None, source: str = "dataframe",
+                fit_start: pd.Timestamp | None = None) -> dict:
     """`decimals` rounds every input (amendment preregistration_transition_round.json); `root` is the
     saved_data/ subdirectory; `bootstrap` N fits each cell on a bootstrap resample of its fit rows drawn as
     the screen's (default_rng([N, fold, H, level, direction]), HGB random_state N; needs check_fold). With a
-    fold, the fit's tail and test predictions are written beside the models (pred.parquet)."""
+    fold, the fit's tail and test predictions are written beside the models (pred.parquet). `fit_start` drops fit rows
+    before it (research/bear2022: a stand-in that never saw the 2022 test era)."""
     import joblib
     import sklearn
     from sklearn.ensemble import HistGradientBoostingClassifier
@@ -679,7 +681,8 @@ def fit_standin(cutoff: pd.Timestamp, check_fold: str | None = None, decimals: i
     meta = {"cutoff": str(cutoff), "cells": cells, "features": feats, "tail_percentiles": {}, "fit_rows": {},
             "tail_rows": {}, "data_last": str(last), "sklearn": sklearn.__version__,
             "rule": "preregistration_transition.json stand_in (fit < cutoff - tail_days - H, hourly; tail [cutoff - tail_days, cutoff - H))",
-            "input_decimals": decimals, "bootstrap": bootstrap, "input_source": source}
+            "input_decimals": decimals, "bootstrap": bootstrap, "input_source": source,
+            "fit_start": None if fit_start is None else str(fit_start)}
     preds = []
     check = {}
     for cell in cells:
@@ -691,6 +694,7 @@ def fit_standin(cutoff: pd.Timestamp, check_fold: str | None = None, decimals: i
         purge = H * BAR
         tr = t["tradeable"] & (t["date"] < tail0 - purge) & y_all.notna()
         tr &= (t["date"].dt.minute == 0) if pr["stand_in"]["hourly_train"] else True
+        tr &= (t["date"] >= fit_start) if fit_start is not None else True
         tail = t["tradeable"] & (t["date"] >= tail0) & (t["date"] < cutoff - purge)
         y = y_all[tr].to_numpy() > 0.5
         Xf = t.loc[tr, feats].to_numpy(np.float32)
@@ -760,6 +764,7 @@ def main(argv=None) -> int:
     ap.add_argument("--root", default="transition", help="fit only: saved_data/ subdirectory")
     ap.add_argument("--source", choices=("dataframe", "history"), default="dataframe",
                     help="fit only: v1 inputs (host dataframe columns) or v2 (history_features on OHLCV grids)")
+    ap.add_argument("--fit-start", help="fit only: YYYYMMDD, drop fit rows before it")
     ap.add_argument("--fold")
     ap.add_argument("--models")
     ap.add_argument("--cell")
@@ -799,7 +804,8 @@ def main(argv=None) -> int:
             return 2
         cutoff = _ts(next(x for x in _folds() if x["fold_id"] == a.fold)["test_start"]) if a.fold else \
             pd.Timestamp(a.cutoff, tz="UTC")
-        meta = fit_standin(cutoff, a.fold, a.decimals, a.root, a.random_state if a.bootstrap else None, a.source)
+        meta = fit_standin(cutoff, a.fold, a.decimals, a.root, a.random_state if a.bootstrap else None, a.source,
+                           pd.Timestamp(a.fit_start, tz="UTC") if a.fit_start else None)
         print(json.dumps({k: meta[k] for k in ("cutoff", "tail_percentiles", "fit_rows", "check_vs_tables") if k in meta},
                          indent=1, default=str))
         return 0
