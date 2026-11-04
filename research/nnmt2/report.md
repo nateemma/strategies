@@ -251,3 +251,21 @@ from -20 to +35 (+55 pp, IMPROVED): median barrier 3.58% (mt2tx 0.83%), P(up | h
 +0.134 pp/trade (mt2tx -0.212). Under identical exits mt2tev now beats the gbb entries per trade (+0.134 vs mt2bx
 +0.110) and in the late half (+11.4 pp, n.s.); it loses early (-19.3). mt2b's own exits beat the barrier exits for gbb
 entries (mt2bx vs mt2b -9.2 pp, late -14.3), so part of the remaining gap to the bar is the exit set, not the entries.
+
+### mt2tevo scored 2026-11-03 (mt2tev's EV entries with mt2b's own exits; `research/nnmt2/mt2tevo/`)
+
+Like-for-like with the bar: same exit set as mt2b, mt2tev's EV-ranked entries and thresholds. Instrument PASS after an
+amendment made before any P&L read (the own-exit vocabulary had omitted metric_overbought, which mt2b itself uses);
+records regenerated after the amendment (deterministic).
+
+| mt2tevo vs | arm | control | early gain | late gain | paired |
+|---|---:|---:|---:|---:|---|
+| mt2b (rule) | 40.64 | 52.31 | -15.58 | +3.91 | UNCHANGED, p 0.57 |
+| mt2tev (barrier exits) | 40.64 | 35.21 | -1.45 | +6.88 | UNCHANGED, p 0.78 |
+| mt2tr (same exits, p(hit) x p(up)) | 40.64 | -25.85 | +33.77 | +32.72 | IMPROVED, p 0.0006 |
+| mt2bx | 40.64 | 43.13 | -20.73 | +18.24 | UNCHANGED, p 0.93 |
+
+**FAIL** (early half negative). Halves: mt2tevo 22.68 / 17.97 vs mt2b 38.26 / 14.06. With the bar's own exits the
+triple-barrier entries win the late half (+3.9, n.s.) and lose the early half (-15.6); the same early-loss / late-gain
+pattern as mt2tev vs mt2bx. The EV ranking is the lever (+66 pp over mt2tr on the same exits, both halves); the exit
+set adds ~5 pp (n.s.).
