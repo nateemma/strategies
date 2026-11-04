@@ -389,3 +389,30 @@ def test_bx_other_exits_off_and_keys_equal_their_bases():
     s = TX.__new__(TX)
     assert s.confirm_trade_exit("X/USDT", None, "market", 1, 1, "gtc", "barrier_down", None)
     assert _key(BX) == _key(BT) == "d758d60b5819892e" and _key(TX) == _key(T) == "a7607db71629789a"
+
+
+# --- EV-ranked entries (research/nnmt2/mt2tev)
+
+def test_ev_entries_rank_by_expected_value_aligned_to_the_end():
+    from Framework import TrainingSignals as TS
+    from NNMT2_LR_RI_TBE_EV import NNMT2_LR_RI_TBE_EV as X
+
+    rng = np.random.default_rng(1)
+    d = _bars(100 * np.exp(np.cumsum(rng.normal(0, 0.003, 60))))
+    s = X.__new__(X)
+    s._ev_frame = d
+    p_hit, p_up = np.full(10, 0.9), np.linspace(0.3, 0.9, 10)
+    s._head_probs = {"hit": np.c_[1 - p_hit, p_hit], "signal": np.c_[1 - p_up, p_up]}
+    w = 4 * TS._atr(d) / d["close"].to_numpy()
+    want = 0.9 * w[-10:] * (2 * p_up - 1) - 0.002
+    assert np.allclose(s._ev_score(10), want)
+    acts = s._trading_actions(np.zeros((10, 2)), 0.0)
+    assert ((acts == 2) == (want >= 0)).all() and (acts[:3] == 1).all()
+
+
+def test_ev_key_equals_mt2t_and_barrier_exits_on():
+    from NNMT2_LR_RI_TBE import NNMT2_LR_RI_TBE as T
+    from NNMT2_LR_RI_TBE_EV import NNMT2_LR_RI_TBE_EV as X
+
+    assert _key(X) == _key(T) == "a7607db71629789a"
+    assert X.sell_params["enable_exit_signal"] is False and X.minimal_roi == {"0": 100.0}
