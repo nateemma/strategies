@@ -313,3 +313,28 @@ replay 3699/3700).
 mt2wevo 6.4 (early 5.6, late 7.3); mt2wev 9.7 (early 9.8, late 9.7 -- the most even split of any 041 arm, and its late
 half beats mt2b's 8.2); mt2b 14.2 (19.4 / 8.2). The weighting does not close the early gap; with barrier exits it ties
 its unweighted twin (+0.7 pp, n.s.).
+
+### mt2wfix scored 2026-11-04 (two early-gap fixes on MT2W's weights; `research/nnmt2/mt2wfix/`)
+
+From the early-gap diagnostic (`research/nnmt2/early_gap.json`): EV entries sit on wider barriers and lose on volatility
+spikes. Post-model, same weights (key af76bb4324474dc0), same exits as mt2wevo, thresholds rate-matched to MT2B:
+mt2wcap caps the EV barrier term at w <= 3%; mt2wspk vetoes entries where ATR14/close > the 90th percentile of its own
+previous 672 bars. Instrument PASS on all 30 arm-folds after one check fix (below), no P&L read before it.
+
+| arm vs | arm | control | early gain | late gain | paired |
+|---|---:|---:|---:|---:|---|
+| **mt2wcap vs mt2wevo (rule)** | 13.80 | 23.37 | -0.41 | -9.15 | UNCHANGED, p 0.62 |
+| **mt2wspk vs mt2wevo (rule)** | -2.81 | 23.37 | -7.76 | -18.42 | ARM_LOSES, p 0.21 |
+| mt2wcap vs mt2b | 13.80 | 52.31 | -27.71 | -10.80 | UNCHANGED, p 0.06 |
+| mt2wspk vs mt2b | -2.81 | 52.31 | -35.05 | -20.07 | ARM_LOSES, p 0.01 |
+| mt2wspk vs mt2wcap | -2.81 | 13.80 | -7.34 | -9.27 | ARM_LOSES, p 0.35 |
+
+**Both FAIL.** %/yr: mt2wcap 3.8, mt2wspk -0.8, vs mt2wevo 6.4. The cap leaves the early half where it was (-0.4) and
+costs the late half; the spike veto costs both: the wide-barrier / high-volatility entries carry more of the EV arm's
+profit than its losses, so the early gap is not a wide-barrier problem.
+
+Check fix (instrument, not the arm): the first check flagged 1 of 95 mt2wspk f02 entries (XRP 2023-07-15) as on a
+vetoed bar. XRP's data resumes 2023-07-14 13:00 after the binance.us delisting; backtesting loads from there, so the
+strategy's 672-bar window was not yet full (no veto, as specified), while the check's cache gap-fills the delisting with
+flat bars (reference ATR ~0, veto everywhere). The check's spike replay now starts each pair at freqtrade's first real
+candle (`_frame_start`).

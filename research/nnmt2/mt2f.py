@@ -134,6 +134,17 @@ def _ev(t: pd.DataFrame, cache: dict, cap: float | None = None) -> np.ndarray:
     return ev(t, cache, spec if cap is None else {**spec, "cap": cap})
 
 
+def _frame_start(pair: str, start) -> pd.Timestamp:
+    """First candle freqtrade loads for `pair` from `start` (as backtesting does: no fill before the data resumes)."""
+    from freqtrade.configuration import TimeRange
+    from freqtrade.data import history
+    from research.indicator_screen import harvest as H
+
+    d = history.load_pair_history(pair=pair, timeframe="15m", datadir=H.base_config()["datadir"],
+                                  timerange=TimeRange("date", None, int(start.timestamp()), 0))
+    return d["date"].min()
+
+
 def _spike(t: pd.DataFrame, cache: dict, start=None, tol: float = 0.0) -> np.ndarray:
     """mt2wfix's spike veto per row (pair, date), on the cache from `start` (the backtest frame's first candle)."""
     from NNMT2_LR_RI_TBE_EV import TrainingSignals as TS
@@ -142,7 +153,9 @@ def _spike(t: pd.DataFrame, cache: dict, start=None, tol: float = 0.0) -> np.nda
     sp, out = ST["spike"], pd.Series(False, index=t.index)
     for pair, g in t.groupby("pair", sort=False):
         c = cache.setdefault(pair, _ohlc(pair))
-        c = (c[c["date"] >= start] if start is not None else c).reset_index(drop=True)
+        if start is not None:  # the backtest frame starts at the first real candle >= start; the cache gap-fills
+            c = c[c["date"] >= _frame_start(pair, start)]  # delistings (XRP 2021-01..2023-07) with flat bars
+        c = c.reset_index(drop=True)
         r = pd.Series(TS._atr(c) / np.maximum(c["close"].to_numpy(float), 1e-12))
         ref = r.rolling(sp["window"], min_periods=sp["window"]).quantile(sp["q"]).shift(1)
         v = pd.DataFrame({"date": c["date"], "veto": (r > ref * (1 + tol)).to_numpy()})
