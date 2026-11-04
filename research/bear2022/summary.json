@@ -1,0 +1,147 @@
+{
+ "note": "2022 bear-market check (user request 2026-11-04, \"option 2\"; DESCRIPTIVE, not walk-forward): mt2b and ARO\nstandalone, each trained ONCE on 2023-01-02..2026-09-07 (after the test era, so it has seen the future), tested on\nthe four 2022 quarters (plans evaluation/folds/plan_y22b.json, plan_y22aro.json). Answers only \"does a rule learned\nin 2023-26 survive a bear market?\" -- never a verdict.",
+ "quarters": {
+  "f00": {
+   "window": "20220101-20220401",
+   "buy_hold_ew_pct": -13.55,
+   "pairs_with_data": 10
+  },
+  "f01": {
+   "window": "20220401-20220701",
+   "buy_hold_ew_pct": -63.36,
+   "pairs_with_data": 10
+  },
+  "f02": {
+   "window": "20220701-20221001",
+   "buy_hold_ew_pct": 6.6,
+   "pairs_with_data": 10
+  },
+  "f03": {
+   "window": "20221001-20230101",
+   "buy_hold_ew_pct": -28.36,
+   "pairs_with_data": 10
+  }
+ },
+ "arms": {
+  "mt2b": {
+   "quarters": {
+    "f00": {
+     "pnl_pct": -6.686,
+     "trades": 502,
+     "max_dd_pct": 20.868,
+     "win_rate": 71.7
+    },
+    "f01": {
+     "pnl_pct": -29.605,
+     "trades": 716,
+     "max_dd_pct": 40.056,
+     "win_rate": 70.4
+    },
+    "f02": {
+     "pnl_pct": -3.039,
+     "trades": 328,
+     "max_dd_pct": 10.736,
+     "win_rate": 71.6
+    },
+    "f03": {
+     "pnl_pct": -13.116,
+     "trades": 221,
+     "max_dd_pct": 19.136,
+     "win_rate": 73.8
+    }
+   },
+   "year_2022_pct": -52.45,
+   "walk_forward_2023_26_pct_per_year": 14.21
+  },
+  "ARO standalone": {
+   "quarters": {
+    "f00": {
+     "pnl_pct": 1.472,
+     "trades": 59,
+     "max_dd_pct": 2.866,
+     "win_rate": 64.4
+    },
+    "f01": {
+     "pnl_pct": -4.982,
+     "trades": 208,
+     "max_dd_pct": 13.742,
+     "win_rate": 62.5
+    },
+    "f02": {
+     "pnl_pct": -2.113,
+     "trades": 25,
+     "max_dd_pct": 2.833,
+     "win_rate": 68.0
+    },
+    "f03": {
+     "pnl_pct": -2.0,
+     "trades": 69,
+     "max_dd_pct": 8.083,
+     "win_rate": 59.4
+    }
+   },
+   "year_2022_pct": -7.62,
+   "walk_forward_2023_26_pct_per_year": 11.6
+  },
+  "mt2b label ORACLE": {
+   "quarters": {
+    "f00": {
+     "pnl_pct": 97.167,
+     "trades": 801,
+     "max_dd_pct": 8.027,
+     "win_rate": 93.9
+    },
+    "f01": {
+     "pnl_pct": 83.925,
+     "trades": 969,
+     "max_dd_pct": 9.774,
+     "win_rate": 89.9
+    },
+    "f02": {
+     "pnl_pct": 49.373,
+     "trades": 551,
+     "max_dd_pct": 1.36,
+     "win_rate": 94.7
+    },
+    "f03": {
+     "pnl_pct": 38.586,
+     "trades": 335,
+     "max_dd_pct": 3.07,
+     "win_rate": 93.7
+    }
+   },
+   "year_2022_pct": 269.05,
+   "walk_forward_2023_26_pct_per_year": 137.56
+  },
+  "ARO label ORACLE": {
+   "quarters": {
+    "f00": {
+     "pnl_pct": 131.196,
+     "trades": 862,
+     "max_dd_pct": 3.442,
+     "win_rate": 85.8
+    },
+    "f01": {
+     "pnl_pct": 123.234,
+     "trades": 1099,
+     "max_dd_pct": 7.102,
+     "win_rate": 80.8
+    },
+    "f02": {
+     "pnl_pct": 65.196,
+     "trades": 588,
+     "max_dd_pct": 0.93,
+     "win_rate": 86.2
+    },
+    "f03": {
+     "pnl_pct": 52.072,
+     "trades": 363,
+     "max_dd_pct": 4.009,
+     "win_rate": 86.2
+    }
+   },
+   "year_2022_pct": 371.7,
+   "walk_forward_2023_26_pct_per_year": 178.57
+  }
+ }
+}
