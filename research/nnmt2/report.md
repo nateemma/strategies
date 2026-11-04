@@ -290,3 +290,26 @@ Instrument PASS (all 45 arm-folds; mt2fev barrier replay 3677/3677).
 **FAIL** (both halves negative). Halves: mt2fevo 21.61 / 10.57 vs mt2b 38.26 / 14.06. The floor does not fix the plain
 p(hit) x p(up) score (mt2fr +7 pp over mt2tr, n.s., still -18.5) and slightly lowers the EV arms (-8 / -3 pp vs
 their unfloored twins, n.s.); the late-half edge of mt2tevo (+3.9) did not carry over (-3.5).
+
+### MT2W scored 2026-11-04 (MT2T with the direction loss weighted by barrier size; `research/nnmt2/mt2w/`)
+
+NNMT2_LR_RI_TBW (key af76bb4324474dc0): each signal row's focal loss x 2^(b/8), b = 8 x log2(w / 2%) quantised to 32
+buckets, normalised to mean 1 over hit training rows (f00 quantiles 0.36 / 0.85 / 1.85). Labels, other heads, inputs,
+checkpoint rule (unweighted val_signal_mcc) and entry rules are MT2T's. Best-epoch val_signal_mcc is 0.003-0.019 below
+MT2T's on 14 of 15 folds (expected: the metric is unweighted). Instrument PASS (all 45 arm-folds; mt2wev barrier
+replay 3699/3700).
+
+| arm vs | arm | control | early gain | late gain | paired |
+|---|---:|---:|---:|---:|---|
+| **mt2wevo vs mt2b (rule)** | 23.37 | 52.31 | -27.30 | -1.65 | UNCHANGED, p 0.15 |
+| mt2wevo vs mt2tevo (the weighting, same design) | 23.37 | 40.64 | -11.71 | -5.56 | UNCHANGED, p 0.31 |
+| mt2wr vs mt2b | -23.87 | 52.31 | -49.79 | -26.39 | ARM_LOSES, p 0.0 |
+| mt2wr vs mt2tr (the weighting, plain score) | -23.87 | -25.85 | -0.44 | +2.42 | ARM_LOSES, p 0.73 |
+| mt2wev vs mt2b | 35.88 | 52.31 | -18.94 | +2.50 | UNCHANGED, p 0.47 |
+| mt2wev vs mt2tev (the weighting, barrier exits) | 35.88 | 35.21 | -4.82 | +5.48 | UNCHANGED, p 0.97 |
+| mt2wevo vs mt2bx | 23.37 | 43.13 | -32.45 | +12.69 | UNCHANGED, p 0.40 |
+
+**FAIL** (both halves negative). Halves: mt2wevo 10.96 / 12.41 vs mt2b 38.26 / 14.06. As %/yr (pp / years):
+mt2wevo 6.4 (early 5.6, late 7.3); mt2wev 9.7 (early 9.8, late 9.7 -- the most even split of any 041 arm, and its late
+half beats mt2b's 8.2); mt2b 14.2 (19.4 / 8.2). The weighting does not close the early gap; with barrier exits it ties
+its unweighted twin (+0.7 pp, n.s.).

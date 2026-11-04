@@ -226,6 +226,22 @@
   "params_sha": "d5b7ac762755e980",
   "note": "041 follow-up arm mt2wr (research/nnmt2/mt2w/preregistration.json)",
   "model_source": "plan_mt2w.json (NNMT2_LR_RI_TBW: same windows and seed, same model keys); never trains",
-  "thresholds": {},
+  "thresholds": {
+    "f00": 0.3751,
+    "f01": 0.3626,
+    "f02": 0.3685,
+    "f03": 0.414,
+    "f04": 0.4182,
+    "f05": 0.3918,
+    "f06": 0.3887,
+    "f07": 0.3937,
+    "f08": 0.3918,
+    "f09": 0.3967,
+    "f10": 0.3936,
+    "f11": 0.3806,
+    "f12": 0.4102,
+    "f13": 0.407,
+    "f14": 0.4134
+  },
   "params_note": "empty buy params: freqtrade merges the fold .json over the class buy_params key by key, so the class keeps the operating point and the fold .json carries only the picked prediction_threshold"
 }
