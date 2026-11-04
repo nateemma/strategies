@@ -6,7 +6,7 @@ questions:
 
 1. can the model's extra heads make NNNC's trades better (the **sizer** work), and
 2. can NNMT be a good strategy **on its own**, with entries from triple-barrier labels instead of NNNC's gbb label
-   (the **NNMT2** work, in progress)?
+   (the **NNMT2** work)?
 
 > **ARO** — the name used all over this page — is NNNC's reference model, `NNNC/NNNC_A_Raw_Open.py` ("**A**
 > **R**aw, **O**pen"): a bare LSTM (`LSTM_RAW`) trained on the gbb_path label from 24 indicators, run at the
@@ -21,16 +21,19 @@ family has been adopted for live trading.
 
 ---
 
-## At a glance (2026-11-03)
+## At a glance (2026-11-04)
 
 | Question | Current answer |
 |---|---|
 | Default NNMT model | `NNMT_MLX` = `NNMT_LR_RI`: one shared LSTM on 24 indicators + 8 raw price inputs, a small head per task |
 | Does multi-task training help? | No evidence. A trading-head-only twin does as well |
 | Do the auxiliary heads (regime, risk, …) help trading? | They learn their own targets, but none ranks trades usefully. Don't use them |
-| Best NNMT standalone so far | `mt2b`: NNMT2 with a **binary** gbb trade / no-trade head, 52.3 pp over 15 folds (unjudged sum) |
+| Best NNMT standalone so far | `mt2b`: NNMT2 with a **binary** gbb trade / no-trade head, 52.3 pp = **14.2%/yr** (early 19.4, late 8.2) |
+| Most consistent NNMT standalone | `mt2tevo` (triple-barrier heads, EV-ranked, mt2b's exits): 40.6 pp = **11.0%/yr, 11.5 early / 10.5 late**, the only NNMT run above 10%/yr in both halves. It FAILs its pre-registered test vs `mt2b` (early half lower) |
+| Do triple-barrier entries beat gbb entries? | No. MT2T, MT2F (floored barrier), MT2W (loss weighted by barrier size) and two early-gap fixes all FAIL vs `mt2b` |
+| Bear market (2022)? | Descriptive check, models trained on 2023-26: `mt2b` **−52%** over 2022 (worst quarter −30%, drawdown 40%); ARO −8%; equal-weight buy-and-hold −99% (quarterly sum). The label oracles make +269% / +372%, so 2022 had good setups the models missed |
 | Best NNMT sizer for NNNC's trades | `cs_nnmt2d` 57.6 pp, still below NNNC's own sizer `cs_aro` 59.9 (not a significant gap) |
-| Running now | **MT2T**: entries from two binary triple-barrier heads (`NNMT2_LR_RI_TBE`), judged against `mt2b` |
+| Next | Not started: training with vs without 2022 (A/B); a 48-bar-return direction label; MT2D seed 2; MT2D × ARO composite |
 
 ---
 
@@ -59,6 +62,7 @@ So **divide a 15-fold figure by 3.68 for a simple yearly rate.** Examples:
 | `mt2b` (best NNMT standalone) | 52.31 | 14.2% | ≈ +1,420 USDT / yr |
 | — its early half | 38.26 | 19.4% | ≈ +1,940 USDT / yr |
 | — its late half | 14.06 | 8.2% | ≈ +820 USDT / yr |
+| `mt2tevo` (most consistent NNMT) | 40.64 | 11.0% (11.5 early / 10.5 late) | ≈ +1,100 USDT / yr |
 | `cs_aro` (NNNC reference sizer) | 59.95 | 16.3% | ≈ +1,630 USDT / yr |
 | `w_aro` (width book) | 51.44 | 14.0% | ≈ +1,400 USDT / yr |
 
@@ -203,17 +207,57 @@ because timeouts are masked out of its loss.
 
 Making the gbb head binary is the first change that made NNMT's late half clearly positive.
 
-**In progress: MT2T** (`NNMT2_LR_RI_TBE`). This tests the hypothesis that entries from triple-barrier labels make
-a better NNMT than entries from gbb. Entries come from two binary barrier heads:
+**Triple-barrier entries (MT2T and follow-ups, 2026-11-03 → 04).** Hypothesis: entries from triple-barrier
+labels make a better NNMT than entries from gbb. Entries come from two binary barrier heads:
 
 - **`hit`:** will a ±4×ATR barrier be reached within 48 bars? It reads the vx heads only.
 - **`signal`:** given a hit, up or down? This is MT2D's head, reading the vx heads plus p(trade).
-- **The entry:** buy where p(hit) × p(up) — the probability that the upper barrier is hit first — clears a
-  per-fold threshold. The threshold is picked on the validation tail so MT2T enters on the same share of bars
-  as MT2B (`research/nnmt2/pick_mt2t.py`).
-- **The bar:** beat `mt2b` with `judge_one` (`research/nnmt2/mt2t/preregistration.json`).
-- **Queued:** a direction label from the 48-bar return sign instead of first touch (the two agree on 78% of hit
-  bars); seed 2 of MT2D; a composite MT2D × ARO score.
+- **The score:** p(hit) × p(up), or the **expected value** EV = p(hit) × (2·p(up) − 1) × w − cost, where w is the
+  barrier width. The threshold is picked on each fold's validation tail so every arm enters on the same share of
+  bars as MT2B (`research/nnmt2/pick_mt2t.py`).
+- **The bar:** beat `mt2b` with `judge_one`, pre-registered per study (`research/nnmt2/<study>/preregistration.json`).
+
+| run | what changed | 15-fold pp | %/yr (early / late) | verdict vs `mt2b` |
+|---|---|---:|---|---|
+| `mt2b` | (the bar) | 52.31 | 14.2 (19.4 / 8.2) | — |
+| `mt2tr` | MT2T, p(hit) × p(up), mt2b's exits | −25.85 | −7.0 | FAIL |
+| `mt2tev` | MT2T, EV-ranked, exits at the label's own barriers | 35.21 | 9.6 (12.2 / 6.5) | FAIL |
+| **`mt2tevo`** | MT2T, EV-ranked, mt2b's exits | **40.64** | **11.0 (11.5 / 10.5)** | FAIL (early −15.6, late +3.9) |
+| `mt2fevo` | MT2F: barrier floored at 2% | 32.17 | 8.7 (11.0 / 6.2) | FAIL |
+| `mt2wevo` | MT2W: direction loss weighted by barrier size | 23.37 | 6.3 (5.6 / 7.3) | FAIL |
+| `mt2wev` | MT2W, barrier exits | 35.88 | 9.7 (9.8 / 9.7) | FAIL |
+| `mt2wcap` | mt2wevo with the EV barrier capped at 3% | 13.80 | 3.8 | FAIL (vs mt2wevo too) |
+| `mt2wspk` | mt2wevo with a volatility-spike veto | −2.81 | −0.8 | FAIL (vs mt2wevo too) |
+
+What it found:
+
+- **EV ranking is the lever.** On the same weights and exits it adds 66 pp over p(hit) × p(up) (`mt2tevo` vs `mt2tr`).
+- **The gap to `mt2b` is the early half** (2023-24), concentrated in f00, f01 and f04 (`research/nnmt2/early_gap.py`).
+  It is not the barrier floor, the loss weighting, wide barriers or volatility spikes: each fix aimed at those
+  lowered P&L. The late half (2025-26) is as good as or better than `mt2b`'s in most EV arms.
+- Every arm passed its instrument check (thresholds loaded, no entry below threshold or on a vetoed bar, barrier
+  exits replayed 99.97%+).
+
+**Bear market: 2022 check** (`research/bear2022/`, descriptive only). 2022 is training data in the walk-forward,
+so the 2023-26 models never trade it. To look anyway, `mt2b` and ARO were each trained once on 2023-01-02 →
+2026-09-07 (including `mt2b`'s transition stand-in, fitted on the same window into `saved_data/transition_v2_y22/`)
+and tested on the four 2022 quarters. The models have seen the future, so this is not a verdict.
+
+| | Q1 | Q2 (LUNA, 3AC) | Q3 | Q4 (FTX) | 2022 | 2023-26 %/yr |
+|---|---:|---:|---:|---:|---:|---:|
+| equal-weight buy-and-hold | −13.6 | −63.4 | +6.6 | −28.4 | −98.7 (sum) | |
+| `mt2b` | −6.7 | −29.6 | −3.0 | −13.1 | **−52.5** | 14.2 |
+| ARO | +1.5 | −5.0 | −2.1 | −2.0 | **−7.6** | 11.6 |
+| `mt2b` label oracle | +97.2 | +83.9 | +49.4 | +38.6 | +269 | 138 |
+| ARO label oracle | +131.2 | +123.2 | +65.2 | +52.1 | +372 | 179 |
+
+- **`mt2b` does not survive a bear market** as trained: it loses half the wallet's value over the year (max drawdown
+  40% in Q2). ARO, which trades far less, loses 8%.
+- **The label still works in a bear market.** Its oracles (entries where the gbb_path label is a true BUY, everything
+  else unchanged) make more in 2022 than their 2023-26 rate, so the setups exist; the models trained on 2023-26 do
+  not find them.
+- **Open:** whether training on 2022 (as the walk-forward does) fixes this needs the A/B (with vs without 2022 in
+  training), not run yet.
 
 ---
 
@@ -269,6 +313,18 @@ There are about 770 files here. About 650 of them are **generated fold classes**
 | `NNMT2_LR_RI_TBA_BT_DIR` | MT2D | **direction-only**, + p(trade) | binary gbb | p(trade) ≥ 0.80 |
 | `NNMT2_LR_RI_TBA_DIR` | MT2E | direction-only, no trading input | 3-class gbb | gbb head |
 | **`NNMT2_LR_RI_TBE`** | MT2T | direction-only + p(trade), **plus a `hit` head** | binary gbb | **p(hit) × p(up) ≥ per-fold threshold** |
+| `NNMT2_LR_RI_TBF` | MT2F | as TBE, both barrier labels floored at 2% | binary gbb | as TBE |
+| `NNMT2_LR_RI_TBW` | MT2W | as TBE, direction loss weighted by barrier size | binary gbb | as TBE |
+
+Post-model entry and exit variants share their parent's weights (same model key):
+
+| Suffix | What it does |
+|---|---|
+| `_EVO` | EV-ranked entries, the parent's own exits (`EVEntryMixin`, `NNMT2_LR_RI_TBE_EV.py`) |
+| `_EV` | EV-ranked entries, exits at the label's own barriers (`_barrier_exits.py`) |
+| `_EVC`, `_EVS` | `_EVO` plus a 3% cap on the EV barrier term / a volatility-spike veto (mt2wfix) |
+| `_ORA` | label oracle: entries on the true gbb_path BUY label (`utils/LabelOracle.py`, a lookahead ceiling) |
+| `_Y22` | 2022 check: reads the transition stand-in fitted on 2023-26 only |
 
 Every NNMT2 model also has the five vx heads (vx8 … vx192) feeding its barrier heads.
 
