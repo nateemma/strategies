@@ -480,3 +480,59 @@ def test_tbf_ev_and_barrier_exits_use_the_floor():
     up = _bx_frame(np.r_[base[:100], base[99] * np.linspace(1, 1.03, 10), np.full(100, base[99] * 1.03)])
     first = 100 + int(np.argmax(up["close"].to_numpy()[100:] >= up["close"].iloc[99] * 1.02))
     assert _bx_exit(X.__new__(X), up, 99, first - 1) is None and _bx_exit(X.__new__(X), up, 99, first) == "barrier_up"
+
+
+# --- NNMT2_LR_RI_TBW (MT2W): MT2T with the direction loss weighted by barrier size (research/nnmt2/mt2w)
+
+def test_tbw_bucket_rides_with_the_labels(monkeypatch):
+    from Framework import TrainingSignals as TS
+    from NNMT2_LR_RI_TBE import NNMT2_LR_RI_TBE as T
+    from NNMT2_LR_RI_TBW import NNMT2_LR_RI_TBW as W, SIGW_KEY
+
+    rng = np.random.default_rng(5)
+    b = _bars(100 * np.exp(np.cumsum(np.r_[rng.normal(0, 0.002, 750), rng.normal(0, 0.008, 750)])))
+    base = {"trading": np.ones(1400, int)}
+    monkeypatch.setattr("NNMT2Strategy.NNMTStrategy.get_training_labels", lambda self, df: dict(base))
+    out = {}
+    for cls in (T, W):
+        s = cls.__new__(cls)
+        s.dataframeUtils = None
+        s.dbg_curr_df = b.copy()
+        out[cls] = s.get_training_labels(b.copy())
+    assert set(out[W]) == set(out[T]) | {SIGW_KEY}
+    assert all((np.asarray(out[W][h]) == np.asarray(out[T][h])).all() for h in out[T])
+    w = 4 * TS._atr(b) / b["close"].to_numpy()
+    want = np.clip(np.round(8 * np.log2(w / 0.02)), -16, 15).astype(int) + 16
+    assert (out[W][SIGW_KEY] == want[100:]).all() and len(np.unique(out[W][SIGW_KEY])) > 8
+    assert W.__new__(W)._task_num_classes(SIGW_KEY) == 32 and W.__new__(W)._task_num_classes("hit") == 2
+
+
+def test_tbw_prepare_decodes_normalised_row_weights(monkeypatch):
+    from NNMT2_LR_RI_TBW import NNMT2_LR_RI_TBW as W, ROW_WEIGHT_KEY, SIGW_KEY
+
+    rng = np.random.default_rng(6)
+    bt, be = rng.integers(0, 32, 300), rng.integers(0, 32, 100)
+    sig = np.eye(2, dtype=np.float32)[rng.integers(0, 2, 300)]
+    sig[::4] = 0.0                                              # timeouts: masked rows
+    ytr = {"signal": sig, SIGW_KEY: np.eye(32, dtype=np.float32)[bt]}
+    yte = {"signal": np.eye(2, dtype=np.float32)[rng.integers(0, 2, 100)], SIGW_KEY: np.eye(32, dtype=np.float32)[be]}
+    monkeypatch.setattr("NNMT2Strategy.NNMTStrategy.prepare_training_data",
+                        lambda self, d, l, norm=True, pair_names=None: ("tr", "te", ytr, yte, None))
+    tr, te, a, b, w = W.__new__(W).prepare_training_data([], [])
+    assert SIGW_KEY not in a and SIGW_KEY not in b and (tr, te, w) == ("tr", "te", None)
+    hit = sig.sum(axis=1) > 0
+    raw = 2.0 ** ((bt - 16) / 8)
+    assert np.allclose(a[ROW_WEIGHT_KEY], raw / raw[hit].mean()) and np.isclose(a[ROW_WEIGHT_KEY][hit].mean(), 1.0)
+    assert np.allclose(b[ROW_WEIGHT_KEY], 2.0 ** ((be - 16) / 8) / raw[hit].mean())
+
+
+def test_tbw_keys_distinct_and_arms_share_it():
+    from NNMT2_LR_RI_TBE import NNMT2_LR_RI_TBE as T
+    from NNMT2_LR_RI_TBF import NNMT2_LR_RI_TBF as F
+    from NNMT2_LR_RI_TBW import NNMT2_LR_RI_TBW as W
+    from NNMT2_LR_RI_TBW_EV import NNMT2_LR_RI_TBW_EV as WEV
+    from NNMT2_LR_RI_TBW_EVO import NNMT2_LR_RI_TBW_EVO as WEVO
+
+    assert _key(T) == "a7607db71629789a" and _key(W) not in (_key(T), _key(F))
+    assert _key(WEV) == _key(WEVO) == _key(W)
+    assert W.HEAD_SPECS == T.HEAD_SPECS and W.SIGNAL_TBATR == T.SIGNAL_TBATR

@@ -1,0 +1,95 @@
+{
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "decisions": [
+  "PASS (PROVISIONAL)",
+  "FAIL",
+  "INCONCLUSIVE"
+ ],
+ "second_seed": "any PASS is PROVISIONAL until repeated on seed 2 (every half margin > 0 on both seeds)",
+ "comparators": {
+  "bar": "mt2b (52.31 unjudged sum)"
+ },
+ "date": "2026-11-04",
+ "title": "041 follow-up: MT2T retrained with the DIRECTION loss weighted by barrier size (MT2W); EV-ranked entries with mt2b's own exits (mt2wevo)",
+ "label": "PROVISIONAL -- one era (2023-26). Committed before any NNMT2_LR_RI_TBW weight, table, pick or backtest exists. NOT blind: every MT2T / MT2F arm's result is known (best mt2tevo 40.64; MT2F floor n.s.) and motivated it; the user chose this option. Nothing is adopted; adoption is the user's call.",
+ "hypothesis": "user, 2026-11-03: triple-barrier entries beat gbb entries. Here the direction head is trained to be right where it pays: a hit row's signal loss is proportional to its barrier size (the P&L at stake), so the direction head's errors on 1% barriers cost less than on 4% ones.",
+ "model": "NNMT2_LR_RI_TBW (NNMT/NNMT2_LR_RI_TBW.py), plan_mt2w (seed 1; MT2W_fNN; same windows as plan_mt2t), key af76bb4324474dc0 (!= MT2T a7607db71629789a, MT2F b9d535a9fc4190ca). Identical to NNMT2_LR_RI_TBE (labels, heads, inputs, task weights, checkpoint by unweighted val_signal_mcc) except the signal head's per-row focal loss is multiplied by s / mean(s over labelled training rows), s = 2^(b/8), b = clip(round(8 log2(w / 0.02)), -16, 15), w = 4 x ATR14/close (MT2T's barrier); the validation loss is weighted the same way (normalised by the training mean). Other heads unweighted.",
+ "trainer_change": "Predictors/MLXClassifierMultiTask.py: opt-in row_weights {task: label key}; unset -> unchanged (NNMT/tests/test_multitask_identity.py golden hash still equal; all-ones weights reproduce it; non-trivial weights change it)",
+ "training_checks": "f00 trains first; the chain stops unless the train log shows 2-class hit and signal distributions, the 'signal row weights' line (mean over hit rows normalised to 1), and no ABORT",
+ "score": "EV = p_hit_hit x w x (2 p_signal_up - 1) - 0.002, w = 4 x ATR14/close (EVEntryMixin, MT2T's barrier, no floor)",
+ "thresholds": "per fold, research/nnmt2/mt2f.py --study mt2w pick, the committed mt2f rule: two-pass MT2W table (test rows == committed MT2W_fNN, max |diff| <= 1e-6) on the validation tail; target rate = MT2B's (mt2t/picks.json); EV threshold (6 dp) for mt2wevo / mt2wev, p_hit x p_up threshold (4 dp) for mt2wr",
+ "arm": "mt2wevo (plan_mt2wevo, MT2WEVO_fNN = NNMT2_LR_RI_TBW_EVO: EV entries, the base's own exits = mt2b's; never trains)",
+ "exits": "mt2wevo, mt2wr: own exits (research.nnmt2.mt2tev.OWN_EXITS). mt2wev: BarrierExitMixin on MT2T's barrier",
+ "pass": "judge_one(mt2wevo, mt2b) PASS (research.nnnc_switches.judge.judge_one, rule above)",
+ "small_margin_rule": "if either half gain vs mt2b is < 1 pp, a PASS is INCONCLUSIVE pending a seed-2 repeat of both MT2W and MT2B",
+ "instrument": {
+  "per_fold": "research/nnmt2/mt2f.py --study mt2w check, all three arms: runtime threshold == picked (6 dp); no barrier floor (SIGNAL_TBATR floor None); every trade's score (committed MT2W table; EV with cache ATR tol 1e-5; p_hit x p_up tol 1e-6) >= threshold; no entry without a score; exit reasons only the arm's vocabulary; no zero-trade fold; mt2wev barrier-exit replay agrees >= 99%",
+  "fail": "INCONCLUSIVE, no P&L read"
+ },
+ "descriptive": "judge_one(mt2wevo, mt2tevo) (the weighting's effect, same design and exits); (mt2wr, mt2b), (mt2wr, mt2tr); (mt2wev, mt2b), (mt2wev, mt2tev); (mt2wevo, mt2bx). Never adoption; only mt2wevo vs mt2b is the rule.",
+ "seen_before": [
+  "regime/arms standalone sums (wallet_profit_pct): mt_lr_ri_g24 40.86 (43.22 / -2.35), mt2 35.99, mt2a 32.12, mt2b 52.31 (38.26 / +14.06), mt2d 46.05 (40.92 / +5.13), mt2e 35.32; cs_aro 59.95, w_aro 51.44",
+  "all cs_nnmt2 / 2a / 2b / 2d / 2e verdicts (research/head_sizer/*/verdicts.json) and research/nnmt2/report.md",
+  "first-touch vs 48-bar-return direction agree on 78% of hit bars (cache, all history; descriptive)",
+  "mt2tr -25.85 (-49.35 / -28.82 vs mt2b), research/nnmt2/mt2t/verdicts.json; its exit-reason mix and calm-bar diagnosis (report.md MT2T section)",
+  "mt2tx -20.14 and mt2bx 43.13 (research/nnmt2/mt2tx/verdicts.json); their exit-reason / barrier-width / P(up|hit) breakdown (report.md mt2tx section); vx veto arms FAIL",
+  "mt2tev 35.21 (-14.13 / -2.97 vs mt2b; +32.52 / +22.82 vs mt2tx), research/nnmt2/mt2tev/verdicts.json; mt2tev picks (rate-matched EV thresholds near 0)",
+  "mt2tevo 40.64 (22.68 / 17.97; vs mt2b -15.58 / +3.91, UNCHANGED p 0.57), research/nnmt2/mt2tevo/verdicts.json",
+  "floor label statistics on f00's training window (floor_choice above; no P&L)",
+  "MT2F: mt2fevo 32.17 (21.61 / 10.57; vs mt2b -16.65 / -3.49), mt2fr -18.52, mt2fev 31.92 (research/nnmt2/mt2f/verdicts.json)"
+ ]
+}

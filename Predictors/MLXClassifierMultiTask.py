@@ -390,6 +390,12 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
             task: np.asarray(test_results[task], dtype=np.float32)
             for task in self.task_names
         }
+        # Opt-in per-row loss weights: row_weights = {task: key of a (N,) weight array in the label dicts}.
+        # Unset (the default) -> every loss call is exactly as before.
+        row_weights: Dict[str, str] = dict(getattr(self, "row_weights", None) or {})
+        for key in row_weights.values():
+            train_labels_np[key] = np.asarray(train_results[key], dtype=np.float32)
+            test_labels_np[key] = np.asarray(test_results[key], dtype=np.float32)
 
         # Drop rows containing NaN/Inf before training begins.  This is a
         # one-shot pass over the whole tensor, vastly cheaper than catching
@@ -504,8 +510,9 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
             preds = model(X)  # dict of softmax outputs
             total = mx.zeros(())
             for i, task in enumerate(task_weight_keys):
+                rw = (y_dict[row_weights[task]],) if task in row_weights else ()
                 total = total + task_weight_arr[i] * loss_fns[task](
-                    y_dict[task], preds[task]
+                    y_dict[task], preds[task], *rw
                 )
             # Entropy regularization: penalize high-entropy (diffuse)
             # softmax outputs on selected task heads. Per-task weighting
@@ -660,15 +667,16 @@ class MLXClassifierMultiTask(MLXBaseClassifier):
             val_X = mx.array(test_tensor, dtype=mx.float32)
             val_y = {
                 task: mx.array(test_labels_np[task], dtype=mx.float32)
-                for task in self.task_names
+                for task in (*self.task_names, *row_weights.values())
             }
 
             with mx.no_grad() if hasattr(mx, "no_grad") else _nullctx():
                 val_preds = self.model(val_X)
                 val_loss = mx.zeros(())
                 for i, task in enumerate(task_weight_keys):
+                    rw = (val_y[row_weights[task]],) if task in row_weights else ()
                     val_loss = val_loss + task_weight_arr[i] * loss_fns[task](
-                        val_y[task], val_preds[task]
+                        val_y[task], val_preds[task], *rw
                     )
                 val_loss = val_loss.item()
 

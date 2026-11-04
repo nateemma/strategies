@@ -14,7 +14,10 @@
                 >= threshold; exit vocabulary; mt2fev's barrier exits replayed            -> mt2f/check.json
   judge         judge_one(mt2fevo, mt2b) = the rule; descriptive comparisons              -> mt2f/verdicts.json
 
-    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.nnmt2.mt2f build
+  --study mt2w  the same three arms (mt2wevo = the rule, mt2wr, mt2wev) on MT2W = MT2T with the direction loss
+                weighted by barrier size (NNMT/NNMT2_LR_RI_TBW.py; research/nnmt2/mt2w/preregistration.json)
+
+    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.nnmt2.mt2f build [--study mt2w]
 """
 from __future__ import annotations
 
@@ -30,18 +33,42 @@ import pandas as pd
 
 STRAT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(STRAT), str(STRAT / "evaluation"), str(STRAT / "NNMT")]
-HERE = Path(__file__).resolve().parent / "mt2f"
 FOLDS = STRAT / "evaluation" / "folds"
 SIG = STRAT / "research" / "nnnc_framework" / "signals"
 USER = STRAT.parent
-BASE = "NNMT2_LR_RI_TBF"
-#: arm -> class, entry score, exits, the picks.json field that is its threshold
-ARMS = {"mt2fevo": {"cls": "NNMT2_LR_RI_TBF_EVO", "score": "ev", "barrier": False, "thr": "ev_threshold"},
-        "mt2fr": {"cls": BASE, "score": "p", "barrier": False, "thr": "threshold"},
-        "mt2fev": {"cls": "NNMT2_LR_RI_TBF_EV", "score": "ev", "barrier": True, "thr": "ev_threshold"}}
-PRIMARY = ("mt2fevo", "mt2b")
-DESCRIPTIVE = (("mt2fevo", "mt2tevo"), ("mt2fr", "mt2b"), ("mt2fr", "mt2tr"), ("mt2fev", "mt2b"),
-               ("mt2fev", "mt2tev"), ("mt2fevo", "mt2bx"))
+#: study -> retrained model (tag, class), its three post-model arms (arm -> class, entry score, exits, the picks.json
+#: field that is its threshold), the rule and the descriptive comparisons
+STUDIES = {
+    "mt2f": {"tag": "mt2f", "base": "NNMT2_LR_RI_TBF", "floor": 0.02,
+             "note": "MT2T on a floored barrier, max(2%, 4 x ATR14/close)",
+             "arms": {"mt2fevo": {"cls": "NNMT2_LR_RI_TBF_EVO", "score": "ev", "barrier": False, "thr": "ev_threshold"},
+                      "mt2fr": {"cls": "NNMT2_LR_RI_TBF", "score": "p", "barrier": False, "thr": "threshold"},
+                      "mt2fev": {"cls": "NNMT2_LR_RI_TBF_EV", "score": "ev", "barrier": True, "thr": "ev_threshold"}},
+             "primary": ("mt2fevo", "mt2b"),
+             "descriptive": (("mt2fevo", "mt2tevo"), ("mt2fr", "mt2b"), ("mt2fr", "mt2tr"), ("mt2fev", "mt2b"),
+                             ("mt2fev", "mt2tev"), ("mt2fevo", "mt2bx"))},
+    # research/nnmt2/mt2w/preregistration.json: MT2T with the direction loss weighted by barrier size
+    "mt2w": {"tag": "mt2w", "base": "NNMT2_LR_RI_TBW", "floor": None,
+             "note": "MT2T with the direction (signal) loss weighted by barrier size",
+             "arms": {"mt2wevo": {"cls": "NNMT2_LR_RI_TBW_EVO", "score": "ev", "barrier": False, "thr": "ev_threshold"},
+                      "mt2wr": {"cls": "NNMT2_LR_RI_TBW", "score": "p", "barrier": False, "thr": "threshold"},
+                      "mt2wev": {"cls": "NNMT2_LR_RI_TBW_EV", "score": "ev", "barrier": True, "thr": "ev_threshold"}},
+             "primary": ("mt2wevo", "mt2b"),
+             "descriptive": (("mt2wevo", "mt2tevo"), ("mt2wr", "mt2b"), ("mt2wr", "mt2tr"), ("mt2wev", "mt2b"),
+                             ("mt2wev", "mt2tev"), ("mt2wevo", "mt2bx"))},
+}
+ST = STUDIES["mt2f"]
+
+
+def _use(study: str) -> None:
+    global ST, HERE, BASE, ARMS, PRIMARY, DESCRIPTIVE, TABLE
+    ST = STUDIES[study]
+    HERE = Path(__file__).resolve().parent / ST["tag"]
+    BASE, ARMS, PRIMARY, DESCRIPTIVE = ST["base"], ST["arms"], ST["primary"], ST["descriptive"]
+    TABLE = ST["tag"].upper()
+
+
+_use("mt2f")
 SCORE_TOL = {"p": 1e-6, "ev": 1e-5}  # ev: ATR's EWM start differs between the cache and the backtest frame
 
 
@@ -64,31 +91,32 @@ def build() -> int:
     from research.nnmt2.vx_veto import _key_of
 
     p = copy.deepcopy(_plan("mt2t"))
-    p.update(run_id="041_mt2f", note="041 follow-up: MT2T on a floored barrier, max(2%, 4 x ATR14/close) "
-                                     "(research/nnmt2/mt2f/preregistration.json)")
-    if not (FOLDS / "plan_mt2f.json").is_file():  # never overwrite the training plan's run state
-        _write_plan("mt2f", p, BASE)
+    p.update(run_id=f"041_{ST['tag']}", note=f"041 follow-up: {ST['note']} "
+                                             f"(research/nnmt2/{ST['tag']}/preregistration.json)")
+    if not (FOLDS / f"plan_{ST['tag']}.json").is_file():  # never overwrite the training plan's run state
+        _write_plan(ST["tag"], p, BASE)
     picks = json.loads((HERE / "picks.json").read_text()) if (HERE / "picks.json").is_file() else {}
     for arm, a in ARMS.items():
         q = copy.deepcopy(_plan("mt2tr"))  # params snapshot: thresholds reach the backtest (65236096)
         for k in ("threshold_picks", "mt2tr_note"):
             q.pop(k, None)
         q.update(run_id=f"041_{arm}", thresholds={f: r[a["thr"]] for f, r in sorted(picks.items())},
-                 model_source=f"plan_mt2f.json ({BASE}: same windows and seed, same model keys); never trains",
-                 note=f"041 follow-up arm {arm} (research/nnmt2/mt2f/preregistration.json)")
+                 model_source=f"plan_{ST['tag']}.json ({BASE}: same windows and seed, same model keys); never trains",
+                 note=f"041 follow-up arm {arm} (research/nnmt2/{ST['tag']}/preregistration.json)")
         _write_plan(arm, q, a["cls"])
     keys = {n: _key_of(n) for n in {BASE, *(a["cls"] for a in ARMS.values())}}
     if len(set(keys.values())) != 1 or keys[BASE] == _key_of("NNMT2_LR_RI_TBE"):
         raise SystemExit(f"REFUSED: model keys: {keys}")
-    print(json.dumps({"built": ["mt2f", *ARMS], "keys": keys, "thresholds": len(picks)}))
+    print(json.dumps({"built": [ST["tag"], *ARMS], "keys": keys, "thresholds": len(picks)}))
     return 0
 
 
 def _ev(t: pd.DataFrame, cache: dict) -> np.ndarray:
-    from NNMT2_LR_RI_TBF import NNMT2_LR_RI_TBF as F
+    import importlib
+
     from research.nnmt2.mt2tev import _ev as ev
 
-    return ev(t, cache, F.SIGNAL_TBATR)
+    return ev(t, cache, getattr(importlib.import_module(BASE), BASE).SIGNAL_TBATR)
 
 
 def pick(fid: str) -> dict:
@@ -99,8 +127,8 @@ def pick(fid: str) -> dict:
     HSS._no_transition()
     pairs = sorted(H.base_config()["exchange"]["pair_whitelist"])
     fold, ts = HSS.tails(fid, pairs)
-    t = HSS.two_pass(f"MT2F_{fid}", "NNMT", fold, fold.train_start)
-    diff = HSS._check(t, pd.read_parquet(HSS.SIG / f"MT2F_{fid}.parquet"), ["p_hit_hit", "p_signal_up"], "MT2F")
+    t = HSS.two_pass(f"{TABLE}_{fid}", "NNMT", fold, fold.train_start)
+    diff = HSS._check(t, pd.read_parquet(HSS.SIG / f"{TABLE}_{fid}.parquet"), ["p_hit_hit", "p_signal_up"], TABLE)
     tail = tail_rows(t, ts, fold).reset_index(drop=True)
     tail["date"] = pd.to_datetime(tail["date"], utc=True)
     score = tail["p_hit_hit"].to_numpy(float) * tail["p_signal_up"].to_numpy(float)
@@ -109,7 +137,7 @@ def pick(fid: str) -> dict:
     score, ev = score[ok], ev[ok]
     rate = float(json.loads((STRAT / "research" / "nnmt2" / "mt2t" / "picks.json").read_text())[fid]["target_rate"])
     thr, ethr = round(float(np.quantile(score, 1.0 - rate)), 4), round(float(np.quantile(ev, 1.0 - rate)), 6)
-    return {"fold": fid, "mt2f_test_max_diff": diff, "target_rate": rate, "tail_rows": int(len(ev)),
+    return {"fold": fid, f"{ST['tag']}_test_max_diff": diff, "target_rate": rate, "tail_rows": int(len(ev)),
             "threshold": thr, "achieved_rate": round(float(np.mean(score >= thr)), 5),
             "ev_threshold": ethr, "ev_achieved_rate": round(float(np.mean(ev >= ethr)), 5),
             "share_ev_positive": round(float(np.mean(ev > 0)), 5),
@@ -134,7 +162,7 @@ def check() -> int:
             t = load_backtest_data(USER / "backtest_results" / rec["result_file"], rec["strategy"])
             t = t.assign(date=pd.to_datetime(t["open_date"], utc=True) - pd.Timedelta("15min"),
                          close_date=pd.to_datetime(t["close_date"], utc=True))
-            s = pd.read_parquet(SIG / f"MT2F_{fid}.parquet", columns=["pair", "date", "p_hit_hit", "p_signal_up"])
+            s = pd.read_parquet(SIG / f"{TABLE}_{fid}.parquet", columns=["pair", "date", "p_hit_hit", "p_signal_up"])
             s["date"] = pd.to_datetime(s["date"], utc=True)
             m = t[["pair", "date"]].merge(s, on=["pair", "date"], how="left")
             sc = _ev(m, cache) if a["score"] == "ev" else (m["p_hit_hit"] * m["p_signal_up"]).to_numpy(float)
@@ -151,7 +179,7 @@ def check() -> int:
                  "exit_reasons": reasons, "unexpected_exit_reasons": bad,
                  "replay_agree": int(same.sum()), "replay_n": len(b)}
             r["pass"] = bool(r["threshold_loaded_ok"] and r["n_trades"] > 0 and not r["no_score"]
-                             and not r["entry_violations"] and not bad and r["barrier_floor"] == 0.02)
+                             and not r["entry_violations"] and not bad and r["barrier_floor"] == ST["floor"])
             ok &= r["pass"]
             res[f"{arm}:{fid}"] = r
             print(arm, fid, json.dumps(r, default=str), flush=True)
@@ -201,7 +229,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["build", "pick", "check", "judge"])
     ap.add_argument("folds", nargs="*")
+    ap.add_argument("--study", default="mt2f", choices=list(STUDIES))
     a = ap.parse_args(argv)
+    _use(a.study)
     if a.cmd == "pick":
         HERE.mkdir(parents=True, exist_ok=True)
         rec = json.loads((HERE / "picks.json").read_text()) if (HERE / "picks.json").is_file() else {}
