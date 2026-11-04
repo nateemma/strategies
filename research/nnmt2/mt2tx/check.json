@@ -1,0 +1,1287 @@
+{
+ "mt2tx:f00": {
+  "n_trades": 79,
+  "entry_threshold": 0.4022,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_down": 43,
+   "barrier_up": 32,
+   "barrier_time": 4
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 79,
+  "replay_n": 79,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-01-02 02:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-01-03 06:15:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-01-03 05:30:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:f01": {
+  "n_trades": 167,
+  "entry_threshold": 0.3686,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_down": 84,
+   "barrier_up": 79,
+   "barrier_time": 4
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 167,
+  "replay_n": 167,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2023-04-01 06:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2023-04-01 18:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-04-01 20:45:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:f02": {
+  "n_trades": 126,
+  "entry_threshold": 0.3727,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 64,
+   "barrier_down": 58,
+   "barrier_time": 4
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 126,
+  "replay_n": 126,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2023-07-02 14:15:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2023-07-03 14:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-07-07 14:00:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:f03": {
+  "n_trades": 21,
+  "entry_threshold": 0.4213,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_down": 12,
+   "barrier_up": 9
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 21,
+  "replay_n": 21,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-09-29 14:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2023-10-02 14:15:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-10-07 12:30:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:f04": {
+  "n_trades": 39,
+  "entry_threshold": 0.4248,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_down": 20,
+   "barrier_up": 16,
+   "barrier_time": 3
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 39,
+  "replay_n": 39,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-12-29 13:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-12-31 09:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2024-01-04 15:00:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:f05": {
+  "n_trades": 343,
+  "entry_threshold": 0.4113,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 162,
+   "barrier_down": 155,
+   "barrier_time": 26
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 343,
+  "replay_n": 343,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2024-03-26 07:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2024-03-26 13:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2024-03-27 07:30:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:f06": {
+  "n_trades": 296,
+  "entry_threshold": 0.392,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 142,
+   "barrier_down": 134,
+   "barrier_time": 20
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 296,
+  "replay_n": 296,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2024-06-25 10:00:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2024-06-25 10:00:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2024-06-25 14:30:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:f07": {
+  "n_trades": 229,
+  "entry_threshold": 0.4034,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 117,
+   "barrier_down": 89,
+   "barrier_time": 22,
+   "stop_loss": 1
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 228,
+  "replay_n": 228,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2024-09-22 02:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2024-09-22 14:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2024-09-22 22:00:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:f08": {
+  "n_trades": 192,
+  "entry_threshold": 0.4082,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 98,
+   "barrier_down": 80,
+   "barrier_time": 14
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 192,
+  "replay_n": 192,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2024-12-23 17:00:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2024-12-24 12:00:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2024-12-24 13:45:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:f09": {
+  "n_trades": 305,
+  "entry_threshold": 0.3963,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_down": 152,
+   "barrier_up": 144,
+   "barrier_time": 9
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 305,
+  "replay_n": 305,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2025-03-21 02:15:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2025-03-21 13:00:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2025-03-22 00:15:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:f10": {
+  "n_trades": 343,
+  "entry_threshold": 0.3929,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 172,
+   "barrier_down": 157,
+   "barrier_time": 12,
+   "force_exit": 2
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 341,
+  "replay_n": 341,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2025-06-19 06:15:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2025-06-19 18:15:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2025-06-19 14:30:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:f11": {
+  "n_trades": 252,
+  "entry_threshold": 0.409,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 121,
+   "barrier_down": 121,
+   "barrier_time": 10
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 252,
+  "replay_n": 252,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2025-09-17 15:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2025-09-17 06:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2025-09-18 23:45:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:f12": {
+  "n_trades": 143,
+  "entry_threshold": 0.4253,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 70,
+   "barrier_down": 67,
+   "barrier_time": 6
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 143,
+  "replay_n": 143,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2025-12-16 06:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2025-12-18 03:00:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2025-12-18 08:45:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:f13": {
+  "n_trades": 145,
+  "entry_threshold": 0.4202,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 73,
+   "barrier_down": 63,
+   "barrier_time": 9
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 145,
+  "replay_n": 145,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2026-03-17 21:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2026-03-18 03:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2026-03-18 12:45:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:f14": {
+  "n_trades": 171,
+  "entry_threshold": 0.4268,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 94,
+   "barrier_down": 69,
+   "barrier_time": 8
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 171,
+  "replay_n": 171,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2026-06-14 10:00:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2026-06-17 09:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2026-06-18 09:45:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2tx:replay": {
+  "agree": 2848,
+  "n": 2848,
+  "share": 1.0,
+  "pass": true
+ },
+ "mt2bx:f00": {
+  "n_trades": 240,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_time": 90,
+   "barrier_up": 85,
+   "barrier_down": 65
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 240,
+  "replay_n": 240,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2023-01-02 07:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2023-01-02 19:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-01-03 15:45:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:f01": {
+  "n_trades": 123,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_time": 58,
+   "barrier_up": 39,
+   "barrier_down": 22,
+   "stop_loss": 3,
+   "force_exit": 1
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 119,
+  "replay_n": 119,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2023-04-01 15:00:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2023-04-04 08:15:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2023-04-04 08:15:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:f02": {
+  "n_trades": 178,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_time": 72,
+   "barrier_up": 57,
+   "barrier_down": 48,
+   "stop_loss": 1
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 177,
+  "replay_n": 177,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-06-30 01:00:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-06-30 03:15:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-06-30 08:45:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:f03": {
+  "n_trades": 163,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 63,
+   "barrier_time": 59,
+   "barrier_down": 38,
+   "force_exit": 3
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 160,
+  "replay_n": 160,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2023-10-03 10:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-10-22 04:15:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-10-22 17:45:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:f04": {
+  "n_trades": 286,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 106,
+   "barrier_time": 102,
+   "barrier_down": 75,
+   "stop_loss": 3
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 283,
+  "replay_n": 283,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2023-12-27 14:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-12-27 08:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2023-12-27 11:00:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:f05": {
+  "n_trades": 363,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 137,
+   "barrier_down": 126,
+   "barrier_time": 100
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 363,
+  "replay_n": 363,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2024-03-26 13:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2024-03-26 20:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2024-03-27 10:15:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:f06": {
+  "n_trades": 332,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 136,
+   "barrier_down": 118,
+   "barrier_time": 78
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 332,
+  "replay_n": 332,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2024-06-24 07:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2024-06-24 05:15:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2024-06-24 07:00:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:f07": {
+  "n_trades": 745,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 281,
+   "barrier_time": 232,
+   "barrier_down": 227,
+   "force_exit": 4,
+   "stop_loss": 1
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 740,
+  "replay_n": 740,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2024-09-22 02:00:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2024-09-22 02:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2024-09-22 22:45:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:f08": {
+  "n_trades": 546,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_down": 209,
+   "barrier_up": 208,
+   "barrier_time": 126,
+   "stop_loss": 3
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 543,
+  "replay_n": 543,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2024-12-21 01:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2024-12-21 12:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2024-12-21 12:45:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:f09": {
+  "n_trades": 131,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 60,
+   "barrier_down": 40,
+   "barrier_time": 31
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 131,
+  "replay_n": 131,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2025-03-28 21:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2025-03-31 01:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2025-03-31 11:00:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:f10": {
+  "n_trades": 162,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 61,
+   "barrier_down": 52,
+   "barrier_time": 49
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 162,
+  "replay_n": 162,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2025-06-22 09:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2025-06-22 09:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2025-06-22 13:30:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:f11": {
+  "n_trades": 419,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 153,
+   "barrier_down": 139,
+   "barrier_time": 119,
+   "stop_loss": 7,
+   "force_exit": 1
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 411,
+  "replay_n": 411,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2025-09-19 09:00:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2025-09-19 16:15:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2025-09-22 10:30:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:f12": {
+  "n_trades": 129,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 53,
+   "barrier_down": 41,
+   "barrier_time": 35
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 129,
+  "replay_n": 129,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2025-12-16 07:45:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2025-12-16 05:00:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2025-12-16 11:30:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:f13": {
+  "n_trades": 163,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_time": 62,
+   "barrier_up": 52,
+   "barrier_down": 47,
+   "stop_loss": 2
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 161,
+  "replay_n": 161,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2026-03-16 22:15:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2026-03-17 12:15:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2026-03-17 18:00:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:f14": {
+  "n_trades": 69,
+  "entry_threshold": 0.8,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "exit_reasons": {
+   "barrier_up": 34,
+   "barrier_time": 26,
+   "barrier_down": 9
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 69,
+  "replay_n": 69,
+  "replay_mismatch_examples": [
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_up",
+    "exp_close": "2026-06-16 08:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_down",
+    "exp_close": "2026-06-16 19:30:00+00:00"
+   },
+   {
+    "pair": NaN,
+    "date": NaN,
+    "exit_reason": NaN,
+    "close_date": NaN,
+    "exp_reason": "barrier_time",
+    "exp_close": "2026-06-18 07:45:00+00:00"
+   }
+  ],
+  "pass": true
+ },
+ "mt2bx:replay": {
+  "agree": 4020,
+  "n": 4020,
+  "share": 1.0,
+  "pass": true
+ },
+ "pass": true
+}

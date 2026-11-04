@@ -198,3 +198,24 @@ Why (descriptive): the score selects **calm** bars. Median ATR% at entry 0.002 v
 exits are unclog_12h / trailing stops (-3.8 pp). Within mt2tr neither factor ranks P&L (p_hit, p_up quintiles flat);
 for mt2b, ATR% quintiles are monotone (-0.16 -> +0.81). So the label is learnable and the model predicts it, but an
 ATR-scaled label paired with fixed-% exits rewards the wrong bars: the label and the exits disagree on what a win is.
+
+### mt2tx scored 2026-11-03 (MT2T entries + the label's own barrier exits, `research/nnmt2/mt2tx/`)
+
+User option 1 after MT2T: exits at the triple-barrier label's barriers (NNMT/_barrier_exits.py: +-4 x ATR14 from the
+signal close, first closed candle past a barrier, else the 48th; next-open fill; every other exit off but the -17%
+catastrophe stop). mt2bx = mt2b's entries + the same exits (attribution). Instrument PASS: entries clean, exit reasons
+only barrier / stop / force_exit, replay of every barrier exit from the cache agrees on 100% (mt2tx and mt2bx).
+
+| arm vs | arm | control | early gain | late gain | paired |
+|---|---:|---:|---:|---:|---|
+| mt2tx vs mt2b (rule) | -20.14 | 52.31 | -46.65 | -25.80 | arm loses, p 0.000 |
+| mt2tx vs mt2tr | -20.14 | -25.85 | +2.70 | +3.02 | n.s., p 0.32 |
+| mt2bx vs mt2b | 43.13 | 52.31 | +5.15 | -14.34 | UNCHANGED, p 0.64 |
+| mt2tx vs mt2bx | -20.14 | 43.13 | -51.80 | -11.46 | arm loses, p 0.0003 |
+
+**FAIL.** Matching the exits recovers only ~6 pp; under identical exits the triple-barrier entries lose 63 pp to the
+gbb entries, so the entries themselves lose. Economics (descriptive): mt2tx's median barrier is 0.83% (mt2bx 3.37%);
+at that size costs and the next-open fill make the payoff +0.85 / -1.34 pp (up / down), so break-even needs
+P(up | hit) ~0.61 -- the direction head delivers 0.516 (mt2bx 0.548, 0.643 in its widest-barrier quintile, +0.92
+pp/trade). 95% of mt2tx trades hit a barrier: the hit head is right, but it selects bars where a hit is cheap to
+predict and too small to pay, and where direction has almost no skill.
