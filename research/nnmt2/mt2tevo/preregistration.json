@@ -87,5 +87,12 @@
   "mt2tr -25.85 (-49.35 / -28.82 vs mt2b), research/nnmt2/mt2t/verdicts.json; its exit-reason mix and calm-bar diagnosis (report.md MT2T section)",
   "mt2tx -20.14 and mt2bx 43.13 (research/nnmt2/mt2tx/verdicts.json); their exit-reason / barrier-width / P(up|hit) breakdown (report.md mt2tx section); vx veto arms FAIL",
   "mt2tev 35.21 (-14.13 / -2.97 vs mt2b; +32.52 / +22.82 vs mt2tx), research/nnmt2/mt2tev/verdicts.json; mt2tev picks (rate-matched EV thresholds near 0)"
+ ],
+ "amendments": [
+  {
+   "date": "2026-11-03",
+   "before": "any mt2tevo P&L read (the judge refused: instrument did not pass)",
+   "change": "the instrument's hard-coded own-exit vocabulary omitted metric_overbought, an NNMT custom_exit reason that mt2b itself produces (15 of 3293 trades); it was the only failing item on every fold. Added to the vocabulary, which the pre-registration defines as mt2b's own."
+  }
  ]
 }

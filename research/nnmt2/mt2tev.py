@@ -38,7 +38,7 @@ ARMS = {"mt2tev": {"cls": CLS, "src": "plan_mt2tx.json", "barrier": True, "descr
         "mt2tevo": {"cls": "NNMT2_LR_RI_TBE_EVO", "src": "plan_mt2tr.json", "barrier": False,
                     "descriptive": ("mt2tev", "mt2tr", "mt2bx")}}
 #: mt2b's own exit vocabulary (NNMT's custom_exit / stop / ROI / exit signal)
-OWN_EXITS = {"take_profit", "trailing_stop_loss", "unclog_12h", "unclog_1d", "roi", "stop_loss", "force_exit",
+OWN_EXITS = {"take_profit", "trailing_stop_loss", "unclog_12h", "unclog_1d", "roi", "stop_loss", "force_exit", "metric_overbought",
              "max_hold", "exit_signal", "model_exit"}
 EV_TOL = 1e-5  # ATR's EWM start differs between the cache and the backtest frame
 
