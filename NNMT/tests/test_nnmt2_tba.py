@@ -548,20 +548,21 @@ def test_wfix_cap_and_spike_gate():
 
     rng = np.random.default_rng(7)
     d = _bars(100 * np.exp(np.cumsum(np.r_[rng.normal(0, 0.002, 800), rng.normal(0, 0.012, 100)])))  # calm, then a spike
-    p_hit, p_up = np.full(100, 0.9), np.full(100, 0.7)
+    n = 200  # the last 100 calm bars + the 100 spike bars
+    p_hit, p_up = np.full(n, 0.9), np.full(n, 0.7)
     probs = {"hit": np.c_[1 - p_hit, p_hit], "signal": np.c_[1 - p_up, p_up]}
     w = 4 * TS._atr(d) / d["close"].to_numpy()
     for cls, ww in ((X, w), (C, np.minimum(w, 0.03))):
         s = cls.__new__(cls)
         s._ev_frame, s._head_probs = d, probs
-        assert np.allclose(s._ev_score(100), 0.9 * ww[-100:] * 0.4 - 0.002)
+        assert np.allclose(s._ev_score(n), 0.9 * ww[-n:] * 0.4 - 0.002)
     assert (w[-100:] > 0.03).any() and X.EV_W_CAP is None and X.EV_SPIKE is None
     m = spike_mask(d, 672, 0.9)
     assert not m[:672].any() and m[800:].any()                 # no veto until the window is full; the spike is vetoed
     s = S.__new__(S)
     s._ev_frame, s._head_probs = d, probs
-    acts = s._trading_actions(np.zeros((100, 2)), -1.0)       # every bar passes the EV test: only the gate acts
-    assert ((acts == 1) == m[-100:]).all() and (acts == 2).any()
+    acts = s._trading_actions(np.zeros((n, 2)), -1.0)       # every bar passes the EV test: only the gate acts
+    assert ((acts == 1) == m[-n:]).all() and (acts == 2).any() and (acts == 1).any()
 
 
 def test_wfix_keys_equal_mt2w():
