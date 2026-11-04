@@ -1,0 +1,97 @@
+{
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "decisions": [
+  "PASS (PROVISIONAL)",
+  "FAIL",
+  "INCONCLUSIVE"
+ ],
+ "second_seed": "any PASS is PROVISIONAL until repeated on seed 2 (every half margin > 0 on both seeds)",
+ "date": "2026-11-04",
+ "title": "041 follow-up: the early-gap fixes on MT2W's weights -- EV barrier cap at 3% (mt2wcap) and a volatility-spike entry gate (mt2wspk), each vs mt2wevo",
+ "label": "PROVISIONAL -- one era (2023-26). Committed while MT2W trains: before any MT2W weight-derived table, pick, backtest or score exists (mt2wevo, the comparator, is unseen). NOT blind: both fixes come from research/nnmt2/early_gap.json (descriptive look at mt2tevo / mt2tev / mt2fevo vs mt2b: early EV entries take wider barriers, 4.15% vs 3.0%, that time out more, hit share 0.59 vs 0.65, and f01's loss is three -17% stops in the 2023-06-09/10 volatility spike). User chose: test the suggested fixes, on MT2W since they run after it. Nothing is adopted; adoption is the user's call.",
+ "hypothesis": "the EV ranking's early-half loss comes from its barrier term rewarding very wide barriers (timeouts) and volatility spikes (catastrophe stops); capping the term / gating spikes removes those entries without retraining",
+ "model": "MT2W's weights (NNMT2_LR_RI_TBW, plan_mt2w, key af76bb4324474dc0); never trains",
+ "arms": {
+  "mt2wcap": "NNMT2_LR_RI_TBW_EVC (plan_mt2wcap): EV with w = min(4 x ATR14/close, 0.03) (EV_W_CAP; 0.03 ~ mt2b's early median entry barrier 3.0%); own exits",
+  "mt2wspk": "NNMT2_LR_RI_TBW_EVS (plan_mt2wspk): mt2wevo's EV, no entry where ATR14/close > the 0.9 quantile of the pair's previous 672 bars (7 days; fits the ~920-bar live history buffer; EV_SPIKE). The backtest frame starts 64 bars before each fold, so the gate is inactive for each fold's first 672 bars (declared, not fixed); own exits"
+ },
+ "thresholds": "per fold, research/nnmt2/mt2f.py --study mt2wfix pick: the MT2W two-pass tail rows (test rows == committed MT2W_fNN, max |diff| <= 1e-6), target rate = MT2B's (mt2t/picks.json). mt2wcap: (1 - rate) quantile of the capped EV, 6 dp. mt2wspk: on the tail rows, the spike veto from the OHLC cache; threshold = (1 - rate / share kept) quantile of EV among kept rows, so the entry rate (kept and EV >= threshold) = rate, 6 dp",
+ "exits": "both arms: the base's own exits = mt2b's (research.nnmt2.mt2tev.OWN_EXITS)",
+ "rules": {
+  "mt2wcap": "judge_one(mt2wcap, mt2wevo) PASS = the cap helps",
+  "mt2wspk": "judge_one(mt2wspk, mt2wevo) PASS = the gate helps"
+ },
+ "small_margin_rule": "if either half gain vs mt2wevo is < 1 pp, a PASS is INCONCLUSIVE pending seed 2",
+ "instrument": {
+  "per_fold": "research/nnmt2/mt2f.py --study mt2wfix check, both arms: runtime threshold == picked (6 dp); no barrier floor; every trade's EV (committed MT2W table + cache ATR, capped for mt2wcap) >= threshold - 1e-5; mt2wspk: no entry on a bar the cache-replayed gate vetoes (cache from the backtest frame's first candle, relative tolerance 1e-4 on the quantile); no entry without a score; exit reasons only the own-exit vocabulary; no zero-trade fold",
+  "fail": "INCONCLUSIVE, no P&L read"
+ },
+ "descriptive": "judge_one vs mt2b (the standalone bar) and vs mt2tevo for both arms; mt2wspk vs mt2wcap. Never adoption.",
+ "seen_before": [
+  "regime/arms standalone sums (wallet_profit_pct): mt_lr_ri_g24 40.86 (43.22 / -2.35), mt2 35.99, mt2a 32.12, mt2b 52.31 (38.26 / +14.06), mt2d 46.05 (40.92 / +5.13), mt2e 35.32; cs_aro 59.95, w_aro 51.44",
+  "all cs_nnmt2 / 2a / 2b / 2d / 2e verdicts (research/head_sizer/*/verdicts.json) and research/nnmt2/report.md",
+  "first-touch vs 48-bar-return direction agree on 78% of hit bars (cache, all history; descriptive)",
+  "mt2tr -25.85 (-49.35 / -28.82 vs mt2b), research/nnmt2/mt2t/verdicts.json; its exit-reason mix and calm-bar diagnosis (report.md MT2T section)",
+  "mt2tx -20.14 and mt2bx 43.13 (research/nnmt2/mt2tx/verdicts.json); their exit-reason / barrier-width / P(up|hit) breakdown (report.md mt2tx section); vx veto arms FAIL",
+  "mt2tev 35.21 (-14.13 / -2.97 vs mt2b; +32.52 / +22.82 vs mt2tx), research/nnmt2/mt2tev/verdicts.json; mt2tev picks (rate-matched EV thresholds near 0)",
+  "mt2tevo 40.64 (22.68 / 17.97; vs mt2b -15.58 / +3.91, UNCHANGED p 0.57), research/nnmt2/mt2tevo/verdicts.json",
+  "floor label statistics on f00's training window (floor_choice above; no P&L)",
+  "MT2F: mt2fevo 32.17 (21.61 / 10.57; vs mt2b -16.65 / -3.49), mt2fr -18.52, mt2fev 31.92 (research/nnmt2/mt2f/verdicts.json)",
+  "research/nnmt2/early_gap.json (descriptive diagnostic, motivated both fixes)",
+  "MT2W f00 training log only (row-weight quantiles, val MCC); no MT2W table, pick or P&L"
+ ]
+}

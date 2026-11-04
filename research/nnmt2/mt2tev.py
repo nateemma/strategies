@@ -54,8 +54,8 @@ def _ev(t: pd.DataFrame, cache: dict, spec: dict | None = None) -> np.ndarray:
     for pair, g in t.groupby("pair", sort=False):
         c = cache.setdefault(pair, _ohlc(pair))
         m = g[["date"]].merge(c[["date", "atr", "close"]], on="date", how="left")
-        w.append(pd.Series(np.maximum(spec["atr_scale"] * m["atr"] / m["close"], spec.get("floor", 0.0)).to_numpy(),
-                           index=g.index))
+        w.append(pd.Series(np.minimum(np.maximum(spec["atr_scale"] * m["atr"] / m["close"], spec.get("floor", 0.0)),
+                                      spec.get("cap", np.inf)).to_numpy(), index=g.index))
     w = pd.concat(w).reindex(t.index).to_numpy(float)
     return ev_score(t["p_hit_hit"].to_numpy(float), t["p_signal_up"].to_numpy(float), w, X.EV_COST)
 

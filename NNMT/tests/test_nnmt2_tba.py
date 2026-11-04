@@ -536,3 +536,38 @@ def test_tbw_keys_distinct_and_arms_share_it():
     assert _key(T) == "a7607db71629789a" and _key(W) not in (_key(T), _key(F))
     assert _key(WEV) == _key(WEVO) == _key(W)
     assert W.HEAD_SPECS == T.HEAD_SPECS and W.SIGNAL_TBATR == T.SIGNAL_TBATR
+
+
+# --- mt2wfix: the early-gap fixes on MT2W's weights (EV barrier cap, volatility-spike gate)
+
+def test_wfix_cap_and_spike_gate():
+    from Framework import TrainingSignals as TS
+    from NNMT2_LR_RI_TBE_EV import NNMT2_LR_RI_TBE_EV as X, spike_mask
+    from NNMT2_LR_RI_TBW_EVC import NNMT2_LR_RI_TBW_EVC as C
+    from NNMT2_LR_RI_TBW_EVS import NNMT2_LR_RI_TBW_EVS as S
+
+    rng = np.random.default_rng(7)
+    d = _bars(100 * np.exp(np.cumsum(np.r_[rng.normal(0, 0.002, 800), rng.normal(0, 0.012, 100)])))  # calm, then a spike
+    p_hit, p_up = np.full(100, 0.9), np.full(100, 0.7)
+    probs = {"hit": np.c_[1 - p_hit, p_hit], "signal": np.c_[1 - p_up, p_up]}
+    w = 4 * TS._atr(d) / d["close"].to_numpy()
+    for cls, ww in ((X, w), (C, np.minimum(w, 0.03))):
+        s = cls.__new__(cls)
+        s._ev_frame, s._head_probs = d, probs
+        assert np.allclose(s._ev_score(100), 0.9 * ww[-100:] * 0.4 - 0.002)
+    assert (w[-100:] > 0.03).any() and X.EV_W_CAP is None and X.EV_SPIKE is None
+    m = spike_mask(d, 672, 0.9)
+    assert not m[:672].any() and m[800:].any()                 # no veto until the window is full; the spike is vetoed
+    s = S.__new__(S)
+    s._ev_frame, s._head_probs = d, probs
+    acts = s._trading_actions(np.zeros((100, 2)), -1.0)       # every bar passes the EV test: only the gate acts
+    assert ((acts == 1) == m[-100:]).all() and (acts == 2).any()
+
+
+def test_wfix_keys_equal_mt2w():
+    from NNMT2_LR_RI_TBW import NNMT2_LR_RI_TBW as W
+    from NNMT2_LR_RI_TBW_EVC import NNMT2_LR_RI_TBW_EVC as C
+    from NNMT2_LR_RI_TBW_EVS import NNMT2_LR_RI_TBW_EVS as S
+
+    assert _key(C) == _key(S) == _key(W) and C.EV_W_CAP == 0.03 and S.EV_SPIKE == {"window": 672, "q": 0.9}
+    assert C.sell_params == W.sell_params == S.sell_params

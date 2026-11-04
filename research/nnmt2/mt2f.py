@@ -56,20 +56,34 @@ STUDIES = {
              "primary": ("mt2wevo", "mt2b"),
              "descriptive": (("mt2wevo", "mt2tevo"), ("mt2wr", "mt2b"), ("mt2wr", "mt2tr"), ("mt2wev", "mt2b"),
                              ("mt2wev", "mt2tev"), ("mt2wevo", "mt2bx"))},
+    # research/nnmt2/mt2wfix/preregistration.json: the early-gap fixes (research/nnmt2/early_gap.json) on MT2W's
+    # weights, each judged against mt2wevo (same model, no fix); no training
+    "mt2wfix": {"tag": "mt2w", "dir": "mt2wfix", "base": "NNMT2_LR_RI_TBW", "floor": None, "trains": False,
+                "cap": 0.03, "spike": {"window": 672, "q": 0.9},
+                "note": "early-gap fixes on MT2W: EV barrier cap 3% (mt2wcap), volatility-spike gate (mt2wspk)",
+                "arms": {"mt2wcap": {"cls": "NNMT2_LR_RI_TBW_EVC", "score": "evcap", "barrier": False,
+                                     "thr": "evcap_threshold"},
+                         "mt2wspk": {"cls": "NNMT2_LR_RI_TBW_EVS", "score": "evspk", "barrier": False,
+                                     "thr": "evspk_threshold"}},
+                "rules": (("mt2wcap", "mt2wevo"), ("mt2wspk", "mt2wevo")),
+                "descriptive": (("mt2wcap", "mt2b"), ("mt2wspk", "mt2b"), ("mt2wcap", "mt2tevo"),
+                                ("mt2wspk", "mt2tevo"), ("mt2wspk", "mt2wcap"))},
 }
 ST = STUDIES["mt2f"]
 
 
 def _use(study: str) -> None:
-    global ST, HERE, BASE, ARMS, PRIMARY, DESCRIPTIVE, TABLE
+    global ST, HERE, BASE, ARMS, RULES, DESCRIPTIVE, TABLE
     ST = STUDIES[study]
-    HERE = Path(__file__).resolve().parent / ST["tag"]
-    BASE, ARMS, PRIMARY, DESCRIPTIVE = ST["base"], ST["arms"], ST["primary"], ST["descriptive"]
+    HERE = Path(__file__).resolve().parent / ST.get("dir", ST["tag"])
+    BASE, ARMS, DESCRIPTIVE = ST["base"], ST["arms"], ST["descriptive"]
+    RULES = ST.get("rules", (ST.get("primary"),))
     TABLE = ST["tag"].upper()
 
 
 _use("mt2f")
-SCORE_TOL = {"p": 1e-6, "ev": 1e-5}  # ev: ATR's EWM start differs between the cache and the backtest frame
+SCORE_TOL = {"p": 1e-6, "ev": 1e-5, "evcap": 1e-5, "evspk": 1e-5}
+SPIKE_TOL = 1e-4  # relative: the cache's ATR EWM start differs from the backtest frame's  # ev: ATR's EWM start differs between the cache and the backtest frame
 
 
 def _plan(tag: str) -> dict:
@@ -93,7 +107,7 @@ def build() -> int:
     p = copy.deepcopy(_plan("mt2t"))
     p.update(run_id=f"041_{ST['tag']}", note=f"041 follow-up: {ST['note']} "
                                              f"(research/nnmt2/{ST['tag']}/preregistration.json)")
-    if not (FOLDS / f"plan_{ST['tag']}.json").is_file():  # never overwrite the training plan's run state
+    if ST.get("trains", True) and not (FOLDS / f"plan_{ST['tag']}.json").is_file():  # never overwrite run state
         _write_plan(ST["tag"], p, BASE)
     picks = json.loads((HERE / "picks.json").read_text()) if (HERE / "picks.json").is_file() else {}
     for arm, a in ARMS.items():
@@ -102,21 +116,38 @@ def build() -> int:
             q.pop(k, None)
         q.update(run_id=f"041_{arm}", thresholds={f: r[a["thr"]] for f, r in sorted(picks.items())},
                  model_source=f"plan_{ST['tag']}.json ({BASE}: same windows and seed, same model keys); never trains",
-                 note=f"041 follow-up arm {arm} (research/nnmt2/{ST['tag']}/preregistration.json)")
+                 note=f"041 follow-up arm {arm} (research/nnmt2/{HERE.name}/preregistration.json)")
         _write_plan(arm, q, a["cls"])
     keys = {n: _key_of(n) for n in {BASE, *(a["cls"] for a in ARMS.values())}}
-    if len(set(keys.values())) != 1 or keys[BASE] == _key_of("NNMT2_LR_RI_TBE"):
+    if len(set(keys.values())) != 1 or (BASE != "NNMT2_LR_RI_TBE" and keys[BASE] == _key_of("NNMT2_LR_RI_TBE")):
         raise SystemExit(f"REFUSED: model keys: {keys}")
     print(json.dumps({"built": [ST["tag"], *ARMS], "keys": keys, "thresholds": len(picks)}))
     return 0
 
 
-def _ev(t: pd.DataFrame, cache: dict) -> np.ndarray:
+def _ev(t: pd.DataFrame, cache: dict, cap: float | None = None) -> np.ndarray:
     import importlib
 
     from research.nnmt2.mt2tev import _ev as ev
 
-    return ev(t, cache, getattr(importlib.import_module(BASE), BASE).SIGNAL_TBATR)
+    spec = getattr(importlib.import_module(BASE), BASE).SIGNAL_TBATR
+    return ev(t, cache, spec if cap is None else {**spec, "cap": cap})
+
+
+def _spike(t: pd.DataFrame, cache: dict, start=None, tol: float = 0.0) -> np.ndarray:
+    """mt2wfix's spike veto per row (pair, date), on the cache from `start` (the backtest frame's first candle)."""
+    from NNMT2_LR_RI_TBE_EV import TrainingSignals as TS
+    from research.nnmt2.mt2tx import _ohlc
+
+    sp, out = ST["spike"], pd.Series(False, index=t.index)
+    for pair, g in t.groupby("pair", sort=False):
+        c = cache.setdefault(pair, _ohlc(pair))
+        c = (c[c["date"] >= start] if start is not None else c).reset_index(drop=True)
+        r = pd.Series(TS._atr(c) / np.maximum(c["close"].to_numpy(float), 1e-12))
+        ref = r.rolling(sp["window"], min_periods=sp["window"]).quantile(sp["q"]).shift(1)
+        v = pd.DataFrame({"date": c["date"], "veto": (r > ref * (1 + tol)).to_numpy()})
+        out.loc[g.index] = g[["date"]].merge(v, on="date", how="left")["veto"].fillna(False).to_numpy(bool)
+    return out.to_numpy(bool)
 
 
 def pick(fid: str) -> dict:
@@ -137,7 +168,18 @@ def pick(fid: str) -> dict:
     score, ev = score[ok], ev[ok]
     rate = float(json.loads((STRAT / "research" / "nnmt2" / "mt2t" / "picks.json").read_text())[fid]["target_rate"])
     thr, ethr = round(float(np.quantile(score, 1.0 - rate)), 4), round(float(np.quantile(ev, 1.0 - rate)), 6)
-    return {"fold": fid, f"{ST['tag']}_test_max_diff": diff, "target_rate": rate, "tail_rows": int(len(ev)),
+    fix = {}
+    if "cap" in ST:  # rate-matched thresholds for the fix arms, on the same tail rows
+        cap = _ev(tail, {}, ST["cap"])[ok]
+        fix["evcap_threshold"] = round(float(np.quantile(cap, 1.0 - rate)), 6)
+        fix["evcap_achieved_rate"] = round(float(np.mean(cap >= fix["evcap_threshold"])), 5)
+    if "spike" in ST:
+        keep = ~_spike(tail, {})[ok]
+        q = min(1.0, rate / max(float(keep.mean()), 1e-9))
+        fix["evspk_threshold"] = round(float(np.quantile(ev[keep], 1.0 - q)), 6)
+        fix["evspk_achieved_rate"] = round(float(np.mean(keep & (ev >= fix["evspk_threshold"]))), 5)
+        fix["spike_veto_share"] = round(float(1.0 - keep.mean()), 5)
+    return {"fold": fid, **fix, f"{ST['tag']}_test_max_diff": diff, "target_rate": rate, "tail_rows": int(len(ev)),
             "threshold": thr, "achieved_rate": round(float(np.mean(score >= thr)), 5),
             "ev_threshold": ethr, "ev_achieved_rate": round(float(np.mean(ev >= ethr)), 5),
             "share_ev_positive": round(float(np.mean(ev > 0)), 5),
@@ -165,7 +207,12 @@ def check() -> int:
             s = pd.read_parquet(SIG / f"{TABLE}_{fid}.parquet", columns=["pair", "date", "p_hit_hit", "p_signal_up"])
             s["date"] = pd.to_datetime(s["date"], utc=True)
             m = t[["pair", "date"]].merge(s, on=["pair", "date"], how="left")
-            sc = _ev(m, cache) if a["score"] == "ev" else (m["p_hit_hit"] * m["p_signal_up"]).to_numpy(float)
+            sc = (_ev(m, cache, ST["cap"] if a["score"] == "evcap" else None) if a["score"] != "p"
+                  else (m["p_hit_hit"] * m["p_signal_up"]).to_numpy(float))
+            spiked = 0
+            if a["score"] == "evspk":  # no entry on a vetoed bar (the frame starts startup_candle_count bars early)
+                start = pd.Timestamp(f["test_start"], tz="UTC") - pd.Timedelta(minutes=15 * strat.startup_candle_count)
+                spiked = int(_spike(m, cache, start, SPIKE_TOL).sum())
             reasons = t["exit_reason"].value_counts().to_dict()
             bad = {k: v for k, v in reasons.items()
                    if not ((str(k).startswith("barrier_") or k in OTHER_EXITS) if a["barrier"] else k in OWN_EXITS)}
@@ -175,7 +222,8 @@ def check() -> int:
             agree, nb = agree + int(same.sum()), nb + len(b)
             r = {"n_trades": len(t), "threshold": want, "runtime_threshold": et,
                  "threshold_loaded_ok": round(et, 6) == round(want, 6), "barrier_floor": strat.SIGNAL_TBATR.get("floor"),
-                 "no_score": int(np.isnan(sc).sum()), "entry_violations": int((sc < want - SCORE_TOL[a["score"]]).sum()),
+                 "no_score": int(np.isnan(sc).sum()),
+                 "entry_violations": int((sc < want - SCORE_TOL[a["score"]]).sum()) + spiked, "spike_entries": spiked,
                  "exit_reasons": reasons, "unexpected_exit_reasons": bad,
                  "replay_agree": int(same.sum()), "replay_n": len(b)}
             r["pass"] = bool(r["threshold_loaded_ok"] and r["n_trades"] > 0 and not r["no_score"]
@@ -210,18 +258,23 @@ def judge() -> int:
     if bad:
         print("REFUSED:\n  " + "\n  ".join(bad))
         return 2
-    bar = judge_one(pr, *PRIMARY)
-    d = bar["verdict"]
-    if d == "PASS" and min(bar["early_gain_pp"], bar["late_gain_pp"]) < pr["small_margin_pp"]:
-        d = "INCONCLUSIVE"
-    out = {"label": pr["label"], "decision": "PASS (PROVISIONAL)" if d == "PASS" else d, " vs ".join(PRIMARY): bar,
-           "descriptive": {f"{a} vs {c}": judge_one(pr, a, c) for a, c in DESCRIPTIVE}}
+    out, rules = {"label": pr["label"]}, {}
+    for rule in RULES:
+        bar = judge_one(pr, *rule)
+        d = bar["verdict"]
+        if d == "PASS" and min(bar["early_gain_pp"], bar["late_gain_pp"]) < pr["small_margin_pp"]:
+            d = "INCONCLUSIVE"
+        k = " vs ".join(rule)
+        rules[k] = bar
+        out[f"decision {rule[0]}" if len(RULES) > 1 else "decision"] = "PASS (PROVISIONAL)" if d == "PASS" else d
+        out[k] = bar
+    out["descriptive"] = {f"{a} vs {c}": judge_one(pr, a, c) for a, c in DESCRIPTIVE}
     (HERE / "verdicts.json").write_text(json.dumps(out, indent=1, default=str))
-    for k, r in [(" vs ".join(PRIMARY), bar), *out["descriptive"].items()]:
+    for k, r in [*rules.items(), *out["descriptive"].items()]:
         print(f"{k}: {r['verdict']} arm {r['arm_pp']:.2f} ctl {r['ctl_pp']:.2f} early {r['early_gain_pp']:+.2f} "
               f"late {r['late_gain_pp']:+.2f} paired {r['paired']['verdict']} p {r['paired']['p']} "
               f"trades {r['arm_trades']}/{r['ctl_trades']}")
-    print("decision:", out["decision"])
+    print({k: v for k, v in out.items() if k.startswith("decision")})
     return 0
 
 
