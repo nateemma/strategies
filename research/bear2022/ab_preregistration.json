@@ -1,0 +1,88 @@
+{
+ "date": "2026-11-04",
+ "title": "bear2022 A/B: mt2b trained with vs without 2022",
+ "label": "mt2bn22 vs mt2b (2022 in training)",
+ "question": "user 2026-11-04: performance with / without bear-market data (2022) in training. Does training on 2022 help mt2b on the 2023-26 walk-forward, in particular in its down-market folds?",
+ "control": {
+  "tag": "mt2b",
+  "plan": "evaluation/folds/plan_mt2b.json",
+  "note": "existing records; trains on 2021-01-01 .. fold start, 2022 included"
+ },
+ "arm": {
+  "tag": "mt2bn22",
+  "plan": "evaluation/folds/plan_mt2bn22.json",
+  "class": "NNMT/NNMT2_LR_RI_TBA_BT_N22.py",
+  "change": "training rows dated [2021-12-30, 2023-01-01) dropped before the train / validation split (NNMT/_train_exclude.py); start 2 days early because the longest label (vx192) reads 192 bars ahead",
+  "unchanged": "model, heads, inputs, seed 1, folds f00-f14, config_wf, p(trade) >= 0.80 entries, exits, transition stand-in (saved_data/transition_v2, fitted on all history in both arms), indicator warm-up and scalers",
+  "note": "f00 then trains on 2021 only (XRP absent); every fold's training window contains 2022, so every fold changes"
+ },
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "decisions": {
+  "2022 HELPS": "judge_one(mt2b vs mt2bn22) = PASS with both half gains >= small_margin_pp",
+  "2022 HURTS": "judge_one(mt2bn22 vs mt2b) = PASS with both half gains >= small_margin_pp",
+  "NO CLEAR EFFECT": "otherwise (incl. INCONCLUSIVE or a small margin)",
+  "note": "descriptive about training data, not an adoption rule; seed 1 only (training is deterministic per seed, so a difference is real for this seed; its variance needs seed 2)"
+ },
+ "instrument": "every fold's training log shows 'train exclude' with dropped > 0, no kept training row inside the range (unit test NNMT/tests/test_train_exclude.py), the arm's model key differs from mt2b's and mt2b's is unchanged (d758d60b5819892e), all 15 arm records present",
+ "descriptive": [
+  "per-fold P&L, both arms",
+  "down-market folds: folds whose equal-weight buy-and-hold over the test window is < 0 (computed from the OHLC cache, independent of either arm): each arm's summed P&L and worst fold there",
+  "max drawdown per fold",
+  "%/yr overall and per half"
+ ],
+ "seen_before": "mt2b's 15-fold results (52.31; 38.26 / 14.06) and its 2022 check (-52.5%, models trained on 2023-26) are known; mt2bn22 has no results"
+}
