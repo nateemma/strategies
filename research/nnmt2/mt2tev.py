@@ -8,6 +8,8 @@ under the label's barrier exits (NNMT/NNMT2_LR_RI_TBE_EV.py), barrier exits as m
   check            thresholds loaded; every entry's EV (committed MT2T table + cache ATR) >= threshold; exit reasons;
                    barrier-exit replay (research.nnmt2.mt2tx.replay)        -> mt2tev/check.json
   judge            judge_one(mt2tev, mt2b) = the rule; descriptive vs mt2tx, mt2bx, mt2tr -> mt2tev/verdicts.json
+  --arm mt2tevo    build / check / judge for mt2tev's entries + thresholds with the base's own exits (no replay;
+                   exit reasons must be mt2b's own vocabulary)                -> mt2tevo/
 
     PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.nnmt2.mt2tev pick f00
 """
@@ -31,6 +33,13 @@ SIG = STRAT / "research" / "nnnc_framework" / "signals"
 USER = STRAT.parent
 PLAN = FOLDS / "plan_mt2tev.json"
 CLS = "NNMT2_LR_RI_TBE_EV"
+#: mt2tevo (research/nnmt2/mt2tevo/preregistration.json): mt2tev's entries and thresholds, the base's own exits
+ARMS = {"mt2tev": {"cls": CLS, "src": "plan_mt2tx.json", "barrier": True, "descriptive": ("mt2tx", "mt2bx", "mt2tr")},
+        "mt2tevo": {"cls": "NNMT2_LR_RI_TBE_EVO", "src": "plan_mt2tr.json", "barrier": False,
+                    "descriptive": ("mt2tev", "mt2tr", "mt2bx")}}
+#: mt2b's own exit vocabulary (NNMT's custom_exit / stop / ROI / exit signal)
+OWN_EXITS = {"take_profit", "trailing_stop_loss", "unclog_12h", "unclog_1d", "roi", "stop_loss", "force_exit",
+             "max_hold", "exit_signal", "model_exit"}
 EV_TOL = 1e-5  # ATR's EWM start differs between the cache and the backtest frame
 
 
@@ -48,14 +57,14 @@ def _ev(t: pd.DataFrame, cache: dict) -> np.ndarray:
     return ev_score(t["p_hit_hit"].to_numpy(float), t["p_signal_up"].to_numpy(float), w, X.EV_COST)
 
 
-def _save(rec: dict) -> None:
+def _save(rec: dict, plan: Path = PLAN) -> None:
     HERE.mkdir(parents=True, exist_ok=True)
     (HERE / "picks.json").write_text(json.dumps(rec, indent=1))
-    if PLAN.is_file():
-        p = json.loads(PLAN.read_text())
+    if plan.is_file():
+        p = json.loads(plan.read_text())
         p["thresholds"] = {f: r["threshold"] for f, r in sorted(rec.items())}
         p["threshold_picks"] = {f: {k: v for k, v in r.items() if k != "fold"} for f, r in sorted(rec.items())}
-        PLAN.write_text(json.dumps(p, indent=2))
+        plan.write_text(json.dumps(p, indent=2))
 
 
 def pick(fid: str) -> dict:
@@ -80,33 +89,43 @@ def pick(fid: str) -> dict:
             "ev_quantiles": {q: round(float(np.quantile(ev, q)), 6) for q in (0.5, 0.9, 0.99)}}
 
 
-def build() -> int:
+def build(arm: str = "mt2tev") -> int:
     from research.nnmt2.vx_veto import _key_of
 
-    p = copy.deepcopy(json.loads((FOLDS / "plan_mt2tx.json").read_text()))
-    p.update(run_id="041_mt2tev", base_strategy=CLS,
+    a = ARMS[arm]
+    p = copy.deepcopy(json.loads((FOLDS / a["src"]).read_text()))
+    p.update(run_id=f"041_{arm}", base_strategy=a["cls"],
              model_source="plan_mt2t.json (NNMT2_LR_RI_TBE: same windows and seed, same model keys); never trains",
-             note="041 follow-up: MT2T entries ranked by EV under the barrier exits (research/nnmt2/mt2tev/preregistration.json)",
+             note=f"041 follow-up: MT2T entries ranked by EV, {'barrier' if a['barrier'] else 'own'} exits "
+                  f"(research/nnmt2/{arm}/preregistration.json)",
              thresholds={})
+    for k in ("threshold_picks", "mt2tr_note"):
+        p.pop(k, None)
     for f in p["folds"]:
-        fc = f"MT2TEV_{f['fold_id']}"
-        f.update(strategy_class=fc, model_dir=f"user_data/strategies/saved_data/{fc}", arm_tag=f"mt2tev_{f['fold_id']}")
-    PLAN.write_text(json.dumps(p, indent=2))
+        fc = f"{arm.upper()}_{f['fold_id']}"
+        f.update(strategy_class=fc, model_dir=f"user_data/strategies/saved_data/{fc}", arm_tag=f"{arm}_{f['fold_id']}",
+                 status="planned")
+        for k in ("n_trades", "model_artifact_verified", "arm_returncode"):
+            f.pop(k, None)
+    plan = FOLDS / f"plan_{arm}.json"
+    plan.write_text(json.dumps(p, indent=2))
     if (HERE / "picks.json").is_file():
-        _save(json.loads((HERE / "picks.json").read_text()))
-    keys = {n: _key_of(n) for n in ("NNMT2_LR_RI_TBE", CLS)}
+        _save(json.loads((HERE / "picks.json").read_text()), plan)
+    keys = {n: _key_of(n) for n in ("NNMT2_LR_RI_TBE", a["cls"])}
     if len(set(keys.values())) != 1:
         raise SystemExit(f"REFUSED: model keys differ: {keys}")
-    print(json.dumps({"built": "mt2tev", "keys": keys, "thresholds": len(json.loads(PLAN.read_text())["thresholds"])}))
+    print(json.dumps({"built": arm, "keys": keys, "thresholds": len(json.loads(plan.read_text())["thresholds"])}))
     return 0
 
 
-def check() -> int:
+def check(arm: str = "mt2tev") -> int:
     from freqtrade.data.btanalysis import load_backtest_data
     from pick_threshold import _load_fold_context
     from research.nnmt2.mt2tx import OTHER_EXITS, REPLAY_MIN_AGREE, replay
 
-    plan = json.loads(PLAN.read_text())
+    barrier = ARMS[arm]["barrier"]
+    out_dir = HERE.parent / arm
+    plan = json.loads((FOLDS / f"plan_{arm}.json").read_text())
     res, ok, cache, agree, nb = {}, True, {}, 0, 0
     for f in plan["folds"]:
         fid = f["fold_id"]
@@ -122,7 +141,8 @@ def check() -> int:
         m = t[["pair", "date"]].merge(s, on=["pair", "date"], how="left")
         ev = _ev(m, cache)
         reasons = t["exit_reason"].value_counts().to_dict()
-        bad = {k: v for k, v in reasons.items() if not str(k).startswith("barrier_") and k not in OTHER_EXITS}
+        bad = {k: v for k, v in reasons.items()
+               if not ((str(k).startswith("barrier_") or k in OTHER_EXITS) if barrier else k in OWN_EXITS)}
         b = t[t["exit_reason"].astype(str).str.startswith("barrier_")]
         e = replay(b, strat.SIGNAL_TBATR, cache)
         same = (e["exp_reason"] == b["exit_reason"]) & (e["exp_close"] == b["close_date"])
@@ -138,40 +158,41 @@ def check() -> int:
         ok &= r["pass"]
         res[fid] = r
         print(fid, json.dumps(r, default=str), flush=True)
-    share = agree / max(nb, 1)
+    share = agree / max(nb, 1) if barrier else 1.0
     res["replay"] = {"agree": agree, "n": nb, "share": round(share, 5), "pass": share >= REPLAY_MIN_AGREE}
     res["pass"] = bool(ok and share >= REPLAY_MIN_AGREE)
-    (HERE / "check.json").write_text(json.dumps(res, indent=1, default=str))
+    (out_dir / "check.json").write_text(json.dumps(res, indent=1, default=str))
     print("replay", res["replay"], "\ninstrument pass:", res["pass"])
     return 0 if res["pass"] else 1
 
 
-def judge() -> int:
+def judge(arm: str = "mt2tev") -> int:
     from research.nnnc_switches.judge import _rec_path, judge_one
 
-    pr_path = HERE / "preregistration.json"
+    out_dir = HERE.parent / arm
+    pr_path = out_dir / "preregistration.json"
     rel = pr_path.relative_to(STRAT)
     git = lambda *a: subprocess.run(["git", "-C", str(STRAT), *a], capture_output=True, text=True).stdout.strip()
     ts = git("log", "-1", "--format=%ct", "--", str(rel))
-    chk = json.loads((HERE / "check.json").read_text()) if (HERE / "check.json").is_file() else {}
+    chk = json.loads((out_dir / "check.json").read_text()) if (out_dir / "check.json").is_file() else {}
     bad = (["pre-registration uncommitted"] if git("status", "--porcelain", "--", str(rel)) or not ts else []) \
         + ([] if chk.get("pass") else ["instrument did not pass (INCONCLUSIVE, no P&L read)"])
     pr = json.loads(pr_path.read_text())
     if not bad:
         bad = [f"record older than the pre-registration: {p.name}" for f in pr["folds"]
-               if (p := _rec_path("mt2tev", f)).is_file() and p.stat().st_mtime <= float(ts)]
+               if (p := _rec_path(arm, f)).is_file() and p.stat().st_mtime <= float(ts)]
     if bad:
         print("REFUSED:\n  " + "\n  ".join(bad))
         return 2
-    bar = judge_one(pr, "mt2tev", "mt2b")
+    bar = judge_one(pr, arm, "mt2b")
     d = bar["verdict"]
     if d == "PASS" and min(bar["early_gain_pp"], bar["late_gain_pp"]) < pr["small_margin_pp"]:
         d = "INCONCLUSIVE"
     out = {"label": pr["label"], "decision": "PASS (PROVISIONAL)" if d == "PASS" else d, "vs_mt2b": bar,
-           "descriptive": {c: judge_one(pr, "mt2tev", c) for c in ("mt2tx", "mt2bx", "mt2tr")}}
-    (HERE / "verdicts.json").write_text(json.dumps(out, indent=1, default=str))
+           "descriptive": {c: judge_one(pr, arm, c) for c in ARMS[arm]["descriptive"]}}
+    (out_dir / "verdicts.json").write_text(json.dumps(out, indent=1, default=str))
     for k, r in [("mt2b", bar), *out["descriptive"].items()]:
-        print(f"mt2tev vs {k}: {r['verdict']} arm {r['arm_pp']:.2f} ctl {r['ctl_pp']:.2f} early {r['early_gain_pp']:+.2f} "
+        print(f"{arm} vs {k}: {r['verdict']} arm {r['arm_pp']:.2f} ctl {r['ctl_pp']:.2f} early {r['early_gain_pp']:+.2f} "
               f"late {r['late_gain_pp']:+.2f} paired {r['paired']['verdict']} p {r['paired']['p']} "
               f"trades {r['arm_trades']}/{r['ctl_trades']}")
     print("decision:", out["decision"])
@@ -182,6 +203,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["pick", "build", "check", "judge"])
     ap.add_argument("folds", nargs="*")
+    ap.add_argument("--arm", default="mt2tev", choices=list(ARMS))
     a = ap.parse_args(argv)
     if a.cmd == "pick":
         rec = json.loads((HERE / "picks.json").read_text()) if (HERE / "picks.json").is_file() else {}
@@ -190,7 +212,7 @@ def main(argv=None) -> int:
             print(json.dumps(rec[fid]), flush=True)
             _save(rec)
         return 0
-    return {"build": build, "check": check, "judge": judge}[a.cmd]()
+    return {"build": build, "check": check, "judge": judge}[a.cmd](a.arm)
 
 
 if __name__ == "__main__":

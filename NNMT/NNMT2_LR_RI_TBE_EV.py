@@ -1,7 +1,8 @@
 # pragma pylint: disable=C0103, C0114, C0115, C0116, C0301
 # type: ignore
 """041 follow-up arm (research/nnmt2/mt2tev/preregistration.json), mt2tev: MT2T's weights, entries ranked by the
-expected value of a trade under the label's own barrier exits (BarrierExitMixin, as mt2tx):
+expected value of a trade under the label's own barrier exits (BarrierExitMixin, as mt2tx; EVEntryMixin
+alone keeps the base's exits -- NNMT2_LR_RI_TBE_EVO, mt2tevo):
 
     EV = p(hit) x w x (2 p(up | hit) - 1) - EV_COST,   w = SIGNAL_TBATR atr_scale x ATR14 / close  (the barrier)
 
@@ -28,7 +29,7 @@ def ev_score(p_hit, p_up, w, cost):
     return np.asarray(p_hit) * np.asarray(w) * (2.0 * np.asarray(p_up) - 1.0) - cost
 
 
-class NNMT2_LR_RI_TBE_EV(BarrierExitMixin, NNMT2_LR_RI_TBE):
+class EVEntryMixin:
     MODEL_KEY_IGNORED = ("EV_COST", "_ev_frame")
     MODEL_KEY_METHODS_IGNORED = ("get_predictions", "_trading_actions", "_ev_score")
     EV_COST = 0.002  # 0.1% fee each side (config_wf; backtest gross - net = 0.199 pp)
@@ -48,3 +49,7 @@ class NNMT2_LR_RI_TBE_EV(BarrierExitMixin, NNMT2_LR_RI_TBE):
     def _trading_actions(self, trading, threshold):
         ev = self._ev_score(len(trading))
         return np.where(ev >= threshold, int(TradingAction.BUY), int(TradingAction.HOLD))
+
+
+class NNMT2_LR_RI_TBE_EV(BarrierExitMixin, EVEntryMixin, NNMT2_LR_RI_TBE):
+    pass
