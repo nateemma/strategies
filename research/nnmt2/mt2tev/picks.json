@@ -1,0 +1,212 @@
+{
+ "f00": {
+  "fold": "f00",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.02331,
+  "threshold": -0.000247,
+  "achieved_rate": 0.0233,
+  "tail_rows": 55030,
+  "share_ev_positive": 0.01814,
+  "ev_quantiles": {
+   "0.5": -0.002119,
+   "0.9": -0.001226,
+   "0.99": 0.000582
+  }
+ },
+ "f01": {
+  "fold": "f01",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.03346,
+  "threshold": -0.000368,
+  "achieved_rate": 0.03341,
+  "tail_rows": 67462,
+  "share_ev_positive": 0.02081,
+  "ev_quantiles": {
+   "0.5": -0.002006,
+   "0.9": -0.001123,
+   "0.99": 0.000767
+  }
+ },
+ "f02": {
+  "fold": "f02",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.03318,
+  "threshold": -0.00063,
+  "achieved_rate": 0.03319,
+  "tail_rows": 72608,
+  "share_ev_positive": 0.01644,
+  "ev_quantiles": {
+   "0.5": -0.00204,
+   "0.9": -0.001296,
+   "0.99": 0.000556
+  }
+ },
+ "f03": {
+  "fold": "f03",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.01106,
+  "threshold": 0.000146,
+  "achieved_rate": 0.01106,
+  "tail_rows": 83249,
+  "share_ev_positive": 0.01291,
+  "ev_quantiles": {
+   "0.5": -0.002067,
+   "0.9": -0.001372,
+   "0.99": 0.000258
+  }
+ },
+ "f04": {
+  "fold": "f04",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.01781,
+  "threshold": 0.000349,
+  "achieved_rate": 0.01783,
+  "tail_rows": 109025,
+  "share_ev_positive": 0.02613,
+  "ev_quantiles": {
+   "0.5": -0.002054,
+   "0.9": -0.001043,
+   "0.99": 0.000799
+  }
+ },
+ "f05": {
+  "fold": "f05",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.05651,
+  "threshold": -0.000236,
+  "achieved_rate": 0.05648,
+  "tail_rows": 142454,
+  "share_ev_positive": 0.04203,
+  "ev_quantiles": {
+   "0.5": -0.002128,
+   "0.9": -0.000712,
+   "0.99": 0.001101
+  }
+ },
+ "f06": {
+  "fold": "f06",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.06727,
+  "threshold": -0.000538,
+  "achieved_rate": 0.06728,
+  "tail_rows": 157042,
+  "share_ev_positive": 0.02965,
+  "ev_quantiles": {
+   "0.5": -0.001989,
+   "0.9": -0.000806,
+   "0.99": 0.00068
+  }
+ },
+ "f07": {
+  "fold": "f07",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.06897,
+  "threshold": -0.000597,
+  "achieved_rate": 0.06897,
+  "tail_rows": 160195,
+  "share_ev_positive": 0.0285,
+  "ev_quantiles": {
+   "0.5": -0.002025,
+   "0.9": -0.00084,
+   "0.99": 0.000699
+  }
+ },
+ "f08": {
+  "fold": "f08",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.06509,
+  "threshold": -0.000142,
+  "achieved_rate": 0.06506,
+  "tail_rows": 170040,
+  "share_ev_positive": 0.05547,
+  "ev_quantiles": {
+   "0.5": -0.002046,
+   "0.9": -0.000547,
+   "0.99": 0.001688
+  }
+ },
+ "f09": {
+  "fold": "f09",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.07424,
+  "threshold": -1.8e-05,
+  "achieved_rate": 0.07422,
+  "tail_rows": 183678,
+  "share_ev_positive": 0.07295,
+  "ev_quantiles": {
+   "0.5": -0.002102,
+   "0.9": -0.000322,
+   "0.99": 0.002277
+  }
+ },
+ "f10": {
+  "fold": "f10",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.08717,
+  "threshold": -0.000137,
+  "achieved_rate": 0.08717,
+  "tail_rows": 191820,
+  "share_ev_positive": 0.07663,
+  "ev_quantiles": {
+   "0.5": -0.002069,
+   "0.9": -0.000285,
+   "0.99": 0.00251
+  }
+ },
+ "f11": {
+  "fold": "f11",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.06578,
+  "threshold": 5.8e-05,
+  "achieved_rate": 0.06575,
+  "tail_rows": 195319,
+  "share_ev_positive": 0.06945,
+  "ev_quantiles": {
+   "0.5": -0.002062,
+   "0.9": -0.000379,
+   "0.99": 0.002453
+  }
+ },
+ "f12": {
+  "fold": "f12",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.05269,
+  "threshold": 0.00018,
+  "achieved_rate": 0.05267,
+  "tail_rows": 198099,
+  "share_ev_positive": 0.06353,
+  "ev_quantiles": {
+   "0.5": -0.001998,
+   "0.9": -0.000424,
+   "0.99": 0.002366
+  }
+ },
+ "f13": {
+  "fold": "f13",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.05131,
+  "threshold": -0.000116,
+  "achieved_rate": 0.05132,
+  "tail_rows": 196426,
+  "share_ev_positive": 0.04507,
+  "ev_quantiles": {
+   "0.5": -0.002044,
+   "0.9": -0.000656,
+   "0.99": 0.001796
+  }
+ },
+ "f14": {
+  "fold": "f14",
+  "mt2t_test_max_diff": 0.0,
+  "target_rate": 0.04529,
+  "threshold": -0.000111,
+  "achieved_rate": 0.04533,
+  "tail_rows": 205673,
+  "share_ev_positive": 0.03999,
+  "ev_quantiles": {
+   "0.5": -0.002034,
+   "0.9": -0.000744,
+   "0.99": 0.001564
+  }
+ }
+}

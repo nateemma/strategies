@@ -1,0 +1,294 @@
+{
+ "f00": {
+  "n_trades": 136,
+  "threshold": -0.000247,
+  "runtime_threshold": -0.000247,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": -0.000245,
+  "exit_reasons": {
+   "barrier_time": 69,
+   "barrier_down": 33,
+   "barrier_up": 32,
+   "stop_loss": 2
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 134,
+  "replay_n": 134,
+  "pass": true
+ },
+ "f01": {
+  "n_trades": 42,
+  "threshold": -0.000368,
+  "runtime_threshold": -0.000368,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": -0.00036,
+  "exit_reasons": {
+   "barrier_time": 20,
+   "barrier_up": 10,
+   "barrier_down": 8,
+   "stop_loss": 2,
+   "force_exit": 2
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 38,
+  "replay_n": 38,
+  "pass": true
+ },
+ "f02": {
+  "n_trades": 81,
+  "threshold": -0.00063,
+  "runtime_threshold": -0.00063,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": -0.000622,
+  "exit_reasons": {
+   "barrier_time": 33,
+   "barrier_up": 26,
+   "barrier_down": 19,
+   "stop_loss": 2,
+   "force_exit": 1
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 78,
+  "replay_n": 78,
+  "pass": true
+ },
+ "f03": {
+  "n_trades": 131,
+  "threshold": 0.000146,
+  "runtime_threshold": 0.000146,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": 0.000147,
+  "exit_reasons": {
+   "barrier_up": 51,
+   "barrier_time": 49,
+   "barrier_down": 31
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 131,
+  "replay_n": 131,
+  "pass": true
+ },
+ "f04": {
+  "n_trades": 218,
+  "threshold": 0.000349,
+  "runtime_threshold": 0.000349,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": 0.000349,
+  "exit_reasons": {
+   "barrier_time": 83,
+   "barrier_up": 82,
+   "barrier_down": 50,
+   "stop_loss": 2,
+   "force_exit": 1
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 215,
+  "replay_n": 215,
+  "pass": true
+ },
+ "f05": {
+  "n_trades": 294,
+  "threshold": -0.000236,
+  "runtime_threshold": -0.000236,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": -0.000234,
+  "exit_reasons": {
+   "barrier_time": 106,
+   "barrier_up": 98,
+   "barrier_down": 90
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 294,
+  "replay_n": 294,
+  "pass": true
+ },
+ "f06": {
+  "n_trades": 228,
+  "threshold": -0.000538,
+  "runtime_threshold": -0.000538,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": -0.000537,
+  "exit_reasons": {
+   "barrier_up": 88,
+   "barrier_time": 72,
+   "barrier_down": 68
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 228,
+  "replay_n": 228,
+  "pass": true
+ },
+ "f07": {
+  "n_trades": 819,
+  "threshold": -0.000597,
+  "runtime_threshold": -0.000597,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": -0.000596,
+  "exit_reasons": {
+   "barrier_up": 319,
+   "barrier_time": 258,
+   "barrier_down": 235,
+   "force_exit": 5,
+   "stop_loss": 2
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 812,
+  "replay_n": 812,
+  "pass": true
+ },
+ "f08": {
+  "n_trades": 564,
+  "threshold": -0.000142,
+  "runtime_threshold": -0.000142,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": -0.00014,
+  "exit_reasons": {
+   "barrier_up": 203,
+   "barrier_down": 186,
+   "barrier_time": 173,
+   "stop_loss": 2
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 562,
+  "replay_n": 562,
+  "pass": true
+ },
+ "f09": {
+  "n_trades": 217,
+  "threshold": -1.8e-05,
+  "runtime_threshold": -1.8e-05,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": -1.8e-05,
+  "exit_reasons": {
+   "barrier_up": 97,
+   "barrier_time": 69,
+   "barrier_down": 51
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 217,
+  "replay_n": 217,
+  "pass": true
+ },
+ "f10": {
+  "n_trades": 237,
+  "threshold": -0.000137,
+  "runtime_threshold": -0.000137,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": -0.000134,
+  "exit_reasons": {
+   "barrier_time": 87,
+   "barrier_up": 84,
+   "barrier_down": 66
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 237,
+  "replay_n": 237,
+  "pass": true
+ },
+ "f11": {
+  "n_trades": 479,
+  "threshold": 5.8e-05,
+  "runtime_threshold": 5.8e-05,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": 6.1e-05,
+  "exit_reasons": {
+   "barrier_up": 179,
+   "barrier_down": 153,
+   "barrier_time": 140,
+   "stop_loss": 4,
+   "force_exit": 3
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 472,
+  "replay_n": 472,
+  "pass": true
+ },
+ "f12": {
+  "n_trades": 200,
+  "threshold": 0.00018,
+  "runtime_threshold": 0.00018,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": 0.000182,
+  "exit_reasons": {
+   "barrier_up": 74,
+   "barrier_time": 67,
+   "barrier_down": 59
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 200,
+  "replay_n": 200,
+  "pass": true
+ },
+ "f13": {
+  "n_trades": 228,
+  "threshold": -0.000116,
+  "runtime_threshold": -0.000116,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": -0.000115,
+  "exit_reasons": {
+   "barrier_up": 88,
+   "barrier_time": 78,
+   "barrier_down": 59,
+   "stop_loss": 2,
+   "force_exit": 1
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 225,
+  "replay_n": 225,
+  "pass": true
+ },
+ "f14": {
+  "n_trades": 142,
+  "threshold": -0.000111,
+  "runtime_threshold": -0.000111,
+  "threshold_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "entry_ev_min": -0.00011,
+  "exit_reasons": {
+   "barrier_time": 57,
+   "barrier_up": 53,
+   "barrier_down": 29,
+   "force_exit": 3
+  },
+  "unexpected_exit_reasons": {},
+  "replay_agree": 139,
+  "replay_n": 139,
+  "pass": true
+ },
+ "replay": {
+  "agree": 3982,
+  "n": 3982,
+  "share": 1.0,
+  "pass": true
+ },
+ "pass": true
+}

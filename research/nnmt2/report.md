@@ -232,3 +232,22 @@ entry bars; vetoed share 0.200 on every fold). Instrument PASS (thresholds loade
 
 **FAIL both.** The vol-oracle screen's descriptive +0.39 pp/trade (early, skipping the top 20% of p_vx48) does not
 survive as an arm: 13% fewer mt2b trades, P&L slightly lower in both halves.
+
+### mt2tev scored 2026-11-03 (MT2T entries ranked by expected value, barrier exits; `research/nnmt2/mt2tev/`)
+
+User option 2 after mt2tx: same weights, exits and entry rate as mt2tx; entries ranked by EV = p(hit) x w x
+(2 p(up) - 1) - 0.2% fees (w = the label's 4 x ATR14 barrier). Picks: rate-matched thresholds land near 0 (-0.00063 ..
++0.00035); only 1.3-7.7% of tail bars have EV > 0. Instrument PASS (entries clean, barrier-exit replay 3982/3982).
+
+| mt2tev vs | arm | control | early gain | late gain | paired |
+|---|---:|---:|---:|---:|---|
+| mt2b (rule) | 35.21 | 52.31 | -14.13 | -2.97 | UNCHANGED, p 0.47 |
+| mt2tx | 35.21 | -20.14 | +32.52 | +22.82 | IMPROVED, p 0.006 |
+| mt2bx | 35.21 | 43.13 | -19.28 | +11.36 | UNCHANGED, p 0.73 |
+| mt2tr | 35.21 | -25.85 | +35.22 | +25.84 | IMPROVED, p 0.003 |
+
+**FAIL** vs mt2b (both halves negative; the gap is mostly early). But the EV ranking turns the triple-barrier entries
+from -20 to +35 (+55 pp, IMPROVED): median barrier 3.58% (mt2tx 0.83%), P(up | hit) 0.566 (mt2tx 0.516, mt2bx 0.548),
++0.134 pp/trade (mt2tx -0.212). Under identical exits mt2tev now beats the gbb entries per trade (+0.134 vs mt2bx
++0.110) and in the late half (+11.4 pp, n.s.); it loses early (-19.3). mt2b's own exits beat the barrier exits for gbb
+entries (mt2bx vs mt2b -9.2 pp, late -14.3), so part of the remaining gap to the bar is the exit set, not the entries.
