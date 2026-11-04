@@ -1,0 +1,303 @@
+{
+ "mt2b_vxv:f00": {
+  "n_trades": 177,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.5057,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2b_vxv:f01": {
+  "n_trades": 103,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.5627,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2b_vxv:f02": {
+  "n_trades": 123,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.5502,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2b_vxv:f03": {
+  "n_trades": 130,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.5515,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2b_vxv:f04": {
+  "n_trades": 230,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.5789,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2b_vxv:f05": {
+  "n_trades": 226,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.562,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2b_vxv:f06": {
+  "n_trades": 225,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.5483,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2b_vxv:f07": {
+  "n_trades": 529,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.5329,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2b_vxv:f08": {
+  "n_trades": 332,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.604,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2b_vxv:f09": {
+  "n_trades": 81,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.5938,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2b_vxv:f10": {
+  "n_trades": 115,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.5857,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2b_vxv:f11": {
+  "n_trades": 303,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.569,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2b_vxv:f12": {
+  "n_trades": 87,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.5473,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2b_vxv:f13": {
+  "n_trades": 135,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.5214,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2b_vxv:f14": {
+  "n_trades": 59,
+  "entry_threshold": 0.8,
+  "veto_threshold": 0.556,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f00": {
+  "n_trades": 62,
+  "entry_threshold": 0.4022,
+  "veto_threshold": 0.1603,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f01": {
+  "n_trades": 113,
+  "entry_threshold": 0.3686,
+  "veto_threshold": 0.152,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f02": {
+  "n_trades": 95,
+  "entry_threshold": 0.3727,
+  "veto_threshold": 0.1669,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f03": {
+  "n_trades": 20,
+  "entry_threshold": 0.4213,
+  "veto_threshold": 0.1728,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f04": {
+  "n_trades": 35,
+  "entry_threshold": 0.4248,
+  "veto_threshold": 0.15,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f05": {
+  "n_trades": 240,
+  "entry_threshold": 0.4113,
+  "veto_threshold": 0.0863,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f06": {
+  "n_trades": 199,
+  "entry_threshold": 0.392,
+  "veto_threshold": 0.1177,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f07": {
+  "n_trades": 156,
+  "entry_threshold": 0.4034,
+  "veto_threshold": 0.107,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f08": {
+  "n_trades": 155,
+  "entry_threshold": 0.4082,
+  "veto_threshold": 0.0964,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f09": {
+  "n_trades": 201,
+  "entry_threshold": 0.3963,
+  "veto_threshold": 0.1033,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f10": {
+  "n_trades": 229,
+  "entry_threshold": 0.3929,
+  "veto_threshold": 0.102,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f11": {
+  "n_trades": 187,
+  "entry_threshold": 0.409,
+  "veto_threshold": 0.0893,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f12": {
+  "n_trades": 109,
+  "entry_threshold": 0.4253,
+  "veto_threshold": 0.0749,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f13": {
+  "n_trades": 113,
+  "entry_threshold": 0.4202,
+  "veto_threshold": 0.0728,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "mt2tr_vxv:f14": {
+  "n_trades": 117,
+  "entry_threshold": 0.4268,
+  "veto_threshold": 0.0693,
+  "thresholds_loaded_ok": true,
+  "no_score": 0,
+  "entry_violations": 0,
+  "veto_violations": 0,
+  "pass": true
+ },
+ "pass": true
+}

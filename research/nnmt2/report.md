@@ -219,3 +219,16 @@ at that size costs and the next-open fill make the payoff +0.85 / -1.34 pp (up /
 P(up | hit) ~0.61 -- the direction head delivers 0.516 (mt2bx 0.548, 0.643 in its widest-barrier quintile, +0.92
 pp/trade). 95% of mt2tx trades hit a barrier: the hit head is right, but it selects bars where a hit is cheap to
 predict and too small to pay, and where direction has almost no skill.
+
+### vx48 veto arms scored 2026-11-03 (`research/nnmt2/vx_veto/`)
+
+Skip an entry whose own p_vx48_move is in the fold's top 20% (threshold = 20th pct of 1 - p on validation-tail
+entry bars; vetoed share 0.200 on every fold). Instrument PASS (thresholds loaded, 0 entry / veto violations).
+
+| arm vs | arm | control | early gain | late gain | paired |
+|---|---:|---:|---:|---:|---|
+| mt2b_vxv vs mt2b | 50.10 | 52.31 | -0.95 | -1.26 | UNCHANGED, p 0.74 |
+| mt2tr_vxv vs mt2tr | -24.32 | -25.85 | -0.50 | +2.03 | n.s., p 0.44 |
+
+**FAIL both.** The vol-oracle screen's descriptive +0.39 pp/trade (early, skipping the top 20% of p_vx48) does not
+survive as an arm: 13% fewer mt2b trades, P&L slightly lower in both halves.
