@@ -1,0 +1,90 @@
+{
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "decisions": [
+  "PASS (PROVISIONAL)",
+  "FAIL",
+  "INCONCLUSIVE"
+ ],
+ "small_margin_rule": "if either half gain vs mt2b is < 1 pp, a PASS is INCONCLUSIVE pending a seed-2 repeat of both MT2T and MT2B",
+ "second_seed": "any PASS is PROVISIONAL until repeated on seed 2 (every half margin > 0 on both seeds)",
+ "date": "2026-11-03",
+ "title": "041 follow-up: MT2T entries ranked by EXPECTED VALUE under the barrier exits (mt2tev)",
+ "label": "PROVISIONAL -- one era (2023-26). Committed before any EV pick or mt2tev backtest exists. NOT blind: mt2tr / mt2tx / mt2bx results and the diagnosis (median barrier 0.83%, payoff +0.85/-1.34 pp, P(up|hit) 0.516; mt2bx's widest-barrier quintile P(up) 0.643) motivated it; user chose option 2 (no-training EV filter). Nothing is adopted; adoption is the user's call.",
+ "hypothesis": "user, 2026-11-03: triple-barrier entries beat gbb entries. mt2tx lost because p(hit) x p(up) prefers small barriers that cannot pay costs; ranking by expected value in % terms keeps the label and fixes the selection",
+ "model": "MT2T's weights (NNMT2_LR_RI_TBE, key a7607db71629789a); never trains",
+ "score": "EV = p_hit_hit x w x (2 p_signal_up - 1) - 0.002, w = 4 x ATR14/close of the signal bar (TrainingSignals._atr, the label's barrier); 0.002 = the 0.1% fee each side (backtest gross - net 0.199 pp); a timeout is valued at 0 before costs",
+ "entry": "BUY where EV >= threshold[fold] (NNMT/NNMT2_LR_RI_TBE_EV.py); guards etc. as MT2T",
+ "thresholds": "per fold, research/nnmt2/mt2tev.py pick: on the validation tail (as pick_mt2t), threshold = (1 - rate) quantile of EV, rate = MT2B's target_rate from research/nnmt2/mt2t/picks.json (same entry rate as mt2tr / mt2tx); 6 dp; two-pass test rows must equal the committed MT2T tables (max |diff| <= 1e-6), else the fold is INCONCLUSIVE. Descriptive: the share of tail rows with EV > 0",
+ "exits": "BarrierExitMixin, identical to mt2tx (research/nnmt2/mt2tx/preregistration.json)",
+ "arm": "mt2tev (plan_mt2tev, MT2TEV_fNN)",
+ "instrument": {
+  "per_fold": "research/nnmt2/mt2tev.py check: runtime threshold == picked (6 dp); every trade's EV (committed MT2T table + cache ATR) >= threshold - 1e-5; no entry without a score; exit reasons only barrier_* / stop_loss / trailing_stop_loss / force_exit; barrier-exit replay agrees on >= 99% of barrier exits; no zero-trade fold",
+  "fail": "INCONCLUSIVE, no P&L read"
+ },
+ "comparators": {
+  "bar": "mt2b (52.31 unjudged sum)"
+ },
+ "pass": "judge_one(mt2tev, mt2b) PASS",
+ "descriptive": "judge_one(mt2tev, mt2tx) (same exits and rate: the EV ranking's effect); judge_one(mt2tev, mt2bx) (gbb entries, same exits); judge_one(mt2tev, mt2tr); median barrier, P(up|hit) and pp by exit reason. Never adoption.",
+ "seen_before": [
+  "regime/arms standalone sums (wallet_profit_pct): mt_lr_ri_g24 40.86 (43.22 / -2.35), mt2 35.99, mt2a 32.12, mt2b 52.31 (38.26 / +14.06), mt2d 46.05 (40.92 / +5.13), mt2e 35.32; cs_aro 59.95, w_aro 51.44",
+  "all cs_nnmt2 / 2a / 2b / 2d / 2e verdicts (research/head_sizer/*/verdicts.json) and research/nnmt2/report.md",
+  "first-touch vs 48-bar-return direction agree on 78% of hit bars (cache, all history; descriptive)",
+  "mt2tr -25.85 (-49.35 / -28.82 vs mt2b), research/nnmt2/mt2t/verdicts.json; its exit-reason mix and calm-bar diagnosis (report.md MT2T section)",
+  "mt2tx -20.14 and mt2bx 43.13 (research/nnmt2/mt2tx/verdicts.json); their exit-reason / barrier-width / P(up|hit) breakdown (report.md mt2tx section); vx veto arms FAIL"
+ ]
+}
