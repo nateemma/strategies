@@ -269,3 +269,24 @@ records regenerated after the amendment (deterministic).
 triple-barrier entries win the late half (+3.9, n.s.) and lose the early half (-15.6); the same early-loss / late-gain
 pattern as mt2tev vs mt2bx. The EV ranking is the lever (+66 pp over mt2tr on the same exits, both halves); the exit
 set adds ~5 pp (n.s.).
+
+### MT2F scored 2026-11-04 (MT2T retrained on a floored barrier max(2%, 4 x ATR14/close); `research/nnmt2/mt2f/`)
+
+NNMT2_LR_RI_TBF (key b9d535a9fc4190ca): both barrier labels (hit, signal) floored at 2% (10x the round trip), declared
+before training from f00-window label stats (floor binds ~51% of bars; train hit share 72.3%). Same windows, seed,
+heads and checkpoint rule as MT2T. Three post-model arms, thresholds rate-matched to MT2B on the validation tail.
+Instrument PASS (all 45 arm-folds; mt2fev barrier replay 3677/3677).
+
+| arm vs | arm | control | early gain | late gain | paired |
+|---|---:|---:|---:|---:|---|
+| **mt2fevo vs mt2b (rule)** | 32.17 | 52.31 | -16.65 | -3.49 | UNCHANGED, p 0.31 |
+| mt2fevo vs mt2tevo (the floor, same design) | 32.17 | 40.64 | -1.07 | -7.39 | UNCHANGED, p 0.61 |
+| mt2fr vs mt2b | -18.52 | 52.31 | -48.36 | -22.48 | ARM_LOSES, p 0.0002 |
+| mt2fr vs mt2tr (the floor, plain score) | -18.52 | -25.85 | +0.99 | +6.33 | ARM_LOSES, p 0.52 |
+| mt2fev vs mt2b | 31.92 | 52.31 | -13.19 | -7.21 | UNCHANGED, p 0.38 |
+| mt2fev vs mt2tev (the floor, barrier exits) | 31.92 | 35.21 | +0.94 | -4.23 | UNCHANGED, p 0.83 |
+| mt2fevo vs mt2bx | 32.17 | 43.13 | -21.81 | +10.85 | UNCHANGED, p 0.64 |
+
+**FAIL** (both halves negative). Halves: mt2fevo 21.61 / 10.57 vs mt2b 38.26 / 14.06. The floor does not fix the plain
+p(hit) x p(up) score (mt2fr +7 pp over mt2tr, n.s., still -18.5) and slightly lowers the EV arms (-8 / -3 pp vs
+their unfloored twins, n.s.); the late-half edge of mt2tevo (+3.9) did not carry over (-3.5).
