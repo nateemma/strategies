@@ -9,7 +9,13 @@ high-vol grace stop (hv), and the stacks rc+bg, rc+bg+hv, on mt2b's walk-forward
   judge  the pre-registered comparisons (judge_one); descriptive %/yr, down-market folds, 2022 per quarter, max
          drawdown, exit mix                                                                    -> fixes_verdicts.json
 
-    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.bear2022.fixes check|judge
+  Round 2 and seed 2 run the same two commands on their own pre-registration (fixes2_preregistration.json,
+  fixes_s2_preregistration.json; outputs <stem>_check.json / <stem>_verdicts.json). Fix tokens: rc, rch (rc at
+  RC_RATE_SCALE 0.5), bg, cg (BTC crash gate), hv; an arm with no token is a control (record checks only). A tag
+  ending _s2 is the seed-2 run: records / logs by its plan's arm_tag (plan_<tag>.json), seed-2 rates ("rates_s2")
+  and model tables (research/bear2022/tables/*_s2_*, written by research.bear2022.rates_s2).
+
+    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.bear2022.fixes check|judge [<prereg>.json]
 """
 from __future__ import annotations
 
@@ -25,15 +31,25 @@ import pandas as pd
 STRAT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(STRAT), str(STRAT / "evaluation"), str(STRAT / "NNMT")]
 HERE = Path(__file__).resolve().parent
-PR = HERE / "fixes_preregistration.json"
+PR = HERE / "fixes_preregistration.json"  # round 1; main() takes another as argv[2]
 SIG = STRAT / "research" / "nnnc_framework" / "signals"
 FOLDS = STRAT / "evaluation" / "folds"
 YEARS = {"all": 1345 / 365.25, "early": 720 / 365.25, "late": 625 / 365.25}
 Q22 = [f"f0{i}" for i in range(4)]
 
 
+def _arm_tag(tag: str, fid: str) -> str:
+    """the record name's tag: the plan's arm_tag (a seed-2 judge plan's is `<x>_fNN_s2`)."""
+    p = FOLDS / f"plan_{tag}.json"
+    if p.is_file():
+        for f in json.loads(p.read_text())["folds"]:
+            if f["fold_id"] == fid:
+                return f["arm_tag"]
+    return f"{tag}_{fid}"
+
+
 def _rec_file(tag: str, fid: str) -> Path:
-    return STRAT / "regime" / "arms" / f"{tag}_{fid}_{fid.upper()}.json"
+    return STRAT / "regime" / "arms" / f"{_arm_tag(tag, fid)}_{fid.upper()}.json"
 
 
 def _rec(tag: str, fid: str) -> dict:
@@ -41,9 +57,11 @@ def _rec(tag: str, fid: str) -> dict:
 
 
 def _trades(tag: str, fid: str) -> pd.DataFrame:
-    from research.bear2022.miss import _trades as T
+    from freqtrade.data.btanalysis import load_backtest_data
 
-    return T(tag, fid)
+    rec = _rec(tag, fid)
+    t = load_backtest_data(STRAT.parent / "backtest_results" / rec["result_file"], rec["strategy"])
+    return t.assign(date=pd.to_datetime(t["open_date"], utc=True) - pd.Timedelta("15min"))
 
 
 def _git_ts(path: Path) -> float | None:
@@ -60,24 +78,39 @@ def _store():
     return CloseHistoryStore(Path(cfg["datadir"]), "15m", cfg.get("dataformat_ohlcv", "feather"))
 
 
-def _model_table(era: str, fid: str) -> pd.DataFrame | None:
-    p = SIG / f"MT2B_{fid}.parquet" if era == "wf" else HERE / "tables" / f"2022_{fid}_model.parquet"
+def _seed(tag: str) -> int:
+    return int(tag.rsplit("_s", 1)[1]) if re.search(r"_s\d+$", tag) else 1
+
+
+def _model_table(era: str, fid: str, seed: int = 1) -> pd.DataFrame | None:
+    if seed != 1:
+        p = HERE / "tables" / f"{era}_s{seed}_{fid}_model.parquet"
+    else:
+        p = SIG / f"MT2B_{fid}.parquet" if era == "wf" else HERE / "tables" / f"2022_{fid}_model.parquet"
     if not p.is_file():
         return None
     t = pd.read_parquet(p)
     return t.assign(date=pd.to_datetime(t["date"], utc=True))
 
 
-def check() -> int:
-    from _bear_fixes import BtcBearGateMixin as BG, HighVolStopMixin as HV, RateCapMixin as RC, bear_state, high_vol, rolling_cap
+def _stem(pr_path: Path) -> str:
+    return pr_path.name.replace("_preregistration.json", "")
 
-    pr = json.loads(PR.read_text())
-    ts = _git_ts(PR)
-    rates = json.loads((HERE / "fix_rates.json").read_text())["rates"]
+
+def check(pr_path: Path = PR) -> int:
+    from _bear_fixes import (BtcBearGateMixin as BG, BtcCrashGateMixin as CG, HighVolStopMixin as HV,
+                             RateCapMixin as RC, bear_state, crash_state, high_vol, rolling_cap)
+    from NNMT2_LR_RI_TBA_BT_RCH import NNMT2_LR_RI_TBA_BT_RCH as RCH
+
+    pr = json.loads(pr_path.read_text())
+    ts = _git_ts(pr_path)
+    all_rates = json.loads((HERE / "fix_rates.json").read_text())
     store = _store()
     btc = store.series("BTC/USDT", pd.Timestamp("2021-01-01", tz="UTC"))
     bear = pd.Series(bear_state(btc["close"].astype(float).reset_index(drop=True), BG.BG_SPAN),
                      index=pd.to_datetime(btc["date"], utc=True))
+    crash = pd.Series(crash_state(btc["close"], CG.CG_EMA_LEN, CG.CG_LOOKBACK, CG.CG_DROP),
+                      index=pd.to_datetime(btc["date"], utc=True))
     hv_cache = {}
 
     def hv_flag(pair, d):
@@ -89,9 +122,13 @@ def check() -> int:
 
     out, ok_all = {}, True
     for arm, fixes in pr["arms"].items():
-        fx = fixes.split("+")
-        for era, tag, plan in (("wf", arm, f"plan_{arm}.json"), ("2022", arm.replace("mt2b", "y22b"), f"plan_{arm.replace('mt2b', 'y22b')}.json")):
-            p = json.loads((FOLDS / plan).read_text())
+        fx = [x for x in fixes.split("+") if x]
+        scale = RCH.RC_RATE_SCALE if "rch" in fx else 1.0  # rch = rc at the half-rate arm's scale
+        fx = ["rc" if x == "rch" else x for x in fx]
+        seed = _seed(arm)
+        rates = all_rates["rates" if seed == 1 else f"rates_s{seed}"]
+        for era, tag in (("wf", arm), ("2022", arm.replace("mt2b", "y22b"))):
+            p = json.loads((FOLDS / f"plan_{tag}.json").read_text())
             res = {}
             for f in p["folds"]:
                 fid = f["fold_id"]
@@ -103,7 +140,8 @@ def check() -> int:
                 r["n_trades"] = _rec(tag, fid)["n_trades"]
                 log = Path(f"/tmp/wf_arm_{f['arm_tag']}.log")
                 txt = log.read_text(errors="ignore") if log.is_file() else ""
-                for name, pat in (("rc", r"rate cap .*?: vetoed (\d+) of (\d+)"), ("bg", r"bear gate .*?: vetoed (\d+) of (\d+)")):
+                for name, pat in (("rc", r"rate cap .*?: vetoed (\d+) of (\d+)"), ("bg", r"bear gate .*?: vetoed (\d+) of (\d+)"),
+                                  ("cg", r"crash gate .*?: vetoed (\d+) of (\d+)")):
                     if name in fx:
                         m = re.findall(pat, txt)
                         r[f"{name}_vetoed"] = sum(int(a) for a, _ in m)
@@ -111,9 +149,10 @@ def check() -> int:
                 t = _trades(tag, fid)
                 good = r["newer_than_prereg"] and r["n_trades"] > 0
                 if "rc" in fx:
-                    tab = _model_table(era, fid)
+                    tab = _model_table(era, fid, seed)
+                    r["rc_table"] = tab is not None
                     if tab is not None:
-                        rate = rates[f["train_timerange"]]["rate"]
+                        rate = rates[f["train_timerange"]]["rate"] * scale
                         caps = []
                         for pair, g in tab.sort_values("date").groupby("pair"):
                             caps.append(g[["pair", "date", "p_trading_trade"]].assign(
@@ -130,6 +169,10 @@ def check() -> int:
                     b = bear.reindex(t["date"]).fillna(False).to_numpy(bool)
                     r["bg_entries_in_bear"] = int(b.sum())
                     good &= r["bg_entries_in_bear"] == 0 and r.get("bg_log_lines", 0) > 0
+                if "cg" in fx:
+                    b = crash.reindex(t["date"]).fillna(False).to_numpy(bool)
+                    r["cg_entries_in_crash"] = int(b.sum())
+                    good &= r["cg_entries_in_crash"] == 0 and r.get("cg_log_lines", 0) > 0
                 if "hv" in fx:
                     fl = np.array([hv_flag(pa, d) for pa, d in zip(t["pair"], t["date"])], dtype=bool)
                     dur_h = t["trade_duration"].to_numpy(float) / 60
@@ -151,13 +194,17 @@ def check() -> int:
                 run_ok &= sum(v.get("rc_vetoed", 0) for v in res.values()) > 0
             if "bg" in fx:
                 run_ok &= sum(v.get("bg_vetoed", 0) for v in res.values()) > 0
+            if "cg" in fx:
+                run_ok &= sum(v.get("cg_vetoed", 0) for v in res.values()) > 0
+            if "rc" in fx and seed != 1:  # seed 2 has no committed tables: its own must exist (rates_s2 writes them)
+                run_ok &= all(v.get("rc_table") for v in res.values())
             if "hv" in fx:
                 run_ok &= sum(v.get("hv_flagged", 0) for v in res.values()) > 0
             out[tag] = {"pass": bool(run_ok), "folds": res}
             ok_all &= run_ok
             print(tag, "PASS" if run_ok else "FAIL", {k: {kk: vv for kk, vv in v.items() if kk != "record"} for k, v in res.items() if not v["pass"]} or "")
     out["pass"] = bool(ok_all)
-    (HERE / "fixes_check.json").write_text(json.dumps(out, indent=1, default=str))
+    (HERE / f"{_stem(pr_path)}_check.json").write_text(json.dumps(out, indent=1, default=str))
     print("instrument pass:", ok_all)
     return 0
 
@@ -184,14 +231,19 @@ def _desc22(tag: str) -> dict:
             "trades": int(sum(r["n_trades"] for r in v.values()))}
 
 
-def judge() -> int:
+def judge(pr_path: Path = PR) -> int:
+    from research.nnmt.judge import _by_plan_arm_tag
+    from research.nnnc_switches import judge as J
     from research.nnnc_switches.judge import judge_one
 
-    pr = json.loads(PR.read_text())
-    chk = json.loads((HERE / "fixes_check.json").read_text()) if (HERE / "fixes_check.json").is_file() else {}
-    git = subprocess.run(["git", "-C", str(STRAT), "status", "--porcelain", "--", str(PR.relative_to(STRAT))],
+    _by_plan_arm_tag(J)  # seed-2 records by their judge plan's arm_tag; seed-1 paths unchanged
+    pr = json.loads(pr_path.read_text())
+    stem = _stem(pr_path)
+    cf = HERE / f"{stem}_check.json"
+    chk = json.loads(cf.read_text()) if cf.is_file() else {}
+    git = subprocess.run(["git", "-C", str(STRAT), "status", "--porcelain", "--", str(pr_path.relative_to(STRAT))],
                          capture_output=True, text=True).stdout.strip()
-    bad = (["pre-registration uncommitted"] if git or not _git_ts(PR) else []) + \
+    bad = (["pre-registration uncommitted"] if git or not _git_ts(pr_path) else []) + \
           ([] if chk.get("pass") else ["instrument did not pass (INCONCLUSIVE, no P&L read)"])
     if bad:
         print("REFUSED:\n  " + "\n  ".join(bad))
@@ -206,10 +258,24 @@ def judge() -> int:
         print(f"step {c['step']} {c['arm']} vs {c['control']}: {'PASS' if clear else 'FAIL'} ({r['verdict']}) "
               f"arm {r['arm_pp']:.2f} ctl {r['ctl_pp']:.2f} early {r['early_gain_pp']:+.2f} late {r['late_gain_pp']:+.2f} "
               f"paired {r['paired']['verdict']} p {r['paired']['p']}")
-    tags = ["mt2b", *pr["arms"]]
+    tags = list(dict.fromkeys([*pr.get("controls", ["mt2b"]), *pr["arms"]]))
     desc = {t: {"walk_forward": _desc(t, pr["folds"], pr, down), "y2022": _desc22(t.replace("mt2b", "y22b"))} for t in tags}
-    out = {"label": pr["label"], "steps": steps, "descriptive": {"down_folds": down, **desc}}
-    (HERE / "fixes_verdicts.json").write_text(json.dumps(out, indent=1, default=str))
+    extra = []
+    for c in pr.get("descriptive_comparisons", []):  # reported, never a verdict
+        r = judge_one(pr, c["arm"], c["control"])
+        extra.append({**c, "judge_one": r})
+        print(f"descriptive {c['arm']} vs {c['control']}: ({r['verdict']}) early {r['early_gain_pp']:+.2f} "
+              f"late {r['late_gain_pp']:+.2f} paired {r['paired']['verdict']} p {r['paired']['p']}")
+    for s_ in steps:  # pr["replication"]: the seed-2 readout of seed 1's pattern (descriptive)
+        if pr.get("replication"):
+            r = s_["judge_one"]
+            a22 = desc[s_["arm"]]["y2022"]["year_2022_pct"]
+            c22 = desc[s_["control"]]["y2022"]["year_2022_pct"]
+            s_["replication"] = {"wf_neutral": r["paired"]["verdict"] != "WORSENED" and min(r["early_gain_pp"], r["late_gain_pp"]) >= -m,
+                                 "y2022_better": a22 > c22, "y2022_arm": a22, "y2022_ctl": c22}
+            print(f"replication {s_['arm']}: {s_['replication']}")
+    out = {"label": pr["label"], "steps": steps, "descriptive_comparisons": extra, "descriptive": {"down_folds": down, **desc}}
+    (HERE / f"{stem}_verdicts.json").write_text(json.dumps(out, indent=1, default=str))
     rows = {t: {"pp": d["walk_forward"]["pp"], **{f"%/yr {h}": v for h, v in d["walk_forward"]["pct_per_yr"].items()},
                 "down pp": d["walk_forward"]["down_folds_pp"], "worst fold": d["walk_forward"]["worst_fold_pp"],
                 "wf max DD": d["walk_forward"]["max_dd_worst"], "trades": d["walk_forward"]["trades"],
@@ -222,4 +288,5 @@ def judge() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit({"check": check, "judge": judge}[sys.argv[1]]())
+    _pr = HERE / sys.argv[2] if len(sys.argv) > 2 else PR
+    raise SystemExit({"check": check, "judge": judge}[sys.argv[1]](_pr))

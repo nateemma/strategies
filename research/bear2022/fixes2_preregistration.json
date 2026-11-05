@@ -1,0 +1,115 @@
+{
+ "label": "bear2022 fixes round 2: rate cap + BTC crash gate, rate cap at half rate (user 2026-11-05)",
+ "registered": "2026-11-05, before any round-2 arm was run (round 1: fixes_verdicts.json, all 5 FAIL; rc neutral walk-forward, 2022 -52.5% -> -28.3%)",
+ "fixes": {
+  "rch": {
+   "what": "fix 1 (rc) with r halved: entry also needs p(trade) >= the (1 - 0.5 r) quantile of the pair's own previous 2880 bars (min 672); r as round 1 (fix_rates.json).",
+   "code": "NNMT/_bear_fixes.py RateCapMixin, RC_RATE_SCALE 0.5 (NNMT2_LR_RI_TBA_BT_RCH)"
+  },
+  "cg": {
+   "what": "utils/BtcRegimeGate.py crash mode at its defaults: no entry while BTC/USDT close < EMA(close, 50) (talib) AND log(close / close 96 bars ago) < -0.05; from the history store. Unavailable history -> no veto. Equality with BtcRegimeGate asserted in NNMT/tests/test_bear_fixes.py.",
+   "code": "NNMT/_bear_fixes.py BtcCrashGateMixin (NNMT2_LR_RI_TBA_BT_RCCG = rc + cg)"
+  }
+ },
+ "arms": {
+  "mt2brccg": "rc+cg",
+  "mt2brch": "rch"
+ },
+ "controls": [
+  "mt2b",
+  "mt2brc"
+ ],
+ "models": "post-model on mt2b's walk-forward weights (plan_mt2b) and, for the 2022 readout, Y22B's; model keys asserted equal (NNMT/tests/test_bear_fixes.py)",
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "comparisons": [
+  {
+   "step": 1,
+   "arm": "mt2brccg",
+   "control": "mt2brc",
+   "question": "does the crash-only gate add to the rate cap?"
+  },
+  {
+   "step": 2,
+   "arm": "mt2brch",
+   "control": "mt2b",
+   "question": "does a tighter rate cap beat mt2b?"
+  }
+ ],
+ "descriptive_comparisons": [
+  {
+   "arm": "mt2brch",
+   "control": "mt2brc"
+  },
+  {
+   "arm": "mt2brccg",
+   "control": "mt2b"
+  }
+ ],
+ "decision": "each step: judge_one(arm, control) on the 15 walk-forward folds; PASS only if both half gains >= small_margin_pp. 2022 and the descriptive comparisons never change a verdict. A PASSing arm gets a seed-2 run (amendment to fixes_s2_preregistration.json) before any claim. Adoption is the user's call.",
+ "instrument": {
+  "rch": "'rate cap ... vetoed N' lines, N > 0 over the run; every entry's signal bar has p(trade) >= its cap at 0.5 r (recomputed from the signal tables; required where the backtest window holds the full 2880 bars)",
+  "cg": "'crash gate ... vetoed N' lines, N > 0 over the run; no entry signal bar in BTC crash state (recomputed from the OHLC store)",
+  "all": "records newer than this file's commit; trade counts differ from the control"
+ },
+ "descriptive": [
+  "2022 per quarter and year (Y22B-based arms), max drawdown",
+  "walk-forward down-market folds (equal-weight buy-and-hold < 0)",
+  "%/yr overall / early / late",
+  "exit-reason mix"
+ ],
+ "parameters_fixed_before_results": true
+}

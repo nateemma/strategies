@@ -9,13 +9,18 @@ grace-window stop.
 
   RateCapMixin     (fix 1) entry also needs p(trade) >= the (1 - r) quantile of the pair's own p(trade) over the
                    previous RC_WINDOW bars (min RC_MIN_PERIODS, else no cap); r = the model's validation-tail rate at
-                   its threshold (research/bear2022/fix_rates.json, keyed by MODEL_TRAIN_TIMERANGE). Only tightens.
+                   its threshold (research/bear2022/fix_rates.json, keyed by MODEL_TRAIN_TIMERANGE; seed N != 1 reads
+                   "rates_sN", that seed's own model) times RC_RATE_SCALE (1.0; 0.5 in the fixes2 half-rate arm).
+                   Only tightens.
   BtcBearGateMixin (fix 2) no entry while BTC/USDT's close < its EMA(BG_SPAN) (30 days), from the long history
                    store (utils/CloseHistoryStore; local data + the bot's candles), so the EMA is warm on day one.
                    Unavailable history -> no veto.
   HighVolStopMixin (fix 3) a trade whose signal candle's ATR14 / close exceeds the HV_Q quantile of the pair's own
                    previous HV_WINDOW bars (history store) holds HV_GRACE_LEVEL (-7.5%) instead of the -15% grace
                    stop through the grace window; everything after the window unchanged.
+  BtcCrashGateMixin (fixes2) utils/BtcRegimeGate.py's "crash" mode at its defaults: no entry while BTC/USDT's
+                   close < EMA(close, 50) AND log(close / close 96 bars ago) < -0.05, from the same history store.
+                   Unavailable history -> no veto.
 """
 
 import json
@@ -39,6 +44,16 @@ def bear_state(close: pd.Series, span: int) -> np.ndarray:
     """True where close < its EMA(span) (adjust=False, NaN until span bars)."""
     ema = close.ewm(span=span, adjust=False, min_periods=span).mean()
     return (close < ema).to_numpy() & ema.notna().to_numpy()
+
+
+def crash_state(close: pd.Series, ema_len: int, lookback: int, drop: float) -> np.ndarray:
+    """BtcRegimeGate's crash rule: close < talib EMA(ema_len) and log-return over `lookback` bars < -drop."""
+    import talib
+
+    c = close.astype(float).reset_index(drop=True)
+    ema = pd.Series(talib.EMA(c.to_numpy(), ema_len))
+    ret = np.log(c) - np.log(c.shift(lookback))
+    return ((c < ema) & (ret < -drop)).fillna(False).to_numpy(bool)
 
 
 def high_vol(df: pd.DataFrame, window: int, q: float, min_periods: int) -> np.ndarray:
@@ -70,15 +85,17 @@ class _StoreMixin:
 class RateCapMixin:
     RC_WINDOW = 2880  # 30 days of 15m bars
     RC_MIN_PERIODS = 672  # 7 days
-    MODEL_KEY_IGNORED = ("RC_WINDOW", "RC_MIN_PERIODS")
+    RC_RATE_SCALE = 1.0
+    MODEL_KEY_IGNORED = ("RC_WINDOW", "RC_MIN_PERIODS", "RC_RATE_SCALE")
     MODEL_KEY_METHODS_IGNORED = ("process_predictions", "_rc_rate")
 
     def _rc_rate(self) -> float:
-        rates = json.loads(RATES.read_text())["rates"]
+        seed = int(getattr(self, "MODEL_SEED", 1) or 1)
+        rates = json.loads(RATES.read_text()).get("rates" if seed == 1 else f"rates_s{seed}", {})
         key = getattr(self, "MODEL_TRAIN_TIMERANGE", None)
         if key not in rates:
-            raise KeyError(f"{type(self).__name__}: no fix-1 rate for MODEL_TRAIN_TIMERANGE {key!r} in {RATES}")
-        return float(rates[key]["rate"])
+            raise KeyError(f"{type(self).__name__}: no fix-1 rate for MODEL_TRAIN_TIMERANGE {key!r} seed {seed} in {RATES}")
+        return float(rates[key]["rate"]) * float(self.RC_RATE_SCALE)
 
     def process_predictions(self, dataframe, predictions):
         dataframe = super().process_predictions(dataframe, predictions)
@@ -123,6 +140,41 @@ class BtcBearGateMixin(_StoreMixin):
         before = int((dataframe["predict_buy"] > 0).sum())
         dataframe.loc[veto, "predict_buy"] = 0
         print(f"    bear gate {self.curr_pair}: vetoed {int(veto.sum())} of {before} buy bars")
+        return dataframe
+
+
+class BtcCrashGateMixin(_StoreMixin):
+    CG_EMA_LEN = 50  # BtcRegimeGate.btc_gate_ema_len
+    CG_LOOKBACK = 96  # btc_crash_lookback (24 h)
+    CG_DROP = 0.05  # btc_crash_drop
+    MODEL_KEY_IGNORED = ("CG_EMA_LEN", "CG_LOOKBACK", "CG_DROP")
+    MODEL_KEY_METHODS_IGNORED = ("process_predictions", "_cg_crash", "informative_pairs")
+
+    def informative_pairs(self):
+        pairs = list(super().informative_pairs())
+        if (BTC, self.timeframe) not in pairs:
+            pairs.append((BTC, self.timeframe))
+        return pairs
+
+    def _cg_crash(self, dates: pd.Series) -> np.ndarray:
+        store = self._bf_store()
+        btc = self.dp.get_pair_dataframe(BTC, self.timeframe) if self.dp else None
+        if btc is not None and len(btc):
+            store.update(BTC, btc)
+        h = store.series(BTC, pd.Timestamp(dates.iloc[0]))
+        if h is None:
+            log.warning("%s: BTC history unavailable; crash gate open", type(self).__name__)
+            return np.zeros(len(dates), dtype=bool)
+        crash = pd.Series(crash_state(h["close"], self.CG_EMA_LEN, self.CG_LOOKBACK, self.CG_DROP),
+                          index=pd.to_datetime(h["date"], utc=True))
+        return crash.reindex(pd.to_datetime(dates, utc=True)).fillna(False).to_numpy(bool)
+
+    def process_predictions(self, dataframe, predictions):
+        dataframe = super().process_predictions(dataframe, predictions)
+        veto = self._cg_crash(dataframe["date"]) & (dataframe["predict_buy"].to_numpy() > 0)
+        before = int((dataframe["predict_buy"] > 0).sum())
+        dataframe.loc[veto, "predict_buy"] = 0
+        print(f"    crash gate {self.curr_pair}: vetoed {int(veto.sum())} of {before} buy bars")
         return dataframe
 
 

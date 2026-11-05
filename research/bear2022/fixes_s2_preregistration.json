@@ -1,0 +1,93 @@
+{
+ "label": "bear2022 rate cap, seed 2 (user 2026-11-05)",
+ "registered": "2026-11-05, before mt2b / Y22B seed 2 were trained",
+ "what": "mt2b and Y22B retrained with MLX_SEED 2 (run_folds --seed 2 on plan_mt2b / plan_y22b: classes MT2B_fNN_s2, Y22B_f0N_s2), then fix 1 (rc, round 1's rule) on those weights (run_folds --seed 2 on plan_mt2brc / plan_y22brc). The rate r is each seed-2 model's own validation-tail rate at its loaded threshold, by round 1's rule (research/bear2022/rates_s2.py; reproduces round 1's seed-1 rates exactly: f00 0.02331, y22 0.05154), written to fix_rates.json rates_s2 before any seed-2 rc arm runs.",
+ "arms": {
+  "mt2b_s2": "",
+  "mt2brc_s2": "rc"
+ },
+ "controls": [
+  "mt2b",
+  "mt2brc"
+ ],
+ "judge_plans": "plan_{mt2b,mt2brc,y22b,y22brc}_s2.json (never run): arm tags = the seed-2 records",
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "comparisons": [
+  {
+   "step": 1,
+   "arm": "mt2brc_s2",
+   "control": "mt2b_s2"
+  }
+ ],
+ "replication": {
+  "wf_neutral": "paired verdict not WORSENED and both half gains >= -small_margin_pp (seed 1: -1.06 / +0.57, UNCHANGED)",
+  "y2022_better": "y22brc_s2's 2022 total > y22b_s2's (seed 1: -28.33 vs -52.45)",
+  "status": "descriptive (2022 is descriptive); reported with the verdict, never changes it"
+ },
+ "decision": "step 1: judge_one on the 15 walk-forward folds, PASS only if both half gains >= small_margin_pp (round 1's rule). The replication readout says whether seed 1's pattern (walk-forward neutral, 2022 better) holds. Adoption is the user's call.",
+ "instrument": {
+  "mt2b_s2": "seed-2 weights loaded: every seed-2 test table differs from seed 1's (rates_s2 test_max_diff_vs_seed1 > 0); records newer than this file's commit",
+  "rc": "as round 1, on the seed-2 tables (tables/*_s2_*) at the seed-2 rates"
+ },
+ "descriptive": [
+  "2022 per quarter and year (Y22B-based arms), max drawdown",
+  "walk-forward down-market folds (equal-weight buy-and-hold < 0)",
+  "%/yr overall / early / late",
+  "exit-reason mix"
+ ],
+ "parameters_fixed_before_results": true
+}
