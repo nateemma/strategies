@@ -33,7 +33,7 @@ family has been adopted for live trading.
 | Do triple-barrier entries beat gbb entries? | No. MT2T, MT2F (floored barrier), MT2W (loss weighted by barrier size) and two early-gap fixes all FAIL vs `mt2b` |
 | Bear market (2022)? | Descriptive check, models trained on 2023-26: `mt2b` **−52%** over 2022 (worst quarter −30%, drawdown 40%); ARO −8%; equal-weight buy-and-hold −99% (quarterly sum). The label oracles make +269% / +372%, so 2022 had good setups the models missed |
 | Best NNMT sizer for NNNC's trades | `cs_nnmt2d` 57.6 pp, still below NNNC's own sizer `cs_aro` 59.9 (not a significant gap) |
-| Next | Not started: training with vs without 2022 (A/B); a 48-bar-return direction label; MT2D seed 2; MT2D × ARO composite |
+| Next | Not started: a 48-bar-return direction label; MT2D seed 2; MT2D × ARO composite |
 
 ---
 
@@ -256,8 +256,11 @@ and tested on the four 2022 quarters. The models have seen the future, so this i
 - **The label still works in a bear market.** Its oracles (entries where the gbb_path label is a true BUY, everything
   else unchanged) make more in 2022 than their 2023-26 rate, so the setups exist; the models trained on 2023-26 do
   not find them.
-- **Open:** whether training on 2022 (as the walk-forward does) fixes this needs the A/B (with vs without 2022 in
-  training), not run yet.
+- **A/B: training with vs without 2022** (`research/bear2022/ab_*.json`, pre-registered, `mt2bn22` = mt2b with
+  2021-12-30..2022-12-31 dropped from every fold's training rows). **NO CLEAR EFFECT**: without 2022 makes 64.59 pp
+  (17.5%/yr; early 25.9, late 7.9) vs 52.31 (14.2%/yr; 19.4 / 8.2). The early gain (+12.8 pp) is mostly one fold
+  (f03, +11.9); late −0.5; paired p 0.49. Down-market folds +6.7 vs +3.6 pp, worst fold −1.6 vs −5.1. Dropping 2022
+  does not hurt; there is no evidence it helps either.
 
 ---
 
