@@ -36,7 +36,8 @@ def train() -> int:
     if RF.fold_has_model(f, plan["base_strategy"], plan["config"], 1):
         print("model already present")
         return 0
-    ok = RF.train_fold(f, plan["family"], 1, plan["config"])
+    RF.train_fold(f, plan["family"], 1, plan["config"])  # its return checks saved_data/<cls>; weights live by key
+    ok = RF.fold_has_model(f, plan["base_strategy"], plan["config"], 1)
     print("model OK" if ok else "*** NO MODEL ARTEFACT")
     return 0 if ok else 1
 
