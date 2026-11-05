@@ -31,7 +31,7 @@ family has been adopted for live trading.
 | Best NNMT standalone so far | `mt2b`: NNMT2 with a **binary** gbb trade / no-trade head, 52.3 pp = **14.2%/yr** (early 19.4, late 8.2) |
 | Most consistent NNMT standalone | `mt2tevo` (triple-barrier heads, EV-ranked, mt2b's exits): 40.6 pp = **11.0%/yr, 11.5 early / 10.5 late**, the only NNMT run above 10%/yr in both halves. It FAILs its pre-registered test vs `mt2b` (early half lower) |
 | Do triple-barrier entries beat gbb entries? | No. MT2T, MT2F (floored barrier), MT2W (loss weighted by barrier size) and two early-gap fixes all FAIL vs `mt2b` |
-| Bear market (2022)? | Descriptive check, models trained on 2023-26: `mt2b` **−52%** over 2022 (worst quarter −30%, drawdown 40%); ARO −8%; equal-weight buy-and-hold −99% (quarterly sum). The label oracles make +269% / +372%, so 2022 had good setups the models missed |
+| Bear market (2022)? | Descriptive check, models trained on 2023-26: `mt2b` **−52%** over 2022 (worst quarter −30%, drawdown 40%); ARO −8%; equal-weight buy-and-hold −99% (quarterly sum). `mt2tevo` −53%, the same. The label oracles make +269% / +372%. The models do find 2022's setups; they also fire 2.3× as often and their non-setup entries lose more (`research/bear2022/miss.json`) |
 | Best NNMT sizer for NNNC's trades | `cs_nnmt2d` 57.6 pp, still below NNNC's own sizer `cs_aro` 59.9 (not a significant gap) |
 | Next | Not started: a 48-bar-return direction label; MT2D seed 2; MT2D × ARO composite |
 
@@ -247,15 +247,24 @@ and tested on the four 2022 quarters. The models have seen the future, so this i
 |---|---:|---:|---:|---:|---:|---:|
 | equal-weight buy-and-hold | −13.6 | −63.4 | +6.6 | −28.4 | −98.7 (sum) | |
 | `mt2b` | −6.7 | −29.6 | −3.0 | −13.1 | **−52.5** | 14.2 |
+| `mt2tevo` | −6.9 | −28.5 | −5.9 | −12.0 | **−53.2** | 11.0 |
 | ARO | +1.5 | −5.0 | −2.1 | −2.0 | **−7.6** | 11.6 |
 | `mt2b` label oracle | +97.2 | +83.9 | +49.4 | +38.6 | +269 | 138 |
 | ARO label oracle | +131.2 | +123.2 | +65.2 | +52.1 | +372 | 179 |
 
+- **Neither does `mt2tevo`** (−53.2%, threshold picked on its own 2025-26 validation tail): the most consistent run
+  is no more bear-robust than `mt2b`; its trade counts per quarter match `mt2b`'s.
 - **`mt2b` does not survive a bear market** as trained: it loses half the wallet's value over the year (max drawdown
   40% in Q2). ARO, which trades far less, loses 8%.
 - **The label still works in a bear market.** Its oracles (entries where the gbb_path label is a true BUY, everything
   else unchanged) make more in 2022 than their 2023-26 rate, so the setups exist; the models trained on 2023-26 do
   not find them.
+- **Why: not missed setups** (`research/bear2022/miss.json`). In 2022 `mt2b` ranks the oracle's setups about as well
+  as in the walk-forward (AUC 0.90 vs 0.93) and catches more of them (46% vs ~30%). But its whole score distribution
+  shifts up, so the fixed 0.80 threshold fires on 11% of bars (4.8% walk-forward). About half its entries are on a
+  setup in every era; on-setup entries earn +2.3% per trade as usual, while off-setup entries lose −2.7% (−1.6 to −1.9
+  walk-forward), with twice the hard-stop share. Candidate fixes: a rate-matched threshold, a bear-regime entry gate,
+  a volatility-scaled hard stop.
 - **A/B: training with vs without 2022** (`research/bear2022/ab_*.json`, pre-registered, `mt2bn22` = mt2b with
   2021-12-30..2022-12-31 dropped from every fold's training rows). **NO CLEAR EFFECT**: without 2022 makes 64.59 pp
   (17.5%/yr; early 25.9, late 7.9) vs 52.31 (14.2%/yr; 19.4 / 8.2). The early gain (+12.8 pp) is mostly one fold
