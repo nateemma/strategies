@@ -1,0 +1,413 @@
+{
+ "label": "mt2bn22 vs mt2b (2022 in training)",
+ "decision": "NO CLEAR EFFECT",
+ "mt2bn22 vs mt2b": {
+  "arm": "mt2bn22",
+  "control": "mt2b",
+  "verdict": "FAIL",
+  "failed": [
+   "late gain"
+  ],
+  "arm_trades": 4898,
+  "ctl_trades": 3293,
+  "arm_pp": 64.586,
+  "ctl_pp": 52.315,
+  "early_gain_pp": 12.756999999999998,
+  "late_gain_pp": -0.48600000000000065,
+  "folds_changed": 15,
+  "paired": {
+   "verdict": "UNCHANGED",
+   "delta_pp": 12.269505170719215,
+   "ci_pp_yr": [
+    -6.232043441937959,
+    12.880006718444232
+   ],
+   "p": 0.4874
+  },
+  "risk": {
+   "days": 1344,
+   "arm": {
+    "sharpe": 1.4714232984530218,
+    "maxdd": 10.211039570983168,
+    "daily_sd": 0.6239473196249313
+   },
+   "ctl": {
+    "sharpe": 1.4060364633674745,
+    "maxdd": 11.078000408602307,
+    "daily_sd": 0.5289039489317706
+   },
+   "sharpe_delta": 0.06538683508554732,
+   "sharpe_ci": [
+    -0.6022094401231523,
+    0.7596171769459396
+   ],
+   "sharpe_p": 0.858,
+   "verdict_sharpe": "UNCHANGED",
+   "maxdd_delta": -0.8669608376191391,
+   "maxdd_ci": [
+    -5.578790699181235,
+    6.482310331817
+   ],
+   "maxdd_p": 0.842,
+   "verdict_maxdd": "UNCHANGED"
+  },
+  "halves": {
+   "early": {
+    "verdict": "UNCHANGED",
+    "p": 0.3514,
+    "risk": [
+     "UNCHANGED",
+     "UNCHANGED"
+    ]
+   },
+   "late": {
+    "verdict": "UNCHANGED",
+    "p": 0.9627,
+    "risk": [
+     "UNCHANGED",
+     "UNCHANGED"
+    ]
+   }
+  },
+  "exits_arm": {
+   "roi": 502,
+   "take_profit": 1967,
+   "trailing_stop_loss": 1114,
+   "unclog_12h": 1020,
+   "unclog_1d": 133,
+   "metric_overbought": 42,
+   "stop_loss": 98,
+   "force_exit": 22
+  },
+  "exits_ctl": {
+   "metric_overbought": 15,
+   "roi": 413,
+   "stop_loss": 80,
+   "take_profit": 1317,
+   "trailing_stop_loss": 726,
+   "unclog_12h": 660,
+   "unclog_1d": 71,
+   "force_exit": 11
+  }
+ },
+ "mt2b vs mt2bn22": {
+  "arm": "mt2b",
+  "control": "mt2bn22",
+  "verdict": "FAIL",
+  "failed": [
+   "early gain"
+  ],
+  "arm_trades": 3293,
+  "ctl_trades": 4898,
+  "arm_pp": 52.315,
+  "ctl_pp": 64.586,
+  "early_gain_pp": -12.756999999999998,
+  "late_gain_pp": 0.48600000000000065,
+  "folds_changed": 15,
+  "paired": {
+   "verdict": "UNCHANGED",
+   "delta_pp": -12.269400136347848,
+   "ci_pp_yr": [
+    -12.830310536972759,
+    6.1120400859652335
+   ],
+   "p": 0.4899
+  },
+  "risk": {
+   "days": 1344,
+   "arm": {
+    "sharpe": 1.4060364633674745,
+    "maxdd": 11.078000408602307,
+    "daily_sd": 0.5289039489317706
+   },
+   "ctl": {
+    "sharpe": 1.4714232984530218,
+    "maxdd": 10.211039570983168,
+    "daily_sd": 0.6239473196249313
+   },
+   "sharpe_delta": -0.06538683508554732,
+   "sharpe_ci": [
+    -0.7596171769459397,
+    0.6022094401231506
+   ],
+   "sharpe_p": 0.858,
+   "verdict_sharpe": "UNCHANGED",
+   "maxdd_delta": 0.8669608376191391,
+   "maxdd_ci": [
+    -6.482310331817013,
+    5.578790699181233
+   ],
+   "maxdd_p": 0.842,
+   "verdict_maxdd": "UNCHANGED"
+  },
+  "halves": {
+   "early": {
+    "verdict": "UNCHANGED",
+    "p": 0.3569,
+    "risk": [
+     "UNCHANGED",
+     "UNCHANGED"
+    ]
+   },
+   "late": {
+    "verdict": "UNCHANGED",
+    "p": 0.9586,
+    "risk": [
+     "UNCHANGED",
+     "UNCHANGED"
+    ]
+   }
+  },
+  "exits_arm": {
+   "metric_overbought": 15,
+   "roi": 413,
+   "stop_loss": 80,
+   "take_profit": 1317,
+   "trailing_stop_loss": 726,
+   "unclog_12h": 660,
+   "unclog_1d": 71,
+   "force_exit": 11
+  },
+  "exits_ctl": {
+   "roi": 502,
+   "take_profit": 1967,
+   "trailing_stop_loss": 1114,
+   "unclog_12h": 1020,
+   "unclog_1d": 133,
+   "metric_overbought": 42,
+   "stop_loss": 98,
+   "force_exit": 22
+  }
+ },
+ "descriptive": {
+  "down_folds": [
+   "f01",
+   "f02",
+   "f05",
+   "f08",
+   "f12",
+   "f13"
+  ],
+  "mt2b": {
+   "pp": 52.31,
+   "pct_per_yr": {
+    "all": 14.21,
+    "early": 19.41,
+    "late": 8.21
+   },
+   "down_folds_pp": 3.56,
+   "worst_fold": "f05",
+   "worst_fold_pp": -5.07,
+   "max_dd_worst": 12.77
+  },
+  "mt2bn22": {
+   "pp": 64.59,
+   "pct_per_yr": {
+    "all": 17.54,
+    "early": 25.88,
+    "late": 7.93
+   },
+   "down_folds_pp": 6.67,
+   "worst_fold": "f05",
+   "worst_fold_pp": -1.55,
+   "max_dd_worst": 11.41
+  },
+  "per_fold": {
+   "f00": {
+    "buy_hold_ew_pct": 42.14,
+    "mt2b": {
+     "pnl": 7.985,
+     "max_dd": 2.126,
+     "trades": 211
+    },
+    "mt2bn22": {
+     "pnl": 7.91,
+     "max_dd": 1.493,
+     "trades": 124
+    }
+   },
+   "f01": {
+    "buy_hold_ew_pct": -6.1,
+    "mt2b": {
+     "pnl": 3.635,
+     "max_dd": 1.755,
+     "trades": 122
+    },
+    "mt2bn22": {
+     "pnl": 0.881,
+     "max_dd": 3.323,
+     "trades": 114
+    }
+   },
+   "f02": {
+    "buy_hold_ew_pct": -1.6,
+    "mt2b": {
+     "pnl": 3.258,
+     "max_dd": 2.588,
+     "trades": 151
+    },
+    "mt2bn22": {
+     "pnl": 2.539,
+     "max_dd": 1.774,
+     "trades": 174
+    }
+   },
+   "f03": {
+    "buy_hold_ew_pct": 152.5,
+    "mt2b": {
+     "pnl": 3.538,
+     "max_dd": 2.953,
+     "trades": 138
+    },
+    "mt2bn22": {
+     "pnl": 15.454,
+     "max_dd": 2.379,
+     "trades": 407
+    }
+   },
+   "f04": {
+    "buy_hold_ew_pct": 37.89,
+    "mt2b": {
+     "pnl": 9.149,
+     "max_dd": 2.839,
+     "trades": 260
+    },
+    "mt2bn22": {
+     "pnl": 11.642,
+     "max_dd": 5.181,
+     "trades": 765
+    }
+   },
+   "f05": {
+    "buy_hold_ew_pct": -33.23,
+    "mt2b": {
+     "pnl": -5.074,
+     "max_dd": 12.773,
+     "trades": 288
+    },
+    "mt2bn22": {
+     "pnl": -1.55,
+     "max_dd": 11.41,
+     "trades": 491
+    }
+   },
+   "f06": {
+    "buy_hold_ew_pct": 14.14,
+    "mt2b": {
+     "pnl": 2.78,
+     "max_dd": 7.931,
+     "trades": 269
+    },
+    "mt2bn22": {
+     "pnl": 1.73,
+     "max_dd": 9.502,
+     "trades": 360
+    }
+   },
+   "f07": {
+    "buy_hold_ew_pct": 80.41,
+    "mt2b": {
+     "pnl": 12.988,
+     "max_dd": 7.294,
+     "trades": 573
+    },
+    "mt2bn22": {
+     "pnl": 12.41,
+     "max_dd": 7.388,
+     "trades": 603
+    }
+   },
+   "f08": {
+    "buy_hold_ew_pct": -32.05,
+    "mt2b": {
+     "pnl": 2.347,
+     "max_dd": 8.644,
+     "trades": 399
+    },
+    "mt2bn22": {
+     "pnl": 2.0,
+     "max_dd": 9.379,
+     "trades": 579
+    }
+   },
+   "f09": {
+    "buy_hold_ew_pct": 4.91,
+    "mt2b": {
+     "pnl": 0.957,
+     "max_dd": 1.902,
+     "trades": 98
+    },
+    "mt2bn22": {
+     "pnl": 0.533,
+     "max_dd": 3.174,
+     "trades": 199
+    }
+   },
+   "f10": {
+    "buy_hold_ew_pct": 39.55,
+    "mt2b": {
+     "pnl": 2.422,
+     "max_dd": 2.682,
+     "trades": 129
+    },
+    "mt2bn22": {
+     "pnl": 3.469,
+     "max_dd": 2.713,
+     "trades": 213
+    }
+   },
+   "f11": {
+    "buy_hold_ew_pct": 33.54,
+    "mt2b": {
+     "pnl": 6.639,
+     "max_dd": 7.803,
+     "trades": 338
+    },
+    "mt2bn22": {
+     "pnl": 2.538,
+     "max_dd": 8.755,
+     "trades": 392
+    }
+   },
+   "f12": {
+    "buy_hold_ew_pct": -26.04,
+    "mt2b": {
+     "pnl": 1.233,
+     "max_dd": 3.268,
+     "trades": 108
+    },
+    "mt2bn22": {
+     "pnl": 3.109,
+     "max_dd": 3.123,
+     "trades": 195
+    }
+   },
+   "f13": {
+    "buy_hold_ew_pct": -10.93,
+    "mt2b": {
+     "pnl": -1.836,
+     "max_dd": 8.446,
+     "trades": 142
+    },
+    "mt2bn22": {
+     "pnl": -0.305,
+     "max_dd": 7.137,
+     "trades": 197
+    }
+   },
+   "f14": {
+    "buy_hold_ew_pct": 52.05,
+    "mt2b": {
+     "pnl": 2.294,
+     "max_dd": 0.963,
+     "trades": 67
+    },
+    "mt2bn22": {
+     "pnl": 2.226,
+     "max_dd": 1.923,
+     "trades": 85
+    }
+   }
+  }
+ }
+}

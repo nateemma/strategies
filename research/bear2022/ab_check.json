@@ -1,0 +1,108 @@
+{
+ "f00": {
+  "dropped": 312275,
+  "rows": 440732,
+  "record": true,
+  "n_trades": 124,
+  "pass": true
+ },
+ "f01": {
+  "dropped": 312275,
+  "rows": 518492,
+  "record": true,
+  "n_trades": 114,
+  "pass": true
+ },
+ "f02": {
+  "dropped": 312275,
+  "rows": 596252,
+  "record": true,
+  "n_trades": 174,
+  "pass": true
+ },
+ "f03": {
+  "dropped": 347507,
+  "rows": 768801,
+  "record": true,
+  "n_trades": 407,
+  "pass": true
+ },
+ "f04": {
+  "dropped": 347507,
+  "rows": 855201,
+  "record": true,
+  "n_trades": 765,
+  "pass": true
+ },
+ "f05": {
+  "dropped": 347507,
+  "rows": 941601,
+  "record": true,
+  "n_trades": 491,
+  "pass": true
+ },
+ "f06": {
+  "dropped": 347507,
+  "rows": 1028001,
+  "record": true,
+  "n_trades": 360,
+  "pass": true
+ },
+ "f07": {
+  "dropped": 347507,
+  "rows": 1114401,
+  "record": true,
+  "n_trades": 603,
+  "pass": true
+ },
+ "f08": {
+  "dropped": 347507,
+  "rows": 1200801,
+  "record": true,
+  "n_trades": 579,
+  "pass": true
+ },
+ "f09": {
+  "dropped": 347507,
+  "rows": 1287201,
+  "record": true,
+  "n_trades": 199,
+  "pass": true
+ },
+ "f10": {
+  "dropped": 347507,
+  "rows": 1373601,
+  "record": true,
+  "n_trades": 213,
+  "pass": true
+ },
+ "f11": {
+  "dropped": 347507,
+  "rows": 1460001,
+  "record": true,
+  "n_trades": 392,
+  "pass": true
+ },
+ "f12": {
+  "dropped": 347507,
+  "rows": 1546401,
+  "record": true,
+  "n_trades": 195,
+  "pass": true
+ },
+ "f13": {
+  "dropped": 347507,
+  "rows": 1632801,
+  "record": true,
+  "n_trades": 197,
+  "pass": true
+ },
+ "f14": {
+  "dropped": 347507,
+  "rows": 1719201,
+  "record": true,
+  "n_trades": 85,
+  "pass": true
+ },
+ "pass": true
+}
