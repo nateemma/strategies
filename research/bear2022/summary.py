@@ -1,5 +1,5 @@
 """2022 bear-market check (user request 2026-11-04, "option 2"; DESCRIPTIVE, not walk-forward): mt2b and ARO
-standalone, each trained ONCE on 2023-01-02..2026-09-07 (after the test era, so it has seen the future), tested on
+standalone (and mt2tevo, plan_y22tevo.json / research/bear2022/tevo.py), each trained ONCE on 2023-01-02..2026-09-07 (after the test era, so it has seen the future), tested on
 the four 2022 quarters (plans evaluation/folds/plan_y22b.json, plan_y22aro.json). Answers only "does a rule learned
 in 2023-26 survive a bear market?" -- never a verdict.
 
@@ -21,6 +21,7 @@ STRAT = Path(__file__).resolve().parents[2]
 #: name -> (2022 tag, walk-forward 2023-26 tag); the oracles enter on the arm's own gbb_path label (lookahead
 #: ceiling, utils/LabelOracle.py) with everything else as the arm
 ARMS = {"y22b": ("mt2b", "mt2b"), "y22aro": ("ARO standalone", "wf_aro_b030"),
+        "y22tevo": ("mt2tevo", "mt2tevo"),
         "y22b_ora": ("mt2b label ORACLE", "mt2b_ora"), "y22aro_ora": ("ARO label ORACLE", "aro_ora")}
 WF_YEARS = 1345 / 365.25
 
