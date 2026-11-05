@@ -265,6 +265,20 @@ and tested on the four 2022 quarters. The models have seen the future, so this i
   setup in every era; on-setup entries earn +2.3% per trade as usual, while off-setup entries lose −2.7% (−1.6 to −1.9
   walk-forward), with twice the hard-stop share. Candidate fixes: a rate-matched threshold, a bear-regime entry gate,
   a volatility-scaled hard stop.
+- **Three fixes, pre-registered** (`research/bear2022/fixes_*.json`, post-model on mt2b's weights; NNMT/_bear_fixes.py).
+  All five steps FAIL the walk-forward rule; 2022 is the descriptive readout.
+
+  | arm | %/yr (early / late) | down-market folds pp | 2022 | 2022 max DD |
+  |---|---:|---:|---:|---:|
+  | `mt2b` | 14.2 (19.4 / 8.2) | +3.6 | −52.5 | 40.1 |
+  | rate cap (rc) | 14.1 (18.9 / 8.6) | +4.6 | **−28.3** | 29.3 |
+  | BTC bear gate (bg) | 6.7 (12.7 / −0.1) | −5.9 | −2.6 | 6.7 |
+  | high-vol grace stop (hv) | 8.4 (14.7 / 1.1) | −6.5 | −58.8 | 42.3 |
+  | rc + bg | 8.6 (12.5 / 4.0) | −2.6 | +0.8 | 6.7 |
+  | rc + bg + hv | 8.4 (13.0 / 3.0) | −2.2 | −1.4 | 6.6 |
+
+  The rate cap costs nothing in the walk-forward (paired p 0.96) and nearly halves the 2022 loss; the bear gate
+  removes it but halves the walk-forward return (WORSENED); the tighter high-vol stop loses everywhere.
 - **A/B: training with vs without 2022** (`research/bear2022/ab_*.json`, pre-registered, `mt2bn22` = mt2b with
   2021-12-30..2022-12-31 dropped from every fold's training rows). **NO CLEAR EFFECT**: without 2022 makes 64.59 pp
   (17.5%/yr; early 25.9, late 7.9) vs 52.31 (14.2%/yr; 19.4 / 8.2). The early gain (+12.8 pp) is mostly one fold
