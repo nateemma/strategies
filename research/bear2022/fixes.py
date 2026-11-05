@@ -4,7 +4,8 @@ high-vol grace stop (hv), and the stacks rc+bg, rc+bg+hv, on mt2b's walk-forward
   check  per arm and fold: record present and newer than the pre-registration, veto counts from the backtest logs,
          entries re-checked against each rule (rc: p(trade) >= cap from the signal tables, tolerant at fold starts
          because the backtest frame has 64 more leading bars; bg: no entry signal bar in BTC bear state; hv: flagged
-         trades exist and none is stopped near -15% inside the grace window)                  -> fixes_check.json
+         trades exist and every flagged grace-window stop has freqtrade's recorded stop at the -7.5% level; fills
+         below it are gaps through the stop, counted apart)                  -> fixes_check.json
   judge  the pre-registered comparisons (judge_one); descriptive %/yr, down-market folds, 2022 per quarter, max
          drawdown, exit mix                                                                    -> fixes_verdicts.json
 
@@ -52,10 +53,10 @@ def _git_ts(path: Path) -> float | None:
 
 
 def _store():
-    from freqtrade.configuration import Configuration
+    from research.indicator_screen import harvest as H
     from utils.CloseHistoryStore import CloseHistoryStore
 
-    cfg = Configuration.from_files([str(STRAT / "config" / "config_wf.json")])
+    cfg = H.base_config()
     return CloseHistoryStore(Path(cfg["datadir"]), "15m", cfg.get("dataformat_ohlcv", "feather"))
 
 
@@ -80,8 +81,8 @@ def check() -> int:
     hv_cache = {}
 
     def hv_flag(pair, d):
-        if pair not in hv_cache:
-            h = store.series(pair, pd.Timestamp("2021-01-01", tz="UTC")).reset_index(drop=True)
+        if pair not in hv_cache:  # first_needed far ahead: the whole history, however late it starts (XRP)
+            h = store.series(pair, pd.Timestamp("2100-01-01", tz="UTC")).reset_index(drop=True)
             hv_cache[pair] = pd.Series(high_vol(h, HV.HV_WINDOW, HV.HV_Q, HV.HV_MIN_PERIODS),
                                        index=pd.to_datetime(h["date"], utc=True))
         return bool(hv_cache[pair].get(d, False))
@@ -116,13 +117,14 @@ def check() -> int:
                         caps = []
                         for pair, g in tab.sort_values("date").groupby("pair"):
                             caps.append(g[["pair", "date", "p_trading_trade"]].assign(
-                                cap=rolling_cap(g["p_trading_trade"].to_numpy(float), rate, RC.RC_WINDOW, RC.RC_MIN_PERIODS)))
+                                cap=rolling_cap(g["p_trading_trade"].to_numpy(float), rate, RC.RC_WINDOW, RC.RC_MIN_PERIODS),
+                            n=np.arange(len(g))))
                         m = t[["pair", "date"]].merge(pd.concat(caps), on=["pair", "date"], how="left")
-                        late = m["date"] >= m["date"].min() + pd.Timedelta(days=31)  # beyond the 64-bar offset's reach
+                        late = m["n"] >= RC.RC_WINDOW + 64  # the backtest window no longer holds the 64 startup bars
                         okc = (m["p_trading_trade"] >= m["cap"]) | m["cap"].isna()
                         r["rc_entries_ok_share"] = float(okc.mean())
-                        r["rc_entries_ok_share_after_day31"] = float(okc[late].mean()) if late.any() else None
-                        good &= r["rc_entries_ok_share_after_day31"] in (None, 1.0) or r["rc_entries_ok_share_after_day31"] >= 0.999
+                        r["rc_entries_ok_share_full_window"] = float(okc[late].mean()) if late.any() else None
+                        good &= r["rc_entries_ok_share_full_window"] in (None, 1.0) or r["rc_entries_ok_share_full_window"] >= 0.999
                     good &= r.get("rc_log_lines", 0) > 0
                 if "bg" in fx:
                     b = bear.reindex(t["date"]).fillna(False).to_numpy(bool)
@@ -136,8 +138,12 @@ def check() -> int:
                     r["hv_flagged"] = int(fl.sum())
                     r["hv_flagged_grace_stops"] = int((fl & sl).sum())
                     r["hv_flagged_grace_stop_min_pct"] = float(100 * pr_[fl & sl].min()) if (fl & sl).any() else None
-                    r["hv_flagged_deep_stops"] = int((fl & sl & (pr_ < -0.12)).sum())
-                    good &= r["hv_flagged_deep_stops"] == 0
+                    # the claim is the stop LEVEL: freqtrade's recorded stop on a flagged grace-window stop must be the
+                    # -7.5% one; a fill below it is a gap through the stop (filled at the open), counted apart
+                    lvl = t["stop_loss_ratio"].to_numpy(float)
+                    r["hv_flagged_wide_stops"] = int((fl & sl & (lvl < -0.10)).sum())
+                    r["hv_flagged_gap_fills"] = int((fl & sl & (lvl >= -0.10) & (pr_ < -0.12)).sum())
+                    good &= r["hv_flagged_wide_stops"] == 0
                 r["pass"] = bool(good)
                 res[fid] = r
             run_ok = all(v["pass"] for v in res.values())
