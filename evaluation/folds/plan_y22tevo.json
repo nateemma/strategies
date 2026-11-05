@@ -71,5 +71,28 @@
       "status": "planned"
     }
   ],
-  "params_note": "empty buy params: freqtrade merges the fold .json over the class buy_params key by key, so the class keeps the operating point and the fold .json carries only the picked prediction_threshold"
+  "params_note": "empty buy params: freqtrade merges the fold .json over the class buy_params key by key, so the class keeps the operating point and the fold .json carries only the picked prediction_threshold",
+  "thresholds": {
+    "f00": 2e-06,
+    "f01": 2e-06,
+    "f02": 2e-06,
+    "f03": 2e-06
+  },
+  "threshold_picks": {
+    "all": {
+      "tail_end": "2026-09-07 00:00:00+00:00",
+      "y22b_threshold": 0.8,
+      "target_rate": 0.05154,
+      "threshold": 2e-06,
+      "achieved_rate": 0.05153,
+      "tail_rows_y22b": 142027,
+      "tail_rows": 142027,
+      "share_ev_positive": 0.05163,
+      "ev_quantiles": {
+        "0.5": -0.001993,
+        "0.9": -0.000707,
+        "0.99": 0.002302
+      }
+    }
+  }
 }

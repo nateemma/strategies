@@ -1,5 +1,5 @@
 {
- "note": "2022 bear-market check (user request 2026-11-04, \"option 2\"; DESCRIPTIVE, not walk-forward): mt2b and ARO\nstandalone, each trained ONCE on 2023-01-02..2026-09-07 (after the test era, so it has seen the future), tested on\nthe four 2022 quarters (plans evaluation/folds/plan_y22b.json, plan_y22aro.json). Answers only \"does a rule learned\nin 2023-26 survive a bear market?\" -- never a verdict.",
+ "note": "2022 bear-market check (user request 2026-11-04, \"option 2\"; DESCRIPTIVE, not walk-forward): mt2b and ARO\nstandalone (and mt2tevo, plan_y22tevo.json / research/bear2022/tevo.py), each trained ONCE on 2023-01-02..2026-09-07 (after the test era, so it has seen the future), tested on\nthe four 2022 quarters (plans evaluation/folds/plan_y22b.json, plan_y22aro.json). Answers only \"does a rule learned\nin 2023-26 survive a bear market?\" -- never a verdict.",
  "quarters": {
   "f00": {
    "window": "20220101-20220401",
@@ -82,6 +82,36 @@
    },
    "year_2022_pct": -7.62,
    "walk_forward_2023_26_pct_per_year": 11.6
+  },
+  "mt2tevo": {
+   "quarters": {
+    "f00": {
+     "pnl_pct": -6.89,
+     "trades": 483,
+     "max_dd_pct": 17.409,
+     "win_rate": 70.8
+    },
+    "f01": {
+     "pnl_pct": -28.525,
+     "trades": 722,
+     "max_dd_pct": 34.651,
+     "win_rate": 70.4
+    },
+    "f02": {
+     "pnl_pct": -5.853,
+     "trades": 298,
+     "max_dd_pct": 14.229,
+     "win_rate": 69.8
+    },
+    "f03": {
+     "pnl_pct": -11.974,
+     "trades": 231,
+     "max_dd_pct": 23.26,
+     "win_rate": 73.6
+    }
+   },
+   "year_2022_pct": -53.24,
+   "walk_forward_2023_26_pct_per_year": 11.04
   },
   "mt2b label ORACLE": {
    "quarters": {
