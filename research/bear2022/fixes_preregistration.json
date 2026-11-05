@@ -1,0 +1,123 @@
+{
+ "label": "bear2022 fixes: rolling rate cap, BTC bear gate, high-vol grace stop on mt2b (user 2026-11-05)",
+ "registered": "2026-11-05, before any arm was run",
+ "motivation": "research/bear2022/miss.json: in 2022 mt2b ranks setups (AUC 0.90) but p(trade) shifts up, so 0.80 fires on 11% of bars (4.8% walk-forward); off-setup entries lose -2.7%/trade vs -1.6..-1.9; the -15% grace-window stop costs as much as all post-grace stops (89 trades, -1,535% of stake).",
+ "fixes": {
+  "rc": {
+   "what": "entry also needs p(trade) >= the (1 - r) quantile of the pair's own p(trade) over the previous 2880 bars (30 d; min 672 = 7 d, else no cap); r = the model's validation-tail rate at its 0.80 threshold (research/bear2022/fix_rates.json). Only tightens.",
+   "code": "NNMT/_bear_fixes.py RateCapMixin"
+  },
+  "bg": {
+   "what": "no entry while BTC/USDT close < EMA(close, 2880 bars = 30 d), adjust=False, from the long history store (local data + the bot's candles). Unavailable history -> no veto.",
+   "code": "NNMT/_bear_fixes.py BtcBearGateMixin"
+  },
+  "hv": {
+   "what": "if the signal candle's ATR14/close > the 0.90 quantile of the pair's own previous 2880 bars (min 672; history store), the trade holds a -7.5% stop through the 24 h grace window instead of -15%; after the window unchanged.",
+   "code": "NNMT/_bear_fixes.py HighVolStopMixin"
+  }
+ },
+ "arms": {
+  "mt2brc": "rc",
+  "mt2bbg": "bg",
+  "mt2bhv": "hv",
+  "mt2brcbg": "rc+bg",
+  "mt2brcbghv": "rc+bg+hv"
+ },
+ "models": "post-model on mt2b's walk-forward weights (plan_mt2b) and, for the 2022 readout, Y22B's (plan_y22b); model keys asserted equal (NNMT/tests/test_bear_fixes.py)",
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "comparisons": [
+  {
+   "step": 1,
+   "arm": "mt2brc",
+   "control": "mt2b"
+  },
+  {
+   "step": 2,
+   "arm": "mt2bbg",
+   "control": "mt2b"
+  },
+  {
+   "step": 3,
+   "arm": "mt2bhv",
+   "control": "mt2b"
+  },
+  {
+   "step": 4,
+   "arm": "mt2brcbg",
+   "control": "mt2brc"
+  },
+  {
+   "step": 5,
+   "arm": "mt2brcbghv",
+   "control": "mt2brcbg"
+  }
+ ],
+ "decision": "each comparison: judge_one(arm, control) on the 15 walk-forward folds; PASS only if both half gains >= small_margin_pp. The 2022 readout is descriptive and never changes a verdict. Adoption is the user's call.",
+ "instrument": {
+  "rc": "logs show 'rate cap ... vetoed N' with N > 0 summed per fold; every entry's signal bar has p(trade) >= its cap (recomputed from the committed signal tables where available)",
+  "bg": "logs show 'bear gate ... vetoed N' with N > 0 summed over the run; no entry signal bar in BTC bear state (recomputed from the OHLC files)",
+  "hv": "some trades flagged (recomputed); flagged trades' stop_loss exits near -7.5%, none at the -15% level",
+  "all": "records newer than this file's commit; trade counts differ from the control"
+ },
+ "descriptive": [
+  "2022 per quarter and year (Y22B-based arms), max drawdown",
+  "walk-forward down-market folds (equal-weight buy-and-hold < 0)",
+  "%/yr overall / early / late",
+  "exit-reason mix"
+ ],
+ "parameters_fixed_before_results": true
+}

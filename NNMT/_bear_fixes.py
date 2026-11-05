@@ -1,0 +1,168 @@
+# pragma pylint: disable=C0103, C0114, C0115, C0116, C0301
+# type: ignore
+"""research/bear2022 fixes (user request 2026-11-05; research/bear2022/fixes_preregistration.json). All post-model:
+the model key is the base's, so every arm reuses mt2b's (or Y22B's) weights.
+
+research/bear2022/miss.json: in 2022 mt2b still ranks the label's setups (AUC 0.90) but its p(trade) shifts up, so the
+fixed 0.80 threshold fires on 11% of bars (4.8% walk-forward), and its off-setup entries lose more, many at the -15%
+grace-window stop.
+
+  RateCapMixin     (fix 1) entry also needs p(trade) >= the (1 - r) quantile of the pair's own p(trade) over the
+                   previous RC_WINDOW bars (min RC_MIN_PERIODS, else no cap); r = the model's validation-tail rate at
+                   its threshold (research/bear2022/fix_rates.json, keyed by MODEL_TRAIN_TIMERANGE). Only tightens.
+  BtcBearGateMixin (fix 2) no entry while BTC/USDT's close < its EMA(BG_SPAN) (30 days), from the long history
+                   store (utils/CloseHistoryStore; local data + the bot's candles), so the EMA is warm on day one.
+                   Unavailable history -> no veto.
+  HighVolStopMixin (fix 3) a trade whose signal candle's ATR14 / close exceeds the HV_Q quantile of the pair's own
+                   previous HV_WINDOW bars (history store) holds HV_GRACE_LEVEL (-7.5%) instead of the -15% grace
+                   stop through the grace window; everything after the window unchanged.
+"""
+
+import json
+import logging
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+log = logging.getLogger(__name__)
+RATES = Path(__file__).resolve().parents[1] / "research" / "bear2022" / "fix_rates.json"
+BTC = "BTC/USDT"
+
+
+def rolling_cap(p: np.ndarray, rate: float, window: int, min_periods: int) -> np.ndarray:
+    """(1 - rate) quantile of p over the previous `window` values (NaN until min_periods)."""
+    return pd.Series(p).rolling(window, min_periods=min_periods).quantile(1.0 - rate).shift(1).to_numpy()
+
+
+def bear_state(close: pd.Series, span: int) -> np.ndarray:
+    """True where close < its EMA(span) (adjust=False, NaN until span bars)."""
+    ema = close.ewm(span=span, adjust=False, min_periods=span).mean()
+    return (close < ema).to_numpy() & ema.notna().to_numpy()
+
+
+def high_vol(df: pd.DataFrame, window: int, q: float, min_periods: int) -> np.ndarray:
+    """True where ATR14 / close exceeds the q quantile of its own previous `window` bars."""
+    from Framework.TrainingSignals import _atr
+
+    r = pd.Series(_atr(df) / np.maximum(df["close"].to_numpy(float), 1e-12))
+    ref = r.rolling(window, min_periods=min_periods).quantile(q).shift(1)
+    return (r > ref).to_numpy() & ref.notna().to_numpy()
+
+
+class _StoreMixin:
+    MODEL_KEY_METHODS_IGNORED = ("_bf_store",)
+
+    def _bf_store(self):
+        store = self.__dict__.get("_bf_store_obj")
+        if store is None:
+            from utils.CloseHistoryStore import CloseHistoryStore
+
+            mode = str(getattr(self.config.get("runmode", ""), "value", self.config.get("runmode", "")))
+            live = mode in ("live", "dry_run")
+            persist = Path(self.config["user_data_dir"]) / "data" / "bear_fix_history" / type(self).__name__ if live else None
+            store = self.__dict__["_bf_store_obj"] = CloseHistoryStore(
+                self.config["datadir"], self.timeframe, self.config.get("dataformat_ohlcv", "feather"),
+                persist_dir=persist, keep_bars=20000 if live else None)
+        return store
+
+
+class RateCapMixin:
+    RC_WINDOW = 2880  # 30 days of 15m bars
+    RC_MIN_PERIODS = 672  # 7 days
+    MODEL_KEY_IGNORED = ("RC_WINDOW", "RC_MIN_PERIODS")
+    MODEL_KEY_METHODS_IGNORED = ("process_predictions", "_rc_rate")
+
+    def _rc_rate(self) -> float:
+        rates = json.loads(RATES.read_text())["rates"]
+        key = getattr(self, "MODEL_TRAIN_TIMERANGE", None)
+        if key not in rates:
+            raise KeyError(f"{type(self).__name__}: no fix-1 rate for MODEL_TRAIN_TIMERANGE {key!r} in {RATES}")
+        return float(rates[key]["rate"])
+
+    def process_predictions(self, dataframe, predictions):
+        dataframe = super().process_predictions(dataframe, predictions)
+        p = np.asarray(self._head_probs["trading"])[:, 1]
+        n = len(dataframe)
+        p = np.r_[np.full(n - len(p), np.nan), p] if len(p) < n else p[-n:]
+        cap = rolling_cap(p, self._rc_rate(), self.RC_WINDOW, self.RC_MIN_PERIODS)
+        veto = np.isfinite(cap) & ~(p >= cap) & (dataframe["predict_buy"].to_numpy() > 0)
+        before = int((dataframe["predict_buy"] > 0).sum())
+        dataframe.loc[veto, "predict_buy"] = 0
+        print(f"    rate cap {self.curr_pair}: vetoed {int(veto.sum())} of {before} buy bars")
+        return dataframe
+
+
+class BtcBearGateMixin(_StoreMixin):
+    BG_SPAN = 2880  # 30 days of 15m bars
+    MODEL_KEY_IGNORED = ("BG_SPAN",)
+    MODEL_KEY_METHODS_IGNORED = ("process_predictions", "_bg_bear", "informative_pairs")
+
+    def informative_pairs(self):
+        pairs = list(super().informative_pairs())
+        if (BTC, self.timeframe) not in pairs:
+            pairs.append((BTC, self.timeframe))
+        return pairs
+
+    def _bg_bear(self, dates: pd.Series) -> np.ndarray:
+        store = self._bf_store()
+        btc = self.dp.get_pair_dataframe(BTC, self.timeframe) if self.dp else None
+        if btc is not None and len(btc):
+            store.update(BTC, btc)
+        h = store.series(BTC, pd.Timestamp(dates.iloc[0]))
+        if h is None:
+            log.warning("%s: BTC history unavailable; bear gate open", type(self).__name__)
+            return np.zeros(len(dates), dtype=bool)
+        bear = pd.Series(bear_state(h["close"].astype(float).reset_index(drop=True), self.BG_SPAN),
+                         index=pd.to_datetime(h["date"], utc=True))
+        return bear.reindex(pd.to_datetime(dates, utc=True)).fillna(False).to_numpy(bool)
+
+    def process_predictions(self, dataframe, predictions):
+        dataframe = super().process_predictions(dataframe, predictions)
+        veto = self._bg_bear(dataframe["date"]) & (dataframe["predict_buy"].to_numpy() > 0)
+        before = int((dataframe["predict_buy"] > 0).sum())
+        dataframe.loc[veto, "predict_buy"] = 0
+        print(f"    bear gate {self.curr_pair}: vetoed {int(veto.sum())} of {before} buy bars")
+        return dataframe
+
+
+class HighVolStopMixin(_StoreMixin):
+    HV_WINDOW = 2880  # 30 days
+    HV_MIN_PERIODS = 672
+    HV_Q = 0.90
+    HV_GRACE_LEVEL = -0.075  # half the -15% grace stop
+    MODEL_KEY_IGNORED = ("HV_WINDOW", "HV_MIN_PERIODS", "HV_Q", "HV_GRACE_LEVEL")
+    MODEL_KEY_METHODS_IGNORED = ("custom_stoploss", "_hv_flag")
+
+    def _hv_flag(self, pair: str, signal_date: pd.Timestamp) -> bool:
+        cache = self.__dict__.setdefault("_hv_cache", {})
+        store = self._bf_store()
+        h = store.series(pair, signal_date)
+        if h is None:
+            return False
+        key = (pair, len(h), h["date"].iloc[-1])
+        s = cache.get(key)
+        if s is None:
+            s = pd.Series(high_vol(h.reset_index(drop=True), self.HV_WINDOW, self.HV_Q, self.HV_MIN_PERIODS),
+                          index=pd.to_datetime(h["date"], utc=True))
+            cache.clear()
+            cache[key] = s
+        return bool(s.get(pd.Timestamp(signal_date), False))
+
+    def custom_stoploss(self, pair, trade, current_time, current_rate, current_profit, after_fill, **kwargs):
+        r = super().custom_stoploss(pair, trade, current_time, current_rate, current_profit, after_fill, **kwargs)
+        _gh = getattr(self, "stoploss_grace_hours", 0.0)
+        grace_hours = float(getattr(_gh, "value", _gh) or 0.0)
+        if not after_fill or grace_hours <= 0.0:
+            return r
+        age_h = (current_time - self.trade_clock_start(trade)).total_seconds() / 3600.0
+        if age_h >= grace_hours:
+            return r
+        df, _ = self.dp.get_analyzed_dataframe(pair, self.timeframe)
+        if df is not None and len(df):
+            self._bf_store().update(pair, df)
+        tf = pd.Timedelta(self.timeframe)
+        signal = pd.Timestamp(trade.open_date_utc).floor(tf) - tf  # the candle whose close made the signal
+        if self._hv_flag(pair, signal):
+            return max(r, self.HV_GRACE_LEVEL)
+        return r
