@@ -1,15 +1,18 @@
-"""Seed-2 rate-cap inputs (research/bear2022/fixes_s2_preregistration.json), after mt2b / Y22B seed 2 are trained
-and before any seed-2 arm runs. The rule is fix 1's, applied to each seed-2 model's own validation tail:
+"""Seed-N rate-cap inputs (seed 2: research/bear2022/fixes_s2_preregistration.json; seed 3: fixes_s3_...), after
+mt2b / Y22B seed N are trained and before any seed-N arm runs. The rule is fix 1's, applied to each seed-N model's own
+validation tail:
 
-  wf   per fold: rate = MT2B_fNN_s2's share of validation-tail bars with p(trade) >= its loaded threshold, scored as
+  wf   per fold: rate = MT2B_fNN_sN's share of validation-tail bars with p(trade) >= its loaded threshold, scored as
        research.nnmt2.pick_mt2t scored seed 1 (head-sizer two-pass, tails from research.hgb_sizer); the test-pass
-       rows -> tables/wf_s2_fNN_model.parquet (the check's cap recomputation)
+       rows -> tables/wf_sN_fNN_model.parquet (the check's cap recomputation)
   y22  rate as research.bear2022.tevo.pick scored Y22B seed 1 (one pass over 2023-01-02..2026-09-07); the four 2022
-       quarters' tables -> tables/2022_s2_fNN_model.parquet
-  -> fix_rates.json "rates_s2" (keyed by MODEL_TRAIN_TIMERANGE). Also records each seed-2 test table's max
-     |p(trade)| difference from seed 1's (> 0: the seed-2 weights were loaded).
+       quarters' tables -> tables/2022_sN_fNN_model.parquet
+  -> fix_rates.json "rates_sN" (keyed by MODEL_TRAIN_TIMERANGE). Also records each seed-N test table's max
+     |p(trade)| difference from seed 1's (> 0: the seed-N weights were loaded).
 
-    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.bear2022.rates_s2 [--reproduce-seed1]
+    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.bear2022.rates_s2 [--reproduce-seed1] [--seed N] [--one]
+
+  --seed N (default 2); --one: score one missing fold (or y22) and exit 3 while more remain (as rates_e12 --one).
 """
 from __future__ import annotations
 
@@ -31,10 +34,10 @@ FOLDS = STRAT / "evaluation" / "folds"
 Y22 = ("2023-01-02", "2026-09-07")
 
 
-def _save(rec: dict) -> None:
+def _save(rec: dict, seed: int = 2) -> None:
     allr = json.loads(RATES.read_text())
-    allr["rates_s2"] = rec
-    allr["note_s2"] = "seed 2: research/bear2022/rates_s2.py, the same rule on each seed-2 model's own validation tail"
+    allr[f"rates_s{seed}"] = rec
+    allr[f"note_s{seed}"] = f"seed {seed}: research/bear2022/rates_s2.py, the same rule on each seed-{seed} model's own validation tail"
     RATES.write_text(json.dumps(allr, indent=1))
 
 
@@ -81,38 +84,43 @@ def y22_rate(sfx: str = "_s2") -> tuple[float, float, int]:
     return float(np.mean(tail["p_trading_trade"].to_numpy(float) >= thr)), thr, int(len(tail))
 
 
-def main() -> int:
+def main(seed: int = 2, one: bool = False) -> int:
     from research.nnnc_framework.signals import fold_table
 
     TAB.mkdir(exist_ok=True)
-    rec = json.loads(RATES.read_text()).get("rates_s2", {})
+    sfx = f"_s{seed}"
+    rec = json.loads(RATES.read_text()).get(f"rates{sfx}", {})
     for f in json.loads((FOLDS / "plan_mt2b.json").read_text())["folds"]:
         fid, tr = f["fold_id"], f["train_timerange"]
         if tr in rec:
             continue
-        rate, thr, n, test = wf_rate(fid)
-        test.to_parquet(TAB / f"wf_s2_{fid}_model.parquet")
+        rate, thr, n, test = wf_rate(fid, sfx)
+        test.to_parquet(TAB / f"wf{sfx}_{fid}_model.parquet")
         rec[tr] = {"fold": fid, "rate": round(rate, 5), "threshold": thr, "tail_rows": n,
                    "test_max_diff_vs_seed1": round(_diff(test, pd.read_parquet(SIG / f"MT2B_{fid}.parquet")), 6)}
         print(json.dumps(rec[tr]), flush=True)
-        _save(rec)
+        _save(rec, seed)
+        if one:
+            return 3
     tr = "{}-{}".format(*(x.replace("-", "") for x in Y22))
     if tr not in rec:
-        rate, thr, n = y22_rate()
+        rate, thr, n = y22_rate(sfx)
         diffs = {}
         for q in json.loads((FOLDS / "plan_y22b.json").read_text())["folds"]:
-            qt = fold_table("Y22B_f00_s2", q["test_timerange"], "NNMT")
+            qt = fold_table(f"Y22B_f00{sfx}", q["test_timerange"], "NNMT")
             qt["date"] = pd.to_datetime(qt["date"], utc=True)
-            qt.to_parquet(TAB / f"2022_s2_{q['fold_id']}_model.parquet")
+            qt.to_parquet(TAB / f"2022{sfx}_{q['fold_id']}_model.parquet")
             ref = TAB / f"2022_{q['fold_id']}_model.parquet"
             diffs[q["fold_id"]] = round(_diff(qt, pd.read_parquet(ref)), 6) if ref.is_file() else None
         rec[tr] = {"fold": "y22", "rate": round(rate, 5), "threshold": thr, "tail_rows": n,
                    "test_max_diff_vs_seed1": diffs}
         print(json.dumps(rec[tr]), flush=True)
-        _save(rec)
+        _save(rec, seed)
+        if one:
+            return 3
     bad = [r["fold"] for r in rec.values()
            if not all((v or 0) > 0 for v in (r["test_max_diff_vs_seed1"].values() if isinstance(r["test_max_diff_vs_seed1"], dict) else [r["test_max_diff_vs_seed1"]]))]
-    print("seed-2 weights loaded everywhere" if not bad else f"*** SAME AS SEED 1: {bad}")
+    print(f"seed-{seed} weights loaded everywhere" if not bad else f"*** SAME AS SEED 1: {bad}")
     return 1 if bad else 0
 
 
@@ -122,4 +130,5 @@ if __name__ == "__main__":
         print("f00", round(wf_rate("f00", "")[0], 5), "committed", r["20210101-20230101"]["rate"])
         print("y22", round(y22_rate("")[0], 5), "committed", r["20230102-20260907"]["rate"])
         raise SystemExit(0)
-    raise SystemExit(main())
+    a = sys.argv[1:]
+    raise SystemExit(main(int(a[a.index("--seed") + 1]) if "--seed" in a else 2, "--one" in a))

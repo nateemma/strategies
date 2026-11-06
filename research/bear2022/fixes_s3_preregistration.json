@@ -1,0 +1,110 @@
+{
+ "label": "bear2022 rate cap, seed 3 (user 2026-11-06, option 1)",
+ "registered": "2026-11-06, before mt2b / Y22B seed 3 were trained",
+ "motivation": "seeds 1 and 2 disagree on the rate cap (walk-forward early -1.06 vs -8.65 pp; 2022 +24.1 vs +6.3 pp) and averaging them did not steady it (e12 FAIL, early -13.59); a third seed says which seed is typical and gives option 3 (cross-sectional rank cap) three seeds to be judged on.",
+ "what": "mt2b and Y22B retrained with MLX_SEED 3 (run_folds --seed 3 on plan_mt2b / plan_y22b: classes MT2B_fNN_s3, Y22B_f0N_s3), then fix 1 (rc, round 1's rule) on those weights (run_folds --seed 3 on plan_mt2brc / plan_y22brc). The rate r is each seed-3 model's own validation-tail rate at its loaded threshold, by round 1's rule (research/bear2022/rates_s2.py --seed 3, the seed-2 scoring unchanged), written to fix_rates.json rates_s3 before any seed-3 rc arm runs.",
+ "arms": {
+  "mt2b_s3": "",
+  "mt2brc_s3": "rc"
+ },
+ "controls": [
+  "mt2b",
+  "mt2brc",
+  "mt2b_s2",
+  "mt2brc_s2"
+ ],
+ "judge_plans": "plan_{mt2b,mt2brc,y22b,y22brc}_s3.json (never run): arm tags = the seed-3 records",
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "comparisons": [
+  {
+   "step": 1,
+   "arm": "mt2brc_s3",
+   "control": "mt2b_s3"
+  }
+ ],
+ "descriptive_comparisons": [
+  {
+   "arm": "mt2b_s3",
+   "control": "mt2b",
+   "why": "seed-to-seed spread of the uncapped book (vs seed 1)"
+  },
+  {
+   "arm": "mt2b_s3",
+   "control": "mt2b_s2",
+   "why": "as above, vs seed 2"
+  }
+ ],
+ "replication": {
+  "wf_neutral": "paired verdict not WORSENED and both half gains >= -small_margin_pp (seed 1: -1.06 / +0.57 UNCHANGED; seed 2: -8.65 / +1.24 UNCHANGED)",
+  "y2022_better": "y22brc_s3's 2022 total > y22b_s3's (seed 1: -28.33 vs -52.45; seed 2: -39.25 vs -45.53)",
+  "status": "descriptive (2022 is descriptive); reported with the verdict, never changes it"
+ },
+ "three_seed_readout": "descriptive, reported with the verdict: the step-1 early / late gain and 2022 gain for seeds 1, 2, 3 side by side, and on how many of the 3 seeds each is >= 0. Never changes the verdict.",
+ "decision": "step 1: judge_one(mt2brc_s3, mt2b_s3) on the 15 walk-forward folds, PASS only if both half gains >= small_margin_pp (round 1's rule). Adoption is the user's call.",
+ "instrument": {
+  "mt2b_s3": "seed-3 weights loaded: every seed-3 test table differs from seed 1's (rates_s2 --seed 3 test_max_diff_vs_seed1 > 0); records newer than this file's commit; the run_folds training log names MT2B_fNN_s3 / Y22B_f00_s3",
+  "rc": "as round 1, on the seed-3 tables (tables/*_s3_*) at the seed-3 rates; the rc runs must not train"
+ },
+ "descriptive": [
+  "2022 per quarter and year (Y22B-based arms), max drawdown",
+  "walk-forward down-market folds (equal-weight buy-and-hold < 0)",
+  "%/yr overall / early / late",
+  "exit-reason mix"
+ ],
+ "next": "then option 3 (cross-sectional rank cap) on all three seeds (user 2026-11-06)",
+ "parameters_fixed_before_results": true
+}
