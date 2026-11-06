@@ -100,8 +100,46 @@ def test_keys_unchanged():
 
     import importlib
 
-    for arm in ("RC", "BG", "HV", "RCBG", "RCBGHV", "RCH", "RCCG"):
+    for arm in ("RC", "BG", "HV", "RCBG", "RCBGHV", "RCH", "RCCG", "E12", "RC_E12"):
         for base, sfx, tr in ((B, "", "20210101-20230101"), (BY, "_Y22", "20230102-20260907")):
             name = f"NNMT2_LR_RI_TBA_BT_{arm}{sfx}"
             cls = getattr(importlib.import_module(name), name)
             assert key(cls, tr) == key(base, tr), name
+
+
+def test_mean_classifier_averages_every_head():
+    from _bear_fixes import _MeanClassifier
+
+    class M:
+        def __init__(self, v):
+            self.v = v
+
+        def predict(self, _x):
+            return {"trading": np.full((3, 2), self.v), "signal": np.full((3, 3), 2 * self.v)}
+
+    out = _MeanClassifier([M(0.2), M(0.6)]).predict(None)
+    assert np.allclose(out["trading"], 0.4) and np.allclose(out["signal"], 0.8)
+
+
+def test_ensemble_member_is_the_seed2_model():
+    """The seed-2 member SeedEnsembleMixin locates for a seed-1 fold class = the weights MT2B_fNN_s2 trained."""
+    from evaluation.fingerprint import load_config
+    from Framework import ModelKey as MK
+    from NNMT2_LR_RI_TBA_BT import NNMT2_LR_RI_TBA_BT as B
+    from NNMT2_LR_RI_TBA_BT_RC_E12 import NNMT2_LR_RI_TBA_BT_RC_E12 as A
+
+    cfg = load_config(STRAT / "config" / "config_wf.json")
+    tr = "20210101-20230101"
+    arm = type("MT2BRCE12_f00", (A,), {"MODEL_TRAIN_TIMERANGE": tr, "MODEL_SEED": 1, "__module__": A.__module__})
+    k = type("MT2BRCE12_f00_ens2", (arm,), {"MODEL_SEED": 2, "__module__": A.__module__})
+    ref = type("MT2B_f00_s2", (B,), {"MODEL_TRAIN_TIMERANGE": tr, "MODEL_SEED": 2, "__module__": B.__module__})
+    s1 = type("MT2B_f00", (B,), {"MODEL_TRAIN_TIMERANGE": tr, "MODEL_SEED": 1, "__module__": B.__module__})
+    try:
+        want = MK.locate_for(ref, cfg, ref.__name__)
+    except MK.ModelMissing:
+        import pytest
+
+        pytest.skip("no seed-2 weights on this machine")
+    got = MK.locate_for(k, cfg, k.__name__)
+    assert got.path == want.path and got.kind not in ("absent", "mainline-absent")
+    assert MK.locate_for(s1, cfg, s1.__name__).path != got.path

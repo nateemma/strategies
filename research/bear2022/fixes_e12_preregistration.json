@@ -1,0 +1,123 @@
+{
+ "label": "bear2022 rate cap on the seed-1 + seed-2 average (user 2026-11-06, option 2)",
+ "registered": "2026-11-06, before rates_e12 ran and before any e12 arm ran",
+ "motivation": "seed 1 and seed 2 disagree on the rate cap's 2022 benefit (+24.1 vs +6.3 pp) and its early cost (-1.06 vs -8.65 pp): the model's over-firing may be seed-specific; the average of the two models' p(trade) should fire more steadily, which may be what the cap needs.",
+ "what": {
+  "ens": "every head's probabilities averaged over the seed-1 and seed-2 models (NNMT/_bear_fixes.py SeedEnsembleMixin; the seed-2 member found by the same model key at MODEL_SEED 2 = the weights MT2B_fNN_s2 / Y22B_f00_s2 trained), then NNMT2's own 0.80 threshold on the averaged p(trade). Post-model, no training.",
+  "rc": "round 1's rule (fix 1) with r = the averaged model's own validation-tail rate at 0.80 (research/bear2022/rates_e12.py, the rates_s2 scoring on the averaged p(trade)), fix_rates.json rates_e12, written before any e12 arm runs."
+ },
+ "arms": {
+  "mt2b_e12": "ens",
+  "mt2brc_e12": "ens+rc"
+ },
+ "controls": [
+  "mt2b",
+  "mt2b_s2",
+  "mt2brc",
+  "mt2brc_s2"
+ ],
+ "plans": "plan_{mt2b,mt2brc,y22b,y22brc}_e12.json (classes MT2BE12_fNN, MT2BRCE12_fNN, Y22BE12_f0N, Y22BRCE12_f0N; seed 1 + seed 2 weights)",
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "comparisons": [
+  {
+   "step": 1,
+   "arm": "mt2brc_e12",
+   "control": "mt2b_e12"
+  }
+ ],
+ "descriptive_comparisons": [
+  {
+   "arm": "mt2b_e12",
+   "control": "mt2b",
+   "why": "does averaging alone change the book (vs seed 1)"
+  },
+  {
+   "arm": "mt2b_e12",
+   "control": "mt2b_s2",
+   "why": "vs seed 2"
+  },
+  {
+   "arm": "mt2brc_e12",
+   "control": "mt2b",
+   "why": "the averaged capped book vs each single uncapped seed"
+  },
+  {
+   "arm": "mt2brc_e12",
+   "control": "mt2b_s2",
+   "why": "as above, seed 2"
+  }
+ ],
+ "replication": {
+  "wf_neutral": "paired verdict not WORSENED and both half gains >= -small_margin_pp",
+  "y2022_better": "y22brc_e12's 2022 total > y22b_e12's",
+  "status": "descriptive; reported with the verdict, never changes it"
+ },
+ "decision": "step 1: judge_one(mt2brc_e12, mt2b_e12) on the 15 walk-forward folds, PASS only if both half gains >= small_margin_pp (round 1's rule). Descriptive comparisons and the 2022 readout never change it. Adoption is the user's call.",
+ "instrument": {
+  "rates_e12": "per fold, each seed's own tail rate reproduces its committed rate (rates / rates_s2) and each seed's fresh test rows reproduce its committed test table (max |diff| <= 1e-4); otherwise no e12 arm runs",
+  "ens": "every fold log has the 'seed ensemble ... seeds (1, 2)' line; >= 99.9% of entries have averaged p(trade) >= 0.80 (tables/*_e12_*); on some fold the trade count differs from both seed-1 and seed-2 runs; records newer than this file's commit",
+  "rc": "as round 1, on the averaged tables at the rates_e12 rates"
+ },
+ "descriptive": [
+  "2022 per quarter and year (Y22B-based arms), max drawdown",
+  "walk-forward down-market folds (equal-weight buy-and-hold < 0)",
+  "%/yr overall / early / late",
+  "exit-reason mix"
+ ],
+ "next": "then seed 3 (mt2b + rc), then option 3 (cross-sectional rank cap) on all three seeds (user 2026-11-06)",
+ "parameters_fixed_before_results": true
+}

@@ -13,7 +13,9 @@ high-vol grace stop (hv), and the stacks rc+bg, rc+bg+hv, on mt2b's walk-forward
   fixes_s2_preregistration.json; outputs <stem>_check.json / <stem>_verdicts.json). Fix tokens: rc, rch (rc at
   RC_RATE_SCALE 0.5), bg, cg (BTC crash gate), hv; an arm with no token is a control (record checks only). A tag
   ending _s2 is the seed-2 run: records / logs by its plan's arm_tag (plan_<tag>.json), seed-2 rates ("rates_s2")
-  and model tables (research/bear2022/tables/*_s2_*, written by research.bear2022.rates_s2).
+  and model tables (research/bear2022/tables/*_s2_*, written by research.bear2022.rates_s2). A tag ending _e12 is the
+  seed-1 + seed-2 average (fixes_e12_preregistration.json): rates "rates_e12", tables *_e12_* (rates_e12); its token
+  ens checks the "seed ensemble" log line and that every entry's averaged p(trade) >= the 0.80 threshold.
 
     PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.bear2022.fixes check|judge [<prereg>.json]
 """
@@ -82,9 +84,9 @@ def _seed(tag: str) -> int:
     return int(tag.rsplit("_s", 1)[1]) if re.search(r"_s\d+$", tag) else 1
 
 
-def _model_table(era: str, fid: str, seed: int = 1) -> pd.DataFrame | None:
-    if seed != 1:
-        p = HERE / "tables" / f"{era}_s{seed}_{fid}_model.parquet"
+def _model_table(era: str, fid: str, seed: int | str = 1) -> pd.DataFrame | None:
+    if seed != 1:  # an int seed N -> tables *_sN_*; a string (e12) -> tables *_e12_*
+        p = HERE / "tables" / f"{era}_{seed if isinstance(seed, str) else f's{seed}'}_{fid}_model.parquet"
     else:
         p = SIG / f"MT2B_{fid}.parquet" if era == "wf" else HERE / "tables" / f"2022_{fid}_model.parquet"
     if not p.is_file():
@@ -125,8 +127,8 @@ def check(pr_path: Path = PR) -> int:
         fx = [x for x in fixes.split("+") if x]
         scale = RCH.RC_RATE_SCALE if "rch" in fx else 1.0  # rch = rc at the half-rate arm's scale
         fx = ["rc" if x == "rch" else x for x in fx]
-        seed = _seed(arm)
-        rates = all_rates["rates" if seed == 1 else f"rates_s{seed}"]
+        seed = "e12" if arm.endswith("_e12") else _seed(arm)
+        rates = all_rates["rates_e12" if seed == "e12" else "rates" if seed == 1 else f"rates_s{seed}"]
         for era, tag in (("wf", arm), ("2022", arm.replace("mt2b", "y22b"))):
             p = json.loads((FOLDS / f"plan_{tag}.json").read_text())
             res = {}
@@ -148,6 +150,14 @@ def check(pr_path: Path = PR) -> int:
                         r[f"{name}_log_lines"] = len(m)
                 t = _trades(tag, fid)
                 good = r["newer_than_prereg"] and r["n_trades"] > 0
+                if "ens" in fx:
+                    r["ens_log_lines"] = len(re.findall(r"seed ensemble .*?: seeds \(1, 2\)", txt))
+                    tab = _model_table(era, fid, "e12")
+                    m = t[["pair", "date"]].merge(tab, on=["pair", "date"], how="left") if tab is not None else None
+                    r["ens_entries_ok_share"] = None if m is None else float((m["p_trading_trade"] >= 0.80).mean())
+                    singles = ["mt2b", "mt2b_s2"] if era == "wf" else ["y22b", "y22b_s2"]
+                    r["ens_n_trades_singles"] = [_rec(x, fid)["n_trades"] for x in singles]
+                    good &= r["ens_log_lines"] > 0 and r["ens_entries_ok_share"] is not None and r["ens_entries_ok_share"] >= 0.999
                 if "rc" in fx:
                     tab = _model_table(era, fid, seed)
                     r["rc_table"] = tab is not None
@@ -196,7 +206,9 @@ def check(pr_path: Path = PR) -> int:
                 run_ok &= sum(v.get("bg_vetoed", 0) for v in res.values()) > 0
             if "cg" in fx:
                 run_ok &= sum(v.get("cg_vetoed", 0) for v in res.values()) > 0
-            if "rc" in fx and seed != 1:  # seed 2 has no committed tables: its own must exist (rates_s2 writes them)
+            if "ens" in fx:  # the average is neither seed: its trades differ from both on some fold
+                run_ok &= any(v.get("n_trades") not in v.get("ens_n_trades_singles", []) for v in res.values())
+            if "rc" in fx and seed != 1:  # seed 2 / e12 have no committed tables: their own must exist (rates_s2 / rates_e12 write them)
                 run_ok &= all(v.get("rc_table") for v in res.values())
             if "hv" in fx:
                 run_ok &= sum(v.get("hv_flagged", 0) for v in res.values()) > 0

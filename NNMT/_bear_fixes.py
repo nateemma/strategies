@@ -21,6 +21,9 @@ grace-window stop.
   BtcCrashGateMixin (fixes2) utils/BtcRegimeGate.py's "crash" mode at its defaults: no entry while BTC/USDT's
                    close < EMA(close, 50) AND log(close / close 96 bars ago) < -0.05, from the same history store.
                    Unavailable history -> no veto.
+  SeedEnsembleMixin (fixes_e12) every head's probabilities averaged over the models of ENS_SEEDS (the class's own
+                   seed plus the others, each found by the same model key at that seed; missing -> ModelMissing),
+                   then NNMT2's own threshold on the averaged p(trade). Post-model.
 """
 
 import json
@@ -86,12 +89,13 @@ class RateCapMixin:
     RC_WINDOW = 2880  # 30 days of 15m bars
     RC_MIN_PERIODS = 672  # 7 days
     RC_RATE_SCALE = 1.0
-    MODEL_KEY_IGNORED = ("RC_WINDOW", "RC_MIN_PERIODS", "RC_RATE_SCALE")
+    RC_RATES_KEY = None  # fix_rates.json section; None -> "rates" (seed 1) / "rates_sN"
+    MODEL_KEY_IGNORED = ("RC_WINDOW", "RC_MIN_PERIODS", "RC_RATE_SCALE", "RC_RATES_KEY")
     MODEL_KEY_METHODS_IGNORED = ("process_predictions", "_rc_rate")
 
     def _rc_rate(self) -> float:
         seed = int(getattr(self, "MODEL_SEED", 1) or 1)
-        rates = json.loads(RATES.read_text()).get("rates" if seed == 1 else f"rates_s{seed}", {})
+        rates = json.loads(RATES.read_text()).get(self.RC_RATES_KEY or ("rates" if seed == 1 else f"rates_s{seed}"), {})
         key = getattr(self, "MODEL_TRAIN_TIMERANGE", None)
         if key not in rates:
             raise KeyError(f"{type(self).__name__}: no fix-1 rate for MODEL_TRAIN_TIMERANGE {key!r} seed {seed} in {RATES}")
@@ -176,6 +180,55 @@ class BtcCrashGateMixin(_StoreMixin):
         dataframe.loc[veto, "predict_buy"] = 0
         print(f"    crash gate {self.curr_pair}: vetoed {int(veto.sum())} of {before} buy bars")
         return dataframe
+
+
+class _MeanClassifier:
+    """predict() = the members' per-head probabilities averaged."""
+
+    def __init__(self, members):
+        self.members = members
+
+    def predict(self, data):
+        preds = [m.predict(data) for m in self.members]
+        return {h: np.mean([np.asarray(p[h]) for p in preds], axis=0) for h in preds[0]}
+
+
+class SeedEnsembleMixin:
+    ENS_SEEDS = (1, 2)
+    MODEL_KEY_IGNORED = ("ENS_SEEDS",)
+    MODEL_KEY_METHODS_IGNORED = ("get_predictions", "_ens_members")
+
+    def _ens_members(self, classifier) -> list:
+        members = self.__dict__.get("_ens_clfs")
+        if members is not None:
+            return members
+        from Framework import ModelKey as MK
+
+        own = int(getattr(self, "MODEL_SEED", 1) or 1)
+        if own not in self.ENS_SEEDS:
+            raise ValueError(f"{type(self).__name__}: MODEL_SEED {own} not in ENS_SEEDS {self.ENS_SEEDS}")
+        members, paths = [classifier], [classifier.model_path]
+        for s in self.ENS_SEEDS:
+            if s == own:
+                continue
+            k = type(f"{type(self).__name__}_ens{s}", (type(self),), {"MODEL_SEED": s, "__module__": type(self).__module__})
+            loc = MK.locate_for(k, self.config, k.__name__, storage=self.get_storage_location())
+            if loc.kind in ("absent", "mainline-absent"):
+                raise MK.ModelMissing(f"{type(self).__name__}: no seed-{s} weights ({loc.prefix}__{loc.hash})")
+            MK.check_manifest(loc)
+            clf = self.get_classifier(self.classifier_type, self.curr_pair, self.seq_len, classifier.num_features)
+            clf.set_model_path(loc.path)
+            clf.set_batch_size(self.batch_size)
+            members.append(clf)
+            paths.append(clf.model_path)
+        print(f"    seed ensemble {type(self).__name__}: seeds {self.ENS_SEEDS} -> {paths}")
+        self.__dict__["_ens_clfs"] = members
+        return members
+
+    def get_predictions(self, dataframe, classifier):
+        if classifier is None:
+            return super().get_predictions(dataframe, classifier)
+        return super().get_predictions(dataframe, _MeanClassifier(self._ens_members(classifier)))
 
 
 class HighVolStopMixin(_StoreMixin):
