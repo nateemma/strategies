@@ -10,7 +10,10 @@ fix 1's rule on its own validation tail:
   -> fix_rates.json "rates_e12". Instrument per fold: each seed's own tail rate reproduces its committed rate
      ("rates" / "rates_s2"), and each seed's test rows reproduce its committed test table (max |diff| ~ 0).
 
-    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.bear2022.rates_e12
+    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.bear2022.rates_e12 [--one]
+
+  --one: score one missing fold (or y22) and exit 3 while more remain -- one process per fold, so memory cannot
+  build up across folds (the all-in-one run was killed for memory on f14).
 """
 from __future__ import annotations
 
@@ -105,7 +108,7 @@ def y22(committed: dict) -> dict:
             "threshold": th, "tail_rows": int(len(tail)), "seed_rates_reproduced": own}
 
 
-def main() -> int:
+def main(one: bool = False) -> int:
     allr = json.loads(RATES.read_text())
     rec = allr.get("rates_e12", {})
     for f in json.loads((FOLDS / "plan_mt2b.json").read_text())["folds"]:
@@ -117,11 +120,15 @@ def main() -> int:
         rec[tr] = r
         print(json.dumps(r), flush=True)
         _save(rec)
+        if one:
+            return 3
     tr = "{}-{}".format(*(x.replace("-", "") for x in Y22))
     if tr not in rec:
         rec[tr] = y22({k: allr[k][tr]["rate"] for k in ("rates", "rates_s2")})
         print(json.dumps(rec[tr]), flush=True)
         _save(rec)
+        if one:
+            return 3
     bad = [r["fold"] for r in rec.values()
            if any(abs(v["rate"] - v["committed"]) > 1e-4 for v in r["seed_rates_reproduced"].values())
            or any(d > 1e-4 for d in r.get("seed_test_max_diff_vs_committed", {}).values())]
@@ -130,4 +137,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(one=sys.argv[1:] == ["--one"]))
