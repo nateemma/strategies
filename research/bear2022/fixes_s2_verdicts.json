@@ -1,0 +1,325 @@
+{
+ "label": "bear2022 rate cap, seed 2 (user 2026-11-05)",
+ "steps": [
+  {
+   "step": 1,
+   "arm": "mt2brc_s2",
+   "control": "mt2b_s2",
+   "decision": "FAIL",
+   "judge_one": {
+    "arm": "mt2brc_s2",
+    "control": "mt2b_s2",
+    "verdict": "FAIL",
+    "failed": [
+     "early gain"
+    ],
+    "arm_trades": 2777,
+    "ctl_trades": 3270,
+    "arm_pp": 48.497,
+    "ctl_pp": 55.909,
+    "early_gain_pp": -8.652999999999999,
+    "late_gain_pp": 1.2409999999999997,
+    "folds_changed": 14,
+    "paired": {
+     "verdict": "UNCHANGED",
+     "delta_pp": -7.411759339971434,
+     "ci_pp_yr": [
+      -6.904552755515268,
+      2.9477091771025834
+     ],
+     "p": 0.4285
+    },
+    "risk": {
+     "days": 1342,
+     "arm": {
+      "sharpe": 1.3623505363553443,
+      "maxdd": 10.458917331632584,
+      "daily_sd": 0.5067805325158997
+     },
+     "ctl": {
+      "sharpe": 1.5128774500766926,
+      "maxdd": 11.581635075980593,
+      "daily_sd": 0.5261043482009816
+     },
+     "sharpe_delta": -0.1505269137213483,
+     "sharpe_ci": [
+      -0.5077985739584981,
+      0.2516982495118775
+     ],
+     "sharpe_p": 0.456,
+     "verdict_sharpe": "UNCHANGED",
+     "maxdd_delta": -1.1227177443480088,
+     "maxdd_ci": [
+      -3.6374115731729906,
+      3.756137616202927
+     ],
+     "maxdd_p": 0.918,
+     "verdict_maxdd": "UNCHANGED"
+    },
+    "halves": {
+     "early": {
+      "verdict": "UNCHANGED",
+      "p": 0.1305,
+      "risk": [
+       "UNCHANGED",
+       "UNCHANGED"
+      ]
+     },
+     "late": {
+      "verdict": "UNCHANGED",
+      "p": 0.8641,
+      "risk": [
+       "UNCHANGED",
+       "UNCHANGED"
+      ]
+     }
+    },
+    "exits_arm": {
+     "metric_overbought": 11,
+     "roi": 321,
+     "take_profit": 1121,
+     "trailing_stop_loss": 603,
+     "unclog_12h": 570,
+     "unclog_1d": 79,
+     "stop_loss": 65,
+     "force_exit": 7
+    },
+    "exits_ctl": {
+     "metric_overbought": 14,
+     "roi": 402,
+     "take_profit": 1324,
+     "trailing_stop_loss": 693,
+     "unclog_12h": 672,
+     "unclog_1d": 83,
+     "stop_loss": 71,
+     "force_exit": 11
+    }
+   },
+   "replication": {
+    "wf_neutral": false,
+    "y2022_better": true,
+    "y2022_arm": -39.25,
+    "y2022_ctl": -45.53
+   }
+  }
+ ],
+ "descriptive_comparisons": [],
+ "descriptive": {
+  "down_folds": [
+   "f01",
+   "f02",
+   "f05",
+   "f08",
+   "f12",
+   "f13"
+  ],
+  "mt2b": {
+   "walk_forward": {
+    "pp": 52.31,
+    "pct_per_yr": {
+     "all": 14.21,
+     "early": 19.41,
+     "late": 8.21
+    },
+    "down_folds_pp": 3.56,
+    "worst_fold_pp": -5.07,
+    "max_dd_worst": 12.77,
+    "trades": 3293,
+    "exits": {
+     "take_profit": 0.4,
+     "trailing_stop_loss": 0.22,
+     "unclog_12h": 0.2,
+     "roi": 0.125,
+     "stop_loss": 0.024,
+     "unclog_1d": 0.022,
+     "metric_overbought": 0.005,
+     "force_exit": 0.003
+    },
+    "per_fold": {
+     "f00": 7.985,
+     "f01": 3.635,
+     "f02": 3.258,
+     "f03": 3.538,
+     "f04": 9.149,
+     "f05": -5.074,
+     "f06": 2.78,
+     "f07": 12.988,
+     "f08": 2.347,
+     "f09": 0.957,
+     "f10": 2.422,
+     "f11": 6.639,
+     "f12": 1.233,
+     "f13": -1.836,
+     "f14": 2.294
+    }
+   },
+   "y2022": {
+    "year_2022_pct": -52.45,
+    "quarters": {
+     "f00": -6.69,
+     "f01": -29.61,
+     "f02": -3.04,
+     "f03": -13.12
+    },
+    "max_dd_worst": 40.06,
+    "trades": 1767
+   }
+  },
+  "mt2brc": {
+   "walk_forward": {
+    "pp": 51.83,
+    "pct_per_yr": {
+     "all": 14.08,
+     "early": 18.87,
+     "late": 8.55
+    },
+    "down_folds_pp": 4.63,
+    "worst_fold_pp": -5.24,
+    "max_dd_worst": 11.74,
+    "trades": 2801,
+    "exits": {
+     "take_profit": 0.391,
+     "trailing_stop_loss": 0.217,
+     "unclog_12h": 0.208,
+     "roi": 0.13,
+     "stop_loss": 0.024,
+     "unclog_1d": 0.022,
+     "metric_overbought": 0.004,
+     "force_exit": 0.003
+    },
+    "per_fold": {
+     "f00": 10.152,
+     "f01": 3.569,
+     "f02": 4.453,
+     "f03": 4.629,
+     "f04": 6.685,
+     "f05": -5.237,
+     "f06": 2.575,
+     "f07": 10.374,
+     "f08": 1.932,
+     "f09": 0.846,
+     "f10": 2.312,
+     "f11": 7.505,
+     "f12": 0.005,
+     "f13": -0.092,
+     "f14": 2.123
+    }
+   },
+   "y2022": {
+    "year_2022_pct": -28.33,
+    "quarters": {
+     "f00": 3.58,
+     "f01": -18.82,
+     "f02": -2.75,
+     "f03": -10.33
+    },
+    "max_dd_worst": 29.26,
+    "trades": 1151
+   }
+  },
+  "mt2b_s2": {
+   "walk_forward": {
+    "pp": 55.91,
+    "pct_per_yr": {
+     "all": 15.18,
+     "early": 21.0,
+     "late": 8.49
+    },
+    "down_folds_pp": -0.54,
+    "worst_fold_pp": -3.56,
+    "max_dd_worst": 9.53,
+    "trades": 3270,
+    "exits": {
+     "take_profit": 0.405,
+     "trailing_stop_loss": 0.212,
+     "unclog_12h": 0.206,
+     "roi": 0.123,
+     "unclog_1d": 0.025,
+     "stop_loss": 0.022,
+     "metric_overbought": 0.004,
+     "force_exit": 0.003
+    },
+    "per_fold": {
+     "f00": 8.115,
+     "f01": -1.021,
+     "f02": 2.717,
+     "f03": 10.198,
+     "f04": 14.363,
+     "f05": -3.56,
+     "f06": 0.048,
+     "f07": 10.528,
+     "f08": -3.375,
+     "f09": 3.041,
+     "f10": 1.995,
+     "f11": 4.711,
+     "f12": 3.663,
+     "f13": 1.036,
+     "f14": 3.45
+    }
+   },
+   "y2022": {
+    "year_2022_pct": -45.53,
+    "quarters": {
+     "f00": -2.82,
+     "f01": -23.83,
+     "f02": -5.09,
+     "f03": -13.78
+    },
+    "max_dd_worst": 36.05,
+    "trades": 1644
+   }
+  },
+  "mt2brc_s2": {
+   "walk_forward": {
+    "pp": 48.5,
+    "pct_per_yr": {
+     "all": 13.17,
+     "early": 16.61,
+     "late": 9.21
+    },
+    "down_folds_pp": 0.09,
+    "worst_fold_pp": -4.98,
+    "max_dd_worst": 10.27,
+    "trades": 2777,
+    "exits": {
+     "take_profit": 0.404,
+     "trailing_stop_loss": 0.217,
+     "unclog_12h": 0.205,
+     "roi": 0.116,
+     "unclog_1d": 0.028,
+     "stop_loss": 0.023,
+     "metric_overbought": 0.004,
+     "force_exit": 0.003
+    },
+    "per_fold": {
+     "f00": 9.298,
+     "f01": -1.138,
+     "f02": 3.24,
+     "f03": 9.207,
+     "f04": 11.784,
+     "f05": -4.976,
+     "f06": -1.145,
+     "f07": 6.465,
+     "f08": -0.052,
+     "f09": 2.924,
+     "f10": 1.954,
+     "f11": 4.473,
+     "f12": 3.168,
+     "f13": -0.155,
+     "f14": 3.45
+    }
+   },
+   "y2022": {
+    "year_2022_pct": -39.25,
+    "quarters": {
+     "f00": 6.18,
+     "f01": -26.9,
+     "f02": -5.21,
+     "f03": -13.33
+    },
+    "max_dd_worst": 34.38,
+    "trades": 1126
+   }
+  }
+ }
+}

@@ -279,6 +279,17 @@ and tested on the four 2022 quarters. The models have seen the future, so this i
 
   The rate cap costs nothing in the walk-forward (paired p 0.96) and nearly halves the 2022 loss; the bear gate
   removes it but halves the walk-forward return (WORSENED); the tighter high-vol stop loses everywhere.
+- **Round 2 + seed 2** (`research/bear2022/fixes2_*.json`, `fixes_s2_*.json`, pre-registered). All FAIL.
+
+  | arm | %/yr (early / late) | down-market folds pp | 2022 | 2022 max DD | verdict |
+  |---|---:|---:|---:|---:|---|
+  | rc + BTC crash gate (BtcRegimeGate crash mode) | 6.7 (12.6 / −0.2) | −11.3 | −33.8 | 40.2 | FAIL vs rc, WORSENED p 0.006 |
+  | rc at half rate | 12.8 (17.7 / 7.1) | +8.5 | −33.9 | 26.3 | FAIL vs mt2b, −3.5 / −1.9, p 0.70 |
+  | `mt2b` seed 2 | 15.2 (21.0 / 8.5) | −0.5 | −45.5 | 36.1 | control |
+  | rc seed 2 | 13.2 (16.6 / 9.2) | +0.1 | −39.3 | 34.4 | FAIL vs mt2b s2, −8.7 / +1.2, p 0.43 |
+
+  On seed 2 the rate cap's 2022 gain shrinks (−45.5 → −39.3, vs −52.5 → −28.3 on seed 1) and its early
+  half costs 8.7 pp (n.s.): seed 1's "neutral walk-forward" does not replicate.
 - **A/B: training with vs without 2022** (`research/bear2022/ab_*.json`, pre-registered, `mt2bn22` = mt2b with
   2021-12-30..2022-12-31 dropped from every fold's training rows). **NO CLEAR EFFECT**: without 2022 makes 64.59 pp
   (17.5%/yr; early 25.9, late 7.9) vs 52.31 (14.2%/yr; 19.4 / 8.2). The early gain (+12.8 pp) is mostly one fold
