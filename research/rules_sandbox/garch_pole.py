@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -218,6 +219,58 @@ def test() -> int:
 
 
 CUTS = HERE / "garch_pole_cuts.json"
+ROLLING_REFS = HERE / "rolling_refs.json"
+
+
+@lru_cache(maxsize=16)
+def rolling_series(pair: str) -> pd.DataFrame:
+    """Every bar of the pair: rolling vol (root mean squared return of the last 96 bars with volume, as of the last bar
+    with volume at or before it) and the bars' atr_pct_roll."""
+    from research.rules_sandbox import cache as C
+
+    b, vol, dates = C.load_bars(pair)
+    keep, r = G.returns(b.close, vol, dates)
+    c = np.r_[0.0, np.cumsum(r * r)]
+    v = np.full(len(r), np.nan)
+    v[H - 1:] = np.sqrt((c[H:] - c[:len(r) - H + 1]) / H)
+    at = np.searchsorted(keep, np.arange(len(dates)), side="right") - 1  # the last bar with volume at or before each bar
+    out = np.where(at >= 0, v[np.maximum(at, 0)], np.nan)
+    return pd.DataFrame({"date": pd.to_datetime(dates, utc=True), "rolling_vol": out, "atr": b.atr})
+
+
+def rolling_vol(t: pd.DataFrame) -> np.ndarray:
+    s = pd.concat([rolling_series(p).assign(pair=p) for p in t["pair"].unique()], ignore_index=True)
+    return t[["pair", "date"]].merge(s[["pair", "date", "rolling_vol"]], on=["pair", "date"], how="left")["rolling_vol"].to_numpy(float)
+
+
+def rolling_refs(book_name: str = "cs_aro") -> int:
+    """Per cutoff: the sizer's median and mean on the book's validation-tail entries, and each pair's atr / rolling level
+    over bars before the cutoff (the exit's scale)."""
+    from research.rules_sandbox import books as B
+    from research.rules_sandbox import cache as C
+
+    book, out = B.load(book_name), {}
+    for fold, cfg in book["folds"].items():
+        cutoff = cfg["train_timerange"].split("-")[1]
+        day = pd.Timestamp(f"{cutoff[:4]}-{cutoff[4:6]}-{cutoff[6:]}", tz="UTC")
+        t = C.load_table("ARO", fold, 1, "tail").sort_values(["pair", "date"]).reset_index(drop=True)
+        v = rolling_vol(t.loc[B.base_mask(book, fold, t), ["pair", "date"]])
+        v = v[np.isfinite(v) & (v > 0)]
+        mid = float(np.median(v))
+        scale = {}
+        for p in C.whitelist():
+            s = rolling_series(p)
+            s = s[(s["date"] < day) & np.isfinite(s["rolling_vol"]) & (s["rolling_vol"] > 0)]
+            if len(s):
+                scale[p] = float(s["atr"].mean() / s["rolling_vol"].mean())
+        out[cutoff] = {"fold": fold, "entry_rows": int(len(v)), "median": mid, "norm": float(np.mean(np.clip(v / mid, *G.SIZER_CLIP))), "scale": scale}
+        print(fold, {k: out[cutoff][k] for k in ("entry_rows", "median", "norm")}, flush=True)
+    ROLLING_REFS.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    return 0
+
+
+def rolling_ref(cutoff: str) -> dict:
+    return json.loads(ROLLING_REFS.read_text())[cutoff]
 
 
 def load_price(pair: str) -> pd.DataFrame:
@@ -250,7 +303,7 @@ def cut(cutoff: str, level: str) -> float:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fit", "test", "cuts"])
+    ap.add_argument("cmd", choices=["fit", "test", "cuts", "rolling-refs"])
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
-    raise SystemExit({"fit": lambda: fit(a.workers), "test": test, "cuts": cuts}[a.cmd]())
+    raise SystemExit({"fit": lambda: fit(a.workers), "test": test, "cuts": cuts, "rolling-refs": rolling_refs}[a.cmd]())

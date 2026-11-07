@@ -72,6 +72,18 @@
   "amendment_price_pole": "2026-11-07, still before anything was computed, after the user shared their research: its pole is that of an AR model of the PRICE (|z| < 1 mean-reverting, = 1 random walk, > 1 explosive: bubbles, crashes, liquidation cascades), not the variance recursion's. The price pole is now the PRIMARY estimator; the variance pole above stays as the second. Price pole: on every bar with volume, AR(1) with intercept on log close over the bars with volume in (t - 30 days, t], by OLS: phi and the Dickey-Fuller statistic (phi - 1) / se. The statistic is what is ranked and bucketed, because raw phi on 15m prices sits near 1 and its spread is mostly window noise. It reads closes up to t's only. Tests A and B and pass_to_rules apply to it unchanged, with the statistic in place of the pole. Its test A buckets: < -2.86 (stationary at 5%), -2.86 to -1, -1 to 0, >= 0 (phi at or above 1: the explosive side); and crash rate = the next 96 bars' log return <= -2 x the root of the last 96 bars' summed squared returns, by bucket.",
   "after_tests": "2026-11-07, after tests A and B were seen (garch_pole.json), before any screen: the price statistic passes test A (partial +0.093 early, +0.116 late; 13 of 15 folds > 0) and fails B; the variance pole fails both. rule_if_passed did not fix a direction, and A (higher df, more vol to come) and B (higher df, slightly better trades) do not give one, so BOTH tails are screened as vetoes: price_pole_gate tail high (df above the 80% cut) and tail low (below the 20% cut), cuts from cs_aro's entry rows in each fold's validation tail (garch_pole_cuts.json), cs_aro seeds 1 and 2. Two rules."
  },
+ "round_5": {
+  "registered": "2026-11-07, at the user's request, after round 4's test B showed high volatility at entry goes with better cs_aro trades (rolling Spearman +0.35 / +0.29). NOT blind: the direction comes from this book's own test windows.",
+  "measure": "rolling vol = root of the mean squared log return over the last 96 bars with volume, as of the row's bar (garch_pole.rolling_vol); a row without volume takes the last bar with volume before it.",
+  "sizer": "rolling_sizer: stake x clip(rolling vol / median, 0.5, 1.5) / its mean, median and mean on cs_aro's entries in each fold's validation tail (rolling_refs.json), so expected capital is unchanged. On top of cs_aro's weights. The opposite direction to round 3's vol_sizer.",
+  "exit": "rolling_exit: the exits read rolling vol at atr_pct_roll's training level (per pair and cutoff: x mean atr / mean rolling vol over bars before the cutoff) in place of atr_pct_roll; with k = 2.897 (028's value) also the ATR take-profit. Bars: control (stop only) and atr_take_profit k 2.897 (screen log id 24), descriptively.",
+  "book": "cs_aro, seeds 1 and 2, screen_rule.json unchanged",
+  "screens": [
+   {"rule": "rolling_sizer", "params": {}},
+   {"rule": "rolling_exit", "params": {}},
+   {"rule": "rolling_exit", "params": {"k": 2.897}}
+  ]
+ },
  "selection": "Ten rules screened here, on top of the log's earlier count; each one states --rules-tried. No cut, tail or feature is added after results are seen without a new line here saying so.",
  "distant_era": "GARCH and the agree cap have no 2022 run here: a PASS stays PROVISIONAL until one exists (constitution gate 2)."
 }

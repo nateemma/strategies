@@ -252,6 +252,31 @@ def _garch_exit(ctx: Context, k: float | None = None) -> Effect:
     return Effect(ctx.mask, ctx.weights, ctx.score, {} if k is None else {"take_profit_atr_mult": float(k)}, np.where(np.isfinite(g), g, a))
 
 
+def _rolling_sizer(ctx: Context) -> Effect:
+    """Stake WITH rolling vol (garch_pole.rolling_vol): vol / median, clipped, divided by its mean on the book's
+    validation-tail entries, so expected capital is unchanged. No measure = 1."""
+    from research.rules_sandbox import garch as G
+    from research.rules_sandbox import garch_pole as GP
+
+    ref = GP.rolling_ref(ctx.fold_cfg["train_timerange"].split("-")[1])
+    v = GP.rolling_vol(ctx.table)
+    ok = np.isfinite(v) & (v > 0)
+    w = np.ones(len(v))
+    w[ok] = np.clip(v[ok] / ref["median"], *G.SIZER_CLIP) / ref["norm"]
+    return Effect(ctx.mask, ctx.weights * w, ctx.score)
+
+
+def _rolling_exit(ctx: Context, k: float | None = None) -> Effect:
+    """The exits read rolling vol at atr_pct_roll's training level (per pair) instead of atr_pct_roll; with k, also the ATR
+    take-profit at k x that value. No measure = the table's own value."""
+    from research.rules_sandbox import garch_pole as GP
+
+    scale = GP.rolling_ref(ctx.fold_cfg["train_timerange"].split("-")[1])["scale"]
+    a = ctx.table["atr_pct_roll"].to_numpy(float)
+    r = GP.rolling_vol(ctx.table) * ctx.table["pair"].map(scale).to_numpy(float)
+    return Effect(ctx.mask, ctx.weights, ctx.score, {} if k is None else {"take_profit_atr_mult": float(k)}, np.where(np.isfinite(r), r, a))
+
+
 def _atr_take_profit(ctx: Context, k: float) -> Effect:
     return Effect(ctx.mask, ctx.weights, ctx.score, {"take_profit_atr_mult": float(k)})
 
@@ -272,6 +297,8 @@ _LIBRARY = {
     "price_pole_gate": ("gate", (), _price_pole_gate),
     "vol_sizer": ("sizer", (), _vol_sizer),
     "garch_exit": ("exit", (), _garch_exit),
+    "rolling_sizer": ("sizer", (), _rolling_sizer),
+    "rolling_exit": ("exit", (), _rolling_exit),
     "seed_average": ("cap", ("entry_score", "others", "volume"), _seed_average),
     "width_sizer": ("sizer", ("entry_score",), _width_sizer),
     "atr_take_profit": ("exit", (), _atr_take_profit),

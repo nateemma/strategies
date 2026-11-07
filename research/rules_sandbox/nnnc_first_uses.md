@@ -118,3 +118,17 @@ The variance pole did not pass either test, so no rule was built for it. `--rule
 - The price pole carries volatility information that the reversion ratio does not, in both halves, but it is small (about +0.1).
 - As a veto on this book it costs gain on both sides, like every other veto so far.
 - High-volatility entries are this book's best trades on every measure. That is why the vetoes and the inverse-volatility sizer lose.
+
+## Round 5: stake and exits with the rolling measure
+
+Registered before the screens (`nnnc_first_uses.json` round_5). It is not blind: its direction comes from round 4's test B on these same test windows. `rolling vol` is the root mean squared return of the last 96 bars with volume; its references are in `rolling_refs.json`. Book: cs_aro.
+
+| Rule | Seed 1 | Seed 2 | Outcome |
+|---|---|---|---|
+| `rolling_sizer` (more stake at higher vol, clip 0.5-1.5, mean 1 on tail entries) | -0.18 / **+6.62**, IMPROVED | -0.48 / **+6.01**, IMPROVED | FAIL (early gain only) |
+| `rolling_exit` stop only | +0.11 / +0.10 | +0.11 / +0.10 | PASS, but inert: 4 of 931 trades change, all stops |
+| `rolling_exit` k 2.897 | -4.28 / +1.95 | -3.77 / +1.49 | FAIL; ATR take-profit bar: -4.43 / +2.46, -4.25 / +1.90 |
+
+- **Sizer:** stake with volatility misses the early half by a fraction of a point on both seeds, while the late half gains about 6 pp. It is a near-miss, with no change after the result. The opposite sizer (round 3) lost both halves.
+- **Exits:** the stop rarely binds (clamped 4-6%, after a 24 h grace), so swapping the measure there does almost nothing. In the take-profit, the rolling measure does about as well as ATR, not better.
+- `--rules-tried` = 28. A screen PASS is provisional; the stop-only arm's effect is too small to be worth a freqtrade run.
