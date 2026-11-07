@@ -26,8 +26,13 @@ def _hash(tag: str, fold: str) -> str | None:
 
 def run_fold(plan: dict, f: dict, tag: str) -> int:
     start, end = f["test_timerange"].split("-")
-    cmd = " ".join([*EVAL, "--strategy", f["strategy_class"], "--timerange", f"{start}-{end}", "--label", f["fold_id"].upper(),
-                    "--tag", tag, "--config", plan["config"]])
+    args = [*EVAL, "--strategy", f["strategy_class"], "--timerange", f"{start}-{end}", "--label", f["fold_id"].upper(),
+            "--tag", tag, "--config", plan["config"]]
+    # fold classes get reused, so the fold's .json can hold a later plan's threshold; pass this plan's own
+    thr = plan.get("thresholds")
+    if isinstance(thr, dict) and thr.get(f["fold_id"]) is not None:
+        args += ["--threshold", str(thr[f["fold_id"]])]
+    cmd = " ".join(args)
     return subprocess.run(["zsh", "-ic", f"cd {ROOT} && {cmd} > /dev/null 2>&1"], check=False).returncode
 
 

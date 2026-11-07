@@ -105,7 +105,7 @@
 **Independent Test**: Byte-identical regression on existing arms.
 
 - [X] T042 [P] [US4] Write `research/rules_sandbox/tests/test_entry_score.py`: default None; model key unchanged by declaring it; score rule refused when undeclared; one rule definition reads each model's own column (acceptance 2 and 3, FR-006)
-- [ ] T043 [US4] Re-run cs_aro and mt2b for 15 folds with `evaluation/run_folds.py` under `sc042_bytecheck_*` tags, one at a time and in the background, and compare `trades_hash` with the records; write `research/rules_sandbox/bytecheck.json` (FR-007, SC-002)
+- [X] T043 [US4] Re-run cs_aro and mt2b for 15 folds with `evaluation/run_folds.py` under `sc042_bytecheck_*` tags, one at a time and in the background, and compare `trades_hash` with the records; write `research/rules_sandbox/bytecheck.json` (FR-007, SC-002)
 
 **Checkpoint**: 15 of 15 on both arms.
 
@@ -128,9 +128,9 @@
 ## Phase 8: Polish
 
 - [X] T047 [P] Run every scenario in `specs/042-rules-sandbox/quickstart.md` and correct the document where it differs from reality
-- [ ] T048 [P] Run the clean-checkout test by cloning into a scratch directory with no tables or weights (FR-028, SC-009)
+- [X] T048 [P] Run the clean-checkout test by cloning into a scratch directory with no tables or weights (FR-028, SC-009)
 - [X] T049 Update `research/rules_sandbox/BRIEF.md` with a pointer to the spec, noting that its acceptance sketch and example tolerances are superseded, and write `research/rules_sandbox/README.md` with results and how to use the sandbox
-- [ ] T050 Update project memory with the feature's status and findings: a new `project_042_rules_sandbox.md`, a status pointer in `MEMORY.md`, and the brief memory's status
+- [X] T050 Update project memory with the feature's status and findings: a new `project_042_rules_sandbox.md`, a status pointer in `MEMORY.md`, and the brief memory's status
 
 ---
 
