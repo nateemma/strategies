@@ -24,6 +24,11 @@ grace-window stop.
   SeedEnsembleMixin (fixes_e12) every head's probabilities averaged over the models of ENS_SEEDS (the class's own
                    seed plus the others, each found by the same model key at that seed; missing -> ModelMissing),
                    then NNMT2's own threshold on the averaged p(trade). Post-model.
+  RankCapMixin     (fixes_xr, option 3) entry also needs fewer than XR_K other pairs with a higher p(trade) on the
+                   same bar (cross-sectional rank among the whitelist's scored pairs; ties keep). Every pair is scored
+                   in advise_indicators -- freqtrade's backtest runs it for all pairs (advise_all_indicators) before
+                   any entry -- and the rank is taken at entry. BACKTEST-ONLY as written: live, the other pairs'
+                   scores would be a candle old. Only tightens.
 """
 
 import json
@@ -229,6 +234,39 @@ class SeedEnsembleMixin:
         if classifier is None:
             return super().get_predictions(dataframe, classifier)
         return super().get_predictions(dataframe, _MeanClassifier(self._ens_members(classifier)))
+
+
+class RankCapMixin:
+    XR_K = 2
+    MODEL_KEY_IGNORED = ("XR_K",)
+    MODEL_KEY_METHODS_IGNORED = ("advise_indicators", "process_predictions", "_xr_p")
+
+    def _xr_p(self, n: int) -> np.ndarray:
+        p = np.asarray(self._head_probs["trading"])[:, 1]
+        return np.r_[np.full(n - len(p), np.nan), p] if len(p) < n else p[-n:]
+
+    def advise_indicators(self, dataframe, metadata):  # freqtrade's wrapper of populate_indicators (not key-hashed)
+        dataframe = super().advise_indicators(dataframe, metadata)
+        self.get_predictions(dataframe, self.classifier)
+        self.__dict__.setdefault("_xr_scores", {})[metadata["pair"]] = pd.Series(
+            self._xr_p(len(dataframe)), index=pd.DatetimeIndex(dataframe["date"]))
+        return dataframe
+
+    def process_predictions(self, dataframe, predictions):
+        dataframe = super().process_predictions(dataframe, predictions)
+        scores = self.__dict__.get("_xr_scores", {})
+        dates = pd.DatetimeIndex(dataframe["date"])
+        p = self._xr_p(len(dataframe))
+        own = scores.get(self.curr_pair)
+        same = own is not None and np.allclose(own.reindex(dates).to_numpy(float), p, equal_nan=True)
+        others = [s.reindex(dates).to_numpy(float) for k, s in scores.items() if k != self.curr_pair]
+        higher = (np.column_stack(others) > p[:, None]).sum(axis=1) if others else np.zeros(len(p), dtype=int)
+        buy = dataframe["predict_buy"].to_numpy() > 0
+        veto = buy & (higher >= self.XR_K)
+        dataframe.loc[veto, "predict_buy"] = 0
+        print(f"    rank cap {self.curr_pair}: vetoed {int(veto.sum())} of {int(buy.sum())} buy bars "
+              f"(K {self.XR_K}, {len(scores)} pairs scored, own scores reproduced {same})")
+        return dataframe
 
 
 class HighVolStopMixin(_StoreMixin):

@@ -1,0 +1,147 @@
+{
+ "label": "bear2022 option 3: cross-sectional rank cap on three seeds (user 2026-11-07, 'do 3')",
+ "registered": "2026-11-07, after the null-arm smoke (instrument only) and before any K = 2 / K = 1 run",
+ "motivation": "the rate cap (each pair's own past p(trade)) helps 2022 and the late half on all three seeds but costs the early half (-1.1 / -8.7 / -0.3 pp). The seeds' scores are nearly the same (p correlation 0.995) and rank pairs alike, while only about half their firing bars coincide; in 2022 about 3.0 pairs fire on a firing bar vs 1.8 walk-forward. A cap on each bar's rank among the pairs should bind harder in 2022 and travel between seeds better.",
+ "what": "xrK: an entry also needs fewer than K OTHER pairs with a higher p(trade) on the same bar (ranked among the pairs scored on that bar; ties keep; NNMT2's 0.80 threshold and everything else unchanged). NNMT/_bear_fixes.py RankCapMixin: every pair is scored in advise_indicators (freqtrade's backtest runs it for all pairs before any entry), the rank is taken at entry. Post-model, the base's model key (tests). BACKTEST-ONLY as written (live, the other pairs' scores would be a candle old).",
+ "k_choice": "K = 2 primary, fixed from model scores only (no P&L read): walk-forward it keeps 74-75% of firing pair-bars on every seed, 2022 51-52% (K = 1: 55-57% / 33-34%); K = 2 is nearest the rate cap's walk-forward trade share (2801 / 3293 = 85%) while binding harder in 2022. K = 1 is a secondary, descriptive arm.",
+ "arms": {
+  "mt2bxr": "xr2",
+  "mt2bxr_s2": "xr2",
+  "mt2bxr_s3": "xr2",
+  "mt2bxr1": "xr1",
+  "mt2bxr1_s2": "xr1",
+  "mt2bxr1_s3": "xr1"
+ },
+ "controls": [
+  "mt2b",
+  "mt2b_s2",
+  "mt2b_s3",
+  "mt2brc",
+  "mt2brc_s2",
+  "mt2brc_s3"
+ ],
+ "plans": "plan_{mt2b,y22b}{xr,xr1}.json run with --seed 1/2/3 (classes MT2BXR_fNN[_sN], Y22BXR_f0N[_sN], ...; never train); judge plans plan_*xr*_s2/_s3.json",
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "comparisons": [
+  {
+   "step": 1,
+   "arm": "mt2bxr",
+   "control": "mt2b"
+  },
+  {
+   "step": 2,
+   "arm": "mt2bxr_s2",
+   "control": "mt2b_s2"
+  },
+  {
+   "step": 3,
+   "arm": "mt2bxr_s3",
+   "control": "mt2b_s3"
+  }
+ ],
+ "descriptive_comparisons": [
+  {
+   "arm": "mt2bxr1",
+   "control": "mt2b",
+   "why": "K = 1"
+  },
+  {
+   "arm": "mt2bxr1_s2",
+   "control": "mt2b_s2",
+   "why": "K = 1"
+  },
+  {
+   "arm": "mt2bxr1_s3",
+   "control": "mt2b_s3",
+   "why": "K = 1"
+  },
+  {
+   "arm": "mt2bxr",
+   "control": "mt2brc",
+   "why": "rank cap vs rate cap, same seed"
+  },
+  {
+   "arm": "mt2bxr_s2",
+   "control": "mt2brc_s2",
+   "why": "rank cap vs rate cap, same seed"
+  },
+  {
+   "arm": "mt2bxr_s3",
+   "control": "mt2brc_s3",
+   "why": "rank cap vs rate cap, same seed"
+  }
+ ],
+ "replication": {
+  "wf_neutral": "per step: paired verdict not WORSENED and both half gains >= -small_margin_pp",
+  "y2022_better": "per step: y22bxr{seed}'s 2022 total > y22b{seed}'s",
+  "status": "descriptive (2022 is descriptive); never changes the verdict"
+ },
+ "decision": "PASS (option 3, K = 2) only if all three hold: (a) on at least 2 of 3 seeds the step passes round 1's rule (judge_one PASS and both half gains >= small_margin_pp); (b) no seed's paired verdict is WORSENED; (c) the three-seed mean early gain and mean late gain are each >= small_margin_pp. Otherwise FAIL. K = 1 and the rc comparisons are descriptive. Adoption is the user's call.",
+ "instrument": {
+  "null": "done before registration: plan_mt2bxr99 (K = 99) f00 = mt2b f00 byte for byte (trades_hash 29951a84a36e44db, 211 trades); every pair scored before any entry (9 pairs with data), own scores reproduced at entry",
+  "xr": "per fold (fixes.py token xrK): rank-cap log lines name K, the pairs-scored count equals the number of log lines (all scored before any entry), own scores reproduced; >= 99.9% of entries have fewer than K other pairs with a higher p(trade) on their bar in the model tables (seed 1: signals/MT2B_fNN + tables/2022_fNN; seeds 2/3: tables/*_sN_*); some bar vetoed per run; records newer than this file's commit; no run trains"
+ },
+ "descriptive": [
+  "2022 per quarter and year (Y22B-based arms), max drawdown",
+  "walk-forward down-market folds (equal-weight buy-and-hold < 0)",
+  "%/yr overall / early / late",
+  "exit-reason mix",
+  "three-seed table: per seed early / late / 2022 gain vs uncapped, rank cap and rate cap side by side"
+ ],
+ "next": "after option 3: the bear2022 thread is complete -> rules sandbox (research/rules_sandbox/BRIEF.md)",
+ "parameters_fixed_before_results": true
+}

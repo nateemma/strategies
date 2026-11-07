@@ -16,6 +16,9 @@ high-vol grace stop (hv), and the stacks rc+bg, rc+bg+hv, on mt2b's walk-forward
   and model tables (research/bear2022/tables/*_s2_*, written by research.bear2022.rates_s2). A tag ending _e12 is the
   seed-1 + seed-2 average (fixes_e12_preregistration.json): rates "rates_e12", tables *_e12_* (rates_e12); its token
   ens checks the "seed ensemble" log line and that every entry's averaged p(trade) >= the 0.80 threshold.
+  Option 3 (fixes_xr_preregistration.json): token xrK = the cross-sectional rank cap at K (NNMT/_bear_fixes.py
+  RankCapMixin): every fold log's "rank cap" lines name K, every pair scored before any entry and its own scores
+  reproduced at entry; each entry has fewer than K other pairs with a higher p(trade) on its bar in the model tables.
 
     PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.bear2022.fixes check|judge [<prereg>.json]
 """
@@ -158,6 +161,22 @@ def check(pr_path: Path = PR) -> int:
                     singles = ["mt2b", "mt2b_s2"] if era == "wf" else ["y22b", "y22b_s2"]
                     r["ens_n_trades_singles"] = [_rec(x, fid)["n_trades"] for x in singles]
                     good &= r["ens_log_lines"] > 0 and r["ens_entries_ok_share"] is not None and r["ens_entries_ok_share"] >= 0.999
+                xr = next((int(x[2:]) for x in fx if re.fullmatch(r"xr\d+", x)), None)
+                if xr is not None:  # rank cap at K = xr: log lines, then each entry's rank re-checked on the tables
+                    m = re.findall(r"rank cap \S+: vetoed (\d+) of \d+ buy bars \(K (\d+), (\d+) pairs scored, "
+                                   r"own scores reproduced (\w+)\)", txt)
+                    r["xr_vetoed"] = sum(int(v) for v, _, _, _ in m)
+                    r["xr_log_lines"] = len(m)
+                    r["xr_log_ok"] = bool(m) and all(int(k) == xr and int(n) == len(m) and ok == "True" for _, k, n, ok in m)
+                    tab = _model_table(era, fid, seed)
+                    r["xr_table"] = tab is not None
+                    if tab is not None:
+                        w = tab.pivot_table(index="date", columns="pair", values="p_trading_trade")
+                        e = t[["pair", "date"]].merge(tab[["pair", "date", "p_trading_trade"]], on=["pair", "date"], how="left")
+                        higher = [int((w.loc[d].dropna() > p).sum()) if d in w.index and np.isfinite(p) else -1
+                                  for d, p in zip(e["date"], e["p_trading_trade"])]
+                        r["xr_entries_ok_share"] = float(np.mean([0 <= h < xr for h in higher])) if higher else None
+                    good &= r["xr_log_ok"] and r.get("xr_entries_ok_share") is not None and r["xr_entries_ok_share"] >= 0.999
                 if "rc" in fx:
                     tab = _model_table(era, fid, seed)
                     r["rc_table"] = tab is not None
@@ -208,6 +227,8 @@ def check(pr_path: Path = PR) -> int:
                 run_ok &= sum(v.get("cg_vetoed", 0) for v in res.values()) > 0
             if "ens" in fx:  # the average is neither seed: its trades differ from both on some fold
                 run_ok &= any(v.get("n_trades") not in v.get("ens_n_trades_singles", []) for v in res.values())
+            if any(re.fullmatch(r"xr\d+", x) for x in fx):
+                run_ok &= sum(v.get("xr_vetoed", 0) for v in res.values()) > 0 and all(v.get("xr_table") for v in res.values())
             if "rc" in fx and seed != 1:  # seed 2 / e12 have no committed tables: their own must exist (rates_s2 / rates_e12 write them)
                 run_ok &= all(v.get("rc_table") for v in res.values())
             if "hv" in fx:

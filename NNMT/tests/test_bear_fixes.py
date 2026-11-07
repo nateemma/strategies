@@ -100,7 +100,7 @@ def test_keys_unchanged():
 
     import importlib
 
-    for arm in ("RC", "BG", "HV", "RCBG", "RCBGHV", "RCH", "RCCG", "E12", "RC_E12"):
+    for arm in ("RC", "BG", "HV", "RCBG", "RCBGHV", "RCH", "RCCG", "E12", "RC_E12", "XR", "XR1"):
         for base, sfx, tr in ((B, "", "20210101-20230101"), (BY, "_Y22", "20230102-20260907")):
             name = f"NNMT2_LR_RI_TBA_BT_{arm}{sfx}"
             cls = getattr(importlib.import_module(name), name)
