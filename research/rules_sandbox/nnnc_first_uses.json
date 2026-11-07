@@ -31,6 +31,7 @@
    {"rule": "garch_gate", "params": {"feature": "persistence", "tail": "low"}}
   ]
  },
+ "amendments": ["2026-11-07, before any screen, after the correlation step: 22 of 147 fits have persistence >= 1, which left vol_ratio undefined for those pair-folds and its gate silently off there. vol_ratio's denominator is now the root mean training variance. Its cuts are per pair, so this changes which rows have a value, not the rule's meaning."],
  "selection": "Ten rules screened here, on top of the log's earlier count; each one states --rules-tried. No cut, tail or feature is added after results are seen without a new line here saying so.",
  "distant_era": "GARCH and the agree cap have no 2022 run here: a PASS stays PROVISIONAL until one exists (constitution gate 2)."
 }

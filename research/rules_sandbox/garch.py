@@ -9,7 +9,7 @@ divided by a 96-slot time-of-day scale taken from the same training bars.
 Models: zero mean, Student-t. GJR-GARCH(1,1) and GARCH(1,1).
 Features on the row of bar t (its close is known when the entry is decided):
   shock        x_t / sigma_t, the return against the variance forecast made one bar earlier (GJR)
-  vol_ratio    sigma_{t+1} / long-run sigma (GJR), the forecast for the bar the entry fills in
+  vol_ratio    sigma_{t+1} / root mean training variance (GJR), the forecast for the bar the entry fills in
   asym         sigma_{t+1} GJR / sigma_{t+1} GARCH, above 1 when recent falls have raised the forecast
   persistence  alpha + gamma / 2 + beta (GJR), one value per pair and cutoff
 Cuts: the pair's own 20% and 80% training quantiles.
@@ -101,7 +101,7 @@ def features(close, volume, dates, cutoff: np.datetime64) -> tuple:
     if not gap < 1e-6:
         raise ValueError(f"filter differs from the fit's conditional volatility: {gap:.2e}")
     pers = gjr["alpha"] + gjr["gamma"] / 2.0 + gjr["beta"]
-    longrun = gjr["omega"] / (1.0 - pers) if pers < 1.0 else np.nan
+    longrun = float(np.mean(hg[:n]))  # not omega / (1 - persistence): 22 of 147 fits have persistence >= 1
     df = pd.DataFrame({"date": d, "shock": x / np.sqrt(hg[:-1]), "vol_ratio": np.sqrt(hg[1:] / longrun), "asym": np.sqrt(hg[1:] / hs[1:])})
     tr = df.iloc[:n]
     cuts = {c: {str(q): float(tr[c].quantile(q)) for q in QS} for c in FEATURES}
