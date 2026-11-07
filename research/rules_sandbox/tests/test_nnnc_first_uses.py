@@ -158,3 +158,15 @@ def test_garch_gate_vetoes_its_tail_and_keeps_a_bar_without_a_feature(monkeypatc
     want = {("shock", "low"): [True, False, False, False], ("shock", "high"): [False, False, True, False],
             ("persistence", "high"): [True, True, False, False]}[(feature, tail)]
     assert list(~e.mask) == want
+
+
+def test_garch_gate_book_cuts_use_the_tail_cut(monkeypatch):
+    dates = pd.date_range("2023-01-01", periods=2, freq="15min", tz="UTC")
+    t = pd.DataFrame({"pair": "A/USDT", "date": dates})
+    g = pd.DataFrame({"pair": "A/USDT", "date": dates, "vol_ratio": [1.0, 3.0]})
+    fits = {"c": {"A/USDT": {"cuts": {"vol_ratio": {"0.8": 0.1}}}}}  # the pair's cut would veto both
+    monkeypatch.setattr(G, "load", lambda c: g)
+    monkeypatch.setattr(G, "fits", lambda: fits)
+    monkeypatch.setattr(G, "tail_cut", lambda c, f, lv: 2.0)
+    c = RU.Context({"book": "t", "folds": {"f00": {"train_timerange": "a-c"}}}, "f00", 1, t, np.ones(2, dtype=bool), np.ones(2), None)
+    assert list(RU.get("garch_gate", feature="vol_ratio", tail="high", cuts="book").run(c).mask) == [True, False]

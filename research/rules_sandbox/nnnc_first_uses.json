@@ -32,6 +32,20 @@
   ]
  },
  "amendments": ["2026-11-07, before any screen, after the correlation step: 22 of 147 fits have persistence >= 1, which left vol_ratio undefined for those pair-folds and its gate silently off there. vol_ratio's denominator is now the root mean training variance. Its cuts are per pair, so this changes which rows have a value, not the rule's meaning."],
+ "round_2": {
+  "registered": "2026-11-07, after round 1's results were seen (screening_log.jsonl lines 4 to 11), so this round is NOT blind: its feature list is round 1's, and only the cuts change.",
+  "why": "Round 1 cut at each pair's all-bars training quantiles, but the width book fires only when volatility is high: vol_ratio high removed 9,141 of 10,639 signals and vol_ratio low removed 2, so neither tested a tail of the book. asym high removed 6,459.",
+  "cuts": "garch_book_cuts.json: the 20% and 80% quantiles of each feature over cs_aro's own entry rows in that fold's validation tail, pooled across pairs. Tails end before the test window.",
+  "book": "cs_aro, seeds 1 and 2",
+  "screens": [
+   {"rule": "garch_gate", "params": {"feature": "shock", "tail": "low", "cuts": "book"}},
+   {"rule": "garch_gate", "params": {"feature": "shock", "tail": "high", "cuts": "book"}},
+   {"rule": "garch_gate", "params": {"feature": "vol_ratio", "tail": "high", "cuts": "book"}},
+   {"rule": "garch_gate", "params": {"feature": "vol_ratio", "tail": "low", "cuts": "book"}},
+   {"rule": "garch_gate", "params": {"feature": "asym", "tail": "high", "cuts": "book"}},
+   {"rule": "garch_gate", "params": {"feature": "asym", "tail": "low", "cuts": "book"}}
+  ]
+ },
  "selection": "Ten rules screened here, on top of the log's earlier count; each one states --rules-tried. No cut, tail or feature is added after results are seen without a new line here saying so.",
  "distant_era": "GARCH and the agree cap have no 2022 run here: a PASS stays PROVISIONAL until one exists (constitution gate 2)."
 }

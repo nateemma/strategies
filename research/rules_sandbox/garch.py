@@ -15,6 +15,7 @@ Features on the row of bar t (its close is known when the entry is decided):
 Cuts: the pair's own 20% and 80% training quantiles.
 
     PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.rules_sandbox.garch fit [--workers 4]
+    ... garch book-cuts round 2's cuts, from the book's entry rows in each validation tail
     ... garch corr      correlation with atr_pct_roll, bb_width and volreg, read before any screen
 """
 from __future__ import annotations
@@ -34,6 +35,7 @@ HERE = Path(__file__).resolve().parent
 OUT = M.DATA / "garch"
 FITS = HERE / "garch_fits.json"
 CORR = HERE / "garch_corr.json"
+BOOK_CUTS = HERE / "garch_book_cuts.json"
 FEATURES = ("shock", "vol_ratio", "asym")
 QS = (0.2, 0.8)
 GAP = np.timedelta64(24, "h")
@@ -84,25 +86,31 @@ def fit_one(x: np.ndarray, o: int) -> dict:
             "last_sigma": float(cv[-1])}
 
 
-def features(close, volume, dates, cutoff: np.datetime64) -> tuple:
+def _series(close, volume, dates, cutoff: np.datetime64) -> tuple:
     keep, r = returns(close, volume, dates)
     d = dates[keep]
     train = d < cutoff
     sl = slots(d)
-    scale = seasonal_scale(r[train], sl[train])
-    x = r / scale[sl]
-    gjr, sym = fit_one(x[train], 1), fit_one(x[train], 0)
+    return d, r / seasonal_scale(r[train], sl[train])[sl], int(train.sum())
+
+
+def _frame(d, x, n: int, gjr: dict, sym: dict) -> pd.DataFrame:
     pars = ("omega", "alpha", "gamma", "beta", "h0")
     hg = variance(x, *[gjr[k] for k in pars])
     hs = variance(x, *[sym[k] for k in pars])
-    n = int(train.sum())
+    longrun = float(np.mean(hg[:n]))  # not omega / (1 - persistence): 22 of 147 fits have persistence >= 1
+    return pd.DataFrame({"date": d, "shock": x / np.sqrt(hg[:-1]), "vol_ratio": np.sqrt(hg[1:] / longrun), "asym": np.sqrt(hg[1:] / hs[1:])})
+
+
+def features(close, volume, dates, cutoff: np.datetime64) -> tuple:
+    d, x, n = _series(close, volume, dates, cutoff)
+    gjr, sym = fit_one(x[:n], 1), fit_one(x[:n], 0)
+    df = _frame(d, x, n, gjr, sym)
     # the instrument: this filter must be the fitted model's own on the training bars
-    gap = abs(np.sqrt(hg[n - 1]) - gjr["last_sigma"]) / gjr["last_sigma"]
+    gap = abs(df["shock"].iloc[n - 1] / x[n - 1] * gjr["last_sigma"] - 1.0) if x[n - 1] else 0.0
     if not gap < 1e-6:
         raise ValueError(f"filter differs from the fit's conditional volatility: {gap:.2e}")
     pers = gjr["alpha"] + gjr["gamma"] / 2.0 + gjr["beta"]
-    longrun = float(np.mean(hg[:n]))  # not omega / (1 - persistence): 22 of 147 fits have persistence >= 1
-    df = pd.DataFrame({"date": d, "shock": x / np.sqrt(hg[:-1]), "vol_ratio": np.sqrt(hg[1:] / longrun), "asym": np.sqrt(hg[1:] / hs[1:])})
     tr = df.iloc[:n]
     cuts = {c: {str(q): float(tr[c].quantile(q)) for q in QS} for c in FEATURES}
     return df, {"gjr": {k: v for k, v in gjr.items() if k != "last_sigma"}, "garch": {k: v for k, v in sym.items() if k != "last_sigma"},
@@ -157,6 +165,33 @@ def fit(workers: int) -> int:
     return 0
 
 
+def book_cuts(book_name: str = "cs_aro") -> int:
+    """Round 2: 20% and 80% of each feature over the book's own entry rows in the fold's validation tail, pooled across
+    pairs. Tails end before the test window. The width book's entries are model-free, so seed 1's tail serves both seeds."""
+    from research.rules_sandbox import books as B
+    from research.rules_sandbox import cache as C
+
+    book, all_fits, out = B.load(book_name), fits(), {}
+    for fold, cfg in book["folds"].items():
+        cutoff = cfg["train_timerange"].split("-")[1]
+        t = C.load_table("ARO", fold, 1, "tail").sort_values(["pair", "date"]).reset_index(drop=True)
+        ent = t[B.base_mask(book, fold, t)]
+        rows = []
+        for pair, sub in ent.groupby("pair"):
+            if pair not in all_fits[cutoff]:
+                continue
+            b, vol, dates = C.load_bars(pair)
+            d, x, n = _series(b.close, vol, dates, np.datetime64(f"{cutoff[:4]}-{cutoff[4:6]}-{cutoff[6:]}"))
+            f = _frame(d, x, n, all_fits[cutoff][pair]["gjr"], all_fits[cutoff][pair]["garch"])
+            f["date"] = pd.to_datetime(f["date"], utc=True)
+            rows.append(sub[["date"]].merge(f, on="date", how="inner"))
+        m = pd.concat(rows, ignore_index=True)
+        out[cutoff] = {"fold": fold, "entry_rows": len(m), **{c: {str(q): float(m[c].quantile(q)) for q in QS} for c in FEATURES}}
+        print(fold, json.dumps(out[cutoff]), flush=True)
+    BOOK_CUTS.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    return 0
+
+
 def load(cutoff: str) -> pd.DataFrame:
     f = OUT / f"{cutoff}.parquet"
     if not f.is_file():
@@ -168,6 +203,10 @@ def load(cutoff: str) -> pd.DataFrame:
 
 def fits() -> dict:
     return json.loads(FITS.read_text())
+
+
+def tail_cut(cutoff: str, feature: str, level: str) -> float:
+    return float(json.loads(BOOK_CUTS.read_text())[cutoff][feature][level])
 
 
 def corr() -> int:
@@ -200,7 +239,7 @@ def corr() -> int:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fit", "corr"])
+    ap.add_argument("cmd", choices=["fit", "corr", "book-cuts"])
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
-    raise SystemExit(fit(a.workers) if a.cmd == "fit" else corr())
+    raise SystemExit({"fit": lambda: fit(a.workers), "corr": corr, "book-cuts": book_cuts}[a.cmd]())

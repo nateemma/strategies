@@ -157,9 +157,9 @@ def _rate_cap_agree(ctx: Context, rates_key: str | None = None, rate: float | No
     return Effect(ctx.mask, ctx.weights * w, ctx.score)
 
 
-def _garch_gate(ctx: Context, feature: str, tail: str, q: float = 0.2) -> Effect:
-    """No entry in a tail of a GARCH feature, cut at the pair's own training quantile (research.rules_sandbox.garch). A bar
-    with no feature is not vetoed. `persistence` has one value per pair and fold: its tail is the half of pairs above or
+def _garch_gate(ctx: Context, feature: str, tail: str, q: float = 0.2, cuts: str = "pair") -> Effect:
+    """No entry in a tail of a GARCH feature, cut at the pair's own training quantile (research.rules_sandbox.garch), or with
+    cuts="book" at the book's entry rows in the validation tail (round 2). A bar with no feature is not vetoed. `persistence` has one value per pair and fold: its tail is the half of pairs above or
     below that fold's median."""
     from research.rules_sandbox import garch as G
 
@@ -176,7 +176,10 @@ def _garch_gate(ctx: Context, feature: str, tail: str, q: float = 0.2) -> Effect
         raise RuleRefused(f"garch_gate: no cut for {feature!r} {tail!r} q={q}")
     v = ctx.table[["pair", "date"]].merge(G.load(cutoff)[["pair", "date", feature]], on=["pair", "date"], how="left")[feature].to_numpy(float)
     level = {"high": "0.8", "low": "0.2"}[tail]
-    cut = pair.map({p: f["cuts"][feature][level] for p, f in fits.items()}).to_numpy(float)
+    if cuts == "book":
+        cut = np.full(len(v), G.tail_cut(cutoff, feature, level))
+    else:
+        cut = pair.map({p: f["cuts"][feature][level] for p, f in fits.items()}).to_numpy(float)
     off = (v > cut) if tail == "high" else (v < cut)
     return Effect(ctx.mask & ~(off & np.isfinite(v) & np.isfinite(cut)), ctx.weights, ctx.score)
 
