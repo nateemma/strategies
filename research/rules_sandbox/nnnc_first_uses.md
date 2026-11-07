@@ -165,3 +165,17 @@ Registered before either screen (`nnnc_first_uses.json` round_6); not blind. Whe
 - **The BTC guard keeps 0.6 of the 6.6 pp late gain.** So the gainful up-weights were mostly made while BTC was below its EMA, the same condition as the 2022 crash. This guard cannot separate the good high-volatility entries from the crash.
 - **The down-move guard keeps about a third of the late gain** and evens out the early half.
 - `--rules-tried` = 30.
+
+### Round 6 follow-up: the screen fix, and option 2 in 2022
+
+- **Screen fix** (`screen_rule.json` amendments): a fold now counts as changed when its trades OR only its stakes differ. This uses `stakes_hash` on sandbox records; freqtrade records are judged as before. The `null` rule still reads INERT (screen 32).
+  - Re-screened under the fix, both guards FAIL: seed 1 passes and seed 2's early half fails (screens 33 and 34; gains as above).
+- **Option 2 in 2022** (`NNNC_CS_ARO_RVD_Y22`, descriptive; its freqtrade guard reads the sandbox's 96-bar return exactly):
+
+| 2022 | Total | Q1 | Q2 | Q3 | Q4 |
+|---|---|---|---|---|---|
+| cs_aro control | -11.70 | +1.82 | -10.91 | -1.99 | -0.62 |
+| rolling sizer, no guard | -18.90 | +1.36 | -17.74 | -1.75 | -0.77 |
+| rolling sizer, down-move guard | -15.67 | +1.14 | -13.99 | -1.71 | -1.11 |
+
+The guard halves the crash cost (-4.0 pp against -7.2) but does not remove it. Its 15-fold gain (about +2 pp in total, all late) is smaller than one bear year's cost. Not bear-robust; not adopted.

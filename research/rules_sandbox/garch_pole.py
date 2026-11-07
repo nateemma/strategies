@@ -326,11 +326,14 @@ def y22() -> int:
     t = pd.read_parquet(NR.Y22_TAIL).sort_values(["pair", "date"]).reset_index(drop=True)
     t["date"] = pd.to_datetime(t["date"], utc=True)
     m = B.base_mask(book, "y22", t)
-    v = rolling_vol(t.loc[m, ["pair", "date"]])
-    v = v[np.isfinite(v) & (v > 0)]
-    mid = float(np.median(v))
+    ent = t.loc[m, ["pair", "date"]].reset_index(drop=True)
+    v = rolling_vol(ent)
+    good = np.isfinite(v) & (v > 0)
+    mid = float(np.median(v[good]))
+    norms = {f"norm_{g}": float(np.mean(factor(v[good], mid, guard_on(ent, g)[good]))) for g in ("btc", "down")}
+    v = v[good]
     refs = json.loads(ROLLING_REFS.read_text())
-    refs["20260907"] = {"fold": "y22", "entry_rows": int(len(v)), "median": mid, "norm": float(np.mean(np.clip(v / mid, *G.SIZER_CLIP)))}
+    refs["20260907"] = {"fold": "y22", "entry_rows": int(len(v)), "median": mid, "norm": float(np.mean(np.clip(v / mid, *G.SIZER_CLIP))), **norms}
     ROLLING_REFS.write_text(json.dumps(refs, indent=1, sort_keys=True) + "\n")
     print("refs", refs["20260907"], "width entries", int(m.sum()), flush=True)
     return 0

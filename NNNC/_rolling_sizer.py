@@ -21,19 +21,24 @@ N = 96
 GAP = np.timedelta64(24, "h")
 
 
-def rolling_vol(close: np.ndarray, volume: np.ndarray, dates: np.ndarray) -> float:
-    """The sandbox's measure at the last bar given (garch_pole.rolling_series); NaN with fewer than N + 1 bars with volume."""
+def rolling_vol(close: np.ndarray, volume: np.ndarray, dates: np.ndarray, with_return: bool = False):
+    """The sandbox's measure at the last bar given (garch_pole.rolling_series); NaN with fewer than N + 1 bars with volume.
+    with_return: also the log return over the same N returns (garch_pole's ret96)."""
     keep = np.flatnonzero((volume > 0) & (close > 0))[-(N + 1):]
     if len(keep) < N + 1:
-        return float("nan")
-    r = np.diff(np.log(close[keep]))
+        return (float("nan"), float("nan")) if with_return else float("nan")
+    lc = np.log(close[keep])
+    r = np.diff(lc)
     r[np.diff(dates[keep]) > GAP] = 0.0
-    return float(np.sqrt(np.mean(r * r)))
+    v = float(np.sqrt(np.mean(r * r)))
+    return (v, float(lc[-1] - lc[0])) if with_return else v
 
 
 class RollingVolSizerMixin:
     RV_CLIP = (0.5, 1.5)
-    MODEL_KEY_IGNORED = ("RV_CLIP",)
+    #: round 6: "down" = no up-weight when the pair's return over the same bars is < 0 (norm "norm_down")
+    RV_GUARD = None
+    MODEL_KEY_IGNORED = ("RV_CLIP", "RV_GUARD")
     MODEL_KEY_METHODS_IGNORED = ("rv_factor", "_rv_ref")
 
     def _rv_ref(self) -> dict:
@@ -54,12 +59,17 @@ class RollingVolSizerMixin:
         df = df[df["date"] <= signal]
         if df.empty:
             return 1.0
-        v = rolling_vol(df["close"].to_numpy(float), df["volume"].to_numpy(float),
-                        df["date"].dt.tz_localize(None).to_numpy("datetime64[ns]"))
+        v, ret = rolling_vol(df["close"].to_numpy(float), df["volume"].to_numpy(float),
+                             df["date"].dt.tz_localize(None).to_numpy("datetime64[ns]"), with_return=True)
         if not (np.isfinite(v) and v > 0):
             return 1.0
         ref = self._rv_ref()
-        return float(np.clip(v / ref["median"], *self.RV_CLIP) / ref["norm"])
+        f = float(np.clip(v / ref["median"], *self.RV_CLIP))
+        if self.RV_GUARD is None:
+            return f / ref["norm"]
+        if self.RV_GUARD != "down":
+            raise ValueError(f"{type(self).__name__}: RV_GUARD {self.RV_GUARD!r}")
+        return (min(f, 1.0) if ret < 0 else f) / ref["norm_down"]
 
     def custom_stake_amount(self, pair, current_time, current_rate, proposed_stake, min_stake,
                             max_stake, leverage, entry_tag, side, **kwargs):
