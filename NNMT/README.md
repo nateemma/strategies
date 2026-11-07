@@ -32,8 +32,9 @@ family has been adopted for live trading.
 | Most consistent NNMT standalone | `mt2tevo` (triple-barrier heads, EV-ranked, mt2b's exits): 40.6 pp = **11.0%/yr, 11.5 early / 10.5 late**, the only NNMT run above 10%/yr in both halves. It FAILs its pre-registered test vs `mt2b` (early half lower) |
 | Do triple-barrier entries beat gbb entries? | No. MT2T, MT2F (floored barrier), MT2W (loss weighted by barrier size) and two early-gap fixes all FAIL vs `mt2b` |
 | Bear market (2022)? | Descriptive check, models trained on 2023-26: `mt2b` **−52%** over 2022 (worst quarter −30%, drawdown 40%); ARO −8%; equal-weight buy-and-hold −99% (quarterly sum). `mt2tevo` −53%, the same. The label oracles make +269% / +372%. The models do find 2022's setups; they also fire 2.3× as often and their non-setup entries lose more (`research/bear2022/miss.json`) |
+| Any bear-market fix adopted? | **No.** Nothing passed its pre-registered walk-forward rule. Near-miss: the rate cap, three seeds: 13.2%/yr vs 13.7 uncapped, 2022 −32.5% vs −51.3%. Below. |
 | Best NNMT sizer for NNNC's trades | `cs_nnmt2d` 57.6 pp, still below NNNC's own sizer `cs_aro` 59.9 (not a significant gap) |
-| Next | Not started: a 48-bar-return direction label; MT2D seed 2; MT2D × ARO composite |
+| Next | Post-model rules sandbox (`research/rules_sandbox/BRIEF.md`), then GARCH and other screens in it. Not started: a 48-bar-return direction label; MT2D seed 2; MT2D × ARO composite |
 
 ---
 
@@ -277,7 +278,8 @@ and tested on the four 2022 quarters. The models have seen the future, so this i
   | rc + bg | 8.6 (12.5 / 4.0) | −2.6 | +0.8 | 6.7 |
   | rc + bg + hv | 8.4 (13.0 / 3.0) | −2.2 | −1.4 | 6.6 |
 
-  The rate cap costs nothing in the walk-forward (paired p 0.96) and nearly halves the 2022 loss; the bear gate
+  On seed 1 the rate cap costs nothing in the walk-forward (paired p 0.96) and nearly halves the 2022 loss (seeds 2
+  and 3 below); the bear gate
   removes it but halves the walk-forward return (WORSENED); the tighter high-vol stop loses everywhere.
 - **Round 2 + seed 2** (`research/bear2022/fixes2_*.json`, `fixes_s2_*.json`, pre-registered). All FAIL.
 
@@ -322,7 +324,7 @@ and tested on the four 2022 quarters. The models have seen the future, so this i
   | 2022 pp | +17.6 | +18.3 | +16.2 | +17.4 |
 
   Its 2022 gain is steadier across seeds than the rate cap's (+24.1 / +6.3 / +26.1, mean +18.8) but costs far more in
-  the walk-forward: three-seed mean 33.6 pp vs rate cap 48.5 vs uncapped 51.0, for about the same mean 2022 (−34.0 vs
+  the walk-forward: three-seed mean 33.6 pp vs rate cap 48.5 vs uncapped 50.4, for about the same mean 2022 (−34.0 vs
   −32.5 vs −51.3). K = 1 (descriptive): 2022 +31.5 / +39.2 / +34.5, walk-forward WORSENED on all seeds.
 - **A/B: training with vs without 2022** (`research/bear2022/ab_*.json`, pre-registered, `mt2bn22` = mt2b with
   2021-12-30..2022-12-31 dropped from every fold's training rows). **NO CLEAR EFFECT**: without 2022 makes 64.59 pp
@@ -396,6 +398,9 @@ Post-model entry and exit variants share their parent's weights (same model key)
 | `_EVC`, `_EVS` | `_EVO` plus a 3% cap on the EV barrier term / a volatility-spike veto (mt2wfix) |
 | `_ORA` | label oracle: entries on the true gbb_path BUY label (`utils/LabelOracle.py`, a lookahead ceiling) |
 | `_Y22` | 2022 check: reads the transition stand-in fitted on 2023-26 only |
+| `_RC`, `_BG`, `_HV`, `_RCH`, `_RCCG`, stacks | bear2022 fixes: rate cap, BTC bear gate, high-vol stop, half-rate cap, crash gate (`_bear_fixes.py`). None adopted |
+| `_E12` | every head averaged over seeds 1 and 2 (`SeedEnsembleMixin`) |
+| `_XR`, `_XR1`, `_XR99` | cross-sectional rank cap at K = 2 / 1 / null (`RankCapMixin`, backtest-only). Failed |
 
 Every NNMT2 model also has the five vx heads (vx8 … vx192) feeding its barrier heads.
 

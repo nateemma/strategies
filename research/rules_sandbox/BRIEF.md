@@ -1,7 +1,8 @@
 # Brief: post-model rules sandbox (input for /speckit-specify)
 
-Status: drafted 2026-11-06 (user request). **Not to be built until the bear2022 thread is complete** (seed-ensemble
-rate cap, then seed 3, then the cross-sectional rank cap on 3 seeds).
+Status: drafted 2026-11-06 (user request). The bear2022 thread it waited on completed 2026-11-07 (no rule passed); the
+cross-sectional rank cap was tested there, failed, and is out of this brief (user 2026-11-07). Ready for
+/speckit-specify.
 
 ## Feature description (paste after `/speckit-specify`)
 
@@ -15,7 +16,7 @@ seed, the model's per-bar outputs over the test window and the validation tail (
 as research/bear2022/rates_s2.py), plus the indicator / guard columns the entry chain reads, with provenance (model key
 hash, seed, timeranges); reuses the committed tables (research/nnnc_framework/signals, research/bear2022/tables) and
 must reproduce them exactly. (B) ENTRY-SCORE HOOK -- each strategy declares which output is its entry score (NNNC:
-p(buy); NNMT2: p(trade)) so score-based rules (rate cap, seed average, rank cap) are written once for any model; lives
+p(buy); NNMT2: p(trade)) so score-based rules (rate cap, seed average) are written once for any model; lives
 in utils/EntryFramework.py, off by default, existing arms byte-identical. (C) SANDBOX REPLAY -- numpy, no freqtrade:
 entries from cached scores + the guard chain + the rule under test; one position per pair, max_open_trades, stake and
 sizer weights, the in-profit held-pair add (NNNC default since 031), fees; exits through research/exit_coupling/paths.py
@@ -31,8 +32,8 @@ judge_one; seed 2 before any claim), and only then promoted into utils/EntryFram
 default, byte-identical regression on existing arms. First uses (OUT of this feature's scope, listed so the design
 serves them): a GARCH volatility screen (vol-shock = return / GARCH forecast sigma, GJR/EGARCH downside asymmetry,
 persistence alpha+beta; fit per pair on training data only, per fold, on deseasonalised 15m or on 1h/4h returns;
-correlation with atr_pct_roll checked FIRST; `arch` not installed yet), the cross-sectional rank cap, and porting the
-rate cap / seed average to NNNC. Investigations run on NNNC by default (faster, single entry score, cs_aro reference);
+correlation with atr_pct_roll checked FIRST; `arch` not installed yet), and porting the rate cap / seed average to
+NNNC. Investigations run on NNNC by default (faster, single entry score, cs_aro reference);
 a rule is claimed for NNMT only after it is checked on NNMT. Constraints: Framework/ stays the NN-strategy base
 (training, model keys, scalers) -- the shared model-free layer is utils/EntryFramework.py; no pair-specific code; param
 dicts merge from the parent; one MLX job at a time (score caching runs inference); never touch pid 2661 or pid 41849;
@@ -55,7 +56,7 @@ adoption is the user's call.
 ## Decisions for /speckit-clarify
 
 1. **Which NNNC book is the investigation base?** cs_aro's ENTRIES are the model-free width book (the model only
-   sizes), so an entry gate tested on cs_aro tests model-free entries, while a score cap (rate cap, rank cap) needs a
+   sizes), so an entry gate tested on cs_aro tests model-free entries, while a score cap (rate cap) needs a
    model-entry book (e.g. ARO's own entries). Likely both: cs_aro for gates / sizers, ARO model entries for score caps.
 2. **Verification tolerances** (pre-registered numbers): e.g. >= 98% of trades matched on (pair, entry bar, exit bar);
    per-fold |wallet diff| <= 0.5 pp; per-fold arm-minus-control gain within 1 pp and the same sign on both halves.
