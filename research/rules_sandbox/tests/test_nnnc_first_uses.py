@@ -285,3 +285,19 @@ def test_guarded_factor_withholds_only_the_up_weight():
     assert list(GP.factor(v, 1.0, on)) == [0.5, 1.0, 1.5, 1.5, 0.5, 1.0]
     with pytest.raises(ValueError):
         GP.guard_on(pd.DataFrame({"pair": ["A"], "date": [pd.Timestamp("2024-01-01", tz="UTC")]}), "up")
+
+
+def test_a_stake_only_change_counts_as_changed():
+    from types import SimpleNamespace as T
+
+    from research.nnnc_switches.judge import fold_changed
+    from research.rules_sandbox import records as REC
+
+    t = [T(pair="A", open_date=pd.Timestamp("2024-01-01", tz="UTC"), close_date=pd.Timestamp("2024-01-02", tz="UTC"), stake=900.0, profit_ratio=0.01)]
+    u = [T(**{**vars(t[0]), "stake": 1200.0})]
+    assert REC.trades_hash(t) == REC.trades_hash(u) and REC.stakes_hash(t) != REC.stakes_hash(u)
+    a, c = {"trades_hash": "x", "stakes_hash": REC.stakes_hash(u)}, {"trades_hash": "x", "stakes_hash": REC.stakes_hash(t)}
+    assert fold_changed(a, c)
+    assert not fold_changed({"trades_hash": "x"}, {"trades_hash": "x"})  # a freqtrade record: as before
+    assert not fold_changed({"trades_hash": "x", "stakes_hash": "s"}, {"trades_hash": "x"})
+    assert fold_changed({"trades_hash": "x"}, {"trades_hash": "y"})

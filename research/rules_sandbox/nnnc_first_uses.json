@@ -97,7 +97,8 @@
   "option_1": {"rule": "rolling_sizer", "params": {"guard": "btc"}, "guard_on": "btctrend < 0 at the signal bar: BTC close below its 768-bar EMA (utils/RegimeState.btctrend, feature 026's instrument, default span), from BTC/USDT 15m closes up to that bar."},
   "option_2": {"rule": "rolling_sizer", "params": {"guard": "down"}, "guard_on": "the pair's own log return over the same last 96 bars with volume is < 0: the volatility came with a fall (the leverage effect, from the user's research)."},
   "book": "cs_aro, seeds 1 and 2, screen_rule.json unchanged",
-  "then": "A screen PASS goes to freqtrade (15 folds, forward window, 2022) as round 5's confirmation did; a FAIL is reported with its 2022 cost unknown. No threshold other than 0 is tried."
+  "then": "A screen PASS goes to freqtrade (15 folds, forward window, 2022) as round 5's confirmation did; a FAIL is reported with its 2022 cost unknown. No threshold other than 0 is tried.",
+  "after": "2026-11-07: both screens were labelled INERT by a blind spot (a stake-only change counted as no change). The user asked to fix it, then to run option 2's 2022 cost in freqtrade as a description. Fix: screen_rule.json amendments; screens 30 and 31 are re-run under it. Option 2's 2022 run (NNNC_CS_ARO_RVD_Y22 vs NNNC_CS_ARO_Y22) is descriptive whatever its re-screen says: the guard reads ret96 at the signal candle as the sandbox does, and norm_down for cutoff 20260907 comes from Y22ARO's tail."
  },
  "selection": "Ten rules screened here, on top of the log's earlier count; each one states --rules-tried. No cut, tail or feature is added after results are seen without a new line here saying so.",
  "distant_era": "GARCH and the agree cap have no 2022 run here: a PASS stays PROVISIONAL until one exists (constitution gate 2)."

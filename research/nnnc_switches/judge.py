@@ -86,6 +86,14 @@ def _sum(pooled: dict, ids) -> float:
     return float(sum(f["return_pct"] or 0.0 for f in pooled["per_fold"] if f["fold_id"] in ids))
 
 
+def fold_changed(a: dict, c: dict) -> bool:
+    """Trades differ, or (sandbox records, research/rules_sandbox/screen_rule.json amendments) only their stakes do.
+    A record without stakes_hash -- every freqtrade record -- is judged on trades_hash alone, as before."""
+    if a["trades_hash"] != c["trades_hash"]:
+        return True
+    return a.get("stakes_hash") is not None and c.get("stakes_hash") is not None and a["stakes_hash"] != c["stakes_hash"]
+
+
 def judge_one(pr: dict, arm_tag: str, ctl_tag: str) -> dict:
     from evaluation import risk
     from evaluation.compare_pooled import compare_data
@@ -103,7 +111,7 @@ def judge_one(pr: dict, arm_tag: str, ctl_tag: str) -> dict:
     cmp = compare_data(ap, cp)
     rk = risk.compare(ap["trades"], cp["trades"])
     ra, rc = _recs(arm_tag, pr["folds"]), _recs(ctl_tag, pr["folds"])
-    changed = sum(ra[f]["trades_hash"] != rc[f]["trades_hash"] for f in pr["folds"])
+    changed = sum(fold_changed(ra[f], rc[f]) for f in pr["folds"])
     p = rule["paired_map"][cmp["verdict"]]
     r = [rule["risk_map"][rk["verdict_sharpe"]], rule["risk_map"][rk["verdict_maxdd"]]]
     failed = []

@@ -58,5 +58,8 @@
   "f14"
  ],
  "min_control_trades": 200,
- "source": "research/nnnc_switches/preregistration.json, copied unchanged (042 T003)"
+ "source": "research/nnnc_switches/preregistration.json, copied unchanged (042 T003)",
+ "amendments": [
+  "2026-11-07, at the user's request, after screens 30-31 were labelled INERT although their stakes and profits moved: a fold counts as changed when its trades_hash OR its stakes_hash (pair, open, close, stake; sandbox records only) differs from the control's. It applies to INERT in screen.py and to 'the arm changed trades in 0 folds' in judge_one. Records without stakes_hash (every freqtrade record) behave as before. Nothing else in the rule changes. Screens 30 and 31 are re-run under it as new log lines; the old lines stay."
+ ]
 }

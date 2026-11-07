@@ -58,6 +58,17 @@ def trades_hash(trades: list) -> str | None:
     return hashlib.sha256(df.to_csv(index=False).encode()).hexdigest()[:16]
 
 
+def stakes_hash(trades: list) -> str | None:
+    """Pair, open, close and stake: lets a stake-only change count as a change (screen_rule.json amendments)."""
+    if not trades:
+        return None
+    df = pd.DataFrame({"pair": [t.pair for t in trades],
+                       "open_date": pd.to_datetime([t.open_date for t in trades], utc=True),
+                       "close_date": pd.to_datetime([t.close_date for t in trades], utc=True),
+                       "stake": [round(float(t.stake), 6) for t in trades]})
+    return hashlib.sha256(df.to_csv(index=False).encode()).hexdigest()[:16]
+
+
 def write(run_root: Path, tag: str, fold: str, result, *, seed=None, rule=None, liveness=None) -> Path:
     """One fold's record and archive. A zero-trade fold has no return value, never a zero return."""
     root = _check_root(run_root)
@@ -73,6 +84,7 @@ def write(run_root: Path, tag: str, fold: str, result, *, seed=None, rule=None, 
         z.writestr(f"{strat}.json", json.dumps({"strategy": {strat: {"trades": trades}}}))
     rec = {"tag": strat, "window": fold.upper(), "strategy": strat, "returncode": 0, "sandbox": True,
            "result_file": name if trades else None, "n_trades": len(trades), "trades_hash": trades_hash(result.trades),
+           "stakes_hash": stakes_hash(result.trades),
            "wallet_profit_pct": result.wallet_profit_pct, "exit_reason_counts": dict(Counter(t["exit_reason"] for t in trades)),
            "rule": rule, "seed": seed, "liveness": liveness}
     p = arms / f"{strat}_{fold.upper()}.json"

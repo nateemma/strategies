@@ -75,7 +75,8 @@ def replay_arm(root: Path, tag: str, book: dict, specs, seed, seed_override) -> 
         res, live = B.replay_fold(book, fold, specs, seed_override)
         p = REC.write(root, tag, fold, res, seed=seed, rule=specs, liveness=live)
         live_all[fold] = live
-        hashes[fold] = json.loads(p.read_text())["trades_hash"]
+        r = json.loads(p.read_text())
+        hashes[fold] = (r["trades_hash"], r.get("stakes_hash"))  # a stake-only change counts (screen_rule.json amendments)
     REC.write_plan(root, tag, book["folds"])
     return {"liveness": live_all, "hashes": hashes}
 
