@@ -100,6 +100,14 @@ def load_bars(pair: str) -> tuple:
             z["volume"], z["dates"].astype("datetime64[ns]"))
 
 
+@lru_cache(maxsize=64)
+def load_ticks(pair: str) -> np.ndarray | None:
+    """Freqtrade's backtest price tick per bar (get_tick_size_over_time); None for bars built without it."""
+    f = BARS / f"{pair.replace('/', '_')}.npz"
+    z = np.load(f) if f.is_file() else None
+    return z["tick"] if z is not None and "tick" in z.files else None
+
+
 @lru_cache(maxsize=4)
 def load_volreg() -> pd.Series:
     f = BARS / "volreg.parquet"
@@ -116,7 +124,8 @@ def load_tr_weights(root: str, cutoff: str) -> pd.DataFrame:
         raise CacheRefused(f"no transition weights at {f}; run cache tr-weights")
     df = pd.read_parquet(f)
     df["date"] = pd.to_datetime(df["date"], utc=True)
-    return df
+    # folds sharing a stand-in (the 2022 quarters) overlap on their shared boundary bar
+    return df.sort_values(["pair", "date"]).drop_duplicates(["pair", "date"], keep="last")
 
 
 # ------------------------------------------------------------------------------------------- building (freqtrade)
@@ -125,6 +134,14 @@ def whitelist() -> list:
     from research.indicator_screen import harvest as H
 
     return list(H.base_config()["exchange"]["pair_whitelist"])
+
+
+def _ticks(df: pd.DataFrame) -> np.ndarray:
+    """Backtesting.price_pair_prec: per month, 1 / 10**(max significant digits of the month's OHLC), read as of each bar."""
+    from freqtrade.data.btanalysis import get_tick_size_over_time
+
+    monthly = get_tick_size_over_time(df[["date", "open", "high", "low", "close"]].copy())
+    return monthly.reindex(pd.DatetimeIndex(df["date"]), method="ffill").to_numpy(float)
 
 
 def build_bars() -> int:
@@ -140,52 +157,64 @@ def build_bars() -> int:
         df = load_pair(p)
         frames[p] = df
         np.savez(BARS / f"{p.replace('/', '_')}.npz", open=b.open, high=b.high, low=b.low, close=b.close, atr=b.atr,
-                 rvol=b.rvol, gm=b.gm, volume=df["volume"].to_numpy(float),
+                 rvol=b.rvol, gm=b.gm, volume=df["volume"].to_numpy(float), tick=_ticks(df),
                  dates=dates.tz_localize(None).to_numpy("datetime64[ns]"))
         print(p, len(dates), flush=True)
     RS.volreg(frames).sort_index().to_frame("volreg").to_parquet(BARS / "volreg.parquet")
     return 0
 
 
-def build_tr_weights(root: str, plan: str) -> int:
+def build_tr_weights(root: str, plan: str, startup: int = 64) -> int:
     """TrScaleMixin's stake weight per (pair, date), from the fitted stand-in (no MLX): 4/3 on P(UP) high, 2/3 on P(DOWN)
-    high, 1 on both or neither. Inputs come from the local history store, as in the backtest."""
+    high, 1 on both or neither. As TransitionSignalMixin._tr_probs does in a backtest: one store per run, updated with the
+    run's own candles (test window + startup) before the history is read, which matters where local history starts late."""
     sys.path[:0] = [str(STRAT / "NNNC"), str(STRAT / "NNMT")]
     import _transition_standin as TS
-    from freqtrade.configuration import TimeRange  # noqa: F401  (the strategy path needs freqtrade on sys.path)
+    from freqtrade.configuration import TimeRange
+    from freqtrade.data import history
+
     from research.indicator_screen import harvest as H
     from utils.CloseHistoryStore import CloseHistoryStore
 
     TR.mkdir(parents=True, exist_ok=True)
     cfg = H.base_config()
-    store = CloseHistoryStore(cfg["datadir"], cfg["timeframe"], cfg.get("dataformat_ohlcv", "feather"), persist_dir=None, keep_bars=None)
     cells = ("up_pair_96", "down_pair_672")
     q, weights = 80.0, (4.0 / 3.0, 2.0 / 3.0)
     p = json.loads((FOLDS / f"plan_{plan}.json").read_text())
-    allfolds = {f["train_timerange"].split("-")[1]: [] for f in p["folds"]}
+    allfolds: dict = {}
     for f in p["folds"]:
-        allfolds[f["train_timerange"].split("-")[1]].append(f)
+        allfolds.setdefault(f["train_timerange"].split("-")[1], []).append(f)
     art = TS.ARTIFACTS.parent / root
+    fmt = cfg.get("dataformat_ohlcv", "feather")
+    pairs = list(cfg["exchange"]["pair_whitelist"])
     for cutoff, folds in allfolds.items():
         st = TS.StandIn(cutoff, root=art)
         rows = []
-        for pair in cfg["exchange"]["pair_whitelist"]:
-            for f in folds:
-                a, z = pd.Timestamp(f["test_start"], tz="UTC"), pd.Timestamp(f["test_end"], tz="UTC")
-                hp, hb = store.series(pair, a), store.series(TS.CONTEXT_PAIR, a)
+        for f in folds:
+            store = CloseHistoryStore(cfg["datadir"], cfg["timeframe"], fmt, persist_dir=None, keep_bars=None)
+            tr = TimeRange.parse_timerange(f["test_timerange"])
+            data = history.load_data(datadir=cfg["datadir"], pairs=[*pairs, TS.CONTEXT_PAIR], timeframe=cfg["timeframe"], timerange=tr,
+                                     startup_candles=startup, fail_without_data=False, data_format=fmt,
+                                     candle_type=cfg.get("candle_type_def", "spot"))
+            btc = data.get(TS.CONTEXT_PAIR)
+            for pair in pairs:
+                df = data.get(pair)
+                if df is None or df.empty or btc is None or btc.empty:
+                    continue
+                store.update(pair, df)
+                store.update(TS.CONTEXT_PAIR, btc)
+                first = pd.Timestamp(df["date"].iloc[0])
+                hp, hb = store.series(pair, first), store.series(TS.CONTEXT_PAIR, first)
                 if hp is None or hb is None:
                     continue
-                d = hp["date"][(hp["date"] >= a) & (hp["date"] <= z)]
-                if d.empty:
-                    continue
-                dates = d.reset_index(drop=True)
+                dates = pd.Series(df["date"].to_numpy()).reset_index(drop=True)
                 X, tradeable = TS.history_features(hp, hb, dates, decimals=st.decimals, window=None)
                 up = np.nan_to_num(st.predict(cells[0], X, tradeable), nan=-np.inf) >= st.threshold(cells[0], q)
                 dn = np.nan_to_num(st.predict(cells[1], X, tradeable), nan=-np.inf) >= st.threshold(cells[1], q)
                 w = np.ones(len(dates))
                 w[up & ~dn] = weights[0]
                 w[dn & ~up] = weights[1]
-                rows.append(pd.DataFrame({"date": dates.values, "pair": pair, "weight": w}))
+                rows.append(pd.DataFrame({"date": pd.to_datetime(dates, utc=True).values, "pair": pair, "weight": w}))
         pd.concat(rows, ignore_index=True).to_parquet(TR / f"{root}_{cutoff}.parquet")
         print(root, cutoff, flush=True)
     return 0
@@ -229,10 +258,13 @@ def _record(p: Path, t: pd.DataFrame, cls: str, seed: int, key: str | None, time
     M.save(m)
 
 
-def model_key_of(cls: str, plan_tag: str) -> str | None:
-    """The hash an arm record of this class holds; else the class's own, located without training."""
-    keys = M._record_keys()
-    return keys.get(cls)
+def model_key_of(cls: str, plan_tag: str | None = None) -> str | None:
+    """The class's model key hash, resolved as the strategy resolves it (never trains)."""
+    from evaluation.fingerprint import load_strategy_class
+    from Framework import ModelKey as MK
+    from research.indicator_screen import harvest as H
+
+    return MK.locate_for(load_strategy_class(cls), H.base_config(), cls).hash
 
 
 def score(source: str, seed: int, startup: bool, one: bool, fold: str | None = None) -> int:

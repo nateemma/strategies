@@ -240,3 +240,23 @@ def test_roi_suppression_can_be_per_bar():
     _set(b, E + 12, high=106.0)
     r = P.replay(b, E, 100.0, BASE, roi=0.05, roi_suppressed={E + 10}, end=600)
     assert r.reason == "roi" and r.idx == E + 12
+
+
+def test_a_trailing_stop_comes_after_roi_on_the_same_bar():
+    """`IStrategy.should_exit` lists Stoploss, ROI, Trailing stoploss (042 verification, SOL 2025-01-19). The stop raised on
+    a wide bar fires on its low while its high reaches ROI: ROI wins. A stop still where the fill left it comes first."""
+    n = 60
+    x = np.full(n, 100.0)
+    b = P.Bars(open=x.copy(), high=x.copy() + 0.1, low=x.copy() - 0.1, close=x.copy(), atr=np.full(n, 0.01), rvol=np.ones(n), gm=np.zeros(n))
+    b.high[40], b.low[40] = 108.0, 95.0  # past the grace window: the ATR stop has ratcheted up, and both sides are touched
+    from utils.ExitPolicy import ExitParams
+
+    params = ExitParams(stoploss_grace_hours=1.0, stoploss_grace_level=-0.27, take_profit=0.9, atr_stoploss_multiplier=2.5)
+    out = P.replay(b, 1, 100.0, params, roi=0.05, roi_suppressed=frozenset(), end=n - 1)
+    assert out.reason == P.CLOSE_ROI and out.idx == 40
+    # the same bar inside the grace window: the stop is still the fill's, and it is deep enough to need a wider bar
+    b.low[3] = 60.0
+    b.high[3] = 108.0
+    params = ExitParams(stoploss_grace_hours=24.0, stoploss_grace_level=-0.27, take_profit=0.9)
+    out = P.replay(b, 2, 100.0, params, roi=0.05, roi_suppressed=frozenset(), end=n - 1)
+    assert out.reason == P.CLOSE_STOP and out.idx == 3

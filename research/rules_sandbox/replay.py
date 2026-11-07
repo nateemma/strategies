@@ -1,8 +1,10 @@
 """Sandbox replay (feature 042, contract C3): entries from a per-bar mask, freqtrade's walk order, no freqtrade.
 
-Walk (research R1, from freqtrade's Backtesting.backtest_loop): bars in time order; within a bar, pairs in whitelist
-order; for one pair the entry comes before that pair's exit. So a slot or stake freed by an earlier pair on a bar is
-available to a later pair, and not the reverse. A signal on bar i enters at open[i + 1].
+Walk (research R1, from freqtrade's Backtesting): bars in time order; within a bar, pairs holding an open trade come first
+(_time_pair_generator_det), then the rest in whitelist order; for one pair the entry comes before that pair's exit. So
+every exit of an already-open trade frees its slot and stake before any new entry on that bar, whatever the whitelist
+order, while a trade opened and closed on the same bar frees them only for later pairs. A signal on bar i enters at
+open[i + 1].
 
 Stake (research R2, from Wallets and BaseStrategy.custom_stake_amount / confirm_trade_entry):
   available = min((wallet + closed profit) * tradable_ratio - open stakes, wallet + closed profit - open stakes)
@@ -35,6 +37,7 @@ class PairInput:
     signal: np.ndarray  # sorted bar indices with an entry signal (the candle whose close made it)
     weight: dict = field(default_factory=dict)  # signal bar -> stake weight (absent = 1.0)
     tag: dict = field(default_factory=dict)  # signal bar -> enter_tag (absent = "")
+    ticks: np.ndarray | None = None  # freqtrade's price tick per bar; a trade keeps the one at its open
 
 
 @dataclass(frozen=True)
@@ -155,21 +158,25 @@ def run(pairs: dict, whitelist: list, starts: dict, ends: dict, params: ExitPara
     counts = {"signals": len(cands), "entries": 0, "busy": 0, "no_slot": 0, "no_stake": 0, "thin": 0, "below_min": 0,
               "adds": 0}
     closed, tied = 0.0, 0.0
-    open_heap: list = []  # (exit date, whitelist order, stake, profit_abs)
+    n_open = 0
+    # (date, phase, whitelist order, tied change, closed profit, open trades change), in processing order. Phase 0: a pair
+    # already holding a trade when the bar began; phase 1: the pairs in whitelist order, which is where new entries sit.
+    events: list = []
     busy: dict = {}
     trades = []
     ticks: dict = {}
     for e, ord_, p in cands:
         pi = pairs[p]
         date = pi.dates[e]
-        while open_heap and (open_heap[0][0], open_heap[0][1]) < (date, ord_):
-            _, _, s, pa = heapq.heappop(open_heap)
-            tied -= s
+        while events and events[0][:3] < (date, 1, ord_):
+            _, _, _, dt, pa, dn = heapq.heappop(events)
+            tied += dt
             closed += pa
+            n_open += dn
         if busy.get(p, -1) >= e:
             counts["busy"] += 1
             continue
-        if len(open_heap) >= ex.max_open:
+        if n_open >= ex.max_open:
             counts["no_slot"] += 1
             continue
         balance = ex.wallet + closed
@@ -187,20 +194,24 @@ def run(pairs: dict, whitelist: list, starts: dict, ends: dict, params: ExitPara
             counts["below_min"] += 1
             continue
         end = ends[p]
-        if p not in ticks:
-            w = slice(max(starts[p], 0), end + 1)
-            ticks[p] = P.tick_size(np.concatenate([b.open[w], b.high[w], b.low[w], b.close[w]]))
+        if pi.ticks is not None:
+            tick = float(pi.ticks[e])
+        else:
+            if p not in ticks:
+                w = slice(max(starts[p], 0), end + 1)
+                ticks[p] = P.tick_size(np.concatenate([b.open[w], b.high[w], b.low[w], b.close[w]]))
+            tick = ticks[p]
         key = (p, e)
         open_rate = float(b.open[e])
         x = memo.get(key)
         if x is None:
             x = P.replay(b, e, open_rate, params, roi=roi, roi_suppressed=suppressed[p], end=end, rules=rules,
-                         tick=ticks[p])
+                         tick=tick)
             memo[key] = x
         add_bar, add_stake, final_rate = None, None, open_rate
         if add is not None:
             x, final_rate, add_bar, add_stake = _with_add(pi, e, end, x, stake, params, roi, suppressed[p], rules,
-                                                          ticks[p], add, ex, None, fee)
+                                                          tick, add, ex, None, fee)
             if add_bar is not None:
                 counts["adds"] += 1
         total = stake + (add_stake or 0.0)
@@ -209,8 +220,11 @@ def run(pairs: dict, whitelist: list, starts: dict, ends: dict, params: ExitPara
         busy[p] = x.idx
         n = len(pi.dates)
         close_date = pi.dates[x.idx] if x.idx < n else pi.dates[-1] + (pi.dates[1] - pi.dates[0])
-        heapq.heappush(open_heap, (close_date, order[p], total, profit_abs))
-        tied += total
+        heapq.heappush(events, (close_date, 1 if x.idx == e else 0, order[p], -total, profit_abs, -1))
+        if add_bar is not None:  # an add ties up its stake from its own fill, not from the trade's entry
+            heapq.heappush(events, (pi.dates[add_bar], 0, order[p], add_stake, 0.0, 0))
+        tied += stake
+        n_open += 1
         counts["entries"] += 1
         trades.append(Trade(p, e, x.idx, date, close_date, final_rate, x.price, total, ratio, profit_abs, x.reason,
                             pi.tag.get(e - 1, ""), add_bar, add_stake))

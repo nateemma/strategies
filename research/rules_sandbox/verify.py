@@ -23,6 +23,7 @@ from research.rules_sandbox.manifest import STRAT
 HERE = Path(__file__).resolve().parent
 PREREG = HERE / "verification_preregistration.json"
 OUT_J, OUT_M = HERE / "verification.json", HERE / "verification.md"
+FIXES = HERE / "replay_fixes.json"
 ARMS = STRAT / "regime" / "arms"
 
 
@@ -174,7 +175,7 @@ def render(rep: dict) -> str:
     for b, cs in sorted(rep["causes"].items()):
         for c, v in sorted(cs.items(), key=lambda kv: -kv[1]["pp"]):
             L.append(f"| {b} | {c} | {v['n']} | {v['pp']:.2f} |")
-    L += ["", "## Replay fixes", ""] + [f"- {x}" for x in rep.get("fixes", [])]
+    L += ["", "## Replay fixes", ""] + [f"- {x['date']}, `{x['where']}`: {x['cause']} Effect: {x['effect']}." for x in rep.get("fixes", [])]
     return "\n".join(L) + "\n"
 
 
@@ -195,7 +196,7 @@ def run(only=None, path: Path = PREREG) -> dict:
         if only is not None and i != only:
             continue
         rows.append(row_result(row, book(row["arm"]), book(row["control"]), tol, pr["early"], pr["late"]))
-    fixes = (json.loads(OUT_J.read_text()).get("fixes", []) if OUT_J.is_file() else [])
+    fixes = json.loads(FIXES.read_text()) if FIXES.is_file() else []
     rep = {"rows": rows, "classes": rate_classes(rows), "causes": {b: causes_of(v) for b, v in done.items()},
            "per_fold": done, "fixes": fixes}
     return rep

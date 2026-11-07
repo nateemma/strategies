@@ -79,7 +79,7 @@ def _startup(book: dict, fold: str, seed: int, col: str | None) -> pd.DataFrame 
     return st.rename(columns={col: "score"}).sort_values(["pair", "date"])[["pair", "date", "score"]]
 
 
-def context(book: dict, fold: str, seed: int | None = None, seeds_for_average=(1, 2)) -> RU.Context:
+def context(book: dict, fold: str, seed: int | None = None, seeds_for_average=()) -> RU.Context:
     seed = book["seed"] if seed is None else seed
     t = C.load_table(book["source"], fold, seed).sort_values(["pair", "date"], kind="mergesort").reset_index(drop=True)
     col = book.get("entry_score")
@@ -92,7 +92,7 @@ def context(book: dict, fold: str, seed: int | None = None, seeds_for_average=(1
             RU.Context(book, fold, seed, t, mask, weights, score)).weights
     others = {}
     for s in seeds_for_average:
-        if s != seed and C.path_for(book["source"], fold, s).is_file():
+        if s != seed:
             others[s] = (C.load_table(book["source"], fold, s), _startup(book, fold, s, col))
     regime = C.load_volreg() if (C.BARS / "volreg.parquet").is_file() else None
     return RU.Context(book, fold, seed, t, mask, weights, score, _startup(book, fold, seed, col), others, regime)
@@ -119,16 +119,33 @@ def apply_rules(ctx: RU.Context, specs) -> tuple:
     return ctx, over
 
 
+def _average_seeds(specs) -> tuple:
+    """The seeds a rule list averages over: the only time another seed's table is read."""
+    return tuple(x for s in specs if s["name"] == "seed_average" for x in s.get("params", {}).get("seeds", (1, 2)))
+
+
 def _book_rules(book: dict) -> list:
     r = book.get("rule")
     return [] if not r else ([r] if isinstance(r, dict) else list(r))
 
 
+def _overlay(b: P.Bars, dates: np.ndarray, row_dates: np.ndarray, rows: pd.DataFrame) -> P.Bars:
+    """The exit inputs the strategy itself saw on this fold's bars: the bars' atr and guard metric come from the whole
+    history, so their warm-up differs from a backtest's (about 5% and 1% of rows)."""
+    idx = np.searchsorted(dates, row_dates)
+    ok = (idx < len(dates)) & (dates[np.minimum(idx, len(dates) - 1)] == row_dates)
+    atr, gm = b.atr.copy(), b.gm.copy()
+    a, g = rows["atr_pct_roll"].to_numpy(float), rows["guard_metric"].to_numpy(float)
+    atr[idx[ok]] = np.nan_to_num(a[ok], nan=0.0)
+    gm[idx[ok]] = np.nan_to_num(g[ok], nan=0.0)
+    return dataclasses.replace(b, atr=atr, gm=gm)
+
+
 def replay_fold(book: dict, fold: str, rule_specs=None, seed: int | None = None, add_book_rule: bool = True) -> tuple:
     """(Result, liveness) for this book's fold, with its own rule and then `rule_specs`."""
     cfg = book["folds"][fold]
-    ctx0 = context(book, fold, seed)
     specs = (_book_rules(book) if add_book_rule else []) + list(rule_specs or [])
+    ctx0 = context(book, fold, seed, _average_seeds(specs))
     ctx, over = apply_rules(ctx0, specs)
     params = ExitParams(**cfg["exit_params"])
     params, rules = R.with_take_profit_rules(params, P.Rules(**over) if over else None)
@@ -142,12 +159,13 @@ def replay_fold(book: dict, fold: str, rule_specs=None, seed: int | None = None,
         if not len(rows):
             continue
         b, vol, dates = C.load_bars(p)
+        b = _overlay(b, dates, dnp[rows], t.iloc[rows])
         sel = rows[ctx.mask[rows]]
         idx = np.searchsorted(dates, dnp[sel])
         ok = (idx < len(dates)) & (dates[np.minimum(idx, len(dates) - 1)] == dnp[sel])
         idx, sel = idx[ok], sel[ok]
         weight = {int(i): float(w) for i, w in zip(idx, ctx.weights[sel], strict=True) if w != 1.0}
-        pairs[p] = R.PairInput(b, vol, dates, idx, weight)
+        pairs[p] = R.PairInput(b, vol, dates, idx, weight, ticks=C.load_ticks(p))
         starts[p] = int(np.searchsorted(dates, np.datetime64(a.tz_localize(None))))
         ends[p] = int(np.searchsorted(dates, np.datetime64(z.tz_localize(None)))) - 1
     h = book.get("held_add")

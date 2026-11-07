@@ -23,7 +23,7 @@ OUT = HERE / "books"
 #: other than the fold class declares its settings. `base` is the class holding width cuts and transition settings.
 BOOKS = {
     "w_aro": dict(source="ARO", seed=1, entry="width", base="NNNC_W_ARO"),
-    "w_aro_s2c": dict(source="ARO", seed=2, entry="width", base="NNNC_W_ARO"),
+    "w_aro_s2c": dict(source="ARO", seed=2, entry="width", base="NNNC_W_ARO_S2C"),
     "cs_aro": dict(source="ARO", seed=1, entry="width", base="NNNC_CS_ARO", sizer=True),
     "cs_aro_s2": dict(source="ARO", seed=2, entry="width", base="NNNC_CS_ARO", sizer=True),
     "cs_aro_hp": dict(source="ARO", seed=1, entry="width", base="NNNC_CS_ARO_HP", sizer=True),
@@ -76,6 +76,14 @@ def _exit_params(cls, rec: dict) -> tuple:
     return params, fam
 
 
+def _fold_threshold(plan: dict, f: dict, res: dict):
+    """A plan without inline thresholds (judge plans like cs_aro_s2): the fold class's own .json, which the run read."""
+    if res["buy"].get("prediction_threshold") is not None:
+        return res["buy"]["prediction_threshold"]
+    j = STRAT / plan["family"] / f"{f['strategy_class']}.json"
+    return json.loads(j.read_text())["params"]["buy"].get("prediction_threshold") if j.is_file() else None
+
+
 def build(book: str, spec: dict) -> dict:
     from evaluation.fingerprint import load_strategy_class
 
@@ -96,7 +104,7 @@ def build(book: str, spec: dict) -> dict:
             "arm_tag": f["arm_tag"], "record_trades_hash": rec.get("trades_hash"), "model_key": key.get("hash"),
             "exit_config_hash": rec.get("exit_config_hash"), "buy": res["buy"], "family": fam,
             "exit_params": dataclasses.asdict(params), "roi": float(roi_map["0"]) if "0" in roi_map else None,
-            "threshold": thr.get(f["fold_id"]) if isinstance(thr, dict) else res["buy"].get("prediction_threshold"),
+            "threshold": thr.get(f["fold_id"]) if isinstance(thr, dict) else _fold_threshold(plan, f, res),
         }
     first = recs[plan["folds"][0]["fold_id"]]
     res = first["framework_resolved"]

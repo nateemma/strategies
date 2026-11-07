@@ -2,15 +2,17 @@
 
 ## R1. Entry walk order
 
-**Decision**: Walk bars in time order and, within a bar, pairs in the config's whitelist order. For each pair: entry first, then that pair's exit. A slot freed by an earlier pair on the same bar is available to a later pair, and not the reverse.
+**Decision**: Walk bars in time order. Within a bar, pairs holding an open trade come first, then the rest in the config's whitelist order. For each pair: entry first, then that pair's exit. So exits of already-open trades free their slots and stakes before any new entry on that bar, whatever the whitelist order; a trade opened and closed on the same bar frees them only for later pairs.
 
-**Rationale**: `freqtrade/optimize/backtesting.py::backtest_loop` does entries (step 2) before exits (steps 4 and 5) per pair, and `time_pair_generator` iterates the whitelist. `entries.py` documents same-bar order as not modelled, and this is the "pair re-sequencing" source named in the spec.
+**Rationale**: `freqtrade/optimize/backtesting.py::backtest_loop` does entries (step 2) before exits (steps 4 and 5) per pair, and `_time_pair_generator_det` lists pairs with open trades first ("Pairs that have open trades should be processed first"). `entries.py` documents same-bar order as not modelled, and this is the "pair re-sequencing" source named in the spec.
+
+**Corrected during verification**: the first version of this decision used whitelist order alone, missing `_time_pair_generator_det`. Verification found it on May 2022's wallet-bound bars (`research/rules_sandbox/replay_fixes.json`).
 
 **Alternatives**: Sort by entry bar only (`entries.py`): rejected because it cannot reproduce contention.
 
 ## R2. Wallet
 
-**Decision**: Model available stake as `(10000 + closed profit) * 0.99 - open stakes` at the point in the walk, and cap stake by it; refuse below the 10 minimum stake. Stake = `min(900 * weight, previous bar's quote volume / 10, available)`, refused if quote volume is below 1,000.
+**Decision**: Model available stake as `min((10000 + closed profit) * 0.99 - open stakes, 10000 + closed profit - open stakes)` at the point in the walk, and cap stake by it; refuse below the 10 minimum stake. Stake = `min(900 * weight, previous bar's quote volume / 10, available)`, refused if quote volume is below 1,000.
 
 **Rationale**: cs_aro sizes up to 1.333x, so ten slots can exceed the 9,900 tradable balance and the wallet binds. `entries.py` lists wallet shrinkage as not modelled. Amount precision rounding (899.x of 900) is left out; its effect is under 0.2% of a stake (`evaluation/books.py::FULL_FILL_TOL`).
 
@@ -40,7 +42,7 @@
 
 **Decision**: `cache.py` builds per-pair `.npz` bar snapshots (dates, OHLCV, atr, rvol, guard metric) once using `feasibility.bars_for`, which needs `research.clfstudy.data.populate` and so may import freqtrade; replay only reads them. They go under the data root, and their build inputs are recorded.
 
-**Note**: `atr_pct_roll` and `guard_metric` from `populate` match the strategy's only where warm-up does not matter, which `entries.py`'s fidelity results support. Verification will expose any drift.
+**Note**: `atr_pct_roll` and `guard_metric` from `populate` differ from the strategy's on about 5% and 1% of rows through warm-up, so replay overlays each fold's table values on them. The price tick is not inferred from a window's prices: bars store `Backtesting.price_pair_prec` (`get_tick_size_over_time`), fixed on a trade at its open.
 
 ## R7. Held-pair add
 

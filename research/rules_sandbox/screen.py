@@ -118,7 +118,8 @@ def screen(rule_name: str, params: dict, book_name: str | None, seeds: list | No
         raise RU.RuleRefused(f"{book_name}: no seed has tables on all folds")
     first = B.load(next(iter(chosen.values()))[0])
     for fold in first["folds"]:
-        ctx, _ = B.apply_rules(B.context(first, fold, next(iter(chosen.values()))[1]), B._book_rules(first))
+        specs = B._book_rules(first) + spec
+        ctx, _ = B.apply_rules(B.context(first, fold, next(iter(chosen.values()))[1], B._average_seeds(specs)), B._book_rules(first))
         RU.check_lookahead(rule, ctx)
     verdicts, gains, live, inert = {}, {}, {}, True
     for seed, (name, override) in chosen.items():

@@ -37,26 +37,37 @@ def test_max_open_trades_in_whitelist_order():
     assert [t.pair for t in r.trades] == ["P0/USDT", "P1/USDT"] and r.counts["no_slot"] == 1
 
 
-def test_slot_freed_by_an_earlier_pair_is_usable_on_the_same_bar_but_not_by_an_earlier_one():
-    """Entry before exit per pair, pairs in whitelist order (research R1)."""
-    def rising(signal):
-        p = _pair(signal)
-        p.bars.high[40] = 110.0  # take-profit fills at open only on later bars; ROI below decides the bar
+def _exits_on_bar_40(signal=(20,)):
+    p = _pair(list(signal))
+    p.bars.high[40] = 110.0  # ROI on bar 40
+    return p
+
+
+def test_open_trades_exit_before_any_new_entry_on_the_bar_whatever_the_whitelist_order():
+    """Backtesting._time_pair_generator_det: pairs with open trades first (research R1)."""
+    for wl in (["A/USDT", "B/USDT"], ["B/USDT", "A/USDT"]):
+        pairs = {"A/USDT": _exits_on_bar_40(), "B/USDT": _pair([39])}
+        r = R.run(pairs, wl, dict.fromkeys(wl, 10), dict.fromkeys(wl, 390), PARAMS, 0.05, R.Execution(max_open=1), use_suppression=False)
+        assert sorted(t.pair for t in r.trades) == ["A/USDT", "B/USDT"], wl
+
+
+def test_a_trade_opened_and_closed_on_one_bar_frees_its_slot_only_for_later_pairs():
+    def same_bar():
+        p = _pair([39])
+        p.bars.high[40] = 110.0
         return p
 
-    a = rising([20])
-    b = _pair([39])
-    c = _pair([39])
-    # A exits on bar 40 through ROI. B sits after A in the whitelist and gets the slot; with A last, it does not.
     wl = ["A/USDT", "B/USDT"]
-    first = R.run({"A/USDT": a, "B/USDT": b}, wl, dict.fromkeys(wl, 10), dict.fromkeys(wl, 390), PARAMS, 0.05,
+    first = R.run({"A/USDT": same_bar(), "B/USDT": _pair([39])}, wl, dict.fromkeys(wl, 10), dict.fromkeys(wl, 390), PARAMS, 0.05,
                   R.Execution(max_open=1), use_suppression=False)
-    assert [t.pair for t in first.trades] == ["A/USDT", "B/USDT"]
-    wl2 = ["C/USDT", "A/USDT"]
-    a2 = rising([20])
-    second = R.run({"C/USDT": c, "A/USDT": a2}, wl2, dict.fromkeys(wl2, 10), dict.fromkeys(wl2, 390), PARAMS, 0.05,
-                   R.Execution(max_open=1), use_suppression=False)
-    assert [t.pair for t in second.trades] == ["A/USDT"] and second.counts["no_slot"] == 1
+    assert first.counts["no_slot"] == 1  # the 1 h minimum hold vetoes ROI on the entry bar, so A stays open
+
+
+def test_entries_on_one_bar_follow_the_whitelist():
+    wl = ["B/USDT", "A/USDT"]
+    r = R.run({"A/USDT": _pair([20]), "B/USDT": _pair([20])}, wl, dict.fromkeys(wl, 10), dict.fromkeys(wl, 390), PARAMS, None,
+              R.Execution(max_open=1))
+    assert [t.pair for t in r.trades] == ["B/USDT"]
 
 
 def test_stake_capped_by_liquidity():

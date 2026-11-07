@@ -1,0 +1,51 @@
+[
+ {
+  "date": "2026-11-07",
+  "where": "research/exit_coupling/paths.py replay",
+  "cause": "fills: freqtrade's should_exit orders Stoploss, ROI, Trailing stoploss, so a stop raised above its post-fill level comes after ROI on the same bar; the replay always checked the stop first. One SOL/USDT trade on 2025-01-19 hit both on a wide bar.",
+  "effect": "wf_aro_a029 f08 wallet difference 0.733 pp -> 0.01 pp; the same trade moved sw_aro_gate, sw_aro_gateoff and sw_aro_c2 by the same amount",
+  "tolerances_changed": false
+ },
+ {
+  "date": "2026-11-07",
+  "where": "research/rules_sandbox/replay.py walk",
+  "cause": "wallet contention: an add's stake was tied up from the trade's entry instead of from the add's own fill, so entries were refused too early while a later add was still in the future.",
+  "effect": "cs_aro_hp f04 refusals and re-sequenced entries removed",
+  "tolerances_changed": false
+ },
+ {
+  "date": "2026-11-07",
+  "where": "research/rules_sandbox/cache.py build-bars, replay.py",
+  "cause": "fills: the price tick was inferred from the smallest gap in a window's prices (0.0043 on SOL/USDT f04). Backtesting.price_pair_prec is per pair and month from get_tick_size_over_time (0.0001 there), fixed on the trade at its open. A stop placed at the market on the bar grace ends rounded above the high and filled at the open instead.",
+  "effect": "cs_aro max wallet difference 0.204 -> 0.046 pp; cs_aro_hp 0.847 -> 0.103 pp",
+  "tolerances_changed": false
+ },
+ {
+  "date": "2026-11-07",
+  "where": "research/rules_sandbox/replay.py walk (and research R1)",
+  "cause": "pair re-sequencing: within a bar freqtrade processes pairs holding open trades first (Backtesting._time_pair_generator_det), so their exits free stake before any new entry. The replay used whitelist order alone, so on a wallet-bound bar it refused entries that freqtrade made. First seen on SOL/USDT 2022-05-11 14:00.",
+  "effect": "y22b f01 trades matched 698 of 716 -> 716 of 716; sizer rating to VERIFIED with the w_aro_s2c snapshot fix",
+  "tolerances_changed": false
+ },
+ {
+  "date": "2026-11-07",
+  "where": "research/rules_sandbox/books.py _overlay",
+  "cause": "fills: atr and guard_metric on the long-history bars differ from what the strategy saw through warm-up; replay now reads the fold's table values for them.",
+  "effect": "cs_aro trade match 0.993 -> 0.995",
+  "tolerances_changed": false
+ },
+ {
+  "date": "2026-11-07",
+  "where": "research/rules_sandbox/snapshot.py",
+  "cause": "not a replay defect: w_aro_s2c was snapshotted with seed-1 width cuts instead of its own class's seed-2 cuts.",
+  "effect": "see the sizer row",
+  "tolerances_changed": false
+ },
+ {
+  "date": "2026-11-07",
+  "where": "research/rules_sandbox/cache.py build_tr_weights",
+  "cause": "fills: stake weights were built from the local history store alone; TransitionSignalMixin._tr_probs first updates the store with the run's own candles, which matters where local history starts late, so such bars fell back to weight 1.",
+  "effect": "y22b transition weights agree with freqtrade's tags on 100% of trades; f00 wallet difference 0.53 -> 0.11 pp",
+  "tolerances_changed": false
+ }
+]

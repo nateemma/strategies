@@ -20,7 +20,9 @@ the calls the way a freqtrade backtest does on each 15m bar `k` of an open trade
   4. the native ROI, detected on high[k] and filled at its target (`_get_close_rate_for_roi`),
      also subject to the veto; skipped on bars where `ignore_roi_if_entry_signal` suppressed it
      (`roi_suppressed`: True for every bar, or the set of suppressed bar indices -- the entry
-     signal itself is not replayed);
+     signal itself is not replayed). A TRAILING stop (raised above where it stood after the fill)
+     comes after ROI, not before: `IStrategy.should_exit` lists Stoploss, ROI, Trailing stoploss
+     (042 verification: the one wide bar where both fired cost a029 0.73 pp on f08);
   5. at the fold's last bar `end` an open trade is force-exited at its close; freqtrade stamps
      that exit one bar later (close_date = the next bar's date), so its index is `end + 1`.
 
@@ -233,8 +235,10 @@ def replay(b: Bars, e: int, open_rate: float, params: ExitParams, *, roi: float 
             params, take_profit=c2_take_profit(rules.take_profit_atr_mult, float(b.atr[e - 1])))
     ft = first_touch(b, e, end, open_rate * (1.0 + rules.target_gain))
     stop = 0.0
+    fill_stop = None
     for k in range(e, end + 1):
         stop = _stop_update(b, e, k, open_rate, params, rules, stop, ft, tick)
+        fill_stop = stop if fill_stop is None else fill_stop
         age_h = (k - e) * params.timeframe_minutes / 60.0
         o = float(b.open[k])
         profit_open = net_from_price_ratio(o / open_rate, fee)
@@ -245,15 +249,16 @@ def replay(b: Bars, e: int, open_rate: float, params: ExitParams, *, roi: float 
         if decision is not None and discretionary_exit_allowed(
                 decision, age_h, params.min_discretionary_hold_hours):
             return Exit(k, o, profit_open, decision)
-        if _at_or_below(float(b.low[k]), stop):
-            px = o if stop > b.high[k] * (1.0 + _EPS) else stop
-            return Exit(k, px, net_from_price_ratio(px / open_rate, fee), CLOSE_STOP)
         blocked = roi_suppressed is True or (
             not isinstance(roi_suppressed, bool) and k in roi_suppressed)
-        if (roi is not None and not blocked
-                and net_from_price_ratio(float(b.high[k]) / open_rate, fee) >= roi
-                and discretionary_exit_allowed(CLOSE_ROI, age_h,
-                                               params.min_discretionary_hold_hours)):
+        roi_hit = (roi is not None and not blocked
+                   and net_from_price_ratio(float(b.high[k]) / open_rate, fee) >= roi
+                   and discretionary_exit_allowed(CLOSE_ROI, age_h,
+                                                  params.min_discretionary_hold_hours))
+        if _at_or_below(float(b.low[k]), stop) and not (roi_hit and stop != fill_stop):
+            px = o if stop > b.high[k] * (1.0 + _EPS) else stop
+            return Exit(k, px, net_from_price_ratio(px / open_rate, fee), CLOSE_STOP)
+        if roi_hit:
             return Exit(k, open_rate * price_ratio_for_net(roi, fee), roi, CLOSE_ROI)
     c = float(b.close[end])
     return Exit(end + 1, c, net_from_price_ratio(c / open_rate, fee), CLOSE_FORCE)

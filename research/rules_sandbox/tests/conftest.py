@@ -39,6 +39,7 @@ def fixture_cache(monkeypatch):
 
     monkeypatch.setattr(C, "load_table", load_table)
     monkeypatch.setattr(C, "load_bars", _bars)
+    monkeypatch.setattr(C, "load_ticks", lambda pair: None)
     monkeypatch.setattr(C, "load_volreg", load_volreg)
     monkeypatch.setattr(C, "path_for", lambda *a, **k: FIX / "absent.parquet")
     monkeypatch.setattr(C, "BARS", FIX)
