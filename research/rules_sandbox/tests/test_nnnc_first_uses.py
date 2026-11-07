@@ -170,3 +170,54 @@ def test_garch_gate_book_cuts_use_the_tail_cut(monkeypatch):
     monkeypatch.setattr(G, "tail_cut", lambda c, f, lv: 2.0)
     c = RU.Context({"book": "t", "folds": {"f00": {"train_timerange": "a-c"}}}, "f00", 1, t, np.ones(2, dtype=bool), np.ones(2), None)
     assert list(RU.get("garch_gate", feature="vol_ratio", tail="high", cuts="book").run(c).mask) == [True, False]
+
+
+def _info(c, v, d, cut):
+    _, info = G.features(c, v, d, cut)
+    return info
+
+
+def test_forecast_frame_does_not_read_later_bars_and_calibrates_on_training():
+    pytest.importorskip("arch")
+    c, v, d = _series()
+    atr = np.full(len(c), 0.005) + 1e-3 * np.sin(np.arange(len(c)) / 50.0)
+    cut, end = d[4000], d[-1]
+    info = _info(c, v, d, cut)
+    a = G.forecast_frame(c, v, d, atr, cut, info, end)
+    c2 = c.copy()
+    c2[5000:] *= 3.0
+    b = G.forecast_frame(c2, v, d, atr, cut, info, end)
+    cols = [x for x in a.columns if x.startswith(("garch_", "atr_", "rolling_", "sig_")) or x == "atr_eq"]
+    assert np.allclose(a.loc[:4999, cols], b.loc[:4999, cols], equal_nan=True)  # forecasts stand on the past
+    tr = a.iloc[:3904]  # targets ending before the cutoff
+    for m in ("garch", "atr", "rolling"):  # same mean as what happened on training rows
+        ok = tr[f"y_96"].notna() & tr[f"{m}_96"].notna()
+        assert np.isclose(tr.loc[ok, f"{m}_96"].mean(), tr.loc[ok, "y_96"].mean(), rtol=1e-6)
+
+
+def test_forecast_target_is_the_next_bars_only_and_stops_at_the_end():
+    pytest.importorskip("arch")
+    c, v, d = _series(5000)
+    info = _info(c, v, d, d[4000])
+    f = G.forecast_frame(c, v, d, np.full(len(c), 0.005), d[4000], info, d[4500])
+    _, r = G.returns(c, v, d)
+    assert np.isclose(f.loc[100, "y_4"], (r[101:105] ** 2).sum())
+    assert f["y_4"].iloc[4497:].isna().all() and f["y_4"].iloc[:4496].notna().all()
+
+
+def test_vol_sizer_lowers_stakes_when_the_forecast_is_high(monkeypatch):
+    t = pd.DataFrame({"pair": "A/USDT", "date": pd.date_range("2023-01-01", periods=3, freq="15min", tz="UTC"), "atr_pct_roll": [0.01, 0.02, np.nan]})
+    monkeypatch.setattr(G, "sizer_ref", lambda c, s: {"median": 0.01, "norm": 1.0})
+    c = RU.Context({"book": "t", "folds": {"f00": {"train_timerange": "a-c"}}}, "f00", 1, t, np.ones(3, dtype=bool), np.full(3, 2.0), None)
+    assert list(RU.get("vol_sizer", source="atr").run(c).weights) == [2.0, 1.0, 2.0]
+
+
+def test_garch_exit_replaces_atr_and_applied_rule_reaches_the_table(monkeypatch):
+    from research.rules_sandbox import books as B
+
+    dates = pd.date_range("2023-01-01", periods=2, freq="15min", tz="UTC")
+    t = pd.DataFrame({"pair": "A/USDT", "date": dates, "atr_pct_roll": [0.01, 0.02]})
+    monkeypatch.setattr(G, "load_forecast", lambda c: pd.DataFrame({"pair": ["A/USDT"], "date": [dates[0]], "atr_eq": [0.05]}))
+    c = RU.Context({"book": "t", "folds": {"f00": {"train_timerange": "a-c"}}}, "f00", 1, t, np.ones(2, dtype=bool), np.ones(2), None)
+    out, over = B.apply_rules(c, [{"name": "garch_exit", "params": {"k": 2.0}}])
+    assert list(out.table["atr_pct_roll"]) == [0.05, 0.02] and over == {"take_profit_atr_mult": 2.0}

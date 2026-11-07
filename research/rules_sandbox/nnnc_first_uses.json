@@ -46,6 +46,21 @@
    {"rule": "garch_gate", "params": {"feature": "asym", "tail": "low", "cuts": "book"}}
   ]
  },
+ "round_3": {
+  "registered": "2026-11-07, at the user's request, after rounds 1 and 2 were seen: GARCH as a volatility predictor, in this order. Not blind.",
+  "forecast_test": "garch.py forecast: on each fold's test bars, GJR forecast vs atr_pct_roll vs the mean squared return of the last 96 bars, for summed squared returns over the next 4, 24, 96 bars with volume. Each scaled per pair and horizon to the realised mean on training rows. QLIKE and rank correlation, on all bars and cs_aro entry rows. Descriptive: it does not gate the arms below.",
+  "sizer": "vol_sizer: stake x clip(median / forecast, 0.5, 1.5) / its mean on cs_aro's entries in the validation tail. Forecast = root of the calibrated 24 h GARCH forecast; source atr uses atr_pct_roll. Applied on top of cs_aro's weights.",
+  "exit": "garch_exit: the exits read the one-bar GARCH forecast at atr_pct_roll's training level (per pair) in place of atr_pct_roll. k = 2.897 is 028's value, unchanged.",
+  "book": "cs_aro, seeds 1 and 2",
+  "screens": [
+   {"rule": "vol_sizer", "params": {"source": "garch"}},
+   {"rule": "vol_sizer", "params": {"source": "atr"}, "note": "the bar"},
+   {"rule": "garch_exit", "params": {}},
+   {"rule": "garch_exit", "params": {"k": 2.897}},
+   {"rule": "atr_take_profit", "params": {"k": 2.897}, "note": "the bar"}
+  ],
+  "garch_vs_atr": "Each GARCH arm is also read against its ATR bar, descriptively: a screen's pass rule compares only with cs_aro."
+ },
  "selection": "Ten rules screened here, on top of the log's earlier count; each one states --rules-tried. No cut, tail or feature is added after results are seen without a new line here saying so.",
  "distant_era": "GARCH and the agree cap have no 2022 run here: a PASS stays PROVISIONAL until one exists (constitution gate 2)."
 }

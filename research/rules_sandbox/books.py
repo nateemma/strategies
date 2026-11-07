@@ -113,6 +113,8 @@ def apply_rules(ctx: RU.Context, specs) -> tuple:
         rule = RU.get(spec["name"], **spec.get("params", {}))
         eff = rule.run(ctx)
         ctx = dataclasses.replace(ctx, mask=eff.mask, weights=eff.weights, score=eff.score)
+        if eff.atr is not None:
+            ctx = dataclasses.replace(ctx, table=ctx.table.assign(atr_pct_roll=eff.atr))
         if spec["name"] == "seed_average":
             ctx = dataclasses.replace(ctx, startup=_average_startup(ctx, tuple(spec.get("params", {}).get("seeds", (1, 2)))))
         over |= eff.exit_rules

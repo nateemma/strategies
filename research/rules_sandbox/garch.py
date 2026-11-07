@@ -16,6 +16,7 @@ Cuts: the pair's own 20% and 80% training quantiles.
 
     PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.rules_sandbox.garch fit [--workers 4]
     ... garch book-cuts round 2's cuts, from the book's entry rows in each validation tail
+    ... garch forecast  the forecast test against atr_pct_roll and a rolling measure, and the sizer and exit inputs
     ... garch corr      correlation with atr_pct_roll, bb_width and volreg, read before any screen
 """
 from __future__ import annotations
@@ -36,6 +37,10 @@ OUT = M.DATA / "garch"
 FITS = HERE / "garch_fits.json"
 CORR = HERE / "garch_corr.json"
 BOOK_CUTS = HERE / "garch_book_cuts.json"
+FC = M.DATA / "garch_forecast"
+FORECAST = HERE / "garch_forecast.json"
+SIZER_REFS = HERE / "garch_sizer_refs.json"
+SIZER_CLIP = (0.5, 1.5)
 FEATURES = ("shock", "vol_ratio", "asym")
 QS = (0.2, 0.8)
 GAP = np.timedelta64(24, "h")
@@ -165,6 +170,132 @@ def fit(workers: int) -> int:
     return 0
 
 
+HORIZONS = (4, 24, 96)  # 1 h, 6 h, 24 h of bars with volume
+
+
+def forecast_frame(close, volume, dates, atr, cutoff: np.datetime64, info: dict, end: np.datetime64) -> pd.DataFrame:
+    """Forecasts made at each bar's close of the summed squared return over the next H bars with volume, and what happened.
+
+    GARCH: sum over k of the seasonal variance times E[h(t+k)], from the fold's fixed parameters. ATR: atr_pct_roll squared.
+    Rolling: the mean squared return of the last 96 bars. Each is scaled per pair and horizon so its mean equals the realised
+    mean on training rows, so the test compares how forecasts move, not their units. `atr_eq` is the one-bar GARCH forecast at
+    atr_pct_roll's training level; `sig_24` the root of the calibrated 24 h forecast."""
+    keep, r = returns(close, volume, dates)
+    d = dates[keep]
+    train = d < cutoff
+    sl = slots(d)
+    scale = seasonal_scale(r[train], sl[train])
+    x = r / scale[sl]
+    n = int(train.sum())
+    g = info["gjr"]
+    h = variance(x, g["omega"], g["alpha"], g["gamma"], g["beta"], g["h0"])[1:]
+    p, s2 = info["persistence"], scale**2
+    c = np.r_[0.0, np.cumsum(r * r)]
+    a = atr[keep]
+    roll = np.full(len(r), np.nan)
+    roll[96:] = (c[97:len(r) + 1] - c[1:len(r) - 95]) / 96.0
+    df = pd.DataFrame({"date": d})
+    for H in HORIZONS:
+        idx = (np.arange(96)[:, None] + np.arange(1, H + 1)) % 96
+        k = np.arange(H)
+        A, B, C = s2[idx].sum(1), (s2[idx] * p**k).sum(1), (s2[idx] * k).sum(1)
+        if p < 1.0 - 1e-6:
+            lr = g["omega"] / (1.0 - p)
+            f = lr * A[sl] + (h - lr) * B[sl]
+        else:
+            f = h * A[sl] + g["omega"] * C[sl]
+        y = np.full(len(r), np.nan)
+        y[:-H] = c[H + 1:] - c[1:-H]
+        y[np.r_[d[H:] > end, np.ones(H, dtype=bool)]] = np.nan
+        fit_rows = np.zeros(len(r), dtype=bool)
+        fit_rows[:max(n - H, 0)] = True  # the target ends before the cutoff
+        for name, raw in (("garch", f), ("atr", a * a), ("rolling", roll)):
+            ok = fit_rows & np.isfinite(raw) & (raw > 0)
+            df[f"{name}_{H}"] = raw * (y[ok].mean() / raw[ok].mean())
+        df[f"y_{H}"] = y
+    one = np.sqrt(np.maximum(h * s2[(sl + 1) % 96], 1e-18))
+    df["atr_eq"] = one * (a[train].mean() / one[train].mean())
+    df["sig_24"] = np.sqrt(df["garch_96"].to_numpy(float))
+    return df
+
+
+def _pair_forecast(pair: str, cutoff: str, info: dict) -> pd.DataFrame:
+    from research.rules_sandbox import cache as C
+
+    b, vol, dates = C.load_bars(pair)
+    day = np.datetime64(f"{cutoff[:4]}-{cutoff[4:6]}-{cutoff[6:]}")
+    df = forecast_frame(b.close, vol, dates, b.atr, day, info, C.LAST_TEST_END.tz_localize(None).to_datetime64())
+    df["date"] = pd.to_datetime(df["date"], utc=True)
+    return df.assign(pair=pair)
+
+
+def _forecast_job(a: tuple) -> dict:
+    """One pair's fold: losses on test rows, the rows the sizer and exit rules read, and the book's tail entry refs' inputs."""
+    pair, fold, cutoff, start, stop, info = a
+    df = _pair_forecast(pair, cutoff, info)
+    a0, z0 = pd.Timestamp(start, tz="UTC"), pd.Timestamp(stop, tz="UTC")
+    return {"pair": pair, "fold": fold, "test": df[(df["date"] >= a0) & (df["date"] <= z0)], "all": df[df["date"] < a0][["date", "sig_24"]].assign(pair=pair)}
+
+
+def _losses(sub: pd.DataFrame) -> dict:
+    """Per horizon and model: QLIKE (mean of log f + y / f) and rank correlation with what happened."""
+    out = {}
+    for H in HORIZONS:
+        ok = sub[f"y_{H}"].notna()
+        for m in ("garch", "atr", "rolling"):
+            ok &= sub[f"{m}_{H}"].notna() & (sub[f"{m}_{H}"] > 0)
+        y = sub.loc[ok, f"y_{H}"].to_numpy(float)
+        for m in ("garch", "atr", "rolling"):
+            f = sub.loc[ok, f"{m}_{H}"].to_numpy(float)
+            out[f"{m}_{H}"] = {"qlike": float(np.mean(np.log(f) + y / f)), "rank": float(pd.Series(f).corr(pd.Series(y), method="spearman")), "n": int(ok.sum())}
+    return out
+
+
+def forecast(workers: int, book_name: str = "cs_aro") -> int:
+    """The forecast test (all bars, and the book's entry rows), the feature files, and the sizer's tail references."""
+    from research.rules_sandbox import books as B
+    from research.rules_sandbox import cache as C
+
+    FC.mkdir(parents=True, exist_ok=True)
+    book, all_fits = B.load(book_name), fits()
+    jobs = []
+    for fold, cfg in book["folds"].items():
+        cut = cfg["train_timerange"].split("-")[1]
+        jobs += [(p, fold, cut, cfg["test_start"], cfg["test_end"], all_fits[cut][p]) for p in all_fits[cut]]
+    perfold: dict = {}
+    with ProcessPoolExecutor(workers) as ex:
+        for j in ex.map(_forecast_job, jobs):
+            perfold.setdefault(j["fold"], []).append(j)
+    res, refs = {}, {}
+    for fold, cfg in book["folds"].items():
+        cut = cfg["train_timerange"].split("-")[1]
+        tests = pd.concat([j["test"] for j in perfold[fold]], ignore_index=True)
+        tests[["pair", "date", "atr_eq", "sig_24"]].to_parquet(FC / f"{cut}.parquet")
+        t = C.load_table("ARO", fold, 1).sort_values(["pair", "date"]).reset_index(drop=True)
+        ent = t.loc[B.base_mask(book, fold, t), ["pair", "date"]]
+        res[fold] = {"all": _losses(tests), "entries": _losses(tests.merge(ent, on=["pair", "date"]))}
+        tail = C.load_table("ARO", fold, 1, "tail").sort_values(["pair", "date"]).reset_index(drop=True)
+        te = tail.loc[B.base_mask(book, fold, tail), ["pair", "date", "atr_pct_roll"]]
+        m = te.merge(pd.concat([j["all"] for j in perfold[fold]], ignore_index=True), on=["pair", "date"], how="left")
+        refs[cut] = {"fold": fold, "entry_rows": len(m)}
+        for src, col in (("garch", "sig_24"), ("atr", "atr_pct_roll")):
+            v = m[col].dropna().to_numpy(float)
+            mid = float(np.median(v))
+            refs[cut][src] = {"median": mid, "norm": float(np.mean(np.clip(mid / v, *SIZER_CLIP)))}
+        print(fold, json.dumps({f"garch_{H}": round(res[fold]['all'][f'garch_{H}']['qlike'] - res[fold]['all'][f'atr_{H}']['qlike'], 4) for H in HORIZONS}), flush=True)
+    SIZER_REFS.write_text(json.dumps(refs, indent=1, sort_keys=True) + "\n")
+    FORECAST.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+    return 0
+
+
+def sizer_ref(cutoff: str, source: str) -> dict:
+    return json.loads(SIZER_REFS.read_text())[cutoff][source]
+
+
+def load_forecast(cutoff: str) -> pd.DataFrame:
+    return pd.read_parquet(FC / f"{cutoff}.parquet")
+
+
 def book_cuts(book_name: str = "cs_aro") -> int:
     """Round 2: 20% and 80% of each feature over the book's own entry rows in the fold's validation tail, pooled across
     pairs. Tails end before the test window. The width book's entries are model-free, so seed 1's tail serves both seeds."""
@@ -239,7 +370,7 @@ def corr() -> int:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fit", "corr", "book-cuts"])
+    ap.add_argument("cmd", choices=["fit", "corr", "book-cuts", "forecast"])
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
-    raise SystemExit({"fit": lambda: fit(a.workers), "corr": corr, "book-cuts": book_cuts}[a.cmd]())
+    raise SystemExit({"fit": lambda: fit(a.workers), "corr": corr, "book-cuts": book_cuts, "forecast": lambda: forecast(a.workers)}[a.cmd]())

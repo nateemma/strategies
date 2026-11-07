@@ -63,6 +63,7 @@ class Effect:
     weights: np.ndarray
     score: np.ndarray | None = None
     exit_rules: dict = field(default_factory=dict)  # paths.Rules overrides
+    atr: np.ndarray | None = None  # replaces the table's atr_pct_roll for the exits' stop and take-profit
 
 
 @dataclass(frozen=True)
@@ -207,6 +208,34 @@ def _width_sizer(ctx: Context, threshold: float | None = None, share: float = 0.
     return Effect(ctx.mask, ctx.weights * w, ctx.score)
 
 
+def _forecast_col(ctx: Context, col: str) -> np.ndarray:
+    from research.rules_sandbox import garch as G
+
+    f = G.load_forecast(ctx.fold_cfg["train_timerange"].split("-")[1])
+    return ctx.table[["pair", "date"]].merge(f[["pair", "date", col]], on=["pair", "date"], how="left")[col].to_numpy(float)
+
+
+def _vol_sizer(ctx: Context, source: str = "garch") -> Effect:
+    """Stake against forecast volatility: median / forecast, clipped, divided by its mean on the book's entries in the
+    validation tail, so expected capital is unchanged. source "atr" (atr_pct_roll) is the bar GARCH has to beat. No forecast = 1."""
+    from research.rules_sandbox import garch as G
+
+    ref = G.sizer_ref(ctx.fold_cfg["train_timerange"].split("-")[1], source)
+    v = _forecast_col(ctx, "sig_24") if source == "garch" else ctx.table["atr_pct_roll"].to_numpy(float)
+    ok = np.isfinite(v) & (v > 0)
+    w = np.ones(len(v))
+    w[ok] = np.clip(ref["median"] / v[ok], *G.SIZER_CLIP) / ref["norm"]
+    return Effect(ctx.mask, ctx.weights * w, ctx.score)
+
+
+def _garch_exit(ctx: Context, k: float | None = None) -> Effect:
+    """The exits read the GARCH one-bar forecast, at atr_pct_roll's training level, instead of atr_pct_roll. With k, also the
+    ATR take-profit at k x that value. No forecast = the table's own value."""
+    a = ctx.table["atr_pct_roll"].to_numpy(float)
+    g = _forecast_col(ctx, "atr_eq")
+    return Effect(ctx.mask, ctx.weights, ctx.score, {} if k is None else {"take_profit_atr_mult": float(k)}, np.where(np.isfinite(g), g, a))
+
+
 def _atr_take_profit(ctx: Context, k: float) -> Effect:
     return Effect(ctx.mask, ctx.weights, ctx.score, {"take_profit_atr_mult": float(k)})
 
@@ -224,6 +253,8 @@ _LIBRARY = {
     "rate_cap": ("cap", ("entry_score", "startup"), _rate_cap),
     "rate_cap_agree": ("sizer", ("entry_score", "startup"), _rate_cap_agree),
     "garch_gate": ("gate", (), _garch_gate),
+    "vol_sizer": ("sizer", (), _vol_sizer),
+    "garch_exit": ("exit", (), _garch_exit),
     "seed_average": ("cap", ("entry_score", "others", "volume"), _seed_average),
     "width_sizer": ("sizer", ("entry_score",), _width_sizer),
     "atr_take_profit": ("exit", (), _atr_take_profit),
@@ -257,6 +288,8 @@ def check_lookahead(rule: Rule, ctx: Context, cuts=(0.25, 0.5, 0.75)) -> None:
         keep = (ctx.table["date"] < cut).to_numpy()
         same_m = np.array_equal(part.mask, full.mask[keep])
         same_w = np.allclose(part.weights, full.weights[keep])
+        if full.atr is not None and not np.allclose(part.atr, full.atr[keep], equal_nan=True):
+            raise LookaheadRefused(f"{rule.name}: its exit input changes when bars from {cut} on are removed: it reads the future")
         if not (same_m and same_w):
             bad = np.flatnonzero((part.mask != full.mask[keep]) | ~np.isclose(part.weights, full.weights[keep]))[0]
             row = ctx.table[keep].iloc[bad]
