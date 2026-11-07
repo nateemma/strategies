@@ -301,6 +301,16 @@ and tested on the four 2022 quarters. The models have seen the future, so this i
 
   Averaging does not steady the cap: its early cost is the largest of the three (f04 −7.5, f07 −3.4,
   f03 −2.3 pp) and the 2022 gain (+10.3) sits between the seeds'.
+- **Rate cap seed 3** (`research/bear2022/fixes_s3_*.json`, pre-registered; rates by `rates_s2.py --seed 3`). FAIL
+  on the rule (early gain −0.3 < +1 pp), but the cleanest of the three seeds.
+
+  | arm | %/yr (early / late) | down-market folds pp | 2022 | 2022 max DD | verdict |
+  |---|---:|---:|---:|---:|---|
+  | `mt2b` seed 3 | 11.6 (17.5 / 4.8) | +1.2 | −56.0 | 42.5 | control; vs seed 1 −3.7 / −5.8, vs seed 2 −6.8 / −6.3 (n.s.) |
+  | rc seed 3 | 12.3 (17.4 / 6.4) | +0.2 | −30.0 | 34.6 | FAIL vs mt2b s3, −0.3 / +2.7, p 0.85 |
+
+  Three seeds, rc minus uncapped: early −1.1 / −8.7 / −0.3 pp (0 of 3 ≥ 0), late +0.6 / +1.2 / +2.7
+  (3 of 3), 2022 +24.1 / +6.3 / +26.1 (3 of 3). Seed 2's early cost is the outlier.
 - **A/B: training with vs without 2022** (`research/bear2022/ab_*.json`, pre-registered, `mt2bn22` = mt2b with
   2021-12-30..2022-12-31 dropped from every fold's training rows). **NO CLEAR EFFECT**: without 2022 makes 64.59 pp
   (17.5%/yr; early 25.9, late 7.9) vs 52.31 (14.2%/yr; 19.4 / 8.2). The early gain (+12.8 pp) is mostly one fold

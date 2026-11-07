@@ -1,0 +1,346 @@
+{
+ "mt2b_s3": {
+  "pass": true,
+  "folds": {
+   "f00": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 171,
+    "pass": true
+   },
+   "f01": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 81,
+    "pass": true
+   },
+   "f02": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 115,
+    "pass": true
+   },
+   "f03": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 254,
+    "pass": true
+   },
+   "f04": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 494,
+    "pass": true
+   },
+   "f05": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 376,
+    "pass": true
+   },
+   "f06": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 225,
+    "pass": true
+   },
+   "f07": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 453,
+    "pass": true
+   },
+   "f08": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 413,
+    "pass": true
+   },
+   "f09": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 141,
+    "pass": true
+   },
+   "f10": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 137,
+    "pass": true
+   },
+   "f11": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 314,
+    "pass": true
+   },
+   "f12": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 122,
+    "pass": true
+   },
+   "f13": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 145,
+    "pass": true
+   },
+   "f14": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 80,
+    "pass": true
+   }
+  }
+ },
+ "y22b_s3": {
+  "pass": true,
+  "folds": {
+   "f00": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 548,
+    "pass": true
+   },
+   "f01": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 738,
+    "pass": true
+   },
+   "f02": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 365,
+    "pass": true
+   },
+   "f03": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 244,
+    "pass": true
+   }
+  }
+ },
+ "mt2brc_s3": {
+  "pass": true,
+  "folds": {
+   "f00": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 164,
+    "rc_vetoed": 155,
+    "rc_log_lines": 9,
+    "rc_table": true,
+    "rc_entries_ok_share": 0.9878048780487805,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f01": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 79,
+    "rc_vetoed": 148,
+    "rc_log_lines": 9,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f02": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 104,
+    "rc_vetoed": 734,
+    "rc_log_lines": 10,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f03": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 183,
+    "rc_vetoed": 1003,
+    "rc_log_lines": 10,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f04": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 410,
+    "rc_vetoed": 2956,
+    "rc_log_lines": 10,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f05": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 340,
+    "rc_vetoed": 2052,
+    "rc_log_lines": 10,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f06": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 203,
+    "rc_vetoed": 1301,
+    "rc_log_lines": 10,
+    "rc_table": true,
+    "rc_entries_ok_share": 0.9950738916256158,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f07": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 324,
+    "rc_vetoed": 3589,
+    "rc_log_lines": 10,
+    "rc_table": true,
+    "rc_entries_ok_share": 0.9969135802469136,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f08": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 362,
+    "rc_vetoed": 2116,
+    "rc_log_lines": 10,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f09": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 140,
+    "rc_vetoed": 575,
+    "rc_log_lines": 10,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f10": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 137,
+    "rc_vetoed": 319,
+    "rc_log_lines": 10,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f11": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 203,
+    "rc_vetoed": 3415,
+    "rc_log_lines": 10,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f12": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 111,
+    "rc_vetoed": 603,
+    "rc_log_lines": 10,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f13": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 117,
+    "rc_vetoed": 557,
+    "rc_log_lines": 10,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f14": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 77,
+    "rc_vetoed": 89,
+    "rc_log_lines": 10,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   }
+  }
+ },
+ "y22brc_s3": {
+  "pass": true,
+  "folds": {
+   "f00": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 345,
+    "rc_vetoed": 4500,
+    "rc_log_lines": 9,
+    "rc_table": true,
+    "rc_entries_ok_share": 0.9971014492753624,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f01": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 435,
+    "rc_vetoed": 9544,
+    "rc_log_lines": 9,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f02": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 314,
+    "rc_vetoed": 1244,
+    "rc_log_lines": 9,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   },
+   "f03": {
+    "record": true,
+    "newer_than_prereg": true,
+    "n_trades": 199,
+    "rc_vetoed": 1073,
+    "rc_log_lines": 9,
+    "rc_table": true,
+    "rc_entries_ok_share": 1.0,
+    "rc_entries_ok_share_full_window": 1.0,
+    "pass": true
+   }
+  }
+ },
+ "pass": true
+}
