@@ -993,5 +993,13 @@
    "tail_rows": 205673
   }
  },
- "note_aro": "NNNC: research/rules_sandbox/nnnc_rates.py, the same rule on each ARO model's own validation tail"
+ "note_aro": "NNNC: research/rules_sandbox/nnnc_rates.py, the same rule on each ARO model's own validation tail",
+ "rates_y22aro": {
+  "20230102-20260907": {
+   "fold": "y22",
+   "rate": 0.00193,
+   "threshold": 0.8,
+   "tail_rows": 142027
+  }
+ }
 }

@@ -18,7 +18,9 @@ Against existing walk-forward records, with tolerances frozen before the compari
 
 Every row matches at least 99.2% of trades, with fold wallets within 0.42 pp. The replay fixes were found on those rows, so seed 3 was held out afterwards: `mt2brc_s3` vs `mt2b_s3` matches 99.7%, wallets within 0.08 pp, gains -0.26 / +2.69 vs freqtrade -0.32 / +2.69 ([verification_holdout.json](verification_holdout.json)). Each fix is in [replay_fixes.json](replay_fixes.json) with its freqtrade mechanism.
 
-**Not modelled:** all3k stake-to-fill and partial fills (they wait on the 036 cost model), and rules that change a model or its training. A cap on NNNC has no freqtrade arm yet: the cap rating comes from NNMT.
+The cap has also been checked on NNNC, on a freqtrade arm run after the rating froze: 99.9% trade match, wallets within 0.07 pp, gains -9.24 / +1.04 vs freqtrade -9.29 / +1.04 ([nnnc_first_uses.md](nnnc_first_uses.md)).
+
+**Not modelled:** all3k stake-to-fill and partial fills (they wait on the 036 cost model), and rules that change a model or its training.
 
 ## Use
 
