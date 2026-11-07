@@ -114,24 +114,71 @@ def _rate(ctx: Context, rates_key: str | None, rate: float | None, scale: float)
     if rate is not None:
         return float(rate) * scale
     allr = json.loads(RATES.read_text())
-    key = rates_key or ("rates" if ctx.seed == 1 else f"rates_s{ctx.seed}")
+    # NNNC's rates are per threshold: the entry threshold on a model-entry book, the agree threshold on a sizer book
+    prefix = "rates" if ctx.book.get("source") != "ARO" else ("rates_cs_aro" if ctx.book.get("sizer") else "rates_aro")
+    key = rates_key or (prefix if ctx.seed == 1 else f"{prefix}_s{ctx.seed}")
     tr = ctx.fold_cfg["train_timerange"]
     if tr not in allr.get(key, {}):
         raise RuleRefused(f"rate_cap: no rate for {tr} in {key}; pass rate= (taken from a validation tail, never the test window)")
     return float(allr[key][tr]["rate"]) * scale
 
 
-def _rate_cap(ctx: Context, rates_key: str | None = None, rate: float | None = None, scale: float = 1.0) -> Effect:
-    r = _rate(ctx, rates_key, rate, scale)
-    keep = np.ones(len(ctx.table), dtype=bool)
+def _under_cap(ctx: Context, r: float) -> np.ndarray:
+    """True where the score is below its pair's rolling cap (past bars only; no cap until min periods)."""
+    under = np.zeros(len(ctx.table), dtype=bool)
     pairs = ctx.table["pair"].to_numpy()
     for pair in pd.unique(pairs):
         rows = np.flatnonzero(pairs == pair)
         st = ctx.startup.loc[ctx.startup["pair"] == pair, "score"].to_numpy(float)
         p = np.r_[st, ctx.score[rows]]
         cap = rolling_cap(p, r)[len(st):]
-        keep[rows] = ~(np.isfinite(cap) & ~(ctx.score[rows] >= cap))
-    return Effect(ctx.mask & keep, ctx.weights, ctx.score)
+        under[rows] = np.isfinite(cap) & ~(ctx.score[rows] >= cap)
+    return under
+
+
+def _rate_cap(ctx: Context, rates_key: str | None = None, rate: float | None = None, scale: float = 1.0) -> Effect:
+    return Effect(ctx.mask & ~_under_cap(ctx, _rate(ctx, rates_key, rate, scale)), ctx.weights, ctx.score)
+
+
+def _sizer_factor(agree: np.ndarray, share: float, weights) -> np.ndarray:
+    wa, wd = float(weights[0]), float(weights[1])
+    return np.where(agree, wa, wd) / (share * wa + (1.0 - share) * wd)
+
+
+def _rate_cap_agree(ctx: Context, rates_key: str | None = None, rate: float | None = None, scale: float = 1.0) -> Effect:
+    """The rate cap where a sizer book's model acts: entries stay; `agree` also needs the score at or above the cap."""
+    sizer = ctx.book.get("sizer")
+    if not sizer:
+        raise RuleRefused(f"rate_cap_agree: {ctx.book['book']} has no sizer")
+    thr = float(ctx.fold_cfg["threshold"])
+    agree = np.nan_to_num(ctx.score, nan=0.0) > thr
+    capped = agree & ~_under_cap(ctx, _rate(ctx, rates_key, rate, scale))
+    w = _sizer_factor(capped, sizer["share"], sizer["weights"]) / _sizer_factor(agree, sizer["share"], sizer["weights"])
+    return Effect(ctx.mask, ctx.weights * w, ctx.score)
+
+
+def _garch_gate(ctx: Context, feature: str, tail: str, q: float = 0.2) -> Effect:
+    """No entry in a tail of a GARCH feature, cut at the pair's own training quantile (research.rules_sandbox.garch). A bar
+    with no feature is not vetoed. `persistence` has one value per pair and fold: its tail is the half of pairs above or
+    below that fold's median."""
+    from research.rules_sandbox import garch as G
+
+    cutoff = ctx.fold_cfg["train_timerange"].split("-")[1]
+    fits = G.fits()[cutoff]
+    pair = ctx.table["pair"]
+    if feature == "persistence":
+        vals = {p: f["persistence"] for p, f in fits.items()}
+        mid = float(np.median(list(vals.values())))
+        v = pair.map(vals).to_numpy(float)
+        off = (v > mid) if tail == "high" else (v < mid)
+        return Effect(ctx.mask & ~(off & np.isfinite(v)), ctx.weights, ctx.score)
+    if feature not in G.FEATURES or tail not in ("high", "low") or q != 0.2:
+        raise RuleRefused(f"garch_gate: no cut for {feature!r} {tail!r} q={q}")
+    v = ctx.table[["pair", "date"]].merge(G.load(cutoff)[["pair", "date", feature]], on=["pair", "date"], how="left")[feature].to_numpy(float)
+    level = {"high": "0.8", "low": "0.2"}[tail]
+    cut = pair.map({p: f["cuts"][feature][level] for p, f in fits.items()}).to_numpy(float)
+    off = (v > cut) if tail == "high" else (v < cut)
+    return Effect(ctx.mask & ~(off & np.isfinite(v) & np.isfinite(cut)), ctx.weights, ctx.score)
 
 
 def _seed_average(ctx: Context, seeds=(1, 2), threshold: float = 0.8) -> Effect:
@@ -172,6 +219,8 @@ _LIBRARY = {
     "null": ("null", (), _null),
     "volreg_gate": ("gate", ("regime",), _volreg_gate),
     "rate_cap": ("cap", ("entry_score", "startup"), _rate_cap),
+    "rate_cap_agree": ("sizer", ("entry_score", "startup"), _rate_cap_agree),
+    "garch_gate": ("gate", (), _garch_gate),
     "seed_average": ("cap", ("entry_score", "others", "volume"), _seed_average),
     "width_sizer": ("sizer", ("entry_score",), _width_sizer),
     "atr_take_profit": ("exit", (), _atr_take_profit),

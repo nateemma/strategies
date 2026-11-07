@@ -1,0 +1,36 @@
+{
+ "registered": "2026-11-07, before any of these rules was screened or backtested",
+ "request": "User, 2026-11-07: port the rate cap to NNNC; run GARCH using NNNC, not NNMT.",
+ "already_seen": "Earlier on these folds: rate_cap on mt2b (FAIL) and volreg_gate on cs_aro (FAIL), screening_log.jsonl lines 1 and 3. The volreg gate is a volatility gate, so the GARCH gates are not independent of it. Late-half results of cs_aro and wf_aro_g24 are not blind.",
+ "pass_rule": "research/rules_sandbox/screen_rule.json, unchanged: the judge_one PASS rule on every cached seed, at least 2 seeds. A screen is never a verdict.",
+ "rate_cap": {
+  "values": "RC_WINDOW 2880, RC_MIN_PERIODS 672, rate scale 1.0, as NNMT. Rate per fold = the share of that model's validation-tail bars at or above its threshold, from research/rules_sandbox/nnnc_rates.py, never the test window. Entry threshold = the fold class's prediction_threshold rounded to 2 decimals, as BaseNNStrategy's parameter rounds it. Agree threshold = the book's own, 4 decimals.",
+  "screens": [
+   {"rule": "rate_cap", "book": "wf_aro_g24", "seeds": [1, 2], "note": "The exact port: NNNC's model-entry book."},
+   {"rule": "rate_cap_agree", "book": "cs_aro", "seeds": [1, 2], "note": "The reference book's entries are model-free, so the cap acts on the sizer's agree decision. Entries stay."}
+  ],
+  "not_screened": "rate_cap as an entry veto on cs_aro: the rate is a few percent of all bars, so it would turn the width book into the model's own book rather than test a cap on it.",
+  "freqtrade_arm": {
+   "class": "NNNC_A_Raw_Open_RC (2022: NNNC_A_Raw_Open_RC_Y22, as its control with the in-profit add)", "plans": ["plan_wf_aro_rc", "plan_y22aro_rc"], "controls": ["wf_aro_g24", "y22aro"],
+   "purpose": "Runs whatever the screen says: the cap's VERIFIED rating came from NNMT only. wf_aro_rc seed 1 is compared with the screen under verification_preregistration.json's tolerances, unchanged. y22aro_rc is the descriptive 2022 run (models trained on 2023-26)."
+  }
+ },
+ "garch": {
+  "values": "research/rules_sandbox/garch.py: per pair and train cutoff, GJR-GARCH(1,1) and GARCH(1,1), zero mean, Student-t, on deseasonalised 15m returns of bars with volume, parameters from bars before the cutoff only. EGARCH and 1h / 4h returns are not run.",
+  "first": "Correlation with atr_pct_roll, bb_width and volreg, per pair by rank, over all bars and cs_aro entry rows, written to garch_corr.json before any GARCH screen. It is reported whatever it shows; it stops nothing.",
+  "book": "cs_aro, seeds 1 and 2",
+  "cuts": "Veto the pair's own training 20% tail; persistence: the half of pairs above or below that fold's median.",
+  "screens": [
+   {"rule": "garch_gate", "params": {"feature": "shock", "tail": "low"}},
+   {"rule": "garch_gate", "params": {"feature": "shock", "tail": "high"}},
+   {"rule": "garch_gate", "params": {"feature": "vol_ratio", "tail": "high"}},
+   {"rule": "garch_gate", "params": {"feature": "vol_ratio", "tail": "low"}},
+   {"rule": "garch_gate", "params": {"feature": "asym", "tail": "high"}},
+   {"rule": "garch_gate", "params": {"feature": "asym", "tail": "low"}},
+   {"rule": "garch_gate", "params": {"feature": "persistence", "tail": "high"}},
+   {"rule": "garch_gate", "params": {"feature": "persistence", "tail": "low"}}
+  ]
+ },
+ "selection": "Ten rules screened here, on top of the log's earlier count; each one states --rules-tried. No cut, tail or feature is added after results are seen without a new line here saying so.",
+ "distant_era": "GARCH and the agree cap have no 2022 run here: a PASS stays PROVISIONAL until one exists (constitution gate 2)."
+}

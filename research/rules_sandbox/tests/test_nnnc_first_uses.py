@@ -1,0 +1,160 @@
+"""The rate cap on NNNC and the GARCH features (nnnc_first_uses.json)."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from research.rules_sandbox import garch as G
+from research.rules_sandbox import rules as RU
+
+STRAT = Path(RU.__file__).resolve().parents[2]
+sys.path[:0] = [str(STRAT / "NNNC")]
+
+
+def _ctx(n=3000):
+    rng = np.random.default_rng(1)
+    dates = pd.date_range("2023-01-01", periods=n, freq="15min", tz="UTC")
+    t = pd.DataFrame({"pair": "A/USDT", "date": dates, "volume": 1.0})
+    s = rng.random(n)
+    book = {"book": "t", "source": "ARO", "entry_score": "p_buy", "sizer": {"share": 0.5, "weights": [1.0, 0.5]},
+            "folds": {"f00": {"train_timerange": "20210101-20230101", "threshold": 0.5}}}
+    sd = pd.date_range(end=dates[0] - pd.Timedelta("15min"), periods=64, freq="15min", tz="UTC")
+    st = pd.DataFrame({"pair": "A/USDT", "date": sd, "score": rng.random(64)})
+    w = np.where(s > 0.5, 1.0, 0.5) / 0.75
+    return RU.Context(book, "f00", 1, t, np.ones(n, dtype=bool), w, s, st, {}, None)
+
+
+def test_rate_keys_follow_the_book(monkeypatch, tmp_path):
+    f = tmp_path / "r.json"
+    f.write_text('{"rates_aro": {"x": {"rate": 0.1}}, "rates_aro_s2": {"x": {"rate": 0.2}}, "rates_cs_aro": {"x": {"rate": 0.3}}, "rates": {"x": {"rate": 0.4}}}')
+    monkeypatch.setattr(RU, "RATES", f)
+    c = _ctx()
+    c.book["folds"]["f00"]["train_timerange"] = "x"
+    assert RU._rate(c, None, None, 1.0) == 0.3  # sizer book
+    c.book = {**c.book, "sizer": None}
+    assert RU._rate(c, None, None, 1.0) == 0.1
+    c.seed = 2
+    assert RU._rate(c, None, None, 1.0) == 0.2
+    c.seed, c.book = 1, {**c.book, "source": "MT2B"}
+    assert RU._rate(c, None, None, 1.0) == 0.4
+
+
+def test_agree_cap_keeps_entries_and_only_lowers_agreeing_stakes():
+    c = _ctx()
+    e = RU.get("rate_cap_agree", rate=0.1).run(c)
+    assert np.array_equal(e.mask, c.mask)
+    changed = ~np.isclose(e.weights, c.weights)
+    assert changed.any()
+    assert (c.score[changed] > 0.5).all()  # only rows that agreed
+    assert np.allclose(e.weights[changed], 0.5 / 0.75)  # now weighted as a disagree
+    assert np.allclose(e.weights[c.score <= 0.5], c.weights[c.score <= 0.5])
+
+
+def test_agree_cap_is_past_only():
+    RU.check_lookahead(RU.get("rate_cap_agree", rate=0.1), _ctx())
+
+
+def test_agree_cap_scales_a_tr_weight_rather_than_replacing_it():
+    c = _ctx()
+    base = RU.get("rate_cap_agree", rate=0.1).run(c).weights
+    c2 = _ctx()
+    c2.weights = c2.weights * (4.0 / 3.0)
+    assert np.allclose(RU.get("rate_cap_agree", rate=0.1).run(c2).weights, base * 4.0 / 3.0)
+
+
+def test_agree_cap_refused_without_a_sizer():
+    c = _ctx()
+    c.book = {**c.book, "sizer": None}
+    with pytest.raises(RU.RuleRefused):
+        RU.get("rate_cap_agree", rate=0.1).run(c)
+
+
+def test_nnnc_mixin_matches_the_sandbox_rule():
+    from _rate_cap import rolling_cap
+
+    p = np.random.default_rng(2).random(4000)
+    assert np.allclose(rolling_cap(p, 0.05, RU.RC_WINDOW, RU.RC_MIN_PERIODS), RU.rolling_cap(p, 0.05), equal_nan=True)
+
+
+def _series(n=6000, seed=3):
+    """A GJR process with a known time-of-day pattern."""
+    rng = np.random.default_rng(seed)
+    dates = np.datetime64("2021-01-01T00:00") + np.arange(n) * np.timedelta64(15, "m")
+    pat = 1.0 + 0.5 * np.sin(2 * np.pi * G.slots(dates) / 96)
+    h, x = 1.0, np.zeros(n)
+    for t in range(n):
+        x[t] = np.sqrt(h) * rng.standard_t(6) / np.sqrt(1.5)
+        h = 0.05 + 0.05 * x[t] ** 2 + 0.1 * x[t] ** 2 * (x[t] < 0) + 0.85 * h
+    r = 1e-3 * pat * x
+    return 100.0 * np.exp(np.cumsum(r)), np.ones(n), dates
+
+
+def test_returns_skip_bars_without_volume_and_gaps():
+    dates = np.datetime64("2021-01-01T00:00") + np.arange(6) * np.timedelta64(15, "m")
+    dates[3:] += np.timedelta64(2, "D")
+    c = np.array([1.0, 2.0, 4.0, 8.0, 16.0, 32.0])
+    keep, r = G.returns(c, np.array([1, 0, 1, 1, 1, 1.0]), dates)
+    assert list(keep) == [0, 2, 3, 4, 5]
+    assert np.isclose(r[1], np.log(4.0))  # from the last bar with volume
+    assert r[2] == 0.0  # across the gap
+    assert np.isclose(r[3], np.log(2.0))
+
+
+def test_variance_recursion_is_the_gjr_definition():
+    x = np.array([1.0, -2.0, 0.5])
+    h = G.variance(x, 0.1, 0.05, 0.1, 0.8, 1.0)
+    assert np.isclose(h[1], 0.1 + 0.05 * 1.0 + 0.8 * 1.0)
+    assert np.isclose(h[2], 0.1 + 0.05 * 4.0 + 0.1 * 4.0 + 0.8 * h[1])
+    assert len(h) == 4
+
+
+def test_seasonal_scale_reads_only_the_bars_passed():
+    r = np.r_[np.ones(96), 100 * np.ones(96)]
+    sl = np.r_[np.arange(96), np.arange(96)]
+    assert np.allclose(G.seasonal_scale(r[:96], sl[:96]), 1.0)
+
+
+def test_features_reproduce_the_fit_and_do_not_read_later_bars():
+    pytest.importorskip("arch")
+    c, v, d = _series()
+    cut = d[4000]
+    df, info = G.features(c, v, d, cut)  # raises if the filter differs from the fit's conditional volatility
+    assert info["train_bars"] == 4000 and info["gjr"]["gamma"] > 0
+    c2 = c.copy()
+    c2[5000:] *= 3.0  # later bars change: parameters come from before the cutoff, so nothing earlier moves
+    df2, info2 = G.features(c2, v, d, cut)
+    assert info2["gjr"] == info["gjr"]
+    a, b = df.iloc[:5000], df2.iloc[:5000]
+    assert np.allclose(a[["shock", "vol_ratio", "asym"]], b[["shock", "vol_ratio", "asym"]], equal_nan=True)
+
+
+def test_shock_uses_the_forecast_made_before_the_bar():
+    c, v, d = _series(800)
+    keep, r = G.returns(c, v, d)
+    x = r / np.std(r)
+    h = G.variance(x, 0.05, 0.05, 0.1, 0.85, 1.0)
+    x2 = x.copy()
+    x2[500] = 50.0
+    h2 = G.variance(x2, 0.05, 0.05, 0.1, 0.85, 1.0)
+    assert h2[500] == h[500] and h2[501] != h[501]
+
+
+@pytest.mark.parametrize("feature,tail", [("shock", "low"), ("shock", "high"), ("persistence", "high")])
+def test_garch_gate_vetoes_its_tail_and_keeps_a_bar_without_a_feature(monkeypatch, feature, tail):
+    dates = pd.date_range("2023-01-01", periods=4, freq="15min", tz="UTC")
+    t = pd.DataFrame({"pair": ["A/USDT"] * 2 + ["B/USDT"] * 2, "date": list(dates[:2]) + list(dates[:2])})
+    g = pd.DataFrame({"pair": ["A/USDT", "B/USDT", "B/USDT"], "date": [dates[0], dates[0], dates[1]], "shock": [-5.0, 5.0, 0.0]})
+    fits = {"c": {"A/USDT": {"persistence": 0.99, "cuts": {"shock": {"0.2": -1.0, "0.8": 1.0}}},
+                  "B/USDT": {"persistence": 0.90, "cuts": {"shock": {"0.2": -1.0, "0.8": 1.0}}}}}
+    monkeypatch.setattr(G, "load", lambda c: g)
+    monkeypatch.setattr(G, "fits", lambda: fits)
+    book = {"book": "t", "folds": {"f00": {"train_timerange": "a-c"}}}
+    c = RU.Context(book, "f00", 1, t, np.ones(4, dtype=bool), np.ones(4), None)
+    e = RU.get("garch_gate", feature=feature, tail=tail).run(c)
+    want = {("shock", "low"): [True, False, False, False], ("shock", "high"): [False, False, True, False],
+            ("persistence", "high"): [True, True, False, False]}[(feature, tail)]
+    assert list(~e.mask) == want
