@@ -1,0 +1,115 @@
+{
+ "note": "Held out: seed 3 was never compared while the replay fixes were made (they were found on the pre-registered rows). Same tolerances.",
+ "row": {
+  "class": "cap",
+  "arm": "mt2brc_s3",
+  "control": "mt2b_s3",
+  "seed": 3,
+  "pass": true,
+  "gain_error_pp": 0.06225667043685901,
+  "gain_tests": {
+   "early": {
+    "replay": -0.25874332956314205,
+    "real": -0.32100000000000106,
+    "error": 0.06225667043685901,
+    "limit": 1.0,
+    "within": true,
+    "sign_ok": true,
+    "pass": true
+   },
+   "late": {
+    "replay": 2.685821342065213,
+    "real": 2.6920000000000006,
+    "error": 0.006178657934787779,
+    "limit": 1.0,
+    "within": true,
+    "sign_ok": true,
+    "pass": true
+   }
+  }
+ },
+ "arm_level": {
+  "match": 0.9969584319026699,
+  "match_ok": true,
+  "wallet_diff_max": 0.08166941858895083,
+  "wallet_ok": true,
+  "wallet_diffs": {
+   "f00": 0.0004941892601344477,
+   "f01": -0.0006810176996743245,
+   "f02": 0.024732174922640127,
+   "f03": 0.057651398781894514,
+   "f04": -0.03889466022650456,
+   "f05": 0.000941286481800141,
+   "f06": 0.08166941858895083,
+   "f07": 0.0017505946828606511,
+   "f08": 0.01682806876909293,
+   "f09": 0.000950540193918048,
+   "f10": 0.0008312171516970945,
+   "f11": -0.013321140444401358,
+   "f12": -0.0007662701695098917,
+   "f13": 0.0004010190899672583,
+   "f14": 0.028345170821729937
+  }
+ },
+ "control_level": {
+  "match": 0.9974475326148611,
+  "match_ok": true,
+  "wallet_diff_max": 0.05156493311050525,
+  "wallet_ok": true,
+  "wallet_diffs": {
+   "f00": 0.00044395092437365946,
+   "f01": -0.0007186550978715012,
+   "f02": 0.024149559230458806,
+   "f03": 0.02611120424169222,
+   "f04": -0.035791722346556476,
+   "f05": 0.0002682818653116925,
+   "f06": -0.0006208375726708404,
+   "f07": 0.05156493311050525,
+   "f08": 0.02045229978612184,
+   "f09": 0.001048948993918497,
+   "f10": 0.0004693253570888789,
+   "f11": -0.01217007299539663,
+   "f12": -0.0011115826718940403,
+   "f13": 0.0021499583086908025,
+   "f14": 0.028608386568752753
+  }
+ },
+ "causes": {
+  "arm": {
+   "fills: same entry, different exit": {
+    "n": 1,
+    "pp": 0.079
+   },
+   "pair re-sequencing: the pair was held in the replay": {
+    "n": 3,
+    "pp": 0.32
+   },
+   "other: entry only in the replay": {
+    "n": 4,
+    "pp": 0.346
+   },
+   "fills: stake differs": {
+    "n": 0,
+    "pp": 0.085
+   }
+  },
+  "control": {
+   "fills: same entry, different exit": {
+    "n": 1,
+    "pp": 0.079
+   },
+   "fills: stake differs": {
+    "n": 0,
+    "pp": 0.119
+   },
+   "pair re-sequencing: the pair was held in the replay": {
+    "n": 3,
+    "pp": 0.32
+   },
+   "other: entry only in the replay": {
+    "n": 4,
+    "pp": 0.308
+   }
+  }
+ }
+}

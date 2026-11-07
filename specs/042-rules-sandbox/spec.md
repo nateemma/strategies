@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-07
 
-**Status**: Draft
+**Status**: Built 2026-11-07
 
 **Input**: User description: "Rules sandbox — feature description is in the brief at research/rules_sandbox/BRIEF.md": a fast, freqtrade-free environment for screening entry gates, caps, sizers and exit variants on FIXED model scores, verified against freqtrade on NNNC and NNMT, with a promotion path for rules that pass into the shared strategy-agnostic layer (utils/EntryFramework.py).
 

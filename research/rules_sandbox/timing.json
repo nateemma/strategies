@@ -1,0 +1,1 @@
+{"date": "2026-11-07", "command": "screen --book mt2b --rule rate_cap --seeds 1,2,3", "folds": 15, "seeds": 3, "seconds": 23, "target_seconds": 600, "machine": "the user's Apple Silicon machine, while no MLX job ran", "outcome": "FAIL on every seed, as the freqtrade arms"}

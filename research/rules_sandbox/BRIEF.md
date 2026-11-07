@@ -1,5 +1,7 @@
 # Brief: post-model rules sandbox (input for /speckit-specify)
 
+**Superseded by `specs/042-rules-sandbox/spec.md` (built 2026-11-07; see `README.md` here).** Its "Decisions" and "Acceptance" sketches below are history: the spec's tolerances differ (the gain test is per half, not per fold) and an explained divergence does not pass.
+
 Status: drafted 2026-11-06 (user request). The bear2022 thread it waited on completed 2026-11-07 (no rule passed); the
 cross-sectional rank cap was tested there, failed, and is out of this brief (user 2026-11-07). Ready for
 /speckit-specify.

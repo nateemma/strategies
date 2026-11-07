@@ -37,7 +37,7 @@ Expected: `verification.md` with a VERIFIED or UNVERIFIED rating per class, and 
 time research.rules_sandbox.screen --book mt2b --rule rate_cap --seeds 1,2,3
 ```
 
-Expected: under 10 minutes (SC-003), a `SCREEN` label, and one new line in `screening_log.jsonl`. Its gains should be close to the recorded rate cap's (mean early and late gains in `research/bear2022`).
+Expected: under 10 minutes (SC-003; about 23 seconds measured), a `SCREEN` label, outcome FAIL on every seed as on freqtrade, and one new line in `screening_log.jsonl`. Seed 3's gains are about -0.26 and +2.69 against freqtrade's -0.32 and +2.69.
 
 ```bash
 research.rules_sandbox.screen --book cs_aro --rule null --seeds 1,2
@@ -47,7 +47,11 @@ Expected: trades byte-identical to control, and flagged INERT (SC-006).
 
 ## 5. Hook regression
 
-Re-run cs_aro and mt2b for 15 folds (`research/rules_sandbox/PROMOTION.md` gives the commands), and compare `trades_hash` with the records. Expected: 15 of 15 (SC-002).
+```bash
+research.rules_sandbox.bytecheck
+```
+
+Re-runs cs_aro and mt2b for 15 folds under `sc042_bytecheck_*` tags, and compares `trades_hash` with the records. Expected: 15 of 15 on each (SC-002).
 
 ## 6. Promotion walk
 

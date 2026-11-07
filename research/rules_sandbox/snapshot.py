@@ -37,6 +37,7 @@ BOOKS = {
     "mt2b_s3": dict(source="MT2B", seed=3, entry="recorded", base="NNMT2_LR_RI_TBA_BT"),
     "mt2brc": dict(source="MT2B", seed=1, entry="recorded", base="NNMT2_LR_RI_TBA_BT_RC", rule={"name": "rate_cap", "params": {}}),
     "mt2brc_s2": dict(source="MT2B", seed=2, entry="recorded", base="NNMT2_LR_RI_TBA_BT_RC", rule={"name": "rate_cap", "params": {"rates_key": "rates_s2"}}),
+    "mt2brc_s3": dict(source="MT2B", seed=3, entry="recorded", base="NNMT2_LR_RI_TBA_BT_RC", rule={"name": "rate_cap", "params": {"rates_key": "rates_s3"}}),
     "mt2b_e12": dict(source="MT2B", seed=1, entry="recorded", base="NNMT2_LR_RI_TBA_BT_E12", rule={"name": "seed_average", "params": {"seeds": [1, 2]}}),
     "mt2brc_e12": dict(source="MT2B", seed=1, entry="recorded", base="NNMT2_LR_RI_TBA_BT_RC_E12",
                        rule=[{"name": "seed_average", "params": {"seeds": [1, 2]}}, {"name": "rate_cap", "params": {"rates_key": "rates_e12"}}]),
@@ -45,7 +46,7 @@ BOOKS = {
 }
 #: book -> seeds it can run, by book name per seed
 SEEDS = {"cs_aro": {1: "cs_aro", 2: "cs_aro_s2"}, "w_aro": {1: "w_aro", 2: "w_aro_s2c"},
-         "mt2b": {1: "mt2b", 2: "mt2b_s2", 3: "mt2b_s3"}, "mt2brc": {1: "mt2brc", 2: "mt2brc_s2"}}
+         "mt2b": {1: "mt2b", 2: "mt2b_s2", 3: "mt2b_s3"}, "mt2brc": {1: "mt2brc", 2: "mt2brc_s2", 3: "mt2brc_s3"}}
 
 
 def _record(fold: dict) -> dict:

@@ -44,7 +44,7 @@ def append_log(entry: dict, path: Path = LOG) -> dict:
 
 
 def rules_tried(path: Path = LOG) -> int:
-    return sum(1 for x in log_lines(path) if x.get("outcome") and not x.get("near_miss_of"))
+    return sum(1 for x in log_lines(path) if x.get("outcome") and not x.get("near_miss_of") and x.get("rule") != "null")
 
 
 def rating(kind: str, path: Path = VERIFICATION) -> tuple:
