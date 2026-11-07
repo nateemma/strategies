@@ -1,0 +1,112 @@
+{
+ "run_id": "y22cs_aro_rvb",
+ "family": "NNNC",
+ "base_strategy": "NNNC_CS_ARO_RVB_Y22",
+ "anchored": false,
+ "min_train_days": 730,
+ "test_days": 90,
+ "data_start": "2021-01-01",
+ "data_end": "2026-09-07",
+ "config": "user_data/strategies/config/config_wf.json",
+ "params_snapshot": "user_data/strategies/evaluation/folds/params_20261013-g24_NNNC_A_Raw_Open.json",
+ "params_sha": "10d203e2ad2ee9da",
+ "validated": true,
+ "validation_errors": [],
+ "namespacing_note": "renamed off the default NNNC_WF_* so this plan cannot inherit another strategy's models: run_folds namespaces by seed only and get_model_path keys off the class name.",
+ "note": "research/rules_sandbox/nnnc_first_uses.json round_7; never trains",
+ "folds": [
+  {
+   "fold_id": "f00",
+   "train_start": "2023-01-02",
+   "train_end": "2026-09-07",
+   "test_start": "2022-01-01",
+   "test_end": "2022-04-01",
+   "train_timerange": "20230102-20260907",
+   "test_timerange": "20220101-20220401",
+   "test_days": 90,
+   "strategy_class": "Y22CSRVB_f00",
+   "model_dir": "user_data/strategies/saved_data/Y22CSRVB_f00",
+   "arm_tag": "y22cs_aro_rvb_f00",
+   "status": "planned"
+  },
+  {
+   "fold_id": "f01",
+   "train_start": "2023-01-02",
+   "train_end": "2026-09-07",
+   "test_start": "2022-04-01",
+   "test_end": "2022-07-01",
+   "train_timerange": "20230102-20260907",
+   "test_timerange": "20220401-20220701",
+   "test_days": 90,
+   "strategy_class": "Y22CSRVB_f01",
+   "model_dir": "user_data/strategies/saved_data/Y22CSRVB_f01",
+   "arm_tag": "y22cs_aro_rvb_f01",
+   "status": "planned"
+  },
+  {
+   "fold_id": "f02",
+   "train_start": "2023-01-02",
+   "train_end": "2026-09-07",
+   "test_start": "2022-07-01",
+   "test_end": "2022-10-01",
+   "train_timerange": "20230102-20260907",
+   "test_timerange": "20220701-20221001",
+   "test_days": 90,
+   "strategy_class": "Y22CSRVB_f02",
+   "model_dir": "user_data/strategies/saved_data/Y22CSRVB_f02",
+   "arm_tag": "y22cs_aro_rvb_f02",
+   "status": "planned"
+  },
+  {
+   "fold_id": "f03",
+   "train_start": "2023-01-02",
+   "train_end": "2026-09-07",
+   "test_start": "2022-10-01",
+   "test_end": "2023-01-01",
+   "train_timerange": "20230102-20260907",
+   "test_timerange": "20221001-20230101",
+   "test_days": 90,
+   "strategy_class": "Y22CSRVB_f03",
+   "model_dir": "user_data/strategies/saved_data/Y22CSRVB_f03",
+   "arm_tag": "y22cs_aro_rvb_f03",
+   "status": "planned"
+  }
+ ],
+ "model_source": "plan_y22aro.json",
+ "thresholds": {
+  "f00": 0.762,
+  "f01": 0.762,
+  "f02": 0.762,
+  "f03": 0.762
+ },
+ "threshold_picks": {
+  "f00": {
+   "target_share": 0.5,
+   "achieved_share": 0.5007,
+   "run_starts": 741,
+   "buy_argmax_share": 0.9946,
+   "source": "research/control_sizer/pick.py on plan_y22cs_aro_pick.json (the same training window; one model for all four quarters)"
+  },
+  "f01": {
+   "target_share": 0.5,
+   "achieved_share": 0.5007,
+   "run_starts": 741,
+   "buy_argmax_share": 0.9946,
+   "source": "research/control_sizer/pick.py on plan_y22cs_aro_pick.json (the same training window; one model for all four quarters)"
+  },
+  "f02": {
+   "target_share": 0.5,
+   "achieved_share": 0.5007,
+   "run_starts": 741,
+   "buy_argmax_share": 0.9946,
+   "source": "research/control_sizer/pick.py on plan_y22cs_aro_pick.json (the same training window; one model for all four quarters)"
+  },
+  "f03": {
+   "target_share": 0.5,
+   "achieved_share": 0.5007,
+   "run_starts": 741,
+   "buy_argmax_share": 0.9946,
+   "source": "research/control_sizer/pick.py on plan_y22cs_aro_pick.json (the same training window; one model for all four quarters)"
+  }
+ }
+}

@@ -179,3 +179,20 @@ Registered before either screen (`nnnc_first_uses.json` round_6); not blind. Whe
 | rolling sizer, down-move guard | -15.67 | +1.14 | -13.99 | -1.71 | -1.11 |
 
 The guard halves the crash cost (-4.0 pp against -7.2) but does not remove it. Its 15-fold gain (about +2 pp in total, all late) is smaller than one bear year's cost. Not bear-robust; not adopted.
+
+## Round 7: breadth guard, then a narrower clip
+
+Registered before either screen (`nnnc_first_uses.json` round_7); not blind. Both screens PASS on both seeds (screens 35 and 36), so each ran in freqtrade on the 15 folds, the forward window and 2022 (pp, arm minus control):
+
+| Variant | Screen, seed 1 / seed 2 | Freqtrade 15 folds | Forward | 2022 (Q2) |
+|---|---|---|---|---|
+| no guard (round 5) | -0.18 / +6.62, -0.48 / +6.01 | -0.20 / +6.61 | +0.05 | -7.20 (-6.83) |
+| **breadth guard** | +1.03 / +1.07, +0.58 / +1.27 | **+1.05 / +1.39**, judge PASS | +0.08 | **-1.57** (-1.73) |
+| down-move guard, clip 0.8-1.25 | +0.60 / +1.05, +0.14 / +1.36 | +0.59 / +1.05, judge PASS | -0.07 | -2.50 (-2.09) |
+
+- **Breadth guard:** no up-weight when more than half of the pairs fell over their last 96 bars. It is on 50% of bars, and its freqtrade guard matches the sandbox at 200 of 200 sampled times.
+- **Sandbox check:** passes for both (99.5% trade match). Breadth's late gain is +1.07 in the sandbox against +1.39 in freqtrade, inside the tolerance; its wallets are within 0.34 pp.
+- **Freqtrade judge:** PASS for both, PROVISIONAL. Paired, Sharpe and maxDD are all UNCHANGED, so neither gain is distinguishable from zero.
+- **What the guard buys:** it cuts the 2022 cost from -7.2 to -1.6 pp, and the late gain falls from +6.6 to +1.4 with it. Most of the unguarded gain came from up-weights made while the market was falling, which is the same exposure that lost in 2022.
+- **Size:** the breadth sizer's total, +2.4 pp over 3.7 years, is about 0.7 %/yr, and 2022 alone costs 1.6. The forward window is flat for both. Adoption is the user's call; nothing is switched on.
+- `--rules-tried` = 32.

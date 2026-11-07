@@ -36,10 +36,12 @@ def rolling_vol(close: np.ndarray, volume: np.ndarray, dates: np.ndarray, with_r
 
 class RollingVolSizerMixin:
     RV_CLIP = (0.5, 1.5)
-    #: round 6: "down" = no up-weight when the pair's return over the same bars is < 0 (norm "norm_down")
+    #: round 6 "down": no up-weight when the pair's return over the same bars is < 0; round 7 "breadth": no up-weight
+    #: when more than half of the whitelist pairs with a value (at least BREADTH_MIN_PAIRS) have a negative return
     RV_GUARD = None
-    MODEL_KEY_IGNORED = ("RV_CLIP", "RV_GUARD")
-    MODEL_KEY_METHODS_IGNORED = ("rv_factor", "_rv_ref")
+    BREADTH_MIN_PAIRS = 6
+    MODEL_KEY_IGNORED = ("RV_CLIP", "RV_GUARD", "BREADTH_MIN_PAIRS")
+    MODEL_KEY_METHODS_IGNORED = ("rv_factor", "_rv_ref", "_rv_norm_key", "_rv_breadth_on", "_rv_at")
 
     def _rv_ref(self) -> dict:
         cache = self.__dict__.get("_rv_ref_cache")
@@ -51,25 +53,44 @@ class RollingVolSizerMixin:
             cache = self.__dict__["_rv_ref_cache"] = refs[key]
         return cache
 
+    def _rv_norm_key(self) -> str:
+        """research/rules_sandbox/garch_pole.norm_key."""
+        base = "norm" if self.RV_GUARD is None else f"norm_{self.RV_GUARD}"
+        lo, hi = self.RV_CLIP
+        return base if (lo, hi) == (0.5, 1.5) else f"{base}_clip{lo}-{hi}"
+
+    def _rv_at(self, pair: str, signal) -> tuple:
+        """(rolling vol, its 96-bar return) at the pair's last bar with volume at or before the signal candle."""
+        df, _ = self.dp.get_analyzed_dataframe(pair, self.timeframe)
+        if df is None or df.empty:
+            return float("nan"), float("nan")
+        df = df[df["date"] <= signal]
+        if df.empty:
+            return float("nan"), float("nan")
+        return rolling_vol(df["close"].to_numpy(float), df["volume"].to_numpy(float),
+                           df["date"].dt.tz_localize(None).to_numpy("datetime64[ns]"), with_return=True)
+
+    def _rv_breadth_on(self, signal) -> bool:
+        rets = [self._rv_at(p, signal)[1] for p in self.dp.current_whitelist()]
+        rets = [r for r in rets if np.isfinite(r)]
+        return len(rets) >= self.BREADTH_MIN_PAIRS and sum(r < 0 for r in rets) / len(rets) > 0.5
+
     def rv_factor(self, pair: str, current_time) -> float:
         from freqtrade.exchange import timeframe_to_minutes
 
-        df, _ = self.dp.get_analyzed_dataframe(pair, self.timeframe)
         signal = current_time - timedelta(minutes=timeframe_to_minutes(self.timeframe))
-        df = df[df["date"] <= signal]
-        if df.empty:
-            return 1.0
-        v, ret = rolling_vol(df["close"].to_numpy(float), df["volume"].to_numpy(float),
-                             df["date"].dt.tz_localize(None).to_numpy("datetime64[ns]"), with_return=True)
+        v, ret = self._rv_at(pair, signal)
         if not (np.isfinite(v) and v > 0):
             return 1.0
         ref = self._rv_ref()
         f = float(np.clip(v / ref["median"], *self.RV_CLIP))
-        if self.RV_GUARD is None:
-            return f / ref["norm"]
-        if self.RV_GUARD != "down":
+        if self.RV_GUARD == "down":
+            f = min(f, 1.0) if ret < 0 else f
+        elif self.RV_GUARD == "breadth":
+            f = min(f, 1.0) if self._rv_breadth_on(signal) else f
+        elif self.RV_GUARD is not None:
             raise ValueError(f"{type(self).__name__}: RV_GUARD {self.RV_GUARD!r}")
-        return (min(f, 1.0) if ret < 0 else f) / ref["norm_down"]
+        return f / ref[self._rv_norm_key()]
 
     def custom_stake_amount(self, pair, current_time, current_rate, proposed_stake, min_stake,
                             max_stake, leverage, entry_tag, side, **kwargs):

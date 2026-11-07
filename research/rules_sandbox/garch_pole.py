@@ -272,12 +272,38 @@ def guard_on(t: pd.DataFrame, guard: str | None) -> np.ndarray:
         return v < 0
     if guard == "down":
         return _rows(t, "ret96") < 0
+    if guard == "breadth":
+        v = breadth().reindex(pd.DatetimeIndex(t["date"]), method="ffill").to_numpy(float)
+        return v > 0.5
     raise ValueError(f"guard {guard!r}")
 
 
-def factor(v: np.ndarray, median: float, on: np.ndarray) -> np.ndarray:
-    """clip(v / median, 0.5, 1.5), capped at 1 where the guard is on; NaN where v is missing."""
-    f = np.clip(v / median, *G.SIZER_CLIP)
+BREADTH_MIN_PAIRS = 6
+
+
+@lru_cache(maxsize=1)
+def breadth() -> pd.Series:
+    """round_7: the share of whitelist pairs whose ret96 (as of their last bar with volume) is < 0; NaN under 6 pairs."""
+    from research.rules_sandbox import cache as C
+
+    wide = pd.concat({p: rolling_series(p).set_index("date")["ret96"] for p in C.whitelist()}, axis=1).sort_index().ffill()
+    n = wide.notna().sum(axis=1)
+    share = (wide < 0).sum(axis=1) / n
+    return share.where(n >= BREADTH_MIN_PAIRS)
+
+
+#: (guard, clip) variants with a norm in rolling_refs.json
+VARIANTS = (("btc", None), ("down", None), ("breadth", None), ("down", (0.8, 1.25)))
+
+
+def norm_key(guard: str | None, clip=None) -> str:
+    base = "norm" if guard is None else f"norm_{guard}"
+    return base if clip is None or tuple(clip) == G.SIZER_CLIP else f"{base}_clip{clip[0]}-{clip[1]}"
+
+
+def factor(v: np.ndarray, median: float, on: np.ndarray, clip=None) -> np.ndarray:
+    """clip(v / median, lo, hi) (default 0.5-1.5), capped at 1 where the guard is on; NaN where v is missing."""
+    f = np.clip(v / median, *(G.SIZER_CLIP if clip is None else clip))
     return np.where(on, np.minimum(f, 1.0), f)
 
 
@@ -296,7 +322,7 @@ def rolling_refs(book_name: str = "cs_aro") -> int:
         v = rolling_vol(ent)
         good = np.isfinite(v) & (v > 0)
         mid = float(np.median(v[good]))
-        norms = {f"norm_{g}": float(np.mean(factor(v[good], mid, guard_on(ent, g)[good]))) for g in ("btc", "down")}
+        norms = {norm_key(g, c): float(np.mean(factor(v[good], mid, guard_on(ent, g)[good], c))) for g, c in VARIANTS}
         v = v[good]
         scale = {}
         for p in C.whitelist():
@@ -330,7 +356,7 @@ def y22() -> int:
     v = rolling_vol(ent)
     good = np.isfinite(v) & (v > 0)
     mid = float(np.median(v[good]))
-    norms = {f"norm_{g}": float(np.mean(factor(v[good], mid, guard_on(ent, g)[good]))) for g in ("btc", "down")}
+    norms = {norm_key(g, c): float(np.mean(factor(v[good], mid, guard_on(ent, g)[good], c))) for g, c in VARIANTS}
     v = v[good]
     refs = json.loads(ROLLING_REFS.read_text())
     refs["20260907"] = {"fold": "y22", "entry_rows": int(len(v)), "median": mid, "norm": float(np.mean(np.clip(v / mid, *G.SIZER_CLIP))), **norms}

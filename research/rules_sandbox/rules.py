@@ -252,19 +252,23 @@ def _garch_exit(ctx: Context, k: float | None = None) -> Effect:
     return Effect(ctx.mask, ctx.weights, ctx.score, {} if k is None else {"take_profit_atr_mult": float(k)}, np.where(np.isfinite(g), g, a))
 
 
-def _rolling_sizer(ctx: Context, guard: str | None = None) -> Effect:
+def _rolling_sizer(ctx: Context, guard: str | None = None, clip=None) -> Effect:
     """Stake WITH rolling vol (garch_pole.rolling_vol): vol / median, clipped, divided by its mean on the book's
-    validation-tail entries, so expected capital is unchanged. With a guard (round 6: "btc", "down"), no up-weight
-    where the guard is on, and the norm is the guarded factor's. No measure = 1."""
+    validation-tail entries, so expected capital is unchanged. With a guard (round 6: "btc", "down"; round 7:
+    "breadth"), no up-weight where the guard is on; `clip` (round 7) narrows 0.5-1.5. The norm is that variant's.
+    No measure = 1."""
     from research.rules_sandbox import garch_pole as GP
 
-    if guard not in (None, "btc", "down"):
+    if guard not in (None, "btc", "down", "breadth"):
         raise RuleRefused(f"rolling_sizer: guard {guard!r}")
     ref = GP.rolling_ref(ctx.fold_cfg["train_timerange"].split("-")[1])
+    key = GP.norm_key(guard, clip)
+    if key not in ref:
+        raise RuleRefused(f"rolling_sizer: no {key} in rolling_refs.json (registered variants: garch_pole.VARIANTS)")
     v = GP.rolling_vol(ctx.table)
     ok = np.isfinite(v) & (v > 0)
     w = np.ones(len(v))
-    w[ok] = GP.factor(v[ok], ref["median"], GP.guard_on(ctx.table, guard)[ok]) / ref["norm" if guard is None else f"norm_{guard}"]
+    w[ok] = GP.factor(v[ok], ref["median"], GP.guard_on(ctx.table, guard)[ok], clip) / ref[key]
     return Effect(ctx.mask, ctx.weights * w, ctx.score)
 
 
