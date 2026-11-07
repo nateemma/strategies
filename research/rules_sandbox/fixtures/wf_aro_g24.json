@@ -1,0 +1,82 @@
+{
+ "book": "wf_aro_g24",
+ "entry": {
+  "kind": "recorded"
+ },
+ "entry_score": "p_buy",
+ "execution": {
+  "headroom": 10.0,
+  "max_open": 10,
+  "min_quote_volume": 1000.0,
+  "min_stake": 10.0,
+  "stake": 900.0,
+  "tradable_ratio": 0.99,
+  "wallet": 10000.0
+ },
+ "family_kind": "NNNC",
+ "folds": {
+  "f00": {
+   "arm_tag": "wf_aro_g24_f00",
+   "buy": {
+    "entry_adx_threshold": -1.0,
+    "entry_atr_pct": -1.0,
+    "entry_bb_width_threshold": -1.0,
+    "entry_close_norm_threshold": 5.0,
+    "entry_enable_guards": true,
+    "entry_guard_threshold": 5.0,
+    "entry_rvol_threshold": -1.0
+   },
+   "class": "NNNC_ARO_f00",
+   "exit_config_hash": "8cb9364ac89c7b92",
+   "exit_params": {
+    "atr_stoploss_cap": -0.04,
+    "atr_stoploss_floor": -0.06,
+    "atr_stoploss_multiplier": 4.0,
+    "cexit_enable_profit_checks": true,
+    "fee_per_side": 0.001,
+    "max_hold_days": 10,
+    "metric_overbought_threshold": 0.98,
+    "min_discretionary_hold_hours": 1.0,
+    "roi": null,
+    "static_stoploss": -0.05,
+    "stoploss_grace_hours": 24.0,
+    "stoploss_grace_level": -0.27,
+    "take_profit": 0.022,
+    "take_profit_atr_mult": null,
+    "timeframe_minutes": 15,
+    "unclog_12h_hours": 12.0,
+    "unclog_12h_min_profit": 0.005,
+    "unclog_1d_hours": 24.0,
+    "use_atr_adaptive_stoploss": true,
+    "use_volume_confirmation_stoploss": true
+   },
+   "family": "reversion",
+   "model_key": "58c62d0df75807bd",
+   "record_trades_hash": "6e32009f6dd2bc9c",
+   "roi": 0.05,
+   "test_days": 90,
+   "test_end": "2023-04-01",
+   "test_start": "2023-01-01",
+   "test_timerange": "20230101-20230401",
+   "threshold": 0.7336807381367683,
+   "train_timerange": "20210101-20230101"
+  }
+ },
+ "gate": null,
+ "held_add": null,
+ "ignore_roi_if_entry_signal": true,
+ "params_sha": "10d203e2ad2ee9da",
+ "plan": "wf_aro_g24",
+ "rule": null,
+ "seed": 1,
+ "sizer": null,
+ "source": "ARO",
+ "startup_candle_count": 64,
+ "tr": null,
+ "whitelist": [
+  "ZEC/USDT",
+  "SOL/USDT",
+  "NEAR/USDT",
+  "AAVE/USDT"
+ ]
+}
