@@ -149,3 +149,19 @@ Pre-registered as `round_5.confirmation`. The class is `NNNC_CS_ARO_RV` (`NNNC/_
 - **2022:** it loses 7.2 pp, nearly all in Q2 2022 (-17.74 vs -10.91; the Luna and 3AC collapse). More stake at high volatility is more stake in a crash. The 2022 control's agree threshold is 0.762, from `research/control_sizer/pick.py` on a pick-only copy of the plan (its leak guard refuses a training window after the test); its verify shows 0 tag mismatches over 2,736 entry bars. Width cut 0.0784 (f14's).
 
 **Reading:** not bear-robust. The late gain rests on two folds, and in a crash the same rule costs more than the late gain. The rule stays as screened; nothing is adopted.
+
+## Round 6: the rolling sizer with a crash guard
+
+Registered before either screen (`nnnc_first_uses.json` round_6); not blind. Where the guard is on, the factor is capped at 1 (no up-weight), and the norm is the guarded factor's mean on tail entries.
+
+| Guard | Seed 1 | Seed 2 | Screen label |
+|---|---|---|---|
+| none (round 5) | -0.18 / +6.62 | -0.48 / +6.01 | FAIL |
+| `btc`: BTC below its 768-bar EMA (on 49% of bars) | +0.20 / +0.61 | -0.22 / +0.62 | INERT (judge INCONCLUSIVE) |
+| `down`: the pair's own 96-bar return < 0 | +0.47 / +1.92 | -0.01 / +2.27 | INERT (judge INCONCLUSIVE) |
+
+- **Neither passes on its gains:** seed 2's early half is <= 0 in both. Neither goes to freqtrade (pre-registered), so their 2022 cost is not measured.
+- **The INERT label is an instrument blind spot, not a null.** The screen and the judge call a rule inert when no trade's identity changes. A sizer that only changes stakes changes no identity, so it gets that label even though profits move. Round 5's sizer escaped the label only because its larger stakes reshuffled some trades. The labels are recorded as the frozen rules give them; the gains above are the reading.
+- **The BTC guard keeps 0.6 of the 6.6 pp late gain.** So the gainful up-weights were mostly made while BTC was below its EMA, the same condition as the 2022 crash. This guard cannot separate the good high-volatility entries from the crash.
+- **The down-move guard keeps about a third of the late gain** and evens out the early half.
+- `--rules-tried` = 30.

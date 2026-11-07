@@ -275,3 +275,13 @@ def test_price_pole_gate_vetoes_the_named_tail_only(monkeypatch):
     assert list(np.flatnonzero(~lo)) == [0, 5]
     with pytest.raises(RU.RuleRefused):
         RU._price_pole_gate(c, "mid")
+
+
+def test_guarded_factor_withholds_only_the_up_weight():
+    from research.rules_sandbox import garch_pole as GP
+
+    v = np.array([0.5, 1.0, 2.0, 4.0, 0.5, 2.0])
+    on = np.array([False, False, False, False, True, True])
+    assert list(GP.factor(v, 1.0, on)) == [0.5, 1.0, 1.5, 1.5, 0.5, 1.0]
+    with pytest.raises(ValueError):
+        GP.guard_on(pd.DataFrame({"pair": ["A"], "date": [pd.Timestamp("2024-01-01", tz="UTC")]}), "up")

@@ -91,6 +91,14 @@
    "y22": "Descriptive, like y22aro: Y22ARO's one model (trained 2023-01-02 to 2026-09-07), 2022 quarters. Control NNNC_CS_ARO_Y22 = NNNC_CS_ARO with width cut 0.07839 (f14's, the latest walk-forward cut) for 20230102-20260907, and the agree threshold picked by research/control_sizer/pick.py on its validation tail at share 0.5. Arm NNNC_CS_ARO_RV_Y22, rolling references from that tail's width-book entries. XRP has no 2022 data."
   }
  },
+ "round_6": {
+  "registered": "2026-11-07, at the user's request (option 1, then option 2), both before either was screened. NOT blind: both target the 2022 Q2 loss of round 5's confirmation, and the direction comes from round 4.",
+  "rule": "rolling_sizer with a guard. Raw factor = clip(rolling vol / median, 0.5, 1.5), as round 5. When the guard is on, the factor is capped at 1: no up-weight, down-weights stay. Then divided by the guarded factor's own mean on cs_aro's validation-tail entries (rolling_refs.json norm_<guard>), so expected capital is unchanged. Median unchanged.",
+  "option_1": {"rule": "rolling_sizer", "params": {"guard": "btc"}, "guard_on": "btctrend < 0 at the signal bar: BTC close below its 768-bar EMA (utils/RegimeState.btctrend, feature 026's instrument, default span), from BTC/USDT 15m closes up to that bar."},
+  "option_2": {"rule": "rolling_sizer", "params": {"guard": "down"}, "guard_on": "the pair's own log return over the same last 96 bars with volume is < 0: the volatility came with a fall (the leverage effect, from the user's research)."},
+  "book": "cs_aro, seeds 1 and 2, screen_rule.json unchanged",
+  "then": "A screen PASS goes to freqtrade (15 folds, forward window, 2022) as round 5's confirmation did; a FAIL is reported with its 2022 cost unknown. No threshold other than 0 is tried."
+ },
  "selection": "Ten rules screened here, on top of the log's earlier count; each one states --rules-tried. No cut, tail or feature is added after results are seen without a new line here saying so.",
  "distant_era": "GARCH and the agree cap have no 2022 run here: a PASS stays PROVISIONAL until one exists (constitution gate 2)."
 }

@@ -233,14 +233,52 @@ def rolling_series(pair: str) -> pd.DataFrame:
     c = np.r_[0.0, np.cumsum(r * r)]
     v = np.full(len(r), np.nan)
     v[H - 1:] = np.sqrt((c[H:] - c[:len(r) - H + 1]) / H)
+    lp = np.log(b.close[keep])
+    ret = np.full(len(r), np.nan)
+    ret[H:] = lp[H:] - lp[:-H]  # over the same 96 returns as rolling vol
     at = np.searchsorted(keep, np.arange(len(dates)), side="right") - 1  # the last bar with volume at or before each bar
-    out = np.where(at >= 0, v[np.maximum(at, 0)], np.nan)
-    return pd.DataFrame({"date": pd.to_datetime(dates, utc=True), "rolling_vol": out, "atr": b.atr})
+    ok, a0 = at >= 0, np.maximum(at, 0)
+    return pd.DataFrame({"date": pd.to_datetime(dates, utc=True), "rolling_vol": np.where(ok, v[a0], np.nan),
+                         "ret96": np.where(ok, ret[a0], np.nan), "atr": b.atr})
+
+
+def _rows(t: pd.DataFrame, col: str) -> np.ndarray:
+    s = pd.concat([rolling_series(p).assign(pair=p) for p in t["pair"].unique()], ignore_index=True)
+    return t[["pair", "date"]].merge(s[["pair", "date", col]], on=["pair", "date"], how="left")[col].to_numpy(float)
 
 
 def rolling_vol(t: pd.DataFrame) -> np.ndarray:
-    s = pd.concat([rolling_series(p).assign(pair=p) for p in t["pair"].unique()], ignore_index=True)
-    return t[["pair", "date"]].merge(s[["pair", "date", "rolling_vol"]], on=["pair", "date"], how="left")["rolling_vol"].to_numpy(float)
+    return _rows(t, "rolling_vol")
+
+
+@lru_cache(maxsize=1)
+def btc_trend() -> pd.Series:
+    """utils/RegimeState.btctrend on BTC/USDT 15m closes: close / EMA(768) - 1, causal."""
+    from research.clfstudy.data import load_pair
+    from utils import RegimeState as RS
+
+    btc = load_pair("BTC/USDT")
+    s = RS.btctrend(btc)
+    s.index = pd.to_datetime(btc["date"], utc=True)
+    return s
+
+
+def guard_on(t: pd.DataFrame, guard: str | None) -> np.ndarray:
+    """round_6: rows where the up-weight is withheld. None: never."""
+    if guard is None:
+        return np.zeros(len(t), dtype=bool)
+    if guard == "btc":
+        v = btc_trend().reindex(pd.DatetimeIndex(t["date"]), method="ffill").to_numpy(float)
+        return v < 0
+    if guard == "down":
+        return _rows(t, "ret96") < 0
+    raise ValueError(f"guard {guard!r}")
+
+
+def factor(v: np.ndarray, median: float, on: np.ndarray) -> np.ndarray:
+    """clip(v / median, 0.5, 1.5), capped at 1 where the guard is on; NaN where v is missing."""
+    f = np.clip(v / median, *G.SIZER_CLIP)
+    return np.where(on, np.minimum(f, 1.0), f)
 
 
 def rolling_refs(book_name: str = "cs_aro") -> int:
@@ -254,18 +292,22 @@ def rolling_refs(book_name: str = "cs_aro") -> int:
         cutoff = cfg["train_timerange"].split("-")[1]
         day = pd.Timestamp(f"{cutoff[:4]}-{cutoff[4:6]}-{cutoff[6:]}", tz="UTC")
         t = C.load_table("ARO", fold, 1, "tail").sort_values(["pair", "date"]).reset_index(drop=True)
-        v = rolling_vol(t.loc[B.base_mask(book, fold, t), ["pair", "date"]])
-        v = v[np.isfinite(v) & (v > 0)]
-        mid = float(np.median(v))
+        ent = t.loc[B.base_mask(book, fold, t), ["pair", "date"]].reset_index(drop=True)
+        v = rolling_vol(ent)
+        good = np.isfinite(v) & (v > 0)
+        mid = float(np.median(v[good]))
+        norms = {f"norm_{g}": float(np.mean(factor(v[good], mid, guard_on(ent, g)[good]))) for g in ("btc", "down")}
+        v = v[good]
         scale = {}
         for p in C.whitelist():
             s = rolling_series(p)
             s = s[(s["date"] < day) & np.isfinite(s["rolling_vol"]) & (s["rolling_vol"] > 0)]
             if len(s):
                 scale[p] = float(s["atr"].mean() / s["rolling_vol"].mean())
-        out[cutoff] = {"fold": fold, "entry_rows": int(len(v)), "median": mid, "norm": float(np.mean(np.clip(v / mid, *G.SIZER_CLIP))), "scale": scale}
+        out[cutoff] = {"fold": fold, "entry_rows": int(len(v)), "median": mid, "norm": float(np.mean(np.clip(v / mid, *G.SIZER_CLIP))), "scale": scale, **norms}
         print(fold, {k: out[cutoff][k] for k in ("entry_rows", "median", "norm")}, flush=True)
-    ROLLING_REFS.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    keep = json.loads(ROLLING_REFS.read_text()) if ROLLING_REFS.is_file() else {}
+    ROLLING_REFS.write_text(json.dumps({**keep, **out}, indent=1, sort_keys=True) + "\n")  # y22's cutoff stays
     return 0
 
 
