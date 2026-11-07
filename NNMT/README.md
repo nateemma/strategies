@@ -311,6 +311,19 @@ and tested on the four 2022 quarters. The models have seen the future, so this i
 
   Three seeds, rc minus uncapped: early −1.1 / −8.7 / −0.3 pp (0 of 3 ≥ 0), late +0.6 / +1.2 / +2.7
   (3 of 3), 2022 +24.1 / +6.3 / +26.1 (3 of 3). Seed 2's early cost is the outlier.
+- **Cross-sectional rank cap, three seeds** (`research/bear2022/fixes_xr_*.json`, pre-registered; `RankCapMixin`:
+  an entry needs fewer than K other pairs with a higher p(trade) on its bar; backtest-only as written). FAIL on every
+  part of the rule (K = 2): 0 of 3 seeds pass, seed 3 WORSENED, mean gains −10.8 / −6.0.
+
+  | K = 2 vs uncapped | seed 1 | seed 2 | seed 3 | mean |
+  |---|---:|---:|---:|---:|
+  | early pp | −9.4 | −7.8 | −15.3 | −10.8 |
+  | late pp | −5.7 | −4.3 | −7.9 | −6.0 |
+  | 2022 pp | +17.6 | +18.3 | +16.2 | +17.4 |
+
+  Its 2022 gain is steadier across seeds than the rate cap's (+24.1 / +6.3 / +26.1, mean +18.8) but costs far more in
+  the walk-forward: three-seed mean 33.6 pp vs rate cap 48.5 vs uncapped 51.0, for about the same mean 2022 (−34.0 vs
+  −32.5 vs −51.3). K = 1 (descriptive): 2022 +31.5 / +39.2 / +34.5, walk-forward WORSENED on all seeds.
 - **A/B: training with vs without 2022** (`research/bear2022/ab_*.json`, pre-registered, `mt2bn22` = mt2b with
   2021-12-30..2022-12-31 dropped from every fold's training rows). **NO CLEAR EFFECT**: without 2022 makes 64.59 pp
   (17.5%/yr; early 25.9, late 7.9) vs 52.31 (14.2%/yr; 19.4 / 8.2). The early gain (+12.8 pp) is mostly one fold
