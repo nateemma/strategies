@@ -269,6 +269,31 @@ def rolling_refs(book_name: str = "cs_aro") -> int:
     return 0
 
 
+def y22() -> int:
+    """The 2022 arm's rolling references (round_5 confirmation, y22) for cutoff 20260907: the width book's entries
+    (cs_aro's rule, f14's buy and cut) in Y22ARO's validation tail (nnnc_rates.Y22_TAIL), as rolling_refs reads cs_aro's."""
+    import copy
+
+    from research.rules_sandbox import books as B
+    from research.rules_sandbox import nnnc_rates as NR
+
+    book = copy.deepcopy(B.load("cs_aro"))
+    tr = "20230102-20260907"
+    book["entry"]["cuts"][tr] = book["entry"]["cuts"]["20210101-20260614"]
+    book["folds"]["y22"] = {**book["folds"]["f14"], "train_timerange": tr}
+    t = pd.read_parquet(NR.Y22_TAIL).sort_values(["pair", "date"]).reset_index(drop=True)
+    t["date"] = pd.to_datetime(t["date"], utc=True)
+    m = B.base_mask(book, "y22", t)
+    v = rolling_vol(t.loc[m, ["pair", "date"]])
+    v = v[np.isfinite(v) & (v > 0)]
+    mid = float(np.median(v))
+    refs = json.loads(ROLLING_REFS.read_text())
+    refs["20260907"] = {"fold": "y22", "entry_rows": int(len(v)), "median": mid, "norm": float(np.mean(np.clip(v / mid, *G.SIZER_CLIP)))}
+    ROLLING_REFS.write_text(json.dumps(refs, indent=1, sort_keys=True) + "\n")
+    print("refs", refs["20260907"], "width entries", int(m.sum()), flush=True)
+    return 0
+
+
 def rolling_ref(cutoff: str) -> dict:
     return json.loads(ROLLING_REFS.read_text())[cutoff]
 
@@ -303,7 +328,7 @@ def cut(cutoff: str, level: str) -> float:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fit", "test", "cuts", "rolling-refs"])
+    ap.add_argument("cmd", choices=["fit", "test", "cuts", "rolling-refs", "y22"])
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
-    raise SystemExit({"fit": lambda: fit(a.workers), "test": test, "cuts": cuts, "rolling-refs": rolling_refs}[a.cmd]())
+    raise SystemExit({"fit": lambda: fit(a.workers), "test": test, "cuts": cuts, "rolling-refs": rolling_refs, "y22": y22}[a.cmd]())

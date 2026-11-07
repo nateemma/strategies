@@ -27,6 +27,7 @@ BOOKS = {
     "cs_aro": dict(source="ARO", seed=1, entry="width", base="NNNC_CS_ARO", sizer=True),
     "cs_aro_s2": dict(source="ARO", seed=2, entry="width", base="NNNC_CS_ARO", sizer=True),
     "cs_aro_hp": dict(source="ARO", seed=1, entry="width", base="NNNC_CS_ARO_HP", sizer=True),
+    "cs_aro_rv": dict(source="ARO", seed=1, entry="width", base="NNNC_CS_ARO_RV", sizer=True, rule={"name": "rolling_sizer", "params": {}}),
     "wf_aro_g24": dict(source="ARO", seed=1, entry="recorded", base="NNNC_A_Raw_Open"),
     "wf_aro_a029": dict(source="ARO", seed=1, entry="recorded", base="NNNC_A_Raw_Open"),
     "sw_aro_gateoff": dict(source="SW_ARO_GATEOFF", seed=1, entry="recorded", base="NNNC_SW_ARO_GateOff"),

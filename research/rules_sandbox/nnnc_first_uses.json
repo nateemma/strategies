@@ -82,7 +82,14 @@
    {"rule": "rolling_sizer", "params": {}},
    {"rule": "rolling_exit", "params": {}},
    {"rule": "rolling_exit", "params": {"k": 2.897}}
-  ]
+  ],
+  "confirmation": {
+   "registered": "2026-11-07, at the user's request after rolling_sizer's near-miss (screen log id 27), before any run below. Order: forward window, then freqtrade 15 folds and 2022. Holdout seed 3 was replaced by the forward window with the user's agreement: seeds only change cs_aro's base weights here, and seed 3 needs 15 MLX trainings.",
+   "class": "NNNC_CS_ARO_RV = RollingVolSizerMixin (NNNC/_rolling_sizer.py) on NNNC_CS_ARO: stake x clip(rolling vol / median, 0.5, 1.5) / norm at the signal candle, references from rolling_refs.json keyed by the end of MODEL_TRAIN_TIMERANGE. Applied before the width sizer's weight and the fillable cap, as in the sandbox. No model change; model key = cs_aro's.",
+   "forward": "The sandbox refuses bars after its last test end, so the forward check runs in freqtrade: f14 frozen (weights, width cut, agree threshold 0.7477, rolling references), 2026-09-07 to 2026-11-05. Arm plan_fwd_cs_aro_rv vs a control re-run plan_fwd_cs_aro2 on the same window. 2026-09-07 to 10-12 was used in the control-sizer study but never for this rule. About 2 months: read as a direction check (arm minus control, pp), no pass rule.",
+   "walk_forward": "plan_cs_aro_rv, seed 1, the 15 folds, model_source plan_cs_aro. Compared with screen id 27 seed 1 under verification_preregistration.json's tolerances, unchanged. The PASS rule stays screen_rule.json; a freqtrade PASS is PROVISIONAL until 2022 is read.",
+   "y22": "Descriptive, like y22aro: Y22ARO's one model (trained 2023-01-02 to 2026-09-07), 2022 quarters. Control NNNC_CS_ARO_Y22 = NNNC_CS_ARO with width cut 0.07839 (f14's, the latest walk-forward cut) for 20230102-20260907, and the agree threshold picked by research/control_sizer/pick.py on its validation tail at share 0.5. Arm NNNC_CS_ARO_RV_Y22, rolling references from that tail's width-book entries. XRP has no 2022 data."
+  }
  },
  "selection": "Ten rules screened here, on top of the log's earlier count; each one states --rules-tried. No cut, tail or feature is added after results are seen without a new line here saying so.",
  "distant_era": "GARCH and the agree cap have no 2022 run here: a PASS stays PROVISIONAL until one exists (constitution gate 2)."

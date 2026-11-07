@@ -132,3 +132,20 @@ Registered before the screens (`nnnc_first_uses.json` round_5). It is not blind:
 - **Sizer:** stake with volatility misses the early half by a fraction of a point on both seeds, while the late half gains about 6 pp. It is a near-miss, with no change after the result. The opposite sizer (round 3) lost both halves.
 - **Exits:** the stop rarely binds (clamped 4-6%, after a 24 h grace), so swapping the measure there does almost nothing. In the take-profit, the rolling measure does about as well as ATR, not better.
 - `--rules-tried` = 28. A screen PASS is provisional; the stop-only arm's effect is too small to be worth a freqtrade run.
+
+### Round 5 confirmation: `rolling_sizer` in freqtrade
+
+Pre-registered as `round_5.confirmation`. The class is `NNNC_CS_ARO_RV` (`NNNC/_rolling_sizer.py`), with the same model key as cs_aro; nothing trained. Seed 3 was replaced by the forward window, with the user's agreement.
+
+| Window | Arm | Control | Arm - control |
+|---|---|---|---|
+| **Forward** 2026-09-07 to 11-05 (f14 frozen, 72 trades each) | +1.42 | +1.37 | +0.05 |
+| **15 folds** (`plan_cs_aro_rv` vs `cs_aro`) | 66.37 | 59.95 | -0.20 / **+6.61** |
+| **2022** (Y22ARO's model, descriptive) | -18.90 | -11.70 | **-7.20** |
+
+- **15 folds:** freqtrade reproduces the screen: -0.20 / +6.61 against -0.18 / +6.62. The sandbox check passes the frozen tolerances (99.5% trade match on arm and control, wallets within 0.05 pp, gain errors 0.01 / 0.003). So the rule FAILS on the same early half.
+- **Where the late gain comes from:** two folds carry it, f11 +5.53 and f13 +2.35. The other 13 folds sum to -1.27.
+- **Forward:** the same 72 trades, +0.05 pp. It points the right way, but at the noise floor.
+- **2022:** it loses 7.2 pp, nearly all in Q2 2022 (-17.74 vs -10.91; the Luna and 3AC collapse). More stake at high volatility is more stake in a crash. The 2022 control's agree threshold is 0.762, from `research/control_sizer/pick.py` on a pick-only copy of the plan (its leak guard refuses a training window after the test); its verify shows 0 tag mismatches over 2,736 entry bars. Width cut 0.0784 (f14's).
+
+**Reading:** not bear-robust. The late gain rests on two folds, and in a crash the same rule costs more than the late gain. The rule stays as screened; nothing is adopted.

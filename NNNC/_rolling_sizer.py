@@ -1,0 +1,70 @@
+# pragma pylint: disable=C0103, C0114, C0115, C0116, C0301
+# type: ignore
+"""Stake WITH recent volatility (research/rules_sandbox/nnnc_first_uses.json round_5; sandbox rule `rolling_sizer`).
+
+stake x clip(rolling vol / median, 0.5, 1.5) / norm, where rolling vol is the root mean squared log return over the last
+96 bars with volume up to the signal candle (a return across a gap over 24 h counts 0), and median / norm come from the
+book's validation-tail entries (research/rules_sandbox/rolling_refs.json, keyed by the end of MODEL_TRAIN_TIMERANGE), so
+the expected stake is unchanged. Applied to the proposed stake before the width sizer's weight and the fillable cap.
+Fewer than 97 bars with volume in the analysed frame (the first ~2 days after a 64-candle startup): factor 1.
+Post-model and stake-only. Not in utils/EntryFramework.py: that waits for a pass and the user's decision.
+"""
+
+import json
+from datetime import timedelta
+from pathlib import Path
+
+import numpy as np
+
+REFS = Path(__file__).resolve().parents[1] / "research" / "rules_sandbox" / "rolling_refs.json"
+N = 96
+GAP = np.timedelta64(24, "h")
+
+
+def rolling_vol(close: np.ndarray, volume: np.ndarray, dates: np.ndarray) -> float:
+    """The sandbox's measure at the last bar given (garch_pole.rolling_series); NaN with fewer than N + 1 bars with volume."""
+    keep = np.flatnonzero((volume > 0) & (close > 0))[-(N + 1):]
+    if len(keep) < N + 1:
+        return float("nan")
+    r = np.diff(np.log(close[keep]))
+    r[np.diff(dates[keep]) > GAP] = 0.0
+    return float(np.sqrt(np.mean(r * r)))
+
+
+class RollingVolSizerMixin:
+    RV_CLIP = (0.5, 1.5)
+    MODEL_KEY_IGNORED = ("RV_CLIP",)
+    MODEL_KEY_METHODS_IGNORED = ("rv_factor", "_rv_ref")
+
+    def _rv_ref(self) -> dict:
+        cache = self.__dict__.get("_rv_ref_cache")
+        if cache is None:
+            key = str(getattr(self, "MODEL_TRAIN_TIMERANGE", "")).split("-")[-1]
+            refs = json.loads(REFS.read_text())
+            if key not in refs:
+                raise KeyError(f"{type(self).__name__}: no rolling reference for cutoff {key!r} in {REFS}")
+            cache = self.__dict__["_rv_ref_cache"] = refs[key]
+        return cache
+
+    def rv_factor(self, pair: str, current_time) -> float:
+        from freqtrade.exchange import timeframe_to_minutes
+
+        df, _ = self.dp.get_analyzed_dataframe(pair, self.timeframe)
+        signal = current_time - timedelta(minutes=timeframe_to_minutes(self.timeframe))
+        df = df[df["date"] <= signal]
+        if df.empty:
+            return 1.0
+        v = rolling_vol(df["close"].to_numpy(float), df["volume"].to_numpy(float),
+                        df["date"].dt.tz_localize(None).to_numpy("datetime64[ns]"))
+        if not (np.isfinite(v) and v > 0):
+            return 1.0
+        ref = self._rv_ref()
+        return float(np.clip(v / ref["median"], *self.RV_CLIP) / ref["norm"])
+
+    def custom_stake_amount(self, pair, current_time, current_rate, proposed_stake, min_stake,
+                            max_stake, leverage, entry_tag, side, **kwargs):
+        if self.dp.runmode.value in ("plot", "other"):
+            return super().custom_stake_amount(pair, current_time, current_rate, proposed_stake, min_stake,
+                                               max_stake, leverage, entry_tag, side, **kwargs)
+        return super().custom_stake_amount(pair, current_time, current_rate, proposed_stake * self.rv_factor(pair, current_time),
+                                           min_stake, max_stake, leverage, entry_tag, side, **kwargs)
