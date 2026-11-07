@@ -112,6 +112,10 @@ class EntryFrameworkMixin(FamilyCoexistenceMixin, FamilyExitMixin, StopInvariant
     HELD_PAIR_ADD_OPTIONAL = {"in_profit_only": False, "add_fraction": 1.0}
     HELD_PAIR_ADD_RESOLVED: dict | None = None
 
+    #: 042: which score-table column is this strategy's entry score, so a score-based rule (rate cap,
+    #: seed average) is written once for any model. None = undeclared; no runtime path reads it.
+    ENTRY_SCORE: str | None = None
+
     # FAMILY_EXITS is resolved here, so FamilyExitMixin must not validate before it is.
     _FAMILY_VALIDATE_ON_SUBCLASS = False
     #: False when a subclass hierarchy resolves its attributes first (SimpleTrigger presets).
@@ -126,7 +130,7 @@ class EntryFrameworkMixin(FamilyCoexistenceMixin, FamilyExitMixin, StopInvariant
         "FAMILY_PRIORITY", "MOMENTUM_PREEMPT", "MOMENTUM_RECENCY_BARS", "_ENTRY_FRAMEWORK_AUTO",
         "_FAMILY_VALIDATE_ON_SUBCLASS", "HELD_PAIR_ADD", "HELD_PAIR_ADD_DEFAULTS",
         "HELD_PAIR_ADD_RESOLVED", "HELD_PAIR_ADD_OPTIONAL", "position_adjustment_enable",
-        "max_entry_position_adjustment", "TRADE_CLOCK_FROM_LAST_FILL",
+        "max_entry_position_adjustment", "TRADE_CLOCK_FROM_LAST_FILL", "ENTRY_SCORE",
     )
     MODEL_KEY_METHODS_IGNORED = ("adjust_trade_position", "_resolve_held_pair_add")
 

@@ -109,6 +109,7 @@ class NNNCStrategy(EntryFrameworkMixin, BaseNNStrategy):
     # Momentum-labelled models are exempt (`_resolve_held_pair_add` below): the add failed on the
     # momentum book (2022 -38 pp). A class declares HELD_PAIR_ADD = None to turn it off.
     HELD_PAIR_ADD = {"in_profit_only": True}
+    ENTRY_SCORE = "p_buy"  # 042: the score-table column of this model's entry score
 
     @classmethod
     def _resolve_held_pair_add(cls) -> None:

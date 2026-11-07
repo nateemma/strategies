@@ -1,0 +1,28 @@
+{
+ "registered": "2026-11-07, before any full sandbox-vs-freqtrade comparison",
+ "already_seen": "Feasibility spike only: w_aro f00 and mt2b f00, with the replay as it stood. wf_aro_g24 was prepared in the spike script but not run.",
+ "tolerances": {
+  "trade_match_min": 0.98,
+  "wallet_pp_max": 0.5,
+  "gain_abs_pp": 1.0,
+  "gain_rel": 0.25,
+  "sign_above_pp": 1.0
+ },
+ "tolerance_rule": "Trade match is pooled over a book's folds on (pair, entry bar, exit bar) and tested on both sides of every row; the wallet test is per fold on both sides. The gain test is per half (the 2022 row: its summed window): sandbox arm-minus-control gain within the larger of gain_abs_pp or gain_rel x |freqtrade gain|, same sign when either side exceeds sign_above_pp.",
+ "rating_rule": "Any row outside tolerance makes its class UNVERIFIED, explained or not, until a replay fix brings it within these unchanged tolerances. A fix corrects how the replay models freqtrade and is justified by a named cause.",
+ "early": ["f00", "f01", "f02", "f03", "f04", "f05", "f06", "f07"],
+ "late": ["f08", "f09", "f10", "f11", "f12", "f13", "f14"],
+ "rows": [
+  {"class": "sizer", "arm": "cs_aro", "control": "w_aro", "seed": 1},
+  {"class": "sizer", "arm": "cs_aro_s2", "control": "w_aro_s2c", "seed": 2},
+  {"class": "gate", "arm": "sw_aro_gate", "control": "sw_aro_gateoff", "seed": 1},
+  {"class": "exit", "arm": "sw_aro_c2", "control": "wf_aro_a029", "seed": 1},
+  {"class": "exit", "arm": "wf_aro_g24", "control": "wf_aro_a029", "seed": 1},
+  {"class": "cap", "arm": "mt2brc", "control": "mt2b", "seed": 1},
+  {"class": "cap", "arm": "mt2brc_s2", "control": "mt2b_s2", "seed": 2},
+  {"class": "cap", "arm": "mt2brc_e12", "control": "mt2b_e12", "seed": "ensemble"},
+  {"class": "cap", "arm": "mt2b_e12", "control": "mt2b", "seed": "seed average"},
+  {"class": "cap", "arm": "y22brc", "control": "y22b", "seed": 1, "window": "summed"},
+  {"class": "add", "arm": "cs_aro_hp", "control": "cs_aro", "seed": 1}
+ ]
+}

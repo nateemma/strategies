@@ -1,0 +1,62 @@
+{
+ "rule": {
+  "gain": "sum of per-fold return_pct, arm minus its control, over a half",
+  "per_model_PASS": "early gain > 0 AND late gain > 0 AND paired verdict (15 folds) maps to pass AND both risk verdicts (Sharpe, maxDD; 15 folds) map to pass",
+  "per_model_INCONCLUSIVE": "control < min_control_trades, OR the arm changed trades in 0 folds, OR a mapped verdict is inconclusive",
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "switch_ADOPT": "PASS on the primary model (ARO) AND PASS on at least replications_needed of GBR, GFM, MLX",
+  "combination": "only if both switches are ADOPTED; not run otherwise"
+ },
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "min_control_trades": 200,
+ "source": "research/nnnc_switches/preregistration.json, copied unchanged (042 T003)"
+}

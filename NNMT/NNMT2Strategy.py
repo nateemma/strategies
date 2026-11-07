@@ -36,6 +36,7 @@ def _vx(h: int, k: float) -> dict:
 
 
 class NNMT2Strategy(NNMTStrategy):
+    ENTRY_SCORE = "p_trading_trade"  # 042: the score-table column of this model's entry score
     #: head -> spec, in model output order (data-model.md). k_H from research/vx_heads/stage0.json.
     HEAD_SPECS = {
         "trading": {"classes": 3, "target": 2, "inputs": (), "horizon": None, "k": None},

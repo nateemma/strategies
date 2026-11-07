@@ -85,5 +85,7 @@ research/clfstudy/results/results.parquet
 SimpleTrigger/SimpleTrigger_*__C_*.py
 evaluation/.scratch/
 
-# NNNC framework study: per-bar signal tables (326 MB; regenerate with research.nnnc_framework.signals)
+# NNNC framework study: per-bar signal tables (6.7 GB; regenerate with research.nnnc_framework.signals)
 research/nnnc_framework/signals/*.parquet
+# bear2022 seed and ensemble score tables (853 MB; regenerate with research.bear2022.rates_s2 / rates_e12)
+research/bear2022/tables/
