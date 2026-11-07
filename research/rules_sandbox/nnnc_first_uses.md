@@ -73,6 +73,48 @@ The stop-only arm barely moves because the stop is clamped to 4-6% and holds off
 - These are gates, one sizer shape and one exit swap at fixed values; they do not rule out other uses of a volatility forecast.
 - `persistence` here is one value per pair and fold, so these rows do not test whether stability changes over time. See the open item.
 
-## Open: a test of stability over time
+## Round 4: stability over time (rolling poles)
 
-GARCH(1,1)'s variance recursion has one pole, at `alpha + gamma / 2 + beta`; stable means inside the unit circle. A fit over years gives one fixed pole, so it cannot flag a period turning unstable. That needs a pole estimated per bar on a rolling window. Not run; the user's call.
+Registered before anything was computed (`nnnc_first_uses.json` round_4, with the user's research as an amendment). Code: `garch_pole.py`; results: `garch_pole.json`, cuts `garch_pole_cuts.json`.
+
+Two poles, each from the 30 days before the bar only:
+
+- **Price pole** (the user's research, primary): AR(1) with intercept on log close, on every bar with volume. It is ranked by the Dickey-Fuller statistic `(phi - 1) / se`, since raw phi sits near 1 (median 0.9975). Checked against a direct regression to 1e-11, and it recovers known poles on synthetic series (0.9, 0.99, 1.0).
+- **Variance pole**: GJR-GARCH(1,1) refitted daily, `alpha + gamma / 2 + beta`. Median 0.975, and 4.4% of bars are at or above 1. There is no pole on 7% of bars (thin windows or no convergence).
+
+**Test A, blow-ups** (z = log of the next 96 bars' squared returns over the last 96; median per fold within each half):
+
+| | early | late |
+|---|---|---|
+| reversion with z (comparator) | +0.47 | +0.45 |
+| price df with z | -0.05 | -0.01 |
+| price df with z, after reversion | **+0.09** | **+0.12** (13 of 15 folds > 0) |
+| variance pole with z, after reversion | -0.01 | -0.03 |
+
+- **Variance pole and blow-ups:** blow-ups get more frequent as the variance pole rises, from 12.6% below 0.95 to 18.6% at or above 1 early, and 9.5% to 15.2% late. But that is the same information as volatility being below its 30-day mean, so nothing is left after reversion.
+- **Price pole and crashes:** the price pole's explosive side (df >= 0) has fewer crashes than the base rate, 1.2% and 0.7% against 2.8% and 2.9%. Over 30 days, an explosive estimate means a strong uptrend.
+
+**Test B, cs_aro's trades** (Spearman with profit_ratio; loss rate in the top fifth vs the rest):
+
+| Measure | early | late |
+|---|---|---|
+| price df | +0.02 (16% / 13%) | +0.13 (17% / 23%) |
+| variance pole | +0.08 (14% / 14%) | +0.03 (17% / 23%) |
+| atr_pct_roll | +0.21 (13% / 14%) | +0.28 (13% / 23%) |
+| rolling (last 96 bars) | **+0.35** (6% / 16%) | **+0.29** (11% / 24%) |
+
+**Pass to rules:** the price pole passed test A, so both tails were screened as vetoes (direction recorded before the screens). Both FAIL:
+
+| Rule | Seed 1 | Seed 2 | Removed |
+|---|---|---|---|
+| `price_pole_gate` high | -6.19 / -6.94 | -4.90 / -5.07 | 1,710 of 10,639 |
+| `price_pole_gate` low | -6.14 / -2.77 | -5.63 / -2.76 | 2,267 of 10,639 |
+
+The variance pole did not pass either test, so no rule was built for it. `--rules-tried` is now 25.
+
+- **Asymmetry** (the daily fits): median gamma 0.024 against alpha 0.074. A fall moves next-bar variance about 1.3 times as much as an equal rise. Gamma is about zero or negative in a third of 30-day windows. EGARCH was not run.
+
+**What this says:**
+- The price pole carries volatility information that the reversion ratio does not, in both halves, but it is small (about +0.1).
+- As a veto on this book it costs gain on both sides, like every other veto so far.
+- High-volatility entries are this book's best trades on every measure. That is why the vetoes and the inverse-volatility sizer lose.

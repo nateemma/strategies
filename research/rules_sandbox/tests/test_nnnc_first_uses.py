@@ -221,3 +221,57 @@ def test_garch_exit_replaces_atr_and_applied_rule_reaches_the_table(monkeypatch)
     c = RU.Context({"book": "t", "folds": {"f00": {"train_timerange": "a-c"}}}, "f00", 1, t, np.ones(2, dtype=bool), np.ones(2), None)
     out, over = B.apply_rules(c, [{"name": "garch_exit", "params": {"k": 2.0}}])
     assert list(out.table["atr_pct_roll"]) == [0.05, 0.02] and over == {"take_profit_atr_mult": 2.0}
+
+
+def _ar_closes(phi, n=4000, seed=0):
+    rng = np.random.default_rng(seed)
+    p = np.zeros(n)
+    for t in range(1, n):
+        p[t] = phi * p[t - 1] + 0.002 * rng.standard_normal()
+    dates = np.datetime64("2024-01-01") + np.arange(n) * np.timedelta64(15, "m")
+    return np.exp(p + 3.0), np.ones(n), dates
+
+
+def test_price_pole_recovers_known_poles():
+    from research.rules_sandbox import garch_pole as GP
+
+    for phi in (0.9, 0.99):
+        f = GP.price_pole(*_ar_closes(phi))
+        assert abs(np.nanmedian(f["phi"]) - phi) < 0.01
+    stable, walk = (np.nanmedian(GP.price_pole(*_ar_closes(p))["df"]) for p in (0.9, 1.0))
+    assert stable < -2.86 < walk
+
+
+def test_price_pole_reads_the_past_only():
+    from research.rules_sandbox import garch_pole as GP
+
+    c, v, d = _ar_closes(0.99)
+    a = GP.price_pole(c, v, d)
+    c2 = c.copy()
+    c2[3500:] *= 1.5
+    b = GP.price_pole(c2, v, d)
+    assert np.allclose(a["phi"][:3500], b["phi"][:3500], equal_nan=True)
+    assert np.isnan(a["phi"][:GP.MIN_BARS - 1]).all()  # a 30-day window is 2,880 bars here, but under 1,000 is refused
+
+
+def test_price_pole_skips_bars_without_volume():
+    from research.rules_sandbox import garch_pole as GP
+
+    c, v, d = _ar_closes(0.99)
+    v[::3] = 0.0
+    assert len(GP.price_pole(c, v, d)) == int((v > 0).sum())
+
+
+def test_price_pole_gate_vetoes_the_named_tail_only(monkeypatch):
+    from research.rules_sandbox import garch_pole as GP
+
+    c = _ctx(10)
+    df = np.array([-5.0, -1.0, 0.0, 2.0, np.nan, -5.0, -1.0, 0.0, 2.0, 1.0])
+    monkeypatch.setattr(GP, "load_price", lambda p: pd.DataFrame({"pair": p, "date": c.table["date"], "df": df}))
+    monkeypatch.setattr(GP, "cut", lambda cutoff, level: {"0.2": -2.0, "0.8": 1.0}[level])
+    hi = RU._price_pole_gate(c, "high").mask
+    lo = RU._price_pole_gate(c, "low").mask
+    assert list(np.flatnonzero(~hi)) == [3, 8]  # above 1.0; the bar with no pole stays
+    assert list(np.flatnonzero(~lo)) == [0, 5]
+    with pytest.raises(RU.RuleRefused):
+        RU._price_pole_gate(c, "mid")

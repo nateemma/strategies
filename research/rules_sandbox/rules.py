@@ -185,6 +185,22 @@ def _garch_gate(ctx: Context, feature: str, tail: str, q: float = 0.2, cuts: str
     return Effect(ctx.mask & ~(off & np.isfinite(v) & np.isfinite(cut)), ctx.weights, ctx.score)
 
 
+def _price_pole_gate(ctx: Context, tail: str) -> Effect:
+    """No entry when the rolling price pole's Dickey-Fuller statistic (research.rules_sandbox.garch_pole) is beyond the
+    fold's 80% (tail high) or 20% (tail low) cut from the book's validation-tail entries. A bar with no pole is not vetoed."""
+    from research.rules_sandbox import garch_pole as GP
+
+    if tail not in ("high", "low"):
+        raise RuleRefused(f"price_pole_gate: tail {tail!r}")
+    cutoff = ctx.fold_cfg["train_timerange"].split("-")[1]
+    t = ctx.table[["pair", "date"]]
+    price = pd.concat([GP.load_price(p) for p in t["pair"].unique()], ignore_index=True)
+    v = t.merge(price[["pair", "date", "df"]], on=["pair", "date"], how="left")["df"].to_numpy(float)
+    c = GP.cut(cutoff, "0.8" if tail == "high" else "0.2")
+    off = (v > c) if tail == "high" else (v < c)
+    return Effect(ctx.mask & ~(off & np.isfinite(v)), ctx.weights, ctx.score)
+
+
 def _seed_average(ctx: Context, seeds=(1, 2), threshold: float = 0.8) -> Effect:
     """Entry = the averaged score against the threshold (SeedEnsembleMixin). A bar needs every seed's score: otherwise
     no entry, and it stays out of the score (NaN), which the liveness count shows."""
@@ -253,6 +269,7 @@ _LIBRARY = {
     "rate_cap": ("cap", ("entry_score", "startup"), _rate_cap),
     "rate_cap_agree": ("sizer", ("entry_score", "startup"), _rate_cap_agree),
     "garch_gate": ("gate", (), _garch_gate),
+    "price_pole_gate": ("gate", (), _price_pole_gate),
     "vol_sizer": ("sizer", (), _vol_sizer),
     "garch_exit": ("exit", (), _garch_exit),
     "seed_average": ("cap", ("entry_score", "others", "volume"), _seed_average),
