@@ -357,3 +357,30 @@ def test_round_10_derisk_halves_breadth_on_stakes_and_keeps_capital(monkeypatch)
     # the norms are the factors' means on the entries
     n = GP.derisk_norms(np.array([0.5, 2.0, 1.0]), 1.0, np.array([True, False, True]))
     assert np.isclose(n["norm_derisk0.5"], 2 / 3) and np.isclose(n["norm_breadth_derisk0.5"], (0.25 + 1.5 + 0.5) / 3)
+
+
+def test_round_11_rel96_is_own_minus_the_other_pairs_mean(monkeypatch):
+    from research.rules_sandbox import garch_pole as GP
+
+    idx = pd.date_range("2024-01-01", periods=3, freq="15min", tz="UTC")
+    vals = {"A": [0.1, -0.2, 0.0], "B": [0.0, 0.0, np.nan], **{p: [0.04, 0.04, 0.04] for p in "CDEFG"}}
+    wide = pd.DataFrame(vals, index=idx)
+    monkeypatch.setattr(GP, "_ret96_wide", lambda: wide)
+    t = pd.DataFrame({"pair": ["A", "A", "B", "Z"], "date": [idx[0], idx[1], idx[2], idx[0]]})
+    r = GP.rel96(t)
+    assert np.isclose(r[0], 0.1 - 0.2 / 6) and np.isclose(r[1], -0.2 - 0.2 / 6)
+    assert np.isnan(r[2]) and np.isnan(r[3])  # no own value; not in the whitelist
+    wide.iloc[0, 2:] = np.nan  # 2 pairs left: under BREADTH_MIN_PAIRS
+    assert np.isnan(GP.rel96(t.iloc[:1])[0])
+
+
+def test_round_11_factors_favour_the_named_side_and_leave_no_state_at_1():
+    from research.rules_sandbox import trend as T
+
+    s = np.array([0.01, -0.01, 0.0, np.nan])
+    assert list(T.trend_factor(s, "with")) == [1.0, 0.5, 0.5, 1.0]
+    assert list(T.trend_factor(s, "against")) == [0.5, 1.0, 1.0, 1.0]
+    assert list(T.rel_factor(s, "idio")) == [0.5, 1.0, 0.5, 1.0]
+    assert list(T.rel_factor(s, "sys")) == [1.0, 0.5, 1.0, 1.0]
+    with pytest.raises(RU.RuleRefused):
+        RU.get("trend_sizer", direction="up").run(_ctx(8))

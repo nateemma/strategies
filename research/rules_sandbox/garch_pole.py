@@ -311,6 +311,28 @@ def breadth() -> pd.Series:
     return share.where(n >= BREADTH_MIN_PAIRS)
 
 
+@lru_cache(maxsize=1)
+def _ret96_wide() -> pd.DataFrame:
+    from research.rules_sandbox import cache as C
+
+    return pd.concat({p: rolling_series(p).set_index("date")["ret96"] for p in C.whitelist()}, axis=1).sort_index().ffill()
+
+
+def rel96(t: pd.DataFrame) -> np.ndarray:
+    """round_11: each row's ret96 minus the mean ret96 of the OTHER whitelist pairs with a value at that bar (the wide
+    frame breadth() reads, forward-filled); NaN under BREADTH_MIN_PAIRS with a value or without the row's own."""
+    wide = _ret96_wide()
+    at = wide.reindex(pd.DatetimeIndex(t["date"]), method="ffill")
+    vals = at.to_numpy(float)
+    col = {p: i for i, p in enumerate(wide.columns)}
+    own = np.array([vals[k, col[p]] if p in col else np.nan for k, p in enumerate(t["pair"].to_numpy())])
+    fin = np.isfinite(vals)
+    n, tot = fin.sum(axis=1), np.where(fin, vals, 0.0).sum(axis=1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        rel = own - (tot - own) / (n - 1)
+    return np.where(np.isfinite(own) & (n >= BREADTH_MIN_PAIRS), rel, np.nan)
+
+
 #: (guard, clip) variants with a norm in rolling_refs.json
 VARIANTS = (("btc", None), ("down", None), ("breadth", None), ("down", (0.8, 1.25)), ("recovery", None), ("recovery72", None), ("recovery_btc", None))
 

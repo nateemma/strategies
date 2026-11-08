@@ -185,7 +185,8 @@
   },
   "norm": "each factor / its mean on the book's validation-tail entries for the fold's cutoff (as every rolling norm), so expected capital is unchanged; multiplies the width sizer's weight.",
   "book": "cs_aro, seeds 1 and 2, screen_rule.json with its amendments",
-  "then": "A screen PASS adds the freqtrade port (15 folds, sandbox check, forward window, 2022). A FAIL ends that option. Weights 1.0/0.5, horizon 48 and window 96 only; nothing else is tried in this round."
+  "then": "A screen PASS adds the freqtrade port (15 folds, sandbox check, forward window, 2022). A FAIL ends that option. Weights 1.0/0.5, horizon 48 and window 96 only; nothing else is tried in this round.",
+  "after": "2026-11-08: all four screens FAIL (paired UNCHANGED everywhere). Early/late gain, seed 1 | seed 2: trend with +1.40/-0.81 | +0.59/+0.15 (42); trend against -2.06/+0.38 | -1.66/-0.31 (43); idio +0.13/+0.09 | +0.82/-1.14 (44); sys -1.49/-0.51 | -2.28/+0.77 (45). The Holt trend is up at only ~14% of the book's validation entries (norm_trend_with 0.55-0.64), so 'with' is a large up-weight of a few entries; relative weakness splits ~55/45. No freqtrade port, per the pre-registration."
  },
  "selection": "Ten rules screened here, on top of the log's earlier count; each one states --rules-tried. No cut, tail or feature is added after results are seen without a new line here saying so.",
  "distant_era": "GARCH and the agree cap have no 2022 run here: a PASS stays PROVISIONAL until one exists (constitution gate 2)."

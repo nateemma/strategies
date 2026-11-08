@@ -251,3 +251,22 @@ Registered before any code or screen (`nnnc_first_uses.json` round_10); not blin
 - **The fillable cap:** about half of the 2022 trades sit at it, which caps each order at 1/10 of the candle's quote volume. There a smaller factor leaves the stake unchanged, so stake scaling cannot reach much of the crash exposure.
 - **Incident:** the combined variant first ran as `rvd`, which round 6's down guard already owns (`plan_y22cs_aro_rvd`, `NNNC_CS_ARO_RVD_Y22`). The sed copy overwrote those tracked files, and `run_folds` skipped the "evaluated" folds, so round 6's numbers came back: −15.67, flagged because the stakes did not match the class's own factor. The files were restored from git, the variant was renamed `bdk` and re-run, and its stakes now match the class factor (first trade 391.0 = 0.652 × 600).
 - Nothing is switched on. `--rules-tried` = 39.
+
+## Round 11: Holt trend and relative weakness as cs_aro sizers, both directions
+
+Registered before any code or screen (`nnnc_first_uses.json` round_11). These are the open to-do from 038 and btc_corr.
+- **The trend state:** the mean 48-bar forecast of 038 vote C's four damped-Holt members (32, 64, 128 and 256 closes), computed at the book's rows by `trend.py` into `trend_f48.parquet`.
+- **The relative-weakness state:** `rel96`, the pair's ret96 minus the mean ret96 of the other pairs (`garch_pole.rel96`).
+- **The weights:** 1.0 on the favoured side and 0.5 on the other, divided by the mean on the validation-tail entries (`trend_refs.json`).
+
+| Rule (screen id) | Seed 1 early / late | Seed 2 early / late | Outcome |
+|---|---|---|---|
+| trend, with (42) | +1.40 / -0.81 | +0.59 / +0.15 | FAIL |
+| trend, against (43) | -2.06 / +0.38 | -1.66 / -0.31 | FAIL |
+| relative weakness, idiosyncratic dips (44) | +0.13 / +0.09 | +0.82 / -1.14 | FAIL |
+| relative weakness, systematic dips (45) | -1.49 / -0.51 | -2.28 / +0.77 | FAIL |
+
+- **No direction gains in both halves on both seeds,** and every paired verdict is UNCHANGED.
+- **The trend reads "up" at only about 14% of the book's entries.** The book buys dips, so the forecast trend is nearly always down there, and the trend state carries little information inside the book.
+- **Relative weakness splits about 55/45, and neither side earns more.** The width sort already holds what this state would add.
+- Per the pre-registration, no freqtrade port. Nothing is switched on. `--rules-tried` = 43.

@@ -288,6 +288,34 @@ def _breadth_derisk(ctx: Context, d: float = 0.5) -> Effect:
     return Effect(ctx.mask, ctx.weights * w, ctx.score)
 
 
+def _round_11(ctx: Context, key: str, f: np.ndarray) -> Effect:
+    from research.rules_sandbox import trend as T
+
+    ref = T.ref(ctx.fold_cfg["train_timerange"].split("-")[1])
+    return Effect(ctx.mask, ctx.weights * f / ref[key], ctx.score)
+
+
+def _trend_sizer(ctx: Context, direction: str) -> Effect:
+    """round_11: 1.0 where 038 vote C's mean 48-bar Holt forecast favours `direction` ("with": > 0; "against": <= 0),
+    0.5 where not, 1 without a state; / its mean on the book's validation-tail entries (trend_refs.json)."""
+    from research.rules_sandbox import trend as T
+
+    if direction not in ("with", "against"):
+        raise RuleRefused(f"trend_sizer: direction {direction!r}")
+    return _round_11(ctx, f"norm_trend_{direction}", T.trend_factor(T.trend_at(ctx.table), direction))
+
+
+def _relweak_sizer(ctx: Context, favour: str) -> Effect:
+    """round_11: 1.0 where the pair's ret96 minus the other pairs' mean favours `favour` ("idio": < 0; "sys": >= 0),
+    0.5 where not, 1 without a value; / its mean on the book's validation-tail entries (trend_refs.json)."""
+    from research.rules_sandbox import garch_pole as GP
+    from research.rules_sandbox import trend as T
+
+    if favour not in ("idio", "sys"):
+        raise RuleRefused(f"relweak_sizer: favour {favour!r}")
+    return _round_11(ctx, f"norm_rel_{favour}", T.rel_factor(GP.rel96(ctx.table), favour))
+
+
 def _rolling_exit(ctx: Context, k: float | None = None) -> Effect:
     """The exits read rolling vol at atr_pct_roll's training level (per pair) instead of atr_pct_roll; with k, also the ATR
     take-profit at k x that value. No measure = the table's own value."""
@@ -321,6 +349,8 @@ _LIBRARY = {
     "garch_exit": ("exit", (), _garch_exit),
     "rolling_sizer": ("sizer", (), _rolling_sizer),
     "breadth_derisk": ("sizer", (), _breadth_derisk),
+    "trend_sizer": ("sizer", (), _trend_sizer),
+    "relweak_sizer": ("sizer", (), _relweak_sizer),
     "rolling_exit": ("exit", (), _rolling_exit),
     "seed_average": ("cap", ("entry_score", "others", "volume"), _seed_average),
     "width_sizer": ("sizer", ("entry_score",), _width_sizer),

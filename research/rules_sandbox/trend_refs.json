@@ -1,0 +1,137 @@
+{
+ "20230101": {
+  "entries": 665,
+  "norm_rel_idio": 0.7676691729323308,
+  "norm_rel_sys": 0.7398496240601504,
+  "norm_trend_against": 0.9458646616541353,
+  "norm_trend_with": 0.5541353383458647,
+  "rel_finite": 0.9849624060150376,
+  "trend_finite": 1.0
+ },
+ "20230401": {
+  "entries": 528,
+  "norm_rel_idio": 0.8087121212121212,
+  "norm_rel_sys": 0.7007575757575758,
+  "norm_trend_against": 0.9034090909090909,
+  "norm_trend_with": 0.5965909090909091,
+  "rel_finite": 0.9810606060606061,
+  "trend_finite": 1.0
+ },
+ "20230630": {
+  "entries": 284,
+  "norm_rel_idio": 0.7992957746478874,
+  "norm_rel_sys": 0.7183098591549296,
+  "norm_trend_against": 0.903169014084507,
+  "norm_trend_with": 0.596830985915493,
+  "rel_finite": 0.9647887323943662,
+  "trend_finite": 1.0
+ },
+ "20230928": {
+  "entries": 459,
+  "norm_rel_idio": 0.8191721132897604,
+  "norm_rel_sys": 0.7058823529411765,
+  "norm_trend_against": 0.9172113289760349,
+  "norm_trend_with": 0.6078431372549019,
+  "rel_finite": 0.9498910675381264,
+  "trend_finite": 0.9498910675381264
+ },
+ "20231227": {
+  "entries": 1257,
+  "norm_rel_idio": 0.758552108194113,
+  "norm_rel_sys": 0.7513922036595068,
+  "norm_trend_against": 0.8663484486873508,
+  "norm_trend_with": 0.6435958631662689,
+  "rel_finite": 0.9801113762927606,
+  "trend_finite": 0.9801113762927606
+ },
+ "20240326": {
+  "entries": 1043,
+  "norm_rel_idio": 0.7924256951102588,
+  "norm_rel_sys": 0.7075743048897412,
+  "norm_trend_against": 0.9295302013422819,
+  "norm_trend_with": 0.5704697986577181,
+  "rel_finite": 1.0,
+  "trend_finite": 1.0
+ },
+ "20240624": {
+  "entries": 1539,
+  "norm_rel_idio": 0.7709551656920078,
+  "norm_rel_sys": 0.7290448343079922,
+  "norm_trend_against": 0.9441195581546459,
+  "norm_trend_with": 0.5558804418453541,
+  "rel_finite": 1.0,
+  "trend_finite": 1.0
+ },
+ "20240922": {
+  "entries": 1459,
+  "norm_rel_idio": 0.7618231665524332,
+  "norm_rel_sys": 0.7381768334475668,
+  "norm_trend_against": 0.9479095270733379,
+  "norm_trend_with": 0.5520904729266621,
+  "rel_finite": 1.0,
+  "trend_finite": 1.0
+ },
+ "20241221": {
+  "entries": 3283,
+  "norm_rel_idio": 0.7496192506853487,
+  "norm_rel_sys": 0.7503807493146513,
+  "norm_trend_against": 0.9212610417301249,
+  "norm_trend_with": 0.5787389582698751,
+  "rel_finite": 1.0,
+  "trend_finite": 1.0
+ },
+ "20250321": {
+  "entries": 3959,
+  "norm_rel_idio": 0.7558726951250315,
+  "norm_rel_sys": 0.7441273048749685,
+  "norm_trend_against": 0.9324324324324325,
+  "norm_trend_with": 0.5675675675675675,
+  "rel_finite": 1.0,
+  "trend_finite": 1.0
+ },
+ "20250619": {
+  "entries": 2334,
+  "norm_rel_idio": 0.773993144815767,
+  "norm_rel_sys": 0.726006855184233,
+  "norm_trend_against": 0.9425878320479862,
+  "norm_trend_with": 0.5574121679520138,
+  "rel_finite": 1.0,
+  "trend_finite": 1.0
+ },
+ "20250917": {
+  "entries": 4400,
+  "norm_rel_idio": 0.7543181818181818,
+  "norm_rel_sys": 0.7456818181818182,
+  "norm_trend_against": 0.9317045454545455,
+  "norm_trend_with": 0.5682954545454545,
+  "rel_finite": 1.0,
+  "trend_finite": 1.0
+ },
+ "20251216": {
+  "entries": 2595,
+  "norm_rel_idio": 0.7928709055876686,
+  "norm_rel_sys": 0.7071290944123314,
+  "norm_trend_against": 0.9221579961464355,
+  "norm_trend_with": 0.5778420038535645,
+  "rel_finite": 1.0,
+  "trend_finite": 1.0
+ },
+ "20260316": {
+  "entries": 2303,
+  "norm_rel_idio": 0.8026487190620929,
+  "norm_rel_sys": 0.6973512809379071,
+  "norm_trend_against": 0.9157620495006513,
+  "norm_trend_with": 0.5842379504993487,
+  "rel_finite": 1.0,
+  "trend_finite": 1.0
+ },
+ "20260614": {
+  "entries": 5626,
+  "norm_rel_idio": 0.7824386775684323,
+  "norm_rel_sys": 0.7175613224315677,
+  "norm_trend_against": 0.9038393174546747,
+  "norm_trend_with": 0.5961606825453253,
+  "rel_finite": 1.0,
+  "trend_finite": 1.0
+ }
+}
