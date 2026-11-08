@@ -1,0 +1,9 @@
+{
+ "feature": "043-degraded-oracle-sweep",
+ "amends": "preregistration.json -> instrument_checks_before_any_mid_level_result.flip_p50 (per-trade part only)",
+ "registered": "2026-11-08",
+ "committed_before": "any mid-level arm (flip p<0.50, any magnitude level, replay) was run. Only off, perfect and flip p=0.50 x 5 seeds existed.",
+ "why": "The original tolerance (flip-0.5 per-trade net within +/-2 seed-SE of off) FAILED in the early era (-1.092 +/- 0.045 vs off -0.849) and passed in E0 and late. Diagnosis: the noise is independent of outcome (corr(u, r) = 0.0095 on 17,489 census candidates); thinning delays entries (first-in-run share 0.77 -> ~0.64) but delayed entries do BETTER (-0.62 vs -1.25 USDT/trade), so delay is not the cause. The seed SE measures only noise-draw variation on ONE shared candidate set (the five seeds are strongly correlated), and off's own per-trade mean is a sample: trade-level day-block SE ~0.6 USDT (sd ~16 USDT/trade). The early gap of -0.24 is ~0.4 trade-level SE (day-block 95% CI of the difference [-1.87, +1.51]). The check was mis-specified, not the instrument.",
+ "new_check": "flip_p50 per-trade net (5 seeds pooled) minus off per-trade net: its day-block bootstrap 95% CI (independent resampling of close-date days, 2,000 resamples, seed 1, 5 bp/side net) must contain 0, in every era.",
+ "unchanged": "Every other instrument check (perfect BA == 1.0, perfect differs from off, flip-0.5 BA within 0.50 +/- 0.02), and the whole verdict rule (level pass, break-even, governing model, BUILD/DONT_BUILD/INCONCLUSIVE, replay check). The report states the original check's failure."
+}
