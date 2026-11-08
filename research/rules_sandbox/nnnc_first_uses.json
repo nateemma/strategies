@@ -115,6 +115,14 @@
 ,
   "after": "2026-11-07: screen 37 PASS both seeds; freqtrade NNNC_CS_ARO_RVR +1.33/+1.65 judge PASS (PROVISIONAL, paired/Sharpe/maxDD UNCHANGED), sandbox check passes; forward +0.08; 2022 -5.30 vs NNNC_CS_ARO_Y22 (Q2 -5.58). Not bear-robust, not adopted."
  },
+ "round_9": {
+  "registered": "2026-11-07, at the user's request ('try all 3' of the options after round 8), before any was screened or run. NOT blind: all target round 8's 2022 Q2 loss from releasing on relief bounces.",
+  "option_persist": {"rule": "rolling_sizer", "params": {"guard": "recovery72"}, "guard_on": "round 7's breadth guard is on AND not (the share is below its value 24 h earlier AND below its value 72 h earlier). An earlier share with under 6 pairs counts as not below. Clip 0.5-1.5, norm_recovery72."},
+  "option_btc": {"rule": "rolling_sizer", "params": {"guard": "recovery_btc"}, "guard_on": "round 7's breadth guard is on AND not (the share is below its value 24 h earlier AND btctrend >= 0 at the signal bar). btctrend = utils/RegimeState.btctrend on the full BTC/USDT 15m history up to that bar (round 6's instrument); in freqtrade it is read from the same data file, sliced at the signal bar, so it is backtest-exact and would need a history store live. Clip 0.5-1.5, norm_recovery_btc."},
+  "option_seed2": {"arm": "NNNC_CS_ARO_RVB (round 7's breadth guard, unchanged) in freqtrade on seed 2's 15 folds (plan_cs_aro_r2 thresholds, run_folds --seed 2) against cs_aro_s2, judged with screen_rule.json; plus the sandbox check on that seed. A replication, not a new rule."},
+  "book": "cs_aro, seeds 1 and 2, screen_rule.json with its amendments",
+  "then": "As round 8 for the two guards: each one's 2022 cost runs in freqtrade whatever its screen says; a screen PASS adds the 15-fold freqtrade arm and the forward window. No other lag, threshold or EMA is tried."
+ },
  "selection": "Ten rules screened here, on top of the log's earlier count; each one states --rules-tried. No cut, tail or feature is added after results are seen without a new line here saying so.",
  "distant_era": "GARCH and the agree cap have no 2022 run here: a PASS stays PROVISIONAL until one exists (constitution gate 2)."
 }
