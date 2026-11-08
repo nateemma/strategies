@@ -1,0 +1,17 @@
+{
+ "feature": "043-degraded-oracle-sweep",
+ "variant": "nohtf",
+ "status": "EXPLORATORY follow-up requested by the user on 2026-11-08, while the base sweep was running. It was registered before any nohtf backtest ran. Part of the base flip-noise ladder had already been seen, so this registration only fixes the procedure in advance. It is not blind to the base result.",
+ "registered": "2026-11-08",
+ "question": "The base study gates Ichimoku's entries with its 1 h trend filter (1 h close > 1 h EMA200). Without that gate, how much skill does a Chikou forecaster need, and does any causal predictor reach it?",
+ "strategy": "SimpleStrategies/Ichimoku_LO_nohtf.py: Ichimoku_LO with buy_params merged with entry_use_htf_filter=False and nothing else changed. The census/control arm is Ichimoku_LO_nohtf_perfect.",
+ "same_as_base": "Every part of preregistration.json as amended by preregistration_amend1.json applies unchanged: signal, grid (flip p, magnitude nominal BA, seeds 1-5), eras (E0 2022, early f00-f07, late f08-f14), execution (fee, 5 bp/side verdict slippage, 15 bp sensitivity), skill unit (BA on candidate bars), level-pass rule, break-even, the governing magnitude model, BUILD/DONT_BUILD/INCONCLUSIVE, the instrument checks with the amended flip-0.5 per-trade check, the descriptive replay check and the minimum candidate count.",
+ "differences": [
+  "Census: the variant's own perfect backtest over 2021-03-01..2026-09-07. The candidate set changes because the 1 h gate no longer removes candidates.",
+  "Calibration: the base calibration.json k values are reused. The nominal BA labels may drift slightly on the new candidate set. Break-even uses the REALISED BA of each level, as in the base study, so the rule is unaffected.",
+  "Achievable skill: predictors.py rerun on the variant's census with the same features, folds, purge and null control. The replay file is the variant's own.",
+  "Byte identity, refusal, liveness and causality checks are inherited from the base study (same mixin, one strategy parameter). A short liveness backtest confirms that the variant really disables the filter (nohtf off makes more trades than base off on 2024-01-01..2024-04-01).",
+  "Data: the 1 h data gap (AAVE, BCH, DOT, NEAR, ZEC start 2024-04-28) no longer blocks entries, so E0 is expected to cover every pair that has 15 m data in 2022."
+ ],
+ "outputs": "research/leak_oracle/results_nohtf/, plans_nohtf/, sweep_log_nohtf.jsonl and report_nohtf.md. Run every step with LO_VARIANT=nohtf."
+}
