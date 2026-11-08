@@ -37,11 +37,12 @@ def rolling_vol(close: np.ndarray, volume: np.ndarray, dates: np.ndarray, with_r
 class RollingVolSizerMixin:
     RV_CLIP = (0.5, 1.5)
     #: round 6 "down": no up-weight when the pair's return over the same bars is < 0; round 7 "breadth": no up-weight
-    #: when more than half of the whitelist pairs with a value (at least BREADTH_MIN_PAIRS) have a negative return
+    #: when more than half of the whitelist pairs with a value (at least BREADTH_MIN_PAIRS) have a negative return;
+    #: round 8 "recovery": breadth, released while that share is below its value 24 h earlier
     RV_GUARD = None
     BREADTH_MIN_PAIRS = 6
     MODEL_KEY_IGNORED = ("RV_CLIP", "RV_GUARD", "BREADTH_MIN_PAIRS")
-    MODEL_KEY_METHODS_IGNORED = ("rv_factor", "_rv_ref", "_rv_norm_key", "_rv_breadth_on", "_rv_at")
+    MODEL_KEY_METHODS_IGNORED = ("rv_factor", "_rv_ref", "_rv_norm_key", "_rv_breadth_on", "_rv_at", "_rv_share")
 
     def _rv_ref(self) -> dict:
         cache = self.__dict__.get("_rv_ref_cache")
@@ -70,10 +71,14 @@ class RollingVolSizerMixin:
         return rolling_vol(df["close"].to_numpy(float), df["volume"].to_numpy(float),
                            df["date"].dt.tz_localize(None).to_numpy("datetime64[ns]"), with_return=True)
 
-    def _rv_breadth_on(self, signal) -> bool:
+    def _rv_share(self, signal) -> float:
+        """Share of whitelist pairs with a negative ret96 at `signal`; NaN under BREADTH_MIN_PAIRS with a value."""
         rets = [self._rv_at(p, signal)[1] for p in self.dp.current_whitelist()]
         rets = [r for r in rets if np.isfinite(r)]
-        return len(rets) >= self.BREADTH_MIN_PAIRS and sum(r < 0 for r in rets) / len(rets) > 0.5
+        return sum(r < 0 for r in rets) / len(rets) if len(rets) >= self.BREADTH_MIN_PAIRS else float("nan")
+
+    def _rv_breadth_on(self, signal) -> bool:
+        return self._rv_share(signal) > 0.5
 
     def rv_factor(self, pair: str, current_time) -> float:
         from freqtrade.exchange import timeframe_to_minutes
@@ -88,6 +93,9 @@ class RollingVolSizerMixin:
             f = min(f, 1.0) if ret < 0 else f
         elif self.RV_GUARD == "breadth":
             f = min(f, 1.0) if self._rv_breadth_on(signal) else f
+        elif self.RV_GUARD == "recovery":
+            share, prev = self._rv_share(signal), self._rv_share(signal - timedelta(hours=24))
+            f = min(f, 1.0) if share > 0.5 and not (np.isfinite(prev) and share < prev) else f
         elif self.RV_GUARD is not None:
             raise ValueError(f"{type(self).__name__}: RV_GUARD {self.RV_GUARD!r}")
         return f / ref[self._rv_norm_key()]

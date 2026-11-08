@@ -1,0 +1,28 @@
+{
+  "run_id": "fwd_cs_aro_rvr",
+  "seed": 1,
+  "params_sha": "10d203e2ad2ee9da",
+  "elapsed_minutes": 0.3,
+  "folds_planned": 1,
+  "folds_complete": 1,
+  "status": "complete",
+  "folds": [
+    {
+      "fold_id": "fwd1",
+      "train_start": "2021-01-01",
+      "train_end": "2026-06-13",
+      "test_start": "2026-09-07",
+      "test_end": "2026-11-05",
+      "train_timerange": "20210101-20260614",
+      "test_timerange": "20260907-20261105",
+      "test_days": 59,
+      "strategy_class": "CSRVRFWD_fwd1",
+      "model_dir": "user_data/strategies/saved_data/CSRVRFWD_fwd1",
+      "arm_tag": "fwd_cs_aro_rvr_fwd1",
+      "status": "evaluated",
+      "model_artifact_verified": true,
+      "n_trades": 72,
+      "arm_returncode": 0
+    }
+  ]
+}

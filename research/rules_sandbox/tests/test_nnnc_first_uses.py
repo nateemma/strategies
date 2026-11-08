@@ -287,6 +287,23 @@ def test_guarded_factor_withholds_only_the_up_weight():
         GP.guard_on(pd.DataFrame({"pair": ["A"], "date": [pd.Timestamp("2024-01-01", tz="UTC")]}), "up")
 
 
+def test_recovery_guard_is_breadth_released_while_the_share_falls(monkeypatch):
+    from research.rules_sandbox import garch_pole as GP
+
+    idx = pd.date_range("2024-01-01", periods=5 * 96 + 1, freq="15min", tz="UTC")
+    share = pd.Series(np.nan, index=idx)
+    share.iloc[96:] = 0.8  # 0.8 from day 1, 0.7 from day 3, 0.4 on the last bar
+    share.iloc[3 * 96:] = 0.7
+    share.iloc[-1] = 0.4
+    monkeypatch.setattr(GP, "breadth", lambda: share)
+    at = [idx[100], idx[2 * 96], idx[3 * 96], idx[4 * 96 - 1], idx[4 * 96 + 10], idx[-1]]
+    t = pd.DataFrame({"pair": "A", "date": at})
+    # day 1 + 4 bars: earlier share NaN -> breadth decides (on); day 2: 0.8 vs 0.8 (on); day 3: 0.7 < 0.8 (off);
+    # day 4 - 1 bar: 0.7 vs 0.8 (off); day 4 + 10 bars: 0.7 vs 0.7 (on); last: 0.4, breadth itself off
+    assert list(GP.guard_on(t, "recovery")) == [True, True, False, False, True, False]
+    assert list(GP.guard_on(t, "breadth")) == [True, True, True, True, True, False]
+
+
 def test_a_stake_only_change_counts_as_changed():
     from types import SimpleNamespace as T
 

@@ -195,4 +195,20 @@ Registered before either screen (`nnnc_first_uses.json` round_7); not blind. Bot
 - **Freqtrade judge:** PASS for both, PROVISIONAL. Paired, Sharpe and maxDD are all UNCHANGED, so neither gain is distinguishable from zero.
 - **What the guard buys:** it cuts the 2022 cost from -7.2 to -1.6 pp, and the late gain falls from +6.6 to +1.4 with it. Most of the unguarded gain came from up-weights made while the market was falling, which is the same exposure that lost in 2022.
 - **Size:** the breadth sizer's total, +2.4 pp over 3.7 years, is about 0.7 %/yr, and 2022 alone costs 1.6. The forward window is flat for both. Adoption is the user's call; nothing is switched on.
-- `--rules-tried` = 32.
+- `--rules-tried` = 34 (corrected 2026-11-07 in round 8: this line said 32, but the count includes the re-screens 33 and 34).
+
+## Round 8: breadth recovery guard
+
+Registered before its screen (`nnnc_first_uses.json` round_8); not blind. The breadth guard from round 7 stays, but it is released while breadth recovers: fewer pairs are down now than 24 h (96 bars) earlier. That releases about a quarter of the breadth guard's bars (71 against 97 of 200 sampled times), and the freqtrade guard matches the sandbox at 200 of 200.
+
+| Variant | Screen, seed 1 / seed 2 | Freqtrade 15 folds | Forward | 2022 (Q2) |
+|---|---|---|---|---|
+| breadth guard (round 7) | +1.03 / +1.07, +0.58 / +1.27 | +1.05 / +1.39, judge PASS | +0.08 | -1.57 (-1.73) |
+| **breadth recovery guard** | +1.30 / +1.35, +0.63 / +1.57 | **+1.33 / +1.65**, judge PASS | +0.08 | **-5.30** (-5.58) |
+
+- **Sandbox check:** passes (99.46% trade match, wallets within 0.33 pp; late gain +1.35 in the sandbox against +1.65 in freqtrade, inside the tolerance).
+- **Freqtrade judge:** PASS, PROVISIONAL. Paired UNCHANGED (p 0.10), Sharpe and maxDD UNCHANGED. 62.93 pp against cs_aro's 59.95.
+- **What the release buys:** +0.54 pp more over the 15 folds than the breadth guard (+2.98 against +2.44, about 0.8 %/yr in all), and it costs 3.7 pp more in 2022, nearly all in Q2 (Luna): -5.58 against -1.73. The release lets up-weights back in on the relief bounces inside a crash.
+- Not bear-robust; nothing is switched on. Adoption is the user's call.
+- `--rules-tried` = 35.
+
