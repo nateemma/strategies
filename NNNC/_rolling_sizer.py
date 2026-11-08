@@ -38,11 +38,13 @@ class RollingVolSizerMixin:
     RV_CLIP = (0.5, 1.5)
     #: round 6 "down": no up-weight when the pair's return over the same bars is < 0; round 7 "breadth": no up-weight
     #: when more than half of the whitelist pairs with a value (at least BREADTH_MIN_PAIRS) have a negative return;
-    #: round 8 "recovery": breadth, released while that share is below its value 24 h earlier
+    #: round 8 "recovery": breadth, released while that share is below its value 24 h earlier; round 9 "recovery72":
+    #: released only while below its values 24 h AND 72 h earlier; "recovery_btc": the 24 h release only while BTC's
+    #: close is at or above its 768-bar EMA (full BTC history read from the data file: backtest-exact, not live-ready)
     RV_GUARD = None
     BREADTH_MIN_PAIRS = 6
     MODEL_KEY_IGNORED = ("RV_CLIP", "RV_GUARD", "BREADTH_MIN_PAIRS")
-    MODEL_KEY_METHODS_IGNORED = ("rv_factor", "_rv_ref", "_rv_norm_key", "_rv_breadth_on", "_rv_at", "_rv_share")
+    MODEL_KEY_METHODS_IGNORED = ("rv_factor", "_rv_ref", "_rv_norm_key", "_rv_breadth_on", "_rv_at", "_rv_share", "_rv_below", "_rv_btctrend")
 
     def _rv_ref(self) -> dict:
         cache = self.__dict__.get("_rv_ref_cache")
@@ -77,6 +79,25 @@ class RollingVolSizerMixin:
         rets = [r for r in rets if np.isfinite(r)]
         return sum(r < 0 for r in rets) / len(rets) if len(rets) >= self.BREADTH_MIN_PAIRS else float("nan")
 
+    def _rv_below(self, share: float, signal, hours: int) -> bool:
+        prev = self._rv_share(signal - timedelta(hours=hours))
+        return bool(np.isfinite(prev) and share < prev)
+
+    def _rv_btctrend(self, signal) -> float:
+        """utils/RegimeState.btctrend on the full BTC/USDT 15m file, at the last BTC bar at or before `signal`."""
+        s = self.__dict__.get("_rv_btc_cache")
+        if s is None:
+            import pandas as pd
+            from research.clfstudy.data import load_pair
+            from utils import RegimeState as RS
+
+            btc = load_pair("BTC/USDT")
+            s = RS.btctrend(btc)
+            s.index = pd.to_datetime(btc["date"], utc=True)
+            s = self.__dict__["_rv_btc_cache"] = s
+        i = s.index.searchsorted(signal, side="right") - 1
+        return float(s.iloc[i]) if i >= 0 else float("nan")
+
     def _rv_breadth_on(self, signal) -> bool:
         return self._rv_share(signal) > 0.5
 
@@ -96,6 +117,14 @@ class RollingVolSizerMixin:
         elif self.RV_GUARD == "recovery":
             share, prev = self._rv_share(signal), self._rv_share(signal - timedelta(hours=24))
             f = min(f, 1.0) if share > 0.5 and not (np.isfinite(prev) and share < prev) else f
+        elif self.RV_GUARD in ("recovery72", "recovery_btc"):
+            share = self._rv_share(signal)
+            if share > 0.5:
+                if self.RV_GUARD == "recovery72":
+                    release = self._rv_below(share, signal, 24) and self._rv_below(share, signal, 72)
+                else:
+                    release = self._rv_below(share, signal, 24) and self._rv_btctrend(signal) >= 0
+                f = f if release else min(f, 1.0)
         elif self.RV_GUARD is not None:
             raise ValueError(f"{type(self).__name__}: RV_GUARD {self.RV_GUARD!r}")
         return f / ref[self._rv_norm_key()]

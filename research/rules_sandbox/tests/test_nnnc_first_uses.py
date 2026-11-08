@@ -304,6 +304,24 @@ def test_recovery_guard_is_breadth_released_while_the_share_falls(monkeypatch):
     assert list(GP.guard_on(t, "breadth")) == [True, True, True, True, True, False]
 
 
+def test_round_9_guards_release_only_on_a_lasting_or_btc_backed_recovery(monkeypatch):
+    from research.rules_sandbox import garch_pole as GP
+
+    idx = pd.date_range("2024-01-01", periods=6 * 96, freq="15min", tz="UTC")
+    share = pd.Series(0.9, index=idx)
+    share.iloc[3 * 96:] = 0.8  # day 3: below 24 h and 72 h earlier
+    share.iloc[4 * 96:] = 0.85  # day 4: above 24 h earlier
+    share.iloc[5 * 96:] = 0.7  # day 5: below both
+    btc = pd.Series(-0.01, index=idx)
+    btc.iloc[5 * 96:] = 0.02
+    monkeypatch.setattr(GP, "breadth", lambda: share)
+    monkeypatch.setattr(GP, "btc_trend", lambda: btc)
+    t = pd.DataFrame({"pair": "A", "date": [idx[3 * 96 + 5], idx[4 * 96 + 5], idx[5 * 96 + 5]]})
+    assert list(GP.guard_on(t, "recovery")) == [False, True, False]
+    assert list(GP.guard_on(t, "recovery72")) == [False, True, False]
+    assert list(GP.guard_on(t, "recovery_btc")) == [True, True, False]  # BTC below its EMA until day 5
+
+
 def test_a_stake_only_change_counts_as_changed():
     from types import SimpleNamespace as T
 

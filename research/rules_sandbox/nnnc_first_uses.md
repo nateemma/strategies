@@ -212,3 +212,22 @@ Registered before its screen (`nnnc_first_uses.json` round_8); not blind. The br
 - Not bear-robust; nothing is switched on. Adoption is the user's call.
 - `--rules-tried` = 35.
 
+## Round 9: persistent and BTC-gated recovery, and the breadth guard on seed 2
+
+Registered before any screen or run (`nnnc_first_uses.json` round_9); not blind. Both new guards are round 8's release with a stricter condition. Each freqtrade guard matches the sandbox at 200 of 200 sampled times. Of 97 breadth-guard times, round 8 releases 26, the 72 h version 6 and the BTC-gated version 5.
+
+| Variant | Screen, seed 1 / seed 2 | Freqtrade 15 folds | Forward | 2022 (Q2) |
+|---|---|---|---|---|
+| breadth guard (round 7) | +1.03 / +1.07, +0.58 / +1.27 | +1.05 / +1.39 | +0.08 | -1.57 (-1.73) |
+| recovery, 24 h (round 8) | +1.30 / +1.35, +0.63 / +1.57 | +1.33 / +1.65 | +0.08 | -5.30 (-5.58) |
+| recovery, 24 h and 72 h | +0.97 / +1.03, +0.52 / +1.23 | +0.99 / +1.34 | +0.08 | -3.86 (-4.00) |
+| recovery, 24 h and BTC >= EMA768 | +1.05 / +1.03, +0.57 / +1.23 | +1.07 / +1.34 | +0.08 | -1.57 (-1.72) |
+| **breadth guard, seed 2** (freqtrade) | | **+0.61 / +1.58** vs cs_aro_s2 | | |
+
+- **All freqtrade judges PASS, PROVISIONAL; paired, Sharpe and maxDD UNCHANGED** (p 0.18, 0.17 and seed 2's 0.21). Sandbox checks pass for all three arms (99.46% trade match, wallets within 0.34 pp). The match is the same figure on both seeds because the width book's entries do not depend on the model; only stakes change.
+- **72 h persistence:** removes too little of round 8's crash exposure (2022 -3.86) and loses part of the 15-fold gain. Worse than the breadth guard on both counts.
+- **BTC-gated release:** almost identical to the breadth guard (2022 -1.57, 15 folds +2.41 against +2.44). BTC is below its EMA in nearly every falling-breadth window, so the release almost never fires. It adds nothing.
+- **Breadth guard on seed 2:** replicates in freqtrade, +0.61 / +1.58 (sandbox +0.58 / +1.27). Total +2.19 pp, about 0.6 %/yr; seed 1 was +2.44. It stays the most bear-robust variant, and still small.
+- The seed 2 judge needs record tags `<tag>_<fold>_s2`, which `judge._recs` does not build from a judge plan; the check overrode `_recs` to read each fold's `arm_tag` from the plan (seed 1 reproduces round 7 exactly through it).
+- Nothing is switched on. `--rules-tried` = 37.
+

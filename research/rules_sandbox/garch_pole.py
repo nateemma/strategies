@@ -280,6 +280,20 @@ def guard_on(t: pd.DataFrame, guard: str | None) -> np.ndarray:
         v = b.reindex(at, method="ffill").to_numpy(float)
         prev = b.reindex(at - pd.Timedelta(hours=24), method="ffill").to_numpy(float)
         return (v > 0.5) & ~(np.isfinite(prev) & (v < prev))  # round_8: breadth guard, released while it recovers
+    if guard in ("recovery72", "recovery_btc"):  # round_9
+        b, at = breadth(), pd.DatetimeIndex(t["date"])
+        v = b.reindex(at, method="ffill").to_numpy(float)
+
+        def below(hours):
+            prev = b.reindex(at - pd.Timedelta(hours=hours), method="ffill").to_numpy(float)
+            return np.isfinite(prev) & (v < prev)
+
+        if guard == "recovery72":
+            release = below(24) & below(72)
+        else:
+            bt = btc_trend().reindex(at, method="ffill").to_numpy(float)
+            release = below(24) & (bt >= 0)
+        return (v > 0.5) & ~release
     raise ValueError(f"guard {guard!r}")
 
 
@@ -298,7 +312,7 @@ def breadth() -> pd.Series:
 
 
 #: (guard, clip) variants with a norm in rolling_refs.json
-VARIANTS = (("btc", None), ("down", None), ("breadth", None), ("down", (0.8, 1.25)), ("recovery", None))
+VARIANTS = (("btc", None), ("down", None), ("breadth", None), ("down", (0.8, 1.25)), ("recovery", None), ("recovery72", None), ("recovery_btc", None))
 
 
 def norm_key(guard: str | None, clip=None) -> str:

@@ -122,6 +122,8 @@
   "option_seed2": {"arm": "NNNC_CS_ARO_RVB (round 7's breadth guard, unchanged) in freqtrade on seed 2's 15 folds (plan_cs_aro_r2 thresholds, run_folds --seed 2) against cs_aro_s2, judged with screen_rule.json; plus the sandbox check on that seed. A replication, not a new rule."},
   "book": "cs_aro, seeds 1 and 2, screen_rule.json with its amendments",
   "then": "As round 8 for the two guards: each one's 2022 cost runs in freqtrade whatever its screen says; a screen PASS adds the 15-fold freqtrade arm and the forward window. No other lag, threshold or EMA is tried."
+,
+  "after": "2026-11-07: screens 38 (recovery72) and 39 (recovery_btc) PASS both seeds. Freqtrade judge PASS (PROVISIONAL, all UNCHANGED): recovery72 +0.99/+1.34, 2022 -3.86; recovery_btc +1.07/+1.34, 2022 -1.57 (the release almost never fires); forward +0.08 both. Breadth guard on seed 2 in freqtrade: +0.61/+1.58 vs cs_aro_s2, PASS, sandbox check passes. Nothing adopted."
  },
  "selection": "Ten rules screened here, on top of the log's earlier count; each one states --rules-tried. No cut, tail or feature is added after results are seen without a new line here saying so.",
  "distant_era": "GARCH and the agree cap have no 2022 run here: a PASS stays PROVISIONAL until one exists (constitution gate 2)."

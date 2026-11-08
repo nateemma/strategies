@@ -255,11 +255,11 @@ def _garch_exit(ctx: Context, k: float | None = None) -> Effect:
 def _rolling_sizer(ctx: Context, guard: str | None = None, clip=None) -> Effect:
     """Stake WITH rolling vol (garch_pole.rolling_vol): vol / median, clipped, divided by its mean on the book's
     validation-tail entries, so expected capital is unchanged. With a guard (round 6: "btc", "down"; round 7:
-    "breadth"; round 8: "recovery"), no up-weight where the guard is on; `clip` (round 7) narrows 0.5-1.5. The norm is that variant's.
+    "breadth"; round 8: "recovery"; round 9: "recovery72", "recovery_btc"), no up-weight where the guard is on; `clip` (round 7) narrows 0.5-1.5. The norm is that variant's.
     No measure = 1."""
     from research.rules_sandbox import garch_pole as GP
 
-    if guard not in (None, "btc", "down", "breadth", "recovery"):
+    if guard not in (None, "btc", "down", "breadth", "recovery", "recovery72", "recovery_btc"):
         raise RuleRefused(f"rolling_sizer: guard {guard!r}")
     ref = GP.rolling_ref(ctx.fold_cfg["train_timerange"].split("-")[1])
     key = GP.norm_key(guard, clip)
