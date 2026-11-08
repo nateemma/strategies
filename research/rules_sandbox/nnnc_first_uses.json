@@ -144,7 +144,8 @@
   },
   "book": "cs_aro, seeds 1 and 2, screen_rule.json with its amendments",
   "then": "Each option's 2022 cost runs in freqtrade whatever its screen says (the 2022 loss is the target). A screen PASS adds the 15-fold freqtrade arm, the sandbox check and the forward window. d = 0.5 only; no other level, threshold or window is tried in this round.",
-  "bear_reading": "Descriptive: the 2022 arm against y22 cs_aro control (-11.70) and against the breadth guard (-1.57 vs control)."
+  "bear_reading": "Descriptive: the 2022 arm against y22 cs_aro control (-11.70) and against the breadth guard (-1.57 vs control).",
+  "after": "2026-11-08: screens 40 (breadth_derisk) and 41 (breadth guard + derisk) FAIL both on the late gain: seed 1 +2.27/-1.28 and +3.48/-0.60, seed 2 +1.81/-0.45 and +2.57/+0.06 (paired UNCHANGED). 2022 in freqtrade (wallet %, control -11.70): derisk -10.38 (+1.32), breadth+derisk -10.84 (+0.87), but Q2 -1.86 and -3.21 vs control: the gain is the up-weighted breadth-off entries in Q1/Q4, not a smaller crash. The breadth guard is on at 72-92% of the book's entries, and about half of the trades sit at the fillable cap, where a smaller factor does not lower the stake. Combined variant renamed rvd -> bdk after a name collision with round 6 (see the md). Nothing adopted."
  },
  "round_11": {
   "registered": "2026-11-08, at the user's request (option 3 after round 9: the open TODO from 038 / btc_corr, memory project_todo_trend_filter_nnnc), before any code was written or anything screened. Both signals are tested in BOTH directions, as that TODO asks, because 038's fade result suggests the trend sign depends on regime. Not blind on the late half of cs_aro.",

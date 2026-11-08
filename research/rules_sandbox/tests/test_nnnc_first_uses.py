@@ -336,3 +336,24 @@ def test_a_stake_only_change_counts_as_changed():
     assert not fold_changed({"trades_hash": "x"}, {"trades_hash": "x"})  # a freqtrade record: as before
     assert not fold_changed({"trades_hash": "x", "stakes_hash": "s"}, {"trades_hash": "x"})
     assert fold_changed({"trades_hash": "x"}, {"trades_hash": "y"})
+
+
+def test_round_10_derisk_halves_breadth_on_stakes_and_keeps_capital(monkeypatch):
+    from research.rules_sandbox import garch_pole as GP
+
+    ctx = _ctx(8)
+    on = np.array([True, True, False, True, False, False, True, False])
+    v = np.array([0.5, 2.0, 2.0, np.nan, 1.0, 0.5, 1.0, 1.0])
+    monkeypatch.setattr(GP, "guard_on", lambda t, g: on if g == "breadth" else np.zeros(len(t), bool))
+    monkeypatch.setattr(GP, "rolling_vol", lambda t: v)
+    monkeypatch.setattr(GP, "rolling_ref", lambda c: {"median": 1.0, "norm_derisk0.5": 0.8, "norm_breadth_derisk0.5": 0.5})
+    e = RU.get("breadth_derisk", d=0.5).run(ctx)
+    assert np.allclose(e.weights / ctx.weights, np.where(on, 0.5, 1.0) / 0.8)
+    e = RU.get("rolling_sizer", guard="breadth", derisk=0.5).run(ctx)
+    # on: min(clip(v), 1) x 0.5; off: clip(v, 0.5, 1.5); both / 0.5; no measure (nan): 1
+    assert np.allclose(e.weights / ctx.weights, [0.5, 1.0, 3.0, 1.0, 2.0, 1.0, 1.0, 2.0])
+    with pytest.raises(RU.RuleRefused):
+        RU.get("rolling_sizer", guard="down", derisk=0.5).run(ctx)
+    # the norms are the factors' means on the entries
+    n = GP.derisk_norms(np.array([0.5, 2.0, 1.0]), 1.0, np.array([True, False, True]))
+    assert np.isclose(n["norm_derisk0.5"], 2 / 3) and np.isclose(n["norm_breadth_derisk0.5"], (0.25 + 1.5 + 0.5) / 3)

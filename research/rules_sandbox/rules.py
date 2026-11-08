@@ -252,23 +252,39 @@ def _garch_exit(ctx: Context, k: float | None = None) -> Effect:
     return Effect(ctx.mask, ctx.weights, ctx.score, {} if k is None else {"take_profit_atr_mult": float(k)}, np.where(np.isfinite(g), g, a))
 
 
-def _rolling_sizer(ctx: Context, guard: str | None = None, clip=None) -> Effect:
+def _rolling_sizer(ctx: Context, guard: str | None = None, clip=None, derisk: float | None = None) -> Effect:
     """Stake WITH rolling vol (garch_pole.rolling_vol): vol / median, clipped, divided by its mean on the book's
     validation-tail entries, so expected capital is unchanged. With a guard (round 6: "btc", "down"; round 7:
     "breadth"; round 8: "recovery"; round 9: "recovery72", "recovery_btc"), no up-weight where the guard is on; `clip` (round 7) narrows 0.5-1.5. The norm is that variant's.
-    No measure = 1."""
+    `derisk` (round 10, breadth guard only): also x derisk where the guard is on. No measure = 1."""
     from research.rules_sandbox import garch_pole as GP
 
     if guard not in (None, "btc", "down", "breadth", "recovery", "recovery72", "recovery_btc"):
         raise RuleRefused(f"rolling_sizer: guard {guard!r}")
+    if derisk is not None and (guard != "breadth" or clip is not None):
+        raise RuleRefused("rolling_sizer: derisk is registered with the breadth guard and the default clip only")
     ref = GP.rolling_ref(ctx.fold_cfg["train_timerange"].split("-")[1])
-    key = GP.norm_key(guard, clip)
+    key = GP.norm_key(guard, clip) if derisk is None else f"norm_breadth_derisk{float(derisk)}"
     if key not in ref:
-        raise RuleRefused(f"rolling_sizer: no {key} in rolling_refs.json (registered variants: garch_pole.VARIANTS)")
+        raise RuleRefused(f"rolling_sizer: no {key} in rolling_refs.json (registered variants: garch_pole.VARIANTS, DERISK)")
     v = GP.rolling_vol(ctx.table)
     ok = np.isfinite(v) & (v > 0)
+    on = GP.guard_on(ctx.table, guard)[ok]
     w = np.ones(len(v))
-    w[ok] = GP.factor(v[ok], ref["median"], GP.guard_on(ctx.table, guard)[ok], clip) / ref[key]
+    w[ok] = GP.factor(v[ok], ref["median"], on, clip) * (1.0 if derisk is None else np.where(on, float(derisk), 1.0)) / ref[key]
+    return Effect(ctx.mask, ctx.weights * w, ctx.score)
+
+
+def _breadth_derisk(ctx: Context, d: float = 0.5) -> Effect:
+    """round_10: stake x d where round 7's breadth share is > 0.5, else 1, divided by that factor's mean on the book's
+    validation-tail entries (rolling_refs.json norm_derisk<d>), so expected capital is unchanged. No rolling vol."""
+    from research.rules_sandbox import garch_pole as GP
+
+    ref = GP.rolling_ref(ctx.fold_cfg["train_timerange"].split("-")[1])
+    key = f"norm_derisk{float(d)}"
+    if key not in ref:
+        raise RuleRefused(f"breadth_derisk: no {key} in rolling_refs.json (registered levels: garch_pole.DERISK)")
+    w = np.where(GP.guard_on(ctx.table, "breadth"), float(d), 1.0) / ref[key]
     return Effect(ctx.mask, ctx.weights * w, ctx.score)
 
 
@@ -304,6 +320,7 @@ _LIBRARY = {
     "vol_sizer": ("sizer", (), _vol_sizer),
     "garch_exit": ("exit", (), _garch_exit),
     "rolling_sizer": ("sizer", (), _rolling_sizer),
+    "breadth_derisk": ("sizer", (), _breadth_derisk),
     "rolling_exit": ("exit", (), _rolling_exit),
     "seed_average": ("cap", ("entry_score", "others", "volume"), _seed_average),
     "width_sizer": ("sizer", ("entry_score",), _width_sizer),

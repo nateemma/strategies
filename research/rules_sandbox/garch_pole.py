@@ -315,6 +315,21 @@ def breadth() -> pd.Series:
 VARIANTS = (("btc", None), ("down", None), ("breadth", None), ("down", (0.8, 1.25)), ("recovery", None), ("recovery72", None), ("recovery_btc", None))
 
 
+#: round_10: breadth de-risk levels with a norm in rolling_refs.json
+DERISK = (0.5,)
+
+
+def derisk_norms(v: np.ndarray, mid: float, on: np.ndarray) -> dict:
+    """round_10 norms on the book's entries (v, on already restricted to rows with a rolling measure): the de-risk factor
+    alone, and the breadth-guarded rolling sizer times it."""
+    out = {}
+    for d in DERISK:
+        dr = np.where(on, d, 1.0)
+        out[f"norm_derisk{d}"] = float(np.mean(dr))
+        out[f"norm_breadth_derisk{d}"] = float(np.mean(factor(v, mid, on) * dr))
+    return out
+
+
 def norm_key(guard: str | None, clip=None) -> str:
     base = "norm" if guard is None else f"norm_{guard}"
     return base if clip is None or tuple(clip) == G.SIZER_CLIP else f"{base}_clip{clip[0]}-{clip[1]}"
@@ -342,6 +357,7 @@ def rolling_refs(book_name: str = "cs_aro") -> int:
         good = np.isfinite(v) & (v > 0)
         mid = float(np.median(v[good]))
         norms = {norm_key(g, c): float(np.mean(factor(v[good], mid, guard_on(ent, g)[good], c))) for g, c in VARIANTS}
+        norms |= derisk_norms(v[good], mid, guard_on(ent, "breadth")[good])
         v = v[good]
         scale = {}
         for p in C.whitelist():
@@ -376,6 +392,7 @@ def y22() -> int:
     good = np.isfinite(v) & (v > 0)
     mid = float(np.median(v[good]))
     norms = {norm_key(g, c): float(np.mean(factor(v[good], mid, guard_on(ent, g)[good], c))) for g, c in VARIANTS}
+    norms |= derisk_norms(v[good], mid, guard_on(ent, "breadth")[good])
     v = v[good]
     refs = json.loads(ROLLING_REFS.read_text())
     refs["20260907"] = {"fold": "y22", "entry_rows": int(len(v)), "median": mid, "norm": float(np.mean(np.clip(v / mid, *G.SIZER_CLIP))), **norms}

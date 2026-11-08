@@ -231,3 +231,23 @@ Registered before any screen or run (`nnnc_first_uses.json` round_9); not blind.
 - The seed 2 judge needs record tags `<tag>_<fold>_s2`, which `judge._recs` does not build from a judge plan; the check overrode `_recs` to read each fold's `arm_tag` from the plan (seed 1 reproduces round 7 exactly through it).
 - Nothing is switched on. `--rules-tried` = 37.
 
+
+## Round 10: stake less in broad sell-offs (breadth de-risk)
+
+Registered before any code or screen (`nnnc_first_uses.json` round_10); not blind. Each variant is capital-neutral: the factor is divided by its mean on the book's validation-tail entries.
+- `breadth_derisk`: ×0.5 where round 7's breadth guard is on.
+- `rolling_sizer` with `derisk`: the breadth-guarded rolling stake, ×0.5 where the guard is on.
+
+| Variant | Screen, seed 1 / seed 2 (early / late) | 2022, wallet % (vs control) | 2022 Q2 vs control |
+|---|---|---|---|
+| control (cs_aro) | | -11.70 | |
+| breadth guard (round 7) | +1.03 / +1.07, +0.58 / +1.27 | -13.27 (-1.57) | -1.73 |
+| **de-risk alone** (screen 40) | +2.27 / -1.28, +1.81 / -0.45 FAIL | -10.38 (**+1.32**) | **-1.86** |
+| **breadth guard + de-risk** (screen 41) | +3.48 / -0.60, +2.57 / +0.06 FAIL | -10.84 (+0.87) | -3.21 |
+
+- **Both screens FAIL on the late gain.** That repeats rounds 5–9: the late folds' good trades are in falling markets.
+- **The guard is on at 72–92% of the book's entries** (norm_derisk0.5 is 0.54–0.64). The width book buys dips, so it mostly fires when most pairs are falling. A capital-neutral de-risk is therefore ×0.85 on most entries and ×1.7 on the few made while the market is not falling.
+- **2022:** both variants beat the control over the year, but both lose more in Q2, the Luna crash. The gain is the up-weighted breadth-off entries in Q1 and Q4, not a smaller crash.
+- **The fillable cap:** about half of the 2022 trades sit at it, which caps each order at 1/10 of the candle's quote volume. There a smaller factor leaves the stake unchanged, so stake scaling cannot reach much of the crash exposure.
+- **Incident:** the combined variant first ran as `rvd`, which round 6's down guard already owns (`plan_y22cs_aro_rvd`, `NNNC_CS_ARO_RVD_Y22`). The sed copy overwrote those tracked files, and `run_folds` skipped the "evaluated" folds, so round 6's numbers came back: −15.67, flagged because the stakes did not match the class's own factor. The files were restored from git, the variant was renamed `bdk` and re-run, and its stakes now match the class factor (first trade 391.0 = 0.652 × 600).
+- Nothing is switched on. `--rules-tried` = 39.

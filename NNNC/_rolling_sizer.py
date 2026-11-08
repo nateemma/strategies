@@ -42,8 +42,12 @@ class RollingVolSizerMixin:
     #: released only while below its values 24 h AND 72 h earlier; "recovery_btc": the 24 h release only while BTC's
     #: close is at or above its 768-bar EMA (full BTC history read from the data file: backtest-exact, not live-ready)
     RV_GUARD = None
+    #: round 10: x RV_DERISK where the breadth guard is on (RV_GUARD "breadth"); with RV_VOL False, that factor alone
+    #: (no rolling vol), / norm_derisk<d>
+    RV_DERISK = None
+    RV_VOL = True
     BREADTH_MIN_PAIRS = 6
-    MODEL_KEY_IGNORED = ("RV_CLIP", "RV_GUARD", "BREADTH_MIN_PAIRS")
+    MODEL_KEY_IGNORED = ("RV_CLIP", "RV_GUARD", "RV_DERISK", "RV_VOL", "BREADTH_MIN_PAIRS")
     MODEL_KEY_METHODS_IGNORED = ("rv_factor", "_rv_ref", "_rv_norm_key", "_rv_breadth_on", "_rv_at", "_rv_share", "_rv_below", "_rv_btctrend")
 
     def _rv_ref(self) -> dict:
@@ -58,6 +62,8 @@ class RollingVolSizerMixin:
 
     def _rv_norm_key(self) -> str:
         """research/rules_sandbox/garch_pole.norm_key."""
+        if self.RV_DERISK is not None:
+            return f"norm_breadth_derisk{float(self.RV_DERISK)}" if self.RV_VOL else f"norm_derisk{float(self.RV_DERISK)}"
         base = "norm" if self.RV_GUARD is None else f"norm_{self.RV_GUARD}"
         lo, hi = self.RV_CLIP
         return base if (lo, hi) == (0.5, 1.5) else f"{base}_clip{lo}-{hi}"
@@ -105,6 +111,9 @@ class RollingVolSizerMixin:
         from freqtrade.exchange import timeframe_to_minutes
 
         signal = current_time - timedelta(minutes=timeframe_to_minutes(self.timeframe))
+        if not self.RV_VOL:
+            d = float(self.RV_DERISK)
+            return (d if self._rv_breadth_on(signal) else 1.0) / self._rv_ref()[self._rv_norm_key()]
         v, ret = self._rv_at(pair, signal)
         if not (np.isfinite(v) and v > 0):
             return 1.0
@@ -113,7 +122,8 @@ class RollingVolSizerMixin:
         if self.RV_GUARD == "down":
             f = min(f, 1.0) if ret < 0 else f
         elif self.RV_GUARD == "breadth":
-            f = min(f, 1.0) if self._rv_breadth_on(signal) else f
+            if self._rv_breadth_on(signal):
+                f = min(f, 1.0) * (1.0 if self.RV_DERISK is None else float(self.RV_DERISK))
         elif self.RV_GUARD == "recovery":
             share, prev = self._rv_share(signal), self._rv_share(signal - timedelta(hours=24))
             f = min(f, 1.0) if share > 0.5 and not (np.isfinite(prev) and share < prev) else f
