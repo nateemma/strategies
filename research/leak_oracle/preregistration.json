@@ -1,0 +1,44 @@
+{
+ "feature": "043-degraded-oracle-sweep",
+ "registered": "2026-11-08",
+ "question": "How much balanced accuracy (BA) on Ichimoku's entry-candidate bars must a forecaster of the leaked Chikou bit close[t+26] > close[t] have for the confirmed strategy to beat its no-confirmation baseline and be profitable after costs, and does any causal predictor reach it?",
+ "disclosure_R0": "Before this file existed, one planning feasibility backtest of the current Ichimoku (oracle off) over 2023-01-01..2026-09-07 was read: 2,178 trades, -7.15% total, 65.1% win rate, max DD 12.8%. No oracle (perfect, degraded or replay) backtest had been run when this file was committed.",
+ "signal": {"name": "ichimoku_chikou", "value": "close.shift(-N)/close - 1", "bit": "value > 0 (ties -> 0)", "N": "entry_chikou_period (default 26)", "applied": "AND on the final entry signal, entries only"},
+ "grid": {
+  "flip_p": [0.50, 0.45, 0.40, 0.35, 0.30, 0.20, 0.10],
+  "magnitude_nominal_BA": [0.55, 0.60, 0.65, 0.70, 0.80, 0.90],
+  "magnitude_definition": "bit' = (r + k*sigma*z) > 0; sigma = std(1-candle log return, 48) * sqrt(26); k per nominal BA from calibration.json (bisection on census candidates, seeds 1-3 averaged, tolerance 0.005)",
+  "seeds": [1, 2, 3, 4, 5],
+  "single_runs": ["off", "perfect", "replay_logistic"],
+  "shared_BA_0.50": "flip p=0.50 serves both noise models (pure coin flip)"
+ },
+ "eras": {
+  "E0": "test 2022-01-01..2023-01-01, one window (distant era; XRP absent)",
+  "early": "f00-f07 of evaluation/folds/plan_st_g24_rev_pw.json",
+  "late": "f08-f14 of the same plan"
+ },
+ "execution": {"config": "config/config_wf.json", "liquidity_cap": "BaseStrategy custom_stake_amount (active)", "fee": "exchange fee applied by the backtest (0.10%/side)", "slippage_bps_per_side": {"verdict": 5.0, "sensitivity": 15.0}, "net_profit": "sum(profit_abs) - sum(stake_amount * 2 * s)"},
+ "skill": {"unit": "balanced accuracy of oracle_bit vs bit on candidate bars (candidates = enter_long before the oracle); also accuracy and precision", "x_axis": "realised seed-mean BA per era, never the nominal level"},
+ "rule": {
+  "level_passes": "In era e for noise model m, a degraded level L passes iff (i) seed-mean of (net_L - net_off) > 0 with >= 4 of 5 seeds > 0, AND (ii) seed-mean net_L > 0 with >= 4 of 5 seeds > 0. Perfect (one run) passes on the sign of both quantities. Net at 5 bp/side.",
+  "break_even": "B(e, m) = realised seed-mean BA of the lowest grid level from which EVERY higher level (including perfect) passes; 'none' if perfect itself fails. flip levels and the shared BA 0.50 level belong to both models' ladders as described in grid.",
+  "governing_model": "magnitude; flip is reported as the pessimistic bound",
+  "achievable": "A(e, p) = BA of predictor p on era e's census candidates, 95% CI by day-block bootstrap (96-candle blocks, 2,000 resamples, seed 1)",
+  "predictors": {"primary": "logistic: sklearn LogisticRegression(C=1.0, max_iter=2000), StandardScaler fit on training rows only, anchored walk-forward per window, training candidates dated < test_start - 26 candles, threshold 0.5", "secondary": ["ar26: 038 stat_tier._path('ar', trailing 65 log closes), bit = path[25] > 0", "holt26: same with 'holt'"], "null": "logistic on day-block-permuted training labels; its BA CI must contain 0.5 in every era or no achievable result is reported"},
+  "verdict": {
+   "BUILD": "some single predictor has A(e, p) >= B(e, magnitude) at its point estimate in ALL three eras",
+   "DONT_BUILD": "B(e, magnitude) is 'none' in any era, OR for every predictor there is an era where its CI upper bound < B(e, magnitude)",
+   "INCONCLUSIVE": "otherwise; also if any era has < 300 candidate rows, or any cell needed for B has zero trades (FR-012: zero trades is never zero return)"
+  },
+  "gap": "B(e, magnitude) - max_p A(e, p), per era",
+  "BUILD_meaning": "licenses a separate predictor feature that must itself pass on backtest P&L; never adoption"
+ },
+ "instrument_checks_before_any_mid_level_result": {
+  "perfect": "realised BA == 1.0 on candidates and the trade set differs from off",
+  "flip_p50": "realised BA within 0.50 +/- 0.02 in every era, and per-trade net within +/- 2 seed-SE (across its 5 seeds) of off's per-trade net",
+  "byte_identity": "Ichimoku vs Ichimoku_LO (off) identical trades on 2023-01-01..2026-09-07",
+  "refusal": "dry-run start of an oracle class fails at startup"
+ },
+ "replay_check_descriptive": "logistic's out-of-sample bits backtested as an arm; realised net per era vs the magnitude curve's seed-mean net linearly interpolated at logistic's realised BA; flagged if the difference exceeds 2 seed-SE (interpolated). Not part of the verdict.",
+ "minimum_candidates_per_era": 300
+}
