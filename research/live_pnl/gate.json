@@ -1,13 +1,13 @@
 {
- "days": 3.36,
+ "days": 22.41,
  "orders_per_pair": {
-  "ZEC/USDT": 0,
+  "ZEC/USDT": 2,
   "XRP/USDT": 0,
   "SOL/USDT": 0,
   "LINK/USDT": 0,
-  "NEAR/USDT": 3,
+  "NEAR/USDT": 5,
   "AAVE/USDT": 0,
-  "AVAX/USDT": 0,
+  "AVAX/USDT": 1,
   "LTC/USDT": 0,
   "BCH/USDT": 0,
   "DOT/USDT": 0

@@ -18,9 +18,23 @@
     },
     {
      "week": "2026-10-19/2026-10-25",
-     "n": 980,
-     "buy_rate": 0.00102,
-     "ratio_to_target": 0.069,
+     "n": 6720,
+     "buy_rate": 0.000893,
+     "ratio_to_target": 0.061,
+     "flag": true
+    },
+    {
+     "week": "2026-10-26/2026-11-01",
+     "n": 6720,
+     "buy_rate": 0.001637,
+     "ratio_to_target": 0.111,
+     "flag": true
+    },
+    {
+     "week": "2026-11-02/2026-11-08",
+     "n": 5820,
+     "buy_rate": 0.003608,
+     "ratio_to_target": 0.245,
      "flag": true
     }
    ]

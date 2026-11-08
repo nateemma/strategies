@@ -45,6 +45,12 @@ gap, add a pointer to this file.
 
 ## Current state (2026-10-20)
 
+- **2026-11-08: NNNC and NNMT work is SUSPENDED until the 036 cost gate opens** (`research/live_pnl/gate.json`).
+  - **Recording continues:** the live bot and the daily cron keep running.
+  - **Post-model stake rules on `cs_aro` are exhausted:** the rules sandbox rounds 1–11 are in `research/rules_sandbox/nnnc_first_uses.md`, with 43 rules tried and nothing adopted. The best is the breadth guard `NNNC_CS_ARO_RVB`, at about 0.7%/yr, PROVISIONAL.
+  - **2022 can't be fixed through stake size:** cs_aro loses 11.7% there, about half its trades sit at the fillable cap, and the breadth guard is on at 72–92% of entries.
+  - **The lead:** `cs_aro_all3k` makes about 105 pp net (~29%/yr) under a rough, descriptive cost check against 114 gross (`research/live_pnl/report.md`).
+  - **On return:** fit the pre-registered cost model, re-state `cs_aro` / `all3k` / the liquidity arms, run capacity; then an entry-side bear fix from new information.
 - **Live (two dry-run bots, no real money):**
   - the momentum basket (`Basket/`, `config/config_mom_dryrun_15m.json`, port 8080). Never kill
     it (see Operational rules);
