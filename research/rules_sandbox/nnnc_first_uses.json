@@ -125,6 +125,27 @@
 ,
   "after": "2026-11-07: screens 38 (recovery72) and 39 (recovery_btc) PASS both seeds. Freqtrade judge PASS (PROVISIONAL, all UNCHANGED): recovery72 +0.99/+1.34, 2022 -3.86; recovery_btc +1.07/+1.34, 2022 -1.57 (the release almost never fires); forward +0.08 both. Breadth guard on seed 2 in freqtrade: +0.61/+1.58 vs cs_aro_s2, PASS, sandbox check passes. Nothing adopted."
  },
+ "round_10": {
+  "registered": "2026-11-08, at the user's request (option 1 after round 9: stake LESS in broad sell-offs, not just no up-weight), before any code was written or anything screened or run. NOT blind: rounds 6-9 showed cs_aro's 2022 loss (control -11.70) and that the unguarded late gain sat in falling markets.",
+  "option_derisk": {
+   "rule": "breadth_derisk",
+   "params": {
+    "d": 0.5
+   },
+   "sizer": "stake x (0.5 where round 7's breadth share > 0.5, else 1) / norm_derisk0.5, where the norm is the mean of that factor on the book's validation-tail entries (rolling_refs.json, as every rolling norm), so expected capital is unchanged. A share with under 6 pairs counts as off. No rolling vol."
+  },
+  "option_rvb_derisk": {
+   "rule": "rolling_sizer",
+   "params": {
+    "guard": "breadth",
+    "derisk": 0.5
+   },
+   "sizer": "round 7's breadth-guarded rolling sizer (clip 0.5-1.5, capped at 1 where the guard is on), times 0.5 where the guard is on, / norm_breadth_derisk0.5 (mean of that product on the validation-tail entries)."
+  },
+  "book": "cs_aro, seeds 1 and 2, screen_rule.json with its amendments",
+  "then": "Each option's 2022 cost runs in freqtrade whatever its screen says (the 2022 loss is the target). A screen PASS adds the 15-fold freqtrade arm, the sandbox check and the forward window. d = 0.5 only; no other level, threshold or window is tried in this round.",
+  "bear_reading": "Descriptive: the 2022 arm against y22 cs_aro control (-11.70) and against the breadth guard (-1.57 vs control)."
+ },
  "selection": "Ten rules screened here, on top of the log's earlier count; each one states --rules-tried. No cut, tail or feature is added after results are seen without a new line here saying so.",
  "distant_era": "GARCH and the agree cap have no 2022 run here: a PASS stays PROVISIONAL until one exists (constitution gate 2)."
 }

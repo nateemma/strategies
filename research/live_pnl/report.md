@@ -136,3 +136,47 @@ one 10,000 USDT wallet per fold, in time order.
     hold;
   - shrinks are spread evenly over a trade's lots;
   - fees on scaled fills are taken as proportional.
+
+## Rough cost check on cs_aro_all3k (2026-11-08, NOT pre-registered, gate closed)
+
+**DESCRIPTIVE ONLY. Not the US2 cost model, and not a verdict.** The user asked for it ahead of the
+gate (22.4 days recorded, 2 pairs with orders, `gate.json` closed). `cost_model.fit` was run on
+2026-10-16..11-08 with the gate bypassed, in a scratchpad. `cost_model.json` was not written,
+and the pre-registered fit is untouched; it still waits for the gate. Re-pricing used
+`restate.price_trades`, with all 10 pairs kept, including AAVE, DOT and NEAR, which fail the 5 bp
+tolerance and would be excluded.
+
+- **Model:** the pre-registered rule picks `per_pair` (held-out error 1.57 bps, against 3.03 for
+  participation). That form uses today's books for 2023-26 history, so it is EXTRAPOLATED. The
+  participation form scales with each candle's 24 h volume, so it is the better guide to the
+  thinner history.
+- **Measured round-trip cost at 900 USDT** (median, from the mid; fees are separate and already in the backtest):
+  - deep books: XRP 0.8, SOL 1.4, LINK 2.6, ZEC 3.0, LTC 3.4;
+  - AVAX 7.8, BCH 9.3;
+  - thin books: NEAR 17.9, AAVE 19.0, DOT 23.8 bps.
+  - Under 1.3% of snapshots run past the top-20 levels, even at 5,000 USDT.
+
+| arm (15 folds, % of wallet) | gross | net, per_pair | net, participation | early / late net (per_pair) |
+|---|---|---|---|---|
+| cs_aro | 59.95 | 54.03 | 55.53 | 37.26 / 16.77 |
+| cs_aro_all3k | 114.18 | 105.04 | 107.73 | 74.51 / 30.53 |
+| cs_aro_all3k, seed 2 | 113.83 | 104.60 | 107.36 | 71.17 / 33.43 |
+
+**Reading:**
+- **The gain survives costs.** all3k's lead over cs_aro is +51 pp net, against +54 gross.
+- **The big stakes are cheap.** They go on the deepest books: SOL and XRP at about 2,000 USDT cost
+  0.6 and 0.5 pp in total.
+- **Costs are concentrated in the thin books.** About half the cost is NEAR, DOT, AAVE and AVAX,
+  where the stakes are small anyway.
+- **Margin for error:** costs would have to be about 5 times larger before all3k's net fell to
+  cs_aro's gross.
+
+**Caveats:**
+- One 3-week recording, in one regime.
+- Binance.US books in 2023-24 may have been thinner than today; only the participation form
+  allows for that.
+- Book refill and latency are not modelled.
+- A stake past the curve's largest participation point is costed at that point, which
+  understates its cost. This applies to about 4% of trades, and 2% of stake.
+
+Scripts: the session scratchpad's `rough_cost.py` and `rough_cost2.py`; they are not committed.
