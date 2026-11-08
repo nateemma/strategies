@@ -146,6 +146,46 @@
   "then": "Each option's 2022 cost runs in freqtrade whatever its screen says (the 2022 loss is the target). A screen PASS adds the 15-fold freqtrade arm, the sandbox check and the forward window. d = 0.5 only; no other level, threshold or window is tried in this round.",
   "bear_reading": "Descriptive: the 2022 arm against y22 cs_aro control (-11.70) and against the breadth guard (-1.57 vs control)."
  },
+ "round_11": {
+  "registered": "2026-11-08, at the user's request (option 3 after round 9: the open TODO from 038 / btc_corr, memory project_todo_trend_filter_nnnc), before any code was written or anything screened. Both signals are tested in BOTH directions, as that TODO asks, because 038's fade result suggests the trend sign depends on regime. Not blind on the late half of cs_aro.",
+  "trend": {
+   "state": "038 vote C's members: damped Holt (utils/Forecasters HOLT, research/forecast/stat_tier._path) on the last 32, 64, 128 and 256 log closes of research/forecast/frames up to and including the signal bar; trend_up = the mean of the four 48-bar log-return forecasts > 0. All four must be finite and the window at least half real candles (stat_tier's gap rule), else no state (factor 1).",
+   "option_trend_with": {
+    "rule": "trend_sizer",
+    "params": {
+     "direction": "with"
+    },
+    "sizer": "1.0 where trend_up, else 0.5"
+   },
+   "option_trend_against": {
+    "rule": "trend_sizer",
+    "params": {
+     "direction": "against"
+    },
+    "sizer": "1.0 where not trend_up, else 0.5"
+   }
+  },
+  "relative_weakness": {
+   "state": "rel96 = the pair's ret96 (garch_pole.rolling_series, as the breadth guard) minus the mean ret96 of the other whitelist pairs with a value at the signal bar; no state with fewer than 6 pairs in all (factor 1).",
+   "option_idio": {
+    "rule": "relweak_sizer",
+    "params": {
+     "favour": "idio"
+    },
+    "sizer": "1.0 where rel96 < 0 (the pair fell more than the market), else 0.5"
+   },
+   "option_sys": {
+    "rule": "relweak_sizer",
+    "params": {
+     "favour": "sys"
+    },
+    "sizer": "1.0 where rel96 >= 0, else 0.5"
+   }
+  },
+  "norm": "each factor / its mean on the book's validation-tail entries for the fold's cutoff (as every rolling norm), so expected capital is unchanged; multiplies the width sizer's weight.",
+  "book": "cs_aro, seeds 1 and 2, screen_rule.json with its amendments",
+  "then": "A screen PASS adds the freqtrade port (15 folds, sandbox check, forward window, 2022). A FAIL ends that option. Weights 1.0/0.5, horizon 48 and window 96 only; nothing else is tried in this round."
+ },
  "selection": "Ten rules screened here, on top of the log's earlier count; each one states --rules-tried. No cut, tail or feature is added after results are seen without a new line here saying so.",
  "distant_era": "GARCH and the agree cap have no 2022 run here: a PASS stays PROVISIONAL until one exists (constitution gate 2)."
 }
