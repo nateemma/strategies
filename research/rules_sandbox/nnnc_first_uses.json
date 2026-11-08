@@ -107,6 +107,12 @@
   "book": "cs_aro, seeds 1 and 2, screen_rule.json with its amendments",
   "then": "Each one's 2022 cost runs in freqtrade (descriptive, against NNNC_CS_ARO_Y22) whatever its screen says, as the user asked for option 2 in round 6. A screen PASS adds the 15-fold freqtrade arm and the forward window. No other threshold or clip is tried."
  },
+ "round_8": {
+  "registered": "2026-11-07, at the user's request (the breadth recovery guard offered after round 7), before it was screened. NOT blind: it targets round 7's lost late gain and the 2022 Q2 loss.",
+  "option_recovery": {"rule": "rolling_sizer", "params": {"guard": "recovery"}, "guard_on": "round 7's breadth guard is on (share of pairs with ret96 < 0 is > 0.5, at least 6 pairs) AND breadth is not recovering: the share is not below its value 24 h (96 bars) earlier. If the earlier share has under 6 pairs, the breadth guard alone decides. Clip 0.5-1.5, factor capped at 1 where on, norm_recovery from the validation-tail entries."},
+  "book": "cs_aro, seeds 1 and 2, screen_rule.json with its amendments",
+  "then": "As round 7: the 2022 cost runs in freqtrade whatever the screen says; a screen PASS adds the 15-fold freqtrade arm and the forward window. No other lag or threshold is tried."
+ },
  "selection": "Ten rules screened here, on top of the log's earlier count; each one states --rules-tried. No cut, tail or feature is added after results are seen without a new line here saying so.",
  "distant_era": "GARCH and the agree cap have no 2022 run here: a PASS stays PROVISIONAL until one exists (constitution gate 2)."
 }
