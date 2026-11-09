@@ -6,8 +6,11 @@ in the sweep's unit (balanced accuracy on candidate bars), per era.
 logistic (primary): anchored walk-forward per window; training candidates dated before
 test_start - 26 candles; median-impute + standardise fitted on training rows only; C=1.0.
 ar26 / holt26: 038's corrected forecasters on the trailing 64 candles; bit = forecast 26-candle
-log return > 0. null: logistic on circularly rotated training labels (the day-block structure is
-kept, the alignment is broken); its BA CI must contain 0.5 in every era (exit 3 otherwise).
+log return > 0. null: logistic on day-block-permuted training labels, as pre-registered (the label sequence is cut
+into calendar-day blocks, the blocks are shuffled and laid back over the rows in date order, so
+within-day structure is kept and alignment with the features is broken); its BA CI must contain 0.5
+in every era (exit 3 otherwise). The first implementation rotated the labels circularly instead,
+which keeps long trend runs aligned with another stretch's features and biased the null below 0.5.
 Also writes logistic's out-of-sample bits for the replay arm.
 """
 from __future__ import annotations
@@ -52,6 +55,14 @@ def model(seed: int = 1):
                          LogisticRegression(C=1.0, max_iter=2000, random_state=seed))
 
 
+def day_block_permute(y: np.ndarray, dates: np.ndarray, rng) -> np.ndarray:
+    """Labels of date-sorted rows, cut into calendar-day blocks, blocks shuffled and concatenated back."""
+    day = pd.DatetimeIndex(dates).floor("D")
+    starts = np.flatnonzero(np.r_[True, day[1:] != day[:-1]])
+    blocks = np.split(y, starts[1:])
+    return np.concatenate([blocks[k] for k in rng.permutation(len(blocks))])
+
+
 def walk_forward(d: pd.DataFrame, null: bool = False, seed: int = 1) -> pd.Series:
     cols = list(F.COLUMNS)
     pred = pd.Series(np.nan, index=d.index)
@@ -62,7 +73,7 @@ def walk_forward(d: pd.DataFrame, null: bool = False, seed: int = 1) -> pd.Serie
             continue
         y = train["bit"].to_numpy()
         if null:
-            y = np.roll(y, int(np.random.default_rng(seed + i).integers(len(y) // 4, 3 * len(y) // 4)))
+            y = day_block_permute(y, train["date"].to_numpy(), np.random.default_rng(seed + i))
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             m = model(seed).fit(train[cols], y)
