@@ -147,13 +147,36 @@ def main(argv=None) -> int:
     for tag, c in cells.items():
         w(f"| {tag} | " + " | ".join(f"{c['eras'][e]['n_trades']} / {fmt(c['eras'][e].get('net5'), 1)}" for e in C.ERAS) + " |")
     w("")
+    run1 = _j(C.RESULTS / "verdict_run1_gapped_1h.json")
+    if not C.VARIANT and run1:
+        w("## Data amendment 2: re-run on backfilled 1 h data\n")
+        w("`preregistration_amend2_data.json`: the first run used 1 h data that started 2024-04-28 for AAVE, BCH, "
+          "DOT, NEAR and ZEC, so the 1 h trend filter dropped those pairs before then (E0 had 4 pairs). The 1 h "
+          "and 4 h data were backfilled and the whole base study re-run under the same rule and calibration. "
+          "The first run's verdict is kept in `results/verdict_run1_gapped_1h.json`.\n")
+        w("| Era | B magnitude run 1 → run 2 | B flip run 1 → run 2 | A best run 1 → run 2 |")
+        w("|---|---|---|---|")
+        for e in C.ERAS:
+            a, b = run1["per_era"][e], v["per_era"][e]
+            w(f"| {e} | {fmt(a['B_magnitude'])} → {fmt(b['B_magnitude'])} | {fmt(a['B_flip'])} → {fmt(b['B_flip'])} | "
+              f"{fmt(a['A_best'])} → {fmt(b['A_best'])} |")
+        w(f"\nVerdict run 1: {run1['verdict']}; run 2: {v['verdict']}.\n")
+    if C.VARIANT:
+        w("## Correction\n")
+        w("The first nohtf report (commit 4f03de61) read 8 incomplete plans (flip p30/p35, failed backtests while the "
+          "exchange was unreachable) and an achievable-skill null control that rotated labels instead of the "
+          "pre-registered day-block permutation. Both are fixed: the failed folds were re-run, the verdict now refuses "
+          "any cell with missing windows, and the null permutes day blocks. B_flip changed (0.798 / 0.697 / 0.702 → "
+          "the values above); the governing magnitude B and the verdict did not. This variant never loads 1 h data, "
+          "so the backfill does not affect it.\n")
     w("## Caveats\n")
-    w(f"- {cen.get('caveat_htf_data_gap', '')}")
+    if cen.get("caveat_htf_data_gap"):
+        w(f"- {cen['caveat_htf_data_gap']}")
     w("- The original leaky rule predates the repo history; the standard Chikou confirmation "
       "(close[t+26] > close[t]) was re-created.")
     w("- Costs are rough (fee + 5 bp/side slippage); the 036 cost model is not open yet. 15 bp/side sensitivity is "
       "in cells.json (`net15`).")
-    w("- The early/late halves are adjacent; E0 (2022) is the distant era, on 4 pairs because of the data gap above.")
+    w("- The early/late halves are adjacent; E0 (2022) is the distant era (9 pairs with 2022 data).")
     OUT.write_text("\n".join(L) + "\n")
     print(f"written: {OUT}")
     return 0

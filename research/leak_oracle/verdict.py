@@ -172,6 +172,10 @@ def main(argv=None) -> int:
     pr = C.prereg()
     cells = json.loads(CELLS.read_text())
     ach_doc = json.loads(ACHIEVABLE.read_text())
+    gaps = {t: c["missing_windows"] for t, c in cells.items() if c.get("missing_windows")}
+    if gaps:  # a failed backtest (e.g. exchange unreachable) must not be read as a cell
+        print(f"REFUSED: {len(gaps)} arms have missing windows: {dict(list(gaps.items())[:5])}")
+        return 5
     if ach_doc.get("null_failed"):
         print("REFUSED: the achievable-skill null control failed; no achievable result may be read")
         return 2

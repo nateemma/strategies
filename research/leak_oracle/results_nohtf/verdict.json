@@ -201,9 +201,9 @@
     ]
    },
    "flip": {
-    "B": 0.798,
+    "B": 0.6957,
     "none": false,
-    "zero_trade": true,
+    "zero_trade": false,
     "levels": [
      {
       "prefix": "flip_p50",
@@ -250,30 +250,30 @@
      {
       "prefix": "flip_p35",
       "n_seeds": 5,
-      "zero_trade": true,
-      "BA": 0.6486,
-      "net_mean": -160.115,
-      "net_se": 104.103,
-      "diff_mean": 1619.145,
+      "zero_trade": false,
+      "BA": 0.6443,
+      "net_mean": -316.562,
+      "net_se": 50.622,
+      "diff_mean": 1462.698,
       "n_pos_diff": 5,
       "n_pos_net": 0,
-      "trades_mean": 265.8,
+      "trades_mean": 666.4,
       "nominal": 0.65,
       "passes": false
      },
      {
       "prefix": "flip_p30",
       "n_seeds": 5,
-      "zero_trade": true,
-      "BA": 0.6925,
-      "net_mean": 71.597,
-      "net_se": 61.013,
-      "diff_mean": 1850.857,
+      "zero_trade": false,
+      "BA": 0.6957,
+      "net_mean": 114.972,
+      "net_se": 63.649,
+      "diff_mean": 1894.232,
       "n_pos_diff": 5,
-      "n_pos_net": 3,
-      "trades_mean": 520.4,
+      "n_pos_net": 4,
+      "trades_mean": 650.0,
       "nominal": 0.7,
-      "passes": false
+      "passes": true
      },
      {
       "prefix": "flip_p20",
@@ -320,7 +320,7 @@
     ]
    },
    "B_magnitude": 0.6859,
-   "B_flip": 0.798,
+   "B_flip": 0.6957,
    "A_best": 0.5121,
    "best_predictor": "logistic",
    "gap": 0.1738,
@@ -454,9 +454,9 @@
     ]
    },
    "flip": {
-    "B": 0.6973,
+    "B": 0.6493,
     "none": false,
-    "zero_trade": true,
+    "zero_trade": false,
     "levels": [
      {
       "prefix": "flip_p50",
@@ -503,28 +503,28 @@
      {
       "prefix": "flip_p35",
       "n_seeds": 5,
-      "zero_trade": true,
-      "BA": 0.6471,
-      "net_mean": 66.164,
-      "net_se": 27.939,
-      "diff_mean": 1911.97,
+      "zero_trade": false,
+      "BA": 0.6493,
+      "net_mean": 262.335,
+      "net_se": 111.628,
+      "diff_mean": 2108.141,
       "n_pos_diff": 5,
-      "n_pos_net": 3,
-      "trades_mean": 714.0,
+      "n_pos_net": 5,
+      "trades_mean": 1179.4,
       "nominal": 0.65,
-      "passes": false
+      "passes": true
      },
      {
       "prefix": "flip_p30",
       "n_seeds": 5,
-      "zero_trade": true,
-      "BA": 0.6973,
-      "net_mean": 739.936,
-      "net_se": 218.493,
-      "diff_mean": 2585.742,
+      "zero_trade": false,
+      "BA": 0.6993,
+      "net_mean": 872.442,
+      "net_se": 140.34,
+      "diff_mean": 2718.248,
       "n_pos_diff": 5,
-      "n_pos_net": 4,
-      "trades_mean": 747.8,
+      "n_pos_net": 5,
+      "trades_mean": 1150.4,
       "nominal": 0.7,
       "passes": true
      },
@@ -573,7 +573,7 @@
     ]
    },
    "B_magnitude": 0.6006,
-   "B_flip": 0.6973,
+   "B_flip": 0.6493,
    "A_best": 0.5003,
    "best_predictor": "ar26",
    "gap": 0.1003,
@@ -707,9 +707,9 @@
     ]
    },
    "flip": {
-    "B": 0.7023,
+    "B": 0.6515,
     "none": false,
-    "zero_trade": true,
+    "zero_trade": false,
     "levels": [
      {
       "prefix": "flip_p50",
@@ -756,28 +756,28 @@
      {
       "prefix": "flip_p35",
       "n_seeds": 5,
-      "zero_trade": true,
-      "BA": 0.6491,
-      "net_mean": 129.895,
-      "net_se": 74.576,
-      "diff_mean": 1178.685,
+      "zero_trade": false,
+      "BA": 0.6515,
+      "net_mean": 213.348,
+      "net_se": 66.493,
+      "diff_mean": 1262.138,
       "n_pos_diff": 5,
-      "n_pos_net": 3,
-      "trades_mean": 542.2,
+      "n_pos_net": 5,
+      "trades_mean": 899.4,
       "nominal": 0.65,
-      "passes": false
+      "passes": true
      },
      {
       "prefix": "flip_p30",
       "n_seeds": 5,
-      "zero_trade": true,
-      "BA": 0.7023,
-      "net_mean": 580.702,
-      "net_se": 177.312,
-      "diff_mean": 1629.492,
+      "zero_trade": false,
+      "BA": 0.7011,
+      "net_mean": 674.201,
+      "net_se": 114.167,
+      "diff_mean": 1722.991,
       "n_pos_diff": 5,
-      "n_pos_net": 4,
-      "trades_mean": 700.2,
+      "n_pos_net": 5,
+      "trades_mean": 877.4,
       "nominal": 0.7,
       "passes": true
      },
@@ -826,7 +826,7 @@
     ]
    },
    "B_magnitude": 0.6534,
-   "B_flip": 0.7023,
+   "B_flip": 0.6515,
    "A_best": 0.5069,
    "best_predictor": "logistic",
    "gap": 0.1465,

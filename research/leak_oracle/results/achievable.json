@@ -2,166 +2,166 @@
  "predictors": {
   "logistic": {
    "E0": {
-    "n_candidates": 1834,
-    "n_scored": 1834,
-    "BA": 0.4974,
+    "n_candidates": 3511,
+    "n_scored": 3511,
+    "BA": 0.5117,
     "ci95": [
-     0.4637,
-     0.5341
+     0.4867,
+     0.5363
     ],
-    "accuracy": 0.4902,
-    "precision": 0.4552,
-    "pass_rate": 0.5845,
-    "small_move_error_share": 0.3251
+    "accuracy": 0.5024,
+    "precision": 0.4741,
+    "pass_rate": 0.6314,
+    "small_move_error_share": 0.3326
    },
    "early": {
-    "n_candidates": 6864,
-    "n_scored": 6864,
-    "BA": 0.5082,
+    "n_candidates": 9158,
+    "n_scored": 9158,
+    "BA": 0.4982,
     "ci95": [
-     0.4875,
-     0.528
+     0.4794,
+     0.5176
     ],
-    "accuracy": 0.5211,
-    "precision": 0.4855,
-    "pass_rate": 0.2772,
-    "small_move_error_share": 0.3298
+    "accuracy": 0.5199,
+    "precision": 0.4574,
+    "pass_rate": 0.2192,
+    "small_move_error_share": 0.325
    },
    "late": {
-    "n_candidates": 7616,
-    "n_scored": 7616,
-    "BA": 0.502,
+    "n_candidates": 7740,
+    "n_scored": 7740,
+    "BA": 0.5172,
     "ci95": [
-     0.4846,
-     0.5192
+     0.5008,
+     0.5352
     ],
-    "accuracy": 0.5223,
-    "precision": 0.4689,
-    "pass_rate": 0.2156,
-    "small_move_error_share": 0.326
+    "accuracy": 0.5385,
+    "precision": 0.5101,
+    "pass_rate": 0.1915,
+    "small_move_error_share": 0.3357
    }
   },
   "null": {
    "E0": {
-    "n_candidates": 1834,
-    "n_scored": 1834,
-    "BA": 0.5114,
+    "n_candidates": 3511,
+    "n_scored": 3511,
+    "BA": 0.4951,
     "ci95": [
-     0.4836,
-     0.5401
+     0.4698,
+     0.518
     ],
-    "accuracy": 0.4847,
-    "precision": 0.4644,
-    "pass_rate": 0.8124,
-    "small_move_error_share": 0.3418
+    "accuracy": 0.4776,
+    "precision": 0.4616,
+    "pass_rate": 0.7485,
+    "small_move_error_share": 0.3168
    },
    "early": {
-    "n_candidates": 6864,
-    "n_scored": 6864,
-    "BA": 0.4844,
+    "n_candidates": 9158,
+    "n_scored": 9158,
+    "BA": 0.4969,
     "ci95": [
-     0.4672,
-     0.502
+     0.4846,
+     0.5098
     ],
-    "accuracy": 0.5006,
-    "precision": 0.4362,
-    "pass_rate": 0.2238,
-    "small_move_error_share": 0.3474
+    "accuracy": 0.5239,
+    "precision": 0.4511,
+    "pass_rate": 0.1496,
+    "small_move_error_share": 0.3381
    },
    "late": {
-    "n_candidates": 7616,
-    "n_scored": 7616,
-    "BA": 0.5155,
+    "n_candidates": 7740,
+    "n_scored": 7740,
+    "BA": 0.5037,
     "ci95": [
-     0.4998,
-     0.5325
+     0.4925,
+     0.5147
     ],
-    "accuracy": 0.541,
-    "precision": 0.5185,
-    "pass_rate": 0.1418,
-    "small_move_error_share": 0.3269
+    "accuracy": 0.5322,
+    "precision": 0.4862,
+    "pass_rate": 0.089,
+    "small_move_error_share": 0.3206
    }
   },
   "ar26": {
    "E0": {
-    "n_candidates": 1834,
-    "n_scored": 1834,
-    "BA": 0.5009,
+    "n_candidates": 3511,
+    "n_scored": 3511,
+    "BA": 0.4995,
     "ci95": [
-     0.4987,
-     0.5036
+     0.4974,
+     0.5016
     ],
-    "accuracy": 0.4586,
-    "precision": 0.4579,
-    "pass_rate": 0.9978,
-    "small_move_error_share": 0.3444
+    "accuracy": 0.4645,
+    "precision": 0.4646,
+    "pass_rate": 0.9974,
+    "small_move_error_share": 0.3293
    },
    "early": {
-    "n_candidates": 6864,
-    "n_scored": 6864,
-    "BA": 0.5007,
+    "n_candidates": 9158,
+    "n_scored": 9158,
+    "BA": 0.5006,
     "ci95": [
-     0.4993,
-     0.5022
+     0.4992,
+     0.5021
     ],
-    "accuracy": 0.4717,
-    "precision": 0.4712,
-    "pass_rate": 0.9971,
-    "small_move_error_share": 0.3345
+    "accuracy": 0.4623,
+    "precision": 0.4617,
+    "pass_rate": 0.9961,
+    "small_move_error_share": 0.3361
    },
    "late": {
-    "n_candidates": 7616,
-    "n_scored": 7616,
-    "BA": 0.5014,
+    "n_candidates": 7740,
+    "n_scored": 7740,
+    "BA": 0.5012,
     "ci95": [
      0.4993,
-     0.5047
+     0.5041
     ],
-    "accuracy": 0.466,
-    "precision": 0.465,
-    "pass_rate": 0.9962,
-    "small_move_error_share": 0.3472
+    "accuracy": 0.4668,
+    "precision": 0.466,
+    "pass_rate": 0.9965,
+    "small_move_error_share": 0.347
    }
   },
   "holt26": {
    "E0": {
-    "n_candidates": 1834,
-    "n_scored": 1834,
-    "BA": 0.5053,
+    "n_candidates": 3511,
+    "n_scored": 3511,
+    "BA": 0.5054,
     "ci95": [
-     0.493,
-     0.5172
+     0.4976,
+     0.5136
     ],
-    "accuracy": 0.4678,
-    "precision": 0.4603,
-    "pass_rate": 0.9406,
-    "small_move_error_share": 0.3453
+    "accuracy": 0.4739,
+    "precision": 0.4677,
+    "pass_rate": 0.947,
+    "small_move_error_share": 0.3254
    },
    "early": {
-    "n_candidates": 6864,
-    "n_scored": 6864,
-    "BA": 0.4985,
+    "n_candidates": 9158,
+    "n_scored": 9158,
+    "BA": 0.4965,
     "ci95": [
-     0.4922,
-     0.5048
+     0.4905,
+     0.5023
     ],
-    "accuracy": 0.4723,
-    "precision": 0.4701,
-    "pass_rate": 0.9499,
-    "small_move_error_share": 0.333
+    "accuracy": 0.4622,
+    "precision": 0.4596,
+    "pass_rate": 0.9453,
+    "small_move_error_share": 0.3334
    },
    "late": {
-    "n_candidates": 7616,
-    "n_scored": 7616,
-    "BA": 0.5048,
+    "n_candidates": 7740,
+    "n_scored": 7740,
+    "BA": 0.5043,
     "ci95": [
-     0.4978,
-     0.5116
+     0.4979,
+     0.5107
     ],
-    "accuracy": 0.4732,
-    "precision": 0.4668,
-    "pass_rate": 0.9414,
-    "small_move_error_share": 0.3487
+    "accuracy": 0.4738,
+    "precision": 0.4677,
+    "pass_rate": 0.941,
+    "small_move_error_share": 0.3474
    }
   }
  },
@@ -171,18 +171,18 @@
  },
  "null_failed": [],
  "noise_model_small_move_error_share": {
-  "magnitude_BA0.55": 0.3598,
-  "flip_BA0.55": 0.3303,
-  "magnitude_BA0.60": 0.3907,
-  "flip_BA0.60": 0.3279,
-  "magnitude_BA0.65": 0.4289,
-  "flip_BA0.65": 0.3272,
-  "magnitude_BA0.70": 0.48,
-  "flip_BA0.70": 0.326,
-  "magnitude_BA0.80": 0.6199,
-  "flip_BA0.80": 0.3269,
-  "magnitude_BA0.90": 0.8364,
-  "flip_BA0.90": 0.3349
+  "magnitude_BA0.55": 0.3559,
+  "flip_BA0.55": 0.3324,
+  "magnitude_BA0.60": 0.3876,
+  "flip_BA0.60": 0.3307,
+  "magnitude_BA0.65": 0.4265,
+  "flip_BA0.65": 0.3312,
+  "magnitude_BA0.70": 0.4769,
+  "flip_BA0.70": 0.3304,
+  "magnitude_BA0.80": 0.6202,
+  "flip_BA0.80": 0.3294,
+  "magnitude_BA0.90": 0.8324,
+  "flip_BA0.90": 0.3377
  },
  "features": [
   "ret_1",
@@ -204,5 +204,5 @@
   "vol_rel",
   "h_trend"
  ],
- "census_sha": "80698f707cc67fb2"
+ "census_sha": "05693a6917b1c88b"
 }

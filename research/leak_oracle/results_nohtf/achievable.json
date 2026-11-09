@@ -45,41 +45,41 @@
    "E0": {
     "n_candidates": 4879,
     "n_scored": 4879,
-    "BA": 0.4854,
+    "BA": 0.5198,
     "ci95": [
-     0.4603,
-     0.5117
+     0.4954,
+     0.5432
     ],
-    "accuracy": 0.4804,
-    "precision": 0.4318,
-    "pass_rate": 0.5472,
-    "small_move_error_share": 0.3258
+    "accuracy": 0.4952,
+    "precision": 0.4585,
+    "pass_rate": 0.7215,
+    "small_move_error_share": 0.3516
    },
    "early": {
     "n_candidates": 11103,
     "n_scored": 11103,
-    "BA": 0.4935,
+    "BA": 0.4977,
     "ci95": [
-     0.4856,
-     0.5015
+     0.4896,
+     0.5069
     ],
-    "accuracy": 0.5337,
-    "precision": 0.4085,
-    "pass_rate": 0.0723,
-    "small_move_error_share": 0.3282
+    "accuracy": 0.5386,
+    "precision": 0.4359,
+    "pass_rate": 0.0653,
+    "small_move_error_share": 0.3328
    },
    "late": {
     "n_candidates": 9780,
     "n_scored": 9780,
-    "BA": 0.5053,
+    "BA": 0.5067,
     "ci95": [
-     0.4996,
-     0.5111
+     0.4991,
+     0.5148
     ],
-    "accuracy": 0.5459,
-    "precision": 0.5654,
-    "pass_rate": 0.0242,
-    "small_move_error_share": 0.3256
+    "accuracy": 0.5457,
+    "precision": 0.5344,
+    "pass_rate": 0.043,
+    "small_move_error_share": 0.3313
    }
   },
   "ar26": {

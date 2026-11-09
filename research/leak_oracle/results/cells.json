@@ -7,31 +7,31 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 383,
-    "gross": -408.796,
-    "net5": -658.719,
-    "net5_per_trade": -1.71989,
-    "net15": -1158.565,
-    "net15_per_trade": -3.02497,
-    "max_dd_net5": 819.303
+    "n_trades": 672,
+    "gross": -774.427,
+    "net5": -1153.03,
+    "net5_per_trade": -1.71582,
+    "net15": -1910.238,
+    "net15_per_trade": -2.84262,
+    "max_dd_net5": 1520.293
    },
    "early": {
-    "n_trades": 1050,
-    "gross": -343.755,
-    "net5": -891.131,
-    "net5_per_trade": -0.8487,
-    "net15": -1985.883,
-    "net15_per_trade": -1.89132,
-    "max_dd_net5": 1319.194
+    "n_trades": 1367,
+    "gross": -866.199,
+    "net5": -1542.729,
+    "net5_per_trade": -1.12855,
+    "net15": -2895.788,
+    "net15_per_trade": -2.11835,
+    "max_dd_net5": 1887.648
    },
    "late": {
-    "n_trades": 1005,
-    "gross": -388.152,
-    "net5": -872.098,
-    "net5_per_trade": -0.86776,
-    "net15": -1839.992,
-    "net15_per_trade": -1.83084,
-    "max_dd_net5": 1369.913
+    "n_trades": 1015,
+    "gross": -384.667,
+    "net5": -872.623,
+    "net5_per_trade": -0.85973,
+    "net15": -1848.534,
+    "net15_per_trade": -1.82122,
+    "max_dd_net5": 1380.607
    }
   }
  },
@@ -43,54 +43,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 202,
-    "gross": 2036.641,
-    "net5": 1907.089,
-    "net5_per_trade": 9.44103,
-    "net15": 1647.984,
-    "net15_per_trade": 8.15834,
-    "max_dd_net5": 37.053,
+    "n_trades": 357,
+    "gross": 2834.331,
+    "net5": 2641.007,
+    "net5_per_trade": 7.39778,
+    "net15": 2254.357,
+    "net15_per_trade": 6.31473,
+    "max_dd_net5": 48.27,
     "skill": {
-     "n_candidates": 1486,
+     "n_candidates": 2609,
      "BA": 1.0,
      "accuracy": 1.0,
      "precision": 1.0,
-     "pass_rate": 0.4623,
-     "n_entered": 687
+     "pass_rate": 0.4657,
+     "n_entered": 1215
     }
    },
    "early": {
-    "n_trades": 551,
-    "gross": 4599.421,
-    "net5": 4305.673,
-    "net5_per_trade": 7.81429,
-    "net15": 3718.179,
-    "net15_per_trade": 6.74806,
+    "n_trades": 692,
+    "gross": 5454.388,
+    "net5": 5103.003,
+    "net5_per_trade": 7.37428,
+    "net15": 4400.233,
+    "net15_per_trade": 6.35872,
     "max_dd_net5": 59.336,
     "skill": {
-     "n_candidates": 6293,
+     "n_candidates": 8352,
      "BA": 1.0,
      "accuracy": 1.0,
      "precision": 1.0,
-     "pass_rate": 0.4683,
-     "n_entered": 2940
+     "pass_rate": 0.4595,
+     "n_entered": 3824
     }
    },
    "late": {
-    "n_trades": 527,
-    "gross": 3605.044,
-    "net5": 3349.249,
-    "net5_per_trade": 6.35531,
-    "net15": 2837.657,
-    "net15_per_trade": 5.38455,
+    "n_trades": 534,
+    "gross": 3660.833,
+    "net5": 3402.017,
+    "net5_per_trade": 6.37082,
+    "net15": 2884.385,
+    "net15_per_trade": 5.40147,
     "max_dd_net5": 75.976,
     "skill": {
-     "n_candidates": 7237,
+     "n_candidates": 7361,
      "BA": 1.0,
      "accuracy": 1.0,
      "precision": 1.0,
-     "pass_rate": 0.4659,
-     "n_entered": 3369
+     "pass_rate": 0.467,
+     "n_entered": 3435
     }
    }
   }
@@ -105,54 +105,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 287,
-    "gross": -225.665,
-    "net5": -413.117,
-    "net5_per_trade": -1.43943,
-    "net15": -788.022,
-    "net15_per_trade": -2.74572,
-    "max_dd_net5": 739.405,
+    "n_trades": 495,
+    "gross": -300.059,
+    "net5": -585.506,
+    "net5_per_trade": -1.18284,
+    "net15": -1156.399,
+    "net15_per_trade": -2.33616,
+    "max_dd_net5": 1010.705,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.4902,
-     "accuracy": 0.4886,
-     "precision": 0.453,
-     "pass_rate": 0.5229,
-     "n_entered": 777
+     "n_candidates": 2609,
+     "BA": 0.5094,
+     "accuracy": 0.5086,
+     "precision": 0.4748,
+     "pass_rate": 0.5102,
+     "n_entered": 1331
     }
    },
    "early": {
-    "n_trades": 782,
-    "gross": -425.764,
-    "net5": -844.024,
-    "net5_per_trade": -1.07931,
-    "net15": -1680.545,
-    "net15_per_trade": -2.14903,
-    "max_dd_net5": 1219.882,
+    "n_trades": 996,
+    "gross": -552.53,
+    "net5": -1055.429,
+    "net5_per_trade": -1.05967,
+    "net15": -2061.226,
+    "net15_per_trade": -2.0695,
+    "max_dd_net5": 1523.025,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.4891,
-     "accuracy": 0.4887,
-     "precision": 0.4576,
-     "pass_rate": 0.5072,
-     "n_entered": 3184
+     "n_candidates": 8352,
+     "BA": 0.4909,
+     "accuracy": 0.4904,
+     "precision": 0.4506,
+     "pass_rate": 0.5067,
+     "n_entered": 4217
     }
    },
    "late": {
-    "n_trades": 748,
-    "gross": -102.913,
-    "net5": -473.249,
-    "net5_per_trade": -0.63269,
-    "net15": -1213.922,
-    "net15_per_trade": -1.62289,
-    "max_dd_net5": 842.985,
+    "n_trades": 757,
+    "gross": -94.693,
+    "net5": -468.473,
+    "net5_per_trade": -0.61885,
+    "net15": -1216.033,
+    "net15_per_trade": -1.60638,
+    "max_dd_net5": 853.552,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.4948,
-     "accuracy": 0.4948,
-     "precision": 0.4608,
-     "pass_rate": 0.5006,
-     "n_entered": 3620
+     "n_candidates": 7361,
+     "BA": 0.495,
+     "accuracy": 0.4949,
+     "precision": 0.4621,
+     "pass_rate": 0.502,
+     "n_entered": 3692
     }
    }
   }
@@ -167,54 +167,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 297,
-    "gross": -407.263,
-    "net5": -598.135,
-    "net5_per_trade": -2.01392,
-    "net15": -979.878,
-    "net15_per_trade": -3.29925,
-    "max_dd_net5": 788.771,
+    "n_trades": 491,
+    "gross": -374.862,
+    "net5": -656.443,
+    "net5_per_trade": -1.33695,
+    "net15": -1219.606,
+    "net15_per_trade": -2.48392,
+    "max_dd_net5": 975.02,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.4976,
-     "accuracy": 0.4966,
-     "precision": 0.46,
-     "pass_rate": 0.5135,
-     "n_entered": 763
+     "n_candidates": 2609,
+     "BA": 0.4953,
+     "accuracy": 0.4956,
+     "precision": 0.461,
+     "pass_rate": 0.4964,
+     "n_entered": 1295
     }
    },
    "early": {
-    "n_trades": 803,
-    "gross": -519.792,
-    "net5": -943.117,
-    "net5_per_trade": -1.17449,
-    "net15": -1789.767,
-    "net15_per_trade": -2.22885,
-    "max_dd_net5": 1313.153,
+    "n_trades": 1001,
+    "gross": -1005.857,
+    "net5": -1513.022,
+    "net5_per_trade": -1.51151,
+    "net15": -2527.351,
+    "net15_per_trade": -2.52483,
+    "max_dd_net5": 1886.298,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.4929,
+     "n_candidates": 8352,
+     "BA": 0.4931,
      "accuracy": 0.4925,
-     "precision": 0.4613,
-     "pass_rate": 0.5062,
-     "n_entered": 3178
+     "precision": 0.4528,
+     "pass_rate": 0.5075,
+     "n_entered": 4223
     }
    },
    "late": {
-    "n_trades": 731,
-    "gross": -404.167,
-    "net5": -780.593,
-    "net5_per_trade": -1.06784,
-    "net15": -1533.445,
-    "net15_per_trade": -2.09774,
-    "max_dd_net5": 1050.86,
+    "n_trades": 736,
+    "gross": -380.961,
+    "net5": -759.134,
+    "net5_per_trade": -1.03143,
+    "net15": -1515.48,
+    "net15_per_trade": -2.05908,
+    "max_dd_net5": 1034.32,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.4964,
-     "accuracy": 0.4962,
-     "precision": 0.4623,
-     "pass_rate": 0.5031,
-     "n_entered": 3638
+     "n_candidates": 7361,
+     "BA": 0.4955,
+     "accuracy": 0.4954,
+     "precision": 0.4626,
+     "pass_rate": 0.5017,
+     "n_entered": 3690
     }
    }
   }
@@ -229,54 +229,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 296,
-    "gross": -11.862,
-    "net5": -204.738,
-    "net5_per_trade": -0.69168,
-    "net15": -590.489,
-    "net15_per_trade": -1.9949,
-    "max_dd_net5": 579.589,
+    "n_trades": 504,
+    "gross": -250.458,
+    "net5": -538.022,
+    "net5_per_trade": -1.0675,
+    "net15": -1113.15,
+    "net15_per_trade": -2.20863,
+    "max_dd_net5": 842.543,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.489,
-     "accuracy": 0.4886,
-     "precision": 0.4515,
-     "pass_rate": 0.5067,
-     "n_entered": 753
+     "n_candidates": 2609,
+     "BA": 0.4898,
+     "accuracy": 0.4898,
+     "precision": 0.4556,
+     "pass_rate": 0.5006,
+     "n_entered": 1306
     }
    },
    "early": {
-    "n_trades": 807,
-    "gross": -323.636,
-    "net5": -755.568,
-    "net5_per_trade": -0.93627,
-    "net15": -1619.433,
-    "net15_per_trade": -2.00673,
-    "max_dd_net5": 1173.475,
+    "n_trades": 1014,
+    "gross": -856.767,
+    "net5": -1374.713,
+    "net5_per_trade": -1.35573,
+    "net15": -2410.605,
+    "net15_per_trade": -2.37732,
+    "max_dd_net5": 1822.463,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.493,
-     "accuracy": 0.4927,
-     "precision": 0.4614,
-     "pass_rate": 0.5054,
-     "n_entered": 3173
+     "n_candidates": 8352,
+     "BA": 0.49,
+     "accuracy": 0.49,
+     "precision": 0.4496,
+     "pass_rate": 0.5011,
+     "n_entered": 4170
     }
    },
    "late": {
-    "n_trades": 715,
-    "gross": 4.789,
-    "net5": -356.398,
-    "net5_per_trade": -0.49846,
-    "net15": -1078.772,
-    "net15_per_trade": -1.50877,
-    "max_dd_net5": 736.154,
+    "n_trades": 721,
+    "gross": 29.09,
+    "net5": -334.311,
+    "net5_per_trade": -0.46368,
+    "net15": -1061.112,
+    "net15_per_trade": -1.47172,
+    "max_dd_net5": 729.509,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.5018,
-     "accuracy": 0.5016,
-     "precision": 0.4677,
-     "pass_rate": 0.503,
-     "n_entered": 3637
+     "n_candidates": 7361,
+     "BA": 0.5011,
+     "accuracy": 0.5009,
+     "precision": 0.4681,
+     "pass_rate": 0.5033,
+     "n_entered": 3702
     }
    }
   }
@@ -291,54 +291,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 280,
-    "gross": -277.51,
-    "net5": -468.246,
-    "net5_per_trade": -1.67231,
-    "net15": -849.719,
-    "net15_per_trade": -3.03471,
-    "max_dd_net5": 762.848,
+    "n_trades": 483,
+    "gross": -614.634,
+    "net5": -901.993,
+    "net5_per_trade": -1.86748,
+    "net15": -1476.71,
+    "net15_per_trade": -3.05737,
+    "max_dd_net5": 1264.332,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5011,
-     "accuracy": 0.5027,
-     "precision": 0.4635,
-     "pass_rate": 0.4791,
-     "n_entered": 712
+     "n_candidates": 2609,
+     "BA": 0.4967,
+     "accuracy": 0.4979,
+     "precision": 0.4623,
+     "pass_rate": 0.4826,
+     "n_entered": 1259
     }
    },
    "early": {
-    "n_trades": 783,
-    "gross": -425.078,
-    "net5": -843.408,
-    "net5_per_trade": -1.07715,
-    "net15": -1680.067,
-    "net15_per_trade": -2.14568,
-    "max_dd_net5": 1167.557,
+    "n_trades": 994,
+    "gross": -731.369,
+    "net5": -1228.41,
+    "net5_per_trade": -1.23583,
+    "net15": -2222.493,
+    "net15_per_trade": -2.23591,
+    "max_dd_net5": 1561.645,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5109,
-     "accuracy": 0.5112,
-     "precision": 0.4793,
-     "pass_rate": 0.4959,
-     "n_entered": 3113
+     "n_candidates": 8352,
+     "BA": 0.5086,
+     "accuracy": 0.509,
+     "precision": 0.4681,
+     "pass_rate": 0.4941,
+     "n_entered": 4112
     }
    },
    "late": {
-    "n_trades": 727,
-    "gross": -337.838,
-    "net5": -689.765,
-    "net5_per_trade": -0.94878,
-    "net15": -1393.62,
-    "net15_per_trade": -1.91695,
-    "max_dd_net5": 935.505,
+    "n_trades": 736,
+    "gross": -328.412,
+    "net5": -682.791,
+    "net5_per_trade": -0.9277,
+    "net15": -1391.547,
+    "net15_per_trade": -1.89069,
+    "max_dd_net5": 926.015,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.5016,
-     "accuracy": 0.5023,
-     "precision": 0.4675,
-     "pass_rate": 0.4896,
-     "n_entered": 3540
+     "n_candidates": 7361,
+     "BA": 0.5013,
+     "accuracy": 0.502,
+     "precision": 0.4684,
+     "pass_rate": 0.49,
+     "n_entered": 3604
     }
    }
   }
@@ -353,54 +353,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 300,
-    "gross": -280.541,
-    "net5": -476.252,
-    "net5_per_trade": -1.58751,
-    "net15": -867.674,
-    "net15_per_trade": -2.89225,
-    "max_dd_net5": 731.559,
+    "n_trades": 498,
+    "gross": -678.773,
+    "net5": -968.404,
+    "net5_per_trade": -1.94459,
+    "net15": -1547.667,
+    "net15_per_trade": -3.10776,
+    "max_dd_net5": 1261.074,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.4915,
-     "accuracy": 0.4919,
-     "precision": 0.4538,
-     "pass_rate": 0.4953,
-     "n_entered": 736
+     "n_candidates": 2609,
+     "BA": 0.4908,
+     "accuracy": 0.4914,
+     "precision": 0.4564,
+     "pass_rate": 0.4921,
+     "n_entered": 1284
     }
    },
    "early": {
-    "n_trades": 784,
-    "gross": -512.566,
-    "net5": -933.457,
-    "net5_per_trade": -1.19063,
-    "net15": -1775.241,
-    "net15_per_trade": -2.26434,
-    "max_dd_net5": 1251.439,
+    "n_trades": 996,
+    "gross": -538.096,
+    "net5": -1038.998,
+    "net5_per_trade": -1.04317,
+    "net15": -2040.8,
+    "net15_per_trade": -2.049,
+    "max_dd_net5": 1456.709,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5013,
-     "accuracy": 0.5014,
-     "precision": 0.4696,
-     "pass_rate": 0.4976,
-     "n_entered": 3124
+     "n_candidates": 8352,
+     "BA": 0.4994,
+     "accuracy": 0.4996,
+     "precision": 0.4589,
+     "pass_rate": 0.4975,
+     "n_entered": 4140
     }
    },
    "late": {
-    "n_trades": 724,
-    "gross": -231.865,
-    "net5": -613.284,
-    "net5_per_trade": -0.84708,
-    "net15": -1376.121,
-    "net15_per_trade": -1.90072,
-    "max_dd_net5": 1008.634,
+    "n_trades": 730,
+    "gross": -205.82,
+    "net5": -590.222,
+    "net5_per_trade": -0.80852,
+    "net15": -1359.026,
+    "net15_per_trade": -1.86168,
+    "max_dd_net5": 998.471,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.5026,
-     "accuracy": 0.5023,
-     "precision": 0.4684,
-     "pass_rate": 0.5039,
-     "n_entered": 3644
+     "n_candidates": 7361,
+     "BA": 0.5017,
+     "accuracy": 0.5014,
+     "precision": 0.4687,
+     "pass_rate": 0.5036,
+     "n_entered": 3704
     }
    }
   }
@@ -415,54 +415,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 232,
-    "gross": 1420.158,
-    "net5": 1268.785,
-    "net5_per_trade": 5.4689,
-    "net15": 966.037,
-    "net15_per_trade": 4.16395,
-    "max_dd_net5": 102.938,
+    "n_trades": 401,
+    "gross": 1874.569,
+    "net5": 1651.588,
+    "net5_per_trade": 4.11867,
+    "net15": 1205.627,
+    "net15_per_trade": 3.00655,
+    "max_dd_net5": 136.633,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.8913,
-     "accuracy": 0.8917,
-     "precision": 0.8801,
-     "pass_rate": 0.4657,
-     "n_entered": 692
+     "n_candidates": 2609,
+     "BA": 0.8946,
+     "accuracy": 0.895,
+     "precision": 0.8853,
+     "pass_rate": 0.468,
+     "n_entered": 1221
     }
    },
    "early": {
-    "n_trades": 641,
-    "gross": 2761.652,
-    "net5": 2419.343,
-    "net5_per_trade": 3.77433,
-    "net15": 1734.727,
-    "net15_per_trade": 2.70628,
-    "max_dd_net5": 147.983,
+    "n_trades": 796,
+    "gross": 3319.233,
+    "net5": 2914.889,
+    "net5_per_trade": 3.66192,
+    "net15": 2106.2,
+    "net15_per_trade": 2.64598,
+    "max_dd_net5": 128.695,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.9004,
+     "n_candidates": 8352,
+     "BA": 0.9003,
      "accuracy": 0.9,
-     "precision": 0.8828,
-     "pass_rate": 0.481,
-     "n_entered": 3020
+     "precision": 0.8812,
+     "pass_rate": 0.4715,
+     "n_entered": 3924
     }
    },
    "late": {
-    "n_trades": 608,
-    "gross": 2307.375,
-    "net5": 2013.233,
-    "net5_per_trade": 3.31124,
-    "net15": 1424.949,
-    "net15_per_trade": 2.34367,
+    "n_trades": 613,
+    "gross": 2329.936,
+    "net5": 2033.652,
+    "net5_per_trade": 3.31754,
+    "net15": 1441.084,
+    "net15_per_trade": 2.35087,
     "max_dd_net5": 125.314,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.8961,
-     "accuracy": 0.8961,
-     "precision": 0.8836,
-     "pass_rate": 0.4719,
-     "n_entered": 3412
+     "n_candidates": 7361,
+     "BA": 0.8966,
+     "accuracy": 0.8965,
+     "precision": 0.8833,
+     "pass_rate": 0.4742,
+     "n_entered": 3488
     }
    }
   }
@@ -477,54 +477,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 242,
-    "gross": 1248.772,
-    "net5": 1094.11,
-    "net5_per_trade": 4.52112,
-    "net15": 784.786,
-    "net15_per_trade": 3.24292,
-    "max_dd_net5": 97.541,
+    "n_trades": 408,
+    "gross": 2052.706,
+    "net5": 1827.843,
+    "net5_per_trade": 4.48001,
+    "net15": 1378.118,
+    "net15_per_trade": 3.37774,
+    "max_dd_net5": 116.043,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.8902,
-     "accuracy": 0.8903,
-     "precision": 0.8754,
-     "pass_rate": 0.4697,
-     "n_entered": 698
+     "n_candidates": 2609,
+     "BA": 0.8911,
+     "accuracy": 0.8911,
+     "precision": 0.8781,
+     "pass_rate": 0.4718,
+     "n_entered": 1231
     }
    },
    "early": {
-    "n_trades": 653,
-    "gross": 3158.31,
-    "net5": 2812.884,
-    "net5_per_trade": 4.30763,
-    "net15": 2122.033,
-    "net15_per_trade": 3.24967,
-    "max_dd_net5": 132.793,
+    "n_trades": 813,
+    "gross": 3602.892,
+    "net5": 3191.255,
+    "net5_per_trade": 3.92528,
+    "net15": 2367.982,
+    "net15_per_trade": 2.91265,
+    "max_dd_net5": 223.108,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.9011,
-     "accuracy": 0.9006,
-     "precision": 0.8827,
-     "pass_rate": 0.482,
-     "n_entered": 3026
+     "n_candidates": 8352,
+     "BA": 0.9018,
+     "accuracy": 0.9015,
+     "precision": 0.8828,
+     "pass_rate": 0.4715,
+     "n_entered": 3924
     }
    },
    "late": {
-    "n_trades": 607,
-    "gross": 2569.358,
-    "net5": 2269.213,
-    "net5_per_trade": 3.73841,
-    "net15": 1668.924,
-    "net15_per_trade": 2.74946,
-    "max_dd_net5": 162.52,
+    "n_trades": 613,
+    "gross": 2645.428,
+    "net5": 2342.777,
+    "net5_per_trade": 3.82182,
+    "net15": 1737.474,
+    "net15_per_trade": 2.83438,
+    "max_dd_net5": 154.7,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.9012,
-     "accuracy": 0.901,
-     "precision": 0.8851,
-     "pass_rate": 0.4764,
-     "n_entered": 3445
+     "n_candidates": 7361,
+     "BA": 0.9018,
+     "accuracy": 0.9016,
+     "precision": 0.8865,
+     "pass_rate": 0.4768,
+     "n_entered": 3507
     }
    }
   }
@@ -539,54 +539,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 237,
-    "gross": 1324.856,
-    "net5": 1174.127,
-    "net5_per_trade": 4.95412,
-    "net15": 872.668,
-    "net15_per_trade": 3.68214,
-    "max_dd_net5": 59.323,
+    "n_trades": 408,
+    "gross": 1710.459,
+    "net5": 1487.633,
+    "net5_per_trade": 3.64616,
+    "net15": 1041.981,
+    "net15_per_trade": 2.55387,
+    "max_dd_net5": 193.498,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.891,
-     "accuracy": 0.8903,
-     "precision": 0.868,
-     "pass_rate": 0.4791,
-     "n_entered": 712
+     "n_candidates": 2609,
+     "BA": 0.892,
+     "accuracy": 0.8915,
+     "precision": 0.8716,
+     "pass_rate": 0.4806,
+     "n_entered": 1254
     }
    },
    "early": {
-    "n_trades": 643,
-    "gross": 2997.335,
-    "net5": 2654.028,
-    "net5_per_trade": 4.12757,
-    "net15": 1967.415,
-    "net15_per_trade": 3.05974,
-    "max_dd_net5": 246.701,
+    "n_trades": 799,
+    "gross": 3768.604,
+    "net5": 3359.984,
+    "net5_per_trade": 4.20524,
+    "net15": 2542.743,
+    "net15_per_trade": 3.18241,
+    "max_dd_net5": 242.248,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.8983,
-     "accuracy": 0.8982,
-     "precision": 0.8854,
-     "pass_rate": 0.4755,
-     "n_entered": 2985
+     "n_candidates": 8352,
+     "BA": 0.8988,
+     "accuracy": 0.8988,
+     "precision": 0.8837,
+     "pass_rate": 0.467,
+     "n_entered": 3886
     }
    },
    "late": {
-    "n_trades": 606,
-    "gross": 2319.31,
-    "net5": 2016.75,
-    "net5_per_trade": 3.32797,
-    "net15": 1411.629,
-    "net15_per_trade": 2.32942,
-    "max_dd_net5": 118.367,
+    "n_trades": 609,
+    "gross": 2349.7,
+    "net5": 2046.405,
+    "net5_per_trade": 3.36027,
+    "net15": 1439.815,
+    "net15_per_trade": 2.36423,
+    "max_dd_net5": 114.591,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.8982,
-     "accuracy": 0.8982,
-     "precision": 0.8857,
-     "pass_rate": 0.472,
-     "n_entered": 3413
+     "n_candidates": 7361,
+     "BA": 0.8983,
+     "accuracy": 0.8984,
+     "precision": 0.8869,
+     "pass_rate": 0.4723,
+     "n_entered": 3474
     }
    }
   }
@@ -601,54 +601,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 225,
-    "gross": 1507.629,
-    "net5": 1359.761,
-    "net5_per_trade": 6.04338,
-    "net15": 1064.025,
-    "net15_per_trade": 4.729,
-    "max_dd_net5": 76.867,
+    "n_trades": 394,
+    "gross": 2022.157,
+    "net5": 1801.871,
+    "net5_per_trade": 4.57328,
+    "net15": 1361.299,
+    "net15_per_trade": 3.45507,
+    "max_dd_net5": 112.408,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.9067,
-     "accuracy": 0.9071,
-     "precision": 0.8984,
-     "pass_rate": 0.4637,
-     "n_entered": 689
+     "n_candidates": 2609,
+     "BA": 0.9089,
+     "accuracy": 0.9092,
+     "precision": 0.9002,
+     "pass_rate": 0.4684,
+     "n_entered": 1222
     }
    },
    "early": {
-    "n_trades": 634,
-    "gross": 3118.701,
-    "net5": 2784.246,
-    "net5_per_trade": 4.39155,
-    "net15": 2115.334,
-    "net15_per_trade": 3.33649,
-    "max_dd_net5": 192.099,
+    "n_trades": 793,
+    "gross": 3862.892,
+    "net5": 3463.605,
+    "net5_per_trade": 4.36772,
+    "net15": 2665.029,
+    "net15_per_trade": 3.36069,
+    "max_dd_net5": 181.388,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.9046,
-     "accuracy": 0.9047,
-     "precision": 0.8953,
-     "pass_rate": 0.4718,
-     "n_entered": 2962
+     "n_candidates": 8352,
+     "BA": 0.9031,
+     "accuracy": 0.9031,
+     "precision": 0.8881,
+     "pass_rate": 0.4672,
+     "n_entered": 3888
     }
    },
    "late": {
-    "n_trades": 587,
-    "gross": 2859.701,
-    "net5": 2573.876,
-    "net5_per_trade": 4.3848,
-    "net15": 2002.228,
-    "net15_per_trade": 3.41095,
+    "n_trades": 592,
+    "gross": 2898.618,
+    "net5": 2610.91,
+    "net5_per_trade": 4.41032,
+    "net15": 2035.496,
+    "net15_per_trade": 3.43834,
     "max_dd_net5": 100.983,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.9082,
-     "accuracy": 0.9082,
-     "precision": 0.8954,
-     "pass_rate": 0.4731,
-     "n_entered": 3421
+     "n_candidates": 7361,
+     "BA": 0.9081,
+     "accuracy": 0.9081,
+     "precision": 0.8958,
+     "pass_rate": 0.4738,
+     "n_entered": 3485
     }
    }
   }
@@ -663,54 +663,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 238,
-    "gross": 1492.317,
-    "net5": 1339.562,
-    "net5_per_trade": 5.62841,
-    "net15": 1034.053,
-    "net15_per_trade": 4.34476,
-    "max_dd_net5": 92.592,
+    "n_trades": 405,
+    "gross": 1914.342,
+    "net5": 1690.976,
+    "net5_per_trade": 4.17525,
+    "net15": 1244.245,
+    "net15_per_trade": 3.07221,
+    "max_dd_net5": 209.785,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.9127,
-     "accuracy": 0.9125,
-     "precision": 0.8973,
-     "pass_rate": 0.4717,
-     "n_entered": 701
+     "n_candidates": 2609,
+     "BA": 0.903,
+     "accuracy": 0.903,
+     "precision": 0.8911,
+     "pass_rate": 0.4714,
+     "n_entered": 1230
     }
    },
    "early": {
-    "n_trades": 618,
-    "gross": 3103.617,
-    "net5": 2769.153,
-    "net5_per_trade": 4.48083,
-    "net15": 2100.226,
-    "net15_per_trade": 3.39842,
-    "max_dd_net5": 133.141,
+    "n_trades": 780,
+    "gross": 3832.587,
+    "net5": 3430.023,
+    "net5_per_trade": 4.39747,
+    "net15": 2624.897,
+    "net15_per_trade": 3.36525,
+    "max_dd_net5": 149.767,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.9011,
-     "accuracy": 0.9019,
-     "precision": 0.9004,
-     "pass_rate": 0.4622,
-     "n_entered": 2902
+     "n_candidates": 8352,
+     "BA": 0.8998,
+     "accuracy": 0.9007,
+     "precision": 0.8953,
+     "pass_rate": 0.4557,
+     "n_entered": 3792
     }
    },
    "late": {
-    "n_trades": 589,
-    "gross": 2522.761,
-    "net5": 2223.584,
-    "net5_per_trade": 3.77519,
-    "net15": 1625.232,
-    "net15_per_trade": 2.75931,
+    "n_trades": 597,
+    "gross": 2574.178,
+    "net5": 2272.0,
+    "net5_per_trade": 3.8057,
+    "net15": 1667.645,
+    "net15_per_trade": 2.79337,
     "max_dd_net5": 227.816,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.9045,
-     "accuracy": 0.9044,
-     "precision": 0.8911,
-     "pass_rate": 0.4735,
-     "n_entered": 3424
+     "n_candidates": 7361,
+     "BA": 0.905,
+     "accuracy": 0.905,
+     "precision": 0.892,
+     "pass_rate": 0.4745,
+     "n_entered": 3490
     }
    }
   }
@@ -725,54 +725,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 265,
-    "gross": 813.046,
-    "net5": 640.181,
-    "net5_per_trade": 2.41578,
-    "net15": 294.451,
-    "net15_per_trade": 1.11113,
-    "max_dd_net5": 153.572,
+    "n_trades": 446,
+    "gross": 988.75,
+    "net5": 736.248,
+    "net5_per_trade": 1.65078,
+    "net15": 231.245,
+    "net15_per_trade": 0.51849,
+    "max_dd_net5": 189.723,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.7896,
-     "accuracy": 0.7887,
-     "precision": 0.7558,
-     "pass_rate": 0.4906,
-     "n_entered": 729
+     "n_candidates": 2609,
+     "BA": 0.8006,
+     "accuracy": 0.7999,
+     "precision": 0.7718,
+     "pass_rate": 0.4887,
+     "n_entered": 1275
     }
    },
    "early": {
-    "n_trades": 691,
-    "gross": 1683.564,
-    "net5": 1311.444,
-    "net5_per_trade": 1.89789,
-    "net15": 567.204,
-    "net15_per_trade": 0.82084,
-    "max_dd_net5": 334.828,
+    "n_trades": 860,
+    "gross": 1863.019,
+    "net5": 1420.854,
+    "net5_per_trade": 1.65216,
+    "net15": 536.524,
+    "net15_per_trade": 0.62386,
+    "max_dd_net5": 451.552,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.7975,
-     "accuracy": 0.7972,
-     "precision": 0.7735,
-     "pass_rate": 0.4853,
-     "n_entered": 3047
+     "n_candidates": 8352,
+     "BA": 0.7971,
+     "accuracy": 0.7969,
+     "precision": 0.768,
+     "pass_rate": 0.4785,
+     "n_entered": 3982
     }
    },
    "late": {
-    "n_trades": 659,
-    "gross": 1459.575,
-    "net5": 1139.605,
-    "net5_per_trade": 1.72929,
-    "net15": 499.665,
-    "net15_per_trade": 0.75822,
+    "n_trades": 666,
+    "gross": 1480.301,
+    "net5": 1157.404,
+    "net5_per_trade": 1.73784,
+    "net15": 511.609,
+    "net15_per_trade": 0.76818,
     "max_dd_net5": 228.352,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.7944,
-     "accuracy": 0.7939,
-     "precision": 0.767,
-     "pass_rate": 0.4867,
-     "n_entered": 3519
+     "n_candidates": 7361,
+     "BA": 0.7946,
+     "accuracy": 0.794,
+     "precision": 0.7668,
+     "pass_rate": 0.4892,
+     "n_entered": 3598
     }
    }
   }
@@ -787,54 +787,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 258,
-    "gross": 860.97,
-    "net5": 696.423,
-    "net5_per_trade": 2.69932,
-    "net15": 367.331,
-    "net15_per_trade": 1.42376,
-    "max_dd_net5": 128.107,
+    "n_trades": 430,
+    "gross": 1304.085,
+    "net5": 1062.491,
+    "net5_per_trade": 2.47091,
+    "net15": 579.304,
+    "net15_per_trade": 1.34722,
+    "max_dd_net5": 122.153,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.7899,
-     "accuracy": 0.79,
-     "precision": 0.7652,
-     "pass_rate": 0.4758,
-     "n_entered": 707
+     "n_candidates": 2609,
+     "BA": 0.7926,
+     "accuracy": 0.793,
+     "precision": 0.7733,
+     "pass_rate": 0.4734,
+     "n_entered": 1235
     }
    },
    "early": {
-    "n_trades": 721,
-    "gross": 1995.826,
-    "net5": 1610.675,
-    "net5_per_trade": 2.23395,
-    "net15": 840.375,
-    "net15_per_trade": 1.16557,
-    "max_dd_net5": 169.296,
+    "n_trades": 885,
+    "gross": 2474.124,
+    "net5": 2019.972,
+    "net5_per_trade": 2.28245,
+    "net15": 1111.67,
+    "net15_per_trade": 1.25612,
+    "max_dd_net5": 179.197,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.796,
-     "accuracy": 0.7953,
-     "precision": 0.7675,
-     "pass_rate": 0.4927,
-     "n_entered": 3093
+     "n_candidates": 8352,
+     "BA": 0.7991,
+     "accuracy": 0.7987,
+     "precision": 0.7686,
+     "pass_rate": 0.4808,
+     "n_entered": 4001
     }
    },
    "late": {
-    "n_trades": 666,
-    "gross": 1594.068,
-    "net5": 1262.13,
-    "net5_per_trade": 1.89509,
-    "net15": 598.253,
-    "net15_per_trade": 0.89828,
-    "max_dd_net5": 272.357,
+    "n_trades": 673,
+    "gross": 1684.971,
+    "net5": 1349.626,
+    "net5_per_trade": 2.00539,
+    "net15": 678.936,
+    "net15_per_trade": 1.00882,
+    "max_dd_net5": 268.838,
     "skill": {
-     "n_candidates": 7237,
+     "n_candidates": 7361,
      "BA": 0.7995,
      "accuracy": 0.7992,
-     "precision": 0.7735,
-     "pass_rate": 0.4847,
-     "n_entered": 3505
+     "precision": 0.7748,
+     "pass_rate": 0.4843,
+     "n_entered": 3562
     }
    }
   }
@@ -849,54 +849,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 266,
-    "gross": 693.707,
-    "net5": 523.17,
-    "net5_per_trade": 1.9668,
-    "net15": 182.095,
-    "net15_per_trade": 0.68457,
-    "max_dd_net5": 145.682,
+    "n_trades": 449,
+    "gross": 1001.214,
+    "net5": 749.575,
+    "net5_per_trade": 1.66943,
+    "net15": 246.298,
+    "net15_per_trade": 0.54855,
+    "max_dd_net5": 217.065,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.7855,
-     "accuracy": 0.7847,
-     "precision": 0.7524,
-     "pass_rate": 0.4892,
-     "n_entered": 727
+     "n_candidates": 2609,
+     "BA": 0.7877,
+     "accuracy": 0.7877,
+     "precision": 0.7633,
+     "pass_rate": 0.481,
+     "n_entered": 1255
     }
    },
    "early": {
-    "n_trades": 709,
-    "gross": 2045.388,
-    "net5": 1666.097,
-    "net5_per_trade": 2.34993,
-    "net15": 907.515,
-    "net15_per_trade": 1.27999,
-    "max_dd_net5": 315.186,
+    "n_trades": 888,
+    "gross": 2504.099,
+    "net5": 2048.044,
+    "net5_per_trade": 2.30636,
+    "net15": 1135.932,
+    "net15_per_trade": 1.2792,
+    "max_dd_net5": 377.178,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.7996,
-     "accuracy": 0.7996,
-     "precision": 0.7783,
-     "pass_rate": 0.4814,
-     "n_entered": 3022
+     "n_candidates": 8352,
+     "BA": 0.8008,
+     "accuracy": 0.8009,
+     "precision": 0.7741,
+     "pass_rate": 0.475,
+     "n_entered": 3953
     }
    },
    "late": {
-    "n_trades": 661,
-    "gross": 1503.601,
-    "net5": 1175.975,
-    "net5_per_trade": 1.77909,
-    "net15": 520.724,
-    "net15_per_trade": 0.78778,
-    "max_dd_net5": 362.664,
+    "n_trades": 665,
+    "gross": 1537.054,
+    "net5": 1208.476,
+    "net5_per_trade": 1.81726,
+    "net15": 551.321,
+    "net15_per_trade": 0.82905,
+    "max_dd_net5": 345.663,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.7987,
-     "accuracy": 0.7986,
-     "precision": 0.7756,
-     "pass_rate": 0.48,
-     "n_entered": 3471
+     "n_candidates": 7361,
+     "BA": 0.7992,
+     "accuracy": 0.7992,
+     "precision": 0.7772,
+     "pass_rate": 0.4802,
+     "n_entered": 3532
     }
    }
   }
@@ -911,54 +911,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 258,
-    "gross": 873.372,
-    "net5": 700.224,
-    "net5_per_trade": 2.71405,
-    "net15": 353.928,
-    "net15_per_trade": 1.37181,
-    "max_dd_net5": 173.039,
+    "n_trades": 446,
+    "gross": 1136.073,
+    "net5": 880.335,
+    "net5_per_trade": 1.97384,
+    "net15": 368.859,
+    "net15_per_trade": 0.82704,
+    "max_dd_net5": 273.427,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.7925,
-     "accuracy": 0.7914,
-     "precision": 0.7572,
-     "pass_rate": 0.4933,
-     "n_entered": 733
+     "n_candidates": 2609,
+     "BA": 0.7998,
+     "accuracy": 0.7995,
+     "precision": 0.7742,
+     "pass_rate": 0.4837,
+     "n_entered": 1262
     }
    },
    "early": {
-    "n_trades": 689,
-    "gross": 1772.49,
-    "net5": 1406.247,
-    "net5_per_trade": 2.041,
-    "net15": 673.762,
-    "net15_per_trade": 0.97788,
-    "max_dd_net5": 335.495,
+    "n_trades": 868,
+    "gross": 2126.326,
+    "net5": 1692.997,
+    "net5_per_trade": 1.95046,
+    "net15": 826.339,
+    "net15_per_trade": 0.952,
+    "max_dd_net5": 388.97,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.7964,
-     "accuracy": 0.7966,
-     "precision": 0.7765,
-     "pass_rate": 0.479,
-     "n_entered": 3007
+     "n_candidates": 8352,
+     "BA": 0.7941,
+     "accuracy": 0.7944,
+     "precision": 0.7688,
+     "pass_rate": 0.4724,
+     "n_entered": 3931
     }
    },
    "late": {
-    "n_trades": 653,
-    "gross": 1581.583,
-    "net5": 1267.303,
-    "net5_per_trade": 1.94074,
-    "net15": 638.742,
-    "net15_per_trade": 0.97816,
-    "max_dd_net5": 193.236,
+    "n_trades": 659,
+    "gross": 1624.707,
+    "net5": 1308.408,
+    "net5_per_trade": 1.98544,
+    "net15": 675.809,
+    "net15_per_trade": 1.02551,
+    "max_dd_net5": 188.97,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.8093,
-     "accuracy": 0.8093,
-     "precision": 0.7871,
-     "pass_rate": 0.4793,
-     "n_entered": 3466
+     "n_candidates": 7361,
+     "BA": 0.8099,
+     "accuracy": 0.8098,
+     "precision": 0.7881,
+     "pass_rate": 0.4805,
+     "n_entered": 3534
     }
    }
   }
@@ -973,54 +973,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 263,
-    "gross": 1152.765,
-    "net5": 984.428,
-    "net5_per_trade": 3.74307,
-    "net15": 647.754,
-    "net15_per_trade": 2.46294,
-    "max_dd_net5": 170.299,
+    "n_trades": 441,
+    "gross": 1274.106,
+    "net5": 1026.724,
+    "net5_per_trade": 2.32817,
+    "net15": 531.962,
+    "net15_per_trade": 1.20626,
+    "max_dd_net5": 314.293,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.7987,
-     "accuracy": 0.7981,
-     "precision": 0.7684,
-     "pass_rate": 0.4852,
-     "n_entered": 721
+     "n_candidates": 2609,
+     "BA": 0.7977,
+     "accuracy": 0.7976,
+     "precision": 0.7737,
+     "pass_rate": 0.481,
+     "n_entered": 1255
     }
    },
    "early": {
-    "n_trades": 680,
-    "gross": 2401.894,
-    "net5": 2035.579,
-    "net5_per_trade": 2.9935,
-    "net15": 1302.949,
-    "net15_per_trade": 1.9161,
-    "max_dd_net5": 210.526,
+    "n_trades": 856,
+    "gross": 3012.308,
+    "net5": 2573.148,
+    "net5_per_trade": 3.00601,
+    "net15": 1694.828,
+    "net15_per_trade": 1.97994,
+    "max_dd_net5": 227.153,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.8014,
-     "accuracy": 0.802,
-     "precision": 0.7871,
-     "pass_rate": 0.4707,
-     "n_entered": 2955
+     "n_candidates": 8352,
+     "BA": 0.7991,
+     "accuracy": 0.7999,
+     "precision": 0.7784,
+     "pass_rate": 0.4659,
+     "n_entered": 3877
     }
    },
    "late": {
-    "n_trades": 640,
-    "gross": 1627.297,
-    "net5": 1301.144,
-    "net5_per_trade": 2.03304,
-    "net15": 648.838,
-    "net15_per_trade": 1.01381,
-    "max_dd_net5": 298.635,
+    "n_trades": 646,
+    "gross": 1676.998,
+    "net5": 1348.284,
+    "net5_per_trade": 2.08713,
+    "net15": 690.856,
+    "net15_per_trade": 1.06944,
+    "max_dd_net5": 289.054,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.8062,
-     "accuracy": 0.8057,
-     "precision": 0.779,
-     "pass_rate": 0.4868,
-     "n_entered": 3520
+     "n_candidates": 7361,
+     "BA": 0.8077,
+     "accuracy": 0.8072,
+     "precision": 0.7816,
+     "pass_rate": 0.4869,
+     "n_entered": 3581
     }
    }
   }
@@ -1035,54 +1035,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 272,
-    "gross": 512.637,
-    "net5": 337.726,
-    "net5_per_trade": 1.24164,
-    "net15": -12.096,
-    "net15_per_trade": -0.04447,
-    "max_dd_net5": 276.345,
+    "n_trades": 461,
+    "gross": 615.285,
+    "net5": 353.384,
+    "net5_per_trade": 0.76656,
+    "net15": -170.42,
+    "net15_per_trade": -0.36967,
+    "max_dd_net5": 325.371,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6821,
-     "accuracy": 0.6803,
-     "precision": 0.6398,
-     "pass_rate": 0.5101,
-     "n_entered": 758
+     "n_candidates": 2609,
+     "BA": 0.7061,
+     "accuracy": 0.7049,
+     "precision": 0.6695,
+     "pass_rate": 0.5033,
+     "n_entered": 1313
     }
    },
    "early": {
-    "n_trades": 749,
-    "gross": 1005.74,
-    "net5": 608.867,
-    "net5_per_trade": 0.81291,
-    "net15": -184.879,
-    "net15_per_trade": -0.24683,
-    "max_dd_net5": 513.641,
+    "n_trades": 927,
+    "gross": 952.763,
+    "net5": 487.097,
+    "net5_per_trade": 0.52546,
+    "net15": -444.236,
+    "net15_per_trade": -0.47922,
+    "max_dd_net5": 697.402,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6946,
-     "accuracy": 0.6937,
-     "precision": 0.6616,
-     "pass_rate": 0.5013,
-     "n_entered": 3147
+     "n_candidates": 8352,
+     "BA": 0.696,
+     "accuracy": 0.6951,
+     "precision": 0.6562,
+     "pass_rate": 0.495,
+     "n_entered": 4119
     }
    },
    "late": {
-    "n_trades": 692,
-    "gross": 768.469,
-    "net5": 425.823,
-    "net5_per_trade": 0.61535,
-    "net15": -259.469,
-    "net15_per_trade": -0.37495,
+    "n_trades": 701,
+    "gross": 812.844,
+    "net5": 466.21,
+    "net5_per_trade": 0.66506,
+    "net15": -227.059,
+    "net15_per_trade": -0.32391,
     "max_dd_net5": 371.521,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6883,
-     "accuracy": 0.6881,
-     "precision": 0.6572,
-     "pass_rate": 0.4901,
-     "n_entered": 3544
+     "n_candidates": 7361,
+     "BA": 0.6887,
+     "accuracy": 0.6884,
+     "precision": 0.6578,
+     "pass_rate": 0.4923,
+     "n_entered": 3621
     }
    }
   }
@@ -1097,54 +1097,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 274,
-    "gross": 373.286,
-    "net5": 196.503,
-    "net5_per_trade": 0.71717,
-    "net15": -157.063,
-    "net15_per_trade": -0.57322,
-    "max_dd_net5": 453.489,
+    "n_trades": 464,
+    "gross": 536.967,
+    "net5": 275.573,
+    "net5_per_trade": 0.59391,
+    "net15": -247.217,
+    "net15_per_trade": -0.5328,
+    "max_dd_net5": 472.364,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6928,
-     "accuracy": 0.6925,
-     "precision": 0.658,
-     "pass_rate": 0.4899,
-     "n_entered": 728
+     "n_candidates": 2609,
+     "BA": 0.6921,
+     "accuracy": 0.6922,
+     "precision": 0.663,
+     "pass_rate": 0.4845,
+     "n_entered": 1264
     }
    },
    "early": {
-    "n_trades": 746,
-    "gross": 1426.998,
-    "net5": 1030.858,
-    "net5_per_trade": 1.38185,
-    "net15": 238.578,
-    "net15_per_trade": 0.31981,
-    "max_dd_net5": 277.23,
+    "n_trades": 923,
+    "gross": 1363.121,
+    "net5": 891.084,
+    "net5_per_trade": 0.96542,
+    "net15": -52.991,
+    "net15_per_trade": -0.05741,
+    "max_dd_net5": 383.388,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.694,
-     "accuracy": 0.6937,
-     "precision": 0.6643,
-     "pass_rate": 0.493,
-     "n_entered": 3095
+     "n_candidates": 8352,
+     "BA": 0.6965,
+     "accuracy": 0.6961,
+     "precision": 0.6591,
+     "pass_rate": 0.4892,
+     "n_entered": 4071
     }
    },
    "late": {
-    "n_trades": 691,
-    "gross": 1011.893,
-    "net5": 668.657,
-    "net5_per_trade": 0.96767,
-    "net15": -17.813,
-    "net15_per_trade": -0.02578,
-    "max_dd_net5": 338.059,
+    "n_trades": 698,
+    "gross": 1084.764,
+    "net5": 737.865,
+    "net5_per_trade": 1.05711,
+    "net15": 44.068,
+    "net15_per_trade": 0.06314,
+    "max_dd_net5": 348.692,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6957,
-     "accuracy": 0.6953,
-     "precision": 0.6639,
-     "pass_rate": 0.492,
-     "n_entered": 3558
+     "n_candidates": 7361,
+     "BA": 0.6959,
+     "accuracy": 0.6956,
+     "precision": 0.6653,
+     "pass_rate": 0.4919,
+     "n_entered": 3618
     }
    }
   }
@@ -1159,54 +1159,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 285,
-    "gross": 443.892,
-    "net5": 262.745,
-    "net5_per_trade": 0.92191,
-    "net15": -99.548,
-    "net15_per_trade": -0.34929,
-    "max_dd_net5": 321.989,
+    "n_trades": 477,
+    "gross": 628.625,
+    "net5": 364.53,
+    "net5_per_trade": 0.76421,
+    "net15": -163.66,
+    "net15_per_trade": -0.3431,
+    "max_dd_net5": 439.151,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6797,
-     "accuracy": 0.6783,
-     "precision": 0.6395,
-     "pass_rate": 0.504,
-     "n_entered": 749
+     "n_candidates": 2609,
+     "BA": 0.6834,
+     "accuracy": 0.6834,
+     "precision": 0.6528,
+     "pass_rate": 0.4879,
+     "n_entered": 1273
     }
    },
    "early": {
-    "n_trades": 748,
-    "gross": 992.758,
-    "net5": 601.668,
-    "net5_per_trade": 0.80437,
-    "net15": -180.512,
-    "net15_per_trade": -0.24133,
-    "max_dd_net5": 449.817,
+    "n_trades": 939,
+    "gross": 1137.409,
+    "net5": 664.369,
+    "net5_per_trade": 0.70753,
+    "net15": -281.71,
+    "net15_per_trade": -0.30001,
+    "max_dd_net5": 546.173,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6939,
-     "accuracy": 0.6939,
-     "precision": 0.6661,
-     "pass_rate": 0.4881,
-     "n_entered": 3064
+     "n_candidates": 8352,
+     "BA": 0.695,
+     "accuracy": 0.695,
+     "precision": 0.6596,
+     "pass_rate": 0.4843,
+     "n_entered": 4030
     }
    },
    "late": {
-    "n_trades": 679,
-    "gross": 1371.97,
-    "net5": 1035.463,
-    "net5_per_trade": 1.52498,
-    "net15": 362.448,
-    "net15_per_trade": 0.5338,
-    "max_dd_net5": 328.001,
+    "n_trades": 685,
+    "gross": 1400.024,
+    "net5": 1062.054,
+    "net5_per_trade": 1.55044,
+    "net15": 386.113,
+    "net15_per_trade": 0.56367,
+    "max_dd_net5": 320.181,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.7012,
-     "accuracy": 0.7014,
-     "precision": 0.6734,
-     "pass_rate": 0.4826,
-     "n_entered": 3490
+     "n_candidates": 7361,
+     "BA": 0.7022,
+     "accuracy": 0.7024,
+     "precision": 0.6751,
+     "pass_rate": 0.4838,
+     "n_entered": 3558
     }
    }
   }
@@ -1221,54 +1221,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 276,
-    "gross": 333.244,
-    "net5": 146.476,
-    "net5_per_trade": 0.53071,
-    "net15": -227.061,
-    "net15_per_trade": -0.82268,
-    "max_dd_net5": 377.067,
+    "n_trades": 468,
+    "gross": 458.251,
+    "net5": 182.08,
+    "net5_per_trade": 0.38906,
+    "net15": -370.261,
+    "net15_per_trade": -0.79116,
+    "max_dd_net5": 549.712,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6745,
-     "accuracy": 0.6736,
-     "precision": 0.6365,
-     "pass_rate": 0.498,
-     "n_entered": 740
+     "n_candidates": 2609,
+     "BA": 0.6827,
+     "accuracy": 0.6826,
+     "precision": 0.652,
+     "pass_rate": 0.4879,
+     "n_entered": 1273
     }
    },
    "early": {
-    "n_trades": 738,
-    "gross": 1031.091,
-    "net5": 632.338,
-    "net5_per_trade": 0.85683,
-    "net15": -165.168,
-    "net15_per_trade": -0.22381,
-    "max_dd_net5": 490.652,
+    "n_trades": 930,
+    "gross": 1044.297,
+    "net5": 572.76,
+    "net5_per_trade": 0.61587,
+    "net15": -370.316,
+    "net15_per_trade": -0.39819,
+    "max_dd_net5": 645.108,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.7015,
-     "accuracy": 0.7015,
-     "precision": 0.6743,
-     "pass_rate": 0.4871,
-     "n_entered": 3058
+     "n_candidates": 8352,
+     "BA": 0.6986,
+     "accuracy": 0.6989,
+     "precision": 0.6647,
+     "pass_rate": 0.4807,
+     "n_entered": 4000
     }
    },
    "late": {
-    "n_trades": 690,
-    "gross": 934.207,
-    "net5": 599.98,
-    "net5_per_trade": 0.86954,
-    "net15": -68.474,
-    "net15_per_trade": -0.09924,
-    "max_dd_net5": 295.222,
+    "n_trades": 697,
+    "gross": 984.635,
+    "net5": 647.49,
+    "net5_per_trade": 0.92897,
+    "net15": -26.8,
+    "net15_per_trade": -0.03845,
+    "max_dd_net5": 285.118,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.709,
-     "accuracy": 0.7088,
-     "precision": 0.6785,
-     "pass_rate": 0.4891,
-     "n_entered": 3537
+     "n_candidates": 7361,
+     "BA": 0.7095,
+     "accuracy": 0.7093,
+     "precision": 0.6801,
+     "pass_rate": 0.4896,
+     "n_entered": 3601
     }
    }
   }
@@ -1283,54 +1283,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 281,
-    "gross": 715.449,
-    "net5": 533.177,
-    "net5_per_trade": 1.89743,
-    "net15": 168.633,
-    "net15_per_trade": 0.60012,
-    "max_dd_net5": 248.057,
+    "n_trades": 469,
+    "gross": 695.2,
+    "net5": 427.718,
+    "net5_per_trade": 0.91198,
+    "net15": -107.247,
+    "net15_per_trade": -0.22867,
+    "max_dd_net5": 506.283,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.7051,
-     "accuracy": 0.7052,
-     "precision": 0.6736,
-     "pass_rate": 0.4825,
-     "n_entered": 717
+     "n_candidates": 2609,
+     "BA": 0.7074,
+     "accuracy": 0.7076,
+     "precision": 0.6794,
+     "pass_rate": 0.4829,
+     "n_entered": 1260
     }
    },
    "early": {
-    "n_trades": 716,
-    "gross": 1436.487,
-    "net5": 1045.834,
-    "net5_per_trade": 1.46066,
-    "net15": 264.527,
-    "net15_per_trade": 0.36945,
-    "max_dd_net5": 314.247,
+    "n_trades": 904,
+    "gross": 1698.432,
+    "net5": 1235.389,
+    "net5_per_trade": 1.36658,
+    "net15": 309.303,
+    "net15_per_trade": 0.34215,
+    "max_dd_net5": 380.061,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.7004,
-     "accuracy": 0.7013,
-     "precision": 0.6796,
-     "pass_rate": 0.4723,
-     "n_entered": 2965
+     "n_candidates": 8352,
+     "BA": 0.6983,
+     "accuracy": 0.6995,
+     "precision": 0.6693,
+     "pass_rate": 0.4695,
+     "n_entered": 3907
     }
    },
    "late": {
-    "n_trades": 676,
-    "gross": 863.13,
-    "net5": 515.846,
-    "net5_per_trade": 0.76309,
-    "net15": -178.722,
-    "net15_per_trade": -0.26438,
-    "max_dd_net5": 412.909,
+    "n_trades": 682,
+    "gross": 890.57,
+    "net5": 541.094,
+    "net5_per_trade": 0.79339,
+    "net15": -157.857,
+    "net15_per_trade": -0.23146,
+    "max_dd_net5": 405.845,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.7048,
-     "accuracy": 0.7043,
-     "precision": 0.6727,
-     "pass_rate": 0.4927,
-     "n_entered": 3563
+     "n_candidates": 7361,
+     "BA": 0.7058,
+     "accuracy": 0.7054,
+     "precision": 0.6748,
+     "pass_rate": 0.493,
+     "n_entered": 3626
     }
    }
   }
@@ -1345,54 +1345,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 281,
-    "gross": 252.484,
-    "net5": 68.917,
-    "net5_per_trade": 0.24526,
-    "net15": -298.217,
-    "net15_per_trade": -1.06127,
-    "max_dd_net5": 476.037,
+    "n_trades": 480,
+    "gross": 303.216,
+    "net5": 24.981,
+    "net5_per_trade": 0.05204,
+    "net15": -531.491,
+    "net15_per_trade": -1.10727,
+    "max_dd_net5": 601.86,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6299,
-     "accuracy": 0.6279,
-     "precision": 0.5872,
-     "pass_rate": 0.5168,
-     "n_entered": 768
+     "n_candidates": 2609,
+     "BA": 0.6582,
+     "accuracy": 0.657,
+     "precision": 0.6208,
+     "pass_rate": 0.5075,
+     "n_entered": 1324
     }
    },
    "early": {
-    "n_trades": 760,
-    "gross": 585.845,
-    "net5": 185.023,
-    "net5_per_trade": 0.24345,
-    "net15": -616.622,
-    "net15_per_trade": -0.81134,
-    "max_dd_net5": 541.168,
+    "n_trades": 953,
+    "gross": 668.673,
+    "net5": 193.82,
+    "net5_per_trade": 0.20338,
+    "net15": -755.886,
+    "net15_per_trade": -0.79316,
+    "max_dd_net5": 696.096,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6449,
-     "accuracy": 0.644,
-     "precision": 0.6112,
-     "pass_rate": 0.5048,
-     "n_entered": 3169
+     "n_candidates": 8352,
+     "BA": 0.6477,
+     "accuracy": 0.6467,
+     "precision": 0.6062,
+     "pass_rate": 0.5001,
+     "n_entered": 4162
     }
    },
    "late": {
-    "n_trades": 707,
-    "gross": 438.388,
-    "net5": 91.097,
-    "net5_per_trade": 0.12885,
-    "net15": -603.487,
-    "net15_per_trade": -0.85359,
+    "n_trades": 716,
+    "gross": 491.494,
+    "net5": 139.902,
+    "net5_per_trade": 0.19539,
+    "net15": -563.281,
+    "net15_per_trade": -0.78671,
     "max_dd_net5": 498.527,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6397,
-     "accuracy": 0.6393,
-     "precision": 0.6062,
-     "pass_rate": 0.4955,
-     "n_entered": 3583
+     "n_candidates": 7361,
+     "BA": 0.6403,
+     "accuracy": 0.6398,
+     "precision": 0.6074,
+     "pass_rate": 0.4973,
+     "n_entered": 3658
     }
    }
   }
@@ -1407,54 +1407,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 286,
-    "gross": 122.239,
-    "net5": -64.178,
-    "net5_per_trade": -0.2244,
-    "net15": -437.013,
-    "net15_per_trade": -1.52802,
-    "max_dd_net5": 562.153,
+    "n_trades": 484,
+    "gross": 195.596,
+    "net5": -78.642,
+    "net5_per_trade": -0.16248,
+    "net15": -627.117,
+    "net15_per_trade": -1.2957,
+    "max_dd_net5": 620.399,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6477,
-     "accuracy": 0.6467,
-     "precision": 0.6086,
-     "pass_rate": 0.502,
-     "n_entered": 746
+     "n_candidates": 2609,
+     "BA": 0.6448,
+     "accuracy": 0.6447,
+     "precision": 0.6121,
+     "pass_rate": 0.4921,
+     "n_entered": 1284
     }
    },
    "early": {
-    "n_trades": 764,
-    "gross": 775.998,
-    "net5": 372.118,
-    "net5_per_trade": 0.48707,
-    "net15": -435.643,
-    "net15_per_trade": -0.57021,
-    "max_dd_net5": 375.464,
+    "n_trades": 944,
+    "gross": 651.431,
+    "net5": 170.162,
+    "net5_per_trade": 0.18026,
+    "net15": -792.377,
+    "net15_per_trade": -0.83938,
+    "max_dd_net5": 550.962,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6434,
-     "accuracy": 0.6432,
-     "precision": 0.6127,
-     "pass_rate": 0.4947,
-     "n_entered": 3106
+     "n_candidates": 8352,
+     "BA": 0.6475,
+     "accuracy": 0.6472,
+     "precision": 0.6085,
+     "pass_rate": 0.4919,
+     "n_entered": 4094
     }
    },
    "late": {
-    "n_trades": 713,
-    "gross": 548.026,
-    "net5": 191.501,
-    "net5_per_trade": 0.26858,
-    "net15": -521.55,
-    "net15_per_trade": -0.73149,
-    "max_dd_net5": 375.002,
+    "n_trades": 720,
+    "gross": 604.427,
+    "net5": 244.846,
+    "net5_per_trade": 0.34006,
+    "net15": -474.317,
+    "net15_per_trade": -0.65877,
+    "max_dd_net5": 385.635,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6454,
-     "accuracy": 0.6451,
-     "precision": 0.6124,
-     "pass_rate": 0.4938,
-     "n_entered": 3571
+     "n_candidates": 7361,
+     "BA": 0.646,
+     "accuracy": 0.6458,
+     "precision": 0.6143,
+     "pass_rate": 0.4935,
+     "n_entered": 3630
     }
    }
   }
@@ -1469,54 +1469,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 288,
-    "gross": 248.889,
-    "net5": 67.974,
-    "net5_per_trade": 0.23602,
-    "net15": -293.854,
-    "net15_per_trade": -1.02033,
-    "max_dd_net5": 385.354,
+    "n_trades": 487,
+    "gross": 260.385,
+    "net5": -7.882,
+    "net5_per_trade": -0.01618,
+    "net15": -544.416,
+    "net15_per_trade": -1.1179,
+    "max_dd_net5": 551.981,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6258,
-     "accuracy": 0.6245,
-     "precision": 0.5854,
-     "pass_rate": 0.5081,
-     "n_entered": 755
+     "n_candidates": 2609,
+     "BA": 0.6307,
+     "accuracy": 0.6305,
+     "precision": 0.5974,
+     "pass_rate": 0.4941,
+     "n_entered": 1289
     }
    },
    "early": {
-    "n_trades": 776,
-    "gross": 580.722,
-    "net5": 172.912,
-    "net5_per_trade": 0.22282,
-    "net15": -642.707,
-    "net15_per_trade": -0.82823,
-    "max_dd_net5": 595.561,
+    "n_trades": 980,
+    "gross": 550.136,
+    "net5": 57.945,
+    "net5_per_trade": 0.05913,
+    "net15": -926.438,
+    "net15_per_trade": -0.94535,
+    "max_dd_net5": 900.47,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6439,
-     "accuracy": 0.6438,
-     "precision": 0.6138,
-     "pass_rate": 0.4925,
-     "n_entered": 3092
+     "n_candidates": 8352,
+     "BA": 0.6426,
+     "accuracy": 0.6424,
+     "precision": 0.6037,
+     "pass_rate": 0.4912,
+     "n_entered": 4088
     }
    },
    "late": {
-    "n_trades": 705,
-    "gross": 809.246,
-    "net5": 457.407,
-    "net5_per_trade": 0.6488,
-    "net15": -246.269,
-    "net15_per_trade": -0.34932,
-    "max_dd_net5": 365.827,
+    "n_trades": 710,
+    "gross": 810.334,
+    "net5": 457.654,
+    "net5_per_trade": 0.64458,
+    "net15": -247.706,
+    "net15_per_trade": -0.34888,
+    "max_dd_net5": 358.007,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6484,
-     "accuracy": 0.6485,
-     "precision": 0.6169,
-     "pass_rate": 0.4891,
-     "n_entered": 3537
+     "n_candidates": 7361,
+     "BA": 0.6488,
+     "accuracy": 0.6488,
+     "precision": 0.6183,
+     "pass_rate": 0.4897,
+     "n_entered": 3602
     }
    }
   }
@@ -1531,54 +1531,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 275,
-    "gross": 251.404,
-    "net5": 64.053,
-    "net5_per_trade": 0.23292,
-    "net15": -310.65,
-    "net15_per_trade": -1.12964,
-    "max_dd_net5": 445.167,
+    "n_trades": 468,
+    "gross": 308.367,
+    "net5": 31.731,
+    "net5_per_trade": 0.0678,
+    "net15": -521.541,
+    "net15_per_trade": -1.1144,
+    "max_dd_net5": 660.655,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6304,
-     "accuracy": 0.6306,
-     "precision": 0.595,
-     "pass_rate": 0.4886,
-     "n_entered": 726
+     "n_candidates": 2609,
+     "BA": 0.6373,
+     "accuracy": 0.6378,
+     "precision": 0.607,
+     "pass_rate": 0.4837,
+     "n_entered": 1262
     }
    },
    "early": {
-    "n_trades": 744,
-    "gross": 854.021,
-    "net5": 456.461,
-    "net5_per_trade": 0.61352,
-    "net15": -338.659,
-    "net15_per_trade": -0.45519,
-    "max_dd_net5": 501.117,
+    "n_trades": 939,
+    "gross": 738.228,
+    "net5": 266.932,
+    "net5_per_trade": 0.28427,
+    "net15": -675.659,
+    "net15_per_trade": -0.71955,
+    "max_dd_net5": 751.71,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6582,
-     "accuracy": 0.6582,
-     "precision": 0.6289,
-     "pass_rate": 0.4906,
-     "n_entered": 3080
+     "n_candidates": 8352,
+     "BA": 0.6558,
+     "accuracy": 0.6561,
+     "precision": 0.6195,
+     "pass_rate": 0.4835,
+     "n_entered": 4024
     }
    },
    "late": {
-    "n_trades": 700,
-    "gross": 538.053,
-    "net5": 200.501,
-    "net5_per_trade": 0.28643,
-    "net15": -474.602,
-    "net15_per_trade": -0.678,
-    "max_dd_net5": 397.739,
+    "n_trades": 708,
+    "gross": 574.241,
+    "net5": 233.47,
+    "net5_per_trade": 0.32976,
+    "net15": -448.074,
+    "net15_per_trade": -0.63287,
+    "max_dd_net5": 381.892,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6598,
-     "accuracy": 0.6597,
-     "precision": 0.6279,
-     "pass_rate": 0.4909,
-     "n_entered": 3550
+     "n_candidates": 7361,
+     "BA": 0.6605,
+     "accuracy": 0.6604,
+     "precision": 0.6295,
+     "pass_rate": 0.492,
+     "n_entered": 3619
     }
    }
   }
@@ -1593,54 +1593,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 290,
-    "gross": 411.589,
-    "net5": 223.043,
-    "net5_per_trade": 0.76911,
-    "net15": -154.049,
-    "net15_per_trade": -0.5312,
-    "max_dd_net5": 304.991,
+    "n_trades": 482,
+    "gross": 355.863,
+    "net5": 81.463,
+    "net5_per_trade": 0.16901,
+    "net15": -467.337,
+    "net15_per_trade": -0.96958,
+    "max_dd_net5": 620.852,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6455,
-     "accuracy": 0.646,
-     "precision": 0.6123,
-     "pass_rate": 0.4825,
-     "n_entered": 717
+     "n_candidates": 2609,
+     "BA": 0.6523,
+     "accuracy": 0.6527,
+     "precision": 0.6225,
+     "pass_rate": 0.4833,
+     "n_entered": 1261
     }
    },
    "early": {
-    "n_trades": 738,
-    "gross": 1013.1,
-    "net5": 609.081,
-    "net5_per_trade": 0.82531,
-    "net15": -198.957,
-    "net15_per_trade": -0.26959,
-    "max_dd_net5": 468.84,
+    "n_trades": 933,
+    "gross": 1159.514,
+    "net5": 683.906,
+    "net5_per_trade": 0.73302,
+    "net15": -267.311,
+    "net15_per_trade": -0.28651,
+    "max_dd_net5": 566.102,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6503,
-     "accuracy": 0.6508,
-     "precision": 0.6238,
-     "pass_rate": 0.4814,
-     "n_entered": 3022
+     "n_candidates": 8352,
+     "BA": 0.646,
+     "accuracy": 0.647,
+     "precision": 0.6118,
+     "pass_rate": 0.4761,
+     "n_entered": 3962
     }
    },
    "late": {
-    "n_trades": 692,
-    "gross": 656.398,
-    "net5": 300.355,
-    "net5_per_trade": 0.43404,
-    "net15": -411.733,
-    "net15_per_trade": -0.59499,
-    "max_dd_net5": 520.856,
+    "n_trades": 699,
+    "gross": 676.171,
+    "net5": 317.542,
+    "net5_per_trade": 0.45428,
+    "net15": -399.716,
+    "net15_per_trade": -0.57184,
+    "max_dd_net5": 510.693,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6564,
-     "accuracy": 0.6561,
-     "precision": 0.6234,
-     "pass_rate": 0.4943,
-     "n_entered": 3574
+     "n_candidates": 7361,
+     "BA": 0.6568,
+     "accuracy": 0.6566,
+     "precision": 0.6251,
+     "pass_rate": 0.4939,
+     "n_entered": 3633
     }
    }
   }
@@ -1655,54 +1655,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 283,
-    "gross": 149.078,
-    "net5": -34.327,
-    "net5_per_trade": -0.1213,
-    "net15": -401.138,
-    "net15_per_trade": -1.41745,
-    "max_dd_net5": 512.518,
+    "n_trades": 483,
+    "gross": 140.522,
+    "net5": -137.593,
+    "net5_per_trade": -0.28487,
+    "net15": -693.824,
+    "net15_per_trade": -1.43649,
+    "max_dd_net5": 660.842,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5882,
-     "accuracy": 0.5861,
-     "precision": 0.5465,
-     "pass_rate": 0.5209,
-     "n_entered": 774
+     "n_candidates": 2609,
+     "BA": 0.6128,
+     "accuracy": 0.6117,
+     "precision": 0.5763,
+     "pass_rate": 0.5075,
+     "n_entered": 1324
     }
    },
    "early": {
-    "n_trades": 766,
-    "gross": 103.536,
-    "net5": -307.48,
-    "net5_per_trade": -0.40141,
-    "net15": -1129.512,
-    "net15_per_trade": -1.47456,
-    "max_dd_net5": 806.591,
+    "n_trades": 967,
+    "gross": 106.682,
+    "net5": -382.237,
+    "net5_per_trade": -0.39528,
+    "net15": -1360.076,
+    "net15_per_trade": -1.40649,
+    "max_dd_net5": 1026.377,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5916,
-     "accuracy": 0.591,
-     "precision": 0.5587,
-     "pass_rate": 0.5043,
-     "n_entered": 3166
+     "n_candidates": 8352,
+     "BA": 0.5936,
+     "accuracy": 0.593,
+     "precision": 0.5525,
+     "pass_rate": 0.5002,
+     "n_entered": 4163
     }
    },
    "late": {
-    "n_trades": 721,
-    "gross": 237.71,
-    "net5": -115.312,
-    "net5_per_trade": -0.15993,
-    "net15": -821.355,
-    "net15_per_trade": -1.13919,
-    "max_dd_net5": 552.483,
+    "n_trades": 730,
+    "gross": 254.715,
+    "net5": -102.048,
+    "net5_per_trade": -0.13979,
+    "net15": -815.574,
+    "net15_per_trade": -1.11722,
+    "max_dd_net5": 561.212,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.5924,
-     "accuracy": 0.5923,
-     "precision": 0.5588,
-     "pass_rate": 0.4952,
-     "n_entered": 3581
+     "n_candidates": 7361,
+     "BA": 0.5929,
+     "accuracy": 0.5927,
+     "precision": 0.5601,
+     "pass_rate": 0.4969,
+     "n_entered": 3655
     }
    }
   }
@@ -1717,54 +1717,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 296,
-    "gross": 12.92,
-    "net5": -175.214,
-    "net5_per_trade": -0.59194,
-    "net15": -551.483,
-    "net15_per_trade": -1.86312,
-    "max_dd_net5": 641.55,
+    "n_trades": 491,
+    "gross": -3.805,
+    "net5": -278.895,
+    "net5_per_trade": -0.56801,
+    "net15": -829.076,
+    "net15_per_trade": -1.68855,
+    "max_dd_net5": 749.573,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5988,
-     "accuracy": 0.5976,
-     "precision": 0.5588,
-     "pass_rate": 0.5094,
-     "n_entered": 757
+     "n_candidates": 2609,
+     "BA": 0.5945,
+     "accuracy": 0.5945,
+     "precision": 0.5609,
+     "pass_rate": 0.4941,
+     "n_entered": 1289
     }
    },
    "early": {
-    "n_trades": 784,
-    "gross": 439.769,
-    "net5": 27.698,
-    "net5_per_trade": 0.03533,
-    "net15": -796.444,
-    "net15_per_trade": -1.01587,
-    "max_dd_net5": 514.608,
+    "n_trades": 965,
+    "gross": 220.431,
+    "net5": -267.822,
+    "net5_per_trade": -0.27754,
+    "net15": -1244.329,
+    "net15_per_trade": -1.28946,
+    "max_dd_net5": 810.06,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.594,
-     "accuracy": 0.5938,
-     "precision": 0.5626,
-     "pass_rate": 0.4963,
-     "n_entered": 3116
+     "n_candidates": 8352,
+     "BA": 0.5968,
+     "accuracy": 0.5966,
+     "precision": 0.5567,
+     "pass_rate": 0.4945,
+     "n_entered": 4115
     }
    },
    "late": {
-    "n_trades": 731,
-    "gross": 213.391,
-    "net5": -152.557,
-    "net5_per_trade": -0.2087,
-    "net15": -884.455,
-    "net15_per_trade": -1.20992,
-    "max_dd_net5": 547.743,
+    "n_trades": 737,
+    "gross": 238.359,
+    "net5": -130.051,
+    "net5_per_trade": -0.17646,
+    "net15": -866.872,
+    "net15_per_trade": -1.17622,
+    "max_dd_net5": 546.749,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.5957,
-     "accuracy": 0.5949,
-     "precision": 0.5604,
-     "pass_rate": 0.5039,
-     "n_entered": 3644
+     "n_candidates": 7361,
+     "BA": 0.5954,
+     "accuracy": 0.5948,
+     "precision": 0.5615,
+     "pass_rate": 0.5029,
+     "n_entered": 3699
     }
    }
   }
@@ -1779,54 +1779,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 295,
-    "gross": 199.059,
-    "net5": 14.544,
-    "net5_per_trade": 0.0493,
-    "net15": -354.487,
-    "net15_per_trade": -1.20165,
-    "max_dd_net5": 393.183,
+    "n_trades": 500,
+    "gross": 70.908,
+    "net5": -205.252,
+    "net5_per_trade": -0.4105,
+    "net15": -757.57,
+    "net15_per_trade": -1.51514,
+    "max_dd_net5": 619.328,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5789,
-     "accuracy": 0.5781,
-     "precision": 0.54,
-     "pass_rate": 0.5047,
-     "n_entered": 750
+     "n_candidates": 2609,
+     "BA": 0.5807,
+     "accuracy": 0.5807,
+     "precision": 0.5469,
+     "pass_rate": 0.4948,
+     "n_entered": 1291
     }
    },
    "early": {
-    "n_trades": 795,
-    "gross": 307.811,
-    "net5": -115.969,
-    "net5_per_trade": -0.14587,
-    "net15": -963.528,
-    "net15_per_trade": -1.21199,
-    "max_dd_net5": 796.795,
+    "n_trades": 1000,
+    "gross": -38.772,
+    "net5": -548.923,
+    "net5_per_trade": -0.54892,
+    "net15": -1569.225,
+    "net15_per_trade": -1.56923,
+    "max_dd_net5": 1272.48,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5953,
-     "accuracy": 0.5949,
-     "precision": 0.5632,
-     "pass_rate": 0.5003,
-     "n_entered": 3141
+     "n_candidates": 8352,
+     "BA": 0.5937,
+     "accuracy": 0.5932,
+     "precision": 0.553,
+     "pass_rate": 0.4978,
+     "n_entered": 4143
     }
    },
    "late": {
-    "n_trades": 714,
-    "gross": 583.216,
-    "net5": 226.368,
-    "net5_per_trade": 0.31704,
-    "net15": -487.328,
-    "net15_per_trade": -0.68253,
-    "max_dd_net5": 373.3,
+    "n_trades": 721,
+    "gross": 617.087,
+    "net5": 257.661,
+    "net5_per_trade": 0.35737,
+    "net15": -461.189,
+    "net15_per_trade": -0.63965,
+    "max_dd_net5": 365.48,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6004,
-     "accuracy": 0.6002,
-     "precision": 0.5666,
-     "pass_rate": 0.4959,
-     "n_entered": 3586
+     "n_candidates": 7361,
+     "BA": 0.6001,
+     "accuracy": 0.5999,
+     "precision": 0.5674,
+     "pass_rate": 0.4963,
+     "n_entered": 3650
     }
    }
   }
@@ -1841,54 +1841,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 273,
-    "gross": -70.664,
-    "net5": -257.653,
-    "net5_per_trade": -0.94378,
-    "net15": -631.63,
-    "net15_per_trade": -2.31366,
-    "max_dd_net5": 633.828,
+    "n_trades": 467,
+    "gross": -39.102,
+    "net5": -316.545,
+    "net5_per_trade": -0.67783,
+    "net15": -871.432,
+    "net15_per_trade": -1.86602,
+    "max_dd_net5": 892.248,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5785,
-     "accuracy": 0.5794,
-     "precision": 0.5433,
-     "pass_rate": 0.4818,
-     "n_entered": 716
+     "n_candidates": 2609,
+     "BA": 0.5856,
+     "accuracy": 0.5864,
+     "precision": 0.5541,
+     "pass_rate": 0.4822,
+     "n_entered": 1258
     }
    },
    "early": {
-    "n_trades": 773,
-    "gross": 637.467,
-    "net5": 230.084,
-    "net5_per_trade": 0.29765,
-    "net15": -584.683,
-    "net15_per_trade": -0.75638,
-    "max_dd_net5": 644.835,
+    "n_trades": 972,
+    "gross": 464.019,
+    "net5": -16.528,
+    "net5_per_trade": -0.017,
+    "net15": -977.622,
+    "net15_per_trade": -1.00578,
+    "max_dd_net5": 926.633,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6084,
-     "accuracy": 0.6082,
-     "precision": 0.577,
-     "pass_rate": 0.4967,
-     "n_entered": 3118
+     "n_candidates": 8352,
+     "BA": 0.6062,
+     "accuracy": 0.6065,
+     "precision": 0.5675,
+     "pass_rate": 0.4885,
+     "n_entered": 4065
     }
    },
    "late": {
-    "n_trades": 712,
-    "gross": 320.421,
-    "net5": -27.634,
-    "net5_per_trade": -0.03881,
-    "net15": -723.744,
-    "net15_per_trade": -1.01649,
-    "max_dd_net5": 502.024,
+    "n_trades": 719,
+    "gross": 336.965,
+    "net5": -13.535,
+    "net5_per_trade": -0.01882,
+    "net15": -714.534,
+    "net15_per_trade": -0.99379,
+    "max_dd_net5": 487.423,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6088,
-     "accuracy": 0.6089,
-     "precision": 0.5763,
-     "pass_rate": 0.4905,
-     "n_entered": 3547
+     "n_candidates": 7361,
+     "BA": 0.6092,
+     "accuracy": 0.6092,
+     "precision": 0.5776,
+     "pass_rate": 0.4915,
+     "n_entered": 3615
     }
    }
   }
@@ -1903,54 +1903,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 295,
-    "gross": 107.151,
-    "net5": -84.754,
-    "net5_per_trade": -0.2873,
-    "net15": -468.563,
-    "net15_per_trade": -1.58835,
-    "max_dd_net5": 467.047,
+    "n_trades": 492,
+    "gross": -65.406,
+    "net5": -347.842,
+    "net5_per_trade": -0.707,
+    "net15": -912.713,
+    "net15_per_trade": -1.85511,
+    "max_dd_net5": 892.361,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5934,
-     "accuracy": 0.5942,
-     "precision": 0.5587,
-     "pass_rate": 0.4818,
-     "n_entered": 716
+     "n_candidates": 2609,
+     "BA": 0.5954,
+     "accuracy": 0.596,
+     "precision": 0.5636,
+     "pass_rate": 0.4849,
+     "n_entered": 1265
     }
    },
    "early": {
-    "n_trades": 751,
-    "gross": 478.951,
-    "net5": 70.893,
-    "net5_per_trade": 0.0944,
-    "net15": -745.223,
-    "net15_per_trade": -0.99231,
-    "max_dd_net5": 547.45,
+    "n_trades": 955,
+    "gross": 628.531,
+    "net5": 144.692,
+    "net5_per_trade": 0.15151,
+    "net15": -822.985,
+    "net15_per_trade": -0.86176,
+    "max_dd_net5": 663.002,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6023,
-     "accuracy": 0.6029,
-     "precision": 0.5736,
-     "pass_rate": 0.4834,
-     "n_entered": 3035
+     "n_candidates": 8352,
+     "BA": 0.5964,
+     "accuracy": 0.5973,
+     "precision": 0.5591,
+     "pass_rate": 0.4808,
+     "n_entered": 4001
     }
    },
    "late": {
-    "n_trades": 702,
-    "gross": 249.994,
-    "net5": -113.288,
-    "net5_per_trade": -0.16138,
-    "net15": -839.852,
-    "net15_per_trade": -1.19637,
-    "max_dd_net5": 551.038,
+    "n_trades": 708,
+    "gross": 266.039,
+    "net5": -99.689,
+    "net5_per_trade": -0.1408,
+    "net15": -831.146,
+    "net15_per_trade": -1.17394,
+    "max_dd_net5": 540.876,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6048,
-     "accuracy": 0.6046,
-     "precision": 0.5713,
+     "n_candidates": 7361,
+     "BA": 0.605,
+     "accuracy": 0.6049,
+     "precision": 0.5727,
      "pass_rate": 0.4948,
-     "n_entered": 3578
+     "n_entered": 3639
     }
    }
   }
@@ -1965,54 +1965,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 285,
-    "gross": -15.932,
-    "net5": -202.438,
-    "net5_per_trade": -0.71031,
-    "net15": -575.449,
-    "net15_per_trade": -2.01912,
-    "max_dd_net5": 584.552,
+    "n_trades": 491,
+    "gross": -92.954,
+    "net5": -374.496,
+    "net5_per_trade": -0.76272,
+    "net15": -937.579,
+    "net15_per_trade": -1.90953,
+    "max_dd_net5": 882.243,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5451,
-     "accuracy": 0.5431,
-     "precision": 0.5051,
-     "pass_rate": 0.5236,
-     "n_entered": 778
+     "n_candidates": 2609,
+     "BA": 0.5664,
+     "accuracy": 0.5654,
+     "precision": 0.5304,
+     "pass_rate": 0.5102,
+     "n_entered": 1331
     }
    },
    "early": {
-    "n_trades": 774,
-    "gross": -206.324,
-    "net5": -620.904,
-    "net5_per_trade": -0.8022,
-    "net15": -1450.065,
-    "net15_per_trade": -1.87347,
-    "max_dd_net5": 1046.866,
+    "n_trades": 985,
+    "gross": -258.202,
+    "net5": -755.395,
+    "net5_per_trade": -0.7669,
+    "net15": -1749.779,
+    "net15_per_trade": -1.77643,
+    "max_dd_net5": 1316.14,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5384,
-     "accuracy": 0.5381,
-     "precision": 0.5063,
-     "pass_rate": 0.5033,
-     "n_entered": 3160
+     "n_candidates": 8352,
+     "BA": 0.5404,
+     "accuracy": 0.54,
+     "precision": 0.4995,
+     "pass_rate": 0.502,
+     "n_entered": 4178
     }
    },
    "late": {
-    "n_trades": 733,
-    "gross": 5.056,
-    "net5": -358.181,
-    "net5_per_trade": -0.48865,
-    "net15": -1084.656,
-    "net15_per_trade": -1.47975,
-    "max_dd_net5": 729.922,
+    "n_trades": 742,
+    "gross": 20.28,
+    "net5": -346.755,
+    "net5_per_trade": -0.46732,
+    "net15": -1080.824,
+    "net15_per_trade": -1.45664,
+    "max_dd_net5": 712.192,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.541,
-     "accuracy": 0.5409,
-     "precision": 0.5068,
-     "pass_rate": 0.4997,
-     "n_entered": 3613
+     "n_candidates": 7361,
+     "BA": 0.5416,
+     "accuracy": 0.5414,
+     "precision": 0.5084,
+     "pass_rate": 0.5003,
+     "n_entered": 3680
     }
    }
   }
@@ -2027,54 +2027,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 300,
-    "gross": -347.508,
-    "net5": -540.983,
-    "net5_per_trade": -1.80328,
-    "net15": -927.932,
-    "net15_per_trade": -3.09311,
-    "max_dd_net5": 777.212,
+    "n_trades": 495,
+    "gross": -343.861,
+    "net5": -626.049,
+    "net5_per_trade": -1.26474,
+    "net15": -1190.424,
+    "net15_per_trade": -2.4049,
+    "max_dd_net5": 994.153,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5468,
-     "accuracy": 0.5458,
-     "precision": 0.5079,
-     "pass_rate": 0.5101,
-     "n_entered": 758
+     "n_candidates": 2609,
+     "BA": 0.5419,
+     "accuracy": 0.542,
+     "precision": 0.5077,
+     "pass_rate": 0.496,
+     "n_entered": 1294
     }
    },
    "early": {
-    "n_trades": 792,
-    "gross": -179.753,
-    "net5": -597.932,
-    "net5_per_trade": -0.75496,
-    "net15": -1434.29,
-    "net15_per_trade": -1.81097,
-    "max_dd_net5": 943.487,
+    "n_trades": 981,
+    "gross": -536.656,
+    "net5": -1034.776,
+    "net5_per_trade": -1.05482,
+    "net15": -2031.017,
+    "net15_per_trade": -2.07035,
+    "max_dd_net5": 1383.571,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5406,
-     "accuracy": 0.5405,
-     "precision": 0.5088,
-     "pass_rate": 0.5003,
-     "n_entered": 3141
+     "n_candidates": 8352,
+     "BA": 0.5424,
+     "accuracy": 0.5422,
+     "precision": 0.5017,
+     "pass_rate": 0.4994,
+     "n_entered": 4156
     }
    },
    "late": {
-    "n_trades": 729,
-    "gross": -102.79,
-    "net5": -471.93,
-    "net5_per_trade": -0.64737,
-    "net15": -1210.209,
-    "net15_per_trade": -1.66009,
-    "max_dd_net5": 796.111,
+    "n_trades": 734,
+    "gross": -81.174,
+    "net5": -451.875,
+    "net5_per_trade": -0.61563,
+    "net15": -1193.278,
+    "net15_per_trade": -1.62572,
+    "max_dd_net5": 780.975,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.5458,
-     "accuracy": 0.5456,
-     "precision": 0.5115,
-     "pass_rate": 0.5002,
-     "n_entered": 3617
+     "n_candidates": 7361,
+     "BA": 0.5451,
+     "accuracy": 0.5449,
+     "precision": 0.512,
+     "pass_rate": 0.499,
+     "n_entered": 3670
     }
    }
   }
@@ -2089,54 +2089,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 298,
-    "gross": 75.081,
-    "net5": -113.598,
-    "net5_per_trade": -0.3812,
-    "net15": -490.956,
-    "net15_per_trade": -1.6475,
-    "max_dd_net5": 523.708,
+    "n_trades": 507,
+    "gross": -106.499,
+    "net5": -389.721,
+    "net5_per_trade": -0.76868,
+    "net15": -956.167,
+    "net15_per_trade": -1.88593,
+    "max_dd_net5": 767.808,
     "skill": {
-     "n_candidates": 1486,
+     "n_candidates": 2609,
      "BA": 0.5376,
-     "accuracy": 0.537,
-     "precision": 0.4993,
-     "pass_rate": 0.5054,
-     "n_entered": 751
+     "accuracy": 0.5378,
+     "precision": 0.5035,
+     "pass_rate": 0.4948,
+     "n_entered": 1291
     }
    },
    "early": {
-    "n_trades": 796,
-    "gross": 36.834,
-    "net5": -388.306,
-    "net5_per_trade": -0.48782,
-    "net15": -1238.588,
-    "net15_per_trade": -1.55601,
-    "max_dd_net5": 1000.718,
+    "n_trades": 1004,
+    "gross": -379.668,
+    "net5": -892.551,
+    "net5_per_trade": -0.88899,
+    "net15": -1918.316,
+    "net15_per_trade": -1.91067,
+    "max_dd_net5": 1539.658,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5479,
-     "accuracy": 0.5475,
-     "precision": 0.5156,
-     "pass_rate": 0.5038,
-     "n_entered": 3163
+     "n_candidates": 8352,
+     "BA": 0.5449,
+     "accuracy": 0.5446,
+     "precision": 0.5041,
+     "pass_rate": 0.5008,
+     "n_entered": 4168
     }
    },
    "late": {
-    "n_trades": 715,
-    "gross": 356.024,
-    "net5": -2.086,
-    "net5_per_trade": -0.00292,
-    "net15": -718.306,
-    "net15_per_trade": -1.00462,
-    "max_dd_net5": 440.242,
+    "n_trades": 722,
+    "gross": 389.231,
+    "net5": 28.623,
+    "net5_per_trade": 0.03964,
+    "net15": -692.594,
+    "net15_per_trade": -0.95927,
+    "max_dd_net5": 432.422,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.548,
-     "accuracy": 0.5476,
-     "precision": 0.5135,
-     "pass_rate": 0.5017,
-     "n_entered": 3628
+     "n_candidates": 7361,
+     "BA": 0.5473,
+     "accuracy": 0.547,
+     "precision": 0.5139,
+     "pass_rate": 0.5024,
+     "n_entered": 3695
     }
    }
   }
@@ -2151,54 +2151,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 274,
-    "gross": -85.207,
-    "net5": -272.286,
-    "net5_per_trade": -0.99374,
-    "net15": -646.445,
-    "net15_per_trade": -2.35929,
-    "max_dd_net5": 645.681,
+    "n_trades": 472,
+    "gross": -207.976,
+    "net5": -487.715,
+    "net5_per_trade": -1.0333,
+    "net15": -1047.194,
+    "net15_per_trade": -2.21863,
+    "max_dd_net5": 964.894,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5409,
-     "accuracy": 0.5424,
-     "precision": 0.5049,
-     "pass_rate": 0.4771,
-     "n_entered": 709
+     "n_candidates": 2609,
+     "BA": 0.5441,
+     "accuracy": 0.5454,
+     "precision": 0.5116,
+     "pass_rate": 0.4772,
+     "n_entered": 1245
     }
    },
    "early": {
-    "n_trades": 780,
-    "gross": 155.911,
-    "net5": -253.589,
-    "net5_per_trade": -0.32511,
-    "net15": -1072.59,
-    "net15_per_trade": -1.37512,
-    "max_dd_net5": 777.805,
+    "n_trades": 990,
+    "gross": -69.184,
+    "net5": -557.286,
+    "net5_per_trade": -0.56292,
+    "net15": -1533.49,
+    "net15_per_trade": -1.54898,
+    "max_dd_net5": 1165.743,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5609,
-     "accuracy": 0.561,
-     "precision": 0.5296,
-     "pass_rate": 0.4944,
-     "n_entered": 3104
+     "n_candidates": 8352,
+     "BA": 0.5582,
+     "accuracy": 0.5586,
+     "precision": 0.5185,
+     "pass_rate": 0.4904,
+     "n_entered": 4081
     }
    },
    "late": {
-    "n_trades": 726,
-    "gross": 40.188,
-    "net5": -312.207,
-    "net5_per_trade": -0.43004,
-    "net15": -1016.998,
-    "net15_per_trade": -1.40082,
-    "max_dd_net5": 601.238,
+    "n_trades": 733,
+    "gross": 44.134,
+    "net5": -310.342,
+    "net5_per_trade": -0.42339,
+    "net15": -1019.293,
+    "net15_per_trade": -1.39058,
+    "max_dd_net5": 595.792,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.559,
-     "accuracy": 0.5594,
-     "precision": 0.5258,
-     "pass_rate": 0.4903,
-     "n_entered": 3545
+     "n_candidates": 7361,
+     "BA": 0.5594,
+     "accuracy": 0.5598,
+     "precision": 0.5273,
+     "pass_rate": 0.4901,
+     "n_entered": 3605
     }
    }
   }
@@ -2213,54 +2213,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 303,
-    "gross": -199.565,
-    "net5": -395.954,
-    "net5_per_trade": -1.30678,
-    "net15": -788.733,
-    "net15_per_trade": -2.60308,
-    "max_dd_net5": 669.357,
+    "n_trades": 501,
+    "gross": -467.31,
+    "net5": -757.313,
+    "net5_per_trade": -1.5116,
+    "net15": -1337.32,
+    "net15_per_trade": -2.6693,
+    "max_dd_net5": 1098.021,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5418,
-     "accuracy": 0.5424,
-     "precision": 0.5048,
-     "pass_rate": 0.4892,
-     "n_entered": 727
+     "n_candidates": 2609,
+     "BA": 0.5449,
+     "accuracy": 0.5454,
+     "precision": 0.5114,
+     "pass_rate": 0.4895,
+     "n_entered": 1277
     }
    },
    "early": {
-    "n_trades": 777,
-    "gross": -124.473,
-    "net5": -546.173,
-    "net5_per_trade": -0.70293,
-    "net15": -1389.573,
-    "net15_per_trade": -1.78838,
-    "max_dd_net5": 985.253,
+    "n_trades": 983,
+    "gross": -165.886,
+    "net5": -665.403,
+    "net5_per_trade": -0.67691,
+    "net15": -1664.437,
+    "net15_per_trade": -1.69322,
+    "max_dd_net5": 1132.299,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.554,
-     "accuracy": 0.5543,
-     "precision": 0.523,
-     "pass_rate": 0.4916,
-     "n_entered": 3086
+     "n_candidates": 8352,
+     "BA": 0.5502,
+     "accuracy": 0.5507,
+     "precision": 0.5104,
+     "pass_rate": 0.4899,
+     "n_entered": 4077
     }
    },
    "late": {
-    "n_trades": 711,
-    "gross": 176.478,
-    "net5": -195.914,
-    "net5_per_trade": -0.27555,
-    "net15": -940.7,
-    "net15_per_trade": -1.32307,
-    "max_dd_net5": 608.801,
+    "n_trades": 716,
+    "gross": 180.257,
+    "net5": -194.219,
+    "net5_per_trade": -0.27126,
+    "net15": -943.172,
+    "net15_per_trade": -1.31728,
+    "max_dd_net5": 598.639,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.5533,
-     "accuracy": 0.5533,
-     "precision": 0.5194,
-     "pass_rate": 0.4958,
-     "n_entered": 3585
+     "n_candidates": 7361,
+     "BA": 0.5528,
+     "accuracy": 0.5528,
+     "precision": 0.52,
+     "pass_rate": 0.4954,
+     "n_entered": 3644
     }
    }
   }
@@ -2275,54 +2275,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 297,
-    "gross": -287.616,
-    "net5": -479.222,
-    "net5_per_trade": -1.61354,
-    "net15": -862.433,
-    "net15_per_trade": -2.90381,
-    "max_dd_net5": 732.993,
+    "n_trades": 514,
+    "gross": -376.798,
+    "net5": -660.015,
+    "net5_per_trade": -1.28408,
+    "net15": -1226.448,
+    "net15_per_trade": -2.38609,
+    "max_dd_net5": 1011.167,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.4976,
-     "accuracy": 0.498,
-     "precision": 0.4599,
-     "pass_rate": 0.4946,
-     "n_entered": 735
+     "n_candidates": 2609,
+     "BA": 0.5167,
+     "accuracy": 0.5171,
+     "precision": 0.4825,
+     "pass_rate": 0.4933,
+     "n_entered": 1287
     }
    },
    "early": {
-    "n_trades": 787,
-    "gross": 608.599,
-    "net5": 187.282,
-    "net5_per_trade": 0.23797,
-    "net15": -655.352,
-    "net15_per_trade": -0.83272,
-    "max_dd_net5": 467.467,
+    "n_trades": 994,
+    "gross": 526.802,
+    "net5": 19.285,
+    "net5_per_trade": 0.0194,
+    "net15": -995.749,
+    "net15_per_trade": -1.00176,
+    "max_dd_net5": 783.332,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5473,
-     "accuracy": 0.5465,
-     "precision": 0.5146,
-     "pass_rate": 0.5089,
-     "n_entered": 3195
+     "n_candidates": 8352,
+     "BA": 0.5493,
+     "accuracy": 0.5485,
+     "precision": 0.508,
+     "pass_rate": 0.5055,
+     "n_entered": 4207
     }
    },
    "late": {
-    "n_trades": 710,
-    "gross": -71.011,
-    "net5": -436.355,
-    "net5_per_trade": -0.61458,
-    "net15": -1167.042,
-    "net15_per_trade": -1.64372,
-    "max_dd_net5": 709.626,
+    "n_trades": 721,
+    "gross": -32.915,
+    "net5": -402.777,
+    "net5_per_trade": -0.55864,
+    "net15": -1142.501,
+    "net15_per_trade": -1.58461,
+    "max_dd_net5": 710.217,
     "skill": {
-     "n_candidates": 7237,
+     "n_candidates": 7361,
      "BA": 0.5533,
-     "accuracy": 0.5525,
-     "precision": 0.5181,
-     "pass_rate": 0.5088,
-     "n_entered": 3679
+     "accuracy": 0.5524,
+     "precision": 0.5191,
+     "pass_rate": 0.5094,
+     "n_entered": 3747
     }
    }
   }
@@ -2337,54 +2337,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 289,
-    "gross": 0.501,
-    "net5": -189.996,
-    "net5_per_trade": -0.65742,
-    "net15": -570.989,
-    "net15_per_trade": -1.97574,
-    "max_dd_net5": 608.105,
+    "n_trades": 497,
+    "gross": -141.824,
+    "net5": -431.84,
+    "net5_per_trade": -0.86889,
+    "net15": -1011.872,
+    "net15_per_trade": -2.03596,
+    "max_dd_net5": 874.446,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5436,
-     "accuracy": 0.5431,
-     "precision": 0.5053,
-     "pass_rate": 0.5034,
-     "n_entered": 748
+     "n_candidates": 2609,
+     "BA": 0.5385,
+     "accuracy": 0.5385,
+     "precision": 0.5042,
+     "pass_rate": 0.4964,
+     "n_entered": 1295
     }
    },
    "early": {
-    "n_trades": 772,
-    "gross": -284.008,
-    "net5": -705.479,
-    "net5_per_trade": -0.91383,
-    "net15": -1548.42,
-    "net15_per_trade": -2.00573,
-    "max_dd_net5": 1255.531,
+    "n_trades": 980,
+    "gross": -617.134,
+    "net5": -1126.828,
+    "net5_per_trade": -1.14982,
+    "net15": -2146.214,
+    "net15_per_trade": -2.19001,
+    "max_dd_net5": 1699.225,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5493,
-     "accuracy": 0.5495,
-     "precision": 0.5181,
-     "pass_rate": 0.4925,
-     "n_entered": 3092
+     "n_candidates": 8352,
+     "BA": 0.5475,
+     "accuracy": 0.5475,
+     "precision": 0.507,
+     "pass_rate": 0.4965,
+     "n_entered": 4132
     }
    },
    "late": {
-    "n_trades": 712,
-    "gross": -143.111,
-    "net5": -503.488,
-    "net5_per_trade": -0.70715,
-    "net15": -1224.243,
-    "net15_per_trade": -1.71944,
-    "max_dd_net5": 943.43,
+    "n_trades": 719,
+    "gross": -91.676,
+    "net5": -455.091,
+    "net5_per_trade": -0.63295,
+    "net15": -1181.92,
+    "net15_per_trade": -1.64384,
+    "max_dd_net5": 920.942,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.5493,
-     "accuracy": 0.5489,
-     "precision": 0.5147,
-     "pass_rate": 0.5027,
-     "n_entered": 3635
+     "n_candidates": 7361,
+     "BA": 0.5503,
+     "accuracy": 0.5498,
+     "precision": 0.5167,
+     "pass_rate": 0.5033,
+     "n_entered": 3702
     }
    }
   }
@@ -2399,54 +2399,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 297,
-    "gross": -305.035,
-    "net5": -498.916,
-    "net5_per_trade": -1.67985,
-    "net15": -886.678,
-    "net15_per_trade": -2.98545,
-    "max_dd_net5": 630.482,
+    "n_trades": 497,
+    "gross": -443.334,
+    "net5": -731.585,
+    "net5_per_trade": -1.472,
+    "net15": -1308.087,
+    "net15_per_trade": -2.63197,
+    "max_dd_net5": 1011.469,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5504,
-     "accuracy": 0.5485,
-     "precision": 0.5103,
-     "pass_rate": 0.5222,
-     "n_entered": 776
+     "n_candidates": 2609,
+     "BA": 0.5573,
+     "accuracy": 0.5558,
+     "precision": 0.5207,
+     "pass_rate": 0.519,
+     "n_entered": 1354
     }
    },
    "early": {
-    "n_trades": 807,
-    "gross": 325.259,
-    "net5": -95.045,
-    "net5_per_trade": -0.11778,
-    "net15": -935.654,
-    "net15_per_trade": -1.15942,
-    "max_dd_net5": 738.832,
+    "n_trades": 1020,
+    "gross": 174.998,
+    "net5": -332.876,
+    "net5_per_trade": -0.32635,
+    "net15": -1348.623,
+    "net15_per_trade": -1.32218,
+    "max_dd_net5": 1103.786,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.552,
-     "accuracy": 0.5514,
-     "precision": 0.5195,
-     "pass_rate": 0.5056,
-     "n_entered": 3174
+     "n_candidates": 8352,
+     "BA": 0.5509,
+     "accuracy": 0.5503,
+     "precision": 0.5098,
+     "pass_rate": 0.5032,
+     "n_entered": 4188
     }
    },
    "late": {
-    "n_trades": 708,
-    "gross": 106.932,
-    "net5": -253.001,
-    "net5_per_trade": -0.35735,
-    "net15": -972.868,
-    "net15_per_trade": -1.37411,
-    "max_dd_net5": 668.774,
+    "n_trades": 713,
+    "gross": 149.955,
+    "net5": -213.161,
+    "net5_per_trade": -0.29896,
+    "net15": -939.393,
+    "net15_per_trade": -1.31752,
+    "max_dd_net5": 642.476,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.5598,
-     "accuracy": 0.5598,
-     "precision": 0.5259,
-     "pass_rate": 0.4965,
-     "n_entered": 3590
+     "n_candidates": 7361,
+     "BA": 0.5591,
+     "accuracy": 0.5591,
+     "precision": 0.5263,
+     "pass_rate": 0.496,
+     "n_entered": 3648
     }
    }
   }
@@ -2461,54 +2461,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 292,
-    "gross": 301.133,
-    "net5": 109.875,
-    "net5_per_trade": 0.37628,
-    "net15": -272.642,
-    "net15_per_trade": -0.93371,
-    "max_dd_net5": 377.19,
+    "n_trades": 504,
+    "gross": 58.08,
+    "net5": -227.831,
+    "net5_per_trade": -0.45205,
+    "net15": -799.654,
+    "net15_per_trade": -1.58662,
+    "max_dd_net5": 667.373,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5342,
-     "accuracy": 0.5336,
-     "precision": 0.496,
-     "pass_rate": 0.5047,
-     "n_entered": 750
+     "n_candidates": 2609,
+     "BA": 0.5474,
+     "accuracy": 0.5473,
+     "precision": 0.5131,
+     "pass_rate": 0.4983,
+     "n_entered": 1300
     }
    },
    "early": {
-    "n_trades": 763,
-    "gross": 241.76,
-    "net5": -165.019,
-    "net5_per_trade": -0.21628,
-    "net15": -978.576,
-    "net15_per_trade": -1.28254,
-    "max_dd_net5": 854.007,
+    "n_trades": 976,
+    "gross": -13.216,
+    "net5": -505.996,
+    "net5_per_trade": -0.51844,
+    "net15": -1491.558,
+    "net15_per_trade": -1.52824,
+    "max_dd_net5": 1194.564,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5607,
-     "accuracy": 0.5602,
-     "precision": 0.5283,
-     "pass_rate": 0.5041,
-     "n_entered": 3165
+     "n_candidates": 8352,
+     "BA": 0.5548,
+     "accuracy": 0.5543,
+     "precision": 0.5138,
+     "pass_rate": 0.5014,
+     "n_entered": 4173
     }
    },
    "late": {
-    "n_trades": 700,
-    "gross": -165.415,
-    "net5": -529.604,
-    "net5_per_trade": -0.75658,
-    "net15": -1257.983,
-    "net15_per_trade": -1.79712,
-    "max_dd_net5": 820.192,
+    "n_trades": 708,
+    "gross": -132.756,
+    "net5": -499.922,
+    "net5_per_trade": -0.70611,
+    "net15": -1234.255,
+    "net15_per_trade": -1.7433,
+    "max_dd_net5": 803.672,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.5564,
-     "accuracy": 0.5562,
-     "precision": 0.5222,
-     "pass_rate": 0.4987,
-     "n_entered": 3606
+     "n_candidates": 7361,
+     "BA": 0.557,
+     "accuracy": 0.5569,
+     "precision": 0.5241,
+     "pass_rate": 0.4973,
+     "n_entered": 3658
     }
    }
   }
@@ -2523,54 +2523,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 285,
-    "gross": 156.295,
-    "net5": -28.905,
-    "net5_per_trade": -0.10142,
-    "net15": -399.305,
-    "net15_per_trade": -1.40107,
-    "max_dd_net5": 498.931,
+    "n_trades": 493,
+    "gross": -161.908,
+    "net5": -437.011,
+    "net5_per_trade": -0.88643,
+    "net15": -987.219,
+    "net15_per_trade": -2.00247,
+    "max_dd_net5": 797.114,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5378,
-     "accuracy": 0.5363,
-     "precision": 0.4987,
-     "pass_rate": 0.5168,
-     "n_entered": 768
+     "n_candidates": 2609,
+     "BA": 0.5422,
+     "accuracy": 0.542,
+     "precision": 0.5077,
+     "pass_rate": 0.5006,
+     "n_entered": 1306
     }
    },
    "early": {
-    "n_trades": 785,
-    "gross": 18.008,
-    "net5": -399.559,
-    "net5_per_trade": -0.50899,
-    "net15": -1234.694,
-    "net15_per_trade": -1.57286,
-    "max_dd_net5": 759.475,
+    "n_trades": 993,
+    "gross": -271.502,
+    "net5": -776.705,
+    "net5_per_trade": -0.78218,
+    "net15": -1787.11,
+    "net15_per_trade": -1.79971,
+    "max_dd_net5": 1177.372,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5523,
-     "accuracy": 0.5524,
-     "precision": 0.5209,
-     "pass_rate": 0.4954,
-     "n_entered": 3110
+     "n_candidates": 8352,
+     "BA": 0.5508,
+     "accuracy": 0.5503,
+     "precision": 0.5098,
+     "pass_rate": 0.5016,
+     "n_entered": 4174
     }
    },
    "late": {
-    "n_trades": 717,
-    "gross": -19.534,
-    "net5": -384.872,
-    "net5_per_trade": -0.53678,
-    "net15": -1115.547,
-    "net15_per_trade": -1.55585,
-    "max_dd_net5": 782.002,
+    "n_trades": 724,
+    "gross": 46.685,
+    "net5": -322.542,
+    "net5_per_trade": -0.4455,
+    "net15": -1060.995,
+    "net15_per_trade": -1.46546,
+    "max_dd_net5": 776.676,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.5549,
-     "accuracy": 0.5544,
-     "precision": 0.5202,
-     "pass_rate": 0.503,
-     "n_entered": 3637
+     "n_candidates": 7361,
+     "BA": 0.5557,
+     "accuracy": 0.5551,
+     "precision": 0.522,
+     "pass_rate": 0.5046,
+     "n_entered": 3711
     }
    }
   }
@@ -2585,54 +2585,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 298,
-    "gross": -152.484,
-    "net5": -344.712,
-    "net5_per_trade": -1.15675,
-    "net15": -729.169,
-    "net15_per_trade": -2.44687,
-    "max_dd_net5": 679.665,
+    "n_trades": 504,
+    "gross": 39.806,
+    "net5": -239.89,
+    "net5_per_trade": -0.47597,
+    "net15": -799.283,
+    "net15_per_trade": -1.58588,
+    "max_dd_net5": 775.73,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5422,
-     "accuracy": 0.5424,
-     "precision": 0.5048,
-     "pass_rate": 0.4946,
-     "n_entered": 735
+     "n_candidates": 2609,
+     "BA": 0.5618,
+     "accuracy": 0.5623,
+     "precision": 0.5286,
+     "pass_rate": 0.4887,
+     "n_entered": 1275
     }
    },
    "early": {
-    "n_trades": 779,
-    "gross": 1148.52,
-    "net5": 733.218,
-    "net5_per_trade": 0.94123,
-    "net15": -97.384,
-    "net15_per_trade": -0.12501,
-    "max_dd_net5": 329.367,
+    "n_trades": 980,
+    "gross": 1173.176,
+    "net5": 675.014,
+    "net5_per_trade": 0.68879,
+    "net15": -321.31,
+    "net15_per_trade": -0.32787,
+    "max_dd_net5": 527.14,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5998,
-     "accuracy": 0.5989,
-     "precision": 0.5663,
-     "pass_rate": 0.5068,
-     "n_entered": 3182
+     "n_candidates": 8352,
+     "BA": 0.6016,
+     "accuracy": 0.6008,
+     "precision": 0.5601,
+     "pass_rate": 0.5018,
+     "n_entered": 4176
     }
    },
    "late": {
-    "n_trades": 701,
-    "gross": 178.62,
-    "net5": -178.282,
-    "net5_per_trade": -0.25433,
-    "net15": -892.087,
-    "net15_per_trade": -1.27259,
-    "max_dd_net5": 483.208,
+    "n_trades": 711,
+    "gross": 226.91,
+    "net5": -133.692,
+    "net5_per_trade": -0.18803,
+    "net15": -854.897,
+    "net15_per_trade": -1.20239,
+    "max_dd_net5": 451.559,
     "skill": {
-     "n_candidates": 7237,
+     "n_candidates": 7361,
      "BA": 0.6005,
-     "accuracy": 0.5994,
-     "precision": 0.5641,
-     "pass_rate": 0.5095,
-     "n_entered": 3684
+     "accuracy": 0.5995,
+     "precision": 0.5652,
+     "pass_rate": 0.5097,
+     "n_entered": 3749
     }
    }
   }
@@ -2647,54 +2647,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 279,
-    "gross": 247.665,
-    "net5": 62.941,
-    "net5_per_trade": 0.22559,
-    "net15": -306.508,
-    "net15_per_trade": -1.0986,
-    "max_dd_net5": 512.772,
+    "n_trades": 482,
+    "gross": 249.257,
+    "net5": -31.772,
+    "net5_per_trade": -0.06592,
+    "net15": -593.83,
+    "net15_per_trade": -1.23201,
+    "max_dd_net5": 603.212,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5892,
-     "accuracy": 0.5888,
-     "precision": 0.5514,
-     "pass_rate": 0.498,
-     "n_entered": 740
+     "n_candidates": 2609,
+     "BA": 0.5851,
+     "accuracy": 0.5853,
+     "precision": 0.5518,
+     "pass_rate": 0.4918,
+     "n_entered": 1283
     }
    },
    "early": {
-    "n_trades": 757,
-    "gross": 282.068,
-    "net5": -131.119,
-    "net5_per_trade": -0.17321,
-    "net15": -957.493,
-    "net15_per_trade": -1.26485,
-    "max_dd_net5": 861.234,
+    "n_trades": 964,
+    "gross": 19.402,
+    "net5": -481.417,
+    "net5_per_trade": -0.4994,
+    "net15": -1483.055,
+    "net15_per_trade": -1.53844,
+    "max_dd_net5": 1178.654,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5974,
-     "accuracy": 0.5973,
-     "precision": 0.5664,
-     "pass_rate": 0.4944,
-     "n_entered": 3104
+     "n_candidates": 8352,
+     "BA": 0.5957,
+     "accuracy": 0.5953,
+     "precision": 0.5551,
+     "pass_rate": 0.4972,
+     "n_entered": 4138
     }
    },
    "late": {
-    "n_trades": 707,
-    "gross": 253.685,
-    "net5": -102.269,
-    "net5_per_trade": -0.14465,
-    "net15": -814.178,
-    "net15_per_trade": -1.1516,
-    "max_dd_net5": 563.682,
+    "n_trades": 713,
+    "gross": 309.804,
+    "net5": -48.818,
+    "net5_per_trade": -0.06847,
+    "net15": -766.06,
+    "net15_per_trade": -1.07442,
+    "max_dd_net5": 557.019,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6008,
-     "accuracy": 0.6001,
-     "precision": 0.5654,
-     "pass_rate": 0.5041,
-     "n_entered": 3645
+     "n_candidates": 7361,
+     "BA": 0.6015,
+     "accuracy": 0.6008,
+     "precision": 0.5673,
+     "pass_rate": 0.504,
+     "n_entered": 3707
     }
    }
   }
@@ -2709,54 +2709,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 293,
-    "gross": -101.119,
-    "net5": -296.153,
-    "net5_per_trade": -1.01076,
-    "net15": -686.222,
-    "net15_per_trade": -2.34205,
-    "max_dd_net5": 638.349,
+    "n_trades": 496,
+    "gross": -113.956,
+    "net5": -403.903,
+    "net5_per_trade": -0.81432,
+    "net15": -983.799,
+    "net15_per_trade": -1.98347,
+    "max_dd_net5": 923.496,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.599,
-     "accuracy": 0.5976,
-     "precision": 0.5586,
-     "pass_rate": 0.5108,
-     "n_entered": 759
+     "n_candidates": 2609,
+     "BA": 0.6049,
+     "accuracy": 0.6037,
+     "precision": 0.568,
+     "pass_rate": 0.5102,
+     "n_entered": 1331
     }
    },
    "early": {
-    "n_trades": 793,
-    "gross": 731.324,
-    "net5": 319.599,
-    "net5_per_trade": 0.40303,
-    "net15": -503.851,
-    "net15_per_trade": -0.63537,
-    "max_dd_net5": 585.771,
+    "n_trades": 1006,
+    "gross": 707.625,
+    "net5": 207.726,
+    "net5_per_trade": 0.20649,
+    "net15": -792.072,
+    "net15_per_trade": -0.78735,
+    "max_dd_net5": 799.783,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6057,
-     "accuracy": 0.6047,
-     "precision": 0.5717,
-     "pass_rate": 0.5091,
-     "n_entered": 3196
+     "n_candidates": 8352,
+     "BA": 0.6023,
+     "accuracy": 0.6011,
+     "precision": 0.5597,
+     "pass_rate": 0.5071,
+     "n_entered": 4220
     }
    },
    "late": {
-    "n_trades": 706,
-    "gross": 515.397,
-    "net5": 160.481,
-    "net5_per_trade": 0.22731,
-    "net15": -549.351,
-    "net15_per_trade": -0.77812,
-    "max_dd_net5": 494.596,
+    "n_trades": 711,
+    "gross": 570.196,
+    "net5": 211.763,
+    "net5_per_trade": 0.29784,
+    "net15": -505.104,
+    "net15_per_trade": -0.71041,
+    "max_dd_net5": 451.647,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6113,
-     "accuracy": 0.6111,
-     "precision": 0.5778,
-     "pass_rate": 0.4952,
-     "n_entered": 3581
+     "n_candidates": 7361,
+     "BA": 0.6107,
+     "accuracy": 0.6106,
+     "precision": 0.5785,
+     "pass_rate": 0.4948,
+     "n_entered": 3639
     }
    }
   }
@@ -2771,54 +2771,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 287,
-    "gross": 457.472,
-    "net5": 268.031,
-    "net5_per_trade": 0.93391,
-    "net15": -110.851,
-    "net15_per_trade": -0.38624,
-    "max_dd_net5": 307.322,
+    "n_trades": 494,
+    "gross": 379.462,
+    "net5": 98.091,
+    "net5_per_trade": 0.19857,
+    "net15": -464.649,
+    "net15_per_trade": -0.94059,
+    "max_dd_net5": 448.394,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5817,
-     "accuracy": 0.5821,
-     "precision": 0.5455,
-     "pass_rate": 0.4886,
-     "n_entered": 726
+     "n_candidates": 2609,
+     "BA": 0.595,
+     "accuracy": 0.5952,
+     "precision": 0.5623,
+     "pass_rate": 0.4895,
+     "n_entered": 1277
     }
    },
    "early": {
-    "n_trades": 749,
-    "gross": 742.19,
-    "net5": 342.41,
-    "net5_per_trade": 0.45716,
-    "net15": -457.151,
-    "net15_per_trade": -0.61035,
-    "max_dd_net5": 630.387,
+    "n_trades": 956,
+    "gross": 799.344,
+    "net5": 317.339,
+    "net5_per_trade": 0.33194,
+    "net15": -646.672,
+    "net15_per_trade": -0.67643,
+    "max_dd_net5": 766.861,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6128,
-     "accuracy": 0.612,
-     "precision": 0.5793,
-     "pass_rate": 0.5059,
-     "n_entered": 3176
+     "n_candidates": 8352,
+     "BA": 0.6056,
+     "accuracy": 0.6048,
+     "precision": 0.5642,
+     "pass_rate": 0.501,
+     "n_entered": 4169
     }
    },
    "late": {
-    "n_trades": 691,
-    "gross": 62.438,
-    "net5": -294.573,
-    "net5_per_trade": -0.4263,
-    "net15": -1008.596,
-    "net15_per_trade": -1.45962,
-    "max_dd_net5": 630.404,
+    "n_trades": 699,
+    "gross": 93.027,
+    "net5": -266.904,
+    "net5_per_trade": -0.38184,
+    "net15": -986.766,
+    "net15_per_trade": -1.41168,
+    "max_dd_net5": 615.898,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6085,
-     "accuracy": 0.6081,
-     "precision": 0.5742,
-     "pass_rate": 0.4988,
-     "n_entered": 3607
+     "n_candidates": 7361,
+     "BA": 0.6091,
+     "accuracy": 0.6087,
+     "precision": 0.5759,
+     "pass_rate": 0.4986,
+     "n_entered": 3667
     }
    }
   }
@@ -2833,54 +2833,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 279,
-    "gross": 265.932,
-    "net5": 83.012,
-    "net5_per_trade": 0.29753,
-    "net15": -282.83,
-    "net15_per_trade": -1.01373,
-    "max_dd_net5": 472.438,
+    "n_trades": 483,
+    "gross": 20.249,
+    "net5": -250.132,
+    "net5_per_trade": -0.51787,
+    "net15": -790.893,
+    "net15_per_trade": -1.63746,
+    "max_dd_net5": 722.078,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5782,
-     "accuracy": 0.5767,
-     "precision": 0.538,
-     "pass_rate": 0.5141,
-     "n_entered": 764
+     "n_candidates": 2609,
+     "BA": 0.579,
+     "accuracy": 0.5788,
+     "precision": 0.5446,
+     "pass_rate": 0.4983,
+     "n_entered": 1300
     }
    },
    "early": {
-    "n_trades": 776,
-    "gross": 807.778,
-    "net5": 395.669,
-    "net5_per_trade": 0.50988,
-    "net15": -428.549,
-    "net15_per_trade": -0.55225,
-    "max_dd_net5": 390.859,
+    "n_trades": 981,
+    "gross": 665.612,
+    "net5": 166.096,
+    "net5_per_trade": 0.16931,
+    "net15": -832.937,
+    "net15_per_trade": -0.84907,
+    "max_dd_net5": 580.701,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6053,
-     "accuracy": 0.605,
-     "precision": 0.5735,
-     "pass_rate": 0.4986,
-     "n_entered": 3130
+     "n_candidates": 8352,
+     "BA": 0.6023,
+     "accuracy": 0.6014,
+     "precision": 0.5606,
+     "pass_rate": 0.5029,
+     "n_entered": 4185
     }
    },
    "late": {
-    "n_trades": 692,
-    "gross": 572.28,
-    "net5": 225.32,
-    "net5_per_trade": 0.32561,
-    "net15": -468.602,
-    "net15_per_trade": -0.67717,
-    "max_dd_net5": 580.464,
+    "n_trades": 700,
+    "gross": 638.855,
+    "net5": 287.105,
+    "net5_per_trade": 0.41015,
+    "net15": -416.393,
+    "net15_per_trade": -0.59485,
+    "max_dd_net5": 575.138,
     "skill": {
-     "n_candidates": 7237,
+     "n_candidates": 7361,
      "BA": 0.6062,
-     "accuracy": 0.6056,
-     "precision": 0.5712,
-     "pass_rate": 0.5024,
-     "n_entered": 3633
+     "accuracy": 0.6054,
+     "precision": 0.5719,
+     "pass_rate": 0.5043,
+     "n_entered": 3709
     }
    }
   }
@@ -2895,54 +2895,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 290,
-    "gross": 32.472,
-    "net5": -156.364,
-    "net5_per_trade": -0.53919,
-    "net15": -534.035,
-    "net15_per_trade": -1.8415,
-    "max_dd_net5": 548.649,
+    "n_trades": 489,
+    "gross": 238.905,
+    "net5": -35.723,
+    "net5_per_trade": -0.07305,
+    "net15": -584.979,
+    "net15_per_trade": -1.19628,
+    "max_dd_net5": 626.814,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5922,
-     "accuracy": 0.5915,
-     "precision": 0.5536,
-     "pass_rate": 0.502,
-     "n_entered": 746
+     "n_candidates": 2609,
+     "BA": 0.6126,
+     "accuracy": 0.6125,
+     "precision": 0.5791,
+     "pass_rate": 0.4944,
+     "n_entered": 1290
     }
    },
    "early": {
-    "n_trades": 751,
-    "gross": 1778.714,
-    "net5": 1376.835,
-    "net5_per_trade": 1.83334,
-    "net15": 573.078,
-    "net15_per_trade": 0.76309,
-    "max_dd_net5": 276.778,
+    "n_trades": 949,
+    "gross": 2046.159,
+    "net5": 1563.609,
+    "net5_per_trade": 1.64764,
+    "net15": 598.508,
+    "net15_per_trade": 0.63067,
+    "max_dd_net5": 333.84,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6529,
-     "accuracy": 0.6521,
-     "precision": 0.6196,
-     "pass_rate": 0.5033,
-     "n_entered": 3160
+     "n_candidates": 8352,
+     "BA": 0.6546,
+     "accuracy": 0.6536,
+     "precision": 0.613,
+     "pass_rate": 0.5002,
+     "n_entered": 4163
     }
    },
    "late": {
-    "n_trades": 684,
-    "gross": 820.369,
-    "net5": 477.708,
-    "net5_per_trade": 0.6984,
-    "net15": -207.613,
-    "net15_per_trade": -0.30353,
-    "max_dd_net5": 308.193,
+    "n_trades": 692,
+    "gross": 853.2,
+    "net5": 507.648,
+    "net5_per_trade": 0.73359,
+    "net15": -183.457,
+    "net15_per_trade": -0.26511,
+    "max_dd_net5": 305.555,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6496,
-     "accuracy": 0.6482,
-     "precision": 0.6119,
+     "n_candidates": 7361,
+     "BA": 0.6501,
+     "accuracy": 0.6488,
+     "precision": 0.6136,
      "pass_rate": 0.5099,
-     "n_entered": 3687
+     "n_entered": 3750
     }
    }
   }
@@ -2957,54 +2957,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 272,
-    "gross": 374.224,
-    "net5": 194.891,
-    "net5_per_trade": 0.71651,
-    "net15": -163.773,
-    "net15_per_trade": -0.60211,
-    "max_dd_net5": 443.356,
+    "n_trades": 470,
+    "gross": 479.084,
+    "net5": 206.329,
+    "net5_per_trade": 0.439,
+    "net15": -339.18,
+    "net15_per_trade": -0.72166,
+    "max_dd_net5": 514.2,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6275,
-     "accuracy": 0.6272,
-     "precision": 0.5905,
-     "pass_rate": 0.4946,
-     "n_entered": 735
+     "n_candidates": 2609,
+     "BA": 0.629,
+     "accuracy": 0.629,
+     "precision": 0.5963,
+     "pass_rate": 0.4918,
+     "n_entered": 1283
     }
    },
    "early": {
-    "n_trades": 738,
-    "gross": 846.276,
-    "net5": 448.484,
-    "net5_per_trade": 0.6077,
-    "net15": -347.1,
-    "net15_per_trade": -0.47032,
-    "max_dd_net5": 752.989,
+    "n_trades": 938,
+    "gross": 792.434,
+    "net5": 310.597,
+    "net5_per_trade": 0.33113,
+    "net15": -653.077,
+    "net15_per_trade": -0.69624,
+    "max_dd_net5": 948.474,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.651,
-     "accuracy": 0.6508,
-     "precision": 0.6208,
-     "pass_rate": 0.4932,
-     "n_entered": 3096
+     "n_candidates": 8352,
+     "BA": 0.6475,
+     "accuracy": 0.6471,
+     "precision": 0.6079,
+     "pass_rate": 0.4938,
+     "n_entered": 4109
     }
    },
    "late": {
-    "n_trades": 681,
-    "gross": 962.225,
-    "net5": 617.387,
-    "net5_per_trade": 0.90659,
-    "net15": -72.289,
-    "net15_per_trade": -0.10615,
-    "max_dd_net5": 364.914,
+    "n_trades": 687,
+    "gross": 1004.445,
+    "net5": 657.027,
+    "net5_per_trade": 0.95637,
+    "net15": -37.809,
+    "net15_per_trade": -0.05503,
+    "max_dd_net5": 361.732,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6517,
-     "accuracy": 0.6508,
-     "precision": 0.6163,
-     "pass_rate": 0.502,
-     "n_entered": 3630
+     "n_candidates": 7361,
+     "BA": 0.6523,
+     "accuracy": 0.6515,
+     "precision": 0.618,
+     "pass_rate": 0.5022,
+     "n_entered": 3694
     }
    }
   }
@@ -3019,54 +3019,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 281,
-    "gross": 305.496,
-    "net5": 119.136,
-    "net5_per_trade": 0.42397,
-    "net15": -253.584,
-    "net15_per_trade": -0.90243,
-    "max_dd_net5": 392.126,
+    "n_trades": 483,
+    "gross": 273.433,
+    "net5": -2.497,
+    "net5_per_trade": -0.00517,
+    "net15": -554.358,
+    "net15_per_trade": -1.14774,
+    "max_dd_net5": 654.48,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6457,
-     "accuracy": 0.6447,
-     "precision": 0.6064,
-     "pass_rate": 0.5027,
-     "n_entered": 747
+     "n_candidates": 2609,
+     "BA": 0.6536,
+     "accuracy": 0.6527,
+     "precision": 0.6178,
+     "pass_rate": 0.5025,
+     "n_entered": 1311
     }
    },
    "early": {
-    "n_trades": 777,
-    "gross": 1004.735,
-    "net5": 600.026,
-    "net5_per_trade": 0.77223,
-    "net15": -209.393,
-    "net15_per_trade": -0.26949,
-    "max_dd_net5": 505.954,
+    "n_trades": 985,
+    "gross": 1274.414,
+    "net5": 786.145,
+    "net5_per_trade": 0.79812,
+    "net15": -190.393,
+    "net15_per_trade": -0.19329,
+    "max_dd_net5": 590.956,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6526,
-     "accuracy": 0.6516,
-     "precision": 0.6187,
-     "pass_rate": 0.5051,
-     "n_entered": 3171
+     "n_candidates": 8352,
+     "BA": 0.6486,
+     "accuracy": 0.6474,
+     "precision": 0.6064,
+     "pass_rate": 0.5028,
+     "n_entered": 4184
     }
    },
    "late": {
-    "n_trades": 681,
-    "gross": 1141.842,
-    "net5": 799.669,
-    "net5_per_trade": 1.17426,
-    "net15": 115.325,
-    "net15_per_trade": 0.16935,
-    "max_dd_net5": 285.838,
+    "n_trades": 685,
+    "gross": 1176.351,
+    "net5": 831.369,
+    "net5_per_trade": 1.21368,
+    "net15": 141.404,
+    "net15_per_trade": 0.20643,
+    "max_dd_net5": 280.658,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6623,
-     "accuracy": 0.662,
-     "precision": 0.6298,
-     "pass_rate": 0.4927,
-     "n_entered": 3563
+     "n_candidates": 7361,
+     "BA": 0.6616,
+     "accuracy": 0.6613,
+     "precision": 0.6302,
+     "pass_rate": 0.493,
+     "n_entered": 3626
     }
    }
   }
@@ -3081,54 +3081,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 282,
-    "gross": 639.255,
-    "net5": 450.254,
-    "net5_per_trade": 1.59664,
-    "net15": 72.25,
-    "net15_per_trade": 0.2562,
-    "max_dd_net5": 304.463,
+    "n_trades": 483,
+    "gross": 692.148,
+    "net5": 414.732,
+    "net5_per_trade": 0.85866,
+    "net15": -140.1,
+    "net15_per_trade": -0.29006,
+    "max_dd_net5": 322.366,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.638,
-     "accuracy": 0.638,
-     "precision": 0.6022,
+     "n_candidates": 2609,
+     "BA": 0.647,
+     "accuracy": 0.647,
+     "precision": 0.6148,
      "pass_rate": 0.4906,
-     "n_entered": 729
+     "n_entered": 1280
     }
    },
    "early": {
-    "n_trades": 734,
-    "gross": 1181.242,
-    "net5": 788.874,
-    "net5_per_trade": 1.07476,
-    "net15": 4.138,
-    "net15_per_trade": 0.00564,
-    "max_dd_net5": 567.919,
+    "n_trades": 937,
+    "gross": 1312.815,
+    "net5": 840.634,
+    "net5_per_trade": 0.89716,
+    "net15": -103.727,
+    "net15_per_trade": -0.1107,
+    "max_dd_net5": 664.711,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6566,
-     "accuracy": 0.6558,
-     "precision": 0.6232,
-     "pass_rate": 0.5035,
-     "n_entered": 3161
+     "n_candidates": 8352,
+     "BA": 0.6498,
+     "accuracy": 0.6488,
+     "precision": 0.6082,
+     "pass_rate": 0.5005,
+     "n_entered": 4165
     }
    },
    "late": {
-    "n_trades": 672,
-    "gross": 654.681,
-    "net5": 316.551,
-    "net5_per_trade": 0.47106,
-    "net15": -359.707,
-    "net15_per_trade": -0.53528,
-    "max_dd_net5": 342.315,
+    "n_trades": 679,
+    "gross": 677.625,
+    "net5": 336.8,
+    "net5_per_trade": 0.49602,
+    "net15": -344.852,
+    "net15_per_trade": -0.50788,
+    "max_dd_net5": 335.229,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6588,
-     "accuracy": 0.6583,
-     "precision": 0.6251,
-     "pass_rate": 0.4962,
-     "n_entered": 3588
+     "n_candidates": 7361,
+     "BA": 0.6592,
+     "accuracy": 0.6587,
+     "precision": 0.6267,
+     "pass_rate": 0.4964,
+     "n_entered": 3651
     }
    }
   }
@@ -3143,54 +3143,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 277,
-    "gross": 557.332,
-    "net5": 375.0,
-    "net5_per_trade": 1.35379,
-    "net15": 10.335,
-    "net15_per_trade": 0.03731,
-    "max_dd_net5": 325.938,
+    "n_trades": 472,
+    "gross": 507.26,
+    "net5": 241.371,
+    "net5_per_trade": 0.51138,
+    "net15": -290.407,
+    "net15_per_trade": -0.61527,
+    "max_dd_net5": 437.515,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6207,
-     "accuracy": 0.6191,
-     "precision": 0.5795,
-     "pass_rate": 0.5121,
-     "n_entered": 761
+     "n_candidates": 2609,
+     "BA": 0.6247,
+     "accuracy": 0.6244,
+     "precision": 0.5909,
+     "pass_rate": 0.4956,
+     "n_entered": 1293
     }
    },
    "early": {
-    "n_trades": 761,
-    "gross": 1332.142,
-    "net5": 927.474,
-    "net5_per_trade": 1.21876,
-    "net15": 118.138,
-    "net15_per_trade": 0.15524,
-    "max_dd_net5": 401.371,
+    "n_trades": 960,
+    "gross": 1347.899,
+    "net5": 859.388,
+    "net5_per_trade": 0.8952,
+    "net15": -117.632,
+    "net15_per_trade": -0.12253,
+    "max_dd_net5": 500.543,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6499,
-     "accuracy": 0.6494,
-     "precision": 0.6183,
-     "pass_rate": 0.4975,
-     "n_entered": 3123
+     "n_candidates": 8352,
+     "BA": 0.646,
+     "accuracy": 0.645,
+     "precision": 0.6045,
+     "pass_rate": 0.5001,
+     "n_entered": 4162
     }
    },
    "late": {
-    "n_trades": 685,
-    "gross": 1091.557,
-    "net5": 745.216,
-    "net5_per_trade": 1.08791,
-    "net15": 52.535,
-    "net15_per_trade": 0.07669,
-    "max_dd_net5": 369.251,
+    "n_trades": 692,
+    "gross": 1177.474,
+    "net5": 826.868,
+    "net5_per_trade": 1.1949,
+    "net15": 125.655,
+    "net15_per_trade": 0.18158,
+    "max_dd_net5": 363.925,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6553,
-     "accuracy": 0.6541,
-     "precision": 0.6184,
-     "pass_rate": 0.5067,
-     "n_entered": 3664
+     "n_candidates": 7361,
+     "BA": 0.6559,
+     "accuracy": 0.6547,
+     "precision": 0.6197,
+     "pass_rate": 0.5081,
+     "n_entered": 3737
     }
    }
   }
@@ -3205,54 +3205,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 272,
-    "gross": 404.603,
-    "net5": 227.14,
-    "net5_per_trade": 0.83507,
-    "net15": -127.787,
-    "net15_per_trade": -0.4698,
-    "max_dd_net5": 296.739,
+    "n_trades": 466,
+    "gross": 740.841,
+    "net5": 480.142,
+    "net5_per_trade": 1.03035,
+    "net15": -41.255,
+    "net15_per_trade": -0.08853,
+    "max_dd_net5": 296.428,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6409,
-     "accuracy": 0.6406,
-     "precision": 0.6044,
-     "pass_rate": 0.4933,
-     "n_entered": 733
+     "n_candidates": 2609,
+     "BA": 0.6608,
+     "accuracy": 0.6608,
+     "precision": 0.6293,
+     "pass_rate": 0.4891,
+     "n_entered": 1276
     }
    },
    "early": {
-    "n_trades": 724,
-    "gross": 2130.86,
-    "net5": 1742.821,
-    "net5_per_trade": 2.40721,
-    "net15": 966.743,
-    "net15_per_trade": 1.33528,
-    "max_dd_net5": 211.562,
+    "n_trades": 915,
+    "gross": 2505.86,
+    "net5": 2038.537,
+    "net5_per_trade": 2.22791,
+    "net15": 1103.893,
+    "net15_per_trade": 1.20644,
+    "max_dd_net5": 252.814,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.7032,
-     "accuracy": 0.7023,
-     "precision": 0.6702,
-     "pass_rate": 0.5013,
-     "n_entered": 3147
+     "n_candidates": 8352,
+     "BA": 0.7053,
+     "accuracy": 0.7042,
+     "precision": 0.6644,
+     "pass_rate": 0.4977,
+     "n_entered": 4142
     }
    },
    "late": {
-    "n_trades": 674,
-    "gross": 1174.403,
-    "net5": 836.378,
-    "net5_per_trade": 1.24092,
-    "net15": 160.328,
-    "net15_per_trade": 0.23787,
-    "max_dd_net5": 271.7,
+    "n_trades": 681,
+    "gross": 1215.66,
+    "net5": 874.96,
+    "net5_per_trade": 1.28482,
+    "net15": 193.56,
+    "net15_per_trade": 0.28423,
+    "max_dd_net5": 265.834,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.6987,
-     "accuracy": 0.6974,
-     "precision": 0.6615,
-     "pass_rate": 0.5057,
-     "n_entered": 3657
+     "n_candidates": 7361,
+     "BA": 0.6991,
+     "accuracy": 0.6979,
+     "precision": 0.6631,
+     "pass_rate": 0.5056,
+     "n_entered": 3719
     }
    }
   }
@@ -3267,54 +3267,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 261,
-    "gross": 637.657,
-    "net5": 463.527,
-    "net5_per_trade": 1.77597,
-    "net15": 115.267,
-    "net15_per_trade": 0.44163,
-    "max_dd_net5": 295.377,
+    "n_trades": 449,
+    "gross": 811.667,
+    "net5": 549.196,
+    "net5_per_trade": 1.22315,
+    "net15": 24.252,
+    "net15_per_trade": 0.05401,
+    "max_dd_net5": 407.223,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6894,
-     "accuracy": 0.6898,
-     "precision": 0.6583,
-     "pass_rate": 0.4805,
-     "n_entered": 714
+     "n_candidates": 2609,
+     "BA": 0.6853,
+     "accuracy": 0.6857,
+     "precision": 0.6574,
+     "pass_rate": 0.481,
+     "n_entered": 1255
     }
    },
    "early": {
-    "n_trades": 710,
-    "gross": 1353.427,
-    "net5": 970.831,
-    "net5_per_trade": 1.36737,
-    "net15": 205.638,
-    "net15_per_trade": 0.28963,
-    "max_dd_net5": 620.157,
+    "n_trades": 897,
+    "gross": 1489.509,
+    "net5": 1026.726,
+    "net5_per_trade": 1.14462,
+    "net15": 101.16,
+    "net15_per_trade": 0.11278,
+    "max_dd_net5": 688.335,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.7016,
-     "accuracy": 0.7015,
-     "precision": 0.6736,
-     "pass_rate": 0.489,
-     "n_entered": 3070
+     "n_candidates": 8352,
+     "BA": 0.6973,
+     "accuracy": 0.6969,
+     "precision": 0.6603,
+     "pass_rate": 0.4881,
+     "n_entered": 4062
     }
    },
    "late": {
-    "n_trades": 659,
-    "gross": 1496.839,
-    "net5": 1164.534,
-    "net5_per_trade": 1.76712,
-    "net15": 499.924,
-    "net15_per_trade": 0.75861,
+    "n_trades": 664,
+    "gross": 1536.829,
+    "net5": 1202.065,
+    "net5_per_trade": 1.81034,
+    "net15": 532.537,
+    "net15_per_trade": 0.80201,
     "max_dd_net5": 190.23,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.7033,
-     "accuracy": 0.7025,
-     "precision": 0.6694,
-     "pass_rate": 0.4973,
-     "n_entered": 3596
+     "n_candidates": 7361,
+     "BA": 0.7039,
+     "accuracy": 0.7032,
+     "precision": 0.6709,
+     "pass_rate": 0.4979,
+     "n_entered": 3662
     }
    }
   }
@@ -3329,54 +3329,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 267,
-    "gross": 675.835,
-    "net5": 502.317,
-    "net5_per_trade": 1.88134,
-    "net15": 155.282,
-    "net15_per_trade": 0.58158,
-    "max_dd_net5": 156.845,
+    "n_trades": 463,
+    "gross": 750.376,
+    "net5": 490.812,
+    "net5_per_trade": 1.06007,
+    "net15": -28.317,
+    "net15_per_trade": -0.06116,
+    "max_dd_net5": 340.709,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6931,
-     "accuracy": 0.6925,
-     "precision": 0.6567,
-     "pass_rate": 0.4939,
-     "n_entered": 734
+     "n_candidates": 2609,
+     "BA": 0.6992,
+     "accuracy": 0.6984,
+     "precision": 0.6644,
+     "pass_rate": 0.499,
+     "n_entered": 1302
     }
    },
    "early": {
-    "n_trades": 753,
-    "gross": 1699.767,
-    "net5": 1305.801,
-    "net5_per_trade": 1.73413,
-    "net15": 517.87,
-    "net15_per_trade": 0.68774,
-    "max_dd_net5": 451.064,
+    "n_trades": 955,
+    "gross": 2062.88,
+    "net5": 1587.275,
+    "net5_per_trade": 1.66207,
+    "net15": 636.067,
+    "net15_per_trade": 0.66604,
+    "max_dd_net5": 511.827,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.7031,
-     "accuracy": 0.7023,
-     "precision": 0.6707,
-     "pass_rate": 0.4997,
-     "n_entered": 3137
+     "n_candidates": 8352,
+     "BA": 0.6988,
+     "accuracy": 0.6978,
+     "precision": 0.6583,
+     "pass_rate": 0.4969,
+     "n_entered": 4135
     }
    },
    "late": {
-    "n_trades": 671,
-    "gross": 1496.015,
-    "net5": 1159.437,
-    "net5_per_trade": 1.72792,
-    "net15": 486.28,
-    "net15_per_trade": 0.72471,
-    "max_dd_net5": 226.594,
+    "n_trades": 676,
+    "gross": 1531.209,
+    "net5": 1191.699,
+    "net5_per_trade": 1.76287,
+    "net15": 512.68,
+    "net15_per_trade": 0.7584,
+    "max_dd_net5": 220.851,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.7094,
-     "accuracy": 0.7089,
-     "precision": 0.677,
-     "pass_rate": 0.4937,
-     "n_entered": 3570
+     "n_candidates": 7361,
+     "BA": 0.7088,
+     "accuracy": 0.7082,
+     "precision": 0.6771,
+     "pass_rate": 0.4948,
+     "n_entered": 3639
     }
    }
   }
@@ -3391,54 +3391,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 268,
-    "gross": 961.431,
-    "net5": 781.753,
-    "net5_per_trade": 2.91699,
-    "net15": 422.396,
-    "net15_per_trade": 1.5761,
-    "max_dd_net5": 163.646,
+    "n_trades": 459,
+    "gross": 1194.514,
+    "net5": 930.821,
+    "net5_per_trade": 2.02793,
+    "net15": 403.436,
+    "net15_per_trade": 0.87895,
+    "max_dd_net5": 211.083,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6932,
-     "accuracy": 0.6938,
-     "precision": 0.6634,
-     "pass_rate": 0.4778,
-     "n_entered": 710
+     "n_candidates": 2609,
+     "BA": 0.6989,
+     "accuracy": 0.6995,
+     "precision": 0.6731,
+     "pass_rate": 0.4772,
+     "n_entered": 1245
     }
    },
    "early": {
-    "n_trades": 718,
-    "gross": 1472.674,
-    "net5": 1086.223,
-    "net5_per_trade": 1.51285,
-    "net15": 313.321,
-    "net15_per_trade": 0.43638,
-    "max_dd_net5": 497.231,
+    "n_trades": 908,
+    "gross": 1718.037,
+    "net5": 1256.099,
+    "net5_per_trade": 1.38337,
+    "net15": 332.223,
+    "net15_per_trade": 0.36588,
+    "max_dd_net5": 582.633,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6997,
-     "accuracy": 0.6989,
-     "precision": 0.6676,
-     "pass_rate": 0.4989,
-     "n_entered": 3132
+     "n_candidates": 8352,
+     "BA": 0.6954,
+     "accuracy": 0.6945,
+     "precision": 0.6557,
+     "pass_rate": 0.4946,
+     "n_entered": 4116
     }
    },
    "late": {
-    "n_trades": 652,
-    "gross": 1074.307,
-    "net5": 742.942,
-    "net5_per_trade": 1.13948,
-    "net15": 80.211,
-    "net15_per_trade": 0.12302,
-    "max_dd_net5": 246.615,
+    "n_trades": 659,
+    "gross": 1098.271,
+    "net5": 764.298,
+    "net5_per_trade": 1.15978,
+    "net15": 96.351,
+    "net15_per_trade": 0.14621,
+    "max_dd_net5": 248.71,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.7065,
-     "accuracy": 0.7058,
-     "precision": 0.6735,
-     "pass_rate": 0.4951,
-     "n_entered": 3580
+     "n_candidates": 7361,
+     "BA": 0.7068,
+     "accuracy": 0.7062,
+     "precision": 0.6749,
+     "pass_rate": 0.4952,
+     "n_entered": 3642
     }
    }
   }
@@ -3453,54 +3453,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 273,
-    "gross": 756.043,
-    "net5": 575.445,
-    "net5_per_trade": 2.10786,
-    "net15": 214.25,
-    "net15_per_trade": 0.7848,
-    "max_dd_net5": 215.837,
+    "n_trades": 453,
+    "gross": 919.514,
+    "net5": 659.759,
+    "net5_per_trade": 1.45642,
+    "net15": 140.249,
+    "net15_per_trade": 0.3096,
+    "max_dd_net5": 291.342,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.6692,
-     "accuracy": 0.6676,
-     "precision": 0.6275,
-     "pass_rate": 0.5094,
-     "n_entered": 757
+     "n_candidates": 2609,
+     "BA": 0.6763,
+     "accuracy": 0.6761,
+     "precision": 0.6448,
+     "pass_rate": 0.4898,
+     "n_entered": 1278
     }
    },
    "early": {
-    "n_trades": 751,
-    "gross": 1747.964,
-    "net5": 1352.58,
-    "net5_per_trade": 1.80104,
-    "net15": 561.811,
-    "net15_per_trade": 0.74808,
-    "max_dd_net5": 441.734,
+    "n_trades": 945,
+    "gross": 1920.393,
+    "net5": 1444.507,
+    "net5_per_trade": 1.52858,
+    "net15": 492.736,
+    "net15_per_trade": 0.52141,
+    "max_dd_net5": 512.71,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.6965,
-     "accuracy": 0.6962,
-     "precision": 0.6672,
-     "pass_rate": 0.492,
-     "n_entered": 3089
+     "n_candidates": 8352,
+     "BA": 0.6916,
+     "accuracy": 0.6907,
+     "precision": 0.6517,
+     "pass_rate": 0.4951,
+     "n_entered": 4120
     }
    },
    "late": {
-    "n_trades": 672,
-    "gross": 1522.065,
-    "net5": 1183.531,
-    "net5_per_trade": 1.76121,
-    "net15": 506.464,
-    "net15_per_trade": 0.75367,
+    "n_trades": 679,
+    "gross": 1588.453,
+    "net5": 1246.009,
+    "net5_per_trade": 1.83507,
+    "net15": 561.122,
+    "net15_per_trade": 0.82639,
     "max_dd_net5": 306.906,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.7099,
-     "accuracy": 0.7085,
-     "precision": 0.672,
-     "pass_rate": 0.5068,
-     "n_entered": 3665
+     "n_candidates": 7361,
+     "BA": 0.7103,
+     "accuracy": 0.7089,
+     "precision": 0.6732,
+     "pass_rate": 0.508,
+     "n_entered": 3736
     }
    }
   }
@@ -3515,54 +3515,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 245,
-    "gross": 1123.456,
-    "net5": 965.597,
-    "net5_per_trade": 3.94121,
-    "net15": 649.88,
-    "net15_per_trade": 2.65257,
-    "max_dd_net5": 95.35,
+    "n_trades": 423,
+    "gross": 1615.285,
+    "net5": 1381.42,
+    "net5_per_trade": 3.26577,
+    "net15": 913.689,
+    "net15_per_trade": 2.16002,
+    "max_dd_net5": 136.067,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.7788,
-     "accuracy": 0.7786,
-     "precision": 0.75,
-     "pass_rate": 0.4818,
-     "n_entered": 716
+     "n_candidates": 2609,
+     "BA": 0.7862,
+     "accuracy": 0.7865,
+     "precision": 0.7649,
+     "pass_rate": 0.476,
+     "n_entered": 1242
     }
    },
    "early": {
-    "n_trades": 671,
-    "gross": 3177.626,
-    "net5": 2823.919,
-    "net5_per_trade": 4.20852,
-    "net15": 2116.507,
-    "net15_per_trade": 3.15426,
-    "max_dd_net5": 134.229,
+    "n_trades": 842,
+    "gross": 3903.826,
+    "net5": 3479.457,
+    "net5_per_trade": 4.13237,
+    "net15": 2630.72,
+    "net15_per_trade": 3.12437,
+    "max_dd_net5": 181.644,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.8008,
-     "accuracy": 0.8003,
-     "precision": 0.7744,
-     "pass_rate": 0.4893,
-     "n_entered": 3072
+     "n_candidates": 8352,
+     "BA": 0.8036,
+     "accuracy": 0.8029,
+     "precision": 0.771,
+     "pass_rate": 0.4843,
+     "n_entered": 4030
     }
    },
    "late": {
-    "n_trades": 621,
-    "gross": 2136.827,
-    "net5": 1826.269,
-    "net5_per_trade": 2.94085,
-    "net15": 1205.152,
-    "net15_per_trade": 1.94066,
+    "n_trades": 627,
+    "gross": 2177.137,
+    "net5": 1864.231,
+    "net5_per_trade": 2.97325,
+    "net15": 1238.417,
+    "net15_per_trade": 1.97515,
     "max_dd_net5": 105.048,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.7953,
-     "accuracy": 0.7944,
-     "precision": 0.7636,
-     "pass_rate": 0.4937,
-     "n_entered": 3570
+     "n_candidates": 7361,
+     "BA": 0.7957,
+     "accuracy": 0.7948,
+     "precision": 0.7649,
+     "pass_rate": 0.4944,
+     "n_entered": 3636
     }
    }
   }
@@ -3577,54 +3577,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 238,
-    "gross": 1240.206,
-    "net5": 1083.376,
-    "net5_per_trade": 4.552,
-    "net15": 769.715,
-    "net15_per_trade": 3.2341,
-    "max_dd_net5": 125.204,
+    "n_trades": 409,
+    "gross": 1745.556,
+    "net5": 1510.689,
+    "net5_per_trade": 3.69362,
+    "net15": 1040.953,
+    "net15_per_trade": 2.54512,
+    "max_dd_net5": 105.359,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.8023,
-     "accuracy": 0.8022,
-     "precision": 0.7756,
-     "pass_rate": 0.4798,
-     "n_entered": 713
+     "n_candidates": 2609,
+     "BA": 0.7926,
+     "accuracy": 0.793,
+     "precision": 0.7728,
+     "pass_rate": 0.4741,
+     "n_entered": 1237
     }
    },
    "early": {
-    "n_trades": 649,
-    "gross": 2887.468,
-    "net5": 2545.216,
-    "net5_per_trade": 3.92175,
-    "net15": 1860.712,
-    "net15_per_trade": 2.86705,
-    "max_dd_net5": 326.899,
+    "n_trades": 820,
+    "gross": 3214.729,
+    "net5": 2798.014,
+    "net5_per_trade": 3.41221,
+    "net15": 1964.585,
+    "net15_per_trade": 2.39584,
+    "max_dd_net5": 367.198,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.8056,
-     "accuracy": 0.8057,
-     "precision": 0.7855,
-     "pass_rate": 0.4798,
-     "n_entered": 3012
+     "n_candidates": 8352,
+     "BA": 0.7997,
+     "accuracy": 0.7996,
+     "precision": 0.7714,
+     "pass_rate": 0.4773,
+     "n_entered": 3972
     }
    },
    "late": {
-    "n_trades": 613,
-    "gross": 2400.577,
-    "net5": 2091.245,
-    "net5_per_trade": 3.41149,
-    "net15": 1472.581,
-    "net15_per_trade": 2.40225,
+    "n_trades": 618,
+    "gross": 2463.541,
+    "net5": 2151.999,
+    "net5_per_trade": 3.4822,
+    "net15": 1528.915,
+    "net15_per_trade": 2.47397,
     "max_dd_net5": 113.102,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.8045,
-     "accuracy": 0.8038,
-     "precision": 0.7748,
-     "pass_rate": 0.4907,
-     "n_entered": 3548
+     "n_candidates": 7361,
+     "BA": 0.8049,
+     "accuracy": 0.8042,
+     "precision": 0.7762,
+     "pass_rate": 0.491,
+     "n_entered": 3611
     }
    }
   }
@@ -3639,54 +3639,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 243,
-    "gross": 1171.583,
-    "net5": 1015.106,
-    "net5_per_trade": 4.17739,
-    "net15": 702.151,
-    "net15_per_trade": 2.88951,
-    "max_dd_net5": 138.056,
+    "n_trades": 415,
+    "gross": 1725.332,
+    "net5": 1498.303,
+    "net5_per_trade": 3.61037,
+    "net15": 1044.243,
+    "net15_per_trade": 2.51625,
+    "max_dd_net5": 142.352,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.7833,
-     "accuracy": 0.7833,
-     "precision": 0.7567,
-     "pass_rate": 0.4785,
-     "n_entered": 711
+     "n_candidates": 2609,
+     "BA": 0.7879,
+     "accuracy": 0.7877,
+     "precision": 0.7621,
+     "pass_rate": 0.4833,
+     "n_entered": 1261
     }
    },
    "early": {
-    "n_trades": 693,
-    "gross": 2682.215,
-    "net5": 2316.499,
-    "net5_per_trade": 3.34271,
-    "net15": 1585.066,
-    "net15_per_trade": 2.28725,
-    "max_dd_net5": 292.513,
+    "n_trades": 876,
+    "gross": 3280.964,
+    "net5": 2837.746,
+    "net5_per_trade": 3.23944,
+    "net15": 1951.309,
+    "net15_per_trade": 2.22752,
+    "max_dd_net5": 292.138,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.8013,
-     "accuracy": 0.8009,
-     "precision": 0.7763,
-     "pass_rate": 0.4871,
-     "n_entered": 3058
+     "n_candidates": 8352,
+     "BA": 0.7983,
+     "accuracy": 0.7976,
+     "precision": 0.7654,
+     "pass_rate": 0.4845,
+     "n_entered": 4032
     }
    },
    "late": {
-    "n_trades": 618,
-    "gross": 2483.518,
-    "net5": 2174.141,
-    "net5_per_trade": 3.51803,
-    "net15": 1555.388,
-    "net15_per_trade": 2.51681,
+    "n_trades": 624,
+    "gross": 2520.168,
+    "net5": 2207.578,
+    "net5_per_trade": 3.53779,
+    "net15": 1582.399,
+    "net15_per_trade": 2.5359,
     "max_dd_net5": 131.032,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.8072,
-     "accuracy": 0.8065,
-     "precision": 0.7789,
-     "pass_rate": 0.4885,
-     "n_entered": 3532
+     "n_candidates": 7361,
+     "BA": 0.8066,
+     "accuracy": 0.806,
+     "precision": 0.7792,
+     "pass_rate": 0.4889,
+     "n_entered": 3596
     }
    }
   }
@@ -3701,54 +3701,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 249,
-    "gross": 1480.179,
-    "net5": 1315.624,
-    "net5_per_trade": 5.28363,
-    "net15": 986.513,
-    "net15_per_trade": 3.9619,
-    "max_dd_net5": 121.475,
+    "n_trades": 420,
+    "gross": 2133.19,
+    "net5": 1895.141,
+    "net5_per_trade": 4.51224,
+    "net15": 1419.043,
+    "net15_per_trade": 3.37867,
+    "max_dd_net5": 122.144,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.7797,
-     "accuracy": 0.7799,
-     "precision": 0.755,
-     "pass_rate": 0.4751,
-     "n_entered": 706
+     "n_candidates": 2609,
+     "BA": 0.7895,
+     "accuracy": 0.7903,
+     "precision": 0.7733,
+     "pass_rate": 0.4684,
+     "n_entered": 1222
     }
    },
    "early": {
-    "n_trades": 659,
-    "gross": 3036.786,
-    "net5": 2684.405,
-    "net5_per_trade": 4.07345,
-    "net15": 1979.644,
-    "net15_per_trade": 3.00401,
-    "max_dd_net5": 281.545,
+    "n_trades": 837,
+    "gross": 3586.014,
+    "net5": 3160.534,
+    "net5_per_trade": 3.77603,
+    "net15": 2309.575,
+    "net15_per_trade": 2.75935,
+    "max_dd_net5": 281.562,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.7975,
-     "accuracy": 0.7971,
-     "precision": 0.7717,
-     "pass_rate": 0.4884,
-     "n_entered": 3066
+     "n_candidates": 8352,
+     "BA": 0.7943,
+     "accuracy": 0.7936,
+     "precision": 0.7608,
+     "pass_rate": 0.4852,
+     "n_entered": 4038
     }
    },
    "late": {
-    "n_trades": 604,
-    "gross": 2277.661,
-    "net5": 1971.202,
-    "net5_per_trade": 3.26358,
-    "net15": 1358.284,
-    "net15_per_trade": 2.24882,
-    "max_dd_net5": 116.035,
+    "n_trades": 610,
+    "gross": 2307.566,
+    "net5": 1998.896,
+    "net5_per_trade": 3.27688,
+    "net15": 1381.556,
+    "net15_per_trade": 2.26485,
+    "max_dd_net5": 120.147,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.8051,
-     "accuracy": 0.8046,
-     "precision": 0.7778,
-     "pass_rate": 0.4868,
-     "n_entered": 3520
+     "n_candidates": 7361,
+     "BA": 0.8058,
+     "accuracy": 0.8053,
+     "precision": 0.7794,
+     "pass_rate": 0.4874,
+     "n_entered": 3585
     }
    }
   }
@@ -3763,54 +3763,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 253,
-    "gross": 1263.568,
-    "net5": 1101.255,
-    "net5_per_trade": 4.35279,
-    "net15": 776.63,
-    "net15_per_trade": 3.06969,
-    "max_dd_net5": 111.642,
+    "n_trades": 425,
+    "gross": 1756.615,
+    "net5": 1520.595,
+    "net5_per_trade": 3.57787,
+    "net15": 1048.555,
+    "net15_per_trade": 2.46719,
+    "max_dd_net5": 106.486,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.7712,
-     "accuracy": 0.7699,
-     "precision": 0.7334,
-     "pass_rate": 0.4973,
-     "n_entered": 739
+     "n_candidates": 2609,
+     "BA": 0.7733,
+     "accuracy": 0.7731,
+     "precision": 0.7466,
+     "pass_rate": 0.4841,
+     "n_entered": 1263
     }
    },
    "early": {
-    "n_trades": 669,
-    "gross": 2895.757,
-    "net5": 2533.068,
-    "net5_per_trade": 3.78635,
-    "net15": 1807.69,
-    "net15_per_trade": 2.70208,
-    "max_dd_net5": 228.193,
+    "n_trades": 856,
+    "gross": 3248.401,
+    "net5": 2808.65,
+    "net5_per_trade": 3.28113,
+    "net15": 1929.149,
+    "net15_per_trade": 2.25368,
+    "max_dd_net5": 301.83,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.8007,
-     "accuracy": 0.8006,
-     "precision": 0.778,
-     "pass_rate": 0.4836,
-     "n_entered": 3036
+     "n_candidates": 8352,
+     "BA": 0.7929,
+     "accuracy": 0.7922,
+     "precision": 0.7597,
+     "pass_rate": 0.4846,
+     "n_entered": 4033
     }
    },
    "late": {
-    "n_trades": 622,
-    "gross": 2359.434,
-    "net5": 2050.251,
-    "net5_per_trade": 3.29622,
-    "net15": 1431.884,
-    "net15_per_trade": 2.30207,
+    "n_trades": 628,
+    "gross": 2431.278,
+    "net5": 2118.725,
+    "net5_per_trade": 3.37377,
+    "net15": 1493.618,
+    "net15_per_trade": 2.37837,
     "max_dd_net5": 177.886,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.81,
-     "accuracy": 0.809,
-     "precision": 0.7791,
-     "pass_rate": 0.4926,
-     "n_entered": 3562
+     "n_candidates": 7361,
+     "BA": 0.8103,
+     "accuracy": 0.8094,
+     "precision": 0.7804,
+     "pass_rate": 0.4929,
+     "n_entered": 3625
     }
    }
   }
@@ -3825,54 +3825,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 220,
-    "gross": 1646.515,
-    "net5": 1504.426,
-    "net5_per_trade": 6.8383,
-    "net15": 1220.247,
-    "net15_per_trade": 5.54658,
-    "max_dd_net5": 62.766,
+    "n_trades": 379,
+    "gross": 2428.519,
+    "net5": 2220.737,
+    "net5_per_trade": 5.85946,
+    "net15": 1805.171,
+    "net15_per_trade": 4.76299,
+    "max_dd_net5": 72.249,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.8802,
-     "accuracy": 0.8795,
-     "precision": 0.8557,
-     "pass_rate": 0.4805,
-     "n_entered": 714
+     "n_candidates": 2609,
+     "BA": 0.8866,
+     "accuracy": 0.8865,
+     "precision": 0.8709,
+     "pass_rate": 0.4749,
+     "n_entered": 1239
     }
    },
    "early": {
-    "n_trades": 605,
-    "gross": 4131.872,
-    "net5": 3814.476,
-    "net5_per_trade": 6.30492,
-    "net15": 3179.684,
-    "net15_per_trade": 5.25568,
-    "max_dd_net5": 101.487,
+    "n_trades": 757,
+    "gross": 4953.187,
+    "net5": 4572.015,
+    "net5_per_trade": 6.03965,
+    "net15": 3809.67,
+    "net15_per_trade": 5.03259,
+    "max_dd_net5": 127.369,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.9019,
-     "accuracy": 0.9016,
-     "precision": 0.886,
-     "pass_rate": 0.4791,
-     "n_entered": 3008
+     "n_candidates": 8352,
+     "BA": 0.9015,
+     "accuracy": 0.9011,
+     "precision": 0.8821,
+     "pass_rate": 0.4719,
+     "n_entered": 3927
     }
    },
    "late": {
-    "n_trades": 573,
-    "gross": 2939.925,
-    "net5": 2660.642,
-    "net5_per_trade": 4.64335,
-    "net15": 2102.074,
-    "net15_per_trade": 3.66854,
+    "n_trades": 580,
+    "gross": 2995.714,
+    "net5": 2713.41,
+    "net5_per_trade": 4.67829,
+    "net15": 2148.802,
+    "net15_per_trade": 3.70483,
     "max_dd_net5": 100.526,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.8929,
-     "accuracy": 0.8923,
-     "precision": 0.8715,
-     "pass_rate": 0.4821,
-     "n_entered": 3486
+     "n_candidates": 7361,
+     "BA": 0.8936,
+     "accuracy": 0.893,
+     "precision": 0.873,
+     "pass_rate": 0.4827,
+     "n_entered": 3550
     }
    }
   }
@@ -3887,54 +3887,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 225,
-    "gross": 1685.468,
-    "net5": 1539.099,
-    "net5_per_trade": 6.84044,
-    "net15": 1246.362,
-    "net15_per_trade": 5.53939,
+    "n_trades": 387,
+    "gross": 2366.178,
+    "net5": 2154.14,
+    "net5_per_trade": 5.56625,
+    "net15": 1730.065,
+    "net15_per_trade": 4.47045,
     "max_dd_net5": 86.602,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.894,
-     "accuracy": 0.8937,
-     "precision": 0.8752,
-     "pass_rate": 0.4744,
-     "n_entered": 705
+     "n_candidates": 2609,
+     "BA": 0.8961,
+     "accuracy": 0.8961,
+     "precision": 0.8825,
+     "pass_rate": 0.473,
+     "n_entered": 1234
     }
    },
    "early": {
-    "n_trades": 596,
-    "gross": 4066.231,
-    "net5": 3751.644,
-    "net5_per_trade": 6.2947,
-    "net15": 3122.469,
-    "net15_per_trade": 5.23904,
-    "max_dd_net5": 191.494,
+    "n_trades": 747,
+    "gross": 4878.425,
+    "net5": 4501.788,
+    "net5_per_trade": 6.02649,
+    "net15": 3748.513,
+    "net15_per_trade": 5.01809,
+    "max_dd_net5": 172.186,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.9019,
-     "accuracy": 0.9017,
-     "precision": 0.8881,
-     "pass_rate": 0.4767,
-     "n_entered": 2993
+     "n_candidates": 8352,
+     "BA": 0.8991,
+     "accuracy": 0.8988,
+     "precision": 0.8806,
+     "pass_rate": 0.4708,
+     "n_entered": 3918
     }
    },
    "late": {
-    "n_trades": 575,
-    "gross": 3108.317,
-    "net5": 2827.985,
-    "net5_per_trade": 4.91824,
-    "net15": 2267.322,
-    "net15_per_trade": 3.94317,
+    "n_trades": 581,
+    "gross": 3168.776,
+    "net5": 2885.587,
+    "net5_per_trade": 4.96659,
+    "net15": 2319.211,
+    "net15_per_trade": 3.99176,
     "max_dd_net5": 112.006,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.9061,
-     "accuracy": 0.9057,
-     "precision": 0.888,
-     "pass_rate": 0.4789,
-     "n_entered": 3463
+     "n_candidates": 7361,
+     "BA": 0.9063,
+     "accuracy": 0.9059,
+     "precision": 0.8886,
+     "pass_rate": 0.4798,
+     "n_entered": 3529
     }
    }
   }
@@ -3949,54 +3949,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 214,
-    "gross": 1635.632,
-    "net5": 1498.448,
-    "net5_per_trade": 7.0021,
-    "net15": 1224.08,
-    "net15_per_trade": 5.72,
-    "max_dd_net5": 61.04,
+    "n_trades": 374,
+    "gross": 2449.204,
+    "net5": 2245.314,
+    "net5_per_trade": 6.00351,
+    "net15": 1837.533,
+    "net15_per_trade": 4.91319,
+    "max_dd_net5": 87.972,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.891,
-     "accuracy": 0.8917,
-     "precision": 0.8834,
-     "pass_rate": 0.4616,
-     "n_entered": 686
+     "n_candidates": 2609,
+     "BA": 0.8909,
+     "accuracy": 0.8911,
+     "precision": 0.8794,
+     "pass_rate": 0.4703,
+     "n_entered": 1227
     }
    },
    "early": {
-    "n_trades": 605,
-    "gross": 3866.68,
-    "net5": 3548.299,
-    "net5_per_trade": 5.86496,
-    "net15": 2911.538,
-    "net15_per_trade": 4.81246,
-    "max_dd_net5": 220.501,
+    "n_trades": 770,
+    "gross": 4686.899,
+    "net5": 4300.739,
+    "net5_per_trade": 5.58538,
+    "net15": 3528.419,
+    "net15_per_trade": 4.58236,
+    "max_dd_net5": 216.586,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.9007,
-     "accuracy": 0.9004,
-     "precision": 0.8852,
-     "pass_rate": 0.4787,
-     "n_entered": 3005
+     "n_candidates": 8352,
+     "BA": 0.8987,
+     "accuracy": 0.8982,
+     "precision": 0.8781,
+     "pass_rate": 0.4731,
+     "n_entered": 3937
     }
    },
    "late": {
-    "n_trades": 560,
-    "gross": 3300.772,
-    "net5": 3021.928,
-    "net5_per_trade": 5.3963,
-    "net15": 2464.241,
-    "net15_per_trade": 4.40043,
+    "n_trades": 565,
+    "gross": 3347.117,
+    "net5": 3065.349,
+    "net5_per_trade": 5.4254,
+    "net15": 2501.812,
+    "net15_per_trade": 4.42799,
     "max_dd_net5": 87.398,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.9089,
-     "accuracy": 0.9087,
-     "precision": 0.8946,
-     "pass_rate": 0.4748,
-     "n_entered": 3433
+     "n_candidates": 7361,
+     "BA": 0.9078,
+     "accuracy": 0.9077,
+     "precision": 0.8939,
+     "pass_rate": 0.4756,
+     "n_entered": 3498
     }
    }
   }
@@ -4011,54 +4011,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 224,
-    "gross": 1750.208,
-    "net5": 1605.144,
-    "net5_per_trade": 7.16582,
-    "net15": 1315.016,
-    "net15_per_trade": 5.87061,
-    "max_dd_net5": 58.4,
+    "n_trades": 384,
+    "gross": 2567.164,
+    "net5": 2356.362,
+    "net5_per_trade": 6.13636,
+    "net15": 1934.757,
+    "net15_per_trade": 5.03843,
+    "max_dd_net5": 79.548,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.8825,
-     "accuracy": 0.8822,
-     "precision": 0.8626,
-     "pass_rate": 0.4751,
-     "n_entered": 706
+     "n_candidates": 2609,
+     "BA": 0.8916,
+     "accuracy": 0.8915,
+     "precision": 0.877,
+     "pass_rate": 0.4737,
+     "n_entered": 1236
     }
    },
    "early": {
-    "n_trades": 594,
-    "gross": 4216.419,
-    "net5": 3899.129,
-    "net5_per_trade": 6.56419,
-    "net15": 3264.548,
-    "net15_per_trade": 5.49587,
-    "max_dd_net5": 154.595,
+    "n_trades": 747,
+    "gross": 4932.262,
+    "net5": 4548.95,
+    "net5_per_trade": 6.08963,
+    "net15": 3782.327,
+    "net15_per_trade": 5.06336,
+    "max_dd_net5": 140.108,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.9008,
-     "accuracy": 0.9006,
-     "precision": 0.8857,
-     "pass_rate": 0.4782,
-     "n_entered": 3002
+     "n_candidates": 8352,
+     "BA": 0.8994,
+     "accuracy": 0.8993,
+     "precision": 0.8824,
+     "pass_rate": 0.4691,
+     "n_entered": 3904
     }
    },
    "late": {
-    "n_trades": 554,
-    "gross": 3213.852,
-    "net5": 2940.961,
-    "net5_per_trade": 5.30859,
-    "net15": 2395.18,
-    "net15_per_trade": 4.32343,
+    "n_trades": 560,
+    "gross": 3243.756,
+    "net5": 2968.655,
+    "net5_per_trade": 5.30117,
+    "net15": 2418.452,
+    "net15_per_trade": 4.31866,
     "max_dd_net5": 75.976,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.9014,
-     "accuracy": 0.9014,
-     "precision": 0.8881,
-     "pass_rate": 0.4732,
-     "n_entered": 3422
+     "n_candidates": 7361,
+     "BA": 0.9021,
+     "accuracy": 0.9021,
+     "precision": 0.89,
+     "pass_rate": 0.4733,
+     "n_entered": 3481
     }
    }
   }
@@ -4073,54 +4073,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 220,
-    "gross": 1652.491,
-    "net5": 1511.894,
-    "net5_per_trade": 6.87225,
-    "net15": 1230.701,
-    "net15_per_trade": 5.59409,
-    "max_dd_net5": 86.714,
+    "n_trades": 379,
+    "gross": 2362.529,
+    "net5": 2154.566,
+    "net5_per_trade": 5.68487,
+    "net15": 1738.639,
+    "net15_per_trade": 4.58744,
+    "max_dd_net5": 71.234,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.8879,
-     "accuracy": 0.8876,
-     "precision": 0.8683,
-     "pass_rate": 0.4751,
-     "n_entered": 706
+     "n_candidates": 2609,
+     "BA": 0.8881,
+     "accuracy": 0.8881,
+     "precision": 0.8737,
+     "pass_rate": 0.4734,
+     "n_entered": 1235
     }
    },
    "early": {
-    "n_trades": 591,
-    "gross": 4115.189,
-    "net5": 3799.509,
-    "net5_per_trade": 6.42895,
-    "net15": 3168.15,
-    "net15_per_trade": 5.36066,
-    "max_dd_net5": 82.673,
+    "n_trades": 754,
+    "gross": 4910.812,
+    "net5": 4528.368,
+    "net5_per_trade": 6.00579,
+    "net15": 3763.479,
+    "net15_per_trade": 4.99135,
+    "max_dd_net5": 72.723,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.901,
-     "accuracy": 0.9011,
-     "precision": 0.89,
-     "pass_rate": 0.4736,
-     "n_entered": 2973
+     "n_candidates": 8352,
+     "BA": 0.8971,
+     "accuracy": 0.8969,
+     "precision": 0.8793,
+     "pass_rate": 0.4698,
+     "n_entered": 3910
     }
    },
    "late": {
-    "n_trades": 560,
-    "gross": 3134.679,
-    "net5": 2863.809,
-    "net5_per_trade": 5.11394,
-    "net15": 2322.068,
-    "net15_per_trade": 4.14655,
+    "n_trades": 566,
+    "gross": 3210.529,
+    "net5": 2936.146,
+    "net5_per_trade": 5.18754,
+    "net15": 2387.38,
+    "net15_per_trade": 4.21799,
     "max_dd_net5": 83.914,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.9057,
-     "accuracy": 0.9055,
-     "precision": 0.8918,
-     "pass_rate": 0.4741,
-     "n_entered": 3428
+     "n_candidates": 7361,
+     "BA": 0.906,
+     "accuracy": 0.9059,
+     "precision": 0.8924,
+     "pass_rate": 0.4752,
+     "n_entered": 3495
     }
    }
   }
@@ -4134,54 +4134,54 @@
   "missing_windows": [],
   "eras": {
    "E0": {
-    "n_trades": 278,
-    "gross": -414.892,
-    "net5": -602.552,
-    "net5_per_trade": -2.16745,
-    "net15": -977.873,
-    "net15_per_trade": -3.51753,
-    "max_dd_net5": 728.264,
+    "n_trades": 505,
+    "gross": -446.364,
+    "net5": -752.606,
+    "net5_per_trade": -1.49031,
+    "net15": -1365.09,
+    "net15_per_trade": -2.70315,
+    "max_dd_net5": 979.959,
     "skill": {
-     "n_candidates": 1486,
-     "BA": 0.5029,
-     "accuracy": 0.4993,
-     "precision": 0.4649,
-     "pass_rate": 0.5471,
-     "n_entered": 813
+     "n_candidates": 2609,
+     "BA": 0.5171,
+     "accuracy": 0.5094,
+     "precision": 0.4796,
+     "pass_rate": 0.6106,
+     "n_entered": 1593
     }
    },
    "early": {
-    "n_trades": 466,
-    "gross": 156.734,
-    "net5": -102.714,
-    "net5_per_trade": -0.22042,
-    "net15": -621.609,
-    "net15_per_trade": -1.33392,
-    "max_dd_net5": 670.166,
+    "n_trades": 426,
+    "gross": -551.696,
+    "net5": -771.07,
+    "net5_per_trade": -1.81002,
+    "net15": -1209.817,
+    "net15_per_trade": -2.83995,
+    "max_dd_net5": 1082.254,
     "skill": {
-     "n_candidates": 6293,
-     "BA": 0.5106,
-     "accuracy": 0.5242,
-     "precision": 0.4868,
-     "pass_rate": 0.2846,
-     "n_entered": 1787
+     "n_candidates": 8352,
+     "BA": 0.5002,
+     "accuracy": 0.5225,
+     "precision": 0.4599,
+     "pass_rate": 0.2247,
+     "n_entered": 1870
     }
    },
    "late": {
-    "n_trades": 363,
-    "gross": -149.323,
-    "net5": -339.93,
-    "net5_per_trade": -0.93645,
-    "net15": -721.146,
-    "net15_per_trade": -1.98663,
-    "max_dd_net5": 677.402,
+    "n_trades": 290,
+    "gross": -182.217,
+    "net5": -338.821,
+    "net5_per_trade": -1.16835,
+    "net15": -652.031,
+    "net15_per_trade": -2.24838,
+    "max_dd_net5": 540.456,
     "skill": {
-     "n_candidates": 7237,
-     "BA": 0.5002,
-     "accuracy": 0.5196,
-     "precision": 0.4665,
-     "pass_rate": 0.2164,
-     "n_entered": 1565
+     "n_candidates": 7361,
+     "BA": 0.5155,
+     "accuracy": 0.5357,
+     "precision": 0.507,
+     "pass_rate": 0.1931,
+     "n_entered": 1420
     }
    }
   }

@@ -10,9 +10,9 @@ Spec: `specs/043-degraded-oracle-sweep/`. Rule: `preregistration.json` (commit `
 
 | Era | Break-even BA (magnitude, governs) | Break-even BA (flip) | Best achievable BA (predictor) | Gap |
 |---|---|---|---|---|
-| E0 | 0.686 | 0.798 | 0.512 (logistic) | 0.174 |
-| early | 0.601 | 0.697 | 0.500 (ar26) | 0.100 |
-| late | 0.653 | 0.702 | 0.507 (logistic) | 0.146 |
+| E0 | 0.686 | 0.696 | 0.512 (logistic) | 0.174 |
+| early | 0.601 | 0.649 | 0.500 (ar26) | 0.100 |
+| late | 0.653 | 0.651 | 0.507 (logistic) | 0.146 |
 
 Net P&L is in USDT summed over the era's windows, after the backtest's 0.10%/side fee and 5 bp/side slippage (30 bp round trip). BA = balanced accuracy of the confirmation bit on candidate bars.
 
@@ -80,43 +80,43 @@ perfect     1.000     673    4136.4     0.0  +5185.2 yes         |              
 
 ## Break-even curve — flip noise
 
-**E0** — off: 951 trades, net -1779.3; B = 0.798
+**E0** — off: 951 trades, net -1779.3; B = 0.696
 
 ```
 level          BA  trades  net mean    ± SE   vs off pass  -1779 … +3542
 flip_p50    0.497     691   -1290.9    50.9   +488.3 no       ●     |                   
 flip_p45    0.547     689   -1010.7    54.8   +768.6 no        ●    |                   
 flip_p40    0.595     678    -687.0    36.2  +1092.2 no          ●  |                   
-flip_p35    0.649     266    -160.1   104.1  +1619.1 no             ●                   
-flip_p30    0.693     520      71.6    61.0  +1850.9 no             |●                  
+flip_p35    0.644     666    -316.6    50.6  +1462.7 no            ●|                   
+flip_p30    0.696     650     115.0    63.6  +1894.2 yes            |●                  
 flip_p20    0.798     611    1048.6    65.6  +2827.8 yes            |     ●             
 flip_p10    0.899     556    2228.1    56.7  +4007.3 yes            |           ●       
 perfect     1.000     494    3541.9     0.0  +5321.2 yes            |                  ●
 ```
 
-**early** — off: 1717 trades, net -1845.8; B = 0.697
+**early** — off: 1717 trades, net -1845.8; B = 0.649
 
 ```
 level          BA  trades  net mean    ± SE   vs off pass  -1846 … +6066
 flip_p50    0.498    1240   -1570.5   104.6   +275.3 no     ●     |                     
 flip_p45    0.549    1225    -967.5   111.6   +878.3 no       ●   |                     
 flip_p40    0.599    1205    -303.5   151.7  +1542.3 no         ● |                     
-flip_p35    0.647     714      66.2    27.9  +1912.0 no           ●                     
-flip_p30    0.697     748     739.9   218.5  +2585.7 yes          | ●                   
+flip_p35    0.649    1179     262.3   111.6  +2108.1 yes          ●                     
+flip_p30    0.699    1150     872.4   140.3  +2718.2 yes          |  ●                  
 flip_p20    0.800    1086    2250.7   221.4  +4096.5 yes          |      ●              
 flip_p10    0.900     991    3874.4   108.0  +5720.2 yes          |            ●        
 perfect     1.000     862    6065.8     0.0  +7911.6 yes          |                    ●
 ```
 
-**late** — off: 1289 trades, net -1048.8; B = 0.702
+**late** — off: 1289 trades, net -1048.8; B = 0.651
 
 ```
 level          BA  trades  net mean    ± SE   vs off pass  -1049 … +4136
 flip_p50    0.501     937    -813.9   103.8   +234.9 no     ●    |                      
 flip_p45    0.551     928    -406.9   114.6   +641.9 no       ●  |                      
 flip_p40    0.602     916    -105.3   116.2   +943.5 no         ●|                      
-flip_p35    0.649     542     129.9    74.6  +1178.7 no          ●                      
-flip_p30    0.702     700     580.7   177.3  +1629.5 yes         |  ●                   
+flip_p35    0.651     899     213.3    66.5  +1262.1 yes         |●                     
+flip_p30    0.701     877     674.2   114.2  +1723.0 yes         |  ●                   
 flip_p20    0.803     837    1496.4    58.6  +2545.2 yes         |       ●              
 flip_p10    0.901     765    2673.6   143.9  +3722.3 yes         |             ●        
 perfect     1.000     673    4136.4     0.0  +5185.2 yes         |                     ●
@@ -127,7 +127,7 @@ perfect     1.000     673    4136.4     0.0  +5185.2 yes         |              
 | Predictor | E0 BA [95% CI] | early BA [95% CI] | late BA [95% CI] | pass rate (late) | small-move error share (late) |
 |---|---|---|---|---|---|
 | logistic | 0.512 [0.487, 0.536] | 0.498 [0.486, 0.512] | 0.507 [0.497, 0.517] | 0.087 | 0.334 |
-| null | 0.485 [0.460, 0.512] | 0.493 [0.486, 0.501] | 0.505 [0.500, 0.511] | 0.024 | 0.326 |
+| null | 0.520 [0.495, 0.543] | 0.498 [0.490, 0.507] | 0.507 [0.499, 0.515] | 0.043 | 0.331 |
 | ar26 | 0.500 [0.498, 0.502] | 0.500 [0.499, 0.501] | 0.501 [0.499, 0.504] | 0.995 | 0.342 |
 | holt26 | 0.506 [0.497, 0.513] | 0.496 [0.490, 0.502] | 0.506 [0.500, 0.512] | 0.935 | 0.343 |
 
@@ -166,11 +166,11 @@ Why a BA → net mapping can fail: the noise arms pass about half of the candida
 | flip_p40_s5 | 683 / -616.0 | 1184 / 66.7 | 903 / -403.6 |
 | flip_p35_s1 | 665 / -289.7 | 1186 / 88.3 | 903 / 88.6 |
 | flip_p35_s2 | 664 / -510.9 | 1170 / 133.4 | 908 / 157.1 |
-| flip_p35_s3 | 0 / — | 1214 / 109.1 | 900 / 403.8 |
-| flip_p35_s4 | 0 / — | 0 / — | 0 / — |
-| flip_p35_s5 | 0 / — | 0 / — | 0 / — |
-| flip_p30_s1 | 0 / — | 0 / — | 0 / — |
-| flip_p30_s2 | 641 / -88.2 | 288 / 850.0 | 879 / 690.9 |
+| flip_p35_s3 | 676 / -256.1 | 1214 / 109.1 | 900 / 403.8 |
+| flip_p35_s4 | 657 / -304.2 | 1171 / 297.1 | 896 / 337.8 |
+| flip_p35_s5 | 670 / -222.0 | 1156 / 683.8 | 890 / 79.5 |
+| flip_p30_s1 | 648 / 216.9 | 1155 / 548.9 | 886 / 467.5 |
+| flip_p30_s2 | 641 / -88.2 | 1146 / 963.6 | 879 / 690.9 |
 | flip_p30_s3 | 661 / 246.5 | 1173 / 754.6 | 872 / 1033.9 |
 | flip_p30_s4 | 647 / 23.7 | 1154 / 726.8 | 880 / 781.6 |
 | flip_p30_s5 | 653 / 176.0 | 1124 / 1368.2 | 870 / 397.1 |
@@ -216,9 +216,12 @@ Why a BA → net mapping can fail: the noise arms pass about half of the candida
 | mag_b90_s5 | 533 / 2825.4 | 933 / 5346.1 | 713 / 3631.0 |
 | replay_logistic | 649 / -1295.4 | 358 / -181.3 | 214 / -311.5 |
 
+## Correction
+
+The first nohtf report (commit 4f03de61) read 8 incomplete plans (flip p30/p35, failed backtests while the exchange was unreachable) and an achievable-skill null control that rotated labels instead of the pre-registered day-block permutation. Both are fixed: the failed folds were re-run, the verdict now refuses any cell with missing windows, and the null permutes day blocks. B_flip changed (0.798 / 0.697 / 0.702 → the values above); the governing magnitude B and the verdict did not. This variant never loads 1 h data, so the backfill does not affect it.
+
 ## Caveats
 
-- 
 - The original leaky rule predates the repo history; the standard Chikou confirmation (close[t+26] > close[t]) was re-created.
 - Costs are rough (fee + 5 bp/side slippage); the 036 cost model is not open yet. 15 bp/side sensitivity is in cells.json (`net15`).
-- The early/late halves are adjacent; E0 (2022) is the distant era, on 4 pairs because of the data gap above.
+- The early/late halves are adjacent; E0 (2022) is the distant era (9 pairs with 2022 data).

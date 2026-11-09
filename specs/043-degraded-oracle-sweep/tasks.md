@@ -145,7 +145,7 @@ Every step runs with `LO_VARIANT=nohtf`.
 - [X] T042 Commit `preregistration_nohtf.json`, then generate the 66 classes and 136 plans (`plans_nohtf/`).
 - [X] T043 Liveness: `Ichimoku_LO_nohtf` (off) makes more trades than `Ichimoku_LO` (off) on 2024-01-01..2024-04-01. Record the result under instrument.json "nohtf_liveness".
 - [X] T044 Census backtest of `Ichimoku_LO_nohtf_perfect` over 2021-03-01..2026-09-07, then census, sweep `all`, predictors and the replay arm. Run them sequentially, after the base sweep.
-- [ ] T045 cells, verdict and report for the variant: `research/leak_oracle/results_nohtf/` and `report_nohtf.md`. Compare B, A and the gap with the base study.
+- [X] T045 cells, verdict and report for the variant: `research/leak_oracle/results_nohtf/` and `report_nohtf.md`. Compare B, A and the gap with the base study.
 
 ---
 
