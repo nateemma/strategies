@@ -1,0 +1,10 @@
+{
+ "feature": "043-degraded-oracle-sweep",
+ "amends": "data only; the rule is unchanged",
+ "registered": "2026-11-08",
+ "what": "The binanceus 1 h files were backfilled for the 12 config_wf pairs plus BTC and ETH. Before: AAVE, BCH, DOT, NEAR and ZEC 1 h started 2024-04-28. Every 1 h file ended 2026-07-08 (those five) or 2026-08-25 (the rest), before the last fold ends on 2026-09-07. After: each pair has 1 h data from its 15 m start to 2026-11-08.",
+ "validation": "Downloaded from binanceus with freqtrade download-data. The close matches the old files on every overlapping bar (0 differences) and matches the 15 m data resampled to 1 h on 100% of bars. Old files are backed up in user_data/data/binanceus_1h_backup_20261108/.",
+ "effect_on_first_run": "Ichimoku's 1 h trend filter blocked the five pairs before 2024-04-28 (so E0 used 4 pairs), and held a stale value from each file's end to 2026-09-07 (the end of fold f14). The first run's verdict (commit 6745491b, DONT_BUILD) was computed on that data.",
+ "procedure": "Re-run the base study on the corrected data, under the same pre-registration, amendment 1 and calibration.json (k unchanged; break-even uses realised BA): census backtest, census, every arm of the sweep, predictors, replay arm, cells, verdict, report. The first-run results stay in git history at 6745491b, and the report gives both verdicts. The nohtf variant never reads 1 h data in its backtests; its predictors use the corrected 1 h feature.",
+ "NNNC": "Not affected: NNNC, NNMT and the entry framework read only 15 m data (BTC context included)."
+}
