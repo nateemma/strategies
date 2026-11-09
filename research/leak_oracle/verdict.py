@@ -73,6 +73,7 @@ def break_even(cells: dict, era: str, model: str, pr: dict) -> dict:
 
 
 AMEND1 = C.HERE / "preregistration_amend1.json"
+AMEND2 = C.HERE / "preregistration_amend2_data.json"
 
 
 def per_trade_diff_ci(era: str, seed: int = 1, B: int = 2000) -> tuple[float, float, float]:
@@ -162,6 +163,8 @@ def decide(per_era: dict, achievable: dict, pr: dict) -> str:
 
 def main(argv=None) -> int:
     rc = C.refuse_unless_registered([CELLS, ACHIEVABLE]) or C.refuse_unless_registered([CELLS, ACHIEVABLE], prereg=AMEND1)
+    if not rc and AMEND2.exists():  # data amendment: results must post-date the 1 h backfill
+        rc = C.refuse_unless_registered([CELLS, ACHIEVABLE], prereg=AMEND2)
     if not rc and C.VARIANT_PREREG is not None:
         rc = C.refuse_unless_registered([CELLS, ACHIEVABLE], prereg=C.VARIANT_PREREG)
     if rc:
