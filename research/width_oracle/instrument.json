@@ -1,0 +1,21 @@
+{
+ "model_keys": {
+  "NNNC_W_FREE_WX": {
+   "key": "ec1ada7bc813568f",
+   "base": "NNNC_W_FREE",
+   "equal": true
+  },
+  "NNNC_W_FREE_Y22_WX": {
+   "key": "ec1ada7bc813568f",
+   "base": "NNNC_W_FREE_Y22",
+   "equal": true
+  },
+  "NNNC_W_FREE_Y22": {
+   "key": "ec1ada7bc813568f",
+   "base": "NNNC_W_FREE",
+   "equal": true
+  }
+ },
+ "model_keys_note": "LeakOracleMixin no longer overrides bot_start: BaseStrategy keys NN weights on it (T007 found the WX classes re-keyed before the fix)",
+ "weight_files_before_census": 1095
+}

@@ -12,10 +12,16 @@ signal, after every other entry condition and guard of the base strategy:
     LEAK_ORACLE = {"mode": "flip", "p": 0.3, "seed": 1}            # bit XOR (u < p)
     LEAK_ORACLE = {"mode": "magnitude", "k": 0.8, "seed": 1}       # (r + k*sigma*z) > 0
     LEAK_ORACLE = {"mode": "replay", "file": "/path/bits.feather"} # a predictor's (pair, date, bit)
+    LEAK_ORACLE = {"mode": "census"}                               # sinks every candidate, blocks NOTHING
 
-SAFETY: any mode other than off refuses to run outside backtest/hyperopt (`LeakOracleRefused` from
-bot_start, and again from populate_entry_trend). Off does nothing at all, so a class carrying the
-mixin stays runnable anywhere.
+An optional `sigma_fn(strategy, dataframe)` given at registration sets the magnitude-noise scale for a
+signal whose value is not a price return (feature 044: a log band-width ratio uses a constant 1); without
+it the scale is `trailing_sigma(close, horizon)`.
+
+SAFETY: any mode other than off refuses to run outside backtest/hyperopt (`LeakOracleRefused` when the
+strategy is constructed, and again from populate_entry_trend). bot_start is NOT overridden: freqtrade
+swallows its exceptions, and BaseStrategy keys NN weights on it (an override would re-key every
+model). Off does nothing at all, so a class carrying the mixin stays runnable anywhere.
 
 Noise is a pure function of (seed, pair, bar timestamp), via a vectorised splitmix64 hash, so a bar
 gets the same draw in every backtest window, with or without startup candles. Contract:
@@ -33,7 +39,7 @@ import numpy as np
 import pandas as pd
 
 ALLOWED_RUNMODES = frozenset({"backtest", "hyperopt"})
-MODES = ("off", "perfect", "flip", "magnitude", "replay")
+MODES = ("off", "perfect", "flip", "magnitude", "replay", "census")
 SIGMA_WINDOW = 48  # fully inside BaseStrategy's 64 startup candles (research R4 amendment)
 
 _M64 = np.uint64(0xFFFFFFFFFFFFFFFF)
@@ -48,6 +54,7 @@ class LeakedSignal:
     name: str
     value_fn: Callable
     horizon: int | str
+    sigma_fn: Callable | None = None
 
     def horizon_of(self, strategy) -> int:
         h = self.horizon
@@ -63,19 +70,23 @@ class LeakedSignal:
 _REGISTRY: dict[str, LeakedSignal] = {}
 
 
-def register_leaked_signal(name: str, value_fn: Callable, horizon: int | str) -> None:
+def _same_fn(a: Callable | None, b: Callable | None) -> bool:
+    """Identical object, or identical code (a re-import of the same module -- run_arm's symlinked copy,
+    a fresh importlib load -- defines an equal function object)."""
+    if a is b:
+        return True
+    if a is None or b is None:
+        return False
+    ca, cb = getattr(a, "__code__", None), getattr(b, "__code__", None)
+    return ca is not None and cb is not None and ca.co_code == cb.co_code and a.__qualname__ == b.__qualname__
+
+
+def register_leaked_signal(name: str, value_fn: Callable, horizon: int | str, sigma_fn: Callable | None = None) -> None:
     old = _REGISTRY.get(name)
-    if old is not None:
-        if old.value_fn is value_fn and old.horizon == horizon:
-            return
-        # A re-import of the same module (run_arm's symlinked copy, a fresh importlib load) defines
-        # an equal function object; identical code counts as the same registration.
-        same_code = getattr(old.value_fn, "__code__", None) is not None and \
-            old.value_fn.__code__.co_code == getattr(value_fn, "__code__", None).co_code and \
-            old.value_fn.__qualname__ == value_fn.__qualname__ and old.horizon == horizon
-        if not same_code:
-            raise LeakOracleRefused(f"leaked signal {name!r} is already registered with a different function")
-    _REGISTRY[name] = LeakedSignal(name, value_fn, horizon)
+    if old is not None and not (_same_fn(old.value_fn, value_fn) and old.horizon == horizon
+                                and _same_fn(old.sigma_fn, sigma_fn)):
+        raise LeakOracleRefused(f"leaked signal {name!r} is already registered with a different function")
+    _REGISTRY[name] = LeakedSignal(name, value_fn, horizon, sigma_fn)
 
 
 def leaked_signal(name: str) -> LeakedSignal:
@@ -146,7 +157,7 @@ def oracle_bits(r, sigma, cfg: dict, u, z) -> np.ndarray:
     ok = np.isfinite(r)
     bit = ok & (np.where(ok, r, 0.0) > 0)
     m = cfg["mode"]
-    if m == "perfect":
+    if m in ("perfect", "census"):
         out = bit
     elif m == "flip":
         out = ok & (bit ^ (np.asarray(u) < float(cfg["p"])))
@@ -178,6 +189,8 @@ class LeakOracleMixin:
     LEAK_SIGNAL: str | None = None
     LEAK_ORACLE: dict = {"mode": "off"}
     LEAK_SINK_DIR: Path = Path(__file__).resolve().parents[3] / "user_data" / "data" / "leak_oracle"
+    # Post-model settings: an oracle arm on an NN strategy must resolve its base's weights (044).
+    MODEL_KEY_IGNORED = ("LEAK_SIGNAL", "LEAK_ORACLE", "LEAK_SINK_DIR")
 
     def __init__(self, config: dict, *args, **kwargs) -> None:
         # THE startup refusal. freqtrade runs bot_start (and every analysis call) inside
@@ -204,10 +217,6 @@ class LeakOracleMixin:
                 f"{sorted(ALLOWED_RUNMODES)}; run mode {mode} refused")
         return cfg
 
-    def bot_start(self, **kwargs) -> None:
-        self._leak_check("bot_start")
-        super().bot_start(**kwargs)
-
     def populate_entry_trend(self, dataframe: pd.DataFrame, metadata: dict) -> pd.DataFrame:
         dataframe = super().populate_entry_trend(dataframe, metadata)
         if dict(self.LEAK_ORACLE).get("mode") == "off":
@@ -220,7 +229,8 @@ class LeakOracleMixin:
         cand = (dataframe["enter_long"] == 1).to_numpy()
         r = np.asarray(sig.value_fn(self, dataframe), float)
         dates = dataframe["date"]
-        sigma = trailing_sigma(dataframe["close"], horizon).to_numpy()
+        sigma = (np.asarray(sig.sigma_fn(self, dataframe), float) if sig.sigma_fn is not None
+                 else trailing_sigma(dataframe["close"], horizon).to_numpy())
         seed = int(cfg.get("seed", 0))
         u = bar_uniform(seed, pair, dates)
         z = bar_normal(seed, pair, dates)
@@ -232,8 +242,8 @@ class LeakOracleMixin:
         else:
             ob = oracle_bits(r, sigma, cfg, u, z)
 
-        block = cand & (ob == 0)
-        dataframe.loc[block, "enter_long"] = 0
+        if cfg["mode"] != "census":  # census records the candidates and blocks nothing
+            dataframe.loc[cand & (ob == 0), "enter_long"] = 0
         self._leak_sink(dataframe, cand, r, sigma, u, z, ob, cfg, horizon, pair, n_missing)
         return dataframe
 

@@ -1,0 +1,75 @@
+{
+ "feature": "044-width-expansion-oracle",
+ "registered": "2026-11-09",
+ "question": "Would knowing whether Bollinger band width expands by more than k over the next 24 bars (bb_width[t+24] / bb_width[t] > k) improve the gbb width book (NNNC_W_FREE) after costs in every era? Only if so: how much balanced accuracy (BA) on its candidate bars does a forecaster of that bit need, and does any causal predictor reach it beyond persistence?",
+ "status": "SCREEN: NNNC is suspended until the 036 cost gate opens; no result here is ever adopted.",
+ "disclosure_R0": "Before this file was committed, these were read: NNNC_W_FREE over 15 folds (results_w_free_seed1.json: 3.2 min, 981 trades, per-fold 5-263) and the 2022 cs_aro check on the Y22 ARO weights (y22cs_aro_rv: 1.1 min, 876 trades), and the width book's total of 57.37 pp (earlier studies). No oracle backtest of any mode (census, perfect, degraded, replay) had been run on the width book.",
+ "signal": {
+  "name": "bb_width_expansion_24",
+  "value": "log(bb_width.shift(-24) / bb_width) - log(K); bb_width = the width book's own 20-bar Bollinger width column",
+  "bit": "value > 0 (ties -> 0); NaN (the last 24 bars) -> 0, never entered",
+  "N": 24,
+  "applied": "AND on the width book's final entry signal, entries only",
+  "magnitude_sigma": "constant 1 (the log ratio is scale-free; research R3)"
+ },
+ "k": {
+  "procedure": "Census arm (mode census: blocks nothing, sinks every candidate) with K = 1 over all 19 windows; k = exp(median(value)) over all census candidates with a finite value, all eras pooled. Uses no P&L. Written once to results/k.json before any arm that gates entries; never refit.",
+  "census_check": "census trades == off trades in every window (the census blocks nothing)"
+ },
+ "eras": {
+  "E0": "the four 2022 quarters of evaluation/folds/plan_y22cs_aro_rv.json on the Y22 ARO weights (trained 2023-01-02..2026-09-07, so DESCRIPTIVE), width cut = f14's for all four (as NNNC_CS_ARO_Y22), the plan's threshold 0.762 kept",
+  "early": "f00-f07 of evaluation/folds/plan_w_free.json",
+  "late": "f08-f14 of the same plan"
+ },
+ "execution": {
+  "config": "config/config_wf.json",
+  "models": "existing weights only; plans carry model_source so a missing model fails the fold; every fold record's model_key.hash must equal the reference record's (w_free_fNN, y22cs_aro_rv_fNN)",
+  "liquidity_cap": "BaseStrategy custom_stake_amount (active)",
+  "fee": "exchange fee applied by the backtest (0.10%/side)",
+  "slippage_bps_per_side": {"verdict": 5.0, "sensitivity": 15.0},
+  "net_profit": "sum(profit_abs) - sum(stake_amount * 2 * s)",
+  "pp": "sum over the era's windows of the run record's wallet_profit_pct (reported, not judged)"
+ },
+ "gate": {
+  "arms": ["off", "perfect"],
+  "rule": "PASS iff in EVERY era: perfect net5 > 0 AND perfect net5 > off net5. Otherwise FAIL -> verdict DONT_BUILD_NO_CEILING; no ladder arm, predictor or replay runs.",
+  "inconclusive": "any era with < 300 census candidates, or a zero-trade off or perfect cell -> gate INCONCLUSIVE (stated, no ladder)",
+  "reported_not_judged": "per-trade net, trade counts, pp, 15 bp net"
+ },
+ "grid_if_gate_passes": {
+  "flip_p": [0.5, 0.45, 0.4, 0.35, 0.3, 0.2, 0.1],
+  "magnitude_nominal_BA": [0.55, 0.6, 0.65, 0.7, 0.8, 0.9],
+  "magnitude_definition": "bit' = (r + k_m * 1 * z) > 0; k_m per nominal BA by 043's bisection on the census (seeds 1-3 averaged, tolerance 0.005)",
+  "seeds": [1, 2, 3, 4, 5],
+  "single_runs": ["off", "perfect", "replay"],
+  "shared_BA_0.50": "flip p=0.50 serves both noise models"
+ },
+ "skill": {
+  "unit": "balanced accuracy of oracle_bit vs bit on candidate bars (candidates = the width book's enter_long before the oracle)",
+  "x_axis": "realised seed-mean BA per era, never the nominal level"
+ },
+ "rule_if_gate_passes": {
+  "level_passes": "043 verbatim: in era e for noise model m, level L passes iff seed-mean (net_L - net_off) > 0 with >= 4/5 seeds > 0 AND seed-mean net_L > 0 with >= 4/5 seeds > 0 (net5). Perfect passes on the sign of both.",
+  "break_even": "B(e, m) = realised seed-mean BA of the lowest level from which EVERY higher level (incl. perfect) passes; 'none' if perfect fails",
+  "governing_model": "magnitude; flip is the pessimistic bound",
+  "instrument_checks": "043 verbatim incl. preregistration_amend1 (perfect BA == 1.0 and trade set != off; flip-0.5 BA within 0.50 +/- 0.02 in every era; flip-0.5 minus off per-trade net day-block 95% CI contains 0)",
+  "replay_check_descriptive": "the best non-null predictor's out-of-sample bits backtested; realised net per era vs the magnitude curve interpolated at its BA; flagged if beyond 2 interpolated seed-SE. Not part of the verdict."
+ },
+ "predictors_if_gate_passes": {
+  "common": "walk-forward per window; training candidates dated < test_start - 24 bars; imputer and scaler fitted on that window's training rows only; threshold 0.5 on probability (logistic models) or 0 on the forecast value (har)",
+  "persistence": "BASELINE. Logistic (C=1.0) on: log(bw_t / bw_{t-24}) and log(bw_t / mean(bw over the last 480 bars))",
+  "har": "OLS of the census value (log ratio - log k) on [log(rv_h) - log(bw_t) for h in 1, 4, 24, 96, 672 bars], rv_h = std of 1-bar log returns over h bars (h=1: |last log return|); bit = forecast > 0",
+  "logistic": "Logistic (C=1.0) on the persistence and har features + RSI14, ADX14, ATR%, atr_pct_roll, log volume relative to its 96-bar mean, log returns over 1, 4, 16, 24, 96 bars, guard_metric",
+  "null": "logistic on day-block-permuted training labels; its BA CI must contain 0.5 in every era or no achievable result is read",
+  "achievable": "A(e, p) = BA of predictor p on era e's census candidates, 95% CI by day-block bootstrap (96-bar blocks, 2,000 resamples, seed 1); for p != persistence also A(e,p) - A(e,persistence) with a paired day-block CI"
+ },
+ "verdict": {
+  "DONT_BUILD_NO_CEILING": "the gate failed",
+  "INCONCLUSIVE": "the gate was INCONCLUSIVE; or (after the ladder) any era has < 300 candidates, or any cell needed for B has zero trades; or neither BUILD nor DONT_BUILD",
+  "BUILD": "some single predictor has A(e, p) >= B(e, magnitude) at its point estimate in ALL three eras; a predictor other than persistence counts only if, in all three eras, the lower CI bound of A(e,p) - A(e,persistence) > 0. A persistence BUILD is reported as such (a simple rule, no model).",
+  "DONT_BUILD": "B(e, magnitude) is 'none' in any era, OR for every predictor there is an era where its CI upper bound < B(e, magnitude)",
+  "BUILD_meaning": "licenses a separate predictor feature that must itself pass on backtest P&L; never adoption (and NNNC is suspended)"
+ },
+ "refusals": "every result must post-date this file's commit; any cell with a missing window; the null control failed; a fold record's model key != the reference",
+ "minimum_candidates_per_era": 300
+}

@@ -212,8 +212,6 @@ def test_later_hooks_refuse_too_if_the_run_mode_changes(tmp_path, mode):
     s, df, _ = _make({"mode": "perfect"}, tmp_path, runmode="backtest")
     s.dp.runmode.value = mode
     with pytest.raises(LO.LeakOracleRefused, match=mode):
-        s.bot_start()
-    with pytest.raises(LO.LeakOracleRefused, match=mode):
         s.populate_entry_trend(df, {"pair": "A/USDT"})
 
 
@@ -266,3 +264,64 @@ def test_replay_enters_only_file_bits_and_never_missing(tmp_path):
     assert entered_dates == set(cand.loc[cand["bit"] == 1, "date"])
     meta = json.loads(next((tmp_path / "Strat").glob("*.json")).read_text())
     assert meta["n_replay_missing"] == int(enter.sum()) - len(cand)
+
+
+# ---------------------------------------------------------------- 044 additions: sigma_fn, census, model keys
+
+def test_sigma_fn_is_stored_default_none_and_part_of_identity():
+    def f(s, df):
+        return df["close"]
+
+    def one(s, df):
+        return np.ones(len(df))
+
+    LO.register_leaked_signal("_t_sig", f, 3, sigma_fn=one)
+    LO.register_leaked_signal("_t_sig", f, 3, sigma_fn=one)
+    assert LO.leaked_signal("_t_sig").sigma_fn is one
+    assert LO.leaked_signal("_t_stub").sigma_fn is None
+    with pytest.raises(LO.LeakOracleRefused):
+        LO.register_leaked_signal("_t_sig", f, 3, sigma_fn=None)
+
+
+def test_census_mode_validates_and_its_bit_is_the_true_bit():
+    assert LO.validate_config({"mode": "census"})["mode"] == "census"
+    r = np.array([0.1, -0.2, np.nan, 0.0, 0.3])
+    assert list(LO.oracle_bits(r, None, {"mode": "census"}, None, None)) == [1, 0, 0, 0, 1]
+
+
+def test_census_blocks_nothing_and_sinks_every_candidate(tmp_path):
+    s, df, enter = _make({"mode": "census"}, tmp_path)
+    s.bot_start()
+    r = _value(s, df)
+    out = s.populate_entry_trend(df.copy(), {"pair": "A/USDT"})
+    assert ((out["enter_long"] == 1) == enter).all()
+    sink = pd.read_feather(next(tmp_path.rglob("*.feather")))
+    assert len(sink) == int(enter.sum())
+    assert (sink["oracle_bit"] == sink["bit"]).all()
+    assert (sink["entered"] == 1).all()
+    np.testing.assert_allclose(sink["r"].to_numpy(), r[enter.to_numpy()].to_numpy())
+
+
+def test_census_refuses_outside_backtest(tmp_path):
+    with pytest.raises(LO.LeakOracleRefused):
+        _make({"mode": "census"}, tmp_path, runmode="dry_run")
+
+
+def _value_sig(strategy, df):
+    return _value(strategy, df)
+
+
+LO.register_leaked_signal("_t_stub_sig", _value_sig, "entry_chikou_period",
+                          sigma_fn=lambda s, df: np.full(len(df), 7.0))
+
+
+def test_registered_sigma_fn_reaches_the_sink(tmp_path):
+    s, df, enter = _make({"mode": "magnitude", "k": 0.5, "seed": 1}, tmp_path)
+    type(s).LEAK_SIGNAL = "_t_stub_sig"
+    s.populate_entry_trend(df.copy(), {"pair": "A/USDT"})
+    sink = pd.read_feather(next(tmp_path.rglob("*.feather")))
+    assert (sink["sigma"] == 7.0).all()
+
+
+def test_mixin_attributes_never_rekey_a_model():
+    assert {"LEAK_SIGNAL", "LEAK_ORACLE", "LEAK_SINK_DIR"} <= set(LO.LeakOracleMixin.MODEL_KEY_IGNORED)

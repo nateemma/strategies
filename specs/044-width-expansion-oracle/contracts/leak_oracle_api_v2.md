@@ -1,7 +1,10 @@
 # Contract: `utils/LeakOracle.py` — additions for 044
 
-Extends `specs/043-degraded-oracle-sweep/contracts/leak_oracle_api.md`. Everything there is unchanged
-and every 043 call keeps its behavior (043's tests stay green and unmodified).
+Extends `specs/043-degraded-oracle-sweep/contracts/leak_oracle_api.md`. Every 043 call keeps its
+behavior, with one removal: the mixin no longer overrides `bot_start`. BaseStrategy lists `bot_start` in
+`MODEL_KEY_METHODS`, so an override re-keys every NN model (found in T007), and the refusal there never
+stopped freqtrade anyway (it swallows bot_start exceptions; 043 finding). Construction and
+`populate_entry_trend` still refuse. The one 043 test assertion on `bot_start` is dropped.
 
 ```python
 def register_leaked_signal(name: str, value_fn, horizon: int | str, sigma_fn=None) -> None
