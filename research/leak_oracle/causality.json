@@ -1,0 +1,21 @@
+{
+ "tool": "freqtrade lookahead-analysis",
+ "config": "config_wf.json",
+ "timerange": "20240101-20240401",
+ "targeted_trade_amount": 20,
+ "strategy_path": "scratch dir of symlinks (SimpleStrategies/update_inheritance.py crashes on import when every file in the dir is loaded)",
+ "Ichimoku_LO": {
+  "has_bias": false,
+  "total_signals": 20,
+  "biased_entry_signals": 0,
+  "biased_exit_signals": 0,
+  "biased_indicators": []
+ },
+ "Ichimoku_LO_perfect": {
+  "result": "REFUSED",
+  "run_mode": "util_no_exchange",
+  "message": "leak oracle perfect is LOOKAHEAD and may only run in [backtest, hyperopt]; run mode util_no_exchange refused",
+  "note": "Recorded as the control result (tasks T016): util_no_exchange is not an optimize mode, so ALLOWED_RUNMODES is not widened. Independent lookahead evidence for the Chikou value: 037 truncation test FAILED Ehlers_Ichimoku:chikou_span; research/leak_oracle feature truncation test has a planted forward column that fails."
+ },
+ "side_observation": "lookahead-analysis log for Ichimoku: 4 of 6 entry guards are neutralised (entry_adx_threshold, entry_atr_pct, entry_bb_width_threshold, entry_rvol_threshold = -1) while entry_enable_guards is True -- baseline behaviour, not changed by 043."
+}

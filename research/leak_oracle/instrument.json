@@ -1,0 +1,74 @@
+{
+ "byte_identity": {
+  "result": "IDENTICAL",
+  "n_trades": 2178,
+  "timerange": "20230101-20260907",
+  "a": "Ichimoku",
+  "b": "Ichimoku_LO (off)",
+  "exports": [
+   "Ichimoku-2026-11-08_19-56-48.zip",
+   "Ichimoku_LO-2026-11-08_19-57-34.zip"
+  ],
+  "off_sink_written": false
+ },
+ "refusal": {
+  "perfect_dry_run": {
+   "exited_at_startup": true,
+   "returncode": 1,
+   "message": "utils.LeakOracle.LeakOracleRefused: Ichimoku_LO_perfect (__init__): leak oracle 'perfect' is LOOKAHEAD and may only run in ['backtest', 'hyperopt']; run mode dry_run refused"
+  },
+  "off_dry_run": {
+   "ran_until_timeout_s": 75,
+   "refused": false
+  },
+  "finding": "first attempt (refusal in bot_start only) did NOT stop the bot: freqtrade wraps bot_start in strategy_safe_wrapper, which logs and continues. Fixed by refusing in __init__ (config runmode), which aborts strategy resolution.",
+  "config": "config_wf.json, throwaway sqlite db in /tmp; live bots untouched"
+ },
+ "liveness": {
+  "timerange": "20240101-20240401",
+  "n_trades": {
+   "off": 152,
+   "perfect": 84,
+   "flip_p30_s7_run1": 113,
+   "flip_p30_s7_run2": 113
+  },
+  "perfect_trade_set_differs_from_off": true,
+  "perfect_entered_trades_with_bit1": 84,
+  "perfect_entered_trades_bit_lookup_missing": 0,
+  "perfect_realised_accuracy_on_candidates": 1.0,
+  "n_candidates": 786,
+  "flip_same_seed_identical": true,
+  "flip_differs_from_off": true
+ },
+ "reuse": {
+  "timerange": "20240101-20240401",
+  "strategy": "Ehlers_Ichimoku (horizon entry_chikou_period=10)",
+  "byte_identity": "IDENTICAL",
+  "n_trades": {
+   "Ehlers_Ichimoku": 1395,
+   "Ehlers_Ichimoku_LO": 1395,
+   "Ehlers_Ichimoku_LO_perfect": 967
+  },
+  "off_wrote_sink": false,
+  "perfect_entered_candidates_bit1": "6026/6026",
+  "perfect_trades_on_bit1_candidates": "967/967",
+  "files_added": [
+   "SimpleStrategies/Ehlers_Ichimoku_LO.py"
+  ],
+  "framework_or_harness_changed": false,
+  "summary": "Ehlers_Ichimoku_LO (off) byte-identical to Ehlers_Ichimoku (1,395 trades, 2024-01..04, no sink); perfect differs (967 trades, all on bit-1 candidates). One new file, no instrument/harness change."
+ },
+ "nohtf_liveness": {
+  "timerange": "20240101-20240401",
+  "n_trades": {
+   "Ichimoku_LO": 152,
+   "Ichimoku_LO_nohtf": 247
+  },
+  "result": "filter off takes effect (more trades)",
+  "census": {
+   "candidates": 28391,
+   "base_candidates": 17489,
+   "E0_pairs": 9
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+  "run_id": "lo_flip_p10_s5_e0",
+  "family": "SimpleStrategies",
+  "base_strategy": "Ichimoku_LO_flip_p10_s5",
+  "derived_from": "st_g24_rev_pw",
+  "no_model": true,
+  "model_source": null,
+  "anchored": true,
+  "min_train_days": null,
+  "test_days": 365,
+  "data_start": "2021-01-01",
+  "data_end": "2026-09-07",
+  "config": "user_data/strategies/config/config_wf.json",
+  "params_snapshot": null,
+  "params_sha": null,
+  "folds": [
+    {
+      "fold_id": "e0",
+      "train_start": "2021-01-01",
+      "train_end": "2021-12-31",
+      "test_start": "2022-01-01",
+      "test_end": "2023-01-01",
+      "train_timerange": "20210101-20211231",
+      "test_timerange": "20220101-20230101",
+      "test_days": 365,
+      "strategy_class": "Ichimoku_LO_flip_p10_s5",
+      "model_dir": null,
+      "arm_tag": "lo_flip_p10_s5_e0",
+      "status": "planned"
+    }
+  ],
+  "validated": true,
+  "validation_errors": []
+}

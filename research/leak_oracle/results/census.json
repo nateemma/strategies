@@ -1,0 +1,117 @@
+{
+ "census_sha": "80698f707cc67fb2",
+ "files": 10,
+ "per_era": {
+  "all": {
+   "n_candidates": 17490,
+   "n_nan_horizon": 1,
+   "pos_rate": 0.47,
+   "tie_share": 0.0065,
+   "pairs": 10
+  },
+  "E0": {
+   "n_candidates": 1834,
+   "n_nan_horizon": 0,
+   "pos_rate": 0.4575,
+   "tie_share": 0.006,
+   "pairs": 4
+  },
+  "early": {
+   "n_candidates": 6864,
+   "n_nan_horizon": 0,
+   "pos_rate": 0.4709,
+   "tie_share": 0.007,
+   "pairs": 10
+  },
+  "late": {
+   "n_candidates": 7616,
+   "n_nan_horizon": 0,
+   "pos_rate": 0.4643,
+   "tie_share": 0.0071,
+   "pairs": 10
+  }
+ },
+ "per_pair_year": {
+  "AAVE/USDT": {
+   "2021": 0,
+   "2022": 0,
+   "2023": 0,
+   "2024": 179,
+   "2025": 349,
+   "2026": 79
+  },
+  "AVAX/USDT": {
+   "2021": 30,
+   "2022": 435,
+   "2023": 644,
+   "2024": 618,
+   "2025": 580,
+   "2026": 272
+  },
+  "BCH/USDT": {
+   "2021": 0,
+   "2022": 0,
+   "2023": 0,
+   "2024": 129,
+   "2025": 329,
+   "2026": 173
+  },
+  "DOT/USDT": {
+   "2021": 0,
+   "2022": 0,
+   "2023": 0,
+   "2024": 337,
+   "2025": 322,
+   "2026": 111
+  },
+  "LINK/USDT": {
+   "2021": 0,
+   "2022": 332,
+   "2023": 601,
+   "2024": 601,
+   "2025": 523,
+   "2026": 417
+  },
+  "LTC/USDT": {
+   "2021": 549,
+   "2022": 580,
+   "2023": 565,
+   "2024": 507,
+   "2025": 429,
+   "2026": 315
+  },
+  "NEAR/USDT": {
+   "2021": 0,
+   "2022": 0,
+   "2023": 0,
+   "2024": 254,
+   "2025": 305,
+   "2026": 153
+  },
+  "SOL/USDT": {
+   "2021": 596,
+   "2022": 487,
+   "2023": 813,
+   "2024": 804,
+   "2025": 709,
+   "2026": 479
+  },
+  "XRP/USDT": {
+   "2021": 0,
+   "2022": 0,
+   "2023": 196,
+   "2024": 571,
+   "2025": 694,
+   "2026": 558
+  },
+  "ZEC/USDT": {
+   "2021": 0,
+   "2022": 0,
+   "2023": 0,
+   "2024": 109,
+   "2025": 264,
+   "2026": 492
+  }
+ },
+ "caveat_htf_data_gap": "1h data for AAVE, BCH, DOT, NEAR, ZEC starts 2024-04-28 (15m from 2021-22). Ichimoku entry_use_htf_filter=True needs 1h close/EMA200, so those pairs have NO candidates before ~2024-05 in the baseline and every arm alike. E0 runs on AVAX/LINK/LTC/SOL; early on up to 10 from mid-2024. Pre-existing data property; not changed by 043 (shared data, baseline measured on it)."
+}

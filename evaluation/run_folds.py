@@ -288,6 +288,7 @@ def main() -> int:
         print("REFUSED: plan is not validated"); return 1
     family, base = plan["family"], plan["base_strategy"]
     no_model = bool(plan.get("no_model"))
+    oracle_arm = None  # 043: set only for a declared leak-oracle arm
     if no_model:
         # Feature 023. Re-validate (a hand-edited plan could add thresholds), then two
         # BLOCKING preflights before anything runs: the class must be model-free, and its
@@ -302,14 +303,22 @@ def main() -> int:
         if cfg is None or getattr(cfg, "needs_training", True):
             print(f"REFUSED: {base} is not model-free (strategy_config.needs_training is not "
                   f"False) -- a no_model plan would train inside its own backtest"); return 1
+        # 043: a declared LEAK ORACLE arm (utils/LeakOracle.py) is deliberately non-causal -- it IS
+        # the lookahead being measured -- so the trigger causality check does not apply to it. It is
+        # admitted loudly and its record is stamped; the class itself refuses to run outside
+        # backtest. Any other model-free class still goes through the trigger check below.
+        if getattr(cls_obj, "LEAK_SIGNAL", None):
+            oracle_arm = dict(getattr(cls_obj, "LEAK_ORACLE", {}) or {})
+            print(f"LEAK ORACLE ARM: {base} signal={cls_obj.LEAK_SIGNAL} oracle={oracle_arm} -- "
+                  f"deliberately non-causal; refuses outside backtest")
         # 024: a combined arm declares TRIGGERS; every ENABLED one must pass (the strategy
         # refuses the whole arm on any failure, so the preflight must agree with it).
-        names = tuple(
+        names = () if oracle_arm is not None else tuple(
             getattr(cls_obj, "TRIGGERS", None) or (getattr(cls_obj, "TRIGGER_NAME", None),)
         )
         disabled = tuple(getattr(cls_obj, "DISABLED_TRIGGERS", ()) or ())
         names = tuple(t for t in names if t not in disabled)
-        for name in names or (None,):
+        for name in names or ((None,) if oracle_arm is None else ()):
             ok, why = _trigger_runnable(name)
             if not ok:
                 print(f"REFUSED: {base} trigger {name!r} is not runnable: {why}"); return 1
@@ -446,6 +455,7 @@ def main() -> int:
         "elapsed_minutes": round(elapsed, 1),
         "folds_planned": len(plan["folds"]), "folds_complete": complete,
         "status": "complete" if complete == len(plan["folds"]) else "partial",
+        **({"oracle_arm": oracle_arm} if oracle_arm is not None else {}),
         "folds": results}, indent=2) + "\n")
     _log(f"DONE {complete}/{len(plan['folds'])} folds in {elapsed:.1f} min -> {out}")
     return 0
