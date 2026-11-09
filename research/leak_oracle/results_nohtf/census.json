@@ -1,0 +1,34 @@
+{
+ "census_sha": "e37476297d066846",
+ "files": 10,
+ "per_era": {
+  "all": {
+   "n_candidates": 28391,
+   "n_nan_horizon": 1,
+   "pos_rate": 0.4582,
+   "tie_share": 0.0079,
+   "pairs": 10
+  },
+  "E0": {
+   "n_candidates": 4879,
+   "n_nan_horizon": 0,
+   "pos_rate": 0.445,
+   "tie_share": 0.0092,
+   "pairs": 9
+  },
+  "early": {
+   "n_candidates": 11103,
+   "n_nan_horizon": 0,
+   "pos_rate": 0.453,
+   "tie_share": 0.0092,
+   "pairs": 10
+  },
+  "late": {
+   "n_candidates": 9780,
+   "n_nan_horizon": 0,
+   "pos_rate": 0.4573,
+   "tie_share": 0.0077,
+   "pairs": 10
+  }
+ }
+}
