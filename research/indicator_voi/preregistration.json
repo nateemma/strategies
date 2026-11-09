@@ -1,0 +1,49 @@
+{
+ "study": "045 indicator value-of-information screen on the gbb width book",
+ "spec": "specs/045-indicator-voi-screen/spec.md",
+ "status": "SCREEN: NNNC suspended until the 036 cost gate opens; nothing is adopted",
+ "population": "the 1583 trades of 044's off arm (wx_off on f00..f14, wx_off_e0 on y22_f00..f03); signal bar t = open_date - 15 min",
+ "eras": {"E0": "y22_f00..y22_f03", "early": "f00..f07", "late": "f08..f14"},
+ "horizon_bars": 24,
+ "costs": {"net5": "profit_abs - stake_amount * 2 * 5 / 1e4 (fee already charged by the backtest)", "sensitivity_bps": 15},
+ "columns": {
+  "eligible": "037 cache columns of kind value with causality PASS; tag from research/indicator_screen/tags.json",
+  "excluded": {"calendar": "tag calendar (future known)", "coverage": "matched share < 0.90 in any era", "degenerate": "minority half < 0.20 of matched trades"},
+  "kept_tagged": ["price_level", "price_scaled", "non_stationary"],
+  "match": "row t and row t+24 exist on the same pair, are exactly 24 bars apart, meta:data_ok > 0 at both, value finite at both"
+ },
+ "bit": "delta = c[t+24] - c[t]; bit = delta > median(delta over all matched trades, pooled over eras); no P&L",
+ "stage1": {
+  "direction": "d = bit value (0 or 1) with the higher mean net5 over early's matched trades (ties -> 1)",
+  "gain": "gain_e = mean(net5 | bit == d, era e) - mean(net5 | era e), over the column's matched trades",
+  "null": "1000 circular shifts per era (seed 45, shift ~ U{1, n_e - 1}, the same shifts for every column), applied to the bit over the era's matched trades in (open_date, pair) order; direction re-chosen on the shifted early bits",
+  "pass": "gain_late > null_p99_late AND gain_E0 > null_p99_E0",
+  "rank": "percentile of the observed gain within its null, per confirm era",
+  "diagnostics": ["spearman(delta, fwd_ret)", "stratified gain: within each sign of fwd_ret, gain of the bit == d half over the stratum mean, stratum-weighted"],
+  "groups": "survivors with |spearman| > 0.95 between their deltas on common matched trades are grouped"
+ },
+ "instrument": {
+  "a": "bit from the cache (log(bw[t+24]/bw[t]) > log k, k from 044 results/k.json) agrees with the 044 census sink bit on >= 0.99 of matched census candidates",
+  "b": "(b1) 044 descriptive split (width_oracle results/descriptive_split.json) reproduced exactly (n equal, net5 within 0.05) from the census bit on census-matched trades; (b2) on trades matched to both census and cache, the cache-bit split equals the census-bit split per era and half: n within 2, net5 within 1%. Census-matched trades the cache cannot match (warm-up, meta:data_ok = 0) are reported. Amended 2026-11-09 before registration: the first form required the cache to match all 044 trades, but 13 E0 trades (LINK 3, NEAR 8, ZEC 2, 2022-01-20..01-27) fall on the cache warm-up bars of pairs whose data starts mid-January 2022",
+  "c": "positive control ctl:fwd_ret (delta = log close[t+24] - log close[t]) passes stage 1",
+  "d": "placebo ctl:placebo (N(0,1) per bar, seed 4500 + pair index in the 037 screen pair list) fails stage 1",
+  "rule": "any failure -> INSTRUMENT_FAILED; c and d are computed before any column and no column table is written if either fails"
+ },
+ "stage2": {
+  "training_rows": "tradeable gbb candidates (meta:data_ok > 0, volume > 0, base:gbb_candidate > 0) of the 10 pairs, from 2021-01-01, with t + 24 bars < test_start; seeded (45) uniform subsample to at most 80000 rows; label = delta > the stage-1 threshold",
+  "persistence": "LogisticRegression(C=1.0) on standardised [c[t], c[t] - c[t-24]] (scaler fitted on training rows); rows with NaN dropped; every eligible column",
+  "challenger_I": "HistGradientBoostingClassifier(max_iter=200, learning_rate=0.1, early_stopping=False, random_state=45) on persistence features + every 037 value column tagged indicator except ni:*",
+  "challenger_N": "same HGB on persistence features + the 21 ni:* columns",
+  "prediction": "bit_hat = p > the training rows' base rate",
+  "metric": "balanced accuracy per era on that era's matched trades; skill = BA(challenger) - BA(persistence)",
+  "selection": "stage-1 survivors + the top 20 eligible non-control columns by min over {late, E0} of rank (ties -> higher mean gain over late and E0)",
+  "windows": "refit per test window (19)"
+ },
+ "stage3": {
+  "scope": "stage-1 survivors only",
+  "gain": "kept = trades with bit_hat == d; gain_e = mean(net5 | kept, e) - mean(net5 | e), all three eras",
+  "null": "1000 circular shifts of bit_hat per era (seed 45), direction fixed",
+  "pass": "some forecaster has gain_e > max(0, null_p95_e) in every era"
+ },
+ "verdict": "INSTRUMENT_FAILED if any instrument check fails; else CANDIDATES(list) if any column passes stage 3; else NO_CANDIDATE. A CANDIDATE is only a recommendation for a later 043-instrument oracle backtest."
+}
