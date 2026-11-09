@@ -17,5 +17,346 @@
   }
  },
  "model_keys_note": "LeakOracleMixin no longer overrides bot_start: BaseStrategy keys NN weights on it (T007 found the WX classes re-keyed before the fix)",
- "weight_files_before_census": 1095
+ "weight_files_before_census": 1095,
+ "liveness": {
+  "windows": {
+   "y22_f00": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "e7c15eaca4585837",
+    "model_keys_equal": true,
+    "ref_model_key": "e7c15eaca4585837",
+    "model_key_equals_ref": true,
+    "perfect_entries_bit1": "839/839",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 154,
+     "off": 154,
+     "perfect": 98
+    },
+    "ok": true
+   },
+   "y22_f01": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "e7c15eaca4585837",
+    "model_keys_equal": true,
+    "ref_model_key": "e7c15eaca4585837",
+    "model_key_equals_ref": true,
+    "perfect_entries_bit1": "2120/2120",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 269,
+     "off": 269,
+     "perfect": 190
+    },
+    "ok": true
+   },
+   "y22_f02": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "e7c15eaca4585837",
+    "model_keys_equal": true,
+    "ref_model_key": "e7c15eaca4585837",
+    "model_key_equals_ref": true,
+    "perfect_entries_bit1": "162/162",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 87,
+     "off": 87,
+     "perfect": 28
+    },
+    "ok": true
+   },
+   "y22_f03": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "e7c15eaca4585837",
+    "model_keys_equal": true,
+    "ref_model_key": "e7c15eaca4585837",
+    "model_key_equals_ref": true,
+    "perfect_entries_bit1": "427/427",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 92,
+     "off": 92,
+     "perfect": 46
+    },
+    "ok": true
+   },
+   "f00": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "58c62d0df75807bd",
+    "model_keys_equal": true,
+    "ref_model_key": "58c62d0df75807bd",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "25/25",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 15,
+     "off": 15,
+     "perfect": 4
+    },
+    "ok": true
+   },
+   "f01": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "6a39b68a75a1244b",
+    "model_keys_equal": true,
+    "ref_model_key": "6a39b68a75a1244b",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "111/111",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 37,
+     "off": 37,
+     "perfect": 9
+    },
+    "ok": true
+   },
+   "f02": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "07dfa4e4bd438804",
+    "model_keys_equal": true,
+    "ref_model_key": "07dfa4e4bd438804",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "5/5",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 17,
+     "off": 17,
+     "perfect": 3
+    },
+    "ok": true
+   },
+   "f03": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "afb96951699243c9",
+    "model_keys_equal": true,
+    "ref_model_key": "afb96951699243c9",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "186/186",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 75,
+     "off": 75,
+     "perfect": 30
+    },
+    "ok": true
+   },
+   "f04": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "f7704cdccfacfe7c",
+    "model_keys_equal": true,
+    "ref_model_key": "f7704cdccfacfe7c",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "550/550",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 122,
+     "off": 122,
+     "perfect": 71
+    },
+    "ok": true
+   },
+   "f05": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "41e97f94d0ffd9e6",
+    "model_keys_equal": true,
+    "ref_model_key": "41e97f94d0ffd9e6",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "326/326",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 72,
+     "off": 72,
+     "perfect": 36
+    },
+    "ok": true
+   },
+   "f06": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "def3f30e8a0e20c3",
+    "model_keys_equal": true,
+    "ref_model_key": "def3f30e8a0e20c3",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "321/321",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 41,
+     "off": 41,
+     "perfect": 23
+    },
+    "ok": true
+   },
+   "f07": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "6141fd7e4c05da74",
+    "model_keys_equal": true,
+    "ref_model_key": "6141fd7e4c05da74",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "613/613",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 124,
+     "off": 124,
+     "perfect": 78
+    },
+    "ok": true
+   },
+   "f08": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "026005783ac07fb4",
+    "model_keys_equal": true,
+    "ref_model_key": "026005783ac07fb4",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "531/531",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 92,
+     "off": 92,
+     "perfect": 56
+    },
+    "ok": true
+   },
+   "f09": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "d983ce48b4078736",
+    "model_keys_equal": true,
+    "ref_model_key": "d983ce48b4078736",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "134/134",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 32,
+     "off": 32,
+     "perfect": 12
+    },
+    "ok": true
+   },
+   "f10": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "07f115521c882ea9",
+    "model_keys_equal": true,
+    "ref_model_key": "07f115521c882ea9",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "21/21",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 5,
+     "off": 5,
+     "perfect": 1
+    },
+    "ok": true
+   },
+   "f11": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "09658ee1e4ae3f1a",
+    "model_keys_equal": true,
+    "ref_model_key": "09658ee1e4ae3f1a",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "2166/2166",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 263,
+     "off": 263,
+     "perfect": 190
+    },
+    "ok": true
+   },
+   "f12": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "36f3dfa65becd92d",
+    "model_keys_equal": true,
+    "ref_model_key": "36f3dfa65becd92d",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "99/99",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 23,
+     "off": 23,
+     "perfect": 12
+    },
+    "ok": true
+   },
+   "f13": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "e047bfb926e762ed",
+    "model_keys_equal": true,
+    "ref_model_key": "e047bfb926e762ed",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "259/259",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 43,
+     "off": 43,
+     "perfect": 28
+    },
+    "ok": true
+   },
+   "f14": {
+    "census_equals_off": true,
+    "perfect_differs_from_off": true,
+    "model_key": "8a08f28dd178c6db",
+    "model_keys_equal": true,
+    "ref_model_key": "8a08f28dd178c6db",
+    "model_key_equals_ref": true,
+    "off_equals_w_free": true,
+    "perfect_entries_bit1": "44/44",
+    "perfect_entries_all_bit1": true,
+    "n_trades": {
+     "census": 20,
+     "off": 20,
+     "perfect": 7
+    },
+    "ok": true
+   }
+  },
+  "ok": true,
+  "perfect_differs_from_off_any_window": true,
+  "off_equals_w_free_all_folds": true,
+  "k": 0.45170547045462356
+ },
+ "weight_files_after_gate": 1095,
+ "refusal": {
+  "NNNC_W_FREE_WX_census": {
+   "returncode": 1,
+   "exited_at_startup": true,
+   "message": "NNNC_W_FREE_WX_census (__init__): leak oracle 'census' is LOOKAHEAD and may only run in ['backtest', 'hyperopt']; run mode dry_run refused"
+  },
+  "NNNC_W_FREE_WX_perfect": {
+   "returncode": 1,
+   "exited_at_startup": true,
+   "message": "NNNC_W_FREE_WX_perfect (__init__): leak oracle 'perfect' is LOOKAHEAD and may only run in ['backtest', 'hyperopt']; run mode dry_run refused"
+  },
+  "config": "config_wf.json --dry-run, PYTHONPATH=user_data/strategies, throwaway sqlite in the session scratchpad; live bots untouched"
+ }
 }

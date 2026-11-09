@@ -1,0 +1,218 @@
+{
+ "census": {
+  "missing_windows": [],
+  "eras": {
+   "E0": {
+    "n_trades": 602,
+    "pp": -14.9,
+    "gross": -1489.961,
+    "net5": -1831.452,
+    "net5_per_trade": -3.04228,
+    "net15": -2514.432,
+    "net15_per_trade": -4.1768,
+    "max_dd_net5": 2675.396,
+    "skill": {
+     "n_candidates": 6482,
+     "BA": 1.0,
+     "accuracy": 1.0,
+     "precision": 1.0,
+     "pass_rate": 0.1341,
+     "n_entered": 6482
+    }
+   },
+   "early": {
+    "n_trades": 503,
+    "pp": 42.781,
+    "gross": 4278.079,
+    "net5": 4003.3,
+    "net5_per_trade": 7.95885,
+    "net15": 3453.743,
+    "net15_per_trade": 6.86629,
+    "max_dd_net5": 514.197,
+    "skill": {
+     "n_candidates": 5250,
+     "BA": 1.0,
+     "accuracy": 1.0,
+     "precision": 1.0,
+     "pass_rate": 0.0625,
+     "n_entered": 5250
+    }
+   },
+   "late": {
+    "n_trades": 478,
+    "pp": 14.587,
+    "gross": 1458.607,
+    "net5": 1238.501,
+    "net5_per_trade": 2.59101,
+    "net15": 798.289,
+    "net15_per_trade": 1.67006,
+    "max_dd_net5": 565.84,
+    "skill": {
+     "n_candidates": 6212,
+     "BA": 1.0,
+     "accuracy": 1.0,
+     "precision": 1.0,
+     "pass_rate": 0.1387,
+     "n_entered": 6212
+    }
+   }
+  },
+  "model_keys": {
+   "y22_f00": "e7c15eaca4585837",
+   "y22_f01": "e7c15eaca4585837",
+   "y22_f02": "e7c15eaca4585837",
+   "y22_f03": "e7c15eaca4585837",
+   "f00": "58c62d0df75807bd",
+   "f01": "6a39b68a75a1244b",
+   "f02": "07dfa4e4bd438804",
+   "f03": "afb96951699243c9",
+   "f04": "f7704cdccfacfe7c",
+   "f05": "41e97f94d0ffd9e6",
+   "f06": "def3f30e8a0e20c3",
+   "f07": "6141fd7e4c05da74",
+   "f08": "026005783ac07fb4",
+   "f09": "d983ce48b4078736",
+   "f10": "07f115521c882ea9",
+   "f11": "09658ee1e4ae3f1a",
+   "f12": "36f3dfa65becd92d",
+   "f13": "e047bfb926e762ed",
+   "f14": "8a08f28dd178c6db"
+  }
+ },
+ "off": {
+  "missing_windows": [],
+  "eras": {
+   "E0": {
+    "n_trades": 602,
+    "pp": -14.9,
+    "gross": -1489.961,
+    "net5": -1831.452,
+    "net5_per_trade": -3.04228,
+    "net15": -2514.432,
+    "net15_per_trade": -4.1768,
+    "max_dd_net5": 2675.396
+   },
+   "early": {
+    "n_trades": 503,
+    "pp": 42.781,
+    "gross": 4278.079,
+    "net5": 4003.3,
+    "net5_per_trade": 7.95885,
+    "net15": 3453.743,
+    "net15_per_trade": 6.86629,
+    "max_dd_net5": 514.197
+   },
+   "late": {
+    "n_trades": 478,
+    "pp": 14.587,
+    "gross": 1458.607,
+    "net5": 1238.501,
+    "net5_per_trade": 2.59101,
+    "net15": 798.289,
+    "net15_per_trade": 1.67006,
+    "max_dd_net5": 565.84
+   }
+  },
+  "model_keys": {
+   "y22_f00": "e7c15eaca4585837",
+   "y22_f01": "e7c15eaca4585837",
+   "y22_f02": "e7c15eaca4585837",
+   "y22_f03": "e7c15eaca4585837",
+   "f00": "58c62d0df75807bd",
+   "f01": "6a39b68a75a1244b",
+   "f02": "07dfa4e4bd438804",
+   "f03": "afb96951699243c9",
+   "f04": "f7704cdccfacfe7c",
+   "f05": "41e97f94d0ffd9e6",
+   "f06": "def3f30e8a0e20c3",
+   "f07": "6141fd7e4c05da74",
+   "f08": "026005783ac07fb4",
+   "f09": "d983ce48b4078736",
+   "f10": "07f115521c882ea9",
+   "f11": "09658ee1e4ae3f1a",
+   "f12": "36f3dfa65becd92d",
+   "f13": "e047bfb926e762ed",
+   "f14": "8a08f28dd178c6db"
+  }
+ },
+ "perfect": {
+  "missing_windows": [],
+  "eras": {
+   "E0": {
+    "n_trades": 362,
+    "pp": -17.891,
+    "gross": -1789.043,
+    "net5": -2004.03,
+    "net5_per_trade": -5.53599,
+    "net15": -2434.004,
+    "net15_per_trade": -6.72377,
+    "max_dd_net5": 2371.999,
+    "skill": {
+     "n_candidates": 6482,
+     "BA": 1.0,
+     "accuracy": 1.0,
+     "precision": 1.0,
+     "pass_rate": 0.5474,
+     "n_entered": 3548
+    }
+   },
+   "early": {
+    "n_trades": 254,
+    "pp": 23.768,
+    "gross": 2376.678,
+    "net5": 2236.133,
+    "net5_per_trade": 8.80367,
+    "net15": 1955.044,
+    "net15_per_trade": 7.69702,
+    "max_dd_net5": 304.889,
+    "skill": {
+     "n_candidates": 5250,
+     "BA": 1.0,
+     "accuracy": 1.0,
+     "precision": 1.0,
+     "pass_rate": 0.4088,
+     "n_entered": 2137
+    }
+   },
+   "late": {
+    "n_trades": 306,
+    "pp": 4.065,
+    "gross": 406.397,
+    "net5": 261.352,
+    "net5_per_trade": 0.85409,
+    "net15": -28.736,
+    "net15_per_trade": -0.09391,
+    "max_dd_net5": 726.46,
+    "skill": {
+     "n_candidates": 6212,
+     "BA": 1.0,
+     "accuracy": 1.0,
+     "precision": 1.0,
+     "pass_rate": 0.5274,
+     "n_entered": 3254
+    }
+   }
+  },
+  "model_keys": {
+   "y22_f00": "e7c15eaca4585837",
+   "y22_f01": "e7c15eaca4585837",
+   "y22_f02": "e7c15eaca4585837",
+   "y22_f03": "e7c15eaca4585837",
+   "f00": "58c62d0df75807bd",
+   "f01": "6a39b68a75a1244b",
+   "f02": "07dfa4e4bd438804",
+   "f03": "afb96951699243c9",
+   "f04": "f7704cdccfacfe7c",
+   "f05": "41e97f94d0ffd9e6",
+   "f06": "def3f30e8a0e20c3",
+   "f07": "6141fd7e4c05da74",
+   "f08": "026005783ac07fb4",
+   "f09": "d983ce48b4078736",
+   "f10": "07f115521c882ea9",
+   "f11": "09658ee1e4ae3f1a",
+   "f12": "36f3dfa65becd92d",
+   "f13": "e047bfb926e762ed",
+   "f14": "8a08f28dd178c6db"
+  }
+ }
+}

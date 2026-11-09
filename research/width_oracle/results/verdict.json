@@ -1,0 +1,65 @@
+{
+ "verdict": "DONT_BUILD_NO_CEILING",
+ "rule_commit": "7b3ab72211d6f01ab346173f0a9e43b8df5482ef",
+ "gate": {
+  "gate": "FAIL",
+  "per_era": {
+   "E0": {
+    "off_net5": -1831.452,
+    "perfect_net5": -2004.03,
+    "off_trades": 602,
+    "perfect_trades": 362,
+    "off_per_trade": -3.04228,
+    "perfect_per_trade": -5.53599,
+    "off_net15": -2514.432,
+    "perfect_net15": -2434.004,
+    "off_pp": -14.9,
+    "perfect_pp": -17.891,
+    "n_candidates": 6482,
+    "perfect_positive": false,
+    "perfect_beats_off": false,
+    "result": "FAIL",
+    "gap_perfect_minus_off": -172.578
+   },
+   "early": {
+    "off_net5": 4003.3,
+    "perfect_net5": 2236.133,
+    "off_trades": 503,
+    "perfect_trades": 254,
+    "off_per_trade": 7.95885,
+    "perfect_per_trade": 8.80367,
+    "off_net15": 3453.743,
+    "perfect_net15": 1955.044,
+    "off_pp": 42.781,
+    "perfect_pp": 23.768,
+    "n_candidates": 5250,
+    "perfect_positive": true,
+    "perfect_beats_off": false,
+    "result": "FAIL",
+    "gap_perfect_minus_off": -1767.167
+   },
+   "late": {
+    "off_net5": 1238.501,
+    "perfect_net5": 261.352,
+    "off_trades": 478,
+    "perfect_trades": 306,
+    "off_per_trade": 2.59101,
+    "perfect_per_trade": 0.85409,
+    "off_net15": 798.289,
+    "perfect_net15": -28.736,
+    "off_pp": 14.587,
+    "perfect_pp": 4.065,
+    "n_candidates": 6212,
+    "perfect_positive": true,
+    "perfect_beats_off": false,
+    "result": "FAIL",
+    "gap_perfect_minus_off": -977.149
+   }
+  }
+ },
+ "gap_perfect_minus_off_net5": {
+  "E0": -172.578,
+  "early": -1767.167,
+  "late": -977.149
+ }
+}

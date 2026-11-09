@@ -1,0 +1,41 @@
+{
+ "matched_share": 0.9987,
+ "eras": {
+  "E0": {
+   "bit1_width_holds": {
+    "n": 313,
+    "net5": -1659.0,
+    "per_trade": -5.3
+   },
+   "bit0_width_collapses": {
+    "n": 289,
+    "net5": -172.5,
+    "per_trade": -0.597
+   }
+  },
+  "early": {
+   "bit1_width_holds": {
+    "n": 226,
+    "net5": 2058.2,
+    "per_trade": 9.107
+   },
+   "bit0_width_collapses": {
+    "n": 275,
+    "net5": 1929.2,
+    "per_trade": 7.015
+   }
+  },
+  "late": {
+   "bit1_width_holds": {
+    "n": 271,
+    "net5": 157.6,
+    "per_trade": 0.582
+   },
+   "bit0_width_collapses": {
+    "n": 207,
+    "net5": 1080.9,
+    "per_trade": 5.222
+   }
+  }
+ }
+}

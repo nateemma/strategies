@@ -1,0 +1,33 @@
+{
+ "census_sha": "f038ed719aa7eaf5",
+ "per_era": {
+  "all": {
+   "n_candidates": 17944,
+   "n_finite": 17879,
+   "pairs": 10,
+   "perfect_pass_share": 0.5,
+   "median_ratio": 0.4517
+  },
+  "E0": {
+   "n_candidates": 6482,
+   "n_finite": 6481,
+   "pairs": 9,
+   "perfect_pass_share": 0.5474,
+   "median_ratio": 0.4911
+  },
+  "early": {
+   "n_candidates": 5250,
+   "n_finite": 5228,
+   "pairs": 10,
+   "perfect_pass_share": 0.4088,
+   "median_ratio": 0.3843
+  },
+  "late": {
+   "n_candidates": 6212,
+   "n_finite": 6170,
+   "pairs": 10,
+   "perfect_pass_share": 0.5274,
+   "median_ratio": 0.4753
+  }
+ }
+}

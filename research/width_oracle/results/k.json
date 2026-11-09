@@ -1,0 +1,12 @@
+{
+ "k": 0.45170547045462356,
+ "n": 17879,
+ "census_sha": "f038ed719aa7eaf5",
+ "procedure": "Census arm (mode census: blocks nothing, sinks every candidate) with K = 1 over all 19 windows; k = exp(median(value)) over all census candidates with a finite value, all eras pooled. Uses no P&L. Written once to results/k.json before any arm that gates entries; never refit.",
+ "perfect_pass_share": {
+  "all": 0.5,
+  "E0": 0.5474,
+  "early": 0.4088,
+  "late": 0.5274
+ }
+}

@@ -49,10 +49,10 @@ explicit path.
 - [X] T009 [US1] Write `research/width_oracle/generate.py`: `arms(pr, k, calib)` → tag → (wf class, E0 class, LEAK_ORACLE, K); `--stage census|gate|ladder|replay`; writes generated classes `NNNC_W_FREE_WX_{tag}` / `NNNC_W_FREE_Y22_WX_{tag}` (+ `.json` with `strategy_name`), and per arm two plans in `research/width_oracle/plans/`: `plan_wx_{tag}.json` (copy of `plan_w_free.json`: `base_strategy`, fold `strategy_class` `{cls}_{fid}`, `arm_tag` `wx_{tag}_{fid}`, `run_id` `wx_{tag}`, `model_source` `plan_w_free.json`) and `plan_wx_{tag}_e0.json` (copy of `plan_y22cs_aro_rv.json`, fold ids kept, run_id `wx_{tag}_e0`, `model_source` `plan_y22aro.json`); refuses a non-census stage without `results/k.json`, and asserts each arm class's model key == its base's
 - [X] T010 [P] [US1] Write `research/width_oracle/tests/test_generate.py`: arm tags/configs from a fixture pre-registration; plan windows identical to the source plans; arm tags unique and prefixed `wx_`; generated class source parses and subclasses the right base; census arm has K = 1.0 and mode census
 - [X] T011 [US1] Write `research/width_oracle/sweep.py`: runs each plan with `evaluation/run_folds.py --seed 1` one at a time (043's busy-wait), logs `sweep_log.jsonl`, and marks a plan FAILED (exit 1) unless its last line is `DONE n/n` with n equal to the plan's fold count
-- [ ] T012 [US1] (runs after T016) Refusal check (SC-002): dry-run start of `NNNC_W_FREE_WX_census` and `NNNC_W_FREE_WX_perfect` (after T016's generate) with `config/config_wf.json` exits at startup; record command, return code and message in `instrument.json` under `refusal`
+- [X] T012 [US1] (runs after T016) Refusal check (SC-002): dry-run start of `NNNC_W_FREE_WX_census` and `NNNC_W_FREE_WX_perfect` (after T016's generate) with `config/config_wf.json` exits at startup; record command, return code and message in `instrument.json` under `refusal`
 - [X] T013 [US1] Commit `preregistration.json` (with T001–T011 code) BEFORE any oracle backtest
-- [ ] T014 [US1] `generate --stage census` and `sweep --arms census`; then write `research/width_oracle/census.py`: loads the census arm's per-window sinks (per pair, the file covering each window), assigns windows/eras, writes `results/census.json` (candidates, finite, pairs per era, census sha) and `results/k.json` (k, n, realised pass share of the perfect bit per era); refuses on any missing window
-- [ ] T015 [US1] Liveness and byte identity: after T016's off/perfect runs, `census.py --check` asserts census trades_hash == off trades_hash per window; off trades_hash == `regime/arms/w_free_fNN_FNN.json` per fold (if any fold differs, run `plan_w_free` afresh under a new run id and compare with that, recording why); every fold record's `model_key.hash` == the reference record's (`w_free_*`, `y22cs_aro_rv_*`); perfect ≠ off and 100% of perfect entries have bit 1; SC-005: the count of weight files under `saved_data/` and `models/` (recorded before T014) is unchanged after T016 → `instrument.json`
+- [X] T014 [US1] `generate --stage census` and `sweep --arms census`; then write `research/width_oracle/census.py`: loads the census arm's per-window sinks (per pair, the file covering each window), assigns windows/eras, writes `results/census.json` (candidates, finite, pairs per era, census sha) and `results/k.json` (k, n, realised pass share of the perfect bit per era); refuses on any missing window
+- [X] T015 [US1] Liveness and byte identity: after T016's off/perfect runs, `census.py --check` asserts census trades_hash == off trades_hash per window; off trades_hash == `regime/arms/w_free_fNN_FNN.json` per fold (if any fold differs, run `plan_w_free` afresh under a new run id and compare with that, recording why); every fold record's `model_key.hash` == the reference record's (`w_free_*`, `y22cs_aro_rv_*`); perfect ≠ off and 100% of perfect entries have bit 1; SC-005: the count of weight files under `saved_data/` and `models/` (recorded before T014) is unchanged after T016 → `instrument.json`
 
 **Checkpoint**: instrument verified; k fixed.
 
@@ -64,41 +64,41 @@ explicit path.
 
 **Independent Test**: `results/gate.json` follows mechanically from cells and the rule.
 
-- [ ] T016 [US2] `generate --stage gate` and `sweep --arms off,perfect` (≈ 10 min)
-- [ ] T017 [US2] Write `research/width_oracle/cells.py` (reusing `research.leak_oracle.cells.skill`/`max_dd` and `evaluation.pool.pool`): per arm × era n_trades, gross, net5, net15, per-trade, max DD, pp (sum of per-window `wallet_profit_pct`), skill from the arm's own window sinks, missing windows, model-key hashes; exit 5 on missing windows
-- [ ] T018 [US2] Write `research/width_oracle/gate.py`: refuses unless the pre-registration predates cells, no window is missing and model keys match; per era perfect net5 > 0 and > off net5 → `results/gate.json` (also per-trade, trades, pp); an era with < 300 census candidates or a zero-trade off/perfect cell makes the gate INCONCLUSIVE (stated, no ladder)
-- [ ] T019 [P] [US2] Write `research/width_oracle/tests/test_gate.py`: pass/fail on fixture cells (all eras pass; one era perfect < off; perfect net ≤ 0), and refusal on a missing window
-- [ ] T020 [US2] Run cells and gate; if the gate FAILS, skip Phases 5–6 (mark T021–T030 skipped with the reason) and go to Phase 7
+- [X] T016 [US2] `generate --stage gate` and `sweep --arms off,perfect` (≈ 10 min)
+- [X] T017 [US2] Write `research/width_oracle/cells.py` (reusing `research.leak_oracle.cells.skill`/`max_dd` and `evaluation.pool.pool`): per arm × era n_trades, gross, net5, net15, per-trade, max DD, pp (sum of per-window `wallet_profit_pct`), skill from the arm's own window sinks, missing windows, model-key hashes; exit 5 on missing windows
+- [X] T018 [US2] Write `research/width_oracle/gate.py`: refuses unless the pre-registration predates cells, no window is missing and model keys match; per era perfect net5 > 0 and > off net5 → `results/gate.json` (also per-trade, trades, pp); an era with < 300 census candidates or a zero-trade off/perfect cell makes the gate INCONCLUSIVE (stated, no ladder)
+- [X] T019 [P] [US2] Write `research/width_oracle/tests/test_gate.py`: pass/fail on fixture cells (all eras pass; one era perfect < off; perfect net ≤ 0), and refusal on a missing window
+- [X] T020 [US2] Run cells and gate; if the gate FAILS, skip Phases 5–6 (mark T021–T030 skipped with the reason) and go to Phase 7
 
 ---
 
 ## Phase 5: User Story 3 — break-even skill (P2, only if the gate passes)
 
-- [ ] T021 [US3] Write `research/width_oracle/calibrate.py` (043's `solve` on census r, σ = 1) → `results/calibration.json`
-- [ ] T022 [US3] `generate --stage ladder`; `sweep --arms ladder` (≈ 5 h, one job)
-- [ ] T023 [US3] `cells` for all arms; verify every plan `DONE n/n`
+- [X] T021 [US3] Write `research/width_oracle/calibrate.py` (043's `solve` on census r, σ = 1) → `results/calibration.json` — **SKIPPED: gate FAILED in every era (results/gate.json), pre-registered stop**
+- [X] T022 [US3] `generate --stage ladder`; `sweep --arms ladder` (≈ 5 h, one job) — **SKIPPED: gate FAILED in every era (results/gate.json), pre-registered stop**
+- [X] T023 [US3] `cells` for all arms; verify every plan `DONE n/n` — **SKIPPED: gate FAILED in every era (results/gate.json), pre-registered stop**
 
 ## Phase 6: User Story 4 — achievable skill vs persistence (P2, only if the gate passes)
 
-- [ ] T024 [P] [US4] Write `research/width_oracle/features.py`: causal features per R8 (persistence pair, HAR regressors, RSI, ADX, ATR%, atr_pct_roll, volume relative, lagged returns, guard_metric) with a truncation test `research/width_oracle/tests/test_features.py`
-- [ ] T025 [US4] Write `research/width_oracle/predictors.py`: walk-forward per window (purge 24 bars; imputer/scaler fitted on that window's training rows only), persistence / har / logistic / null (day-block permuted labels, imported `day_block_permute`), BA with day-block CIs, BA − persistence paired CIs, replay bits for the best non-null predictor → `results/achievable.json`, `user_data/data/leak_oracle/replay_width.feather`; refuses unless the gate passed
-- [ ] T026 [P] [US4] Write `research/width_oracle/tests/test_predictors.py`: training rows predate test_start − purge; null on a synthetic series is ≈ 0.5
-- [ ] T027 [US4] Run predictors; `generate --stage replay`; `sweep --arms replay`; `cells`
+- [X] T024 [P] [US4] Write `research/width_oracle/features.py`: causal features per R8 (persistence pair, HAR regressors, RSI, ADX, ATR%, atr_pct_roll, volume relative, lagged returns, guard_metric) with a truncation test `research/width_oracle/tests/test_features.py` — **SKIPPED: gate FAILED in every era (results/gate.json), pre-registered stop**
+- [X] T025 [US4] Write `research/width_oracle/predictors.py`: walk-forward per window (purge 24 bars; imputer/scaler fitted on that window's training rows only), persistence / har / logistic / null (day-block permuted labels, imported `day_block_permute`), BA with day-block CIs, BA − persistence paired CIs, replay bits for the best non-null predictor → `results/achievable.json`, `user_data/data/leak_oracle/replay_width.feather`; refuses unless the gate passed — **SKIPPED: gate FAILED in every era (results/gate.json), pre-registered stop**
+- [X] T026 [P] [US4] Write `research/width_oracle/tests/test_predictors.py`: training rows predate test_start − purge; null on a synthetic series is ≈ 0.5 — **SKIPPED: gate FAILED in every era (results/gate.json), pre-registered stop**
+- [X] T027 [US4] Run predictors; `generate --stage replay`; `sweep --arms replay`; `cells` — **SKIPPED: gate FAILED in every era (results/gate.json), pre-registered stop**
 
 ## Phase 7: User Story 5 — verdict and report (P2)
 
-- [ ] T028 [US5] Write `research/width_oracle/verdict.py`: reuses `research.leak_oracle.verdict` (`ladder`, `level_stats`, `passes`, `break_even`, instrument checks incl. amendment 1, `replay_check`); adds DONT_BUILD_NO_CEILING when the gate failed, and the persistence condition for non-persistence predictors (FR-011); refusals (FR-012 + model keys)
-- [ ] T029 [P] [US5] Write `research/width_oracle/tests/test_verdict.py`: gate failed → DONT_BUILD_NO_CEILING; a predictor clearing B but not beating persistence does not BUILD; persistence clearing B builds persistence; missing window refuses
-- [ ] T030 [US5] Write `research/width_oracle/report.py` → `research/width_oracle/report.md`: summary + verdict, instrument checks, gate table (off/perfect net5, per trade, trades, pp per era), curves/achievable/replay when run, caveats (E0 descriptive; screen under the NNNC suspension; costs rough)
-- [ ] T031 [US5] Run verdict and report
+- [X] T028 [US5] Write `research/width_oracle/verdict.py`: reuses `research.leak_oracle.verdict` (`ladder`, `level_stats`, `passes`, `break_even`, instrument checks incl. amendment 1, `replay_check`); adds DONT_BUILD_NO_CEILING when the gate failed, and the persistence condition for non-persistence predictors (FR-011); refusals (FR-012 + model keys)
+- [X] T029 [P] [US5] Write `research/width_oracle/tests/test_verdict.py`: gate failed → DONT_BUILD_NO_CEILING; a predictor clearing B but not beating persistence does not BUILD; persistence clearing B builds persistence; missing window refuses — gate-outcome cases written; the persistence-condition cases are moot (no ladder: gate FAILED)
+- [X] T030 [US5] Write `research/width_oracle/report.py` → `research/width_oracle/report.md`: summary + verdict, instrument checks, gate table (off/perfect net5, per trade, trades, pp per era), curves/achievable/replay when run, caveats (E0 descriptive; screen under the NNNC suspension; costs rough)
+- [X] T031 [US5] Run verdict and report
 
 ---
 
 ## Phase 8: Polish
 
-- [ ] T032 [P] `research/width_oracle/README.md`: what, how to run, traps (R10)
-- [ ] T033 Full test run (`utils/tests`, `research/leak_oracle/tests`, `research/width_oracle/tests`, `evaluation/tests`); confirm 043's `research/leak_oracle/results/verdict.json` regenerates identically (verdict on unchanged inputs)
-- [ ] T034 Commit by explicit paths; update memory (`project_044_width_expansion_oracle.md`, MEMORY.md line)
+- [X] T032 [P] `research/width_oracle/README.md`: what, how to run, traps (R10)
+- [X] T033 Full test run (`utils/tests`, `research/leak_oracle/tests`, `research/width_oracle/tests`, `evaluation/tests`); confirm 043's `research/leak_oracle/results/verdict.json` regenerates identically (verdict on unchanged inputs)
+- [X] T034 Commit by explicit paths; update memory (`project_044_width_expansion_oracle.md`, MEMORY.md line)
 
 ---
 
