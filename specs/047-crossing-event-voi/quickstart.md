@@ -16,7 +16,7 @@ $P -m research.crossing_voi.events          # expect 328 event rows + 4 random-c
 # 3. instrument (a) native agreement >= 99.9%, (b) ZLEMA truncation exact, (e) 045 table hash
 $P -m research.crossing_voi.instrument      # exit 0
 
-# 4. stage 1 with controls (c) ctl_bbmid up passes at h=16 and 48, (d) random fails everywhere
+# 4. stage 1 with controls (c) ctl_bbmid up passes at h=4 and 16, (d) random fails everywhere
 $P -m research.crossing_voi.stage1
 
 # 5. stage 0 (all eligible events) and stage 2 (survivors)

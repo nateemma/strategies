@@ -32,7 +32,7 @@ The researcher wants one table that says, for every crossing event in the gramma
 **Acceptance Scenarios**:
 
 1. **Given** the 1583 width-book trades and the 037 cache, **When** stage 1 runs, **Then** every eligible event × direction × horizon gets a row with its split side chosen on early, and its raw and return-stratified gains in late and E0 compared with its own 99th-percentile shift nulls.
-2. **Given** the positive control (close crosses up through the Bollinger middle band within h, the reversion target), **When** stage 1 runs, **Then** its raw gain passes at h = 16 and h = 48. **And** the negative control (a seeded random event at the control's base rate per pair) fails. Otherwise the screen is INSTRUMENT_FAILED and no event result is read.
+2. **Given** the positive control (close crosses up through the Bollinger middle band within h, the reversion target), **When** stage 1 runs, **Then** its raw gain passes at h = 4 and h = 16. **And** the negative control (a seeded random event at the control's base rate per pair) fails. Otherwise the screen is INSTRUMENT_FAILED and no event result is read.
 3. **Given** an event built from cache columns that have a native difference column (for example, macd − macdsignal against macdhist), **When** it is recomputed both ways, **Then** the crossing bars agree on at least 99.9% of bars.
 
 ---
@@ -93,13 +93,13 @@ For each stage-1 survivor, the researcher wants to know whether splitting the tr
   The grammar's list MUST be fixed in the pre-registration. Adding an event after stage 1 has read any P&L makes it exploratory and keeps it out of the verdict.
 - **FR-004**: Net per trade MUST be the recorded profit (fee already charged) minus 5 bp per side of slippage on the stake (net5), as in 045. A figure at 15 bp per side MUST be reported beside it.
 - **FR-005**: Stage 1 MUST choose the event's kept side (fires / does not fire) on early only. It MUST score late and E0 by gain = mean net5 of the kept-side trades minus the era's mean net5 per trade.
-- **FR-006**: Stage 1 MUST also compute the return-stratified gain: the trades are split into terciles per era of the trade's own forward return over the same h bars from t, and the kept-side gain is averaged over the terciles.
+- **FR-006**: Stage 1 MUST also compute the return-stratified gain: the trades are split into deciles per era of the trade's own forward return over the same h bars from t, and the kept-side gain is averaged over the deciles (amended before registration: terciles let a pure return-sign proxy pass).
 - **FR-007**: Stage 1's null MUST be, per event and horizon, 1000 circular shifts of the event bit within each era over trades in time order. The kept side MUST be re-chosen on early for every shift, and both the raw and the stratified gains MUST be recomputed on every shift.
 - **FR-008**: An event × direction × horizon passes stage 1 only if both its raw and its stratified gains exceed their nulls' 99th percentile in BOTH late and E0. The expected number of chance passes MUST be reported.
 - **FR-009**: Instrument checks MUST run before any event result is read, and a failure MUST set the verdict to INSTRUMENT_FAILED:
   - (a) native-difference agreement ≥ 99.9% (US1 scenario 3);
   - (b) every OHLC-computed series passes the truncation causality test on at least 1000 random bars per pair;
-  - (c) the positive control's raw gain passes stage 1 at h = 16 and h = 48;
+  - (c) the positive control's raw gain passes stage 1 at h = 4 and h = 16;
   - (d) the negative control fails stage 1 at every horizon;
   - (e) 045's trade table is read unchanged (row count, and a hash of pair, open date and profit).
 - **FR-010**: Stage 0 MUST fit, for every eligible event × direction × horizon, a mechanical forecaster of the event bit from present-state geometry only:

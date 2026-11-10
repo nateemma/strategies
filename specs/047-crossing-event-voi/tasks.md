@@ -94,7 +94,7 @@
 - [ ] T022 `research/crossing_voi/report.py` → `research/crossing_voi/report.md`:
   - a first section answering SC-006's four questions;
   - the instrument; the stage-1 top 20 (raw / stratified / ranks);
-  - a mechanical-BA ranking per horizon; survivors vs 045's return-proxy columns (FR-016);
+  - a mechanical-BA ranking per horizon; survivors vs 045's return-proxy columns (FR-016; analyze A1): for each survivor, the 045 stage-1 row (pass, Spearman with fwd_ret) of its `a` and `b` cache columns, where they exist;
   - forecast splits and break-evens;
   - caveats (screen, re-sequencing as in 046's wallet ceiling, E0 descriptive).
 - [ ] T023 `research/crossing_voi/README.md` (how to run, outputs, results summary).

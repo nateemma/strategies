@@ -1,0 +1,397 @@
+{
+ "title": "047: crossing-event value-of-information screen on the gbb width book",
+ "date": "2026-11-10",
+ "label": "SCREEN; offline; nothing adopted. Committed before stage 1 computes any P&L statistic.",
+ "why": "045 screened future indicator LEVELS (dymi_period the only lead); crossing EVENTS were not screened. A near-term crossing is largely mechanical (present state); the question is whether knowing one is worth anything beyond the trade's own return, and whether the mechanical part keeps it.",
+ "user_decision": "2026-11-10: the user asked for the crossing study ('spec the crossing study as 047'), then 'continue with 047. Don't stop unless you need input'.",
+ "trade_table": {
+  "path": "research/indicator_voi/results/trades.feather",
+  "n": 1583,
+  "sha1": "628b47a6a10ab7fcf3074398807aeb0fc81d2838"
+ },
+ "eras": {
+  "select": "early",
+  "confirm": [
+   "late",
+   "E0"
+  ],
+  "all": [
+   "E0",
+   "early",
+   "late"
+  ]
+ },
+ "horizons": [
+  4,
+  16,
+  48,
+  96
+ ],
+ "event": "for (a, b): side = a - b >= 0 (at or above) else below; up-crossing at bar j = below at j-1 and at-or-above at j (both finite); event(t, h, dir) = 1 if >= 1 crossing in dir at bars t+1..t+h; undefined unless bars t..t+h are consecutive 15-min bars, all data_ok, with finite sides",
+ "grammar": [
+  {
+   "id": "ema_x",
+   "family": "a",
+   "a": "EMACross:ema_short",
+   "b": "EMACross:ema_long",
+   "extras": [
+    "atr",
+    "ema:6:48"
+   ]
+  },
+  {
+   "id": "sma_x",
+   "family": "a",
+   "a": "SMACross:sma_short",
+   "b": "SMACross:sma_long",
+   "extras": [
+    "atr",
+    "sma:6:48"
+   ]
+  },
+  {
+   "id": "tema_x",
+   "family": "a",
+   "a": "TEMACross:tema_short",
+   "b": "TEMACross:tema_long",
+   "extras": [
+    "atr"
+   ]
+  },
+  {
+   "id": "zlema_x",
+   "family": "a",
+   "a": "zlema:6",
+   "b": "zlema:48",
+   "extras": [
+    "atr",
+    "ema:6:48"
+   ]
+  },
+  {
+   "id": "close_ema200",
+   "family": "a",
+   "a": "close",
+   "b": "base:ema200",
+   "extras": [
+    "atr",
+    "close"
+   ]
+  },
+  {
+   "id": "tenkan_kijun",
+   "family": "a",
+   "a": "Ichimoku:tenkan_sen",
+   "b": "Ichimoku:kijun_sen",
+   "extras": [
+    "atr"
+   ]
+  },
+  {
+   "id": "macd_sig",
+   "family": "b",
+   "a": "base:macdhist",
+   "b": 0.0,
+   "extras": []
+  },
+  {
+   "id": "ppo0",
+   "family": "b",
+   "a": "PPO:ppo",
+   "b": 0.0,
+   "extras": []
+  },
+  {
+   "id": "apo0",
+   "family": "b",
+   "a": "APO:apo",
+   "b": 0.0,
+   "extras": []
+  },
+  {
+   "id": "ao0",
+   "family": "b",
+   "a": "AO:aosc",
+   "b": 0.0,
+   "extras": []
+  },
+  {
+   "id": "trix0",
+   "family": "b",
+   "a": "TRIX:trix",
+   "b": 0.0,
+   "extras": []
+  },
+  {
+   "id": "kst0",
+   "family": "b",
+   "a": "KST:kst",
+   "b": 0.0,
+   "extras": []
+  },
+  {
+   "id": "tsi_sig",
+   "family": "b",
+   "a": "TSI:tsi",
+   "b": "TSI:signal",
+   "extras": []
+  },
+  {
+   "id": "wt_x",
+   "family": "b",
+   "a": "WTO:wt1",
+   "b": "WTO:wt2",
+   "extras": []
+  },
+  {
+   "id": "vortex_x",
+   "family": "b",
+   "a": "VORTEX:VIp",
+   "b": "VORTEX:VIm",
+   "extras": []
+  },
+  {
+   "id": "aroon_x",
+   "family": "b",
+   "a": "Aroon:aroonup",
+   "b": "Aroon:aroondown",
+   "extras": []
+  },
+  {
+   "id": "di_x",
+   "family": "b",
+   "a": "base:plus_di_scaled",
+   "b": "base:minus_di_scaled",
+   "extras": []
+  },
+  {
+   "id": "rsi30",
+   "family": "c",
+   "a": "base:rsi",
+   "b": 30.0,
+   "extras": []
+  },
+  {
+   "id": "rsi70",
+   "family": "c",
+   "a": "base:rsi",
+   "b": 70.0,
+   "extras": []
+  },
+  {
+   "id": "cci_m100",
+   "family": "c",
+   "a": "base:cci",
+   "b": -100.0,
+   "extras": []
+  },
+  {
+   "id": "cci_p100",
+   "family": "c",
+   "a": "base:cci",
+   "b": 100.0,
+   "extras": []
+  },
+  {
+   "id": "mfi20",
+   "family": "c",
+   "a": "MFI:mfi",
+   "b": 20.0,
+   "extras": []
+  },
+  {
+   "id": "mfi80",
+   "family": "c",
+   "a": "MFI:mfi",
+   "b": 80.0,
+   "extras": []
+  },
+  {
+   "id": "stc25",
+   "family": "c",
+   "a": "STC:stc",
+   "b": 25.0,
+   "extras": []
+  },
+  {
+   "id": "stc75",
+   "family": "c",
+   "a": "STC:stc",
+   "b": 75.0,
+   "extras": []
+  },
+  {
+   "id": "fss_m09",
+   "family": "c",
+   "a": "base:fisher_ss",
+   "b": -0.9,
+   "extras": []
+  },
+  {
+   "id": "fss_0",
+   "family": "c",
+   "a": "base:fisher_ss",
+   "b": 0.0,
+   "extras": []
+  },
+  {
+   "id": "fss_p09",
+   "family": "c",
+   "a": "base:fisher_ss",
+   "b": 0.9,
+   "extras": []
+  },
+  {
+   "id": "fwr_m09",
+   "family": "c",
+   "a": "base:fisher_wr",
+   "b": -0.9,
+   "extras": []
+  },
+  {
+   "id": "fwr_0",
+   "family": "c",
+   "a": "base:fisher_wr",
+   "b": 0.0,
+   "extras": []
+  },
+  {
+   "id": "fwr_p09",
+   "family": "c",
+   "a": "base:fisher_wr",
+   "b": 0.9,
+   "extras": []
+  },
+  {
+   "id": "z_m2",
+   "family": "c",
+   "a": "ZScore:zscore",
+   "b": -2.0,
+   "extras": []
+  },
+  {
+   "id": "z_p2",
+   "family": "c",
+   "a": "ZScore:zscore",
+   "b": 2.0,
+   "extras": []
+  },
+  {
+   "id": "guard_m09",
+   "family": "c",
+   "a": "base:guard_metric",
+   "b": -0.9,
+   "extras": []
+  },
+  {
+   "id": "guard_p09",
+   "family": "c",
+   "a": "base:guard_metric",
+   "b": 0.9,
+   "extras": []
+  },
+  {
+   "id": "bbp_m1",
+   "family": "c",
+   "a": "base:bb_position",
+   "b": -1.0,
+   "extras": []
+  },
+  {
+   "id": "bbp_p1",
+   "family": "c",
+   "a": "base:bb_position",
+   "b": 1.0,
+   "extras": []
+  },
+  {
+   "id": "psar_flip",
+   "family": "d",
+   "a": "base:sar_trend",
+   "b": 0.5,
+   "extras": []
+  },
+  {
+   "id": "close_cloud_top",
+   "family": "d",
+   "a": "close",
+   "b": "Ehlers_Ichimoku:cloud_top",
+   "extras": [
+    "atr",
+    "close"
+   ]
+  },
+  {
+   "id": "close_cloud_bot",
+   "family": "d",
+   "a": "close",
+   "b": "Ehlers_Ichimoku:cloud_bottom",
+   "extras": [
+    "atr",
+    "close"
+   ]
+  },
+  {
+   "id": "ctl_bbmid",
+   "family": "ctl",
+   "a": "close",
+   "b": "base:bb_middleband",
+   "extras": [
+    "atr",
+    "close"
+   ]
+  }
+ ],
+ "zlema": "EMA_n(2 close - close.shift((n-1)//2)), alpha 2/(n+1), adjust=False; n 6 and 48",
+ "aliases": "a later grammar series whose up-crossing bars have Jaccard > 0.99 with an earlier one is excluded (alias): found {\"apo0\": \"ppo0\", \"bbp_p1\": \"z_p2\"}",
+ "eligibility": {
+  "min_matched_share_per_era": 0.9,
+  "base_rate_bounds": [
+   0.1,
+   0.9
+  ],
+  "counts": {
+   "rows": 332,
+   "eligible": 168,
+   "reasons": {
+    "degenerate": 148,
+    "alias:ppo0": 8,
+    "alias:z_p2": 8
+   }
+  }
+ },
+ "stage1": {
+  "net": "net5 = recorded profit - 5 bp/side (045); gain15 reported",
+  "side": "kept side (fires / not) chosen on early by mean net5 (ties -> fires)",
+  "gain": "mean net5 of kept trades - era mean, per era",
+  "stratified": "within era, trades split into 10 strata (deciles) by the trade's own fwd_ret(h) = log(close[t+h]/close[t]); size-weighted mean over strata of (kept mean - stratum mean). Amended before registration from terciles: a synthetic return-sign proxy passed the tercile version (tests/test_stage1.py)",
+  "null": "1000 circular shifts of the bit per era (045 shift_u seed 47, shared by all rows); kept side re-chosen on the shifted early split; raw and stratified gains recomputed per shift",
+  "pass": "raw gain > p99 AND stratified gain > p99 of their own nulls, in BOTH late and E0",
+  "stat": "min of the four confirm null ranks (raw/strat x late/E0); ties by mean raw confirm gain",
+  "survivor_groups": "bit agreement > 0.95 on matched trades",
+  "chance": "200 trade-level random draws at h = 16 at the per-pair candidate base rates of ctl_bbmid up (seeds 4900+k), scored like a row; pass rate x eligible rows reported beside n x 1e-4"
+ },
+ "instrument": {
+  "a_native": "per-bar agreement of up/down crossing indicators of (base:macd - base:macdsignal) vs base:macdhist >= 0.999 over data_ok bars (Jaccard reported)",
+  "b_zlema": "1000 seeded random bars per pair: ZLEMA(6, 48) on the series truncated at the bar equals the full-series value (relative diff <= 1e-9)",
+  "c_positive": "ctl_bbmid (close crosses up through the Bollinger middle) raw gain passes (> p99 late and E0) at h = 4 and h = 16 (amended before registration from h 16/48: at h >= 48 it fires on 99%+ of trades and is degenerate)",
+  "d_random": "ctl_random (seeded per-pair random event at ctl_bbmid-up candidate base rates, seed 4700+h) fails stage 1 at every horizon",
+  "e_table": "045 trade table row count and sha1 equal the registered values",
+  "fail": "INSTRUMENT_FAILED: no event row is scored"
+ },
+ "stage0": {
+  "features": "gap, d1, d4, gap/rolling-96 std (min 48), bars since last crossing (cap 960); extras per series: atr = gap/(atr_pct*close), close = gap/close, ema/sma linear one-bar requirement -gap/(w_s - w_l)/close",
+  "model": "045 fit_persistence (standardised logistic, C=1); bit = p > training base rate",
+  "training": "gbb candidates (data_ok, volume > 0) with t + h bars < test_start; <= 80000 rows, seeded subsample (seed 47+window); refit per window (19) and per event row",
+  "report": "BA per era on the book's trades and on the window's candidate bars (descriptive)"
+ },
+ "stage2": {
+  "scope": "stage-1 survivors by stat, cap 40, plus ctl_bbmid|up|16 as reference",
+  "forecasters": "mech (stage 0); I = HGB (045 fit_hgb) on mech features + 045 challenger-I columns; N = HGB on mech features + ni:* columns",
+  "split": "keep trades whose forecast bit == the stage-1 kept side; pass = gain > 0 and > p95 of a 1000-shift null (side fixed) in EVERY era (045 stage3.score)",
+  "label": "MECHANICAL if mech passes, else FORECAST if I or N passes",
+  "breakeven": "flip the perfect bit with prob q in 0..0.5 step 0.025, 200 seeds (seed 4800+1000 qi+k); break-even BA = the BA (mean over seeds) where min over late/E0 of (median gain - p95 of the perfect bit's side-fixed null) first falls to <= 0, linearly interpolated"
+ },
+ "verdict": "INSTRUMENT_FAILED | NO_CANDIDATE | CANDIDATES(list, each MECHANICAL or FORECAST); stopped_at for the top 20 by stat",
+ "adoption": "none: a CANDIDATE is a lead for a later pre-registered sizer/filter backtest; promotion is the user's call"
+}

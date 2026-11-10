@@ -92,16 +92,18 @@ This gives 40 grammar series plus the positive control: 6 in family (a), 11 in (
 - **Decision**:
   - **Raw gain**: as 045. The kept side is chosen on early with `stats.choose_direction`, and the gain is computed per confirm era with `stats.gain`.
   - **Raw null**: `stats.shift_null` with 1000 shifts per era. The draws are shared by every event via `shift_u(seed = 47)`.
-  - **Stratified gain**: trades are split into terciles per era of `fwd_ret(h)` = log(close[t+h] / close[t]), and the gain is the size-weighted mean over terciles of (kept mean − tercile mean). Trades with an undefined fwd_ret(h) are dropped from the stratified figure only.
+  - **Stratified gain**: trades are split into DECILES per era of `fwd_ret(h)` (amended before registration from terciles: a synthetic return-sign proxy passed the tercile-stratified test, because the sign still splits the middle tercile) = log(close[t+h] / close[t]), and the gain is the size-weighted mean over deciles of (kept mean − tercile mean). Trades with an undefined fwd_ret(h) are dropped from the stratified figure only.
   - **Stratified null**: the same shifted bit matrices, with the gain recomputed per tercile in a vectorised way, and the kept side re-chosen on the raw early split per shift (the same side as the raw null).
   - **Pass**: the raw and stratified gains are both above their own 99th percentiles in both late and E0.
-  - **Expected chance passes**: (number of eligible rows) × (the empirical joint pass rate of the random event across 1000 seeds of its base rate). If that is too costly, the analytic bound n × 0.01² is reported beside it.
-- **Rationale**: 045's stratification was by return sign, which is too coarse for "beyond the return" at four horizons. Terciles are defined within era, with no P&L.
+  - **Expected chance passes** (analyze A2): draw the random control at h = 16 at the trade level, 200 times (seeds 4900 + k, the same per-pair base rates), and score each draw exactly like an event row. The pass rate × the number of eligible rows is reported beside the analytic n × 10⁻⁴.
+- **Rationale**: 045's stratification was by return sign, which is too coarse for "beyond the return" at four horizons. Deciles are defined within era, with no P&L.
 - **Alternatives**: regression residuals (net on fwd_ret). Rejected: a linear assumption, and harder to shift-null.
 
 ## R8 Controls
 
-- **Positive (c)**: ctl_bbmid up within h, raw gain must pass stage 1 at h = 16 and at h = 48. The width book's trades are reversion entries below the middle band, so reaching the middle band is the reversion paying.
+- **Native agreement (check a, analyze A3)**: per-bar agreement of the up- and down-crossing indicators of (base:macd − base:macdsignal) vs base:macdhist ≥ 99.9% over all data_ok bars; the Jaccard of the crossing sets is reported beside it.
+
+- **Positive (c)**: ctl_bbmid up within h, raw gain must pass stage 1 at h = 4 and at h = 16 (amended before registration: at h ≥ 48 the control fires on 99%+ of trades and is degenerate, events.json). The width book's trades are reversion entries below the middle band, so reaching the middle band is the reversion paying.
 - **Negative (d)**: per horizon, a seeded random event (seed 4700 + h) with, per pair, the positive control's base rate on that pair's candidate bars. It must fail stage 1 (raw OR stratified) at every horizon.
 - **Rationale**: as 045, with the positive control matched to the crossing semantics.
 
