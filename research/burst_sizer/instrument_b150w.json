@@ -1,0 +1,131 @@
+{
+ "i_neutral": {
+  "f00": {
+   "hash": [
+    "1aded104ee9bc557",
+    "1aded104ee9bc557"
+   ],
+   "n": [
+    15,
+    15
+   ],
+   "profit_abs_equal": true,
+   "ok": true
+  },
+  "f08": {
+   "hash": [
+    "9f7663211660ec5e",
+    "9f7663211660ec5e"
+   ],
+   "n": [
+    92,
+    92
+   ],
+   "profit_abs_equal": true,
+   "ok": true
+  },
+  "ok": true
+ },
+ "ii_liveness": {
+  "folds_eligible": 13,
+  "folds_burst_mult_higher": 13,
+  "mult_by_fold": {
+   "f01": [
+    1.6069,
+    0.8581
+   ],
+   "f02": [
+    1.4965,
+    0.8501
+   ],
+   "f03": [
+    1.5599,
+    0.8234
+   ],
+   "f04": [
+    1.5041,
+    0.8281
+   ],
+   "f05": [
+    1.5248,
+    0.8192
+   ],
+   "f06": [
+    1.4474,
+    0.8301
+   ],
+   "f07": [
+    1.4839,
+    0.8085
+   ],
+   "f08": [
+    1.447,
+    0.8111
+   ],
+   "f09": [
+    1.2079,
+    0.8336
+   ],
+   "f11": [
+    1.4662,
+    0.8267
+   ],
+   "f12": [
+    1.5815,
+    0.874
+   ],
+   "f13": [
+    1.3126,
+    0.8087
+   ],
+   "f14": [
+    1.5252,
+    0.8165
+   ]
+  },
+  "burst_mult": 1.4843,
+  "calm_mult": 0.8242,
+  "dose": 1.8008,
+  "untagged": 0,
+  "ok": true
+ },
+ "iii_flag": {
+  "n": 982,
+  "agreement": 1.0,
+  "burst_share": 0.279,
+  "ok": true
+ },
+ "iv_entries": {
+  "bs_free": {
+   "n_arm": 982,
+   "n_ctl": 982,
+   "matched_share_of_ctl": 0.998982,
+   "only_arm": 1,
+   "only_ctl": 1,
+   "ok": true
+  },
+  "bs_placebo": {
+   "n_arm": 982,
+   "n_ctl": 982,
+   "matched_share_of_ctl": 0.998982,
+   "only_arm": 1,
+   "only_ctl": 1,
+   "ok": true
+  },
+  "ok": true
+ },
+ "v_capital": {
+  "bs_free": {
+   "early": 1.0416,
+   "late": 0.9751,
+   "ok": true
+  },
+  "bs_placebo": {
+   "early": 0.9688,
+   "late": 0.9698,
+   "ok": true
+  },
+  "ok": true
+ },
+ "ok": true
+}

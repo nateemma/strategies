@@ -1,0 +1,232 @@
+== bs_neutral_b150w
+[06:58:43] f00: generating NNNC_BS_FREE_NEUTRAL_f00
+[06:58:46] f00: model already present — skipping training
+[06:58:46] f00: model OK; evaluating 20230101-20230401
+[06:58:58] f00: evaluated  n_trades=15
+[06:58:58] f08: generating NNNC_BS_FREE_NEUTRAL_f08
+[06:58:58] f08: model already present — skipping training
+[06:58:58] f08: model OK; evaluating 20241221-20250321
+[06:59:12] f08: evaluated  n_trades=92
+[06:59:12] DONE 2/2 folds in 0.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_bs_neutral_b150w_seed1.json
+== w_free_b150w
+[06:59:12] f00: generating NNNC_W_FREE_f00
+[06:59:15] f00: model already present — skipping training
+[06:59:15] f00: model OK; evaluating 20230101-20230401
+[06:59:27] f00: evaluated  n_trades=15
+[06:59:27] f01: generating NNNC_W_FREE_f01
+[06:59:27] f01: model already present — skipping training
+[06:59:27] f01: model OK; evaluating 20230401-20230630
+[06:59:40] f01: evaluated  n_trades=37
+[06:59:40] f02: generating NNNC_W_FREE_f02
+[06:59:40] f02: model already present — skipping training
+[06:59:40] f02: model OK; evaluating 20230630-20230928
+[06:59:52] f02: evaluated  n_trades=17
+[06:59:52] f03: generating NNNC_W_FREE_f03
+[06:59:52] f03: model already present — skipping training
+[06:59:52] f03: model OK; evaluating 20230928-20231227
+[07:00:05] f03: evaluated  n_trades=75
+[07:00:05] f04: generating NNNC_W_FREE_f04
+[07:00:06] f04: model already present — skipping training
+[07:00:06] f04: model OK; evaluating 20231227-20240326
+[07:00:19] f04: evaluated  n_trades=122
+[07:00:19] f05: generating NNNC_W_FREE_f05
+[07:00:19] f05: model already present — skipping training
+[07:00:19] f05: model OK; evaluating 20240326-20240624
+[07:00:33] f05: evaluated  n_trades=72
+[07:00:33] f06: generating NNNC_W_FREE_f06
+[07:00:33] f06: model already present — skipping training
+[07:00:33] f06: model OK; evaluating 20240624-20240922
+[07:00:46] f06: evaluated  n_trades=41
+[07:00:46] f07: generating NNNC_W_FREE_f07
+[07:00:46] f07: model already present — skipping training
+[07:00:46] f07: model OK; evaluating 20240922-20241221
+[07:00:59] f07: evaluated  n_trades=125
+[07:00:59] f08: generating NNNC_W_FREE_f08
+[07:00:59] f08: model already present — skipping training
+[07:00:59] f08: model OK; evaluating 20241221-20250321
+[07:01:13] f08: evaluated  n_trades=92
+[07:01:13] f09: generating NNNC_W_FREE_f09
+[07:01:13] f09: model already present — skipping training
+[07:01:13] f09: model OK; evaluating 20250321-20250619
+[07:01:26] f09: evaluated  n_trades=32
+[07:01:26] f10: generating NNNC_W_FREE_f10
+[07:01:26] f10: model already present — skipping training
+[07:01:26] f10: model OK; evaluating 20250619-20250917
+[07:01:39] f10: evaluated  n_trades=5
+[07:01:39] f11: generating NNNC_W_FREE_f11
+[07:01:39] f11: model already present — skipping training
+[07:01:39] f11: model OK; evaluating 20250917-20251216
+[07:01:55] f11: evaluated  n_trades=263
+[07:01:55] f12: generating NNNC_W_FREE_f12
+[07:01:55] f12: model already present — skipping training
+[07:01:55] f12: model OK; evaluating 20251216-20260316
+[07:02:07] f12: evaluated  n_trades=23
+[07:02:07] f13: generating NNNC_W_FREE_f13
+[07:02:07] f13: model already present — skipping training
+[07:02:07] f13: model OK; evaluating 20260316-20260614
+[07:02:20] f13: evaluated  n_trades=43
+[07:02:20] f14: generating NNNC_W_FREE_f14
+[07:02:20] f14: model already present — skipping training
+[07:02:20] f14: model OK; evaluating 20260614-20260907
+[07:02:33] f14: evaluated  n_trades=20
+[07:02:33] DONE 15/15 folds in 3.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_w_free_b150w_seed1.json
+== bs_free_b150w
+[07:02:33] f00: generating NNNC_BS_FREE_f00
+[07:02:37] f00: model already present — skipping training
+[07:02:37] f00: model OK; evaluating 20230101-20230401
+[07:02:49] f00: evaluated  n_trades=15
+[07:02:49] f01: generating NNNC_BS_FREE_f01
+[07:02:49] f01: model already present — skipping training
+[07:02:49] f01: model OK; evaluating 20230401-20230630
+[07:03:01] f01: evaluated  n_trades=37
+[07:03:01] f02: generating NNNC_BS_FREE_f02
+[07:03:01] f02: model already present — skipping training
+[07:03:01] f02: model OK; evaluating 20230630-20230928
+[07:03:14] f02: evaluated  n_trades=17
+[07:03:14] f03: generating NNNC_BS_FREE_f03
+[07:03:14] f03: model already present — skipping training
+[07:03:14] f03: model OK; evaluating 20230928-20231227
+[07:03:27] f03: evaluated  n_trades=75
+[07:03:27] f04: generating NNNC_BS_FREE_f04
+[07:03:27] f04: model already present — skipping training
+[07:03:27] f04: model OK; evaluating 20231227-20240326
+[07:03:41] f04: evaluated  n_trades=122
+[07:03:41] f05: generating NNNC_BS_FREE_f05
+[07:03:41] f05: model already present — skipping training
+[07:03:41] f05: model OK; evaluating 20240326-20240624
+[07:03:54] f05: evaluated  n_trades=72
+[07:03:54] f06: generating NNNC_BS_FREE_f06
+[07:03:54] f06: model already present — skipping training
+[07:03:54] f06: model OK; evaluating 20240624-20240922
+[07:04:07] f06: evaluated  n_trades=41
+[07:04:07] f07: generating NNNC_BS_FREE_f07
+[07:04:07] f07: model already present — skipping training
+[07:04:07] f07: model OK; evaluating 20240922-20241221
+[07:04:21] f07: evaluated  n_trades=125
+[07:04:21] f08: generating NNNC_BS_FREE_f08
+[07:04:21] f08: model already present — skipping training
+[07:04:21] f08: model OK; evaluating 20241221-20250321
+[07:04:34] f08: evaluated  n_trades=92
+[07:04:34] f09: generating NNNC_BS_FREE_f09
+[07:04:34] f09: model already present — skipping training
+[07:04:34] f09: model OK; evaluating 20250321-20250619
+[07:04:47] f09: evaluated  n_trades=32
+[07:04:47] f10: generating NNNC_BS_FREE_f10
+[07:04:47] f10: model already present — skipping training
+[07:04:47] f10: model OK; evaluating 20250619-20250917
+[07:04:59] f10: evaluated  n_trades=5
+[07:04:59] f11: generating NNNC_BS_FREE_f11
+[07:04:59] f11: model already present — skipping training
+[07:04:59] f11: model OK; evaluating 20250917-20251216
+[07:05:15] f11: evaluated  n_trades=263
+[07:05:15] f12: generating NNNC_BS_FREE_f12
+[07:05:15] f12: model already present — skipping training
+[07:05:15] f12: model OK; evaluating 20251216-20260316
+[07:05:28] f12: evaluated  n_trades=23
+[07:05:28] f13: generating NNNC_BS_FREE_f13
+[07:05:28] f13: model already present — skipping training
+[07:05:28] f13: model OK; evaluating 20260316-20260614
+[07:05:41] f13: evaluated  n_trades=43
+[07:05:41] f14: generating NNNC_BS_FREE_f14
+[07:05:41] f14: model already present — skipping training
+[07:05:41] f14: model OK; evaluating 20260614-20260907
+[07:05:53] f14: evaluated  n_trades=20
+[07:05:53] DONE 15/15 folds in 3.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_bs_free_b150w_seed1.json
+== bs_placebo_b150w
+[07:05:54] f00: generating NNNC_BS_FREE_PLACEBO_f00
+[07:05:57] f00: model already present — skipping training
+[07:05:57] f00: model OK; evaluating 20230101-20230401
+[07:06:10] f00: evaluated  n_trades=15
+[07:06:10] f01: generating NNNC_BS_FREE_PLACEBO_f01
+[07:06:10] f01: model already present — skipping training
+[07:06:10] f01: model OK; evaluating 20230401-20230630
+[07:06:22] f01: evaluated  n_trades=37
+[07:06:22] f02: generating NNNC_BS_FREE_PLACEBO_f02
+[07:06:22] f02: model already present — skipping training
+[07:06:22] f02: model OK; evaluating 20230630-20230928
+[07:06:35] f02: evaluated  n_trades=17
+[07:06:35] f03: generating NNNC_BS_FREE_PLACEBO_f03
+[07:06:35] f03: model already present — skipping training
+[07:06:35] f03: model OK; evaluating 20230928-20231227
+[07:06:48] f03: evaluated  n_trades=75
+[07:06:48] f04: generating NNNC_BS_FREE_PLACEBO_f04
+[07:06:48] f04: model already present — skipping training
+[07:06:48] f04: model OK; evaluating 20231227-20240326
+[07:07:02] f04: evaluated  n_trades=122
+[07:07:02] f05: generating NNNC_BS_FREE_PLACEBO_f05
+[07:07:02] f05: model already present — skipping training
+[07:07:02] f05: model OK; evaluating 20240326-20240624
+[07:07:15] f05: evaluated  n_trades=72
+[07:07:15] f06: generating NNNC_BS_FREE_PLACEBO_f06
+[07:07:15] f06: model already present — skipping training
+[07:07:15] f06: model OK; evaluating 20240624-20240922
+[07:07:29] f06: evaluated  n_trades=41
+[07:07:29] f07: generating NNNC_BS_FREE_PLACEBO_f07
+[07:07:29] f07: model already present — skipping training
+[07:07:29] f07: model OK; evaluating 20240922-20241221
+[07:07:42] f07: evaluated  n_trades=125
+[07:07:42] f08: generating NNNC_BS_FREE_PLACEBO_f08
+[07:07:42] f08: model already present — skipping training
+[07:07:42] f08: model OK; evaluating 20241221-20250321
+[07:07:56] f08: evaluated  n_trades=92
+[07:07:56] f09: generating NNNC_BS_FREE_PLACEBO_f09
+[07:07:56] f09: model already present — skipping training
+[07:07:56] f09: model OK; evaluating 20250321-20250619
+[07:08:09] f09: evaluated  n_trades=32
+[07:08:09] f10: generating NNNC_BS_FREE_PLACEBO_f10
+[07:08:09] f10: model already present — skipping training
+[07:08:09] f10: model OK; evaluating 20250619-20250917
+[07:08:22] f10: evaluated  n_trades=5
+[07:08:22] f11: generating NNNC_BS_FREE_PLACEBO_f11
+[07:08:22] f11: model already present — skipping training
+[07:08:22] f11: model OK; evaluating 20250917-20251216
+[07:08:38] f11: evaluated  n_trades=263
+[07:08:38] f12: generating NNNC_BS_FREE_PLACEBO_f12
+[07:08:38] f12: model already present — skipping training
+[07:08:38] f12: model OK; evaluating 20251216-20260316
+[07:08:51] f12: evaluated  n_trades=23
+[07:08:51] f13: generating NNNC_BS_FREE_PLACEBO_f13
+[07:08:51] f13: model already present — skipping training
+[07:08:51] f13: model OK; evaluating 20260316-20260614
+[07:09:04] f13: evaluated  n_trades=43
+[07:09:04] f14: generating NNNC_BS_FREE_PLACEBO_f14
+[07:09:04] f14: model already present — skipping training
+[07:09:04] f14: model OK; evaluating 20260614-20260907
+[07:09:17] f14: evaluated  n_trades=20
+[07:09:17] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_bs_placebo_b150w_seed1.json
+== w_free_y22_b150w
+[07:09:18] f00: generating NNNC_W_FREE_Y22_f00
+[07:09:21] f00: model already present — skipping training
+[07:09:21] f00: model OK; evaluating 20220101-20220401
+[07:09:36] f00: evaluated  n_trades=154
+[07:09:36] f01: generating NNNC_W_FREE_Y22_f01
+[07:09:36] f01: model already present — skipping training
+[07:09:36] f01: model OK; evaluating 20220401-20220701
+[07:09:52] f01: evaluated  n_trades=269
+[07:09:52] f02: generating NNNC_W_FREE_Y22_f02
+[07:09:52] f02: model already present — skipping training
+[07:09:52] f02: model OK; evaluating 20220701-20221001
+[07:10:06] f02: evaluated  n_trades=87
+[07:10:06] f03: generating NNNC_W_FREE_Y22_f03
+[07:10:06] f03: model already present — skipping training
+[07:10:06] f03: model OK; evaluating 20221001-20230101
+[07:10:20] f03: evaluated  n_trades=92
+[07:10:20] DONE 4/4 folds in 1.0 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_w_free_y22_b150w_seed1.json
+== bs_free_y22_b150w
+[07:10:21] f00: generating NNNC_BS_FREE_Y22_f00
+[07:10:24] f00: model already present — skipping training
+[07:10:24] f00: model OK; evaluating 20220101-20220401
+[07:10:38] f00: evaluated  n_trades=154
+[07:10:38] f01: generating NNNC_BS_FREE_Y22_f01
+[07:10:38] f01: model already present — skipping training
+[07:10:38] f01: model OK; evaluating 20220401-20220701
+[07:10:54] f01: evaluated  n_trades=269
+[07:10:54] f02: generating NNNC_BS_FREE_Y22_f02
+[07:10:54] f02: model already present — skipping training
+[07:10:54] f02: model OK; evaluating 20220701-20221001
+[07:11:09] f02: evaluated  n_trades=87
+[07:11:09] f03: generating NNNC_BS_FREE_Y22_f03
+[07:11:09] f03: model already present — skipping training
+[07:11:09] f03: model OK; evaluating 20221001-20230101
+[07:11:22] f03: evaluated  n_trades=92
+[07:11:22] DONE 4/4 folds in 1.0 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_bs_free_y22_b150w_seed1.json

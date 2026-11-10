@@ -52,3 +52,31 @@ Diagnosis (dates and stakes only): the 25 control-only entries fall on clustered
 wallet (18/25 >= 1500), so freqtrade has no balance for the next entry; the rest are knock-on (one trade per pair).
 The control never exceeds 10 x 150 = 1500. The sizer is capital-neutral per trade on average but NOT at each moment,
 because bursts cluster in time; the placebo's hash flag does not cluster, so it never hits the ceiling.
+
+## Amendment b150w result 2026-11-10: PASS (PROVISIONAL)
+
+preregistration_b150w.json (bf44c2c3): base 150, wallet 2500, check iv unchanged. All five instrument checks pass
+(neutral == control; burst x1.484 / calm x0.824, dose 1.80, 13/13 folds; tags 100%; entries 99.9%; capital
+1.04 / 0.98). Verdict (report_b150w.md):
+
+| arm vs w_free_b150w (47.89 pp) | pp | early | late | paired | p | Sharpe | maxDD |
+|---|---|---|---|---|---|---|---|
+| bs_free_b150w | 59.89 | +5.55 | +6.45 | IMPROVED +11.99 | 0.0003 | IMPROVED | UNCHANGED |
+| bs_placebo_b150w | 45.97 | -0.66 | -1.27 | UNCHANGED -1.93 | 0.54 | UNCHANGED | UNCHANGED |
+
+E0 (2022): -3.85 vs -13.66 pp (+9.81). Late net15 per arm: control -54.6 USDT, sizer +111.8.
+
+Descriptive (read only after the verdict):
+- The control's trades at wallet 1666.67 and 2500 are identical (982 trades).
+- b150 (wallet ceiling): sizer 86.31 vs control 71.84 (+14.47 pp on that wallet's scale, about +9.6 at the 2500
+  scale). So the ceiling cost about 2.3 pp, and clustered bursts need capital headroom.
+- The recorded 900-base w_free is 57.37 pp; 150 vs 900 is a different book scale, so it isn't comparable.
+
+Caveats:
+- PROVISIONAL: one era plus E0, and the late half is not blind (045 read the offline split).
+- The third registration of this study; v1 and b150 failed their instrument checks, with no P&L read.
+- The 036 cost model is not fitted. Burst trades are volatility bursts, where slippage is likely higher than the
+  flat 15 bp.
+- T020 lookahead-analysis did not run: under FT_MODEL_EVAL_STRICT it resolves model key d9c12339... (not the
+  backtest's ec1ada7b...) and refuses to train (lookahead_f08.log). The burst flag itself is the closed signal
+  bar's value from the causality-checked 037 cache, and check iii found it equal to the tag on 100% of trades.
