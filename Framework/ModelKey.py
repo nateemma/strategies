@@ -246,14 +246,20 @@ def _file_inputs(cls, attrs: dict, storage: Path) -> dict:
     return files
 
 
+#: read-only run modes that narrow exchange.pair_whitelist: plot-dataframe (`-p`) and freqtrade's
+#: lookahead-/recursive-analysis, which run as util_no_exchange and rewrite pair_whitelist to the single
+#: pair under test for every signal they re-check (freqtrade/optimize/analysis/lookahead.py prepare_data)
+READONLY_MODES = {"plot": "plot", "util_no_exchange": "lookahead/recursive analysis"}
+
+
 def _key_whitelist(config: dict):
-    """The whitelist the key uses: the run's, except in plot mode. freqtrade's `-p` overwrites
-    exchange.pair_whitelist with the plotted pairs, which would key a model nobody trained; when
-    every plotted pair is in the configured whitelist (kept in `original_config`), a plot keys on
-    that whitelist. Every other run mode keys on the run's whitelist, unchanged."""
+    """The whitelist the key uses: the run's, except in a read-only mode that narrows it (READONLY_MODES).
+    There the narrowed whitelist would key a model nobody trained; when every pair in it is in the
+    configured whitelist (kept in `original_config`), the run keys on that whitelist. Every other run
+    mode keys on the run's whitelist, unchanged."""
     wl = (config.get("exchange") or {}).get("pair_whitelist")
     mode = config.get("runmode")
-    if getattr(mode, "value", mode) == "plot":
+    if getattr(mode, "value", mode) in READONLY_MODES:
         orig = ((config.get("original_config") or {}).get("exchange") or {}).get("pair_whitelist")
         if orig and wl and set(wl) <= set(orig):
             return orig
@@ -278,11 +284,12 @@ def _live(config: dict) -> bool:
     return getattr(mode, "value", mode) in ("dry_run", "live")
 
 
-def _plot(config: dict) -> bool:
-    """plot-dataframe only reads signals: it never trains, so missing weights refuse (a model trained
-    on the plot window would plot in-sample signals)."""
+def _plot(config: dict) -> str | None:
+    """A read-only mode (plot-dataframe, lookahead-/recursive-analysis) only reads signals: it never
+    trains, so missing weights refuse (a model trained on the plot window would plot in-sample signals;
+    one trained inside a bias test would test a different model). Returns the mode's name, or None."""
     mode = config.get("runmode")
-    return getattr(mode, "value", mode) == "plot"
+    return READONLY_MODES.get(getattr(mode, "value", mode))
 
 
 def resolve(cls, config: dict, storage: Path | None = None) -> dict:
@@ -376,7 +383,7 @@ def mainline_stem(storage: Path, key: dict) -> Path:
 
 def locate_for(cls, config: dict, class_name: str | None = None,
                storage: Path | None = None, keyed_only: bool = False) -> Location:
-    """Where `cls`'s weights are (see module docstring). Never trains; strict mode and plot mode raise.
+    """Where `cls`'s weights are (see module docstring). Never trains; strict mode and read-only modes raise.
     `keyed_only` ignores the mainline scheme (adopt-mainline reads the keyed weights). A mainline
     class with no mainline weights still finds weights it already has (index, class-named legacy
     directory, keyed directory), so nothing trained before mainline naming is orphaned."""
@@ -394,8 +401,8 @@ def locate_for(cls, config: dict, class_name: str | None = None,
         if found is not None:
             return found
         if _plot(config):
-            raise ModelMissing(f"{name}: no mainline weights at {stem.parent} (shape {prefix}__{hs}); a plot "
-                               f"never trains: train with a backtest of this class first.")
+            raise ModelMissing(f"{name}: no mainline weights at {stem.parent} (shape {prefix}__{hs}); a "
+                               f"{_plot(config)} never trains: train with a backtest of this class first.")
         if strict() and not _live(config):
             raise ModelMissing(f"{name}: no mainline weights at {stem.parent} (shape {prefix}__{hs}); strict "
                                f"walk-forward evaluation refuses to train.")
@@ -410,8 +417,8 @@ def locate_for(cls, config: dict, class_name: str | None = None,
         return found
     if _plot(config):
         raise ModelMissing(
-            f"{name}: no weights for model key {prefix}__{h}; a plot never trains (plot with the config "
-            f"the weights were trained under, and only its whitelisted pairs). Key: {canonical(key)}")
+            f"{name}: no weights for model key {prefix}__{h}; a {_plot(config)} never trains (run it with the "
+            f"config the weights were trained under, and only its whitelisted pairs). Key: {canonical(key)}")
     if strict():
         raise ModelMissing(
             f"{name}: no weights for model key {prefix}__{h} (strict walk-forward evaluation "

@@ -77,6 +77,11 @@ Caveats:
 - The third registration of this study; v1 and b150 failed their instrument checks, with no P&L read.
 - The 036 cost model is not fitted. Burst trades are volatility bursts, where slippage is likely higher than the
   flat 15 bp.
-- T020 lookahead-analysis did not run: under FT_MODEL_EVAL_STRICT it resolves model key d9c12339... (not the
-  backtest's ec1ada7b...) and refuses to train (lookahead_f08.log). The burst flag itself is the closed signal
-  bar's value from the causality-checked 037 cache, and check iii found it equal to the tag on 100% of trades.
+- T020 lookahead-analysis (2026-11-10, after the ModelKey fix): NNNC_BS_FREE_f08, 20 signals: **0 biased entry and 0
+  biased exit signals**. has_bias = Yes only from regime/risk/flow/momentum and %train_*. Those are training labels
+  (centred rolling windows, deliberately forward-looking), not among the model's 24 input features (one_hot_columns
+  empty), and not read by entry/exit logic. Clean for decisions.
+  The first attempt failed because freqtrade's lookahead-/recursive-analysis rewrite pair_whitelist to the single
+  pair under test (optimize/analysis/lookahead.py:115, recursive.py:143), and the whitelist is part of the model
+  key. Framework/ModelKey now keys util_no_exchange runs on the configured whitelist, as it did for plot, and these
+  read-only runs never train. Backtest keys are unchanged (ec1ada7b).

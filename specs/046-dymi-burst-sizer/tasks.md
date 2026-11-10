@@ -93,7 +93,7 @@
 - [X] T018 **GATE (user input)**: backtests (T019+) need the 036 gate open or the user's go-ahead (R9).
 - [X] T019 `run --arm bs_neutral` → `instrument` (check i). Then the remaining arms, sequentially. Then
   `instrument` → `judge` → `report`.
-- [ ] T020 freqtrade lookahead-analysis on NNNC_BS_FREE_f08 (R8).
+- [X] T020 freqtrade lookahead-analysis on NNNC_BS_FREE_f08 (R8).
 - [ ] T021 Re-run instrument/judge/report and confirm byte-identical output (FR-013). Run the test suites:
   - `research/burst_sizer/tests`, `utils/tests`, `research/indicator_voi/tests`.
 

@@ -161,6 +161,24 @@ def test_pair_override_still_moves_the_key_outside_plot(storage):
         assert _h(_cls(), _with_pairs(["SOL/USDT"], mode)) != _h(_cls())
 
 
+def test_lookahead_analysis_of_a_whitelisted_pair_keys_on_the_configured_whitelist(storage):
+    """freqtrade lookahead-/recursive-analysis run as util_no_exchange and narrow pair_whitelist to the
+    pair under test (optimize/analysis/lookahead.py prepare_data)."""
+    from freqtrade.enums import RunMode
+
+    assert _h(_cls(), _with_pairs(["SOL/USDT"], RunMode.UTIL_NO_EXCHANGE)) == _h(_cls())
+    assert _h(_cls(), _with_pairs(["BTC/USDT"], RunMode.UTIL_NO_EXCHANGE)) != _h(_cls())
+
+
+def test_lookahead_analysis_never_trains(storage):
+    from freqtrade.enums import RunMode
+
+    with pytest.raises(MK.ModelMissing, match="lookahead/recursive analysis never trains"):
+        MK.locate_for(_pinned(), _with_pairs(["SOL/USDT"], RunMode.UTIL_NO_EXCHANGE))
+    loc = _train_stub(storage, _pinned())
+    assert MK.locate_for(_pinned(), _with_pairs(["SOL/USDT"], RunMode.UTIL_NO_EXCHANGE)).path == loc.path
+
+
 def test_plot_of_a_pair_outside_the_whitelist_is_not_redirected(storage):
     from freqtrade.enums import RunMode
 
