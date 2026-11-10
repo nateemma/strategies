@@ -61,6 +61,7 @@ def main() -> int:
             w(f"- **{k}**: {'OK' if x.get('ok') else 'FAILED'} — `{json.dumps({a: b for a, b in x.items() if a not in ('ok',) and not isinstance(b, dict)}, default=str)[:300]}`")
     pos = s1.get("controls", {}).get("positive", {})
     for h, r in pos.items():
+        h = h.replace("ctl_fwd_16", "ctl_fwd (h=16, the amended control)")
         w(f"  - positive control h={h}: raw gain late {_f(r['gain']['late'])} (p99 {_f(r['p99_raw']['late'])}), "
           f"E0 {_f(r['gain']['E0'])} (p99 {_f(r['p99_raw']['E0'])}); stratified late {_f(r['sgain']['late'])}, E0 {_f(r['sgain']['E0'])}")
     w(f"\nEvents: {ev.get('n_event_rows')} rows, {ev.get('n_eligible')} eligible; excluded {ev.get('reasons')}; aliases "

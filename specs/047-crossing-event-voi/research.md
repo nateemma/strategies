@@ -151,3 +151,12 @@ This gives 40 grammar series plus the positive control: 6 in family (a), 11 in (
   - an input file is newer than the stage's prerequisite outputs.
 
   All seeds are fixed. Outputs are written with sorted keys and fixed float rounding, so that SC-004's byte-identical re-run holds.
+
+## Amendment 2026-11-10 (after the v1 instrument failure, before any event row was scored)
+
+The registered positive control (ctl_bbmid up at h = 4 and 16) failed. At h = 16 E0 was +7.70 against a p99 of
+7.85; at h = 4 late was −0.48 and E0 −0.39. The pipeline is sound: the native and ZLEMA checks are exact, the trade
+table matches, and the random control fails everywhere. The control was the problem: this book exits by model
+signal, 2.2% take-profit or grace stop, not at the middle band. Replaced with 045's construction: ctl_fwd = the
+trade's own fwd_ret(16) > its pooled median (raw pass required). The ctl_bbmid rows are kept as descriptive.
+v1 evidence: results/instrument_v1_failed.json.

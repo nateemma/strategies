@@ -374,7 +374,7 @@
  "instrument": {
   "a_native": "per-bar agreement of up/down crossing indicators of (base:macd - base:macdsignal) vs base:macdhist >= 0.999 over data_ok bars (Jaccard reported)",
   "b_zlema": "1000 seeded random bars per pair: ZLEMA(6, 48) on the series truncated at the bar equals the full-series value (relative diff <= 1e-9)",
-  "c_positive": "ctl_bbmid (close crosses up through the Bollinger middle) raw gain passes (> p99 late and E0) at h = 4 and h = 16 (amended before registration from h 16/48: at h >= 48 it fires on 99%+ of trades and is degenerate)",
+  "c_positive": "AMENDED 2026-11-10 after the v1 instrument failed (results/instrument_v1_failed.json; no event row was scored): ctl_fwd = the trade's own fwd_ret(16) > its pooled median over matched trades (045's positive-control construction, no P&L in the threshold); its raw gain must pass (> p99 late and E0). v1's ctl_bbmid (close crosses up through the middle band) was a poor control: this book exits by model / 2.2% take-profit / grace stop, not at the middle band, so reaching it within 4 bars did not mark better trades (late -0.48, E0 -0.39) and at h=16 E0 missed p99 by 0.15. ctl_bbmid rows stay in stage1.json as descriptive.",
   "d_random": "ctl_random (seeded per-pair random event at ctl_bbmid-up candidate base rates, seed 4700+h) fails stage 1 at every horizon",
   "e_table": "045 trade table row count and sha1 equal the registered values",
   "fail": "INSTRUMENT_FAILED: no event row is scored"
@@ -393,5 +393,12 @@
   "breakeven": "flip the perfect bit with prob q in 0..0.5 step 0.025, 200 seeds (seed 4800+1000 qi+k); break-even BA = the BA (mean over seeds) where min over late/E0 of (median gain - p95 of the perfect bit's side-fixed null) first falls to <= 0, linearly interpolated"
  },
  "verdict": "INSTRUMENT_FAILED | NO_CANDIDATE | CANDIDATES(list, each MECHANICAL or FORECAST); stopped_at for the top 20 by stat",
- "adoption": "none: a CANDIDATE is a lead for a later pre-registered sizer/filter backtest; promotion is the user's call"
+ "adoption": "none: a CANDIDATE is a lead for a later pre-registered sizer/filter backtest; promotion is the user's call",
+ "amendments": [
+  {
+   "date": "2026-11-10",
+   "what": "positive control ctl_bbmid (h 4/16) -> ctl_fwd (fwd_ret(16) > median)",
+   "why": "v1 control does not carry guaranteed value for this book (see instrument_v1_failed.json); no event P&L read"
+  }
+ ]
 }

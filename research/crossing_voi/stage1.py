@@ -96,15 +96,20 @@ def main() -> int:
     era, net5, net15, _ = prepare(tr, ev)
     u = S.shift_u(C.N_SHIFTS, C.SEED)
     sc = lambda k: score(ev[k].to_numpy(), ev[f"fwd_{k.split('|')[2]}"].to_numpy(), era, net5, net15, u)  # noqa: E731
-    pos = {h: sc(C.key(G.POSITIVE, "up", h)) for h in (4, 16)}
+    pos = {h: sc(C.key(G.POSITIVE, "up", h)) for h in (4, 16)}          # descriptive since the amendment
+    f16 = ev["fwd_16"].to_numpy()
+    ok16 = np.isfinite(f16)
+    bfwd = np.where(ok16, (f16 > np.median(f16[ok16])).astype(np.int8), -1).astype(np.int8)
+    ctl_fwd = score(bfwd, f16, era, net5, net15, u)
     rnd = {h: sc(C.key(G.RANDOM, "up", h)) for h in C.HORIZONS}
-    c_ok = all(r["pass_raw"] for r in pos.values())
+    c_ok = bool(ctl_fwd["pass_raw"])
     d_ok = not any(r["pass"] for r in rnd.values())
-    ins["c_positive_control"] = {"ok": bool(c_ok), **{str(h): r for h, r in pos.items()}}
+    ins["c_positive_control"] = {"ok": c_ok, "ctl_fwd_16": ctl_fwd,
+                                 "ctl_bbmid_descriptive": {str(h): r for h, r in pos.items()}}
     ins["d_random_control"] = {"ok": bool(d_ok), **{str(h): r for h, r in rnd.items()}}
     ins["ok"] = bool(ins["ok_abe"] and c_ok and d_ok)
     C.write_json(C.INSTRUMENT, ins)
-    print(f"controls: positive raw pass h4/h16 {[pos[h]['pass_raw'] for h in (4, 16)]}; "
+    print(f"controls: ctl_fwd raw pass {c_ok} (bbmid h4/h16 {[pos[h]['pass_raw'] for h in (4, 16)]}); "
           f"random pass {[rnd[h]['pass'] for h in C.HORIZONS]}", flush=True)
     if not ins["ok"]:
         C.write_json(C.STAGE1, {"instrument_ok": False, "rows": {}})
@@ -123,7 +128,7 @@ def main() -> int:
            "n_survivors": len(surv), "survivors": surv, "selection_stage2": surv[:C.MAX_SURVIVORS], "top20": top,
            "groups": groups(surv, ev) if surv else [], "chance": {**ch, "expected_passes": round(ch["rate"] * len(elig), 2),
                                                                   "analytic_n_1e-4": round(len(elig) * 1e-4, 4)},
-           "controls": {"positive": pos, "random": rnd}, "rows": rows}
+           "controls": {"positive": {"ctl_fwd_16": ctl_fwd, **{str(h): r for h, r in pos.items()}}, "random": rnd}, "rows": rows}
     C.write_json(C.STAGE1, out)
     print(f"stage 1: {len(elig)} eligible, {out['n_pass_raw']} pass raw, {len(surv)} survivors "
           f"(chance {out['chance']['expected_passes']}): {surv[:10]}")
