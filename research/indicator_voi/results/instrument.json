@@ -1,0 +1,258 @@
+{
+ "a_cache_equals_census": {
+  "n_census": 17944,
+  "n_matched": 17608,
+  "bit_agreement": 0.999943,
+  "value_close_1e-4": 0.997331,
+  "ok": true
+ },
+ "b_split_reproduced": {
+  "eras": {
+   "E0": {
+    "b1_census_split": {
+     "bit1_width_holds": {
+      "n": 313,
+      "net5": -1659.0
+     },
+     "bit0_width_collapses": {
+      "n": 289,
+      "net5": -172.5
+     }
+    },
+    "b1_ref": {
+     "bit1_width_holds": {
+      "n": 313,
+      "net5": -1659.0
+     },
+     "bit0_width_collapses": {
+      "n": 289,
+      "net5": -172.5
+     }
+    },
+    "b1_ok": true,
+    "b2_cache_split": {
+     "bit1_width_holds": {
+      "n": 302,
+      "net5": -1382.5
+     },
+     "bit0_width_collapses": {
+      "n": 287,
+      "net5": -184.9
+     }
+    },
+    "b2_census_split_same_trades": {
+     "bit1_width_holds": {
+      "n": 302,
+      "net5": -1382.5
+     },
+     "bit0_width_collapses": {
+      "n": 287,
+      "net5": -184.9
+     }
+    },
+    "b2_ok": true,
+    "cache_unmatched": {
+     "n": 13,
+     "net5": -264.1,
+     "pairs": {
+      "LINK/USDT": 3,
+      "NEAR/USDT": 8,
+      "ZEC/USDT": 2
+     },
+     "first": "2022-01-20 17:00:00+00:00",
+     "last": "2022-01-27 23:45:00+00:00"
+    }
+   },
+   "early": {
+    "b1_census_split": {
+     "bit1_width_holds": {
+      "n": 226,
+      "net5": 2058.2
+     },
+     "bit0_width_collapses": {
+      "n": 275,
+      "net5": 1929.2
+     }
+    },
+    "b1_ref": {
+     "bit1_width_holds": {
+      "n": 226,
+      "net5": 2058.2
+     },
+     "bit0_width_collapses": {
+      "n": 275,
+      "net5": 1929.2
+     }
+    },
+    "b1_ok": true,
+    "b2_cache_split": {
+     "bit1_width_holds": {
+      "n": 226,
+      "net5": 2058.2
+     },
+     "bit0_width_collapses": {
+      "n": 275,
+      "net5": 1929.2
+     }
+    },
+    "b2_census_split_same_trades": {
+     "bit1_width_holds": {
+      "n": 226,
+      "net5": 2058.2
+     },
+     "bit0_width_collapses": {
+      "n": 275,
+      "net5": 1929.2
+     }
+    },
+    "b2_ok": true,
+    "cache_unmatched": {
+     "n": 0,
+     "net5": 0.0,
+     "pairs": {},
+     "first": null,
+     "last": null
+    }
+   },
+   "late": {
+    "b1_census_split": {
+     "bit1_width_holds": {
+      "n": 271,
+      "net5": 157.6
+     },
+     "bit0_width_collapses": {
+      "n": 207,
+      "net5": 1080.9
+     }
+    },
+    "b1_ref": {
+     "bit1_width_holds": {
+      "n": 271,
+      "net5": 157.6
+     },
+     "bit0_width_collapses": {
+      "n": 207,
+      "net5": 1080.9
+     }
+    },
+    "b1_ok": true,
+    "b2_cache_split": {
+     "bit1_width_holds": {
+      "n": 271,
+      "net5": 157.6
+     },
+     "bit0_width_collapses": {
+      "n": 207,
+      "net5": 1080.9
+     }
+    },
+    "b2_census_split_same_trades": {
+     "bit1_width_holds": {
+      "n": 271,
+      "net5": 157.6
+     },
+     "bit0_width_collapses": {
+      "n": 207,
+      "net5": 1080.9
+     }
+    },
+    "b2_ok": true,
+    "cache_unmatched": {
+     "n": 0,
+     "net5": 0.0,
+     "pairs": {},
+     "first": null,
+     "last": null
+    }
+   }
+  },
+  "ok": true
+ },
+ "c_positive_control_passes": {
+  "ok": true,
+  "direction": 1,
+  "gain": {
+   "E0": 20.3805,
+   "early": 6.7537,
+   "late": 12.669
+  },
+  "gain15": {
+   "E0": 20.405,
+   "early": 6.7309,
+   "late": 12.6222
+  },
+  "null_p95": {
+   "late": 2.8721,
+   "E0": 3.9188
+  },
+  "null_p99": {
+   "late": 4.6254,
+   "E0": 6.1494
+  },
+  "rank": {
+   "late": 1.0,
+   "E0": 1.0
+  },
+  "stratified_gain": {
+   "E0": 0.8785,
+   "early": 0.038,
+   "late": 0.3896
+  },
+  "n_kept": {
+   "E0": 276,
+   "early": 277,
+   "late": 232
+  },
+  "n": {
+   "E0": 589,
+   "early": 503,
+   "late": 478
+  },
+  "pass": true,
+  "spearman_fwd": 1.0
+ },
+ "d_placebo_fails": {
+  "ok": true,
+  "direction": 0,
+  "gain": {
+   "E0": -1.4307,
+   "early": 0.8284,
+   "late": 2.2014
+  },
+  "gain15": {
+   "E0": -1.4776,
+   "early": 0.8132,
+   "late": 2.2077
+  },
+  "null_p95": {
+   "late": 2.8336,
+   "E0": 3.8058
+  },
+  "null_p99": {
+   "late": 3.3739,
+   "E0": 5.1152
+  },
+  "rank": {
+   "late": 0.897,
+   "E0": 0.253
+  },
+  "stratified_gain": {
+   "E0": -1.7217,
+   "early": 1.0008,
+   "late": 2.2479
+  },
+  "n_kept": {
+   "E0": 291,
+   "early": 248,
+   "late": 246
+  },
+  "n": {
+   "E0": 589,
+   "early": 503,
+   "late": 478
+  },
+  "pass": false,
+  "spearman_fwd": 0.0056
+ },
+ "ok": true
+}

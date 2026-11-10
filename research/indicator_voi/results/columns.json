@@ -1,0 +1,7742 @@
+{
+ "AO:aosc": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.3460838198661804,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "APO:apo": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.18416666239500046,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Aroon:aroondown": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -21.428573608398438,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.479
+ },
+ "Aroon:aroonosc": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 42.85714340209961,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4968
+ },
+ "Aroon:aroonup": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 21.428571701049805,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4962
+ },
+ "BBBreakout:bb_lowerband": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.08283841609954834,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "BBBreakout:bb_middleband": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.6415419578552246,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "BBBreakout:bb_upperband": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -1.4681816101074219,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "BBRevert:bb_lowerband": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.08283841609954834,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "BBRevert:bb_middleband": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.6415419578552246,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "BBRevert:bb_upperband": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -1.4681816101074219,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "BOP:bop": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.2313266471028328,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "CCI:cci": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 100.12944030761719,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "CMF:cmf": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.1852981150150299,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 0.9958
+  },
+  "minority_share": 0.5
+ },
+ "CMO:cmo": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 33.74690246582031,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "COPP:copp": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 6.457606792449951,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "DCBreakout:dc_lower": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.020000457763671875,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4987
+ },
+ "DCBreakout:dc_upper": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -1.140000820159912,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "DCRevert:dc_lower": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.020000457763671875,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4987
+ },
+ "DCRevert:dc_upper": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -1.140000820159912,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "DYMI:dymi": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 13.698217391967773,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "DYMI:dymi_fast": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 13.698217391967773,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EFI:efi": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.210953950881958,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EMACross:ema_long": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.40258169174194336,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EMACross:ema_short": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.14389801025390625,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EMV:emv": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4643
+ },
+ "EWO:ewo": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.879376471042633,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:cg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03968930244445801,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:cg_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.743278980255127,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:cg_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.003693856531754136,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:cg_trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2975
+ },
+ "EhlersBase:cg_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1185
+ },
+ "EhlersBase:cg_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1127
+ },
+ "EhlersBase:cycle_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0363
+ },
+ "EhlersBase:dcperiod": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.37904834747314453,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:dpo": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.7815750241279602,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:dsp": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.13935834169387817,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:ebsw": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.49690763652324677,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:ebsw_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0022075154120102525,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:ebsw_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1414
+ },
+ "EhlersBase:ebsw_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1287
+ },
+ "EhlersBase:ema_fast": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:ema_slope": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03240959905087948,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:ema_slow": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:ht_leadsine": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.045317694544792175,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:ht_sine": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.4157803952693939,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:ht_trend_start": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0567
+ },
+ "EhlersBase:regime_score": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3395
+ },
+ "EhlersBase:ss": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1045289933681488,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2414
+ },
+ "EhlersBase:trend_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0344
+ },
+ "Ehlers_BB:cg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03968930244445801,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:cg_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.743278980255127,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:cg_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.003693856531754136,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:cg_trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2975
+ },
+ "Ehlers_BB:cg_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1185
+ },
+ "Ehlers_BB:cg_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1127
+ },
+ "Ehlers_BB:cycle_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0242
+ },
+ "Ehlers_BB:dcperiod": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.37904834747314453,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:dpo": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.7815750241279602,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:dsp": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.13935834169387817,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:ebsw": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.49690763652324677,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:ebsw_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0022075154120102525,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:ebsw_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1414
+ },
+ "Ehlers_BB:ebsw_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1287
+ },
+ "Ehlers_BB:ema_fast": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:ema_slope": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03240959905087948,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:ema_slow": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:ht_trend_start": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0567
+ },
+ "Ehlers_BB:regime_score": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3395
+ },
+ "Ehlers_BB:ss": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1045289933681488,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2414
+ },
+ "Ehlers_BB:trend_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0261
+ },
+ "Ehlers_DC:cg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03968930244445801,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:cg_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.743278980255127,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:cg_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.003693856531754136,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:cg_trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2975
+ },
+ "Ehlers_DC:cg_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1185
+ },
+ "Ehlers_DC:cg_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1127
+ },
+ "Ehlers_DC:cycle_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.021
+ },
+ "Ehlers_DC:dc_lower": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.006649971008300781,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:dc_mid": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.4100017547607422,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:dc_upper": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -1.202500343322754,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:dcperiod": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.37904834747314453,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:dpo": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.7815750241279602,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:dsp": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.13935834169387817,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:ebsw": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.49690763652324677,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:ebsw_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0022075154120102525,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:ebsw_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1414
+ },
+ "Ehlers_DC:ebsw_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1287
+ },
+ "Ehlers_DC:ema_fast": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:ema_slope": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03240959905087948,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:ema_slow": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:ht_trend_start": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0567
+ },
+ "Ehlers_DC:regime_score": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3395
+ },
+ "Ehlers_DC:ss": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1045289933681488,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2414
+ },
+ "Ehlers_DYMI:cg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03968930244445801,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:cg_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.743278980255127,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:cg_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.003693856531754136,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:cg_trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2975
+ },
+ "Ehlers_DYMI:cg_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1185
+ },
+ "Ehlers_DYMI:cg_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1127
+ },
+ "Ehlers_DYMI:cycle_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0
+ },
+ "Ehlers_DYMI:dcperiod": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.37904834747314453,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:dpo": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.7815750241279602,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:dsp": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.13935834169387817,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:dymi_fisher": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.16429324448108673,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:dymi_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.023556286469101906,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:ebsw": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.49690763652324677,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:ebsw_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0022075154120102525,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:ebsw_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1414
+ },
+ "Ehlers_DYMI:ebsw_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1287
+ },
+ "Ehlers_DYMI:ema_fast": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:ema_slope": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03240959905087948,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:ema_slow": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:ht_trend_start": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0567
+ },
+ "Ehlers_DYMI:regime_score": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3395
+ },
+ "Ehlers_DYMI:ss": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1045289933681488,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2414
+ },
+ "Ehlers_DYMI:trend_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0427
+ },
+ "Ehlers_Fisher:cg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03968930244445801,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:cg_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.743278980255127,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:cg_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.003693856531754136,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:cg_trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2975
+ },
+ "Ehlers_Fisher:cg_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1185
+ },
+ "Ehlers_Fisher:cg_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1127
+ },
+ "Ehlers_Fisher:cycle_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0
+ },
+ "Ehlers_Fisher:dcperiod": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.37904834747314453,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:dpo": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.7815750241279602,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:dsp": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.13935834169387817,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:ebsw": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.49690763652324677,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:ebsw_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0022075154120102525,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:ebsw_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1414
+ },
+ "Ehlers_Fisher:ebsw_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1287
+ },
+ "Ehlers_Fisher:ema_fast": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:ema_slope": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03240959905087948,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:ema_slow": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_cci": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.22851596772670746,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_cci_diff": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.02975059300661087,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_composite": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.28246669471263885,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_composite_diff": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.017187967896461487,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_dsp": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028320960700511932,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_dsp_diff": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.02122245728969574,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_macd": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.20925181359052658,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_macd_diff": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.00777425616979599,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_mfi": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.12520942091941833,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_mfi_diff": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.027793817222118378,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_roc": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.049119725823402405,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_roc_diff": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.053158897906541824,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_rsi": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.06279918551445007,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_rsi_diff": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.015511572360992432,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_stoch": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.03510725498199463,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:fisher_stoch_diff": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.011199284344911575,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:ht_trend_start": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0567
+ },
+ "Ehlers_Fisher:regime_score": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3395
+ },
+ "Ehlers_Fisher:ss": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1045289933681488,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2414
+ },
+ "Ehlers_Fisher:trend_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.049
+ },
+ "Ehlers_Ichimoku:cg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03968930244445801,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:cg_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.743278980255127,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:cg_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.003693856531754136,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:cg_trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2975
+ },
+ "Ehlers_Ichimoku:cg_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1185
+ },
+ "Ehlers_Ichimoku:cg_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1127
+ },
+ "Ehlers_Ichimoku:chikou_bullish": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3108
+ },
+ "Ehlers_Ichimoku:cloud_bottom": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.18275046348571777,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:cloud_top": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.2662496566772461,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:cycle_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0178
+ },
+ "Ehlers_Ichimoku:dcperiod": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.37904834747314453,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:dpo": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.7815750241279602,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:dsp": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.13935834169387817,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:ebsw": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.49690763652324677,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:ebsw_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0022075154120102525,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:ebsw_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1414
+ },
+ "Ehlers_Ichimoku:ebsw_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1287
+ },
+ "Ehlers_Ichimoku:ema_fast": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:ema_slope": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03240959905087948,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:ema_slow": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:ht_trend_start": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0567
+ },
+ "Ehlers_Ichimoku:kijun_sen": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.4700002670288086,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:regime_score": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3395
+ },
+ "Ehlers_Ichimoku:senkou_span_a": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.2849998474121094,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4994
+ },
+ "Ehlers_Ichimoku:senkou_span_b": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1399998664855957,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:ss": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1045289933681488,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:tenkan_sen": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.23000109195709229,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2414
+ },
+ "Ehlers_Ichimoku:trend_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0962
+ },
+ "Ehlers_Indicator:cg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03968930244445801,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:cg_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.743278980255127,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:cg_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.003693856531754136,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:cg_trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2975
+ },
+ "Ehlers_Indicator:cg_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1185
+ },
+ "Ehlers_Indicator:cg_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1127
+ },
+ "Ehlers_Indicator:close_norm_fisher": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.014293760061264038,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:close_norm_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.03621240146458149,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:cycle_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0025
+ },
+ "Ehlers_Indicator:dcperiod": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.37904834747314453,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:dpo": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.7815750241279602,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:dsp": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.13935834169387817,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:ebsw": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.49690763652324677,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:ebsw_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0022075154120102525,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:ebsw_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1414
+ },
+ "Ehlers_Indicator:ebsw_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1287
+ },
+ "Ehlers_Indicator:ema_fast": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:ema_slope": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03240959905087948,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:ema_slow": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:ht_trend_start": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0567
+ },
+ "Ehlers_Indicator:regime_score": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3395
+ },
+ "Ehlers_Indicator:ss": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1045289933681488,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2414
+ },
+ "Ehlers_Indicator:trend_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0325
+ },
+ "Ehlers_KC:cg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03968930244445801,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:cg_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.743278980255127,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:cg_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.003693856531754136,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:cg_trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2975
+ },
+ "Ehlers_KC:cg_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1185
+ },
+ "Ehlers_KC:cg_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1127
+ },
+ "Ehlers_KC:cycle_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.042
+ },
+ "Ehlers_KC:dcperiod": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.37904834747314453,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:dpo": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.7815750241279602,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:dsp": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.13935834169387817,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:ebsw": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.49690763652324677,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:ebsw_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0022075154120102525,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:ebsw_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1414
+ },
+ "Ehlers_KC:ebsw_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1287
+ },
+ "Ehlers_KC:ema_fast": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:ema_slope": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03240959905087948,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:ema_slow": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:ht_trend_start": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0567
+ },
+ "Ehlers_KC:kc_lower": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.2008228302001953,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:kc_mid": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.44761085510253906,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:kc_upper": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.699439525604248,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:regime_score": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3395
+ },
+ "Ehlers_KC:ss": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1045289933681488,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2414
+ },
+ "Ehlers_KC:trend_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0185
+ },
+ "Ehlers_LW:cg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03968930244445801,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:cg_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.743278980255127,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:cg_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.003693856531754136,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:cg_trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2975
+ },
+ "Ehlers_LW:cg_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1185
+ },
+ "Ehlers_LW:cg_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1127
+ },
+ "Ehlers_LW:cycle_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0497
+ },
+ "Ehlers_LW:dcperiod": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.37904834747314453,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:dpo": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.7815750241279602,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:dsp": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.13935834169387817,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:ebsw": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.49690763652324677,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:ebsw_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0022075154120102525,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:ebsw_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1414
+ },
+ "Ehlers_LW:ebsw_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1287
+ },
+ "Ehlers_LW:ema_fast": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:ema_slope": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03240959905087948,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:ema_slow": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:ht_trend_start": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0567
+ },
+ "Ehlers_LW:lw_atr": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.052500009536743164,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4994
+ },
+ "Ehlers_LW:lw_cycle_buy": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.008175015449523926,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:lw_cycle_sell": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.10289990901947021,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:lw_trend_buy": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.05904245376586914,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:lw_trend_sell": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0209348201751709,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:regime_score": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3395
+ },
+ "Ehlers_LW:ss": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1045289933681488,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2414
+ },
+ "Ehlers_LW:trend_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1096
+ },
+ "Ehlers_ROC:cg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03968930244445801,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:cg_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.743278980255127,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:cg_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.003693856531754136,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:cg_trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2975
+ },
+ "Ehlers_ROC:cg_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1185
+ },
+ "Ehlers_ROC:cg_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1127
+ },
+ "Ehlers_ROC:cycle_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0096
+ },
+ "Ehlers_ROC:dcperiod": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.37904834747314453,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:dpo": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.7815750241279602,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:dsp": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.13935834169387817,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:ebsw": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.49690763652324677,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:ebsw_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0022075154120102525,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:ebsw_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1414
+ },
+ "Ehlers_ROC:ebsw_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1287
+ },
+ "Ehlers_ROC:ema_fast": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:ema_slope": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03240959905087948,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:ema_slow": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:ht_trend_start": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0567
+ },
+ "Ehlers_ROC:regime_score": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3395
+ },
+ "Ehlers_ROC:roc_fisher": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.10059800744056702,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:roc_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.007072538137435913,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:ss": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1045289933681488,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2414
+ },
+ "Ehlers_ROC:trend_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0242
+ },
+ "Ehlers_ind_DYMI:cg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03968930244445801,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:cg_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.743278980255127,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:cg_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.003693856531754136,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:cg_trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2975
+ },
+ "Ehlers_ind_DYMI:cg_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1185
+ },
+ "Ehlers_ind_DYMI:cg_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1127
+ },
+ "Ehlers_ind_DYMI:cycle_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0032
+ },
+ "Ehlers_ind_DYMI:dcperiod": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.37904834747314453,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:dpo": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.7815750241279602,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:dsp": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.13935834169387817,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:dymi_fisher": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1074509434401989,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:dymi_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.02195177972316742,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:ebsw": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.49690763652324677,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:ebsw_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0022075154120102525,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:ebsw_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1414
+ },
+ "Ehlers_ind_DYMI:ebsw_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1287
+ },
+ "Ehlers_ind_DYMI:ema_fast": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:ema_slope": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03240959905087948,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:ema_slow": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:ht_trend_start": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0567
+ },
+ "Ehlers_ind_DYMI:regime_score": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3395
+ },
+ "Ehlers_ind_DYMI:ss": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1045289933681488,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2414
+ },
+ "Ehlers_ind_DYMI:trend_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0408
+ },
+ "FVE:fve": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 38.33681106567383,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 0.9958
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:cg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03968930244445801,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:cg_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.743278980255127,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:cg_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.003693856531754136,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:cg_trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2975
+ },
+ "HTDCP:cg_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1185
+ },
+ "HTDCP:cg_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1127
+ },
+ "HTDCP:cycle_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0096
+ },
+ "HTDCP:dcperiod": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.37904834747314453,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:dpo": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.7815750241279602,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:dsp": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.13935834169387817,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:ebsw": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.49690763652324677,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:ebsw_slope": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0022075154120102525,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:ebsw_turn_down": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1414
+ },
+ "HTDCP:ebsw_turn_up": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1287
+ },
+ "HTDCP:ema_fast": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:ema_slope": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.03240959905087948,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:ema_slow": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.46587300300598145,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:ht_trend_start": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0567
+ },
+ "HTDCP:htdcp": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.37904834747314453,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:htdcp_smooth": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.08331012725830078,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:itrend": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.6234583854675293,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:regime_score": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3395
+ },
+ "HTDCP:ss": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1045289933681488,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:trend_alive": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2414
+ },
+ "HTDCP:trend_entry_trigger": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0051
+ },
+ "HTSINE:lead_sine": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.045317694544792175,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTSINE:sine": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.4157803952693939,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ichimoku:kijun_sen": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.4700002670288086,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ichimoku:senkou_span_a": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.2849998474121094,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4994
+ },
+ "Ichimoku:senkou_span_b": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1399998664855957,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ichimoku:tenkan_sen": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.23000109195709229,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "KCBreakout:kc_lower": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.5098617076873779,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "KCBreakout:kc_upper": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.8260483741760254,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "KCRevert:kc_lower": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.5098617076873779,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "KCRevert:kc_middle": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.6543679237365723,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "KCRevert:kc_upper": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.8260483741760254,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "KST:kst": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.4375982284545898,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "LWBreakout:atr": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028250047005712986,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "LWBreakout:buy_level": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.051250457763671875,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "LWBreakout:level_pct_diff": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1872551441192627,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "LWBreakout:sell_level": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0262373685836792,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "LWRevert:atr": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028250047005712986,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "LWRevert:buy_level": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.004562467336654663,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "LWRevert:sell_level": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.08425641059875488,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "MACDhist:macd": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.08607329800724983,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "MACDhist:macdhist": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.12327618524432182,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "MACDhist:macdsignal": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.002895662561058998,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "MACDsignal:macd": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.08607329800724983,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "MACDsignal:macdhist": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.12327618524432182,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "MACDsignal:macdsignal": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.002895662561058998,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "MFI:mfi": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 19.293210983276367,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "MI:mi": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -4.651844024658203,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "PPO:ppo": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.3955774307250977,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "PSAR:candle_imbalance": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.20000001788139343,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4898
+ },
+ "PSAR:ema200": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1778087615966797,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "PSAR:psar": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.7346014976501465,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "PSAR:trend": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4618
+ },
+ "PVO:pvo": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -38.22609901428223,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "PZO:pzo": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 21.444403648376465,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "RVOL:rvol": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.4626201242208481,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "SAR:sar": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.7915711402893066,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "SMACross:sma_long": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.3983321189880371,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "SMACross:sma_short": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.14833354949951172,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "STC:stc": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 77.77188110351562,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "TEMACross:tema_long": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.624032735824585,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "TEMACross:tema_short": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.01720750331878662,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "TRIX:trix": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0021667778491973877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "TSI:signal": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -2.483701705932617,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "TSI:tsi": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 14.603335857391357,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "UO:uo": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 11.669208526611328,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "VBM:vbm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -4.8134918212890625,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "VBM:vbm_zscore": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -1.1769216656684875,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "VFI:vfi": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.34873640537261963,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "VORTEX:VIm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.2258490025997162,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "VORTEX:VIp": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.25377926230430603,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "VORTEX:vortex": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.4820097088813782,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "VZO:vzo": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 28.238813400268555,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "WFRACTAL:wfractal": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1
+ },
+ "WILLR:wobv": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 29.877511978149414,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "WOBV:wobv": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0009926430648192763,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "WOBV:wobv_raw": {
+  "tag": "non_stationary",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.578125,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "WTO:wt1": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 65.01367950439453,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "WTO:wt2": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 57.76699256896973,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ZScore:rolling_mean": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.6457502841949463,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ZScore:rolling_std": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.3697727471590042,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ZScore:zscore": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.276517391204834,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:ad_scaled": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0019428655505180359,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:adx": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -6.238804817199707,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:adx_scaled": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.21378277987241745,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:aroonosc": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 16.666664123535156,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4962
+ },
+ "base:aroonosc_scaled": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.16666662693023682,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4968
+ },
+ "base:atr_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.5222015976905823,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:atr_pct": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0007892400026321411,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:atr_pct_roll": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.001628379919566214,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:bb_lowerband": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.02155125141143799,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:bb_middleband": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.6457502841949463,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:bb_position": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.5762356221675873,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:bb_upperband": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -1.4706926345825195,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:bb_width": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.058065520599484444,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:candle_imbalance": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.20000001788139343,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4898
+ },
+ "base:cci": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 107.04890441894531,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:cci_scaled": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.5116426944732666,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:cg_ss": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.025411605834960938,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:close_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.27107806503772736,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:close_safe": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.015499979257583618,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:di_diff_scaled": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.761153519153595,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:dow_cos": {
+  "tag": "calendar",
+  "eligible": false,
+  "reason": "calendar",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1096
+ },
+ "base:dow_sin": {
+  "tag": "calendar",
+  "eligible": false,
+  "reason": "calendar",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1484
+ },
+ "base:doy_cos": {
+  "tag": "calendar",
+  "eligible": false,
+  "reason": "calendar",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1433
+ },
+ "base:doy_sin": {
+  "tag": "calendar",
+  "eligible": false,
+  "reason": "calendar",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.186
+ },
+ "base:dymi": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 14.85784912109375,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:dymi_period": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2382
+ },
+ "base:dymi_scaled": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.29715700447559357,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:ema200": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.1778087615966797,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:ema_fast": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.44761085510253906,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:ema_fast_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3987
+ },
+ "base:fast_diff": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.013406232930719852,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:fastd_scaled": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.5263248980045319,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:fastk_scaled": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.5734243392944336,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:fisher_ss": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.06185075640678406,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:fisher_wr": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.45924611389636993,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:gain": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.05520843714475632,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:gain_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -1.016329050064087,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:guard_metric": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.5174037218093872,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:guard_metric_neg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.37358108162879944,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:guard_metric_pos": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.06315062195062637,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:log_volume": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -1.7239534854888916,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:log_volume_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.6448291838169098,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:macd": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.08607329800724983,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:macd_neg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.7113642692565918,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:macd_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.9043284952640533,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:macd_pos": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.06509947776794434,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:macdhist": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.12327618524432182,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:macdhist_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 1.095301866531372,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:macdsignal": {
+  "tag": "price_scaled",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.002895662561058998,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:macdsignal_norm": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.625389039516449,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:market_regime": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.2529
+ },
+ "base:market_state": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0834
+ },
+ "base:mfi_scaled": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.3858642280101776,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:minus_di_scaled": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.20482836663722992,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:mod_cos": {
+  "tag": "calendar",
+  "eligible": false,
+  "reason": "calendar",
+  "threshold": 0.09249401092529297,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4962
+ },
+ "base:mod_sin": {
+  "tag": "calendar",
+  "eligible": false,
+  "reason": "calendar",
+  "threshold": 0.4545840620994568,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4949
+ },
+ "base:obv_scaled": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.019198895432054996,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:plus_di_scaled": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.16763585805892944,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:roc": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 5.2418372631073,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:rsi": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 13.24276876449585,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:rsi_scaled": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.26485538482666016,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:rsi_sma": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.22157945483922958,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:rvol": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.5727242529392242,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:sar_ratio": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.8107667863368988,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:sar_trend": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4732
+ },
+ "base:spread_ma": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -1.1772971749305725,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:ss_close": {
+  "tag": "price_level",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.05885624885559082,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:trend_mode": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0516
+ },
+ "base:vwap_neg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.3382
+ },
+ "base:vwap_pos": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.27302879095077515,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:vwap_ratio": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.3825821876525879,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "AO:aosc/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.02672767825424671,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "APO:apo/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.014802146703004837,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "BBBreakout:bb_lowerband/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.012760967016220093,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "BBBreakout:bb_middleband/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.03987056016921997,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "BBBreakout:bb_upperband/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.06760144233703613,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "BBRevert:bb_lowerband/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.012760967016220093,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "BBRevert:bb_middleband/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.03987056016921997,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "BBRevert:bb_upperband/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.06760144233703613,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "DCBreakout:dc_lower/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.007930576801300049,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "DCBreakout:dc_upper/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.052902400493621826,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "DCRevert:dc_lower/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.007930576801300049,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "DCRevert:dc_upper/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.052902400493621826,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EMACross:ema_long/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.02568209171295166,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EMACross:ema_short/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.012303292751312256,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:dpo/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.05081278644502163,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:dsp/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.009646549820899963,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:ema_fast/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:ema_slope/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0019468290847726166,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:ema_slow/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "EhlersBase:ss/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.009646505117416382,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:dpo/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.05081278644502163,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:dsp/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.009646549820899963,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:ema_fast/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:ema_slope/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0019468290847726166,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:ema_slow/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_BB:ss/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.009646505117416382,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:dc_lower/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.005094408988952637,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:dc_mid/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.029725104570388794,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:dc_upper/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.05367857217788696,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:dpo/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.05081278644502163,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:dsp/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.009646549820899963,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:ema_fast/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:ema_slope/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0019468290847726166,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:ema_slow/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DC:ss/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.009646505117416382,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:dpo/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.05081278644502163,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:dsp/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.009646549820899963,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:ema_fast/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:ema_slope/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0019468290847726166,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:ema_slow/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_DYMI:ss/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.009646505117416382,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:dpo/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.05081278644502163,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:dsp/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.009646549820899963,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:ema_fast/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:ema_slope/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0019468290847726166,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:ema_slow/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Fisher:ss/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.009646505117416382,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:cloud_bottom/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.01488146185874939,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:cloud_top/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.017345935106277466,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:dpo/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.05081278644502163,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:dsp/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.009646549820899963,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:ema_fast/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:ema_slope/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0019468290847726166,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:ema_slow/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:kijun_sen/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.029351472854614258,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:senkou_span_a/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.021278202533721924,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:senkou_span_b/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.012780606746673584,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:ss/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.009646505117416382,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Ichimoku:tenkan_sen/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.020886510610580444,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:dpo/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.05081278644502163,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:dsp/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.009646549820899963,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:ema_fast/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:ema_slope/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0019468290847726166,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:ema_slow/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_Indicator:ss/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.009646505117416382,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:dpo/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.05081278644502163,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:dsp/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.009646549820899963,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:ema_fast/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:ema_slope/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0019468290847726166,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:ema_slow/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:kc_lower/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.01995164155960083,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:kc_mid/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.027100443840026855,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:kc_upper/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.035337865352630615,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_KC:ss/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.009646505117416382,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:dpo/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.05081278644502163,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:dsp/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.009646549820899963,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:ema_fast/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:ema_slope/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0019468290847726166,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:ema_slow/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:lw_atr/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0034542435314506292,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:lw_cycle_buy/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0003057420253753662,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:lw_cycle_sell/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.007645308971405029,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:lw_trend_buy/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.005963265895843506,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:lw_trend_sell/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.002604365348815918,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_LW:ss/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.009646505117416382,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:dpo/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.05081278644502163,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:dsp/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.009646549820899963,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:ema_fast/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:ema_slope/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0019468290847726166,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:ema_slow/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ROC:ss/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.009646505117416382,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:dpo/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.05081278644502163,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:dsp/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.009646549820899963,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:ema_fast/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:ema_slope/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0019468290847726166,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:ema_slow/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ehlers_ind_DYMI:ss/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.009646505117416382,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:dpo/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.05081278644502163,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:dsp/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.009646549820899963,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:ema_fast/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:ema_slope/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0019468290847726166,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:ema_slow/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.028229057788848877,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:itrend/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.037454843521118164,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "HTDCP:ss/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.009646505117416382,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ichimoku:kijun_sen/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.029351472854614258,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ichimoku:senkou_span_a/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.021278202533721924,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ichimoku:senkou_span_b/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.012780606746673584,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "Ichimoku:tenkan_sen/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.020886510610580444,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "KCBreakout:kc_lower/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.036448150873184204,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "KCBreakout:kc_upper/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.045575499534606934,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "KCRevert:kc_lower/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.036448150873184204,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "KCRevert:kc_middle/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.04059720039367676,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "KCRevert:kc_upper/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.045575499534606934,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "LWBreakout:atr/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.002340688370168209,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "LWBreakout:buy_level/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.005391627550125122,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "LWBreakout:sell_level/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0029467344284057617,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "LWRevert:atr/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.002340688370168209,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "LWRevert:buy_level/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0010666847229003906,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "LWRevert:sell_level/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0064969658851623535,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "MACDhist:macd/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0071940612979233265,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "MACDhist:macdhist/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.006352543365210295,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "MACDhist:macdsignal/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0006600536871701479,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "MACDsignal:macd/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0071940612979233265,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "MACDsignal:macdhist/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.006352543365210295,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "MACDsignal:macdsignal/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0006600536871701479,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "PSAR:ema200/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.01175662875175476,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "PSAR:psar/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.03987732529640198,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "SAR:sar/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.04149618744850159,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "SMACross:sma_long/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.02671670913696289,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "SMACross:sma_short/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.013148665428161621,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "TEMACross:tema_long/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.03536507487297058,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "TEMACross:tema_short/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0007774829864501953,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ZScore:rolling_mean/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.036959320306777954,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ZScore:rolling_std/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.015458563342690468,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:bb_lowerband/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0074391961097717285,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:bb_middleband/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.036959320306777954,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:bb_upperband/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.06778883934020996,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:close_safe/close": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1115
+ },
+ "base:ema200/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.01175662875175476,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:ema_fast/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.027100443840026855,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:macd/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0071940612979233265,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:macdhist/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.006352543365210295,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:macdsignal/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0006600536871701479,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "base:ss_close/close": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.007666438817977905,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ni:ni_ba_ch": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0468762032687664,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 0.998,
+   "late": 1.0
+  },
+  "minority_share": 0.4997
+ },
+ "ni:ni_ba_lv": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0157613605260849,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 0.998,
+   "late": 1.0
+  },
+  "minority_share": 0.4997
+ },
+ "ni:ni_ms_ba": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.0957685112953186,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ni:ni_ms_br": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.1777
+ },
+ "ni:ni_ms_bv": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.016958079300820827,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ni:ni_ms_rr": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.002649948000907898,
+  "matched_share": {
+   "E0": 0.9751,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ni:ni_ms_vr": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.006066117435693741,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ni:ni_of_gus": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0663999505341053,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ni:ni_of_szg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.013979099690914154,
+  "matched_share": {
+   "E0": 0.9767,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4997
+ },
+ "ni:ni_of_tbg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.043108751997351646,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ni:ni_of_tbu": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "coverage",
+  "threshold": 0.16358864307403564,
+  "matched_share": {
+   "E0": 0.8522,
+   "early": 0.8628,
+   "late": 0.8138
+  },
+  "minority_share": 0.5
+ },
+ "ni:ni_of_trg": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.30513882637023926,
+  "matched_share": {
+   "E0": 0.9767,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4997
+ },
+ "ni:ni_of_tru": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "coverage",
+  "threshold": -0.23828688263893127,
+  "matched_share": {
+   "E0": 0.8455,
+   "early": 0.8469,
+   "late": 0.7741
+  },
+  "minority_share": 0.4996
+ },
+ "ni:ni_po_fl": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.00034208595752716064,
+  "matched_share": {
+   "E0": 0.9751,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ni:ni_po_fl_missing": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0
+ },
+ "ni:ni_po_oi": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.013038845732808113,
+  "matched_share": {
+   "E0": 0.9751,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ni:ni_po_oi_missing": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0
+ },
+ "ni:ni_po_tk": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "coverage",
+  "threshold": 0.06924555450677872,
+  "matched_share": {
+   "E0": 0.5,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ni:ni_po_tk_missing": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0
+ },
+ "ni:ni_po_tt": {
+  "tag": "indicator",
+  "eligible": false,
+  "reason": "coverage",
+  "threshold": -0.034880563616752625,
+  "matched_share": {
+   "E0": 0.1429,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.4995
+ },
+ "ni:ni_po_tt_missing": {
+  "tag": "non_stationary",
+  "eligible": false,
+  "reason": "degenerate",
+  "threshold": 0.0,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.0
+ },
+ "raw8:log_hc": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.004676320357248187,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "raw8:log_lc": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0005612874520011246,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "raw8:log_oc": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.00405561295337975,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "raw8:logvol_z": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -1.284536361694336,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "raw8:range": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.007178780622780323,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "raw8:ret1": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.0045357970520854,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "raw8:ret4": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.02074530441313982,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "raw8:vol_ratio": {
+  "tag": "indicator",
+  "eligible": true,
+  "reason": null,
+  "threshold": -1.8284099102020264,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ctl:fwd_ret": {
+  "tag": "control",
+  "eligible": true,
+  "reason": null,
+  "threshold": 0.002542938687838614,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ },
+ "ctl:placebo": {
+  "tag": "control",
+  "eligible": true,
+  "reason": null,
+  "threshold": -0.09575561434030533,
+  "matched_share": {
+   "E0": 0.9784,
+   "early": 1.0,
+   "late": 1.0
+  },
+  "minority_share": 0.5
+ }
+}
