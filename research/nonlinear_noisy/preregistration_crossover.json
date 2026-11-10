@@ -1,0 +1,30 @@
+{
+ "title": "049 addendum: do earlier crossovers pay? (EMA vs Kalman trend kappa 1e-3/1e-2/1e-1 vs ZLEMA)",
+ "date": "2026-11-10",
+ "why": "049 erratum: at equal whipsaw, Kalman-trend/ZLEMA crossovers come 2-17 bars earlier than EMA; whether that earns was untested.",
+ "user": "2026-11-10: 'yes, do the offline screen'",
+ "families": [
+  "ema",
+  "kf_k0.001",
+  "kf_k0.01",
+  "kf_k0.1",
+  "zlema"
+ ],
+ "pair": "fast span s vs slow 8 s; Kalman q from the span-equivalent EMA gain, q_vel = kappa q, r = pair 2021 return variance (params.json)",
+ "s1": {
+  "bars": "2022-01-01..2026-09-06, 10 alts, warm-up 960 excluded; eras by the signal bar's date (E0 2022, early to 2024-12-20, late after)",
+  "trade": "long from open[i+1] after the up-cross at bar i to open[j+1] after the next down-cross; 30 bp round trip (log)",
+  "metric": "per era, the mean over pairs of the summed net log return; trade count; false-crossing rate (reverses within 16 bars)",
+  "pass": "for each non-EMA family at spans 12/24/48: net > 0 in EVERY era AND net > the EMA's net at the SAME false-crossing rate (EMA spans 4..96, interpolated on false rate; outside the EMA range = fail) in EVERY era",
+  "context": "buy-and-hold mean log return per era"
+ },
+ "s2": {
+  "bits": "at each width-book trade's signal bar: state = fast > slow; recent = an up-cross within the last 16 bars",
+  "rule": "047 stage-1 (kept side on early; raw and decile-stratified fwd_ret(24) gain > p99 in late AND E0; 1000 shifts seed 49)"
+ },
+ "s3": {
+  "gate": "state bit ON = keep",
+  "rule": "045 stage-3 (gain > 0 and > p95 in every era)"
+ },
+ "verdict": "earlier crossovers PAY if any S1 row passes; S2/S3 passes are sizer/gate leads; nothing adopted"
+}
