@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-10
 
-**Status**: Draft
+**Status**: Draft (amended after the literature review, specs/050-koopman-dmd/literature.md)
 
 **Input**: User description: "new study (somewhat related) … modelling non-linear systems" — the user's Google Doc
 "Understanding Z-Transforms in Control Theory / Modelling Non-Linear Dynamic Systems" (a Gemini conversation). It
@@ -157,8 +157,16 @@ The researcher wants pre-registered offline answers, reusing 045/047/049:
 - **FR-004**: Screen (a) MUST compare the Kᵏ projection with a rolling AR / Hankel linear-prediction baseline on the
   same returns and window, per era. A projection lead MUST pass the forecast-split rule (045 stage 3) AND beat the
   baseline's balanced accuracy in every era.
+- **FR-004b** (literature review): before (a)–(c), a stop rule. On held-out data per era, K's one-step R² of the
+  lifted observables MUST beat a ridge VAR(1) on the same dictionary, AR(p) and persistence. If it doesn't, the
+  spectra are those of a VAR, and the study reports that. Screens (b) and (c) still run, but as tests of VAR
+  spectra, not Koopman.
 - **FR-005**: Screen (b) MUST use 047's stage-1 rule and controls (the trade's own forward-return bit must pass; a
-  random bit must fail). It MUST score the persistence and volatility baselines identically.
+  random bit must fail). It MUST score the persistence and volatility baselines identically: rolling AR(1), variance ratio,
+  atr_pct_roll, 96-bar realised volatility, GARCH(1,1) persistence and the dymi burst. Spectral quantities MUST
+  report partial correlation with atr_pct_roll. The priority quantity (literature) is the decay / mode amplitude
+  of the squared-return observable. Real-valued spectral summaries only: no sign-of-imaginary-part rules,
+  because conjugate pairs make that sign arbitrary.
 - **FR-006**: Screen (c) MUST score the source's literal eigenvalue gate and the pre-registered variants with 045's
   stage-3 rule. A candidate gate MUST also beat 049's best baseline gate in 2022.
 - **FR-007**: A literature review MUST precede the plan's design decisions. The plan MUST cite it for the dictionary,
