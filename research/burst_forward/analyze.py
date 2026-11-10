@@ -82,8 +82,9 @@ def main() -> int:
     ci = boot_ci(d_usdt)
     diff_pp, pl_diff = round(ps - pw, 4), round(pp_pl - pw, 4)
     mult = m["stake_amount"] / m["stake_amount_w"]
-    wb = w.merge(s[["pair", "open_date", "enter_tag"]], on=["pair", "open_date"], how="left")
-    wburst = wb["enter_tag"].astype(str).str.endswith(":burst").to_numpy()
+    from research.burst_forward.dymi import burst_flags
+
+    wburst = burst_flags(w)        # the width book carries no burst tag: the independent flag (instrument iii)
     out.update(
         reading=decide(diff_pp, pl_diff, ci, int(burst.sum())),
         pp={"width": pw, "sizer": ps, "placebo": pp_pl}, trades={"width": nw, "sizer": ns, "placebo": npl},

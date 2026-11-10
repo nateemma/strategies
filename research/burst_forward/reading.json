@@ -1,0 +1,80 @@
+{
+ "rule_commit": "ed1411b39888dfaf87309387bc0cc5ba691caa37",
+ "instrument_ok": true,
+ "reading": "INCONCLUSIVE",
+ "pp": {
+  "width": 4.57,
+  "sizer": 4.306,
+  "placebo": 4.789
+ },
+ "trades": {
+  "width": 48,
+  "sizer": 48,
+  "placebo": 48
+ },
+ "n_burst": 12,
+ "burst_share": 0.25,
+ "diff_pp": -0.264,
+ "placebo_diff_pp": 0.219,
+ "diff_usdt": -6.6046,
+ "ci90_usdt": [
+  -18.0272,
+  5.29
+ ],
+ "realised_mult": {
+  "burst": 1.5317,
+  "calm": 0.7912
+ },
+ "capital_ratio": 0.9767,
+ "capital_warning": false,
+ "blocked_share": 0.0,
+ "open_at_end": 0,
+ "mechanism_width_trades": {
+  "5bp": {
+   "burst": {
+    "n": 12,
+    "bp": 139.6,
+    "ci90": [
+     68.3443,
+     202.6289
+    ]
+   },
+   "calm": {
+    "n": 36,
+    "bp": 165.6,
+    "ci90": [
+     102.3741,
+     219.7295
+    ]
+   },
+   "diff_bp": -25.9,
+   "diff_ci90": [
+    -116.5,
+    62.8
+   ]
+  },
+  "15bp": {
+   "burst": {
+    "n": 12,
+    "bp": 109.6,
+    "ci90": [
+     38.3443,
+     172.6289
+    ]
+   },
+   "calm": {
+    "n": 36,
+    "bp": 135.6,
+    "ci90": [
+     72.3741,
+     189.7295
+    ]
+   },
+   "diff_bp": -25.9,
+   "diff_ci90": [
+    -116.5,
+    62.8
+   ]
+  }
+ }
+}

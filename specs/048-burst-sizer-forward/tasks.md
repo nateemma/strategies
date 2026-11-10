@@ -23,6 +23,6 @@
 
 ## Phase 5: Polish
 - [ ] T010 README; re-run analyze (byte-identical); pytest burst_forward + burst_sizer; `git status` shows no change to Framework/ or strategies.
-- [ ] T011 Commit (explicit paths); update memory 048 + 046; **remind the user: 047 is waiting at analyze → build.**
+- [X] T011 Commit (explicit paths); update memory 048 + 046; **remind the user: 047 is waiting at analyze → build.**
 
 Dependencies: T001 → T002–T005 → T006 (commit) → T007 → T008 → T009 → T010 → T011.
