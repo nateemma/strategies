@@ -1,0 +1,34 @@
+{
+ "title": "048: blind forward sign check of the 046 burst sizer (b150w), fold f14 frozen, 2026-09-07..2026-11-10",
+ "date": "2026-11-10",
+ "parent": "research/burst_sizer/preregistration_b150w.json (bf44c2c3) -> PASS PROVISIONAL (0c7eb287)",
+ "why": "046's evidence is not blind: 045 picked dymi_period from 541 columns and read its split on every in-sample trade. This window is after data_end 2026-09-07 of every 046 class, share and decision. Width-book arms were run on 09-07..11-05 before (control sizer 10-16, NNNC first uses 11-07); the burst split on these trades has never been read.",
+ "user_decision": "2026-11-10: the user asked for the forward test (NNNC suspension lifted for 046 and its follow-ups).",
+ "window": "20260907-20261110 (UTC; last candle 2026-11-10 15:00 is after the end)",
+ "config": "user_data/strategies/config/config_wf_b150w.json (base 150, wallet 2500) as 046 b150w",
+ "frozen": "every arm = its b150w plan's fold f14 (train 20210101-20260614) renamed fwd1: MODEL_TRAIN_TIMERANGE pinned, so the model key (weights saved_data/NNNC_ARO_f14), WIDTH_CUTS and BURST_SHARES are f14's; model_source set, so run_folds refuses to train",
+ "arms": {
+  "fwd_width_b150w": "NNNC_W_FREE_fwd1 (control)",
+  "fwd_sizer_b150w": "NNNC_BS_FREE_fwd1",
+  "fwd_placebo_b150w": "NNNC_BS_FREE_PLACEBO_fwd1",
+  "fwd_neutral_b150w": "NNNC_BS_FREE_NEUTRAL_fwd1 (instrument i)"
+ },
+ "data_audit_2026_11_10": "15m complete to 2026-11-10 15:00 for the 10 pairs + BTC; no gap > 12 h since 2026-07-01 except the 2026-08-31 04:00-12:45 exchange outage already in the original data and the 037 cache (has_data 0); 0 candles changed vs the cache. Recomputed by instrument (v).",
+ "instrument": {
+  "i_neutral": "fwd_neutral trades_hash and profit_abs sum == fwd_width's",
+  "ii_liveness": "on sizer trades matched to the width book, pooled realised multiplier burst > calm; no untagged trades",
+  "iii_flag": "burst tag == an independent dymi_period < 14 on the signal bar (research/burst_forward/dymi.py, from the raw 15m close; validated >= 99.9% vs the 037 cache 2026-06..09) on >= 99% of sizer trades",
+  "iv_entries": "sizer and placebo (pair, open_date) match >= 98% of the width book's",
+  "v_data": "no gap > 1 h in the window on any traded pair or BTC; 0 candles changed vs the 037 cache over its last 120 days",
+  "fail": "INSTRUMENT_FAILED: no forward P&L difference is computed"
+ },
+ "reading": {
+  "diff": "diff_pp = total return pp (sizer) - pp (width); paired USDT difference on matched trades with a 90% bootstrap interval (10,000 resamples of trades, seed 48)",
+  "CONSISTENT": "diff_pp > 0 AND (placebo pp - width pp) < diff_pp, with >= 5 burst trades",
+  "INCONSISTENT": "diff_pp < 0 AND the 90% interval's upper bound < 0",
+  "INCONCLUSIVE": "anything else, or < 5 burst trades"
+ },
+ "power": "in-sample 0.73 trades/day -> ~47 trades (~13 burst); per-trade paired diff mean +0.30, sd 2.56 USDT -> forward SE ~0.38; P(diff > 0 | true effect at in-sample size) ~0.79 vs 0.50 under none. A sign check that is blind, not a confirmation: CONSISTENT is weak support, INCONSISTENT a warning; neither promotes nor kills.",
+ "reported": "per-arm pp and trades, burst count/share, realised multipliers, capital ratio (warning if outside +-15%: the share is frozen), blocked-entry share, trades force-closed at the window end, per-stake burst/calm mean profit ratio (bp) with 90% bootstrap intervals on the width book's trades at 5 and 15 bp/side (the mechanism; in-sample 213 vs 111 early, 120 vs -11 late, 98 vs -79 E0)",
+ "no_adoption": "nothing is adopted; promotion waits for the 036 cost model and is the user's decision"
+}

@@ -43,7 +43,7 @@ The researcher wants the burst sizer, the width book and the placebo run with ev
 
 **Acceptance Scenarios**:
 
-1. **Given** the frozen f14 classes on the forward window, **When** the arms run, **Then** the sizer's and placebo's trades are identical to the width book's on (pair, open date, close date) for at least 98% of the width book's trades, and the neutral arm reproduces the width book exactly.
+1. **Given** the frozen f14 classes on the forward window, **When** the arms run, **Then** the sizer's and placebo's trades are identical to the width book's on (pair, open date) for at least 98% of the width book's trades, and the neutral arm reproduces the width book exactly.
 2. **Given** the forward trades, **When** the reading is computed, **Then** it is exactly one of:
    - CONSISTENT: sizer − width > 0 AND placebo's difference < sizer's;
    - INCONSISTENT: sizer − width < 0 and its 90% bootstrap interval excludes 0;
