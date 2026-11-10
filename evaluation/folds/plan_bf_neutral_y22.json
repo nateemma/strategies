@@ -1,0 +1,68 @@
+{
+ "run_id": "bf_neutral_y22",
+ "family": "NNNC",
+ "base_strategy": "NNNC_BF_NEUTRAL_Y22",
+ "anchored": false,
+ "min_train_days": 730,
+ "test_days": 90,
+ "data_start": "2021-01-01",
+ "data_end": "2026-09-07",
+ "config": "user_data/strategies/config/config_wf.json",
+ "params_snapshot": "user_data/strategies/evaluation/folds/params_20261013-g24_NNNC_A_Raw_Open.json",
+ "params_sha": "10d203e2ad2ee9da",
+ "validated": true,
+ "validation_errors": [],
+ "namespacing_note": "renamed off the default NNNC_WF_* so this plan cannot inherit another strategy's models: run_folds namespaces by seed only and get_model_path keys off the class name.",
+ "model_source": "plan_y22aro.json",
+ "thresholds": {
+  "f00": 0.762
+ },
+ "threshold_picks": {
+  "f00": {
+   "target_share": 0.5,
+   "achieved_share": 0.5007,
+   "run_starts": 741,
+   "buy_argmax_share": 0.9946,
+   "source": "research/control_sizer/pick.py on plan_y22cs_aro_pick.json (the same training window; one model for all four quarters)"
+  },
+  "f01": {
+   "target_share": 0.5,
+   "achieved_share": 0.5007,
+   "run_starts": 741,
+   "buy_argmax_share": 0.9946,
+   "source": "research/control_sizer/pick.py on plan_y22cs_aro_pick.json (the same training window; one model for all four quarters)"
+  },
+  "f02": {
+   "target_share": 0.5,
+   "achieved_share": 0.5007,
+   "run_starts": 741,
+   "buy_argmax_share": 0.9946,
+   "source": "research/control_sizer/pick.py on plan_y22cs_aro_pick.json (the same training window; one model for all four quarters)"
+  },
+  "f03": {
+   "target_share": 0.5,
+   "achieved_share": 0.5007,
+   "run_starts": 741,
+   "buy_argmax_share": 0.9946,
+   "source": "research/control_sizer/pick.py on plan_y22cs_aro_pick.json (the same training window; one model for all four quarters)"
+  }
+ },
+ "derived_from": "plan_w_free_y22.json",
+ "note": "052 bear fix arm bf_neutral_y22 (research/bear_fixes/preregistration.json)",
+ "folds": [
+  {
+   "fold_id": "f00",
+   "train_start": "2023-01-02",
+   "train_end": "2026-09-07",
+   "test_start": "2022-01-01",
+   "test_end": "2022-04-01",
+   "train_timerange": "20230102-20260907",
+   "test_timerange": "20220101-20220401",
+   "test_days": 90,
+   "strategy_class": "NNNC_BF_NEUTRAL_Y22_f00",
+   "model_dir": "user_data/strategies/saved_data/Y22CSRV_f00",
+   "arm_tag": "bf_neutral_y22_f00",
+   "status": "planned"
+  }
+ ]
+}

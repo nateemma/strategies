@@ -1,0 +1,93 @@
+{
+ "title": "052 bear fixes on the w_free width book: A profit lock, B cascade entry cap (051 loss-anatomy follow-up)",
+ "date": "2026-11-10",
+ "user_decision": "2026-11-10: the user lifted the NNNC suspension for A and B only.",
+ "label": "PROVISIONAL -- both halves of 2023-26 plus E0 (2022). NOT blind: the parameters come from the descriptive 051 anatomy (research/bear_anatomy/anatomy.md), which saw every era's outcomes; its +1% MFE and >= 3 pairs definitions were set before it ran. Committed before any arm is run.",
+ "config": "user_data/strategies/config/config_wf.json (stake 900, wallet 10000, 10 slots), as w_free",
+ "controls": "recorded w_free (plan_w_free.json, 15 folds) and w_free_y22 (plan_w_free_y22.json, 4 E0 folds); never re-run here",
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "e0_folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03"
+ ],
+ "fixes": {
+  "A_profit_lock": "NNNC/_bear_exits.py ProfitLockMixin: PROFIT_LOCK_TRIGGER 0.01 (a CLOSED candle since entry with high >= open x 1.01), then stop at open x 1.0025; the tighter of it and the parent stop (applies inside the grace window too)",
+  "B_cascade_cap": "NNNC/_bear_exits.py CascadeCapMixin: refuse a new entry while >= 3 open trades have last-closed-candle close <= open x 0.97"
+ },
+ "arms": {
+  "bf_neutral": "both mixins, neutral (None) settings, f00 + f08",
+  "bf_neutral_y22": "same on E0 f00",
+  "bf_lock": "A, 15 folds",
+  "bf_lock_y22": "A, E0",
+  "bf_cap": "B, 15 folds",
+  "bf_cap_y22": "B, E0"
+ },
+ "instrument": {
+  "i_neutral": "bf_neutral == w_free on f00 and f08, and bf_neutral_y22 == w_free_y22 on f00: trades_hash equal and profit_abs sum equal (1e-6)",
+  "ii_lock_live": "bf_lock + bf_lock_y22 pooled: >= 20 stop exits (stop_loss / trailing_stop_loss) with profit_ratio in [-0.001, +0.004] (lock fills), vs the control's count reported",
+  "iii_cap_live": "bf_cap + bf_cap_y22 pooled: fewer trades than the controls, and >= 1 control (pair, open_date) absent on >= 3 folds",
+  "fail": "INSTRUMENT_FAILED: no P&L is read"
+ },
+ "rule": {
+  "judge": "research.nnnc_switches.judge.judge_one(arm, w_free): early gain > 0, late gain > 0, paired not WORSENED, risk (Sharpe, maxDD) not WORSENED, maps below; INCONCLUSIVE if < 200 control trades or no fold changed",
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "min_control_trades": 200,
+  "pass": "per fix (A = bf_lock, B = bf_cap), separately: judge_one PASS AND paired IMPROVED AND both half gains >= 1 pp AND E0 delta pp(arm_y22) - pp(w_free_y22) >= +1 pp (a bear fix must help 2022)",
+  "small_margin": "judge_one PASS and IMPROVED but a half gain < 1 pp, or E0 delta in [0, 1) pp -> INCONCLUSIVE",
+  "else": "FAIL if judge_one FAIL, or paired not IMPROVED, or E0 delta < 0; INCONCLUSIVE if judge_one INCONCLUSIVE"
+ },
+ "reported": "per arm: half gains, paired verdict, risk, E0 delta, exit-reason mix vs control, B25 window (2025-10-06..2026-07-01) net delta; exploratory only: none (A+B combined is not run unless one passes)",
+ "multiplicity": "two fixes, each judged on its own; no parameter search",
+ "adoption": "nothing is adopted here: a PASS becomes a default-off switch candidate for the user's decision"
+}
