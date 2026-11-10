@@ -86,6 +86,8 @@ def main() -> int:
     w("- Offline splits ignore re-sequencing; E0 is descriptive for the model (Y22 exits).")
     w("- The literature review's citations are largely from recall (flagged in literature.md).")
     w("- Six pairs use pooled 2021 parameters (no 2021 data of their own).")
+    if (C.HERE / "ERRATUM.md").exists():
+        L.append((C.HERE / "ERRATUM.md").read_text())
     OUT.write_text("\n".join(L) + "\n")
     print(f"written: {OUT}")
     return 0
