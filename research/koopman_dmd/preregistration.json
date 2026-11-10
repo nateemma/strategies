@@ -1,0 +1,90 @@
+{
+ "title": "050 Koopman/DMD on the gbb width book: stop rule + screens (a) projection, (b) spectral quantities, (c) eigenvalue gates",
+ "date": "2026-11-10",
+ "label": "SCREEN; offline; nothing adopted; committed before any screen statistic",
+ "user": "2026-11-10: 'run the full process for 050' (NNNC suspension does not apply to non-NNNC studies)",
+ "literature": "specs/050-koopman-dmd/literature.md (4 abstracts opened, rest recall-tagged)",
+ "estimator": {
+  "library": "utils/KoopmanDMD.py",
+  "half_life_bars": 960,
+  "ridge_rel": 0.001,
+  "min_effective_samples": 480.0,
+  "cond_max": 100000000.0,
+  "ks": [
+   4,
+   16,
+   48
+  ],
+  "dictionary_full": [
+   "u_t",
+   "u_t-1",
+   "u_t-2",
+   "u_t-3",
+   "u_t^2-1",
+   "u_t-1^2-1",
+   "m_t (log close - EMA48)/s_m",
+   "v_t (log1p vol - mu_v)/s_v",
+   "u_t v_t",
+   "u_t m_t"
+  ],
+  "dictionary_ar": [
+   "u_t..u_t-3"
+  ],
+  "scales": "2021 per pair if >= 90 days else log-median of qualifying alts (params.json)",
+  "tests": "7 passing: AR(2) root recovery, chunked == batch, truncation, conjugate convention, rules"
+ },
+ "warmup": {
+  "bars": 960,
+  "gap_flag": 16,
+  "gap_warmup": 96
+ },
+ "stop_rule": "online one-step R^2 vs zero of u_{t+1} per era (10 alts, 2022-01..2026-09-06, non-warm-up): lift adds return information iff R2(full K) > max(0, R2(AR4 K)) in EVERY era; also R2 of the squared observable full K vs EW AR(1) of squares (reported). If false the spectra are reported as linear-AR + volatility-clustering spectra; (b),(c) still run.",
+ "a_projection": {
+  "ks": [
+   4,
+   16,
+   48
+  ],
+  "truth": "trade's own k-bar log return from the signal bar",
+  "ba": "sign(P_k) vs sign(truth) per era (zero returns dropped)",
+  "split": "keep P_k > 0, 045 stage-3 (gain > 0 and > p95, 1000 shifts seed 50, every era)",
+  "lead": "split passes AND BA(full) > BA(AR4) in EVERY era"
+ },
+ "b_quantities": {
+  "quantities": [
+   "k_spectral_radius",
+   "k_dom_modulus",
+   "k_dom_log_period",
+   "k_dom_damping",
+   "k_vol_mode_modulus",
+   "k_vol_mode_amp",
+   "k_dom_energy_share"
+  ],
+  "baselines": [
+   "b_ar1",
+   "b_vr16",
+   "b_rv96",
+   "b_garch_pers",
+   "atr_pct_roll",
+   "burst"
+  ],
+  "bit": "value at signal bar > pooled median of matched trades (burst = flag)",
+  "rule": "047 stage-1: kept side on early; raw and decile-stratified (fwd_ret 24) gain > p99 in late AND E0; 1000 shifts seed 50",
+  "controls": "positive fwd24 bit must pass raw; random bit (seed 5000) must fail; else INSTRUMENT_FAILED",
+  "reported": "Spearman with each baseline; partial Spearman of the quantity with net5 controlling atr_pct_roll per era; gain within burst strata"
+ },
+ "c_gates": {
+  "gates": [
+   "C1 source rule: dominant |lambda| >= 1 AND Im > 0 (dominant = max modulus, Im >= 0 member of a conjugate pair)",
+   "C2 spectral radius >= 1",
+   "C3 dominant |lambda| < 1"
+  ],
+  "on": [
+   "own pair",
+   "BTC"
+  ],
+  "rule": "045 stage-3 side ON (gain > 0 and > p95 every era); CANDIDATE also needs E0 gain > 049's best baseline E0 gain (research/nonlinear_noisy/results/gates.json baseline_e0_gain)"
+ },
+ "verdict": "INSTRUMENT_FAILED | NO_CANDIDATE | CANDIDATES (SIGNAL a, SIZER b, GATE c); stop-rule outcome; claims answered; Lyapunov/CBF, Neural ODE, PINN not tested (reasons recorded)",
+ "adoption": "none"
+}

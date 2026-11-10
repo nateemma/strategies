@@ -148,8 +148,8 @@ The researcher wants pre-registered offline answers, reusing 045/047/049:
 ### Functional Requirements
 
 - **FR-001**: The library MUST estimate a DMD/EDMD operator per bar from a fixed causal dictionary over a rolling
-  window (or exponential forgetting). It MUST use constant-time updates, a carried state, rank truncation and ridge
-  regularisation. It MUST expose the eigenvalues, the spectral radius, the dominant modulus, period and damping, the
+  window (or exponential forgetting). It MUST use constant-time updates, a carried state and ridge regularisation (rank
+  truncation optional; at n = 10 not used, per analyze A2). It MUST expose the eigenvalues, the spectral radius, the dominant modulus, period and damping, the
   mode energies and the k-step projection of the return observable.
 - **FR-002**: The library MUST pass the recovery, chunked-equals-batch and truncation-causality tests (US1).
 - **FR-003**: The visualization MUST provide the plot (US2-1) and the unit-circle page (US2-2), never trading and never
@@ -157,10 +157,11 @@ The researcher wants pre-registered offline answers, reusing 045/047/049:
 - **FR-004**: Screen (a) MUST compare the Kᵏ projection with a rolling AR / Hankel linear-prediction baseline on the
   same returns and window, per era. A projection lead MUST pass the forecast-split rule (045 stage 3) AND beat the
   baseline's balanced accuracy in every era.
-- **FR-004b** (literature review): before (a)–(c), a stop rule. On held-out data per era, K's one-step R² of the
-  lifted observables MUST beat a ridge VAR(1) on the same dictionary, AR(p) and persistence. If it doesn't, the
-  spectra are those of a VAR, and the study reports that. Screens (b) and (c) still run, but as tests of VAR
-  spectra, not Koopman.
+- **FR-004b**: before (a)–(c), a stop rule. EDMD with a fixed dictionary IS a ridge VAR(1) on the lifted
+  observables (literature; analyze A1), so the test is whether the non-linear lift adds information. On
+  held-out bars per era, the full-dictionary K's one-step R² for the return observable MUST beat the
+  returns-only time-delay K (AR(4)) AND zero. If it doesn't, the study reports that the spectra are those of
+  a linear AR plus volatility-clustering terms. Screens (b) and (c) still run.
 - **FR-005**: Screen (b) MUST use 047's stage-1 rule and controls (the trade's own forward-return bit must pass; a
   random bit must fail). It MUST score the persistence and volatility baselines identically: rolling AR(1), variance ratio,
   atr_pct_roll, 96-bar realised volatility, GARCH(1,1) persistence and the dymi burst. Spectral quantities MUST
