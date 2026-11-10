@@ -96,7 +96,7 @@ def main() -> int:
         bars = SF.bar_index(d["date"])
         r = P[pair]["trend"]["r"]
         era = C.era_of_date(d["date"])
-        inwin = (d["date"] >= START).to_numpy()
+        inwin = np.array(d["date"] >= START, dtype=bool)
         inwin[:C.WARMUP] = False
         zs = pd.Series(z)
         for s in SPANS:

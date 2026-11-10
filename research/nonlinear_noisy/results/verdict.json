@@ -1,0 +1,36 @@
+{
+ "verdict": "NO_CANDIDATE",
+ "candidates": [],
+ "claims": {
+  "1_kalman_emas_fewer_false_crossings": {
+   "holds": false,
+   "families": {
+    "kf_level": false,
+    "kf_trend": false,
+    "kf_robust": false,
+    "kf_adaptive": false,
+    "imm": false,
+    "zlema": false
+   }
+  },
+  "2_velocity_anticipates_crossings": {
+   "holds": false,
+   "share_rows_better": {
+    "E0": 0.0723,
+    "early": 0.0904,
+    "late": 0.1024
+   },
+   "survivor_ba": {
+    "E0": 0.5324,
+    "early": 0.5216,
+    "late": 0.5191
+   },
+   "survivor_split_pass": false
+  },
+  "3_slope_certainty_regime_filter": {
+   "holds": false,
+   "gate_candidates": []
+  }
+ },
+ "rule_commit": "641f7f953527e4efa30f8e27179b11a8e3654efb"
+}

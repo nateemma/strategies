@@ -45,7 +45,9 @@ gap, add a pointer to this file.
 
 ## Current state (2026-11-10)
 
-- **2026-11-10: the offline indicator studies (045–048) are done** (rows in the table below).
+- **2026-11-10: the offline indicator studies (045–049) are done.** 049 (state-space filters) found nothing, and its
+  decile-stratified test also flags 046's burst as partly a return proxy.
+- **045–048 detail:** (rows in the table below).
   - **The lead:** the dymi_period burst sizer (046) passed in-sample: +12 pp over w_free at base 150 / wallet 2500,
     both halves, beats the placebo, 2022 +9.8. It is PROVISIONAL: its blind forward window (048, 2026-09-07..11-10)
     was INCONCLUSIVE, and the burst advantage did not show there.
@@ -100,6 +102,7 @@ Recent features, newest first (each `specs/NNN-*` or the named `research/` direc
 
 | # | topic | outcome |
 |---|---|---|
+| 049 | non-linear-noisy: causal rolling state-space filters (`utils/StateFilters.py`: Kalman level/trend/accel ± robust/adaptive, IMM, BOCPD, Hamilton MS variance, TV beta to BTC, particle filter), plot tool `StateFilters/SF_FilterPlot.py`, 4 offline screens (`research/nonlinear_noisy/`, `specs/049-non-linear-noisy/` incl. `literature.md`) | NO_CANDIDATE; none of the three popular claims holds. The MLE finds no Kalman measurement noise at 15m, so the optimal KF is the identity. At matched lag, KF crossovers whipsaw 18–32% MORE than EMA. Projected crossings beat 047's mechanical forecaster on 7–10% of rows. No filter quantity passes 047's stratified rule. Slope gates keep 18–31% and forgo more than they save, since a reversion book buys falling prices. The 046 dymi burst fails the decile-stratified test (part return proxy) |
 | 048 | blind forward check of the 046 burst sizer: f14 frozen, 2026-09-07..11-10 (`research/burst_forward/`, `specs/048-burst-sizer-forward/`) | INCONCLUSIVE: sizer −0.26 pp vs width (paired 90% CI −18..+5 USDT), 48 trades / 12 bursts; per-stake burst − calm −26 bp vs +100..+177 in-sample. Reusable for later windows; `dymi.py` recomputes the flag past the 037 cache end |
 | 047 | crossing-event value-of-information screen: 41 crossings × up/down × h 4/16/48/96 on 045's trades (`research/crossing_voi/`) | NO_CANDIDATE. Mechanically predictable (BA 0.85–0.95 at h ≤ 16) but the value is the trade's own return; 1 survivor of decile stratification (Fisher WR +0.9 up within 48) needs BA 0.67 vs 0.55–0.59 achieved |
 | 046 | dymi_period < 14 burst sizer on w_free, capital-neutral 2×, three registrations (`research/burst_sizer/`) | v1 (base 900) and b150 (wallet 1666) INSTRUMENT_FAILED: liquidity cap, then wallet ceiling. b150w (base 150, wallet 2500): PASS (PROVISIONAL), +11.99 pp p 0.0003, early +5.55 / late +6.45, placebo −1.93, E0 +9.81; lookahead 0/20 biased signals |
@@ -693,6 +696,12 @@ retrains, and fails (exit 3) if no model was written:
 ```zsh
 zsh user_data/strategies/scripts/test_strat.sh -f -t 20220101- NNNC NNNC_CGP
 ```
+
+### State-space filters (feature 049)
+`utils/StateFilters.py`: every filter is `fn(inputs, bars, …, state=None) -> (outputs, state)`, a numba forward
+recursion with no smoother. Chunked == batch exactly. Wrap it in `StateFilters.Rolling(fn, inputs)` in a strategy so that only
+new candles are processed. Use log prices at a fixed scale (never re-standardise per window). Plot the filters with
+`plot_strat.sh … StateFilters SF_FilterPlot <pair>` (venv active).
 
 ### Model keys (feature 030) — where weights live
 NN weights are found by a **model key**, not by class name: a hash of everything that shapes the

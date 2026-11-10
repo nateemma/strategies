@@ -1,18 +1,18 @@
 {
  "seconds": {
-  "ZEC": 8.19,
-  "XRP": 5.61,
-  "SOL": 9.76,
-  "LINK": 8.05,
-  "NEAR": 8.06,
-  "AAVE": 8.99,
-  "AVAX": 8.36,
-  "LTC": 9.94,
-  "BCH": 9.92,
-  "DOT": 8.37,
-  "BTC": 9.81
+  "ZEC": 8.43,
+  "XRP": 5.71,
+  "SOL": 9.96,
+  "LINK": 8.19,
+  "NEAR": 8.2,
+  "AAVE": 9.08,
+  "AVAX": 8.46,
+  "LTC": 9.97,
+  "BCH": 10.01,
+  "DOT": 8.42,
+  "BTC": 9.82
  },
- "total_seconds": 95.1,
+ "total_seconds": 96.2,
  "columns": [
   "date",
   "close",

@@ -1,0 +1,41 @@
+  ZEC 17s
+  XRP 29s
+  SOL 50s
+  LINK 67s
+  NEAR 84s
+  AAVE 103s
+  AVAX 121s
+  LTC 142s
+  BCH 164s
+  DOT 182s
+frontier: claim 1 holds for []; 182s
+/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+  g = _side(f, a) - _side(f, b)
+  AAVE/USDT 20s
+  AVAX/USDT 38s
+/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+  g = _side(f, a) - _side(f, b)
+  BCH/USDT 61s
+/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+  g = _side(f, a) - _side(f, b)
+  DOT/USDT 79s
+  LINK/USDT 98s
+/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+  g = _side(f, a) - _side(f, b)
+  LTC/USDT 120s
+/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+  g = _side(f, a) - _side(f, b)
+  NEAR/USDT 138s
+/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+  g = _side(f, a) - _side(f, b)
+  SOL/USDT 160s
+/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+  g = _side(f, a) - _side(f, b)
+  XRP/USDT 182s
+/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+  g = _side(f, a) - _side(f, b)
+  ZEC/USDT 200s
+projection: better than 047 mech on {'E0': 0.0723, 'early': 0.0904, 'late': 0.1024}; survivor BA {'E0': 0.5324, 'early': 0.5216, 'late': 0.5191} pass False; claim 2 holds False
+quantities: pass []; baselines pass []
+gates: candidates []; claim 3 (slope gates) holds False
+VERDICT: NO_CANDIDATE []; claims [('1_kalman_emas_fewer_false_crossings', False), ('2_velocity_anticipates_crossings', False), ('3_slope_certainty_regime_filter', False)]
