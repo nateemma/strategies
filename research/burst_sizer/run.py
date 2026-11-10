@@ -15,7 +15,8 @@ import sys
 
 from research.burst_sizer import common as C
 
-ORDER = ("bs_neutral", "bs_free", "bs_placebo", "w_free_y22", "bs_free_y22", "bs_cs_free")
+ORDER = C.VARIANTS[C.VARIANT]["runs"] if C.VARIANT else (
+    "bs_neutral", "bs_free", "bs_placebo", "w_free_y22", "bs_free_y22", "bs_cs_free")
 
 
 def busy() -> list[str]:
@@ -41,8 +42,8 @@ def main(argv=None) -> int:
         return 2
     env = {**os.environ, "PYTHONPATH": "user_data/strategies"}
     for arm in a.arm or ORDER:
-        plan = C.FOLDS_DIR / f"plan_{arm}.json"
-        print(f"== {arm}", flush=True)
+        plan = C.FOLDS_DIR / f"plan_{C.R(arm)}.json"
+        print(f"== {C.R(arm)}", flush=True)
         rc = subprocess.run([str(C.ROOT / ".venv" / "bin" / "python"), "user_data/strategies/evaluation/run_folds.py",
                              "--plan", str(plan.relative_to(C.ROOT))], cwd=C.ROOT, env=env).returncode
         if rc:

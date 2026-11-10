@@ -31,12 +31,12 @@ def _key(df: pd.DataFrame) -> pd.Series:
 
 def check_neutral() -> dict:
     out, ok = {}, True
-    paths = {f: (C.ARMS_DIR / f"bs_neutral_{f}_{f.upper()}.json", C.ARMS_DIR / f"w_free_{f}_{f.upper()}.json")
-             for f in ("f00", "f08")}
+    paths = {f: (C.ARMS_DIR / f"{C.R('bs_neutral')}_{f}_{f.upper()}.json",
+                 C.ARMS_DIR / f"{C.R('w_free')}_{f}_{f.upper()}.json") for f in ("f00", "f08")}
     missing = [a.name for a, _ in paths.values() if not a.is_file()]
     if missing:
         return {"ok": False, "missing": missing}
-    ta, tb = trades("bs_neutral"), trades("w_free")
+    ta, tb = trades(C.R("bs_neutral")), trades(C.R("w_free"))
     for f, (a, b) in paths.items():
         ra, rb = (json.loads(q.read_text()) for q in (a, b))
         pa = float(ta.loc[ta.fold_id == f, "profit_abs"].sum())
@@ -63,6 +63,29 @@ def check_liveness(bs: pd.DataFrame) -> dict:
     untagged = int((~bs["enter_tag"].astype(str).str.contains(r":(?:burst|calm)$")).sum())
     return {"folds_with_both": folds, "folds_burst_stake_higher": good, "stake_ratio_by_fold": per,
             "untagged": untagged, "ok": folds > 0 and good >= 0.95 * folds and untagged == 0}
+
+
+def check_liveness_realised(bs: pd.DataFrame, ctl: pd.DataFrame, min_burst: int = 5, min_dose: float = 1.5) -> dict:
+    """Amended check ii (preregistration_b150.json): on trades matched to the control by (pair, open_date), the
+    realised multiplier (stake / control stake) of ':burst' trades > that of ':calm' trades on >= 95% of the folds
+    with >= min_burst burst trades, and the pooled burst/calm realised-multiplier ratio >= min_dose."""
+    m = bs.merge(ctl[["pair", "open_date", "stake_amount"]], on=["pair", "open_date"], suffixes=("", "_ctl"))
+    m["mult"] = m["stake_amount"] / m["stake_amount_ctl"]
+    burst = m["enter_tag"].astype(str).str.endswith(":burst")
+    folds, good, per = 0, 0, {}
+    for f, g in m.groupby("fold_id"):
+        b = burst[g.index]
+        if b.sum() >= min_burst and (~b).any():
+            folds += 1
+            mb, mc = float(g.loc[b, "mult"].mean()), float(g.loc[~b, "mult"].mean())
+            good += mb > mc
+            per[f] = [round(mb, 4), round(mc, 4)]
+    dose = float(m.loc[burst, "mult"].mean() / m.loc[~burst, "mult"].mean())
+    untagged = int((~bs["enter_tag"].astype(str).str.contains(r":(?:burst|calm)$")).sum())
+    return {"folds_eligible": folds, "folds_burst_mult_higher": good, "mult_by_fold": per,
+            "burst_mult": round(float(m.loc[burst, "mult"].mean()), 4), "calm_mult": round(float(m.loc[~burst, "mult"].mean()), 4),
+            "dose": round(dose, 4), "untagged": untagged,
+            "ok": folds > 0 and good >= 0.95 * folds and untagged == 0 and dose >= min_dose}
 
 
 def check_flag(bs: pd.DataFrame) -> dict:
@@ -96,12 +119,12 @@ def run() -> dict:
     out = {"i_neutral": check_neutral()}
     if not out["i_neutral"]["ok"]:
         return {**out, "ok": False}
-    w = trades("w_free")
-    bs, pl = trades("bs_free"), trades("bs_placebo")
-    miss = bs.attrs["missing"] + pl.attrs["missing"]
+    w = trades(C.R("w_free"))
+    bs, pl = trades(C.R("bs_free")), trades(C.R("bs_placebo"))
+    miss = bs.attrs["missing"] + pl.attrs["missing"] + w.attrs["missing"]
     if miss:
         return {**out, "ok": False, "missing_folds": miss}
-    out["ii_liveness"] = check_liveness(bs)
+    out["ii_liveness"] = check_liveness_realised(bs, w) if C.VARIANT else check_liveness(bs)
     out["iii_flag"] = check_flag(bs)
     out["iv_entries"] = {"bs_free": check_entries(bs, w), "bs_placebo": check_entries(pl, w)}
     out["iv_entries"]["ok"] = out["iv_entries"]["bs_free"]["ok"] and out["iv_entries"]["bs_placebo"]["ok"]
@@ -112,7 +135,7 @@ def run() -> dict:
 
 
 def main() -> int:
-    bad = C.refusals(["bs_neutral", "bs_free", "bs_placebo"])
+    bad = C.refusals([C.R(r) for r in ("bs_neutral", "bs_free", "bs_placebo")] + ([C.R("w_free")] if C.VARIANT else []))
     if bad:
         print("REFUSED:\n  " + "\n  ".join(bad))
         return 2

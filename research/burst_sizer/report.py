@@ -12,7 +12,7 @@ import pandas as pd
 
 from research.burst_sizer import common as C
 
-OUT = C.HERE / "report.md"
+OUT = C.HERE / f"report{C.SUFFIX}.md"
 SLIP15 = 15e-4
 
 
@@ -38,19 +38,20 @@ def _cache_values(df: pd.DataFrame, col: str) -> np.ndarray:
     return out
 
 
-def arm_table(run_id: str, ref: pd.DataFrame | None) -> list[dict]:
+def arm_table(base: str, ref: pd.DataFrame | None) -> list[dict]:
+    run_id = C.R(base)
     df = _trades(run_id)
     if df.empty:
         return []
     tag = df["enter_tag"].astype(str)
-    if run_id in ("w_free", "w_free_y22"):      # untagged controls: the 037-cache flag (the offline split)
+    if base in ("w_free", "w_free_y22"):      # untagged controls: the 037-cache flag (the offline split)
         from research.burst_sizer.shares import flags
 
         df["burst"] = flags(df)
     else:
         df["burst"] = tag.str.endswith(":burst")
     df["net15"] = df["profit_abs"] - 2 * SLIP15 * df["stake_amount"]
-    df["h"] = df["fold_id"].map(_half) if not run_id.endswith("_y22") else "E0"
+    df["h"] = df["fold_id"].map(_half) if not base.endswith("_y22") else "E0"
     rows = []
     for h, g in df.groupby("h"):
         b, c = g[g.burst], g[~g.burst]
@@ -62,10 +63,10 @@ def arm_table(run_id: str, ref: pd.DataFrame | None) -> list[dict]:
              "calm_ret_bp": round(1e4 * c.profit_ratio.mean(), 1) if len(c) else None,
              "stake_ratio_burst_calm": round(b.stake_amount.mean() / c.stake_amount.mean(), 3) if len(b) and len(c) else None}
         if ref is not None and not ref.empty:
-            rr = ref[ref["fold_id"].map(_half) == h] if not run_id.endswith("_y22") else ref
+            rr = ref[ref["fold_id"].map(_half) == h] if not base.endswith("_y22") else ref
             r["mean_stake_vs_ref"] = round(g.stake_amount.mean() / rr.stake_amount.mean(), 4) if len(rr) else None
             m = g.merge(rr[["pair", "open_date", "stake_amount"]], on=["pair", "open_date"], suffixes=("", "_ref"))
-            if len(m) and run_id in ("bs_free", "bs_placebo", "bs_free_y22"):
+            if len(m) and base in ("bs_free", "bs_placebo", "bs_free_y22"):
                 mb = m[m.burst]
                 r["burst_matched"] = len(mb)
                 r["burst_realised_mult"] = round(float((mb.stake_amount / mb.stake_amount_ref).mean()), 3) if len(mb) else None
@@ -98,7 +99,7 @@ def main() -> int:
     w("## Sizer vs w_free (15 folds)\n")
     w("| arm | pp | control pp | early gain | late gain | paired | delta pp | p | Sharpe | maxDD |")
     w("|---|---|---|---|---|---|---|---|---|---|")
-    for x in (m, p, v["exploratory"]["bs_cs_free_vs_cs_free"]):
+    for x in (m, p) + ((v["exploratory"]["bs_cs_free_vs_cs_free"],) if "exploratory" in v else ()):
         rk = x.get("risk", {})
         w(f"| {x['arm']} vs {x['control']} | {x['arm_pp']:.2f} | {x['ctl_pp']:.2f} | {x['early_gain_pp']:+.2f} | "
           f"{x['late_gain_pp']:+.2f} | {x['paired']['verdict']} | {x['paired']['delta_pp']:+.2f} | {x['paired']['p']} | "
@@ -107,10 +108,10 @@ def main() -> int:
     w(f"\nE0 (2022, Y22 book): bs_free_y22 {e0.get('bs_free_y22_pp')} pp vs w_free_y22 {e0.get('w_free_y22_pp')} pp, "
       f"delta {e0.get('delta_pp')} (trades {e0.get('trades')}).\n")
     w("## Per arm and half\n")
-    ref, ref_y22 = _trades("w_free"), _trades("w_free_y22")
+    ref, ref_y22 = _trades(C.R("w_free")), _trades(C.R("w_free_y22"))
     rows = []
-    for run_id in ("w_free", "bs_free", "bs_placebo", "bs_cs_free", "w_free_y22", "bs_free_y22"):
-        rows += arm_table(run_id, ref_y22 if run_id.endswith("_y22") else ref)
+    for base in ("w_free", "bs_free", "bs_placebo") + (() if C.VARIANT else ("bs_cs_free",)) + ("w_free_y22", "bs_free_y22"):
+        rows += arm_table(base, ref_y22 if base.endswith("_y22") else ref)
     cols = ["arm", "half", "trades", "profit_abs", "net15", "burst_share", "burst_per_trade", "calm_per_trade",
             "burst_ret_bp", "calm_ret_bp", "stake_ratio_burst_calm", "mean_stake_vs_ref", "burst_realised_mult"]
     w("| " + " | ".join(cols) + " |")

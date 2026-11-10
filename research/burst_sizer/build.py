@@ -68,6 +68,20 @@ def write_plans() -> dict:
     return out
 
 
+def write_variant_plans() -> dict:
+    """The amendment: each v1 plan (w_free's own included) re-labelled with SUFFIX on the variant's config."""
+    v, out = C.VARIANTS[C.VARIANT], {}
+    for base in v["runs"]:
+        sp = C.plan(base)
+        rid = C.R(base)
+        p = dict(sp, run_id=rid, config=v["config"], derived_from=f"plan_{base}.json",
+                 note=f"046 amendment {C.VARIANT}: {base} on {v['config']} (research/burst_sizer/{C.PREREG.name})")
+        p["folds"] = [dict(f, arm_tag=f"{rid}_{f['fold_id']}", status="planned") for f in sp["folds"]]
+        (C.FOLDS_DIR / f"plan_{rid}.json").write_text(json.dumps(p, indent=1) + "\n")
+        out[rid] = len(p["folds"])
+    return out
+
+
 def check() -> dict:
     from research.nnmt.build_arms import key_of
 
@@ -98,8 +112,11 @@ def main() -> int:
         print("REFUSED: run research.burst_sizer.shares first")
         return 2
     sh = json.loads(C.SHARES.read_text())
-    write_classes(sh)
-    plans = write_plans()
+    if C.VARIANT:
+        plans = write_variant_plans()
+    else:
+        write_classes(sh)
+        plans = write_plans()
     keys = check()
     print(json.dumps({"plans": plans, "model_keys": keys}, indent=1))
     return 0

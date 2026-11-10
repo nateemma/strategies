@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -14,10 +15,13 @@ from research.leak_oracle import common as LC  # noqa: E402
 
 FOLDS_DIR = STRAT / "evaluation" / "folds"
 ARMS_DIR = STRAT / "regime" / "arms"
-PREREG = HERE / "preregistration.json"
+#: "" = the v1 registration (base stake 900); "b150" = the amendment (preregistration_b150.json, base 150)
+VARIANT = os.environ.get("BS_VARIANT", "")
+SUFFIX = f"_{VARIANT}" if VARIANT else ""
+PREREG = HERE / f"preregistration{SUFFIX}.json"
 SHARES = HERE / "shares.json"
-INSTRUMENT = HERE / "instrument.json"
-VERDICT = HERE / "verdict.json"
+INSTRUMENT = HERE / f"instrument{SUFFIX}.json"
+VERDICT = HERE / f"verdict{SUFFIX}.json"
 GATE = STRAT / "research" / "live_pnl" / "gate.json"
 VOI_TRADES = STRAT / "research" / "indicator_voi" / "results" / "trades.feather"
 
@@ -40,9 +44,17 @@ ARMS = {
     "bs_free_y22": ("NNNC_BS_FREE_Y22", "E0", E0_FOLDS),
     "bs_cs_free": ("NNNC_BS_CS_FREE", "plan_cs_free.json", FOLDS),
 }
+#: amendment variants: the same classes on another config; every run id gets SUFFIX and w_free is re-run
+VARIANTS = {"b150": {"config": "user_data/strategies/config/config_wf_b150.json",
+                     "runs": ("bs_neutral", "w_free", "bs_free", "bs_placebo", "w_free_y22", "bs_free_y22")}}
 E0_SRC_PLAN = STRAT / "research" / "width_oracle" / "plans" / "plan_wx_off_e0.json"
 
 write_json, _git = LC.write_json, LC._git
+
+
+def R(run_id: str) -> str:
+    """The run id under the active variant."""
+    return run_id + SUFFIX
 
 
 def plan(run_id: str) -> dict:

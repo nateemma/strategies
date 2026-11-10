@@ -1,0 +1,99 @@
+{
+ "title": "046 amendment b150: the burst sizer at base stake 150 (the v1 instrument failed: the liquidity cap absorbed the tilt)",
+ "date": "2026-11-10",
+ "amends": "preregistration.json (1e212833); v1 ended INSTRUMENT_FAILED (9bc70860). No P&L of any v1 arm has been read; v1 is superseded and its arm records are not used by this verdict.",
+ "label": "PROVISIONAL -- one era (2023-26) with the halves as the persistence test, plus E0 (2022) as the distant era; the late half is NOT blind (045 read the offline split on these trades). Committed before any arm is run.",
+ "why": "v1 check ii failed 13/15 folds: w_free's stake is capped below 900 on 67% of trades, so the realised multipliers were burst 1.23 / calm 0.94 vs intended 1.58 / 0.79 (dose ~1.3x, not 2x). An offline cap simulation from w_free's recorded stakes reproduces this and predicts burst 1.49 / calm 0.83 (dose ~1.8x) at base 150. The cap is absolute (10% of candle quote volume), so a smaller base leaves it headroom.",
+ "user_decision": "2026-11-10: the user chose option 3 -- amend check ii to the realised multiplier and re-run at base 150. The NNNC suspension stays lifted for 046 only.",
+ "config": "user_data/strategies/config/config_wf_b150.json = config_wf.json with stake_amount 150 and dry_run_wallet 1666.67 (same stake/wallet ratio 0.09, so pp stay on v1's scale); nothing else differs",
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "e0_folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03"
+ ],
+ "burst": {
+  "flag": "dymi_period < 14 on the entry signal row (the closed candle before the fill = 045's t); NaN -> calm",
+  "weights": "BURST_WEIGHTS (2, 1) normalised: m_hi = 2/(1+s), m_lo = 1/(1+s); s*m_hi + (1-s)*m_lo = 1",
+  "share": "s per fold = burst share of 045's E0 trades + the recorded w_free trades of every earlier fold (expanding; research/burst_sizer/shares.json, from the 037 cache, no P&L); E0 key 20230102-20260907 fixed 0.25",
+  "mixin": "NNNC/_burst_sizer.py BurstSizerMixin (tags ':burst'/':calm' after the width book's tag; stake via custom_stake_amount, composed with WidthSizerMixin's weight on cs_free)"
+ },
+ "arms": {
+  "w_free_b150": "control: NNNC_W_FREE on config_wf_b150, f00-f14 -- RE-RUN (v1's recorded control was at 900)",
+  "bs_neutral_b150": "NNNC_BS_FREE_NEUTRAL on f00, f08 -- instrument (i)",
+  "bs_free_b150": "NNNC_BS_FREE on f00-f14 -- the sizer",
+  "bs_placebo_b150": "NNNC_BS_FREE_PLACEBO on f00-f14",
+  "w_free_y22_b150": "NNNC_W_FREE_Y22 on the four 2022 quarters -- E0 control",
+  "bs_free_y22_b150": "NNNC_BS_FREE_Y22 on the four 2022 quarters -- E0 sizer",
+  "dropped": "bs_cs_free (exploratory in v1): it would need its own cs_free control at 150"
+ },
+ "instrument": {
+  "i_neutral": "bs_neutral_b150 == w_free_b150 on f00 and f08: trades_hash equal and profit_abs sum equal (within 1e-6)",
+  "ii_liveness": "AMENDED: on bs_free_b150 trades matched to w_free_b150 by (pair, open_date), realised multiplier = stake / control stake; mean multiplier of ':burst' > mean of ':calm' on >= 95% of the folds with >= 5 burst trades (and >= 1 calm); pooled burst/calm multiplier ratio (the dose) >= 1.5; no untagged trades",
+  "iii_flag": "on bs_free trades matched to 045's trade table by (pair, open_date), the ':burst' tag == (037-cache dymi_period[t] < 14) on >= 99%",
+  "iv_entries": "bs_free_b150's (pair, open_date) set == w_free_b150's on >= 98% of w_free_b150's trades (pooled); the same for bs_placebo_b150",
+  "v_capital": "mean stake per trade bs_free_b150 / w_free_b150 within +-10% in each half; the same for bs_placebo_b150",
+  "fail": "INSTRUMENT_FAILED: no P&L is read"
+ },
+ "rule": {
+  "judge": "research.nnnc_switches.judge.judge_one(bs_free_b150, w_free_b150): early gain > 0, late gain > 0, paired not WORSENED, risk (Sharpe, maxDD) not WORSENED, maps below; INCONCLUSIVE if < 200 control trades or no fold changed",
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "min_control_trades": 200,
+  "pass": "judge_one PASS AND paired verdict IMPROVED AND both half gains >= 1 pp AND paired delta_pp(bs_free_b150 vs w_free_b150) > paired delta_pp(bs_placebo_b150 vs w_free_b150) AND E0 pp(bs_free_y22_b150) - pp(w_free_y22_b150) >= 0",
+  "small_margin": "judge_one PASS and IMPROVED but a half gain < 1 pp -> INCONCLUSIVE (no seed repeat exists: the book and the flag are model-free)",
+  "else": "FAIL if judge_one FAIL, or paired not IMPROVED, or placebo >= sizer, or E0 < 0; INCONCLUSIVE if judge_one INCONCLUSIVE"
+ },
+ "reported": "per arm and half: pp, trades, mean stake vs w_free, realised burst/calm stake ratio, burst share, capped burst entries (stake < 0.99 x intended), burst vs calm profit per trade, net of 15 bp/side; Spearman of the burst flag with atr_pct_roll and with the ARO agree flag on the book's trades; lookahead-analysis on NNNC_BS_FREE_f08; w_free_b150 vs the recorded w_free at 900 (descriptive: what the smaller base does to the book)",
+ "costs": "the backtest fee + liquidity cap as recorded; 15 bp/side sensitivity in the report; the 036 cost model re-statement waits for its gate",
+ "adoption": "none: a PASS makes the burst sizer a candidate for the width book / cs_aro after the cost model is fitted; promotion is the user's call"
+}
