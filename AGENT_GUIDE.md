@@ -43,8 +43,15 @@ gap, add a pointer to this file.
 
 ---
 
-## Current state (2026-10-20)
+## Current state (2026-11-10)
 
+- **2026-11-10: the offline indicator studies (045–048) are done** (rows in the table below).
+  - **The lead:** the dymi_period burst sizer (046) passed in-sample: +12 pp over w_free at base 150 / wallet 2500,
+    both halves, beats the placebo, 2022 +9.8. It is PROVISIONAL: its blind forward window (048, 2026-09-07..11-10)
+    was INCONCLUSIVE, and the burst advantage did not show there.
+  - **Nothing else:** crossing events (047) and indicator futures (045) found nothing beyond the trade's own return.
+  - **Don't repeat these screens on the same inputs;** new leads need new information.
+  - **Suspension:** the user lifted the suspension for 046 and its follow-ups only. Everything else below still holds.
 - **2026-11-08: NNNC and NNMT work is SUSPENDED until the 036 cost gate opens** (`research/live_pnl/gate.json`).
   - **Recording continues:** the live bot and the daily cron keep running.
   - **Post-model stake rules on `cs_aro` are exhausted:** the rules sandbox rounds 1–11 are in `research/rules_sandbox/nnnc_first_uses.md`, with 43 rules tried and nothing adopted. The best is the breadth guard `NNNC_CS_ARO_RVB`, at about 0.7%/yr, PROVISIONAL.
@@ -93,6 +100,13 @@ Recent features, newest first (each `specs/NNN-*` or the named `research/` direc
 
 | # | topic | outcome |
 |---|---|---|
+| 048 | blind forward check of the 046 burst sizer: f14 frozen, 2026-09-07..11-10 (`research/burst_forward/`, `specs/048-burst-sizer-forward/`) | INCONCLUSIVE: sizer −0.26 pp vs width (paired 90% CI −18..+5 USDT), 48 trades / 12 bursts; per-stake burst − calm −26 bp vs +100..+177 in-sample. Reusable for later windows; `dymi.py` recomputes the flag past the 037 cache end |
+| 047 | crossing-event value-of-information screen: 41 crossings × up/down × h 4/16/48/96 on 045's trades (`research/crossing_voi/`) | NO_CANDIDATE. Mechanically predictable (BA 0.85–0.95 at h ≤ 16) but the value is the trade's own return; 1 survivor of decile stratification (Fisher WR +0.9 up within 48) needs BA 0.67 vs 0.55–0.59 achieved |
+| 046 | dymi_period < 14 burst sizer on w_free, capital-neutral 2×, three registrations (`research/burst_sizer/`) | v1 (base 900) and b150 (wallet 1666) INSTRUMENT_FAILED: liquidity cap, then wallet ceiling. b150w (base 150, wallet 2500): PASS (PROVISIONAL), +11.99 pp p 0.0003, early +5.55 / late +6.45, placebo −1.93, E0 +9.81; lookahead 0/20 biased signals |
+| 045 | indicator value-of-information screen: future of 541 indicator columns (24 bars) on the width book's trades (`research/indicator_voi/`) | CANDIDATES `base:dymi_period` (its "future" is present state: a volatility burst). 235 columns "valuable" but return proxies; none forecastable beyond persistence |
+| 044 | width-expansion oracle (`research/width_oracle/`) | DONT_BUILD_NO_CEILING: perfect knowledge of bb_width expansion loses to the width book in every era |
+| 043 | degraded-oracle sweep on the Ichimoku Chikou leak (`research/leak_oracle/`, `utils/LeakOracle.py`) | DONT_BUILD: break-even BA 0.60–0.68 vs achievable ≤ 0.52 |
+| 042 | rules sandbox: freqtrade-free post-model screens (`research/rules_sandbox/`) | built; 43 stake rules tried on cs_aro, nothing adopted |
 | 041 | NNMT2: per-head LSTMs, binary vol-expansion heads + a stacked triple-barrier `signal` head (`NNMT/NNMT2Strategy.py`, `research/nnmt2/report.md`, `specs/041-nnmt2-stacked-signal/`) | DONE, nothing adopted. Signal-head sizer `cs_nnmt2` FAIL vs `cs_aro` (53.85 vs 59.95; −4.1 early / −2.0 late), PASS vs `w_aro`. vx heads learn (AUC 0.66–0.76) but the signal head ranks width-book trades at random and against volatility; its MCC (0.19) is the TB label ceiling (LS_TB 0.18). Ablation / seed 2 gated out |
 | 040 | NNMT parity & head study: framework port (inert, 15/15), operating point, model variants (raw8 / plain LSTM / raw + indicators), NNNC framework arms, auxiliary-head screens, `p_buy` sizer, regime-transition and regime-state signals (`research/nnmt/report.md`) | DONE, nothing adopted. Guard-on NNMT is guard-decided (share 0.001, 21.0 pp); at the operating point the late half loses. Selected base `NNMT_LR_RI` (seed 2 confirmed, n.s.). 24 h grace PASS both seeds (40.9 / 42.2 vs 9.5 / 13.8; still −18 pp vs `cs_aro`) = candidate NNMT default; held-pair add, gbb gate, C2 TP FAIL. Heads: skill PASS, relevance FAIL (all five) -> no arms; trading-head-only twin: no evidence multi-task helps. `p_buy` sizer on `w_aro` PASS seed 1 (59.3), FAIL seed 2 (54.4). Transition stand-in: `tr_scale` on `cs_aro` PASS both seeds (65.4 / 67.0, about half extra capital), `tr_long` standalone positive both seeds, gate/exit FAIL; the NNMT transition head does not match the stand-in. Regime-state: no cell passes. Open: `model_inputs` is unclassified in the model-key audit (re-keys input-set models if classified) |
 | 038 | close-price forecast study: N-candle return of close, N = 1–96 (15 min – 1 day), 2 baselines + 7 statistical forecasters (64-candle window) + LightGBM on lagged returns / + ARO inputs / + wavelet-FFT, long-only next-open trades vs random entry (`research/forecast/report.md`, `closing.md`) | all 104 cells FAIL (zero forecast INCONCLUSIVE, null clean): no viable N. Trend models (Holt/AR/Theta) beat random entry by ~10–25 bp at N ≥ 16 but gross < 30 bp round trip late. Fixed 7 defects in `utils/Forecasters.py` (off-by-one horizon, ARIMA zeros, stale ARIMA/Theta model, …): pre-2026-10-19 TSPredict results ran on the broken library. Post-hoc follow-ups (harmonic regression, Ridge, N-of-M votes, causal à trous): all FAIL; Holt 32/64/128/256 vote at N=48 is the only both-halves-positive cell (INCONCLUSIVE, −42 bp forward). Base `smooth`/`retrend` broken at the window edge (D9/D10, not fixed). Cross-asset inputs raise N=1 R² 5× (0.7%→3.8%) but edge stays ~2 bp; 2–4 day horizons' early gains are drift (null positive too); no PASS in ~280 cells. Plot: `TSPredict/TS_ForecastPlot.py` |
@@ -212,7 +226,28 @@ add, for one) hash differently. Compare trade sets on keys.
 
 **The liquidity cap absorbs stake multipliers.** `BaseStrategy` caps a stake at what the candle
 could fill, so a sizing change can be silently undone. Measure the realised stake ratio from the
-trades, not the intended one.
+trades, not the intended one. At base 900 on w_free the cap binds on 67% of trades: 046's intended 2×
+burst tilt came out 1.3×. It needed base 150 to reach 1.8×.
+
+**"Capital-neutral" sizers are neutral on average, not at each moment.** Signals that cluster in time
+(046's volatility bursts on market-wide days) push open stake to the wallet ceiling and block
+entries. Size the wallet for the worst case (10 × the largest weighted stake) and check entry identity.
+
+**A non-interactive shell runs every fold as a silent `zero_trade`.** `jwt_secret_key` comes from
+`~/.freqtrade_env`, which only an interactive zsh loads; without it freqtrade rejects the config, and
+run_folds logs `zero_trade n_trades=None`. Launch backtests under `zsh -ic '…'`.
+
+**`freqtrade lookahead-analysis` / `recursive-analysis` narrow `pair_whitelist` to one pair.** The
+whitelist is part of the model key. Since a20d862d, ModelKey keys these runs (`util_no_exchange`) on the
+configured whitelist and they never train. Before that, strict mode refused and non-strict mode trained a
+one-pair model inside the bias test. On NN strategies `has_bias = Yes` is expected from the label columns
+(`regime`, `risk`, `flow`, `momentum`, `%train_*`), which are not model features. Judge by
+`biased_entry_signals` / `biased_exit_signals`.
+
+**Offline "beyond the return" screens need fine strata and a control with guaranteed value.**
+Stratifying by return terciles lets a pure return-sign proxy pass; 047 uses deciles. A "middle-band touch"
+positive control fails for the width book, which exits by model, TP or grace stop, not at the band. Use
+the trade's own forward-return bit (045's construction).
 
 ---
 
@@ -626,6 +661,14 @@ freqtrade hyperopt \
 ```zsh
 zsh user_data/strategies/scripts/check_bias.sh NNNC NNNC_CGP
 ```
+For a walk-forward fold or arm class (from the repo root, under `zsh -ic`; there is no `--cache` flag):
+```zsh
+zsh -ic 'cd ~/projects/freqtrade && PYTHONPATH=user_data/strategies FT_MODEL_EVAL_STRICT=1 \
+  .venv/bin/freqtrade lookahead-analysis --timerange <fold test range> -c <the arm config> \
+  --strategy-path user_data/strategies/regime/.scratch/<arm_tag>_<FOLD> --strategy <Class>_<fold>'
+```
+Read `biased_entry_signals` / `biased_exit_signals`; label columns always show in `biased_indicators`
+(see Silent failure modes).
 
 ### 6. Plot a strategy
 ```zsh
