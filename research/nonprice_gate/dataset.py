@@ -41,7 +41,11 @@ def _zips(source: str, sym: str, ok: set) -> list:
 
 def _cat(frames, key):
     frames = [f for f in frames if len(f)]
-    return S.dedupe(pd.concat(frames, ignore_index=True), key) if frames else pd.DataFrame(columns=[key])
+    if not frames:
+        return pd.DataFrame(columns=[key])
+    df = S.dedupe(pd.concat(frames, ignore_index=True), key)
+    df[key] = pd.DatetimeIndex(df[key]).as_unit("ns")          # one time unit for every merge key
+    return df
 
 
 def _funding(z) -> pd.DataFrame:
@@ -94,7 +98,7 @@ def truncate(raw: dict, cut: pd.Timestamp) -> dict:
 
 # ---------------------------------------------------------------- building
 def grid(end: pd.Timestamp = C.GRID_END) -> pd.DatetimeIndex:
-    return pd.date_range(C.GRID_START, end, freq=BAR, inclusive="left")
+    return pd.date_range(C.GRID_START, end, freq=BAR, inclusive="left").as_unit("ns")
 
 
 def _median(cols: dict) -> pd.Series:
@@ -105,8 +109,8 @@ def _median(cols: dict) -> pd.Series:
 def _asof(times: pd.Series, vals: pd.Series, dates: pd.DatetimeIndex) -> pd.Series:
     if not len(times):
         return pd.Series(np.nan, index=dates)
-    right = pd.DataFrame({"t": pd.DatetimeIndex(times), "v": vals.to_numpy(float)}).sort_values("t")
-    left = pd.DataFrame({"c": dates + BAR})
+    right = pd.DataFrame({"t": pd.DatetimeIndex(times).as_unit("ns"), "v": vals.to_numpy(float)}).sort_values("t")
+    left = pd.DataFrame({"c": (dates + BAR).as_unit("ns")})
     m = pd.merge_asof(left, right, left_on="c", right_on="t", direction="backward")
     return pd.Series(m["v"].to_numpy(), index=dates)
 
