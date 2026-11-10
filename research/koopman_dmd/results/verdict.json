@@ -1,0 +1,18 @@
+{
+ "verdict": "NO_CANDIDATE",
+ "candidates": [],
+ "stoprule_lift_adds_return_information": false,
+ "claims": {
+  "projection_beats_ar_and_pays": false,
+  "source_eigenvalue_rule_gate": {
+   "C1_own_source_rule": false,
+   "C1_btc_source_rule": false
+  }
+ },
+ "not_tested": {
+  "lyapunov_cbf": "stability proofs / safety constraints of a known controlled system, not signals",
+  "neural_ode": "advantage is irregular sampling; 15m bars are regular",
+  "pinn": "no governing PDE for spot prices"
+ },
+ "rule_commit": "61d2bc600b022108e2a3c311598d6ddc32da05a3"
+}

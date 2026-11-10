@@ -1,16 +1,16 @@
 {
  "seconds": {
-  "ZEC": 12.1,
-  "XRP": 7.7,
-  "SOL": 13.4,
-  "LINK": 11.0,
-  "NEAR": 11.0,
-  "AAVE": 12.1,
-  "AVAX": 11.3,
-  "LTC": 13.1,
-  "BCH": 13.2,
-  "DOT": 11.0,
-  "BTC": 13.0
+  "ZEC": 11.8,
+  "XRP": 7.5,
+  "SOL": 13.1,
+  "LINK": 10.8,
+  "NEAR": 10.8,
+  "AAVE": 11.8,
+  "AVAX": 11.0,
+  "LTC": 12.9,
+  "BCH": 12.9,
+  "DOT": 10.9,
+  "BTC": 12.8
  },
- "total_seconds": 128.9
+ "total_seconds": 126.3
 }

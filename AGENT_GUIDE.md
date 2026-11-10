@@ -45,7 +45,7 @@ gap, add a pointer to this file.
 
 ## Current state (2026-11-10)
 
-- **2026-11-10: the offline indicator studies (045–049) are done.** 049 (state-space filters) found nothing, and its
+- **2026-11-10: the offline indicator studies (045–050) are done.** 050 (Koopman / DMD) found nothing either. 049 (state-space filters) found nothing, and its
   decile-stratified test also flags 046's burst as partly a return proxy.
 - **045–048 detail:** (rows in the table below).
   - **No live lead.** The burst sizer (046) is weakened: it failed the forward window (048) and 049's decile-stratified test.
@@ -103,6 +103,7 @@ Recent features, newest first (each `specs/NNN-*` or the named `research/` direc
 
 | # | topic | outcome |
 |---|---|---|
+| 050 | Koopman / DMD from the user's non-linear-systems doc: online forgetting EDMD (`utils/KoopmanDMD.py`), plot `StateFilters/KD_KoopmanPlot.py`, unit-circle page, stop rule + 3 screens (`research/koopman_dmd/`) | NO_CANDIDATE. The non-linear lift forecasts WORSE than zero and than AR(4) (one-step R² −0.08…−0.87); projections BA 0.45–0.54; no spectral quantity passes (volatility-mode amplitude late only, fails 2022); the doc's eigenvalue rule (\|λ\|≥1 & Im>0) never fires and is ill-posed. Lyapunov / CBF, Neural ODE and PINN not tested (reasons in verdict.json) |
 | 049 | non-linear-noisy: causal rolling state-space filters (`utils/StateFilters.py`: Kalman level/trend/accel ± robust/adaptive, IMM, BOCPD, Hamilton MS variance, TV beta to BTC, particle filter), plot tool `StateFilters/SF_FilterPlot.py`, 4 offline screens (`research/nonlinear_noisy/`, `specs/049-non-linear-noisy/` incl. `literature.md`) | NO_CANDIDATE; none of the three popular claims holds. The MLE finds no Kalman measurement noise at 15m, so the optimal KF is the identity. Claim 1, after an ERRATUM (the registered matched-lag test was degenerate): at EQUAL whipsaw, KF-trend crossovers come 2–17 bars EARLIER than EMA. ZLEMA does as well. Addendum (crossover.py): earlier crossovers do NOT pay. Crossover trading loses after 30 bp, the KF versions earn less than the equal-whipsaw EMA, and crossover states and gates don't split the book. Projected crossings beat 047's mechanical forecaster on 7–10% of rows. No filter quantity passes 047's stratified rule. Slope gates keep 18–31% and forgo more than they save, since a reversion book buys falling prices. The 046 dymi burst fails the decile-stratified test (part return proxy) |
 | 048 | blind forward check of the 046 burst sizer: f14 frozen, 2026-09-07..11-10 (`research/burst_forward/`, `specs/048-burst-sizer-forward/`) | INCONCLUSIVE: sizer −0.26 pp vs width (paired 90% CI −18..+5 USDT), 48 trades / 12 bursts; per-stake burst − calm −26 bp vs +100..+177 in-sample. Reusable for later windows; `dymi.py` recomputes the flag past the 037 cache end |
 | 047 | crossing-event value-of-information screen: 41 crossings × up/down × h 4/16/48/96 on 045's trades (`research/crossing_voi/`) | NO_CANDIDATE. Mechanically predictable (BA 0.85–0.95 at h ≤ 16) but the value is the trade's own return; 1 survivor of decile stratification (Fisher WR +0.9 up within 48) needs BA 0.67 vs 0.55–0.59 achieved |

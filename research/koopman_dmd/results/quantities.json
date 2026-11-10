@@ -1,0 +1,930 @@
+{
+ "controls": {
+  "positive_fwd24": {
+   "kept_side": 1,
+   "gain": {
+    "E0": 20.3805,
+    "early": 6.7537,
+    "late": 12.669
+   },
+   "gain15": {
+    "E0": 20.405,
+    "early": 6.7309,
+    "late": 12.6222
+   },
+   "sgain": {
+    "late": -0.0071,
+    "E0": 0.2971
+   },
+   "p99_raw": {
+    "late": 4.209,
+    "E0": 5.5542
+   },
+   "p99_strat": {
+    "late": 4.2636,
+    "E0": 4.4555
+   },
+   "rank_raw": {
+    "late": 1.0,
+    "E0": 1.0
+   },
+   "rank_strat": {
+    "late": 0.475,
+    "E0": 0.58
+   },
+   "n": {
+    "E0": 589,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 276,
+    "early": 277,
+    "late": 232
+   },
+   "pass_raw": true,
+   "pass": false,
+   "stat": 0.475,
+   "mean_raw_gain": 16.5248
+  },
+  "random": {
+   "kept_side": 0,
+   "gain": {
+    "E0": 0.5854,
+    "early": 1.0937,
+    "late": -0.6413
+   },
+   "gain15": {
+    "E0": 0.5292,
+    "early": 1.1353,
+    "late": -0.6857
+   },
+   "sgain": {
+    "late": -1.7924,
+    "E0": 0.6323
+   },
+   "p99_raw": {
+    "late": 4.3513,
+    "E0": 4.0389
+   },
+   "p99_strat": {
+    "late": 3.8719,
+    "E0": 3.5322
+   },
+   "rank_raw": {
+    "late": 0.322,
+    "E0": 0.596
+   },
+   "rank_strat": {
+    "late": 0.091,
+    "E0": 0.664
+   },
+   "n": {
+    "E0": 589,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 306,
+    "early": 247,
+    "late": 261
+   },
+   "pass_raw": false,
+   "pass": false,
+   "stat": 0.091,
+   "mean_raw_gain": -0.0279
+  },
+  "ok": true
+ },
+ "rows": {
+  "k_spectral_radius": {
+   "kept_side": 0,
+   "gain": {
+    "E0": -6.3739,
+    "early": 0.6227,
+    "late": -2.4368
+   },
+   "gain15": {
+    "E0": -6.3069,
+    "early": 0.7167,
+    "late": -2.4745
+   },
+   "sgain": {
+    "late": -2.3736,
+    "E0": -5.7692
+   },
+   "p99_raw": {
+    "late": 3.3535,
+    "E0": 5.6005
+   },
+   "p99_strat": {
+    "late": 3.4121,
+    "E0": 4.1929
+   },
+   "rank_raw": {
+    "late": 0.06,
+    "E0": 0.005
+   },
+   "rank_strat": {
+    "late": 0.046,
+    "E0": 0.0
+   },
+   "n": {
+    "E0": 590,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 297,
+    "early": 262,
+    "late": 227
+   },
+   "pass_raw": false,
+   "pass": false,
+   "stat": 0.0,
+   "mean_raw_gain": -4.4054,
+   "rho": {
+    "b_ar1": 0.046,
+    "b_vr16": 0.41,
+    "b_rv96": -0.165,
+    "b_garch_pers": 0.046,
+    "atr_pct_roll": -0.042,
+    "burst": 0.033
+   },
+   "partial_rho_net_given_atr": {
+    "E0": 0.1765,
+    "early": 0.0848,
+    "late": 0.0681
+   },
+   "gain_within_burst_strata": {
+    "late": -2.348,
+    "E0": -6.1216
+   }
+  },
+  "k_dom_modulus": {
+   "kept_side": 0,
+   "gain": {
+    "E0": -6.3739,
+    "early": 0.6227,
+    "late": -2.4368
+   },
+   "gain15": {
+    "E0": -6.3069,
+    "early": 0.7167,
+    "late": -2.4745
+   },
+   "sgain": {
+    "late": -2.3736,
+    "E0": -5.7692
+   },
+   "p99_raw": {
+    "late": 3.3535,
+    "E0": 5.6005
+   },
+   "p99_strat": {
+    "late": 3.4121,
+    "E0": 4.1929
+   },
+   "rank_raw": {
+    "late": 0.06,
+    "E0": 0.005
+   },
+   "rank_strat": {
+    "late": 0.046,
+    "E0": 0.0
+   },
+   "n": {
+    "E0": 590,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 297,
+    "early": 262,
+    "late": 227
+   },
+   "pass_raw": false,
+   "pass": false,
+   "stat": 0.0,
+   "mean_raw_gain": -4.4054,
+   "rho": {
+    "b_ar1": 0.046,
+    "b_vr16": 0.41,
+    "b_rv96": -0.165,
+    "b_garch_pers": 0.046,
+    "atr_pct_roll": -0.042,
+    "burst": 0.033
+   },
+   "partial_rho_net_given_atr": {
+    "E0": 0.1765,
+    "early": 0.0848,
+    "late": 0.0681
+   },
+   "gain_within_burst_strata": {
+    "late": -2.348,
+    "E0": -6.1216
+   }
+  },
+  "k_dom_log_period": {
+   "kept_side": 0,
+   "gain": {
+    "E0": 0.0,
+    "early": 0.0,
+    "late": 0.0
+   },
+   "gain15": {
+    "E0": 0.0,
+    "early": 0.0,
+    "late": 0.0
+   },
+   "sgain": {
+    "late": 0.0,
+    "E0": -0.0
+   },
+   "p99_raw": {
+    "late": 0.0,
+    "E0": 0.0
+   },
+   "p99_strat": {
+    "late": 0.0,
+    "E0": -0.0
+   },
+   "rank_raw": {
+    "late": 0.0,
+    "E0": 0.0
+   },
+   "rank_strat": {
+    "late": 0.0,
+    "E0": 1.0
+   },
+   "n": {
+    "E0": 590,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 590,
+    "early": 503,
+    "late": 478
+   },
+   "pass_raw": false,
+   "pass": false,
+   "stat": 0.0,
+   "mean_raw_gain": 0.0,
+   "rho": {
+    "b_ar1": 0.024,
+    "b_vr16": 0.069,
+    "b_rv96": -0.035,
+    "b_garch_pers": 0.056,
+    "atr_pct_roll": -0.008,
+    "burst": -0.05
+   },
+   "partial_rho_net_given_atr": {
+    "E0": 0.0118,
+    "early": -0.1044,
+    "late": 0.0207
+   },
+   "gain_within_burst_strata": {
+    "late": -0.0,
+    "E0": -0.0
+   }
+  },
+  "k_dom_damping": {
+   "kept_side": 1,
+   "gain": {
+    "E0": -6.3739,
+    "early": 0.6142,
+    "late": -2.4368
+   },
+   "gain15": {
+    "E0": -6.3069,
+    "early": 0.7073,
+    "late": -2.4745
+   },
+   "sgain": {
+    "late": -2.3736,
+    "E0": -5.7692
+   },
+   "p99_raw": {
+    "late": 3.3426,
+    "E0": 5.6005
+   },
+   "p99_strat": {
+    "late": 3.4121,
+    "E0": 4.1929
+   },
+   "rank_raw": {
+    "late": 0.061,
+    "E0": 0.005
+   },
+   "rank_strat": {
+    "late": 0.046,
+    "E0": 0.0
+   },
+   "n": {
+    "E0": 590,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 297,
+    "early": 261,
+    "late": 227
+   },
+   "pass_raw": false,
+   "pass": false,
+   "stat": 0.0,
+   "mean_raw_gain": -4.4054,
+   "rho": {
+    "b_ar1": -0.046,
+    "b_vr16": -0.41,
+    "b_rv96": 0.165,
+    "b_garch_pers": -0.046,
+    "atr_pct_roll": 0.042,
+    "burst": -0.033
+   },
+   "partial_rho_net_given_atr": {
+    "E0": -0.1765,
+    "early": -0.0848,
+    "late": -0.0681
+   },
+   "gain_within_burst_strata": {
+    "late": -2.348,
+    "E0": -6.1216
+   }
+  },
+  "k_vol_mode_modulus": {
+   "kept_side": 1,
+   "gain": {
+    "E0": -0.3784,
+    "early": 0.4567,
+    "late": 2.935
+   },
+   "gain15": {
+    "E0": -0.394,
+    "early": 0.4017,
+    "late": 2.8894
+   },
+   "sgain": {
+    "late": 2.5,
+    "E0": -1.4732
+   },
+   "p99_raw": {
+    "late": 4.0524,
+    "E0": 5.253
+   },
+   "p99_strat": {
+    "late": 3.8505,
+    "E0": 4.1495
+   },
+   "rank_raw": {
+    "late": 0.966,
+    "E0": 0.426
+   },
+   "rank_strat": {
+    "late": 0.938,
+    "E0": 0.187
+   },
+   "n": {
+    "E0": 590,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 288,
+    "early": 211,
+    "late": 286
+   },
+   "pass_raw": false,
+   "pass": false,
+   "stat": 0.187,
+   "mean_raw_gain": 1.2783,
+   "rho": {
+    "b_ar1": 0.088,
+    "b_vr16": -0.136,
+    "b_rv96": 0.084,
+    "b_garch_pers": 0.033,
+    "atr_pct_roll": 0.114,
+    "burst": 0.033
+   },
+   "partial_rho_net_given_atr": {
+    "E0": -0.0053,
+    "early": 0.0009,
+    "late": 0.0409
+   },
+   "gain_within_burst_strata": {
+    "late": 2.8434,
+    "E0": -0.6143
+   }
+  },
+  "k_vol_mode_amp": {
+   "kept_side": 1,
+   "gain": {
+    "E0": 2.1037,
+    "early": 2.0176,
+    "late": 5.011
+   },
+   "gain15": {
+    "E0": 2.1033,
+    "early": 1.9946,
+    "late": 5.03
+   },
+   "sgain": {
+    "late": 3.3951,
+    "E0": 1.2621
+   },
+   "p99_raw": {
+    "late": 3.8068,
+    "E0": 5.5115
+   },
+   "p99_strat": {
+    "late": 3.3692,
+    "E0": 4.5274
+   },
+   "rank_raw": {
+    "late": 1.0,
+    "E0": 0.809
+   },
+   "rank_strat": {
+    "late": 0.991,
+    "E0": 0.76
+   },
+   "n": {
+    "E0": 590,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 276,
+    "early": 280,
+    "late": 229
+   },
+   "pass_raw": false,
+   "pass": false,
+   "stat": 0.76,
+   "mean_raw_gain": 3.5574,
+   "rho": {
+    "b_ar1": -0.089,
+    "b_vr16": -0.207,
+    "b_rv96": 0.337,
+    "b_garch_pers": -0.084,
+    "atr_pct_roll": 0.118,
+    "burst": 0.329
+   },
+   "partial_rho_net_given_atr": {
+    "E0": 0.0408,
+    "early": 0.1926,
+    "late": 0.1443
+   },
+   "gain_within_burst_strata": {
+    "late": 4.0839,
+    "E0": 0.5595
+   }
+  },
+  "k_dom_energy_share": {
+   "kept_side": 0,
+   "gain": {
+    "E0": -3.2986,
+    "early": 1.8503,
+    "late": -0.5421
+   },
+   "gain15": {
+    "E0": -3.2787,
+    "early": 1.8742,
+    "late": -0.4648
+   },
+   "sgain": {
+    "late": -0.5158,
+    "E0": -0.8458
+   },
+   "p99_raw": {
+    "late": 4.3359,
+    "E0": 5.092
+   },
+   "p99_strat": {
+    "late": 3.5169,
+    "E0": 4.3907
+   },
+   "rank_raw": {
+    "late": 0.416,
+    "E0": 0.064
+   },
+   "rank_strat": {
+    "late": 0.381,
+    "E0": 0.294
+   },
+   "n": {
+    "E0": 590,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 276,
+    "early": 270,
+    "late": 240
+   },
+   "pass_raw": false,
+   "pass": false,
+   "stat": 0.064,
+   "mean_raw_gain": -1.9204,
+   "rho": {
+    "b_ar1": 0.181,
+    "b_vr16": 0.144,
+    "b_rv96": -0.301,
+    "b_garch_pers": 0.018,
+    "atr_pct_roll": -0.189,
+    "burst": -0.132
+   },
+   "partial_rho_net_given_atr": {
+    "E0": 0.0504,
+    "early": -0.0498,
+    "late": 0.0521
+   },
+   "gain_within_burst_strata": {
+    "late": -1.1147,
+    "E0": -3.8132
+   }
+  },
+  "b_ar1": {
+   "kept_side": 0,
+   "gain": {
+    "E0": -1.5522,
+    "early": 1.0721,
+    "late": -1.3674
+   },
+   "gain15": {
+    "E0": -1.6592,
+    "early": 1.1344,
+    "late": -1.3948
+   },
+   "sgain": {
+    "late": -1.9604,
+    "E0": 1.1544
+   },
+   "p99_raw": {
+    "late": 4.4654,
+    "E0": 4.8504
+   },
+   "p99_strat": {
+    "late": 3.97,
+    "E0": 4.3861
+   },
+   "rank_raw": {
+    "late": 0.207,
+    "E0": 0.235
+   },
+   "rank_strat": {
+    "late": 0.122,
+    "E0": 0.746
+   },
+   "n": {
+    "E0": 590,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 212,
+    "early": 286,
+    "late": 288
+   },
+   "pass_raw": false,
+   "pass": false,
+   "stat": 0.122,
+   "mean_raw_gain": -1.4598,
+   "rho": {
+    "b_vr16": 0.447,
+    "b_rv96": -0.173,
+    "b_garch_pers": 0.114,
+    "atr_pct_roll": -0.124,
+    "burst": 0.005
+   },
+   "partial_rho_net_given_atr": {
+    "E0": -0.0372,
+    "early": 0.0338,
+    "late": 0.0398
+   },
+   "gain_within_burst_strata": {
+    "late": -1.5291,
+    "E0": -1.3284
+   }
+  },
+  "b_vr16": {
+   "kept_side": 0,
+   "gain": {
+    "E0": -4.039,
+    "early": 1.6709,
+    "late": 1.6448
+   },
+   "gain15": {
+    "E0": -4.0193,
+    "early": 1.747,
+    "late": 1.6143
+   },
+   "sgain": {
+    "late": 0.5691,
+    "E0": -3.6601
+   },
+   "p99_raw": {
+    "late": 4.0967,
+    "E0": 5.6379
+   },
+   "p99_strat": {
+    "late": 4.0415,
+    "E0": 4.6884
+   },
+   "rank_raw": {
+    "late": 0.821,
+    "E0": 0.034
+   },
+   "rank_strat": {
+    "late": 0.61,
+    "E0": 0.022
+   },
+   "n": {
+    "E0": 590,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 229,
+    "early": 270,
+    "late": 287
+   },
+   "pass_raw": false,
+   "pass": false,
+   "stat": 0.022,
+   "mean_raw_gain": -1.1971,
+   "rho": {
+    "b_ar1": 0.447,
+    "b_rv96": -0.259,
+    "b_garch_pers": 0.096,
+    "atr_pct_roll": 0.005,
+    "burst": -0.144
+   },
+   "partial_rho_net_given_atr": {
+    "E0": 0.059,
+    "early": -0.0309,
+    "late": -0.0826
+   },
+   "gain_within_burst_strata": {
+    "late": 1.1006,
+    "E0": -3.9215
+   }
+  },
+  "b_rv96": {
+   "kept_side": 1,
+   "gain": {
+    "E0": -0.9212,
+    "early": 3.1907,
+    "late": 2.3887
+   },
+   "gain15": {
+    "E0": -0.958,
+    "early": 3.2392,
+    "late": 2.3317
+   },
+   "sgain": {
+    "late": 1.1138,
+    "E0": 1.844
+   },
+   "p99_raw": {
+    "late": 4.5737,
+    "E0": 6.4875
+   },
+   "p99_strat": {
+    "late": 4.431,
+    "E0": 4.9826
+   },
+   "rank_raw": {
+    "late": 0.899,
+    "E0": 0.396
+   },
+   "rank_strat": {
+    "late": 0.744,
+    "E0": 0.812
+   },
+   "n": {
+    "E0": 590,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 261,
+    "early": 269,
+    "late": 255
+   },
+   "pass_raw": false,
+   "pass": false,
+   "stat": 0.396,
+   "mean_raw_gain": 0.7338,
+   "rho": {
+    "b_ar1": -0.173,
+    "b_vr16": -0.259,
+    "b_garch_pers": -0.01,
+    "atr_pct_roll": 0.779,
+    "burst": 0.08
+   },
+   "partial_rho_net_given_atr": {
+    "E0": -0.0614,
+    "early": 0.1044,
+    "late": 0.1028
+   },
+   "gain_within_burst_strata": {
+    "late": 1.8485,
+    "E0": -2.0122
+   }
+  },
+  "b_garch_pers": {
+   "kept_side": 1,
+   "gain": {
+    "E0": 1.0433,
+    "early": 1.5579,
+    "late": -0.9064
+   },
+   "gain15": {
+    "E0": 1.0079,
+    "early": 1.4914,
+    "late": -0.9823
+   },
+   "sgain": {
+    "late": -0.9315,
+    "E0": 1.4025
+   },
+   "p99_raw": {
+    "late": 3.3823,
+    "E0": 4.7422
+   },
+   "p99_strat": {
+    "late": 3.0488,
+    "E0": 4.4452
+   },
+   "rank_raw": {
+    "late": 0.251,
+    "E0": 0.677
+   },
+   "rank_strat": {
+    "late": 0.271,
+    "E0": 0.769
+   },
+   "n": {
+    "E0": 582,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 301,
+    "early": 235,
+    "late": 243
+   },
+   "pass_raw": false,
+   "pass": false,
+   "stat": 0.251,
+   "mean_raw_gain": 0.0684,
+   "rho": {
+    "b_ar1": 0.114,
+    "b_vr16": 0.096,
+    "b_rv96": -0.01,
+    "atr_pct_roll": 0.075,
+    "burst": -0.058
+   },
+   "partial_rho_net_given_atr": {
+    "E0": 0.0281,
+    "early": 0.1079,
+    "late": 0.0636
+   },
+   "gain_within_burst_strata": {
+    "late": -0.7307,
+    "E0": 1.6424
+   }
+  },
+  "atr_pct_roll": {
+   "kept_side": 1,
+   "gain": {
+    "E0": 2.0982,
+    "early": 1.3264,
+    "late": 3.3192
+   },
+   "gain15": {
+    "E0": 1.9738,
+    "early": 1.2807,
+    "late": 3.2239
+   },
+   "sgain": {
+    "late": 3.5983,
+    "E0": 3.6611
+   },
+   "p99_raw": {
+    "late": 4.3916,
+    "E0": 6.3423
+   },
+   "p99_strat": {
+    "late": 3.7936,
+    "E0": 4.126
+   },
+   "rank_raw": {
+    "late": 0.96,
+    "E0": 0.76
+   },
+   "rank_strat": {
+    "late": 0.989,
+    "E0": 0.972
+   },
+   "n": {
+    "E0": 602,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 290,
+    "early": 267,
+    "late": 234
+   },
+   "pass_raw": false,
+   "pass": false,
+   "stat": 0.76,
+   "mean_raw_gain": 2.7087,
+   "rho": {
+    "b_ar1": -0.124,
+    "b_vr16": 0.005,
+    "b_rv96": 0.779,
+    "b_garch_pers": 0.075,
+    "burst": -0.094
+   },
+   "partial_rho_net_given_atr": {
+    "E0": -0.006,
+    "early": -0.0008,
+    "late": 0.0016
+   },
+   "gain_within_burst_strata": {
+    "late": 3.4117,
+    "E0": 2.0105
+   }
+  },
+  "burst": {
+   "kept_side": 1,
+   "gain": {
+    "E0": 11.0044,
+    "early": 4.7692,
+    "late": 7.4945
+   },
+   "gain15": {
+    "E0": 10.8666,
+    "early": 4.5683,
+    "late": 7.3475
+   },
+   "sgain": {
+    "late": 3.9009,
+    "E0": 6.8977
+   },
+   "p99_raw": {
+    "late": 5.6298,
+    "E0": 7.3461
+   },
+   "p99_strat": {
+    "late": 5.2697,
+    "E0": 6.7593
+   },
+   "rank_raw": {
+    "late": 1.0,
+    "E0": 1.0
+   },
+   "rank_strat": {
+    "late": 0.956,
+    "E0": 0.993
+   },
+   "n": {
+    "E0": 602,
+    "early": 503,
+    "late": 478
+   },
+   "n_kept": {
+    "E0": 147,
+    "early": 157,
+    "late": 117
+   },
+   "pass_raw": true,
+   "pass": false,
+   "stat": 0.956,
+   "mean_raw_gain": 9.2494,
+   "rho": {
+    "b_ar1": 0.005,
+    "b_vr16": -0.144,
+    "b_rv96": 0.08,
+    "b_garch_pers": -0.058,
+    "atr_pct_roll": -0.094
+   },
+   "partial_rho_net_given_atr": {
+    "E0": 0.1684,
+    "early": 0.2579,
+    "late": 0.1765
+   },
+   "gain_within_burst_strata": {
+    "late": -0.0,
+    "E0": -0.0
+   }
+  }
+ },
+ "instrument_ok": true,
+ "passed": [],
+ "baselines_pass": []
+}
