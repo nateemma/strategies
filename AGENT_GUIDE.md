@@ -48,7 +48,8 @@ gap, add a pointer to this file.
 - **2026-11-10: the offline indicator studies (045–049) are done.** 049 (state-space filters) found nothing, and its
   decile-stratified test also flags 046's burst as partly a return proxy.
 - **045–048 detail:** (rows in the table below).
-  - **The lead:** the dymi_period burst sizer (046) passed in-sample: +12 pp over w_free at base 150 / wallet 2500,
+  - **No live lead.** The burst sizer (046) is weakened: it failed the forward window (048) and 049's decile-stratified test.
+  - **Detail:** the dymi_period burst sizer (046) passed in-sample: +12 pp over w_free at base 150 / wallet 2500,
     both halves, beats the placebo, 2022 +9.8. It is PROVISIONAL: its blind forward window (048, 2026-09-07..11-10)
     was INCONCLUSIVE, and the burst advantage did not show there.
   - **Nothing else:** crossing events (047) and indicator futures (045) found nothing beyond the trade's own return.
