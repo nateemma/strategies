@@ -1,0 +1,28 @@
+{
+ "verdict": "NO_CANDIDATE",
+ "candidates": [],
+ "stopped_at": {
+  "fwr_p09|up|48": "stage2",
+  "fwr_p09|down|48": "stage1",
+  "ema_x|up|48": "stage1",
+  "fss_p09|up|4": "stage1",
+  "rsi70|up|48": "stage1",
+  "guard_m09|up|4": "stage1",
+  "z_p2|up|16": "stage1",
+  "di_x|up|16": "stage1",
+  "fss_0|up|4": "stage1",
+  "fwr_0|down|16": "stage1",
+  "fwr_p09|up|16": "stage1",
+  "ema_x|up|16": "stage1",
+  "mfi20|up|4": "stage1",
+  "ema_x|down|96": "stage1",
+  "stc25|down|16": "stage1",
+  "psar_flip|up|4": "stage1",
+  "sma_x|down|16": "stage1",
+  "aroon_x|down|16": "stage1",
+  "trix0|down|16": "stage1",
+  "kst0|down|16": "stage1"
+ },
+ "instrument_ok": true,
+ "rule_commit": "2a7e5cfca1496dacc056abca5ddfe3fed236e8e5"
+}
