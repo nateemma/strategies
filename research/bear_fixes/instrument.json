@@ -1,0 +1,35 @@
+{
+ "i_bf_neutral_f00": {
+  "hash": [
+   "3e52ce3b8daea300",
+   "3e52ce3b8daea300"
+  ],
+  "ok": true
+ },
+ "i_bf_neutral_f08": {
+  "hash": [
+   "766a8756ab9fcc9d",
+   "766a8756ab9fcc9d"
+  ],
+  "ok": true
+ },
+ "i_bf_neutral_y22_f00": {
+  "hash": [
+   "1634aed04a8d9d90",
+   "1634aed04a8d9d90"
+  ],
+  "ok": true
+ },
+ "ii_lock_live": {
+  "arm_fills": 1078,
+  "control_fills": 0,
+  "ok": true
+ },
+ "iii_cap_live": {
+  "arm_trades": 1471,
+  "control_trades": 1583,
+  "folds_with_missing_entries": 12,
+  "ok": true
+ },
+ "ok": true
+}

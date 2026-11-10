@@ -1,0 +1,275 @@
+{
+ "rule_commit": "a85efd4c6e1d9bd8125f2c2e69d7a172f65f464a",
+ "instrument_ok": true,
+ "A_profit_lock": {
+  "verdict": "FAIL",
+  "why": [
+   "judge_one FAIL: ['early gain', 'late gain', 'paired', 'risk']",
+   "paired WORSENED"
+  ],
+  "judge_one": {
+   "arm": "bf_lock",
+   "control": "w_free",
+   "verdict": "FAIL",
+   "failed": [
+    "early gain",
+    "late gain",
+    "paired",
+    "risk"
+   ],
+   "arm_trades": 1419,
+   "ctl_trades": 981,
+   "arm_pp": 34.585,
+   "ctl_pp": 57.368,
+   "early_gain_pp": -14.154,
+   "late_gain_pp": -8.629,
+   "folds_changed": 15,
+   "paired": {
+    "verdict": "WORSENED",
+    "delta_pp": -22.777938963786138,
+    "ci_pp_yr": [
+     -10.66876335235059,
+     -1.7308122088161497
+    ],
+    "p": 0.0079
+   },
+   "risk": {
+    "days": 1336,
+    "arm": {
+     "sharpe": 2.0064272338117055,
+     "maxdd": 4.633776547171184,
+     "daily_sd": 0.24649285786740607
+    },
+    "ctl": {
+     "sharpe": 2.6685679880876183,
+     "maxdd": 4.916286235850176,
+     "daily_sd": 0.30741949982076744
+    },
+    "sharpe_delta": -0.6621407542759128,
+    "sharpe_ci": [
+     -1.1917746884417748,
+     -0.11853422138544657
+    ],
+    "sharpe_p": 0.018,
+    "verdict_sharpe": "WORSENED",
+    "maxdd_delta": -0.2825096886789922,
+    "maxdd_ci": [
+     -1.2169263103536976,
+     1.934052635742812
+    ],
+    "maxdd_p": 0.799,
+    "verdict_maxdd": "UNCHANGED"
+   },
+   "halves": {
+    "early": {
+     "verdict": "WORSENED",
+     "p": 0.0041,
+     "risk": [
+      "UNCHANGED",
+      "UNCHANGED"
+     ]
+    },
+    "late": {
+     "verdict": "UNCHANGED",
+     "p": 0.2078,
+     "risk": [
+      "UNCHANGED",
+      "UNCHANGED"
+     ]
+    }
+   },
+   "exits_arm": {
+    "take_profit": 406,
+    "trailing_stop_loss": 908,
+    "roi": 10,
+    "unclog_12h": 67,
+    "unclog_1d": 7,
+    "force_exit": 6,
+    "stop_loss": 14,
+    "metric_overbought": 1
+   },
+   "exits_ctl": {
+    "take_profit": 583,
+    "trailing_stop_loss": 161,
+    "unclog_12h": 179,
+    "roi": 18,
+    "unclog_1d": 17,
+    "force_exit": 8,
+    "stop_loss": 14,
+    "metric_overbought": 1
+   }
+  },
+  "e0": {
+   "arm_pp": -9.719,
+   "w_free_y22_pp": -14.9,
+   "delta_pp": 5.181,
+   "trades": [
+    901,
+    602
+   ]
+  },
+  "b25": {
+   "bf_lock": 104.39,
+   "w_free": 471.99,
+   "delta_usdt": -367.6
+  },
+  "exit_mix": {
+   "bf_lock": {
+    "take_profit": 406,
+    "trailing_stop_loss": 908,
+    "roi": 10,
+    "unclog_12h": 67,
+    "unclog_1d": 7,
+    "force_exit": 6,
+    "stop_loss": 14,
+    "metric_overbought": 1
+   },
+   "w_free": {
+    "take_profit": 583,
+    "unclog_12h": 179,
+    "trailing_stop_loss": 161,
+    "roi": 18,
+    "unclog_1d": 17,
+    "force_exit": 8,
+    "stop_loss": 14,
+    "metric_overbought": 1
+   }
+  }
+ },
+ "B_cascade_cap": {
+  "verdict": "FAIL",
+  "why": [
+   "judge_one FAIL: ['early gain', 'late gain', 'paired', 'risk']",
+   "paired WORSENED",
+   "E0 delta -1.089"
+  ],
+  "judge_one": {
+   "arm": "bf_cap",
+   "control": "w_free",
+   "verdict": "FAIL",
+   "failed": [
+    "early gain",
+    "late gain",
+    "paired",
+    "risk"
+   ],
+   "arm_trades": 910,
+   "ctl_trades": 981,
+   "arm_pp": 46.147,
+   "ctl_pp": 57.368,
+   "early_gain_pp": -4.942,
+   "late_gain_pp": -6.279,
+   "folds_changed": 8,
+   "paired": {
+    "verdict": "WORSENED",
+    "delta_pp": -11.219541047499536,
+    "ci_pp_yr": [
+     -5.413793411404252,
+     -0.6138988669170098
+    ],
+    "p": 0.0159
+   },
+   "risk": {
+    "days": 1336,
+    "arm": {
+     "sharpe": 2.1049142582877174,
+     "maxdd": 6.065753951457793,
+     "daily_sd": 0.31350829567173577
+    },
+    "ctl": {
+     "sharpe": 2.6685679880876183,
+     "maxdd": 4.916286235850176,
+     "daily_sd": 0.30741949982076744
+    },
+    "sharpe_delta": -0.5636537297999009,
+    "sharpe_ci": [
+     -1.2226626350773642,
+     -0.0936340921827367
+    ],
+    "sharpe_p": 0.002,
+    "verdict_sharpe": "WORSENED",
+    "maxdd_delta": 1.1494677156076172,
+    "maxdd_ci": [
+     -0.1424920187714438,
+     5.432381727733542
+    ],
+    "maxdd_p": 0.461,
+    "verdict_maxdd": "UNCHANGED"
+   },
+   "halves": {
+    "early": {
+     "verdict": "WORSENED",
+     "p": 0.0035,
+     "risk": [
+      "WORSENED",
+      "UNCHANGED"
+     ]
+    },
+    "late": {
+     "verdict": "UNCHANGED",
+     "p": 0.1317,
+     "risk": [
+      "WORSENED",
+      "UNCHANGED"
+     ]
+    }
+   },
+   "exits_arm": {
+    "take_profit": 529,
+    "trailing_stop_loss": 155,
+    "unclog_12h": 171,
+    "roi": 17,
+    "unclog_1d": 16,
+    "force_exit": 8,
+    "stop_loss": 13,
+    "metric_overbought": 1
+   },
+   "exits_ctl": {
+    "take_profit": 583,
+    "trailing_stop_loss": 161,
+    "unclog_12h": 179,
+    "roi": 18,
+    "unclog_1d": 17,
+    "force_exit": 8,
+    "stop_loss": 14,
+    "metric_overbought": 1
+   }
+  },
+  "e0": {
+   "arm_pp": -15.989,
+   "w_free_y22_pp": -14.9,
+   "delta_pp": -1.089,
+   "trades": [
+    561,
+    602
+   ]
+  },
+  "b25": {
+   "bf_cap": -18.4,
+   "w_free": 471.99,
+   "delta_usdt": -490.39
+  },
+  "exit_mix": {
+   "bf_cap": {
+    "take_profit": 529,
+    "unclog_12h": 171,
+    "trailing_stop_loss": 155,
+    "roi": 17,
+    "unclog_1d": 16,
+    "force_exit": 8,
+    "stop_loss": 13,
+    "metric_overbought": 1
+   },
+   "w_free": {
+    "take_profit": 583,
+    "unclog_12h": 179,
+    "trailing_stop_loss": 161,
+    "roi": 18,
+    "unclog_1d": 17,
+    "force_exit": 8,
+    "stop_loss": 14,
+    "metric_overbought": 1
+   }
+  }
+ }
+}
