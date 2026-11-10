@@ -118,8 +118,9 @@ The researcher wants pre-registered, offline answers, reusing the 045/047 machin
   - level + velocity + acceleration;
   - a robust (heavy-tailed) Kalman variant;
   - an adaptive-noise Kalman variant (online noise estimation, exposing signal-to-noise);
-  - an interacting-multiple-model filter with at least a mean-reverting and a trending model;
+  - an interacting-multiple-model filter with at least a trending model (persistent velocity) and a choppy model (velocity mean-reverts to zero each bar: no persistent drift), plus a turbulent variant;
   - Bayesian online changepoint detection;
+  - a Hamilton filter for 2-state Markov-switching variance of returns (filtered probabilities only; added after the literature review);
   - a time-varying beta of each pair's returns on BTC's;
   - a bootstrap particle filter for a two-regime (calm / turbulent) volatility model.
 - **FR-002**: Every filter MUST give identical output whether run in one pass or in chunks with carried state (US1 scenario 1), and MUST pass the truncation causality test (US1 scenario 2). No smoother (backward pass) may feed any output.

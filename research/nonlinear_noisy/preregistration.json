@@ -1,0 +1,114 @@
+{
+ "title": "049 non-linear-noisy: state-space filters on the width book -- screens (a)-(d)",
+ "date": "2026-11-10",
+ "label": "SCREEN; offline; nothing adopted. Committed before any screen statistic (frontier, projection, quantity, gate) is computed.",
+ "user": "2026-11-10: 'spec it as 049 and run through the process. NNNC suspension does not apply here'; rolling-friendly Kalman; literature step.",
+ "literature": "specs/049-non-linear-noisy/literature.md (recall-based citations flagged)",
+ "library": "utils/StateFilters.py, 24 tests (chunked == batch, truncation, EMA equivalence, pykalman, restart decay)",
+ "params": {
+  "fit_range": [
+   "2021-01-01",
+   "2021-12-31"
+  ],
+  "qualified": [
+   "SOL",
+   "AAVE",
+   "LTC",
+   "BCH"
+  ],
+  "pooled": "log-median of qualified alts for ZEC/XRP/LINK/NEAR/AVAX/DOT",
+  "trend_family": "span-tuned smoother (SPAN 16, KAPPA 0.001): the 2021 MLE drove r and q_vel to ~0 on every pair (kept as trend_mle)",
+  "ms": "Hamilton 2-state variance MLE on 2021",
+  "others": "derived per research.md R2"
+ },
+ "warmup": {
+  "bars": 960,
+  "gap_flag_bars": 16,
+  "gap_warmup": 96
+ },
+ "eras": {
+  "E0": "2022",
+  "early": "2023-01-01..2024-12-20",
+  "late": "2024-12-21..",
+  "trades": "045's table, eras as recorded"
+ },
+ "a_frontier": {
+  "families": [
+   "ema",
+   "kf_level",
+   "kf_trend",
+   "kf_robust",
+   "kf_adaptive",
+   "imm",
+   "zlema"
+  ],
+  "spans": [
+   4,
+   6,
+   8,
+   12,
+   16,
+   24,
+   32,
+   48
+  ],
+  "slow_mult": 8,
+  "reference": "centred SMA pair (evaluation only)",
+  "match_window": 96,
+  "false_window": 16,
+  "bars": "2022-01-01..2026-09-06, 10 alts, warm-up excluded",
+  "claim1": "a family holds if at the EMA's lags for spans [6, 12, 24] its interpolated false-crossing rate is >= 10% (relative) below the EMA's in EVERY era (outside its lag range = fail)"
+ },
+ "b_projection": {
+  "standardise": "causal EWM std span 960 min 96",
+  "filter": "trend+accel, span 8, q_vel 1e-2 q, q_acc 1e-4 q, r 1",
+  "rows": "047 eligible rows (events.json), truth = 047 trade bits",
+  "claim2": "projection BA > 047 mechanical BA on >= 60% of rows in EVERY era AND the survivor fwr_p09|up|48 forecast split passes (045 stage-3: gain > 0 and > p95 in every era; side = 047 kept side); break-even reference 0.666"
+ },
+ "c_quantities": {
+  "quantities": [
+   "kf_velocity_z",
+   "kf_accel_z",
+   "kf_nis_ema16",
+   "kf_innov_z",
+   "akf_snr",
+   "imm_p_trend",
+   "imm_p_turbulent",
+   "bocpd_p_short",
+   "bocpd_log_erl",
+   "ms_p_high_var",
+   "pf_p_turbulent",
+   "beta_btc",
+   "resid_z_ema16",
+   "btc_kf_velocity_z",
+   "btc_ms_p_high_var"
+  ],
+  "baselines": [
+   "atr_pct_roll",
+   "burst"
+  ],
+  "bit": "value at the signal bar > pooled median over matched trades (burst: the flag itself)",
+  "rule": "047 stage-1 score: kept side on early; raw and decile-stratified (fwd_ret 24) gain > p99 in late AND E0; 1000 shifts seed 49",
+  "controls": "positive: fwd_ret(24) > median must pass raw; random 50% bit (seed 4900) must fail; else INSTRUMENT_FAILED",
+  "reported": "Spearman with atr_pct_roll and burst; gain within burst strata (late, E0)"
+ },
+ "d_gates": {
+  "gates": [
+   "G1 BTC kf velocity_z > 0",
+   "G2 BTC velocity_z > -1",
+   "G3 breadth median velocity_z > 0",
+   "G4 BTC MS p_high_var < 0.5",
+   "G5 BTC IMM p_turbulent < 0.5",
+   "G6 own velocity_z > -1"
+  ],
+  "baselines": [
+   "B1 BTC atr_pct_roll < its 2021 median",
+   "B2 BTC close >= 0.9 x 30-day (2880-bar) max"
+  ],
+  "rule": "045 stage-3 score with side ON: gain > 0 and > p95 (1000 shifts, seed 49) in EVERY era; CANDIDATE also needs E0 gain > max(B1, B2) E0 gain",
+  "claim3": "holds if any slope gate (G1, G2, G3, G6) is a CANDIDATE",
+  "reported": "kept share per era, E0 loss avoided, 2023-26 gain forgone"
+ },
+ "verdict": "INSTRUMENT_FAILED (controls) | NO_CANDIDATE | CANDIDATES: SIZER (c pass), GATE (d candidate), SIGNAL (claim 2 holds); claims 1-3 answered",
+ "adoption": "none: candidates become separately pre-registered backtest specs; promotion is the user's call"
+}

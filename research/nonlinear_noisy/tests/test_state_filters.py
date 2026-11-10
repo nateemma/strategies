@@ -24,8 +24,9 @@ CASES = {
     "imm": lambda z, b, s=None: SF.imm_trend_chop(z, b, 1e-5, 1e-6, 1e-9, 1e-7, state=s),
     "bocpd": lambda z, b, s=None: SF.bocpd_returns(np.r_[np.nan, np.diff(z)] if s is None else z, b, Rmax=300, state=s),
     "pf": lambda z, b, s=None: SF.pf_regime_vol(z, b, -13.0, -10.5, n_particles=200, state=s),
+    "ms": lambda z, b, s=None: SF.ms_variance(z, b, 4e-6, 4e-5, state=s),
 }
-INPUT = {"bocpd": RET, "pf": RET}
+INPUT = {"bocpd": RET, "pf": RET, "ms": RET}
 
 
 def _run(name, z, b, s=None):
@@ -119,3 +120,16 @@ def test_bar_index_is_unit_independent():
     d = pd.to_datetime(np.array([0, 900, 2700]), unit="s", utc=True)
     for u in ("s", "ms", "ns"):
         assert SF.bar_index(pd.DatetimeIndex(d).as_unit(u)).tolist() == [0, 1, 3]
+
+
+def test_restart_mid_history_converges_within_warmup():
+    """049 T004b (analyze A3): a live buffer starting mid-history converges to the full run."""
+    q1, q2, r = 1e-6 * 0.0157, 1e-9 * 0.0157, 1e-6
+    z = LOGP.copy()
+    full, _ = SF.kf_local_level(z, BARS, q1, r)
+    late, _ = SF.kf_local_level(z[1000:], BARS[1000:], q1, r)
+    j = 960 - 1
+    assert abs(late["level"][j] - full["level"][1000 + j]) <= 1e-6 * abs(full["level"][1000 + j])
+    full2, _ = SF.kf_local_trend(z, BARS, q1, q2, r)
+    late2, _ = SF.kf_local_trend(z[1000:], BARS[1000:], q1, q2, r)
+    assert abs(late2["level"][j] - full2["level"][1000 + j]) <= 1e-6 * abs(full2["level"][1000 + j])

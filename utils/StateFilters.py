@@ -17,6 +17,7 @@ or a NaN observation) is a prediction-only step, so a chunk boundary or a gap ne
       imm_trend_chop      IMM over {trending, choppy, turbulent} level/velocity models -> mode probabilities
       bocpd_returns       Bayesian online changepoint detection (Normal-Gamma, constant hazard, truncated)
       kf_tv_beta          time-varying alpha/beta of pair returns on a reference (BTC) return series
+      ms_variance         Hamilton filter, 2-state Markov-switching variance of returns (filtered, never smoothed)
       pf_regime_vol       bootstrap particle filter, 2-regime (calm/turbulent) stochastic volatility;
                           counter-based random numbers (splitmix64 of seed, bar, particle) => chunk-invariant
 
@@ -460,6 +461,49 @@ def pf_regime_vol(r, bars, mu_calm: float, mu_turb: float, phi: float = 0.98, si
                                    np.array([mu_calm, mu_turb]), phi, sig_h, p_stay,
                                    state.H.copy(), state.S.copy(), state.W.copy(), int(state.prev_bar))
     return {"p_turbulent": pt, "exp_log_var": eh}, PFState(H, S, W, pb)
+
+
+# ------------------------------------------------------------------------- Markov-switching variance
+@njit(cache=True)
+def _ms_core(r, bars, mu, var, P, xi, prev_bar):
+    """Hamilton (1989) filter: r_t ~ N(mu_s, var_s), s a 2-state Markov chain with transition P[i, j]."""
+    T = len(r)
+    p_high = np.empty(T)
+    ll = 0.0
+    for t in range(T):
+        steps = _gap_steps(prev_bar, bars[t]) + 1
+        for _ in range(steps):
+            xi = P.T @ xi
+        x = r[t]
+        if not np.isnan(x):
+            f = np.empty(2)
+            for k in range(2):
+                f[k] = math.exp(-0.5 * (x - mu[k]) ** 2 / var[k]) / math.sqrt(2.0 * math.pi * var[k])
+            num = xi * f
+            s = num.sum()
+            if s > 0.0 and np.isfinite(s):
+                xi = num / s
+                ll += math.log(s)
+        p_high[t] = xi[1]
+        prev_bar = bars[t]
+    return p_high, xi, prev_bar, ll
+
+
+@dataclass
+class MSState:
+    xi: np.ndarray
+    prev_bar: int = -1
+
+
+def ms_variance(r, bars, var_low: float, var_high: float, p_ll: float = 0.995, p_hh: float = 0.98,
+                mu: float = 0.0, state: MSState | None = None) -> tuple[dict, MSState]:
+    """Filtered P(high-variance state) of returns (state 1 = high variance)."""
+    P = np.array([[p_ll, 1.0 - p_ll], [1.0 - p_hh, p_hh]])
+    if state is None:
+        state = MSState(np.array([0.5, 0.5]), -1)
+    ph, xi, pb, ll = _ms_core(np.asarray(r, float), np.asarray(bars, np.int64), np.array([mu, mu]),
+                              np.array([var_low, var_high]), P, state.xi.copy(), int(state.prev_bar))
+    return {"p_high_var": ph, "loglik": ll}, MSState(xi, pb)
 
 
 # ------------------------------------------------------------------------------------- rolling wrapper
