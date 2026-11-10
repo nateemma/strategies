@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-10
 
-**Status**: Draft
+**Status**: Draft (amended 2026-11-10 in planning, from the cache columns' value ranges and before any P&L was read: Fisher and bb_position levels follow the cache's ±1 scaling; tie rule)
 
 **Input**: User description: "what about looking ahead for crossing-type events? For example a long- and short-term MA (EMA, SMA, ZMA etc), MACD, an oscillator, guard_metric crossing +/- 0.9 etc. Would that be predictable, or even useful?" → "spec the crossing study as 047 (to be done after 046 finishes)". Agreed design: crossing events generated from a grammar (not hand-picked), a mechanical-predictability baseline, the perfect-knowledge value on the width book's trades with the value beyond the trade's own return, then whether a causal (first of all mechanical) forecast keeps it. Follow-up to 045.
 
@@ -70,7 +70,7 @@ For each stage-1 survivor, the researcher wants to know whether splitting the tr
 
 - **A trade with missing bars between t and t + h**, or a bar that is not data_ok: unmatched for that event and horizon. An event matched on fewer than 90% of trades in any era is excluded, with reason `coverage`.
 - **Events that almost always or almost never happen within h:** a base rate on matched trades below 10% or above 90% is excluded, with reason `degenerate`. Slow pairs such as close vs ema200 at h = 4 are the expected cases.
-- **Events already crossed at t:** the event is "a crossing occurs in (t, t + h]". A series sitting exactly on its threshold at t is treated as on the side it came from.
+- **Events already crossed at t:** the event is "a crossing occurs in (t, t + h]". A bar's side is "at or above" when a − b ≥ 0, else "below", so a series clipped at its threshold (bb_position at ±1) still crosses when it reaches it.
 - **Several crossings within h:** the event fires if at least one crossing in the stated direction occurs. A "net side at t + h differs from side at t" variant is out of scope.
 - **Duplicate series across class prefixes** (for example, PSAR:ema200 and base:ema200): one event per distinct underlying pair. Duplicates whose crossing bars agree on more than 99% are reported once, with the aliases listed.
 - **Price-level pairs** (MA vs MA, close vs MA): kept. Their crossings are tied to the trade's own move, and the return-stratified gain exists for exactly this case.
@@ -87,7 +87,7 @@ For each stage-1 survivor, the researcher wants to know whether splitting the tr
 - **FR-003**: Events MUST come from a committed grammar with four families:
   - (a) fast vs slow within a family: EMA, SMA and TEMA short vs long; a zero-lag EMA pair computed from OHLC; close vs ema200; tenkan vs kijun.
   - (b) line vs signal or zero: MACD vs signal; PPO, APO, AO, TRIX and KST vs zero; TSI vs its signal; WTO wt1 vs wt2; Vortex VI+ vs VI−; Aroon up vs down; DI+ vs DI−.
-  - (c) oscillator vs canonical threshold: RSI 30 and 70; CCI −100 and +100; MFI 20 and 80; STC 25 and 75; Fisher (both cache variants) at ±1.5 and 0; z-score ±2; guard_metric ±0.9; bb_position 0, 0.5 and 1.
+  - (c) oscillator vs canonical threshold: RSI 30 and 70; CCI −100 and +100; MFI 20 and 80; STC 25 and 75; Fisher (both cache variants, which are scaled to ±1 in the cache) at −0.9, 0 and +0.9; z-score ±2; guard_metric ±0.9; bb_position −1 and +1 (the cache scales it to [−1, 1]; its 0 level is the close-vs-middle-band positive control).
   - (d) price vs level: PSAR flip; close vs Ichimoku cloud top and bottom; close vs Bollinger middle.
 
   The grammar's list MUST be fixed in the pre-registration. Adding an event after stage 1 has read any P&L makes it exploratory and keeps it out of the verdict.
