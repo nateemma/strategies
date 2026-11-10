@@ -90,8 +90,8 @@
   realised ratio, capped entries, burst vs calm per trade, 15 bp, correlations) and `research/burst_sizer/README.md`.
 - [X] T017 Run `build` and the tests. Commit the code, the prereg and the generated classes and plans,
   staging files explicitly.
-- [ ] T018 **GATE (user input)**: backtests (T019+) need the 036 gate open or the user's go-ahead (R9).
-- [ ] T019 `run --arm bs_neutral` → `instrument` (check i). Then the remaining arms, sequentially. Then
+- [X] T018 **GATE (user input)**: backtests (T019+) need the 036 gate open or the user's go-ahead (R9).
+- [X] T019 `run --arm bs_neutral` → `instrument` (check i). Then the remaining arms, sequentially. Then
   `instrument` → `judge` → `report`.
 - [ ] T020 freqtrade lookahead-analysis on NNNC_BS_FREE_f08 (R8).
 - [ ] T021 Re-run instrument/judge/report and confirm byte-identical output (FR-013). Run the test suites:

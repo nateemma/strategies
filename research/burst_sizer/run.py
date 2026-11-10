@@ -32,6 +32,8 @@ def main(argv=None) -> int:
     bad = C.refusals()
     if not C.gate_open() and not a.user_approved:
         bad.append("the 036 cost gate is closed (research/live_pnl/gate.json) and --user-approved was not given")
+    if not os.environ.get("FREQTRADE__API_SERVER__JWT_SECRET_KEY"):   # else every fold is a silent zero_trade
+        bad.append("FREQTRADE__API_SERVER__JWT_SECRET_KEY is unset: run under `zsh -ic` (~/.freqtrade_env)")
     if busy():
         bad.append(f"another heavy job is running: {busy()}")
     if bad:

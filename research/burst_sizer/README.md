@@ -25,3 +25,18 @@ From `user_data/strategies`: `PYTHONPATH=.:evaluation ../../.venv/bin/python -m 
   stable at 0.24–0.28.
 - Tags gain a `:burst` / `:calm` suffix after any `:agree` / `:disagree`; WidthSizerMixin's `stake_weight`
   sees the stripped tag.
+
+## Result 2026-11-10: INSTRUMENT_FAILED (no P&L read)
+
+The user lifted the NNNC suspension for this study. All arms ran (12 min). Checks i, iii, iv, v pass;
+ii (burst stake > calm stake on >= 95% of folds) fails at 13/15: f09 (5 burst trades) and f10 (1) have burst
+stake ratios 0.61 / 0.44.
+
+Diagnosis (stakes only, bs_free vs w_free matched trades): the mixin works, but the liquidity cap absorbs the tilt.
+- w_free's stake is capped below the 900 base on 67% of trades (median 418).
+- burst trades: realised multiplier mean 1.23 (intended 2/(1+s) ~ 1.58); 57% unchanged (cap binds).
+- calm trades: mean 0.94 (intended ~0.79); 67% unchanged (cap below even the reduced stake).
+- Realised burst/calm tilt ~1.3x, not 2x. In f09/f10 every burst trade was capped, on low-cap pairs, so the
+  raw mean-stake ratio reflects pair mix, not the sizer.
+
+The test as built under-doses the hypothesis; a fix needs the user's choice (re-registration) before any P&L is read.
