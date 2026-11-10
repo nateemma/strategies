@@ -40,3 +40,15 @@ Diagnosis (stakes only, bs_free vs w_free matched trades): the mixin works, but 
   raw mean-stake ratio reflects pair mix, not the sizer.
 
 The test as built under-doses the hypothesis; a fix needs the user's choice (re-registration) before any P&L is read.
+
+## Amendment b150 result 2026-11-10: INSTRUMENT_FAILED (no P&L read)
+
+preregistration_b150.json (4dce43aa). Checks i (neutral == w_free_b150), ii (amended: 13/13 eligible folds live,
+burst x1.481 / calm x0.824, dose 1.80 -- as the offline cap simulation predicted), iii and v pass. iv fails:
+bs_free_b150 matches 97.45% of w_free_b150's entries (< 98%); bs_placebo_b150 matches 99.80%.
+
+Diagnosis (dates and stakes only): the 25 control-only entries fall on clustered market-wide burst days
+(2024-01-03, 2024-08-05, 2025-10-10, ...). The sizer arm's open stake there is 1470-1785 vs the 1650 tradable
+wallet (18/25 >= 1500), so freqtrade has no balance for the next entry; the rest are knock-on (one trade per pair).
+The control never exceeds 10 x 150 = 1500. The sizer is capital-neutral per trade on average but NOT at each moment,
+because bursts cluster in time; the placebo's hash flag does not cluster, so it never hits the ceiling.

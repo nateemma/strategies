@@ -1,0 +1,11 @@
+Restored session: Tue Nov 10 06:13:27 PST 2026
+== bs_neutral
+[06:13:41] f00: generating NNNC_BS_FREE_NEUTRAL_f00
+[06:13:44] f00: model already present — skipping training
+[06:13:44] f00: model OK; evaluating 20230101-20230401
+[06:13:57] f00: evaluated  n_trades=15
+[06:13:57] f08: generating NNNC_BS_FREE_NEUTRAL_f08
+[06:13:57] f08: model already present — skipping training
+[06:13:57] f08: model OK; evaluating 20241221-20250321
+[06:14:10] f08: evaluated  n_trades=92
+[06:14:10] DONE 2/2 folds in 0.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_bs_neutral_seed1.json
