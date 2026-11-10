@@ -40,6 +40,13 @@ and serves only as a later forward check.
 
 **Out of scope:** paid sources (liquidations, on-chain exchange flows, options skew).
 
+**Is there another bear to test on? (user question, 2026-11-10)** Not as a replacement for 2022:
+- **May–Jul 2021 (BTC −55%):** no width-book trades exist. On binance.us only SOL, LTC and BCH traded then (LINK,
+  ZEC, NEAR from 2022-01; DOT, AVAX late 2021; XRP absent), and the positioning metrics start 2021-12.
+- **2025-10-06 → 2026-07-01 (BTC −54%, call it B25):** the book was PROFITABLE (about +430 USDT over those months).
+  So 2022 is the only hostile bear in the data, and B25 is the opposite test. A gate that cuts B25 is keyed on
+  "bear market", not on what made 2022 hostile. B25 is added as a pre-registered FALSE-ALARM check.
+
 This is an offline screen on the width book's 1583 trades (045's table, eras E0 = 2022, early, late), with 049's gate
 rule and baselines. It changes no strategy. A candidate gate becomes a separately pre-registered backtest, then a
 forward check on the live recording.
@@ -89,7 +96,8 @@ width book's trades: keep trades when the regime is "not hostile".
 - 045's stage-3 rule: kept trades' gain over the era's book > 0 and > p95 of the shift null, in EVERY era;
 - the gate must also beat 049's best baseline gates (BTC volatility, BTC drawdown) and the best price-only gate from
   049 / 050, on the 2022 gain;
-- it must report the 2022 loss avoided and the 2023–26 gain forgone.
+- it must report the 2022 loss avoided and the 2023–26 gain forgone;
+- it must NOT be a false alarm in B25: the excluded B25 trades' net sum must be ≤ 0.
 
 **Why this priority**: it is the question. 2022 is the bear the book can't survive, and 2023–26 must not pay for the
 fix.
@@ -151,12 +159,15 @@ a softer use.
 - **FR-002**: The regime dataset MUST be causal, on the 15-minute grid, with publication-time alignment for daily
   sources. It MUST pass the truncation test (US1).
 - **FR-003**: The pre-registration MUST fix, before any gate statistic is computed:
-  - every variable, its transform, its gate direction (from a stated economic hypothesis) and its threshold (from
-    2021 data or a natural level, e.g. funding > 0, z > 1, Fear & Greed > 75);
+  - every variable, its transform, its gate direction (from a stated economic hypothesis and the literature check)
+    and its threshold: a natural level (e.g. Fear & Greed ≥ 75, stablecoin growth < 0, SPX < 200-day MA) or a
+    causal trailing z-score / rank (e.g. z > 1). Nothing is fitted on 2021, because the metrics only start
+    2021-12 (amended 11-10);
   - the composite's components, signs and weights;
   - the rules and the baselines.
 - **FR-004**: Gates MUST be scored with 045's stage-3 rule (every era). A CANDIDATE MUST also beat the 2022 gain of
-  049's best baseline gate and of the best price-only gate (049 / 050), and MUST NOT be SINGLE-EPISODE.
+  049's best baseline gate and of the best price-only gate (049 / 050), and MUST NOT be SINGLE-EPISODE or a B25 false
+  alarm.
 - **FR-005**: Each variable MUST also be scored as a sizer split with 047's stage-1 rule and controls.
 - **FR-006**: The report MUST state the 2022 loss avoided and the 2023–26 gain forgone for every gate, and the overlap
   of any passing gate with volatility (Spearman; within-strata gain).

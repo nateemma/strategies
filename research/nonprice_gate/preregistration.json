@@ -1,0 +1,115 @@
+{
+ "study": "051 non-price market regime gate (specs/051-nonprice-regime-gate)",
+ "registered": "2026-11-10, before any gate or sizer statistic was computed",
+ "population": "045 width-book trade table (research/indicator_voi/results/trades.feather, 1583 trades), net5 per trade; eras E0=2022, early, late (045)",
+ "signal_bar": "trade column t (the signal bar); the regime row stamped t, known at t + 15m",
+ "sources_and_signs": "specs/051-nonprice-regime-gate/literature.md section 10; research.md R1-R7",
+ "gate_semantics": "bit 1 = keep (not hostile), 0 = cut (hostile), -1 = undefined (missing input)",
+ "gates": {
+  "L1_fund_alt_hot": {
+   "column": "fund_alt_z90",
+   "cut_when": "> 1",
+   "family": "leverage",
+   "hypothesis": "crowded alt longs (high funding) precede forced selling"
+  },
+  "L2_fund_btc_hot": {
+   "column": "fund_btc_z90",
+   "cut_when": "> 1",
+   "family": "leverage",
+   "hypothesis": "crowded BTC longs"
+  },
+  "L3_basis_alt_hot": {
+   "column": "basis_alt_z90",
+   "cut_when": "> 1",
+   "family": "leverage",
+   "hypothesis": "high perp premium = leveraged demand"
+  },
+  "L4_oi_collapse": {
+   "column": "oi7_alt_z90",
+   "cut_when": "< -1",
+   "family": "leverage",
+   "hypothesis": "7-day open-interest collapse = deleveraging cascade under way"
+  },
+  "L5_accounts_long": {
+   "column": "ls_alt_z90",
+   "cut_when": "> 1",
+   "family": "leverage",
+   "hypothesis": "extreme account long skew"
+  },
+  "L6_perp_selling": {
+   "column": "taker_alt_z90",
+   "cut_when": "< -1",
+   "family": "order_flow",
+   "hypothesis": "persistent perp taker selling"
+  },
+  "L7_spot_selling": {
+   "column": "spot_taker_alt_z90",
+   "cut_when": "< -1",
+   "family": "order_flow",
+   "hypothesis": "persistent spot taker selling"
+  },
+  "S1_greed": {
+   "column": "fng",
+   "cut_when": ">= 75",
+   "family": "sentiment",
+   "hypothesis": "extreme greed (contrarian; low confidence)"
+  },
+  "Q1_stable_shrinking": {
+   "column": "stable30",
+   "cut_when": "< 0",
+   "family": "liquidity",
+   "hypothesis": "shrinking stablecoin supply = liquidity / credit withdrawal (strongest prior)"
+  },
+  "M1_spx_below_ma200": {
+   "column": "spx_ma200",
+   "cut_when": "< 0",
+   "family": "macro",
+   "hypothesis": "equity risk-off"
+  },
+  "M2_dollar_rising": {
+   "column": "dxy252",
+   "cut_when": "> 0",
+   "family": "macro",
+   "hypothesis": "rising dollar tightens global liquidity (weakest prior)"
+  },
+  "M3_vix_low": {
+   "column": "vix",
+   "cut_when": "< 20",
+   "family": "macro",
+   "hypothesis": "Nagel 2012: liquidity-provision (reversal) returns are LOWER when VIX is low"
+  }
+ },
+ "composite": {
+  "id": "C1_composite",
+  "primary": true,
+  "components": {
+   "stable30_r365": -1,
+   "fund_alt_r365": 1,
+   "basis_alt_r365": 1,
+   "oi7_alt_r365": -1,
+   "spx_ma200_r365": -1,
+   "fng_r365": 1
+  },
+  "score": "mean over defined components of sign x (2 x r365 - 1); defined when >= 4 of 6 components are defined",
+  "cut_when": "> 1/3",
+  "weights": "equal; nothing fitted to trade outcomes"
+ },
+ "rules": {
+  "stage3": "045: gain = mean net of kept - mean net of era; PASS iff gain > max(0, p95 of 1000 circular shifts of the bits within the era) in EVERY era (E0, early, late); seed 51",
+  "coverage": "a gate is EXCLUDED if its bit is defined on < 95% of the trades of any era (SC-001)",
+  "baselines": "049 B1 (BTC atr_pct_roll < its 2021 median) and B2 (BTC close >= 0.9 x 30-day max), recomputed on the same trades",
+  "price_only_bar": {
+   "value_usdt_per_trade": 8.2873,
+   "source": "049 gates.json G3_breadth_vel_pos E0 gain (best 049/050 market-level price gate keeping >= 20% of E0 trades)"
+  },
+  "b25_false_alarm": "B25 = 2025-10-06 .. 2026-07-01 (signal bar). FALSE_ALARM iff the net sum of CUT trades in B25 is > 0",
+  "single_episode": "E0 monthly loss avoided = -(net sum of cut trades) per 2022 month; SINGLE_EPISODE iff one month carries > 60% of the sum of the positive months",
+  "candidate": "PASS and not EXCLUDED and not FALSE_ALARM and not SINGLE_EPISODE and E0 gain > max(baseline E0 gains, price_only_bar)",
+  "overlap": "for any PASS: Spearman of the gate's column with BTC atr_pct_roll and BTC drawdown ratio at the signal bars; E0 gain within BTC atr_pct_roll terciles (E0 trades)",
+  "multiplicity": "12 single gates + 1 composite; the composite is the primary test; expected chance passes reported as 13 x 0.05^3 (eras treated as independent)",
+  "sizer": "047 stage-1 (research.crossing_voi.stage1.score): bit = column_z90 > 0 for the 12 raw columns; kept side chosen on early; raw and decile-stratified (fwd_ret) gain > p99 in late and E0; 1000 shifts",
+  "opposite_sign": "the opposite cut direction of each single gate is reported descriptively only, never as a pass",
+  "controls": "instrument liveness before any gate is read: ctl_fwd (keep iff fwd_ret > its era median) MUST PASS stage3; ctl_random (keep with prob 0.8, seed 5100) MUST NOT PASS. If ctl_fwd fails or ctl_random passes, the screen writes INSTRUMENT_FAILED and no gate rows"
+ },
+ "forward_check": "a CANDIDATE gets a separate pre-registered backtest, then a forward check on the 036 live recording (FR-008); nothing is adopted here"
+}
