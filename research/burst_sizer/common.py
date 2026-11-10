@@ -46,7 +46,9 @@ ARMS = {
 }
 #: amendment variants: the same classes on another config; every run id gets SUFFIX and w_free is re-run
 VARIANTS = {"b150": {"config": "user_data/strategies/config/config_wf_b150.json",
-                     "runs": ("bs_neutral", "w_free", "bs_free", "bs_placebo", "w_free_y22", "bs_free_y22")}}
+                     "runs": ("bs_neutral", "w_free", "bs_free", "bs_placebo", "w_free_y22", "bs_free_y22")},
+            "b150w": {"config": "user_data/strategies/config/config_wf_b150w.json",
+                      "runs": ("bs_neutral", "w_free", "bs_free", "bs_placebo", "w_free_y22", "bs_free_y22")}}
 E0_SRC_PLAN = STRAT / "research" / "width_oracle" / "plans" / "plan_wx_off_e0.json"
 
 write_json, _git = LC.write_json, LC._git
