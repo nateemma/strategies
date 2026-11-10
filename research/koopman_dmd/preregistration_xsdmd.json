@@ -1,0 +1,115 @@
+{
+ "title": "050 addendum: cross-sectional DMD after Mann & Kutz (2016) on 15m / 4h / daily; 15m width-book filter; market regime gate",
+ "date": "2026-11-10",
+ "why": "the user: the eigenvalue claim is wrong -- how is it done properly? Mann & Kutz: assets x time matrix, rank-K exact DMD on a short sliding window, direction from the reconstruction (b_k Psi_k mu_k^l), window hot-spots. Then: 'can it be done with 15m candles?' and 'useful as a regime gate?'",
+ "model": "exact DMD on log prices of assets with complete data in the window; rank K = min(N, m-1) dropping s < 1e-10 s0; b = Psi^+ x_t; d_i = Re sum_k b_k Psi_k[i](mu_k^l - 1)",
+ "grid": {
+  "15m": {
+   "m": [
+    16,
+    32,
+    64,
+    96,
+    192,
+    384,
+    960
+   ],
+   "l": [
+    4,
+    16,
+    48,
+    96
+   ]
+  },
+  "4h": {
+   "m": [
+    6,
+    12,
+    24,
+    42,
+    60,
+    90
+   ],
+   "l": [
+    1,
+    3,
+    6,
+    12
+   ]
+  },
+  "1d": {
+   "m": [
+    3,
+    5,
+    8,
+    11,
+    15,
+    20,
+    25
+   ],
+   "l": [
+    1,
+    2,
+    3,
+    5,
+    10
+   ]
+  }
+ },
+ "s1": {
+  "trade": "decide every l bars (non-overlapping); equal-weight long the assets with d_i > 0, else cash; cost 15 bp x sum |dw| per decision; per-era sum of net log returns (eras by decision date; data 2022-01-01..2026-09-06)",
+  "hot_spot": "per l: at each decision use the m with the best directional hit rate over the previous 100 decisions (>= 20 needed); trade only if the mean of it and its grid neighbours > 0.53",
+  "comparator": "the same hot-spot procedure on momentum (d_i = last m-bar log return); equal-weight buy-and-hold reported",
+  "pass": "(bar, l) passes iff the adaptive DMD net > 0 AND > adaptive momentum net in EVERY era (E0, early, late)",
+  "also": "15m without the thin pairs AAVE, DOT, BCH (diagnostic)"
+ },
+ "s2": {
+  "configs": [
+   "m96 l16",
+   "m96 l48",
+   "m384 l16",
+   "m384 l48",
+   "m960 l16",
+   "m960 l48"
+  ],
+  "gate": "keep d(pair) > 0 at the signal bar; 045 stage-3 side ON every era AND E0 gain > 049 baseline E0 gain",
+  "quantity": "d value, pooled-median bit, 047 stage-1 (raw and decile-stratified p99 in late AND E0)"
+ },
+ "s3": {
+  "configs": {
+   "1d": [
+    [
+     8,
+     3
+    ],
+    [
+     11,
+     5
+    ],
+    [
+     20,
+     5
+    ]
+   ],
+   "4h": [
+    [
+     24,
+     3
+    ],
+    [
+     42,
+     6
+    ]
+   ]
+  },
+  "state": "DMD of the last COMPLETED daily / 4h bar before the signal bar",
+  "gates": "mkt: mean over assets of d > 0; own: the trade's pair d > 0",
+  "rule": "045 stage-3 side ON every era AND E0 gain > 049's best baseline E0 gain (research/nonlinear_noisy/results/gates.json)",
+  "reported": "kept share per era, E0 loss avoided, 2023-26 gain forgone"
+ },
+ "diagnostics": "market-mode share of |d|; sign agreement of DMD with momentum",
+ "seeds": {
+  "shifts": "1000, seed 50 (045 shift_u)"
+ },
+ "adoption": "none; candidates become separately pre-registered backtests"
+}
