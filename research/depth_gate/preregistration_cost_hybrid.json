@@ -1,0 +1,10 @@
+{
+ "title": "053 part 3c (fix 3): anchored hybrid historical cost = measured live per-pair cost x activity scaling",
+ "why": "no pair-agnostic model validated (5148d708, c81e7db3, 99544cfc): DOT / NEAR spreads are unexplained by any public input. The hybrid keeps each pair's MEASURED level (data, not pair-switched code) and uses a pooled cross-pair elasticity only for changes over time",
+ "cost": "cost(pair, side, S, t) = M0(pair, side, S) * clip((A_t / A_ref(pair)) ^ e, 0.25, 4). M0 = part 3's flat per-pair model (cost.py, beta = 0: fit-day median half-spread + median impact at S). A_ref = the pair's median activity over the live overlap days (2026-10-16..11-09); A_t = the same activity at T (candles closed before T)",
+ "primary": "A = 24 h trade count N, e = -0.4983 (amendment 2's selected pooled coefficient, 99544cfc)",
+ "sensitivity": "A = 24 h quote volume, e = -0.3908 (part 3b V, 5148d708); e = 0 (= M0)",
+ "label": "EXTRAPOLATED: the elasticity is cross-sectional (10 pairs, 25 days) applied over time. Within the overlap, reported: time holdout median abs error at 900 USDT vs M0 (refs and M0 fit on the first 75% of days)",
+ "restatement": "w_free trades, all eras incl. 2022: gross / cost / net pp per era, total %/yr (/3.68), median round trip by year and pair, multiplier clip rate; the 053 D3 sizer's net excess; also applied to the 054 arms' trades when they finish (reported)",
+ "nothing_adopted": true
+}
