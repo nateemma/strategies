@@ -4,6 +4,8 @@
 
 --amend1 (preregistration_cost_ohlc_amend1.json): candidates V+Z / V+F (zero-return / flat-candle share)
 -> results/cost_ohlc_amend1.json.
+--amend2 (preregistration_cost_ohlc_amend2.json): candidates N / V+N / V+S (binance.us trade counts)
+-> results/cost_ohlc_amend2.json.
 
 Needs results/cost_live_rows.feather (from cost.py). -> results/cost_ohlc.json.
 Every input at time T uses candles closed before T (date <= T - 15 min).
@@ -23,12 +25,28 @@ OHLCV = C.STRAT.parent / "data" / "binanceus"
 W, REF, TOL, YEARS = 96, 900, 5.0, 3.68
 MODELS = {"V": ("qv",), "AR": ("ar",), "CS": ("cs",), "AR+V": ("ar", "qv"), "CS+V": ("cs", "qv")}
 MODELS_AMEND1 = {"V+Z": ("qv", "z"), "V+F": ("qv", "f")}
-FLOOR = {"z": 0.01, "f": 0.01}
-COLS = ["ar", "cs", "qv", "z", "f"]
+MODELS_AMEND2 = {"N": ("n",), "V+N": ("qv", "n"), "V+S": ("qv", "s")}
+FLOOR = {"z": 0.01, "f": 0.01, "n": 1.0, "s": 1.0}
+COLS = ["ar", "cs", "qv", "z", "f", "n", "s"]
+US_RAW, US_EXT = C.EXTERNAL / "us_spot", C.EXTERNAL / "us_spot_ext"
+
+
+def trade_counts(sym: str) -> pd.Series:
+    """Number of trades per 15m candle (kline index 8), indexed by candle open time; the extension wins."""
+    out = {}
+    for f in (US_RAW / sym / "klines.jsonl", US_EXT / sym / "klines.jsonl"):
+        if f.is_file():
+            for line in f.read_text().splitlines():
+                if line.strip():
+                    for r in json.loads(line):
+                        out[int(r[0])] = float(r[8])
+    s = pd.Series(out).sort_index()
+    s.index = pd.to_datetime(s.index, unit="ms", utc=True).as_unit("ns")
+    return s
 K = 3 - 2 * np.sqrt(2)
 
 
-def estimators(o: pd.DataFrame) -> pd.DataFrame:
+def estimators(o: pd.DataFrame, nt: pd.Series | None = None) -> pd.DataFrame:
     """Rolling AR / CS spread estimates and qv24 at each candle (inclusive of that candle); index = candle date."""
     lh, ll, lc = np.log(o.high), np.log(o.low), np.log(o.close)
     eta = (lh + ll) / 2
@@ -42,8 +60,14 @@ def estimators(o: pd.DataFrame) -> pd.DataFrame:
     qv = (o.volume * o.close).rolling(W, min_periods=W // 2).sum()
     z = (o.close == o.close.shift(1)).astype(float).rolling(W, min_periods=W // 2).mean()
     fl = (o.high == o.low).astype(float).rolling(W, min_periods=W // 2).mean()
+    if nt is not None:
+        cnt = pd.Series(nt.reindex(pd.DatetimeIndex(o.date).as_unit("ns")).to_numpy(float))
+        n = cnt.rolling(W, min_periods=W // 2).sum()
+    else:
+        n = pd.Series(np.nan, index=o.index)
+    sz = qv / n.where(n > 0)
     return pd.DataFrame({"ar": (ar * 1e4 / 2).to_numpy(), "cs": (cs * 1e4 / 2).to_numpy(), "qv": qv.to_numpy(),
-                         "z": z.to_numpy(), "f": fl.to_numpy()},
+                         "z": z.to_numpy(), "f": fl.to_numpy(), "n": n.to_numpy(), "s": sz.to_numpy()},
                         index=pd.DatetimeIndex(o.date).as_unit("ns"))   # half-spreads in bps
 
 
@@ -55,7 +79,7 @@ def est_table() -> dict:
             continue
         o = pd.read_feather(f)
         o["date"] = pd.to_datetime(o["date"], utc=True)
-        e = estimators(o.sort_values("date").reset_index(drop=True))
+        e = estimators(o.sort_values("date").reset_index(drop=True), trade_counts(sym))
         e.index = e.index + pd.Timedelta(minutes=15)          # value usable at the candle's CLOSE time
         out[sym] = e
     return out
@@ -115,10 +139,12 @@ def predict(rows, cols, m):
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     amend = "--amend1" in argv
-    models = MODELS_AMEND1 if amend else MODELS
+    amend2 = "--amend2" in argv
+    models = MODELS_AMEND2 if amend2 else MODELS_AMEND1 if amend else MODELS
+    need = sorted({c for cols in models.values() for c in cols} | {"qv"})
     est = est_table()
     r = pd.read_feather(C.RESULTS / "cost_live_rows.feather")
-    r = pd.concat([r.reset_index(drop=True), lookup(est, r.sym, r.time)], axis=1).dropna(subset=["ar", "cs", "qv"])
+    r = pd.concat([r.reset_index(drop=True), lookup(est, r.sym, r.time)], axis=1).dropna(subset=need)
     res = {"n_rows": len(r), "models": {}}
     syms = sorted(r.sym.unique())
     for name, cols in models.items():
@@ -156,6 +182,9 @@ def main(argv=None) -> int:
     t["sym"] = t.pair.str.replace("/", "")
     od, cd = pd.to_datetime(t.open_date, utc=True), pd.to_datetime(t.close_date, utc=True)
     ei, eo = lookup(est, t.sym, od), lookup(est, t.sym, cd)
+    res["inputs_filled_with_pooled_median"] = int(ei[list(cols)].isna().any(axis=1).sum() + eo[list(cols)].isna().any(axis=1).sum())
+    med = r[list(cols)].median()
+    ei, eo = ei.fillna(med), eo.fillna(med)
     st = t.stake_amount.to_numpy(float)
 
     def rt(scale):
@@ -188,7 +217,7 @@ def main(argv=None) -> int:
     res["sizer_a_net"] = {e: {"delta_net_pp": round(float(extra[k].sum()), 2),
                               "excess_net_pp": round(float(extra[k].sum() - g[k].mean() * net1[k].sum()), 2)}
                           for e in Z.ERAS for k in [(t.era == e).to_numpy()]}
-    C.write_json(C.RESULTS / ("cost_ohlc_amend1.json" if amend else "cost_ohlc.json"), res)
+    C.write_json(C.RESULTS / ("cost_ohlc_amend2.json" if amend2 else "cost_ohlc_amend1.json" if amend else "cost_ohlc.json"), res)
     print(json.dumps(res, indent=1, default=str))
     return 0
 

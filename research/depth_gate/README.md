@@ -101,3 +101,10 @@
   - Trade counts (fix 2) could plausibly explain NEAR (few large prints?), but probably not DOT / AAVE, where there
     is almost nothing to count.
   - The anchored hybrid (fix 3) handles all three by construction; its untested part is the time scaling.
+
+### Part 3b amendment 2 (6ec9d21d): binance.us trade counts: also NOT_VALIDATED
+
+- **Data:** 035's raw klines plus a new 2026-09-01..11-11 extension (`fetch_us_ext.py`; 6,878 candles per pair).
+- **Result:** N (24 h trade count) gives pooled error 2.61 bps with 7 of 10 pairs in tolerance (AAVE 9.5,
+  DOT 13.6, NEAR 14.4); V+N and V+S 2.71. Trade count is the best single spread predictor so far
+  (ln hs = 4.37 − 0.50 ln N), but DOT's and NEAR's spreads stay unexplained by anything public.
