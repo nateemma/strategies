@@ -17,3 +17,26 @@
 - **Cause:** the expanding thin share lags a falling thin share. Early folds ran 30-65% thin, so the share used for
   late folds was 0.23-0.33, while the actual late shares were mostly 5-26% (f11: 7.6% of 263 trades vs 0.30 used).
   The normaliser 1/(1+s) therefore under-deploys capital when the actual share is below s.
+
+## Amendment 1 (eb1e255b, user's choice): one-sided capital check → instrument OK → **VERDICT: PASS** (joint: NO_ADD)
+
+- **Check v amended:** fails only on capital above 1.10× per half. Under-deployment can only bias the comparison
+  against the arm. All six checks then pass.
+- Detail: `verdict.json`; net-of-cost and capital figures: `net_and_capital.json`.
+
+| comparison | Δpp early / late | paired Δ (CI pp/yr, p) | net of flat cost early / late | capital early / late | capital-normalised early / late |
+|---|---|---|---|---|---|
+| **d3_free vs w_free** (2500) | +1.56 / +7.39 | **+8.94** IMPROVED (0.91..4.02, p 0.001) | +1.57 / +7.65 | 0.97 / 0.89 | +2.8 / +9.1 |
+| d3_placebo vs w_free | +3.26 / −3.28 | −0.02 UNCHANGED (p 0.99) | +3.33 / −3.17 | 0.99 / 0.96 | +3.8 / −3.2 |
+| d3bs_free vs bs_free (3500) | −0.28 / +3.84 | +3.55 UNCHANGED (−0.21..2.20, p 0.11) | −0.08 / +4.14 | 0.91 / 0.83 | +2.9 / +6.4 |
+| bs_free vs w_free (3500) | +3.96 / +4.61 | +8.57 IMPROVED (p 0.0001) | +3.80 / +4.64 | 1.04 / 0.98 | |
+
+- **Risk is unchanged** for d3_free: Sharpe +0.35 (UNCHANGED), maxDD 5.80 vs 5.80.
+- **The gain is concentrated in 2025-26.**
+  - Early clears the 1 pp bar only narrowly (+1.56), and there the placebo did better (+3.26), so 2023-24 is not
+    distinguishable from chance.
+  - Late is +7.39 against the placebo's −3.28, which more than doubles the control's late half (6.08 → 13.47 pp).
+- **Joint depth + burst is NO_ADD:** depth adds +3.8 late on top of burst but −0.3 early, consistent with the offline
+  overlap (phi 0.51 in 2023-24).
+- **Caveats:** both halves are non-blind (the sign was picked on 2023-26), and there is no live depth source yet.
+  The blind test is the 053 forward reading.

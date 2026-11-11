@@ -118,7 +118,7 @@
   "d3_free": {
    "early": 0.9715,
    "late": 0.8855,
-   "ok": false
+   "ok": true
   },
   "d3_placebo": {
    "early": 0.9876,
@@ -128,13 +128,13 @@
   "d3bs_free": {
    "early": 0.9516,
    "late": 0.8142,
-   "ok": false
+   "ok": true
   },
-  "ok": false
+  "ok": true
  },
  "vi_wallet": {
   "matched_share": 1.0,
   "ok": true
  },
- "ok": false
+ "ok": true
 }
