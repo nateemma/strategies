@@ -1,0 +1,20 @@
+== d3_placebo_t90_b150w
+[08:43:59] f00: generating NNNC_D3_FREE_PLACEBO_T90_f00
+[08:44:03] f00: model already present — skipping training
+[08:44:03] f00: model OK; evaluating 20230101-20230401
+[08:44:15] f00: evaluated  n_trades=15
+[08:44:15] f01: already evaluated — skipping (resumable)
+[08:44:15] f02: already evaluated — skipping (resumable)
+[08:44:15] f03: already evaluated — skipping (resumable)
+[08:44:15] f04: already evaluated — skipping (resumable)
+[08:44:15] f05: already evaluated — skipping (resumable)
+[08:44:15] f06: already evaluated — skipping (resumable)
+[08:44:15] f07: already evaluated — skipping (resumable)
+[08:44:15] f08: already evaluated — skipping (resumable)
+[08:44:15] f09: already evaluated — skipping (resumable)
+[08:44:15] f10: already evaluated — skipping (resumable)
+[08:44:15] f11: already evaluated — skipping (resumable)
+[08:44:15] f12: already evaluated — skipping (resumable)
+[08:44:15] f13: already evaluated — skipping (resumable)
+[08:44:15] f14: already evaluated — skipping (resumable)
+[08:44:15] DONE 15/15 folds in 0.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_d3_placebo_t90_b150w_seed1.json

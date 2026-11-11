@@ -46,3 +46,24 @@
     and is the known label / training-column artefact (see the lookahead model-key memory).
   - The depth file lookup can't be exercised by this tool, since the file doesn't truncate. Its causality comes from
     053's `test_truncation` and the bar-close (T = t + 15 min) lookup test in `tests/test_mixin.py`.
+
+## Amendment 2 (39b05959, t90): trailing 90-day share, two-sided capital check restored → **PASS; joint ADDS**
+
+- **Fix during the run:** the placebo's warm-up candles predated the share series. The series now starts
+  2021-01-01 (95ef6717; the declared fallback rule; values from 2023 identical), and only the placebo was re-run.
+- **Instrument:** all checks pass, including the original ±10% capital check: 1.02 / 0.99 (d3_free), 1.02 / 0.97
+  (joint), 0.98 / 0.96 (placebo). Dose 1.73; thin stake higher on 12 of 12 folds.
+- Detail: `verdict_t90.json`; net of the flat per-pair cost: `net_t90.json`.
+
+| comparison | Δpp early / late | paired Δ (CI pp/yr, p) | net of flat cost early / late | risk |
+|---|---|---|---|---|
+| **d3_free_t90 vs w_free** | +4.15 / +8.01 | **+12.15** IMPROVED (1.72..5.02, p < 0.0001) | +3.94 / +7.91 | Sharpe +0.26 UNCHANGED; maxDD 6.18 vs 5.80 UNCHANGED |
+| d3_placebo_t90 vs w_free | +2.94 / −0.07 | +2.87 UNCHANGED (p 0.15) | +3.06 / +0.09 | |
+| **d3bs_free_t90 vs bs_free** (3500) | +2.33 / +5.75 | **+8.08** IMPROVED (0.89..3.66, p 0.0004) | +2.32 / +5.69 | UNCHANGED |
+
+- **At equal capital the effect is larger and appears in both halves.** Amendment 1's under-deployment had
+  understated it (+8.94).
+- **2023-24 is still weak against the placebo:** +4.15 vs +2.94. The clear separation is 2025-26 (+8.01 vs −0.07).
+- **Joint depth × burst now ADDS** (it was NO_ADD under the lagging share).
+- **Not blind:** this re-run was chosen after amendment 1's P&L had been read, on the same 2023-26 data. Both 054
+  verdicts are confirmations on the data that suggested the sign. The blind test is 053's forward reading.
