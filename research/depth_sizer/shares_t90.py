@@ -36,7 +36,7 @@ def series(t: pd.DataFrame, d: np.ndarray, b: np.ndarray, grid: pd.DatetimeIndex
 def main() -> int:
     t = S.control()
     d, b = S.flags(t)
-    grid = pd.date_range("2023-01-01", "2026-09-08", freq="15min", tz="UTC")
+    grid = pd.date_range("2021-01-01", "2026-09-08", freq="15min", tz="UTC")   # covers warm-up candles (fallback)
     s = series(t, d, b, grid)
     OUT.parent.mkdir(exist_ok=True)
     s.to_feather(OUT)
