@@ -1,0 +1,13 @@
+{
+ "amends": "preregistration_cost_ohlc.json (7418edc3) and amendment 1 (cf67c5b8); both NOT_VALIDATED (5148d708, c81e7db3). Everything not named here is unchanged",
+ "data": "binance.us REST 15m klines with the number-of-trades field (index 8): 035's raw files (data/external/us_spot/<SYM>/klines.jsonl, to 2026-09-07) plus a new extension 2026-09-01..now in data/external/us_spot_ext/<SYM>/klines.jsonl (user approved 2026-11-11). Parsed with json only; on overlap the extension wins",
+ "added_inputs": {
+  "N": "number of trades over the W = 96 candles closed before T",
+  "S": "average trade size = qv24 / N (USDT)"
+ },
+ "candidate_models": "N: ln hs = a + b ln max(N, 1); V+N: + c ln qv24; V+S: ln qv24 and ln S. Pooled OLS across pairs. Earlier candidates are NOT re-entered",
+ "selection_and_validation": "unchanged: lowest LOPO pooled median absolute error of per-side cost at 900 USDT; VALIDATED if <= 5 bps AND >= 8 of 10 pairs <= 5 bps; else NOT_VALIDATED (then fix 3, the anchored hybrid)",
+ "disclosure": "chosen after seeing which pairs failed; the leave-one-pair-out test still predicts each pair from the other nine",
+ "restatement": "as before (trades before the kline coverage of a pair, if any, use missing -> the pooled median input), labelled by the verdict",
+ "nothing_adopted": true
+}
