@@ -1,0 +1,31 @@
+{
+ "amends": "preregistration.json (c3839f6a); the original rules stay in force and are unchanged",
+ "why": "the historical screen (63d4dc01) found every depth feature on the REVERSED side: thin books go with winners; D3 market depth AUC 0.574 / 0.609 beyond the mirror of the shuffle band in both eras. That direction was not pre-registered, so it is tested here as a stake sizer",
+ "blindness": {
+  "historical": "NOT blind: the D3 AUC and the gate deltas (whose negation is the 2x sizer's raw delta) were read before this file. The historical part tests only what the gate result did not show: the shift control, capital-matched excess, single-episode concentration and overlap with the 046 burst sizer",
+  "forward": "blind on outcomes: forward.json counted 2 losers in total, never linked to any feature. Before writing this file the D3 VALUES (no profits) at the 15 forward trades with depth were inspected: the fixed cut log(0.7) fires on 0 of 15 (min D3 = -0.35; the binance.us top-20 book varies less than the UM +-1% book). That is the reason for cut (b)"
+ },
+ "feature": "D3_mkt_depth_rel exactly as in preregistration.json (historical UM +-1%; forward binance.us top-20), side REVERSED: low = winner side",
+ "sizer": "stake x2 when the feature is on the thin side of the cut, else x1 (missing -> x1). Offline: delta pp = + sum of fired trades' pp (pp = profit_abs * scale_pp_per_abs); wallet ceiling, slot and knock-on effects are NOT modelled",
+ "cuts": {
+  "a_fixed": "D3 < log(0.7) (the original cut)",
+  "b_rank_matched": "D3(T) < expanding quantile q = 0.010 of the same source's D3 bars strictly before T (at least 672 non-missing bars, else no fire). q = 0.010 is the share of 2023-26 UM bars with D3 < log(0.7), computed before this file"
+ },
+ "capital_matched_comparator": "uniform scaling of every trade by (1 + fire share) uses the same extra capital: excess pp = sum(pp of fired) - fire_share * sum(pp of all), per era",
+ "historical_rule": {
+  "primary_cut": "a_fixed (b reported with the same statistics)",
+  "trades": "trades_anatomy.feather, eras early and late (no depth in 2022)",
+  "HIST_SIZER_PASS": "all of: excess pp > 0 in early AND late; delta pp > p95 of 1000 circular shifts of the fire mask within the era (seed 53) in at least one era; fires on >= 3% of trades in each era; NOT single_episode (> 60% of an era's fires in one calendar month, checked per era)",
+  "reported": "per era: fires, share, delta, excess, p95_shift, top month; B25 delta USDT; overlap with the 046 burst mask (dymi_period < 14 on the signal bar, open_date - 15 min, 037 cache): both-fire count and phi; D3 excess restricted to non-burst trades",
+  "meaning": "a pass is a lead for a freqtrade backtest arm with the real wallet, not an adoption"
+ },
+ "forward_rule": {
+  "primary_cut": "b_rank_matched (a reported)",
+  "trades": "as preregistration.json: a fresh w_free (f14-frozen, as 048) forward backtest from 2026-10-16 to the reading date",
+  "earliest_reading": "the original one: >= 30 forward losers with depth coverage",
+  "reading": "INSUFFICIENT_FIRES if cut b fires on < 5 forward trades; else FORWARD_CONSISTENT if AUC(D3 -> loser) > p95 of 1000 label shuffles (reversed side) AND excess pp >= 0; FORWARD_INCONSISTENT if excess < 0 with the 90% paired bootstrap (1000, seed 53) excluding 0; else INCONCLUSIVE",
+  "bear_label": "as preregistration.json (NO_BEAR_YET unless BTC falls >= 25% from its 90-day high in the window)"
+ },
+ "nothing_adopted": true,
+ "seed": 53
+}
