@@ -67,3 +67,20 @@ the close of the trigger candle.
 - **Why it fails anyway:** losers are only about 11% of the trades that reach +1%. Even with an AUC of 0.66, the
   weak-close half is still mostly winners that the lock clips.
 - **What did improve:** against the unconditional lock, the early cost halves (−23 → −11) while the E0 gain holds.
+
+## Follow-up: exit at the next open after a weak trigger close (pre-registered 983c75a6)
+
+Both cuts **fail** the screen rule.
+
+| cut | exits (E0/early/late) | E0 Δpp | early Δpp | late Δpp | B25 ΔUSDT |
+|---|---|---|---|---|---|
+| close < median (+1.18%) | 239 / 215 / 203 | +11.0 | −12.1 | −11.7 | −724 |
+| close ≤ +0.25% | 48 / 52 / 52 | +6.7 | −5.7 | −4.9 | −314 |
+
+- **The cut hits losers about equally often in every era.** At ≤ +0.25% it catches 14 losers in E0, 12 in early
+  and 8 in late.
+- **But only E0's losers are big.** Cutting them is worth +17.4 pp in E0, against +2.4 pp in early and +1.1 pp in
+  late.
+- **Meanwhile the TP winners it cuts cost about the same in every era.**
+- **Conclusion:** after the +1% trigger, what separates 2022 is how big the losses get, not how often trades
+  lose. Nothing known at the trigger predicts that size.

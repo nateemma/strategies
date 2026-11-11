@@ -1,0 +1,59 @@
+{
+ "median_value": 0.011840259571473943,
+ "median": {
+  "E0": {
+   "exits": 239,
+   "tp_cut": 134,
+   "losers_cut": 49,
+   "delta_pp": 11.012,
+   "tp_cost_pp": -25.383,
+   "loser_gain_pp": 37.467
+  },
+  "early": {
+   "exits": 215,
+   "tp_cut": 134,
+   "losers_cut": 35,
+   "delta_pp": -12.076,
+   "tp_cost_pp": -20.682,
+   "loser_gain_pp": 10.246
+  },
+  "late": {
+   "exits": 203,
+   "tp_cut": 127,
+   "losers_cut": 29,
+   "delta_pp": -11.664,
+   "tp_cost_pp": -16.343,
+   "loser_gain_pp": 6.523
+  },
+  "b25_delta_usdt": -724.4,
+  "screen_pass": false
+ },
+ "be": {
+  "E0": {
+   "exits": 48,
+   "tp_cut": 28,
+   "losers_cut": 14,
+   "delta_pp": 6.745,
+   "tp_cost_pp": -9.998,
+   "loser_gain_pp": 17.386
+  },
+  "early": {
+   "exits": 52,
+   "tp_cut": 29,
+   "losers_cut": 12,
+   "delta_pp": -5.737,
+   "tp_cost_pp": -7.088,
+   "loser_gain_pp": 2.446
+  },
+  "late": {
+   "exits": 52,
+   "tp_cut": 30,
+   "losers_cut": 8,
+   "delta_pp": -4.936,
+   "tp_cost_pp": -4.644,
+   "loser_gain_pp": 1.139
+  },
+  "b25_delta_usdt": -313.61,
+  "screen_pass": false
+ }
+}
