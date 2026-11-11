@@ -46,3 +46,27 @@
   - In late, phi is 0.18 and the non-burst excess is +3.9 pp, so it adds something beyond burst only there.
 - **Forward (cut b):** 5 fires among 15 trades with depth; 2 losers → WAITING (30 needed). Fired trades' outcomes
   are not read before the reading.
+
+## Part 3: historical execution cost (02a20360 `preregistration_cost.json`, `cost.py`)
+
+- **Live costs:** book walks on 25 days of binance.us snapshots (10-16..11-09); fit on 18 days, holdout on 7.
+- **Data:** UM archive extended to 2026-11-10 (`fetch.py --extend`; 693 files verified, 11-10 not yet published).
+- **Deviation:** the walk grid adds stakes 1500 / 2500, so the sizer's doubled stakes interpolate inside the grid.
+- **UM depth does not predict binance.us cost:** the β term was rejected by the pre-declared rule (β 2.47; holdout
+  MAE at 900 USDT 1.545 vs 1.538 bps for β = 0). The cost is therefore time-invariant per pair and reflects how
+  binance.us looked in Oct-Nov 2026.
+- **Flagged** (holdout MAE > 5 bps): NEAR 12.0, DOT 7.0, AAVE 5.2.
+
+| era | gross pp | cost pp | net pp | net, flagged pairs dropped | median round trip |
+|---|---|---|---|---|---|
+| E0 2022 | −14.9 | 5.7 | −20.6 | −9.6 | 15.1 bps |
+| early | +42.8 | 3.9 | +38.9 | +32.0 | 12.3 bps |
+| late | +14.6 | 2.3 | +12.3 | +13.3 | 5.6 bps |
+| total | +42.5 (11.5 %/yr) | 11.9 | **+30.5 (8.3 %/yr)** | | |
+
+- **Round trip by pair:** XRP 1.5, SOL 2.5, LINK 4.9, LTC 5.1, ZEC 5.3, AVAX 14.8, BCH 17.6, DOT 32.6, AAVE 34.9,
+  NEAR 37.7 bps.
+- **The D3 sizer survives the cost of its doubled stake.** Net excess vs capital-matched is +5.8 early and +10.6 late
+  (extra cost 2.2 / 0.7 pp).
+- **Caveat:** history is priced on today's binance.us book. US liquidity differed in 2022-24, so the costs for those
+  years are an assumption, not a measurement.

@@ -1,0 +1,114 @@
+{
+ "model": {
+  "H": {
+   "AAVEUSDT": 17.445241325838087,
+   "AVAXUSDT": 3.5194744251516017,
+   "BCHUSDT": 8.804366966015143,
+   "DOTUSDT": 15.764582238570691,
+   "LINKUSDT": 2.4477806788512675,
+   "LTCUSDT": 2.550369803621622,
+   "NEARUSDT": 18.83239171374777,
+   "SOLUSDT": 0.52737054373514,
+   "XRPUSDT": 0.7607455350226151,
+   "ZECUSDT": 1.2653010442962551
+  },
+  "beta": 2.4729475435628,
+  "fit_days": [
+   "2026-10-16",
+   "2026-11-03"
+  ],
+  "n_days": 25,
+  "holdout_mae900": {
+   "beta": 1.545,
+   "beta0": 1.538
+  },
+  "use_beta": false,
+  "pair_mae900": {
+   "AAVEUSDT": 5.16,
+   "AVAXUSDT": 1.79,
+   "BCHUSDT": 2.09,
+   "DOTUSDT": 7.04,
+   "LINKUSDT": 0.6,
+   "LTCUSDT": 0.7,
+   "NEARUSDT": 11.99,
+   "SOLUSDT": 0.52,
+   "XRPUSDT": 0.36,
+   "ZECUSDT": 1.11
+  },
+  "flagged": [
+   "AAVEUSDT",
+   "DOTUSDT",
+   "NEARUSDT"
+  ],
+  "cost900_median": {
+   "AAVEUSDT": 20.8,
+   "AVAXUSDT": 7.0,
+   "BCHUSDT": 9.8,
+   "DOTUSDT": 21.9,
+   "LINKUSDT": 2.6,
+   "LTCUSDT": 2.9,
+   "NEARUSDT": 7.4,
+   "SOLUSDT": 1.1,
+   "XRPUSDT": 0.9,
+   "ZECUSDT": 3.2
+  }
+ },
+ "eras": {
+  "E0": {
+   "n": 602,
+   "gross_pp": -14.9,
+   "cost_pp": 5.69,
+   "net_pp": -20.59,
+   "net_pp_unflagged": -9.57,
+   "median_rt_bps": 15.1
+  },
+  "early": {
+   "n": 503,
+   "gross_pp": 42.78,
+   "cost_pp": 3.93,
+   "net_pp": 38.85,
+   "net_pp_unflagged": 31.98,
+   "median_rt_bps": 12.3
+  },
+  "late": {
+   "n": 478,
+   "gross_pp": 14.59,
+   "cost_pp": 2.32,
+   "net_pp": 12.27,
+   "net_pp_unflagged": 13.3,
+   "median_rt_bps": 5.6
+  }
+ },
+ "total": {
+  "gross_pp": 42.47,
+  "net_pp": 30.53,
+  "gross_pct_yr": 11.54,
+  "net_pct_yr": 8.3
+ },
+ "by_pair_median_rt_bps": {
+  "AAVEUSDT": 34.9,
+  "AVAXUSDT": 14.8,
+  "BCHUSDT": 17.6,
+  "DOTUSDT": 32.6,
+  "LINKUSDT": 4.9,
+  "LTCUSDT": 5.1,
+  "NEARUSDT": 37.7,
+  "SOLUSDT": 2.5,
+  "XRPUSDT": 1.5,
+  "ZECUSDT": 5.3
+ },
+ "sizer_a_net": {
+  "early": {
+   "fires": 166,
+   "delta_net_pp": 18.61,
+   "excess_net_pp": 5.78,
+   "extra_cost_pp": 2.23
+  },
+  "late": {
+   "fires": 64,
+   "delta_net_pp": 12.21,
+   "excess_net_pp": 10.57,
+   "extra_cost_pp": 0.66
+  }
+ }
+}
