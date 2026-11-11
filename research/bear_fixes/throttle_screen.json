@@ -1,0 +1,164 @@
+{
+ "last10|half": {
+  "E0": {
+   "throttled": 215,
+   "share": 0.357,
+   "delta_pp": -2.976,
+   "p95_shift": 11.643
+  },
+  "early": {
+   "throttled": 69,
+   "share": 0.137,
+   "delta_pp": -4.649,
+   "p95_shift": -1.022
+  },
+  "late": {
+   "throttled": 194,
+   "share": 0.406,
+   "delta_pp": -10.367,
+   "p95_shift": 0.643
+  },
+  "e0_top_month": [
+   "2022-05",
+   0.228
+  ],
+  "single_episode": false,
+  "b25_delta_usdt": -803.5,
+  "pass": false
+ },
+ "last10|skip": {
+  "E0": {
+   "throttled": 215,
+   "share": 0.357,
+   "delta_pp": -5.953,
+   "p95_shift": 22.568
+  },
+  "early": {
+   "throttled": 69,
+   "share": 0.137,
+   "delta_pp": -9.299,
+   "p95_shift": -1.594
+  },
+  "late": {
+   "throttled": 194,
+   "share": 0.406,
+   "delta_pp": -20.734,
+   "p95_shift": 1.393
+  },
+  "e0_top_month": [
+   "2022-05",
+   0.228
+  ],
+  "single_episode": false,
+  "b25_delta_usdt": -1607.01,
+  "pass": false
+ },
+ "last20|half": {
+  "E0": {
+   "throttled": 254,
+   "share": 0.422,
+   "delta_pp": -2.966,
+   "p95_shift": 13.204
+  },
+  "early": {
+   "throttled": 44,
+   "share": 0.087,
+   "delta_pp": -1.888,
+   "p95_shift": 0.468
+  },
+  "late": {
+   "throttled": 158,
+   "share": 0.331,
+   "delta_pp": -6.824,
+   "p95_shift": 1.302
+  },
+  "e0_top_month": [
+   "2022-06",
+   0.209
+  ],
+  "single_episode": false,
+  "b25_delta_usdt": -566.24,
+  "pass": false
+ },
+ "last20|skip": {
+  "E0": {
+   "throttled": 254,
+   "share": 0.422,
+   "delta_pp": -5.933,
+   "p95_shift": 26.41
+  },
+  "early": {
+   "throttled": 44,
+   "share": 0.087,
+   "delta_pp": -3.775,
+   "p95_shift": 0.756
+  },
+  "late": {
+   "throttled": 158,
+   "share": 0.331,
+   "delta_pp": -13.649,
+   "p95_shift": 2.865
+  },
+  "e0_top_month": [
+   "2022-06",
+   0.209
+  ],
+  "single_episode": false,
+  "b25_delta_usdt": -1132.48,
+  "pass": false
+ },
+ "d30|half": {
+  "E0": {
+   "throttled": 412,
+   "share": 0.684,
+   "delta_pp": -10.512,
+   "p95_shift": 12.589
+  },
+  "early": {
+   "throttled": 53,
+   "share": 0.105,
+   "delta_pp": -0.519,
+   "p95_shift": 0.452
+  },
+  "late": {
+   "throttled": 85,
+   "share": 0.178,
+   "delta_pp": -6.224,
+   "p95_shift": 1.381
+  },
+  "e0_top_month": [
+   "2022-05",
+   0.262
+  ],
+  "single_episode": false,
+  "b25_delta_usdt": -464.11,
+  "pass": false
+ },
+ "d30|skip": {
+  "E0": {
+   "throttled": 412,
+   "share": 0.684,
+   "delta_pp": -21.024,
+   "p95_shift": 25.388
+  },
+  "early": {
+   "throttled": 53,
+   "share": 0.105,
+   "delta_pp": -1.037,
+   "p95_shift": 0.525
+  },
+  "late": {
+   "throttled": 85,
+   "share": 0.178,
+   "delta_pp": -12.448,
+   "p95_shift": 2.717
+  },
+  "e0_top_month": [
+   "2022-05",
+   0.262
+  ],
+  "single_episode": false,
+  "b25_delta_usdt": -928.22,
+  "pass": false
+ }
+}

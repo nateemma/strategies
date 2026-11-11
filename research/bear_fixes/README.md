@@ -103,3 +103,20 @@ All five caps **fail** the screen rule.
   - E0: 93 such trades, −75 pp;
   - early: 37 trades, −15 pp;
   - late: 64 trades, −34 pp.
+
+## Follow-up: throttle stake on the book's own recent record (pre-registered 7f01baba)
+
+**All 6 variants fail.** They make the book WORSE in every era, E0 included. (A datetime dtype bug was fixed after
+the first run crashed; the rule is unchanged.)
+
+| signal | E0 Δpp (half) | early | late | E0 share throttled |
+|---|---|---|---|---|
+| last 10 closed trades < 0 | −3.0 | −4.6 | −10.4 | 36% |
+| last 20 closed trades < 0 | −3.0 | −1.9 | −6.8 | 42% |
+| last 30 d realised < 0 | −10.5 | −0.5 | −6.2 | 68% |
+
+Skipping the trade instead of halving the stake doubles each delta.
+
+**Why it goes wrong:** the trades opened after a losing record are the GOOD ones, in 2022 too. With the d30 signal,
+the mean pp per trade in E0 is +0.051 after a losing 30 d and −0.189 otherwise. The book's losses start while its
+own record is still positive, at the onset of a selloff. It recovers after a losing run.

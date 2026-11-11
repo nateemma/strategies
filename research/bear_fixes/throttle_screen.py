@@ -31,11 +31,11 @@ SEED, NSHIFT = 52, 1000
 
 def signals(t: pd.DataFrame) -> dict:
     by_close = t.sort_values("close_date")
-    cd = by_close["close_date"].to_numpy()
+    cd = by_close["close_date"].dt.tz_convert(None).to_numpy("datetime64[ns]")
     pr = by_close["profit_ratio"].to_numpy(float)
     pp = (by_close["profit_abs"] * by_close["scale_pp_per_abs"]).to_numpy(float)
     cs_pr, cs_pp = np.concatenate([[0], np.cumsum(pr)]), np.concatenate([[0], np.cumsum(pp)])
-    od = t["open_date"].to_numpy()
+    od = t["open_date"].dt.tz_convert(None).to_numpy("datetime64[ns]")
     n = np.searchsorted(cd, od, side="right")                 # closed trades with close <= open
     n30 = np.searchsorted(cd, od - np.timedelta64(30, "D"), side="right")
     out = {}
