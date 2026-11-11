@@ -1,0 +1,32 @@
+{
+ "feature": "053 order-book depth gate for the w_free width book (from 052: every price-path fix trades 2022 against 2023-26)",
+ "committed_before": "features are built on any trade and before any result is read",
+ "trades": "research/bear_anatomy/trades_anatomy.feather (w_free, 1583); historical part uses eras early and late only (no depth in 2022)",
+ "historical_source": {
+  "what": "Binance UM perp bookDepth daily archives 2023-01-01..2026-09-07, 10 alts + BTC; cumulative notional within +-1..5% of mid, ~30 s snapshots (perp book: a proxy for market-wide liquidity, not the binance.us spot book traded)",
+  "alignment": "at each 15m bar close T the last snapshot with T - 5 min <= timestamp <= T; none -> missing. A trade uses its signal bar, T = open_date",
+  "trailing": "median over the previous 672 bars (7 d), excluding bar T, at least 288 non-missing bars (3 d); else missing"
+ },
+ "features": {
+  "D1_depth_rel": {"def": "log(bid1 + ask1) - log(trailing median of bid1 + ask1), own pair, +-1% notional", "loser_side": "low", "cut": "< log(0.5)"},
+  "D2_imbalance": {"def": "bid1 / (bid1 + ask1), own pair, +-1% notional", "loser_side": "low", "cut": "< 1/3"},
+  "D3_mkt_depth_rel": {"def": "median of D1_depth_rel across the 10 alts at T (>= 6 present)", "loser_side": "low", "cut": "< log(0.7)"},
+  "D4_btc_depth_rel": {"def": "D1_depth_rel of BTCUSDT", "loser_side": "low", "cut": "< log(0.7)"}
+ },
+ "historical_rule": {
+  "H1_separation": "per era (early, late): AUC(feature -> loser, loser = net5 < 0) on the declared side of 0.5 and beyond the one-sided p95 / p05 of 1000 within-era label shuffles (seed 53). Reported for every feature; not by itself a pass",
+  "H2_gate": "gate = skip the entry when the feature is on its loser side of the cut (missing -> no skip). Replay delta pp = - sum of skipped trades' pp (no knock-on). HIST_PASS if: delta >= 0 in early AND late; delta > max(0, p95 of 1000 circular shifts of the gate mask within the era) in at least one era; the gate fires on >= 3% of trades in each era; and the early / late losers below -5% are skipped at a higher rate than all trades (reported)",
+  "outputs": "B25 delta USDT, coverage per era, firing share, skipped winners / losers"
+ },
+ "forward_rule": {
+  "source": "binance.us top-20 snapshots recorded every 15 min by the 036 live bot since 2026-10-16 (user_data/data/live_nnnc/live1/depth-*.jsonl.gz)",
+  "features": "the same four definitions on top-20 notional (bid20, ask20) instead of +-1%; D4 is absent (BTC is not recorded) and is dropped",
+  "trades": "a w_free (f14-frozen, as 048) forward backtest from 2026-10-16 to the reading date",
+  "candidates": "only features that HIST_PASS (or, if none, all three, reported as exploratory)",
+  "earliest_reading": ">= 30 forward losers with depth coverage (about 6 months at the book's rate)",
+  "reading": "per candidate: AUC beyond the shuffle p95 on its side AND gate delta pp >= 0 -> FORWARD_CONSISTENT; gate delta < 0 with the 90% paired bootstrap excluding 0 -> FORWARD_INCONSISTENT; else INCONCLUSIVE",
+  "bear_label": "the 2022-type question needs a selloff: label NO_BEAR_YET unless BTC falls >= 25% from its 90-day high inside the forward window; with a selloff, report the gate's delta on trades opened during it separately"
+ },
+ "nothing_adopted": true,
+ "seed": 53
+}
