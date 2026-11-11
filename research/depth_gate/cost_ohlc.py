@@ -1,6 +1,9 @@
 """053 part 3b: pair-agnostic historical cost model from binance.us 15m OHLCV (preregistration_cost_ohlc.json).
 
-    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.depth_gate.cost_ohlc
+    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.depth_gate.cost_ohlc [--amend1]
+
+--amend1 (preregistration_cost_ohlc_amend1.json): candidates V+Z / V+F (zero-return / flat-candle share)
+-> results/cost_ohlc_amend1.json.
 
 Needs results/cost_live_rows.feather (from cost.py). -> results/cost_ohlc.json.
 Every input at time T uses candles closed before T (date <= T - 15 min).
@@ -19,6 +22,9 @@ from research.depth_gate import sizer as Z
 OHLCV = C.STRAT.parent / "data" / "binanceus"
 W, REF, TOL, YEARS = 96, 900, 5.0, 3.68
 MODELS = {"V": ("qv",), "AR": ("ar",), "CS": ("cs",), "AR+V": ("ar", "qv"), "CS+V": ("cs", "qv")}
+MODELS_AMEND1 = {"V+Z": ("qv", "z"), "V+F": ("qv", "f")}
+FLOOR = {"z": 0.01, "f": 0.01}
+COLS = ["ar", "cs", "qv", "z", "f"]
 K = 3 - 2 * np.sqrt(2)
 
 
@@ -34,7 +40,10 @@ def estimators(o: pd.DataFrame) -> pd.DataFrame:
     s = (2 * (np.exp(alpha) - 1) / (1 + np.exp(alpha))).clip(lower=0)
     cs = s.rolling(W, min_periods=W // 2).mean()
     qv = (o.volume * o.close).rolling(W, min_periods=W // 2).sum()
-    return pd.DataFrame({"ar": (ar * 1e4 / 2).to_numpy(), "cs": (cs * 1e4 / 2).to_numpy(), "qv": qv.to_numpy()},
+    z = (o.close == o.close.shift(1)).astype(float).rolling(W, min_periods=W // 2).mean()
+    fl = (o.high == o.low).astype(float).rolling(W, min_periods=W // 2).mean()
+    return pd.DataFrame({"ar": (ar * 1e4 / 2).to_numpy(), "cs": (cs * 1e4 / 2).to_numpy(), "qv": qv.to_numpy(),
+                         "z": z.to_numpy(), "f": fl.to_numpy()},
                         index=pd.DatetimeIndex(o.date).as_unit("ns"))   # half-spreads in bps
 
 
@@ -53,7 +62,7 @@ def est_table() -> dict:
 
 
 def lookup(est: dict, syms, times) -> pd.DataFrame:
-    rows = np.full((len(syms), 3), np.nan)
+    rows = np.full((len(syms), len(COLS)), np.nan)
     syms, times = np.asarray(syms), pd.DatetimeIndex(times)
     for sym in np.unique(syms):
         idx = np.flatnonzero(syms == sym)
@@ -61,11 +70,11 @@ def lookup(est: dict, syms, times) -> pd.DataFrame:
         pos = e.index.searchsorted(times[idx], side="right") - 1      # last candle closed at or before T
         ok = pos >= 0
         rows[idx[ok]] = e.to_numpy(float)[pos[ok]]
-    return pd.DataFrame(rows, columns=["ar", "cs", "qv"])
+    return pd.DataFrame(rows, columns=COLS)
 
 
 def design(df, cols):
-    x = [np.ones(len(df))] + [np.log(np.maximum(df[c].to_numpy(float), 0.1)) for c in cols]
+    x = [np.ones(len(df))] + [np.log(np.maximum(df[c].to_numpy(float), FLOOR.get(c, 0.1))) for c in cols]
     return np.column_stack(x)
 
 
@@ -103,13 +112,16 @@ def predict(rows, cols, m):
     return pred_hs(rows, cols, coef) + pred_imp(rows.stake, rows.qv, lk, gam)
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    amend = "--amend1" in argv
+    models = MODELS_AMEND1 if amend else MODELS
     est = est_table()
     r = pd.read_feather(C.RESULTS / "cost_live_rows.feather")
     r = pd.concat([r.reset_index(drop=True), lookup(est, r.sym, r.time)], axis=1).dropna(subset=["ar", "cs", "qv"])
     res = {"n_rows": len(r), "models": {}}
     syms = sorted(r.sym.unique())
-    for name, cols in MODELS.items():
+    for name, cols in models.items():
         errs = {}
         for s in syms:
             m = fit_all(r[r.sym != s], cols)
@@ -127,7 +139,7 @@ def main() -> int:
     bm = res["models"][best]
     res["selected"] = best
     res["verdict"] = "VALIDATED" if bm["lopo_pooled_mae900"] <= TOL and bm["pairs_within_tol"] >= 8 else "NOT_VALIDATED"
-    cols = MODELS[best]
+    cols = models[best]
     # time holdout vs M0 (flat per pair)
     days = sorted(r.time.dt.normalize().unique())
     cut = days[len(days) - int(np.ceil(0.25 * len(days)))]
@@ -176,7 +188,7 @@ def main() -> int:
     res["sizer_a_net"] = {e: {"delta_net_pp": round(float(extra[k].sum()), 2),
                               "excess_net_pp": round(float(extra[k].sum() - g[k].mean() * net1[k].sum()), 2)}
                           for e in Z.ERAS for k in [(t.era == e).to_numpy()]}
-    C.write_json(C.RESULTS / "cost_ohlc.json", res)
+    C.write_json(C.RESULTS / ("cost_ohlc_amend1.json" if amend else "cost_ohlc.json"), res)
     print(json.dumps(res, indent=1, default=str))
     return 0
 

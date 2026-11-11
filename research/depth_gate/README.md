@@ -88,3 +88,16 @@
 - **Time holdout:** 2.31 bps vs 1.57 for the flat per-pair model M0.
 - **The restatement is not usable:** 10.75 %/yr net, median round trip 3.1 bps in 2022 rising to 4.8 in 2026. It
   under-prices the expensive pairs. Part 3 (M0, 8.3 %/yr) stays the cost reference.
+
+### Part 3b amendment 1 (cf67c5b8): zero-return / flat-candle share: also NOT_VALIDATED
+
+- **Result:** V+Z pooled error 2.81 bps with 7 of 10 pairs in tolerance (AAVE 12.0, DOT 15.7, NEAR 14.7); V+F 2.85
+  with 7 of 10.
+- **Why:** at the illiquid end, the candles carry no spread information.
+  - DOT and AAVE do 3-7 k USDT a day, 80-95% of their candles are flat, and both AR and CS read 0.
+  - AVAX and BCH are almost as quiet but quote 3.6 / 8.7 bps against 16-18.
+  - NEAR has normal volume and candles but a 16 bps spread.
+- **What it means for the next fixes:**
+  - Trade counts (fix 2) could plausibly explain NEAR (few large prints?), but probably not DOT / AAVE, where there
+    is almost nothing to count.
+  - The anchored hybrid (fix 3) handles all three by construction; its untested part is the time scaling.
