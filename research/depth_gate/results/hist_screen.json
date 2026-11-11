@@ -1,0 +1,138 @@
+{
+ "D1_depth_rel": {
+  "early": {
+   "n": 503,
+   "coverage": 0.992,
+   "losers": 80,
+   "auc": 0.5696,
+   "p05": 0.4402,
+   "h1_sep": false,
+   "fires": 83,
+   "fire_share": 0.165,
+   "skipped_losers": 8,
+   "skipped_winners": 75,
+   "deep_skip_rate": 0.027,
+   "delta_pp": -13.305,
+   "p95_shift": -3.6
+  },
+  "late": {
+   "n": 478,
+   "coverage": 1.0,
+   "losers": 105,
+   "auc": 0.534,
+   "p05": 0.4495,
+   "h1_sep": false,
+   "fires": 38,
+   "fire_share": 0.079,
+   "skipped_losers": 4,
+   "skipped_winners": 34,
+   "deep_skip_rate": 0.031,
+   "delta_pp": -11.175,
+   "p95_shift": 2.463
+  },
+  "b25_delta_usdt": -828.29,
+  "hist_pass": false
+ },
+ "D2_imbalance": {
+  "early": {
+   "n": 503,
+   "coverage": 0.996,
+   "losers": 80,
+   "auc": 0.5322,
+   "p05": 0.4468,
+   "h1_sep": false,
+   "fires": 8,
+   "fire_share": 0.016,
+   "skipped_losers": 1,
+   "skipped_winners": 7,
+   "deep_skip_rate": 0.0,
+   "delta_pp": -1.223,
+   "p95_shift": 0.62
+  },
+  "late": {
+   "n": 478,
+   "coverage": 1.0,
+   "losers": 105,
+   "auc": 0.5416,
+   "p05": 0.4462,
+   "h1_sep": false,
+   "fires": 34,
+   "fire_share": 0.071,
+   "skipped_losers": 6,
+   "skipped_winners": 28,
+   "deep_skip_rate": 0.094,
+   "delta_pp": -2.419,
+   "p95_shift": 1.913
+  },
+  "b25_delta_usdt": -178.14,
+  "hist_pass": false
+ },
+ "D3_mkt_depth_rel": {
+  "early": {
+   "n": 503,
+   "coverage": 0.994,
+   "losers": 80,
+   "auc": 0.5738,
+   "p05": 0.4437,
+   "h1_sep": false,
+   "fires": 166,
+   "fire_share": 0.33,
+   "skipped_losers": 21,
+   "skipped_winners": 145,
+   "deep_skip_rate": 0.216,
+   "delta_pp": -20.837,
+   "p95_shift": -9.854
+  },
+  "late": {
+   "n": 478,
+   "coverage": 1.0,
+   "losers": 105,
+   "auc": 0.6089,
+   "p05": 0.4498,
+   "h1_sep": false,
+   "fires": 64,
+   "fire_share": 0.134,
+   "skipped_losers": 7,
+   "skipped_winners": 57,
+   "deep_skip_rate": 0.047,
+   "delta_pp": -12.869,
+   "p95_shift": 2.561
+  },
+  "b25_delta_usdt": -751.49,
+  "hist_pass": false
+ },
+ "D4_btc_depth_rel": {
+  "early": {
+   "n": 503,
+   "coverage": 0.994,
+   "losers": 80,
+   "auc": 0.585,
+   "p05": 0.4466,
+   "h1_sep": false,
+   "fires": 129,
+   "fire_share": 0.256,
+   "skipped_losers": 14,
+   "skipped_winners": 115,
+   "deep_skip_rate": 0.054,
+   "delta_pp": -17.221,
+   "p95_shift": -6.611
+  },
+  "late": {
+   "n": 478,
+   "coverage": 1.0,
+   "losers": 105,
+   "auc": 0.5027,
+   "p05": 0.4492,
+   "h1_sep": false,
+   "fires": 76,
+   "fire_share": 0.159,
+   "skipped_losers": 17,
+   "skipped_winners": 59,
+   "deep_skip_rate": 0.25,
+   "delta_pp": -0.148,
+   "p95_shift": 2.955
+  },
+  "b25_delta_usdt": 86.12,
+  "hist_pass": false
+ }
+}
