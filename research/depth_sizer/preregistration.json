@@ -1,0 +1,53 @@
+{
+ "title": "054 depth sizer backtest: 053's reversed D3 market-depth sizer as a freqtrade walk-forward arm on the w_free width book, alone and jointly with the 046 burst sizer",
+ "date": "2026-11-11",
+ "label": "PROVISIONAL -- 2023-26 only (no depth before 2023); the D3 direction was chosen after reading 2023-26 offline (053 amendment 1, 4bdcf049 / 7dcc96f4), so BOTH halves are NOT blind. The blind test is the 053 forward reading. Committed before any arm is run.",
+ "suspension": "the user approved this run on 2026-11-11 as a 046 follow-up (NNNC suspension excepts 046 follow-ups)",
+ "feature": {
+  "file": "research/depth_gate/results/hist_depth.feather (column D3_mkt; sha256 a1a806f73ed1dd18340a7b10c5adb5623cee691bf16980b6ac816e0006cc2de3; uncommitted, rebuilt by research.depth_gate.features)",
+  "flag": "thin = D3_mkt(T) < log(0.7), T = signal row date + 15 min (the bar close at which the entry is decided; = the trade's open_date); missing -> deep",
+  "mixin": "NNNC/_depth_sizer.py DepthSizerMixin (tags ':thin' / ':deep'; stake via custom_stake_amount; backtest-only file source)"
+ },
+ "weights": {
+  "depth_alone": "DEPTH_WEIGHTS (2, 1) normalised by the thin share s_d: 2/(1+s_d), 1/(1+s_d)",
+  "joint": "wd * wb / E[wd * wb] with burst BURST_WEIGHTS (2, 1); E from (s_d, s_b, s_bd)",
+  "shares": "research/depth_sizer/shares.json: from w_free_b150w trades of folds < f (expanding, no P&L); f00 s_d = 0.25, s_bd = s_b(046 f00) * 0.25"
+ },
+ "configs": {
+  "b150w": "config_wf_b150w.json (base 150, wallet 2500), the 046 PASS instrument. Offline headroom: d3_free at most 2261 open (tradable 2475)",
+  "b150w35": "config_wf_b150w35.json = b150w with dry_run_wallet 3500, for the joint arm (offline max 3119 open) and its two comparators re-run on it"
+ },
+ "arms": {
+  "d3_neutral_b150w": "NNNC_D3_FREE_NEUTRAL (weights (1, 1)) on f00, f08 -- instrument (i)",
+  "d3_free_b150w": "NNNC_D3_FREE on f00-f14 -- the depth sizer; control w_free_b150w (recorded by 046, not re-run)",
+  "d3_placebo_b150w": "NNNC_D3_FREE_PLACEBO: the same stake rule on a seeded hash of the BAR (market-wide, like D3) below s_d",
+  "w_free_b150w35": "control re-run on the 3500 wallet",
+  "bs_free_b150w35": "046 NNNC_BS_FREE re-run on the 3500 wallet",
+  "d3bs_free_b150w35": "NNNC_D3BS_FREE: joint depth x burst"
+ },
+ "instrument": {
+  "i_neutral": "d3_neutral_b150w == w_free_b150w on f00 and f08: trades_hash and profit_abs sum equal",
+  "ii_liveness": "on d3_free_b150w trades matched to w_free_b150w by (pair, open_date): mean realised multiplier of ':thin' > ':deep' on >= 95% of folds with >= 5 thin trades (and >= 1 deep); pooled thin/deep dose >= 1.5; no untagged trades",
+  "iii_flag": "the ':thin' tag == the offline flag (research.depth_sizer.shares.flags) on >= 99% of d3_free_b150w trades",
+  "iv_entries": "(pair, open_date) set of d3_free / d3_placebo == w_free_b150w's on >= 98% of control trades; d3bs_free_b150w35 and bs_free_b150w35 vs w_free_b150w35 likewise",
+  "v_capital": "mean stake per trade vs its control within +-10% in each half: d3_free, d3_placebo (vs w_free_b150w); d3bs_free (vs w_free_b150w35)",
+  "vi_wallet": "w_free_b150w35 (pair, open_date, stake) set == w_free_b150w's on >= 99% (the wallet change must not move the control)",
+  "fail": "INSTRUMENT_FAILED: no P&L is read"
+ },
+ "folds": ["f00", "f01", "f02", "f03", "f04", "f05", "f06", "f07", "f08", "f09", "f10", "f11", "f12", "f13", "f14"],
+ "early": ["f00", "f01", "f02", "f03", "f04", "f05", "f06", "f07"],
+ "late": ["f08", "f09", "f10", "f11", "f12", "f13", "f14"],
+ "rule": {
+  "judge": "research.nnnc_switches.judge.judge_one with the 046 b150w paired_map / risk_map and min_control_trades 200",
+  "paired_map": {"IMPROVED": "pass", "UNCHANGED": "pass", "WORSENED": "fail", "INCONCLUSIVE_UNDERPOWERED": "pass", "INCONCLUSIVE_ARM_LOSES": "pass", "INCONCLUSIVE_ABSORBED": "inconclusive", "UNRESOLVABLE": "inconclusive"},
+  "risk_map": {"IMPROVED": "pass", "UNCHANGED": "pass", "WORSENED": "fail", "UNRESOLVABLE": "inconclusive"},
+  "min_control_trades": 200,
+  "primary_PASS": "judge_one(d3_free_b150w, w_free_b150w) PASS AND paired IMPROVED AND both half gains >= 1 pp AND paired delta(d3_free) > paired delta(d3_placebo)",
+  "primary_else": "INCONCLUSIVE if judge_one PASS + IMPROVED but a half gain < 1 pp, or judge_one INCONCLUSIVE; else FAIL",
+  "joint_ADDS": "judge_one(d3bs_free_b150w35, bs_free_b150w35) PASS AND paired IMPROVED (depth adds to burst); reported as ADDS / NO_ADD / INCONCLUSIVE, secondary to the primary",
+  "joint_context": "judge_one(bs_free_b150w35, w_free_b150w35) reported (046 replicated on the new wallet)"
+ },
+ "reported": "per arm and half: pp, trades, mean stake, thin/deep realised multiplier, thin share, capped thin entries; net of the 053 part-3 flat per-pair cost (research/depth_gate/cost.py M0) for every arm; lookahead-analysis on NNNC_D3_FREE_f08",
+ "adoption": "none: a PASS makes the depth sizer a candidate whose live use needs a live depth source (binance.us book, not yet wired -- user is hesitant) and the 053 forward reading; promotion is the user's call",
+ "nothing_adopted": true
+}
