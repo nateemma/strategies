@@ -1,0 +1,14 @@
+{
+ "title": "053 part 3: historical execution cost for the w_free book from UM depth scaled to the binance.us book (declared before any cost is computed)",
+ "relation_to_036": "independent of research/live_pnl/preregistration_cost.json, which stays gated and unchanged. Days used here (2026-10-16..11-09) fall in 036's fit set, never its holdout (the last 25% of days at gate opening)",
+ "label": "PROVISIONAL; one 25-day overlap; perp depth used as a time-varying proxy",
+ "live_costs": "scheduled binance.us snapshots (depth_missing excluded), stakes 100/200/300/500/900 USDT, research.live_pnl.depth.walk_cost_bps against the recorded mid; buy walks asks, sell walks bids; extrapolated walks excluded. half_spread = (ask0 - bid0) / 2 / mid; impact = cost - half_spread",
+ "um_depth": "UM bookDepth notional within 1% on the same side (buy -> ask, sell -> bid) at the snapshot's 15m bar (last snapshot in T - 5 min..T)",
+ "split": "fit = first 75% of overlap days; holdout = the rest (rounded up)",
+ "model": "cost(pair, side, S, t) = H_pair + I_pair,side(S) * (N_t / Nmed_pair,side) ^ (-beta). H = fit median half-spread; I(S) = fit median impact, linear in S between grid stakes; Nmed = fit median UM notional; beta pooled least squares at S = 900 of log(impact / I(900)) on -log(N_t / Nmed), rows with impact > 0",
+ "choice_rule": "keep beta if the pooled holdout median absolute error at 900 USDT (both sides) is below that of beta = 0; else beta = 0 (time-invariant per-pair cost)",
+ "tolerance": "per pair holdout median absolute error at 900 USDT <= 5 bps; pairs above are FLAGGED in every output (results reported with and without them)",
+ "restatement": "w_free trades (trades_anatomy.feather): cost_in at open_date (buy), cost_out at close_date (sell) via research.live_pnl.restate.price_trades arithmetic; 2022 (no UM depth) and missing N_t use the multiplier 1. Report gross / cost / net pp per era (E0, early, late) and total %/yr (/3.68); also the amendment-1 D3 sizer's excess with the cost of its doubled stake",
+ "fees": "not included; the backtest already charges 0.10% per side",
+ "nothing_adopted": true
+}
