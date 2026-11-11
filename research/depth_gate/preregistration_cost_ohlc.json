@@ -1,0 +1,18 @@
+{
+ "title": "053 part 3b: pair-agnostic historical cost model from binance.us 15m OHLCV, calibrated on the live book walks (declared before any fit)",
+ "relation": "supersedes nothing: part 3 (flat per-pair, fb816474) is the baseline M0. Independent of 036's gated model; uses 036 fit-set days only",
+ "inputs_causal": "for a snapshot or fill at time T, only candles with date <= T - 15 min (closed before T). Window W = 96 candles (24 h) for every rolling quantity",
+ "estimators": {
+  "AR": "Abdi-Ranaldo 2017: per adjacent candle pair s2 = 4 (c[t-1] - eta[t-1]) (c[t-1] - eta[t]), eta = (ln H + ln L) / 2, c = ln C; mean over W, spread = sqrt(max(mean, 0))",
+  "CS": "Corwin-Schultz 2012: beta = sum of (ln H/L)^2 over two adjacent candles, gamma = (ln max H / min L over them)^2, alpha = (sqrt(2 beta) - sqrt(beta)) / (3 - 2 sqrt 2) - sqrt(gamma / (3 - 2 sqrt 2)), S = 2 (e^alpha - 1) / (1 + e^alpha), negative -> 0; mean over W",
+  "qv24": "sum over W of volume * close (USDT)"
+ },
+ "half_spread_models": "OLS pooled across pairs on fit rows (one per pair x snapshot): V: ln hs = a + c ln qv24; AR: ln hs = a + b ln(AR/2); CS: same with CS; AR+V; CS+V. Zero estimates are floored at 0.1 bp before logs",
+ "impact_model": "pooled: impact = walk cost - recorded half-spread, participation p = stake / qv24; 20 quantile bins of ln p, bin median impact; impact = k p^g fitted in logs on bins with median > 0; impact(p) floored at 0",
+ "cost": "per side = predicted half-spread + impact(stake / qv24); round trip = entry (buy) + exit (sell)",
+ "selection": "the half-spread model with the lowest leave-one-pair-out (LOPO) pooled median absolute error of the per-side cost at 900 USDT (each pair predicted by a model fit on the other 9, all 25 days)",
+ "validation": "VALIDATED if the selected model's LOPO pooled median absolute error at 900 USDT <= 5 bps AND >= 8 of 10 pairs have LOPO median error <= 5 bps; else NOT_VALIDATED. Also reported: time holdout (last 25% of days, model fit on the rest, all pairs) vs M0",
+ "restatement": "the selected model fit on all 25 days and all pairs, applied to every w_free trade incl. 2022 (E0); gross / cost / net pp per era, total %/yr (/3.68), per-year median round trip; D3 amendment-1 sizer net excess with its doubled stake. Labelled VALIDATED / NOT_VALIDATED",
+ "fees": "not included (backtest charges 0.10% per side)",
+ "nothing_adopted": true
+}
