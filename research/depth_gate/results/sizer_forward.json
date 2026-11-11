@@ -1,0 +1,13 @@
+{
+ "trades_source": "fwd_width_b150w (048, to 2026-11-10)",
+ "trades": 16,
+ "with_depth": 15,
+ "losers_with_depth": 2,
+ "needed": 30,
+ "fires": {
+  "a_fixed": 0,
+  "b_rank_matched": 5
+ },
+ "primary": "b_rank_matched",
+ "status": "WAITING"
+}

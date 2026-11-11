@@ -26,3 +26,23 @@
 - **Status:** 16 forward trades, 15 with depth, 2 losers → WAITING (the reading needs 30 losers).
 - **Refresh:** re-run `features.py --forward-only`, then `screen.py --forward`, after a fresh w_free forward
   backtest.
+
+## Amendment 1: reversed-sign D3 stake sizer (4bdcf049, `preregistration_amend1.json`, `sizer.py`)
+
+- **Rule:** 2× stake when market depth D3 is thin.
+  - Cut a: D3 < log 0.7, the original cut.
+  - Cut b: rank-matched and causal. It fires when D3 is below the expanding 1% quantile of earlier bars. It exists
+    because the binance.us top-20 book varies less, so cut a fired on 0 of the 15 forward trades. Only D3 values
+    were inspected for that, never profits.
+- **Historical result: HIST_SIZER_PASS on both cuts** (non-blind; offline; wallet ceiling not modelled).
+
+| cut | fires early / late | Δpp early / late (shift p95) | excess vs capital-matched | top month | B25 ΔUSDT |
+|---|---|---|---|---|---|
+| a fixed | 33% / 13.4% | +20.8 (18.6) / +12.9 (6.6) | +6.7 / +10.9 | 14% / 28% | +751 |
+| b rank-matched | 30% / 11.9% | +19.8 (17.4) / +11.5 (6.1) | +6.8 / +9.8 | 14% / 32% | +751 |
+
+- **It overlaps the 046 burst sizer in 2023-24** (phi 0.51; 108 of 166 fires are burst trades).
+  - On non-burst trades, the early excess is −0.9 pp, so in early the D3 sizer is mostly the burst sizer in disguise.
+  - In late, phi is 0.18 and the non-burst excess is +3.9 pp, so it adds something beyond burst only there.
+- **Forward (cut b):** 5 fires among 15 trades with depth; 2 losers → WAITING (30 needed). Fired trades' outcomes
+  are not read before the reading.
