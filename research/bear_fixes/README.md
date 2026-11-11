@@ -49,3 +49,21 @@ Run: `zsh -ic '... -m research.bear_fixes.run'`, then `... -m research.bear_fixe
   depth after the trigger doesn't separate the two.
 - The replay costs more than the arm did (arm A was −14 / −9 pp), because the arm recovered some of it through
   re-entries.
+
+## Follow-up: trigger-moment separation (pre-registered 50ee6dbb)
+
+`trigger_screen.py` covers the 1357 trades that reached +1% (losers: 73 / 52 / 50). It tests six variables known at
+the close of the trigger candle.
+- **S1:** only **trig_close_ret** survives (how far the trigger candle's close sits above entry; a lower close
+  means a loser). AUC is 0.336 / 0.325 / 0.360, beyond the shuffle p05 (about 0.43) in every era. The other five
+  fail: bars to trigger, BTC since entry, BTC 16-bar return, other trades underwater, and ATR.
+- **S2:** a lock applied only when trig_close_ret is below its pooled median **fails** the screen rule.
+
+| lock level | E0 Δpp | early Δpp | late Δpp |
+|---|---|---|---|
+| +0.25% | +10.7 | −11.1 | −11.8 |
+| −1% | +7.5 | −12.4 | −11.2 |
+
+- **Why it fails anyway:** losers are only about 11% of the trades that reach +1%. Even with an AUC of 0.66, the
+  weak-close half is still mostly winners that the lock clips.
+- **What did improve:** against the unconditional lock, the early cost halves (−23 → −11) while the E0 gain holds.
