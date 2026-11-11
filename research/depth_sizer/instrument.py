@@ -70,6 +70,17 @@ def check_wallet(a: pd.DataFrame, b: pd.DataFrame) -> dict:
     return {"matched_share": round(share, 6), "ok": share >= 0.99}
 
 
+def check_capital_one_sided(arm: pd.DataFrame, ctl: pd.DataFrame) -> dict:
+    """Amendment 1: mean stake vs control <= 1.10 in each half (under-deployment biases against the arm)."""
+    out, ok = {}, True
+    for h, ids in (("early", C.EARLY), ("late", C.LATE)):
+        r = float(arm.loc[arm.fold_id.isin(ids), "stake_amount"].mean() / ctl.loc[ctl.fold_id.isin(ids), "stake_amount"].mean())
+        out[h] = round(r, 4)
+        ok &= r <= 1.10
+    out["ok"] = bool(ok)
+    return out
+
+
 def run() -> dict:
     out = {"i_neutral": check_neutral()}
     if not out["i_neutral"]["ok"]:
@@ -85,7 +96,8 @@ def run() -> dict:
     ent = {"d3_free": BI.check_entries(d3, w), "d3_placebo": BI.check_entries(pl, w),
            "d3bs_free": BI.check_entries(j, w35), "bs_free35": BI.check_entries(bs35, w35)}
     out["iv_entries"] = {**ent, "ok": all(v["ok"] for v in ent.values())}
-    cap = {"d3_free": BI.check_capital(d3, w), "d3_placebo": BI.check_capital(pl, w), "d3bs_free": BI.check_capital(j, w35)}
+    cc = check_capital_one_sided                      # amendment 1 (preregistration_amend1.json)
+    cap = {"d3_free": cc(d3, w), "d3_placebo": cc(pl, w), "d3bs_free": cc(j, w35)}
     out["v_capital"] = {**cap, "ok": all(v["ok"] for v in cap.values())}
     out["vi_wallet"] = check_wallet(w35, w)
     out["ok"] = all(v["ok"] for v in out.values() if isinstance(v, dict))

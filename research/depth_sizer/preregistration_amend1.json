@@ -1,0 +1,8 @@
+{
+ "amends": "preregistration.json (890cf939). Only instrument check v changes; everything else (arms, runs, rule, other checks) is unchanged. The six arms already run are kept, not re-run",
+ "context": "INSTRUMENT_FAILED at check v (fabc5fd9): late-half mean stake vs control 0.886 (d3_free) and 0.814 (d3bs_free), because the expanding thin share lags a falling actual share. No P&L of any 054 arm was read before this file",
+ "user_decision": "2026-11-11: the user chose option 1 (one-sided capital bound) over a trailing-share re-run and a bar-level normaliser (the latter shown offline to over-deploy 12-32%)",
+ "v_capital": "mean stake per trade vs its control <= 1.10 in each half (one-sided): d3_free, d3_placebo vs w_free_b150w; d3bs_free vs w_free_b150w35. Rationale: check v exists to stop leverage passing as edge; under-deployed capital can only bias the pp comparison AGAINST the arm, so a pass under it is conservative",
+ "reported": "per half: the capital ratio, and the descriptive capital-normalised gain = arm pp / capital ratio - control pp (not part of the rule)",
+ "nothing_adopted": true
+}
