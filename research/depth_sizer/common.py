@@ -15,10 +15,22 @@ from research.burst_sizer import common as BC  # noqa: E402
 from research.leak_oracle import common as LC  # noqa: E402
 
 FOLDS_DIR, ARMS_DIR = BC.FOLDS_DIR, BC.ARMS_DIR
-PREREG = HERE / "preregistration.json"
+#: "" = the original registration; "t90" = amendment 2 (preregistration_t90.json: trailing 90-day shares)
+VARIANT = __import__("os").environ.get("D3_VARIANT", "")
+SFX = f"_{VARIANT}" if VARIANT else ""
+PREREG = HERE / ("preregistration_t90.json" if VARIANT == "t90" else "preregistration.json")
 SHARES = HERE / "shares.json"
-INSTRUMENT = HERE / "instrument.json"
-VERDICT = HERE / "verdict.json"
+SHARES_T90 = HERE / "results" / "shares_t90.feather"
+INSTRUMENT = HERE / f"instrument{SFX}.json"
+VERDICT = HERE / f"verdict{SFX}.json"
+
+
+def R(rid: str) -> str:
+    """Depth-arm run id under the active variant (controls are never suffixed)."""
+    if not VARIANT or not rid.startswith("d3"):
+        return rid
+    head, tail = rid.rsplit("_b150w", 1)
+    return f"{head}_{VARIANT}_b150w{tail}"
 FEATURE = STRAT / "research" / "depth_gate" / "results" / "hist_depth.feather"
 FOLDS, EARLY, LATE = BC.FOLDS, BC.EARLY, BC.LATE
 CUT = "log(0.7)"

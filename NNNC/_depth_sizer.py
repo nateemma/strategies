@@ -9,6 +9,10 @@ This mixin stakes "thin" entries up and the rest down, capital-neutral at the th
 DEPTH_WITH_BURST: the same, jointly with BurstSizerMixin's flag (placed after this mixin in the bases):
   stake = proposed * wd * wb / E[wd * wb], E from DEPTH_JOINT[key] = (s_d, s_b, s_bd) of earlier folds.
 
+DEPTH_SHARE_FILE (054 amendment 2): a date-indexed file of trailing shares (columns s_d, s_b, s_bd, value at
+each bar close T from entries opened before T); when set it replaces the per-fold tables, and the share used for
+an entry is the one at its entry time (custom_stake_amount's current_time; the placebo uses the bar's T).
+
 The feature is read from DEPTH_FEATURE (a date-indexed file of market-wide values; backtest only -- there is no
 live source yet). A signal row dated t is decided at its close, T = t + 15 min, and uses the value at T (built
 from snapshots at or before T). Missing -> ":deep". DEPTH_SOURCE "placebo" replaces the flag with a seeded hash
@@ -53,14 +57,43 @@ class DepthSizerMixin:
     DEPTH_SHARES: dict = {}
     #: MODEL_TRAIN_TIMERANGE -> (s_d, s_b, s_bd), used when DEPTH_WITH_BURST
     DEPTH_JOINT: dict = {}
+    #: optional date-indexed trailing shares (s_d, s_b, s_bd); overrides DEPTH_SHARES / DEPTH_JOINT
+    DEPTH_SHARE_FILE: str = ""
     DEPTH_WEIGHTS = (2.0, 1.0)
     DEPTH_WITH_BURST = False
     DEPTH_SOURCE = "file"           # "file" | "placebo"
     DEPTH_PLACEBO_SEED = 54
     BAR = pd.Timedelta(minutes=15)
     MODEL_KEY_IGNORED = ("DEPTH_FEATURE", "DEPTH_COLUMN", "DEPTH_CUT", "DEPTH_SHARES", "DEPTH_JOINT",
-                         "DEPTH_WEIGHTS", "DEPTH_WITH_BURST", "DEPTH_SOURCE", "DEPTH_PLACEBO_SEED", "BAR")
-    MODEL_KEY_METHODS_IGNORED = ("stake_weight", "depth_flag", "depth_share", "_depth_key")
+                         "DEPTH_WEIGHTS", "DEPTH_WITH_BURST", "DEPTH_SOURCE", "DEPTH_PLACEBO_SEED", "BAR",
+                         "DEPTH_SHARE_FILE")
+    MODEL_KEY_METHODS_IGNORED = ("stake_weight", "depth_flag", "depth_share", "_depth_key", "_shares_at",
+                                 "custom_stake_amount")
+
+    def _shares_at(self, T) -> np.ndarray:
+        """(n, 3) trailing (s_d, s_b, s_bd) at times T: the last row at or before each T."""
+        key = (str(self.DEPTH_SHARE_FILE), "_shares")
+        if key not in _CACHE:
+            f = pd.read_feather(self.DEPTH_SHARE_FILE)
+            idx = pd.DatetimeIndex(pd.to_datetime(f["date"], utc=True)).as_unit("ns")
+            _CACHE[key] = (idx, f[["s_d", "s_b", "s_bd"]].to_numpy(float))
+        idx, v = _CACHE[key]
+        T = pd.DatetimeIndex(pd.to_datetime(T, utc=True)).as_unit("ns")
+        pos = idx.searchsorted(T, side="right") - 1
+        if (pos < 0).any():
+            raise KeyError(f"{type(self).__name__}: no trailing share before {T[pos < 0][0]}")
+        return v[pos]
+
+    def _current(self):
+        """(s_d, s_b, s_bd) for the entry being sized."""
+        if self.DEPTH_SHARE_FILE:
+            t = getattr(self, "_depth_time", None)
+            if t is None:
+                raise ValueError(f"{type(self).__name__}: DEPTH_SHARE_FILE needs the entry time (custom_stake_amount)")
+            return tuple(self._shares_at([t])[0])
+        if self.DEPTH_WITH_BURST:
+            return tuple(float(x) for x in self._depth_key(self.DEPTH_JOINT))
+        return (float(self._depth_key(self.DEPTH_SHARES)), np.nan, np.nan)
 
     def _depth_key(self, table: dict):
         key = getattr(self, "MODEL_TRAIN_TIMERANGE", None)
@@ -69,13 +102,14 @@ class DepthSizerMixin:
         return table[key]
 
     def depth_share(self) -> float:
-        return float(self._depth_key(self.DEPTH_JOINT)[0] if self.DEPTH_WITH_BURST else self._depth_key(self.DEPTH_SHARES))
+        return float(self._current()[0])
 
     def depth_flag(self, dataframe) -> np.ndarray:
         T = pd.DatetimeIndex(pd.to_datetime(dataframe["date"], utc=True)).as_unit("ns") + self.BAR
         if self.DEPTH_SOURCE == "placebo":
             ts = ((T - pd.Timestamp(0, tz="UTC")) // pd.Timedelta(seconds=1)).to_numpy(np.int64)
-            return placebo_u("", ts, self.DEPTH_PLACEBO_SEED) < self.depth_share()
+            s = self._shares_at(T)[:, 0] if self.DEPTH_SHARE_FILE else self.depth_share()
+            return placebo_u("", ts, self.DEPTH_PLACEBO_SEED) < s
         if self.DEPTH_SOURCE != "file":
             raise ValueError(f"DEPTH_SOURCE {self.DEPTH_SOURCE!r}")
         if not self.DEPTH_FEATURE or not Path(self.DEPTH_FEATURE).is_file():
@@ -103,7 +137,7 @@ class DepthSizerMixin:
         if self.DEPTH_WITH_BURST:
             if not isinstance(self, BurstSizerMixin):
                 raise TypeError(f"{type(self).__name__}: DEPTH_WITH_BURST needs BurstSizerMixin in the bases")
-            sd, sb, sbd = (float(v) for v in self._depth_key(self.DEPTH_JOINT))
+            sd, sb, sbd = (float(v) for v in self._current())
             bh, bl = (float(w) for w in self.BURST_WEIGHTS)
             e = (sbd * wt * bh + (sd - sbd) * wt * bl + (sb - sbd) * wl * bh + (1 - sd - sb + sbd) * wl * bl)
             wb = bh if inner.endswith(":burst") else bl
@@ -115,6 +149,7 @@ class DepthSizerMixin:
 
     def custom_stake_amount(self, pair, current_time, current_rate, proposed_stake, min_stake,
                             max_stake, leverage, entry_tag, side, **kwargs):
+        self._depth_time = current_time
         if isinstance(self, (BurstSizerMixin, WidthSizerMixin)):   # they apply our composed stake_weight once
             return super().custom_stake_amount(pair, current_time, current_rate, proposed_stake, min_stake,
                                                max_stake, leverage, entry_tag, side, **kwargs)

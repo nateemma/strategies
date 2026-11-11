@@ -104,3 +104,41 @@ def test_missing_key_and_file_raise(feature, tmp_path):
     Bad = make(str(tmp_path / "nope.feather"), (D.DepthSizerMixin, _Book), DEPTH_SHARES={KEY: 0.3})
     with pytest.raises(FileNotFoundError):
         Bad([True] * 7).get_entry_conditions(_df(dates[:7]))
+
+
+@pytest.fixture
+def share_file(tmp_path):
+    p = tmp_path / "s.feather"
+    pd.DataFrame({"date": pd.to_datetime(["2023-01-01 00:00", "2023-01-01 01:00"], utc=True),
+                  "s_d": [0.2, 0.5], "s_b": [0.3, 0.3], "s_bd": [0.1, 0.2]}).to_feather(p)
+    return str(p)
+
+
+def test_share_file_uses_entry_time(feature, share_file):
+    path, _ = feature
+    Arm = make(path, (D.DepthSizerMixin, _Book), DEPTH_SHARE_FILE=share_file)
+    st = Arm([True])
+    t0, t1 = pd.Timestamp("2023-01-01 00:30", tz="UTC"), pd.Timestamp("2023-01-01 01:00", tz="UTC")
+    a = st.custom_stake_amount("X", t0, 1, 100.0, 1, 1e9, 1, "g:thin", "long")
+    b = st.custom_stake_amount("X", t1, 1, 100.0, 1, 1e9, 1, "g:thin", "long")
+    assert a == pytest.approx(100 * 2 / 1.2) and b == pytest.approx(100 * 2 / 1.5)
+    with pytest.raises(KeyError):
+        st.custom_stake_amount("X", pd.Timestamp("2022-12-31", tz="UTC"), 1, 100.0, 1, 1e9, 1, "g:thin", "long")
+
+
+def test_share_file_joint_and_placebo(feature, share_file):
+    path, _ = feature
+    Arm = make(path, (D.DepthSizerMixin, B.BurstSizerMixin, _Book), DEPTH_SHARE_FILE=share_file,
+               DEPTH_WITH_BURST=True, BURST_SHARES={KEY: 0.25})
+    st = Arm([True])
+    t = pd.Timestamp("2023-01-01 01:15", tz="UTC")
+    sd, sb, sbd = 0.5, 0.3, 0.2
+    vals = {}
+    for tag in ("g:burst:thin", "g:calm:thin", "g:burst:deep", "g:calm:deep"):
+        vals[tag] = st.custom_stake_amount("X", t, 1, 1.0, 0, 1e9, 1, tag, "long")
+    e = sbd * vals["g:burst:thin"] + (sd - sbd) * vals["g:calm:thin"] + (sb - sbd) * vals["g:burst:deep"] \
+        + (1 - sd - sb + sbd) * vals["g:calm:deep"]
+    assert e == pytest.approx(1.0)
+    P = make(path, (D.DepthSizerMixin, _Book), DEPTH_SHARE_FILE=share_file, DEPTH_SOURCE="placebo")
+    dates = pd.date_range("2023-01-01 01:00", periods=20000, freq="15min", tz="UTC")
+    assert abs(P([True]).depth_flag(pd.DataFrame({"date": dates})).mean() - 0.5) < 0.02

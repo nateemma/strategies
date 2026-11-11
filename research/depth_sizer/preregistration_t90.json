@@ -1,0 +1,25 @@
+{
+ "amends": "preregistration.json (890cf939) and amendment 1 (eb1e255b). Same arms, rule, judge and checks; only the share normaliser changes, and check v is restored to its ORIGINAL two-sided form (+-10% per half)",
+ "context": "054 PASSED (bfc9832e) under amendment 1's one-sided capital bound with late-half capital 0.886. The user chose (2026-11-11) to re-run with a trailing share so the gain is measured at equal capital. Offline (stakes only, no P&L) the trailing 90-day share gives capital 1.02 / 1.00 per half; 90 days was chosen as a quarter, not the best of 30/60/90/180 (180 fit 0.99 / 1.00)",
+ "not_blind": "the 054 P&L under amendment 1 has been READ; this re-run is a robustness check on the same data, not an independent test",
+ "shares": "research/depth_sizer/results/shares_t90.feather (sha256 in shares_t90.json), from research.depth_sizer.shares_t90: at every 15m bar close T, s_d / s_b / s_bd over w_free_b150w entries opened in [T - 90 d, T) (flags only); fewer than 10 -> (0.25, 0.25, 0.0625). The mixin (DEPTH_SHARE_FILE) uses the share at the entry time; the placebo uses it at each bar",
+ "arms": {
+  "d3_neutral_t90_b150w": "NNNC_D3_FREE_NEUTRAL_T90 on f00, f08 (check i)",
+  "d3_free_t90_b150w": "NNNC_D3_FREE_T90 f00-f14 vs w_free_b150w (recorded)",
+  "d3_placebo_t90_b150w": "NNNC_D3_FREE_PLACEBO_T90 f00-f14",
+  "d3bs_free_t90_b150w35": "NNNC_D3BS_FREE_T90 f00-f14 vs bs_free_b150w35 (recorded by 054)"
+ },
+ "instrument": "checks i-vi as preregistration.json with the t90 arm ids; check v two-sided +-10% (d3_free_t90, d3_placebo_t90 vs w_free_b150w; d3bs_free_t90 vs w_free_b150w35)",
+ "rule": {
+  "judge": "research.nnnc_switches.judge.judge_one, maps and min_control_trades as preregistration.json",
+  "paired_map": {"IMPROVED": "pass", "UNCHANGED": "pass", "WORSENED": "fail", "INCONCLUSIVE_UNDERPOWERED": "pass", "INCONCLUSIVE_ARM_LOSES": "pass", "INCONCLUSIVE_ABSORBED": "inconclusive", "UNRESOLVABLE": "inconclusive"},
+  "risk_map": {"IMPROVED": "pass", "UNCHANGED": "pass", "WORSENED": "fail", "UNRESOLVABLE": "inconclusive"},
+  "min_control_trades": 200,
+  "primary_PASS": "as preregistration.json with the t90 arms",
+  "joint_ADDS": "as preregistration.json with d3bs_free_t90_b150w35 vs bs_free_b150w35"
+ },
+ "folds": ["f00", "f01", "f02", "f03", "f04", "f05", "f06", "f07", "f08", "f09", "f10", "f11", "f12", "f13", "f14"],
+ "early": ["f00", "f01", "f02", "f03", "f04", "f05", "f06", "f07"],
+ "late": ["f08", "f09", "f10", "f11", "f12", "f13", "f14"],
+ "nothing_adopted": true
+}

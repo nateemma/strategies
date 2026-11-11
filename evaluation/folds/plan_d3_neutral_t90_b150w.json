@@ -1,0 +1,53 @@
+{
+ "run_id": "d3_neutral_t90_b150w",
+ "family": "NNNC",
+ "base_strategy": "NNNC_D3_FREE_NEUTRAL_T90",
+ "anchored": true,
+ "min_train_days": 730,
+ "test_days": 90,
+ "data_start": "2021-01-01",
+ "data_end": "2026-09-07",
+ "config": "user_data/strategies/config/config_wf_b150w.json",
+ "params_snapshot": "user_data/strategies/evaluation/folds/params_20261013-g24_NNNC_A_Raw_Open.json",
+ "params_sha": "10d203e2ad2ee9da",
+ "validated": true,
+ "validation_errors": [],
+ "namespacing_note": "renamed off the default NNNC_WF_* so this plan cannot inherit another strategy's models: run_folds namespaces by seed only and get_model_path keys off the class name.",
+ "thresholds": {
+  "f00": 0.7336807381367683,
+  "f08": 0.7819486217021943
+ },
+ "width_note": "model-free width book (w_free); preregistration_width_free.json",
+ "derived_from": "plan_w_free_b150w.json",
+ "note": "054 depth sizer arm d3_neutral_t90_b150w (research/depth_sizer/preregistration_t90.json)",
+ "folds": [
+  {
+   "fold_id": "f00",
+   "train_start": "2021-01-01",
+   "train_end": "2022-12-31",
+   "test_start": "2023-01-01",
+   "test_end": "2023-04-01",
+   "train_timerange": "20210101-20230101",
+   "test_timerange": "20230101-20230401",
+   "test_days": 90,
+   "strategy_class": "NNNC_D3_FREE_NEUTRAL_T90_f00",
+   "model_dir": "user_data/strategies/saved_data/NNNC_ARO_f00",
+   "arm_tag": "d3_neutral_t90_b150w_f00",
+   "status": "planned"
+  },
+  {
+   "fold_id": "f08",
+   "train_start": "2021-01-01",
+   "train_end": "2024-12-20",
+   "test_start": "2024-12-21",
+   "test_end": "2025-03-21",
+   "train_timerange": "20210101-20241221",
+   "test_timerange": "20241221-20250321",
+   "test_days": 90,
+   "strategy_class": "NNNC_D3_FREE_NEUTRAL_T90_f08",
+   "model_dir": "user_data/strategies/saved_data/NNNC_ARO_f08",
+   "arm_tag": "d3_neutral_t90_b150w_f08",
+   "status": "planned"
+  }
+ ]
+}

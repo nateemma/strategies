@@ -1,0 +1,10 @@
+{
+ "sha256": "f919b228e977b2758ed360888ae7811884470a36bd47a6e90a953fe1f46dec1a",
+ "feature_sha256": "a1a806f73ed1dd18340a7b10c5adb5623cee691bf16980b6ac816e0006cc2de3",
+ "fallback_share_of_bars": 0.0589,
+ "s_d_quantiles": [
+  0.043,
+  0.25,
+  0.521
+ ]
+}

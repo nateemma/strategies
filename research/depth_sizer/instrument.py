@@ -13,15 +13,17 @@ import pandas as pd
 from research.burst_sizer import instrument as BI
 from research.depth_sizer import common as C
 
-RUNS = ("d3_neutral_b150w", "d3_free_b150w", "d3_placebo_b150w", "w_free_b150w35", "bs_free_b150w35",
-        "d3bs_free_b150w35")
+RUNS = tuple(C.R(r) for r in ("d3_neutral_b150w", "d3_free_b150w", "d3_placebo_b150w", "w_free_b150w35",
+                               "bs_free_b150w35", "d3bs_free_b150w35"))
+#: the runs made under the active registration (a variant re-uses the original's controls)
+OWN = tuple(r for r in RUNS if r.startswith("d3")) if C.VARIANT else RUNS
 
 
 def check_neutral() -> dict:
     out, ok = {}, True
-    ta, tb = BI.trades("d3_neutral_b150w"), BI.trades("w_free_b150w")
+    ta, tb = BI.trades(C.R("d3_neutral_b150w")), BI.trades("w_free_b150w")
     for f in ("f00", "f08"):
-        a = C.ARMS_DIR / f"d3_neutral_b150w_{f}_{f.upper()}.json"
+        a = C.ARMS_DIR / f"{C.R('d3_neutral_b150w')}_{f}_{f.upper()}.json"
         b = C.ARMS_DIR / f"w_free_b150w_{f}_{f.upper()}.json"
         if not a.is_file() or not b.is_file():
             return {"ok": False, "missing": [str(a), str(b)]}
@@ -86,8 +88,8 @@ def run() -> dict:
     if not out["i_neutral"]["ok"]:
         return {**out, "ok": False}
     w, w35 = BI.trades("w_free_b150w"), BI.trades("w_free_b150w35")
-    d3, pl = BI.trades("d3_free_b150w"), BI.trades("d3_placebo_b150w")
-    bs35, j = BI.trades("bs_free_b150w35"), BI.trades("d3bs_free_b150w35")
+    d3, pl = BI.trades(C.R("d3_free_b150w")), BI.trades(C.R("d3_placebo_b150w"))
+    bs35, j = BI.trades("bs_free_b150w35"), BI.trades(C.R("d3bs_free_b150w35"))
     miss = sum((x.attrs["missing"] for x in (w, w35, d3, pl, bs35, j)), [])
     if miss:
         return {**out, "ok": False, "missing_folds": miss}
@@ -96,7 +98,8 @@ def run() -> dict:
     ent = {"d3_free": BI.check_entries(d3, w), "d3_placebo": BI.check_entries(pl, w),
            "d3bs_free": BI.check_entries(j, w35), "bs_free35": BI.check_entries(bs35, w35)}
     out["iv_entries"] = {**ent, "ok": all(v["ok"] for v in ent.values())}
-    cc = check_capital_one_sided                      # amendment 1 (preregistration_amend1.json)
+    # amendment 1 (preregistration_amend1.json): one-sided; t90 (preregistration_t90.json) restores two-sided
+    cc = BI.check_capital if C.VARIANT == "t90" else check_capital_one_sided
     cap = {"d3_free": cc(d3, w), "d3_placebo": cc(pl, w), "d3bs_free": cc(j, w35)}
     out["v_capital"] = {**cap, "ok": all(v["ok"] for v in cap.values())}
     out["vi_wallet"] = check_wallet(w35, w)
@@ -105,7 +108,7 @@ def run() -> dict:
 
 
 def main() -> int:
-    bad = C.refusals(RUNS)
+    bad = C.refusals(OWN)
     if bad:
         print("REFUSED:\n  " + "\n  ".join(bad))
         return 2

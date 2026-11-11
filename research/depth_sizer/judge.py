@@ -8,7 +8,7 @@ import json
 import sys
 
 from research.depth_sizer import common as C
-from research.depth_sizer.instrument import RUNS
+from research.depth_sizer.instrument import OWN
 
 
 def decide(instrument_ok: bool, main: dict, placebo: dict) -> dict:
@@ -39,7 +39,7 @@ def joint(j: dict) -> str:
 def main() -> int:
     from research.nnnc_switches.judge import judge_one
 
-    bad = C.refusals(RUNS)
+    bad = C.refusals(OWN)
     if bad:
         print("REFUSED:\n  " + "\n  ".join(bad))
         return 2
@@ -51,8 +51,8 @@ def main() -> int:
     if not ins.get("ok"):
         out.update(decide(False, {}, {}))
     else:
-        m, p = judge_one(pr, "d3_free_b150w", "w_free_b150w"), judge_one(pr, "d3_placebo_b150w", "w_free_b150w")
-        j = judge_one(pr, "d3bs_free_b150w35", "bs_free_b150w35")
+        m, p = judge_one(pr, C.R("d3_free_b150w"), "w_free_b150w"), judge_one(pr, C.R("d3_placebo_b150w"), "w_free_b150w")
+        j = judge_one(pr, C.R("d3bs_free_b150w35"), "bs_free_b150w35")
         out.update(decide(True, m, p))
         out.update(d3_free=m, d3_placebo=p, joint_vs_burst=j, joint=joint(j),
                    burst_vs_width_35=judge_one(pr, "bs_free_b150w35", "w_free_b150w35"))

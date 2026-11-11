@@ -14,14 +14,14 @@ import sys
 
 from research.burst_sizer.run import busy
 from research.depth_sizer import common as C
-from research.depth_sizer.instrument import RUNS
+from research.depth_sizer.instrument import OWN
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", action="append", choices=RUNS)
+    ap.add_argument("--arm", action="append", choices=OWN)
     a = ap.parse_args(argv)
-    bad = C.refusals(RUNS)
+    bad = C.refusals(OWN)
     if not os.environ.get("FREQTRADE__API_SERVER__JWT_SECRET_KEY"):
         bad.append("FREQTRADE__API_SERVER__JWT_SECRET_KEY is unset: run under `zsh -ic` (~/.freqtrade_env)")
     if busy():
@@ -30,7 +30,7 @@ def main(argv=None) -> int:
         print("REFUSED:\n  " + "\n  ".join(bad))
         return 2
     env = {**os.environ, "PYTHONPATH": "user_data/strategies"}
-    for rid in a.arm or RUNS:
+    for rid in a.arm or OWN:
         plan = C.FOLDS_DIR / f"plan_{rid}.json"
         print(f"== {rid}", flush=True)
         rc = subprocess.run([str(C.ROOT / ".venv" / "bin" / "python"), "user_data/strategies/evaluation/run_folds.py",
