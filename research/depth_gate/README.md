@@ -108,3 +108,21 @@
 - **Result:** N (24 h trade count) gives pooled error 2.61 bps with 7 of 10 pairs in tolerance (AAVE 9.5,
   DOT 13.6, NEAR 14.4); V+N and V+S 2.71. Trade count is the best single spread predictor so far
   (ln hs = 4.37 − 0.50 ln N), but DOT's and NEAR's spreads stay unexplained by anything public.
+
+## Part 3c: anchored hybrid (b9093669 `preregistration_cost_hybrid.json`, `cost_hybrid.py`): EXTRAPOLATED
+
+- **Model:** cost = the pair's measured live cost × clip((activity_t / activity at recording)^e, 0.25, 4).
+
+| scaling | net pp E0 / early / late | net %/yr | median round trip 2022 → 2026 | clip rate | D3 sizer net excess early / late |
+|---|---|---|---|---|---|
+| trade count, e −0.50 (primary) | −17.9 / +40.6 / +12.0 | 9.4 | 6.1 → 13.9 bps | 27.5% | +6.2 / +10.8 |
+| volume, e −0.39 | −17.6 / +40.2 / +12.4 | 9.5 | 4.5 → 8.0 | 20.1% | +6.2 / +10.7 |
+| none (= M0) | −20.6 / +38.9 / +12.3 | 8.3 | 15.1 → 5.7 | 0 | +5.8 / +10.6 |
+
+- **Within the 25 days the scaling hurts.** Holdout error at 900 USDT is 2.09 / 2.02 bps vs 1.54 for flat. Within a
+  pair over weeks, activity doesn't track spread (ρ ≈ 0). The over-years scaling is therefore an untested
+  assumption.
+- **Clipping binds on 20-28% of trades,** mostly 2021-22, when activity was 10-50× higher.
+- **ZEC behaves as predicted:** about 20 bps in 2022-24 (it was illiquid then) vs 13.8 in 2026.
+- **The range is narrow:** 8.3-9.5 %/yr net across all three. The D3 sizer's net excess is +5.8..6.2 / +10.6..10.8
+  in every variant.
