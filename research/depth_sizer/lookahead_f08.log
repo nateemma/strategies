@@ -1,0 +1,2526 @@
+2026-11-11 08:22:02,274 - freqtrade - INFO - freqtrade 2026.9-dev-243ddaef4
+2026-11-11 08:22:02,461 - numexpr.utils - INFO - NumExpr defaulting to 14 threads.
+2026-11-11 08:22:03,598 - freqtrade.configuration.load_config - INFO - Using config: user_data/strategies/config/config_wf_b150w.json ...
+2026-11-11 08:22:03,599 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__JWT_SECRET_KEY'
+2026-11-11 08:22:03,599 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'JWT_SECRET_KEY']
+2026-11-11 08:22:03,599 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__PASSWORD'
+2026-11-11 08:22:03,600 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'PASSWORD']
+2026-11-11 08:22:03,600 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__USERNAME'
+2026-11-11 08:22:03,600 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'USERNAME']
+2026-11-11 08:22:03,601 - freqtrade.loggers - INFO - Enabling colorized output.
+2026-11-11 08:22:03,601 - freqtrade.loggers - INFO - Logfile configured
+2026-11-11 08:22:03,601 - freqtrade.loggers - INFO - Verbosity set to 0
+2026-11-11 08:22:03,601 - freqtrade.configuration.configuration - INFO - Using additional Strategy lookup path: user_data/strategies/NNNC
+2026-11-11 08:22:03,601 - freqtrade.configuration.configuration - INFO - Parameter --timerange detected: 20241221-20250321 ...
+2026-11-11 08:22:03,601 - freqtrade.configuration.configuration - INFO - Using user-data directory: /Users/philprice95/projects/freqtrade/user_data ...
+2026-11-11 08:22:03,602 - freqtrade.configuration.configuration - INFO - Using data directory: /Users/philprice95/projects/freqtrade/user_data/data/binanceus ...
+2026-11-11 08:22:03,602 - freqtrade.configuration.configuration - INFO - Filter trades by timerange: 20241221-20250321
+2026-11-11 08:22:03,602 - freqtrade.configuration.configuration - INFO - Targeted Trade amount: 20
+2026-11-11 08:22:03,602 - freqtrade.configuration.configuration - INFO - Minimum Trade amount: 20
+2026-11-11 08:22:03,602 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2026-11-11 08:22:03,609 - freqtrade.exchange.check_exchange - INFO - Exchange "binanceus" is officially supported by the Freqtrade development team.
+2026-11-11 08:22:03,609 - freqtrade.configuration.configuration - INFO - Using pairlist from configuration.
+2026-11-11 08:22:03,609 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-11-11 08:22:03,610 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Forced order_types to market orders.
+2026-11-11 08:22:03,610 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Forced max_open_trades to -1 (same amount as there are pairs)
+2026-11-11 08:22:03,610 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Dry run wallet was not set to 1 billion, pushing it up there just to avoid false positives
+2026-11-11 08:22:03,610 - freqtrade.optimize.analysis.lookahead_helpers - INFO - fixing stake_amount to 10k
+2026-11-11 08:22:07,044 - freqtrade.resolvers.iresolver - WARNING - Could not import /Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_DDPM_MLX_LSTM_MT_v2.py due to 'No module named
+'NNNC_DDPM_MLX_LSTM''
+2026-11-11 08:22:07,342 - freqtrade.resolvers.iresolver - WARNING - Could not import /Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_DDPM_MLX_LSTM_MT.py due to 'No module named 
+'NNNC_DDPM_MLX_LSTM''
+2026-11-11 08:22:08,435 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Bias test of NNNC_D3_FREE_f08.py started.
+2026-11-11 08:22:08,435 - freqtrade.exchange.exchange - INFO - Instance is running with dry_run enabled
+2026-11-11 08:22:08,436 - freqtrade.exchange.exchange - INFO - Using CCXT 4.5.77
+2026-11-11 08:22:08,445 - freqtrade.exchange.exchange - INFO - Using Exchange "Binance US"
+2026-11-11 08:22:08,991 - freqtrade.resolvers.exchange_resolver - INFO - Using resolved exchange class 'Binanceus' ...
+2026-11-11 08:22:09,076 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy NNNC_D3_FREE_f08 from '/Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_D3_FREE_f08.py'...
+2026-11-11 08:22:09,076 - freqtrade.strategy.hyper - INFO - Loading parameters from file /Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_D3_FREE_f08.json
+2026-11-11 08:22:09,077 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 15m.
+2026-11-11 08:22:09,077 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'order_types' with value from the configuration: {'entry': 'market', 'exit': 'market', 'stoploss': 'market', 
+'stoploss_on_exchange': False}.
+2026-11-11 08:22:09,077 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: USDT.
+2026-11-11 08:22:09,077 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: 10000.
+2026-11-11 08:22:09,077 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'unfilledtimeout' with value from the configuration: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 
+'unit': 'minutes'}.
+2026-11-11 08:22:09,077 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: -1.
+2026-11-11 08:22:09,077 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {'0': 0.05}
+2026-11-11 08:22:09,077 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 15m
+2026-11-11 08:22:09,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.05
+2026-11-11 08:22:09,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2026-11-11 08:22:09,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive: 0.01
+2026-11-11 08:22:09,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.03
+2026-11-11 08:22:09,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2026-11-11 08:22:09,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: True
+2026-11-11 08:22:09,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2026-11-11 08:22:09,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'market', 'exit': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False}
+2026-11-11 08:22:09,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2026-11-11 08:22:09,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: USDT
+2026-11-11 08:22:09,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: 10000
+2026-11-11 08:22:09,079 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 64
+2026-11-11 08:22:09,079 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using unfilledtimeout: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 'unit': 'minutes'}
+2026-11-11 08:22:09,079 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: True
+2026-11-11 08:22:09,079 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: True
+2026-11-11 08:22:09,079 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: True
+2026-11-11 08:22:09,079 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2026-11-11 08:22:09,079 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2026-11-11 08:22:09,079 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2026-11-11 08:22:09,079 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: False
+2026-11-11 08:22:09,079 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1
+2026-11-11 08:22:09,080 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: -1
+2026-11-11 08:22:09,080 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2026-11-11 08:22:09,084 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from '/Users/philprice95/projects/freqtrade/freqtrade/plugins/pairlist/StaticPairList.py'...
+2026-11-11 08:22:09,085 - freqtrade.optimize.backtesting - INFO - Using fee 0.1000% - worst case fee from exchange (lowest tier).
+2026-11-11 08:22:10,779 - freqtrade.strategy.hyper - INFO - Strategy Parameter: cexit_enable_profit_checks = True
+2026-11-11 08:22:10,780 - freqtrade.strategy.hyper - INFO - Strategy Parameter: cexit_max_days = 10
+2026-11-11 08:22:10,780 - freqtrade.strategy.hyper - INFO - Strategy Parameter: cexit_take_profit = 0.022
+2026-11-11 08:22:10,780 - freqtrade.strategy.hyper - INFO - Strategy Parameter: enable_exit_signal = False
+2026-11-11 08:22:10,780 - freqtrade.strategy.hyper - INFO - Strategy Parameter: exit_close_norm_threshold = -0.6
+2026-11-11 08:22:10,780 - freqtrade.strategy.hyper - INFO - Strategy Parameter: exit_guard_threshold = -0.1
+2026-11-11 08:22:10,780 - freqtrade.strategy.hyper - INFO - Strategy Parameter: exit_rvol_threshold = 2.0
+2026-11-11 08:22:10,781 - freqtrade.strategy.hyper - INFO - Strategy Parameter: stoploss_grace_hours = 24.0
+2026-11-11 08:22:10,781 - freqtrade.strategy.hyper - INFO - Strategy Parameter: stoploss_grace_level = -0.27
+2026-11-11 08:22:10,781 - freqtrade.strategy.hyper - INFO - Strategy Parameter: entry_adx_threshold = -1.0
+2026-11-11 08:22:10,781 - freqtrade.strategy.hyper - INFO - Strategy Parameter: entry_atr_pct = -1.0
+2026-11-11 08:22:10,781 - freqtrade.strategy.hyper - INFO - Strategy Parameter: entry_bb_width_threshold = -1.0
+2026-11-11 08:22:10,781 - freqtrade.strategy.hyper - INFO - Strategy Parameter: entry_close_norm_threshold = 5.0
+2026-11-11 08:22:10,781 - freqtrade.strategy.hyper - INFO - Strategy Parameter: entry_enable_guards = True
+2026-11-11 08:22:10,781 - freqtrade.strategy.hyper - INFO - Strategy Parameter: entry_guard_threshold = 5.0
+2026-11-11 08:22:10,781 - freqtrade.strategy.hyper - INFO - Strategy Parameter: entry_rvol_threshold = -1.0
+2026-11-11 08:22:10,781 - freqtrade.strategy.hyper - INFO - Strategy Parameter: prediction_threshold = 0.78
+2026-11-11 08:22:10,899 - freqtrade.data.history.datahandlers.idatahandler - INFO - Price jump in ZEC/USDT, 15m, spot between two candles of 17.32% detected.
+2026-11-11 08:22:10,970 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-03-21 00:00:00 (90 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU'), PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 1.1
+        entry_enable_guards: True
+        entry_guard_threshold: 1.1
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.8
+
+      Sell Parameters:
+        cexit_max_days: 21
+        cexit_take_profit: 0.022
+        enable_exit_signal: True
+        exit_close_norm_threshold: 0.6
+        exit_guard_threshold: -0.2
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 2.6
+        stoploss_grace_level: -0.17
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 17.764690122736937)]
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 18.393716394059105)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 14.53951286991924)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 10.766316360714361)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 13.527687772653971)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 10.133235131858376)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 10.05101917327948)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 11.621443616720372)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 11.590988377422121)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 12.825169659936364)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 17.764690122736937)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 18.393716394059105)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 14.53951286991924)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 10.766316360714361)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 13.527687772653971)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 10.133235131858376)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 10.05101917327948)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 11.621443616720372)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 11.590988377422121)]
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 12.825169659936364)]
+*    Trade Exit: AVAX/USDT  entry:38.41  exit:36.88 profit:-0.0418 reason: trailing_stop_loss
+*    Trade Exit: ZEC/USDT  entry:64.62  exit:66.89 profit:0.0331 reason: take_profit
+*    Trade Exit: NEAR/USDT  entry:5.429  exit:5.501 profit:0.0112 reason: unclog_12h
+*    Trade Exit: DOT/USDT  entry:7.347  exit:6.793 profit:-0.0773 reason: trailing_stop_loss
+*    Trade Exit: XRP/USDT  entry:2.9242  exit:2.9982 profit:0.0233 reason: take_profit
+*    Trade Exit: SOL/USDT  entry:210.11  exit:214.51 profit:0.0189 reason: unclog_12h
+*    Trade Exit: LTC/USDT  entry:128.02  exit:120.59 profit:-0.0599 reason: trailing_stop_loss
+*    Trade Exit: XRP/USDT  entry:2.8789  exit:3.0 profit:0.04 reason: take_profit
+*    Trade Exit: BCH/USDT  entry:420.9  exit:452.8 profit:0.0736 reason: take_profit
+*    Trade Exit: LTC/USDT  entry:113.79  exit:117.38 profit:0.0295 reason: take_profit
+*    Trade Exit: XRP/USDT  entry:3.0007  exit:3.105 profit:0.0327 reason: take_profit
+*    Trade Exit: AAVE/USDT  entry:315.06  exit:323.7 profit:0.0254 reason: take_profit
+*    Trade Exit: LINK/USDT  entry:24.3  exit:25.21 profit:0.0354 reason: take_profit
+*    Trade Exit: DOT/USDT  entry:6.316  exit:6.489 profit:0.0253 reason: take_profit
+*    Trade Exit: AVAX/USDT  entry:35.95  exit:36.86 profit:0.0233 reason: take_profit
+*    Trade Exit: NEAR/USDT  entry:4.962  exit:5.14 profit:0.0338 reason: take_profit
+*    Trade Exit: BCH/USDT  entry:429.6  exit:442.2 profit:0.0273 reason: take_profit
+*    Trade Exit: SOL/USDT  entry:280.41  exit:255.06 profit:-0.0922 reason: trailing_stop_loss
+*    Trade Exit: AAVE/USDT  entry:347.22  exit:358.18 profit:0.0295 reason: take_profit
+*    Trade Exit: AAVE/USDT  entry:342.48  exit:351.93 profit:0.0255 reason: take_profit
+*    Trade Exit: BCH/USDT  entry:456.9  exit:433.8 profit:-0.0525 reason: trailing_stop_loss
+*    Trade Exit: NEAR/USDT  entry:5.1  exit:5.184 profit:0.0144 reason: unclog_12h
+*    Trade Exit: XRP/USDT  entry:2.6693  exit:2.7808 profit:0.0397 reason: take_profit
+*    Trade Exit: XRP/USDT  entry:2.7212  exit:2.8114 profit:0.0311 reason: take_profit
+*    Trade Exit: LINK/USDT  entry:24.1  exit:24.33 profit:0.0075 reason: unclog_12h
+*    Trade Exit: XRP/USDT  entry:2.5818  exit:2.6863 profit:0.0384 reason: take_profit
+*    Trade Exit: ZEC/USDT  entry:33.74  exit:34.93 profit:0.0332 reason: take_profit
+*    Trade Exit: NEAR/USDT  entry:3.662  exit:3.852 profit:0.0498 reason: take_profit
+*    Trade Exit: AAVE/USDT  entry:265.09  exit:271.71 profit:0.0229 reason: take_profit
+*    Trade Exit: BCH/USDT  entry:360.3  exit:374.6 profit:0.0376 reason: take_profit
+*    Trade Exit: ZEC/USDT  entry:30.81  exit:33.86 profit:0.0968 reason: take_profit
+*    Trade Exit: DOT/USDT  entry:5.25  exit:3.833 profit:-0.2714 reason: stop_loss
+*    Trade Exit: XRP/USDT  entry:2.6645  exit:1.9451 profit:-0.2715 reason: stop_loss
+*    Trade Exit: XRP/USDT  entry:2.0916  exit:2.2455 profit:0.0714 reason: take_profit
+*    Trade Exit: SOL/USDT  entry:188.44  exit:196.65 profit:0.0415 reason: take_profit
+*    Trade Exit: NEAR/USDT  entry:3.075  exit:3.162 profit:0.0262 reason: take_profit
+*    Trade Exit: DOT/USDT  entry:4.225  exit:4.355 profit:0.0287 reason: take_profit
+*    Trade Exit: ZEC/USDT  entry:27.06  exit:30.95 profit:0.1415 reason: take_profit
+*    Trade Exit: NEAR/USDT  entry:3.087  exit:3.182 profit:0.0287 reason: take_profit
+*    Trade Exit: DOT/USDT  entry:4.275  exit:4.399 profit:0.0269 reason: take_profit
+*    Trade Exit: XRP/USDT  entry:2.25  exit:2.3288 profit:0.033 reason: take_profit
+*    Trade Exit: DOT/USDT  entry:4.483  exit:4.607 profit:0.0256 reason: take_profit
+*    Trade Exit: SOL/USDT  entry:194.96  exit:200.15 profit:0.0246 reason: take_profit
+*    Trade Exit: NEAR/USDT  entry:3.36  exit:3.46 profit:0.0277 reason: take_profit
+*    Trade Exit: LTC/USDT  entry:100.01  exit:105.2207 profit:0.05 reason: roi
+*    Trade Exit: AAVE/USDT  entry:250.54  exit:255.14 profit:0.0163 reason: unclog_12h
+*    Trade Exit: LINK/USDT  entry:21.0  exit:21.31 profit:0.0127 reason: unclog_12h
+*    Trade Exit: AVAX/USDT  entry:28.33  exit:27.67 profit:-0.0252 reason: trailing_stop_loss
+*    Trade Exit: BCH/USDT  entry:347.4  exit:350.9 profit:0.0081 reason: unclog_12h
+*    Trade Exit: XRP/USDT  entry:2.5246  exit:2.599 profit:0.0274 reason: take_profit
+*    Trade Exit: SOL/USDT  entry:205.65  exit:210.94 profit:0.0237 reason: take_profit
+*    Trade Exit: AVAX/USDT  entry:26.23  exit:26.88 profit:0.0227 reason: take_profit
+*    Trade Exit: LTC/USDT  entry:100.93  exit:103.65 profit:0.0249 reason: take_profit
+*    Trade Exit: XRP/USDT  entry:2.4614  exit:2.5368 profit:0.0286 reason: take_profit
+*    Trade Exit: XRP/USDT  entry:2.5313  exit:2.5523 profit:0.0063 reason: unclog_12h
+*    Trade Exit: SOL/USDT  entry:165.67  exit:169.91 profit:0.0235 reason: take_profit
+*    Trade Exit: AAVE/USDT  entry:247.16  exit:250.64 profit:0.0121 reason: unclog_12h
+*    Trade Exit: XRP/USDT  entry:2.24  exit:2.2959 profit:0.0229 reason: take_profit
+*    Trade Exit: AVAX/USDT  entry:21.54  exit:22.6623 profit:0.05 reason: roi
+*    Trade Exit: LINK/USDT  entry:15.0  exit:15.39 profit:0.024 reason: take_profit
+*    Trade Exit: XRP/USDT  entry:2.1036  exit:2.1853 profit:0.0368 reason: take_profit
+*    Trade Exit: SOL/USDT  entry:142.9  exit:144.56 profit:0.0096 reason: unclog_12h
+*    Trade Exit: BCH/USDT  entry:290.7  exit:293.9 profit:0.009 reason: unclog_12h
+*    Trade Exit: LTC/USDT  entry:115.73  exit:116.08 profit:0.001 reason: unclog_1d
+*    Trade Exit: NEAR/USDT  entry:3.049  exit:2.974 profit:-0.0265 reason: trailing_stop_loss
+*    Trade Exit: SOL/USDT  entry:128.07  exit:131.22 profit:0.0225 reason: take_profit
+*    Trade Exit: AVAX/USDT  entry:20.96  exit:21.46 profit:0.0218 reason: unclog_12h
+*    Trade Exit: XRP/USDT  entry:2.0615  exit:2.1167 profit:0.0247 reason: take_profit
+*    Trade Exit: DOT/USDT  entry:4.545  exit:4.67 profit:0.0254 reason: take_profit
+*    Trade Exit: LINK/USDT  entry:14.03  exit:14.41 profit:0.025 reason: take_profit
+*    Trade Exit: AAVE/USDT  entry:185.4  exit:189.98 profit:0.0227 reason: take_profit
+*    Trade Exit: BCH/USDT  entry:312.5  exit:316.1 profit:0.0095 reason: unclog_12h
+*    Trade Exit: LTC/USDT  entry:125.28  exit:129.02 profit:0.0278 reason: take_profit
+*    Trade Exit: XRP/USDT  entry:2.5947  exit:2.66 profit:0.0231 reason: take_profit
+*    Trade Exit: SOL/USDT  entry:158.68  exit:163.21 profit:0.0265 reason: take_profit
+*    Trade Exit: AVAX/USDT  entry:21.09  exit:22.1888 profit:0.05 reason: roi
+*    Trade Exit: AAVE/USDT  entry:190.3  exit:194.1 profit:0.0179 reason: unclog_12h
+*    Trade Exit: XRP/USDT  entry:2.42  exit:2.4509 profit:0.0107 reason: unclog_12h
+*    Trade Exit: SOL/USDT  entry:146.21  exit:141.91 profit:-0.0313 reason: trailing_stop_loss
+*    Trade Exit: LINK/USDT  entry:15.16  exit:14.39 profit:-0.0527 reason: trailing_stop_loss
+*    Trade Exit: NEAR/USDT  entry:2.998  exit:2.85 profit:-0.0513 reason: trailing_stop_loss
+*    Trade Exit: DOT/USDT  entry:4.518  exit:4.338 profit:-0.0418 reason: trailing_stop_loss
+*    Trade Exit: LTC/USDT  entry:103.65  exit:104.84 profit:0.0095 reason: unclog_12h
+*    Trade Exit: XRP/USDT  entry:2.447  exit:2.5158 profit:0.0261 reason: take_profit
+*    Trade Exit: XRP/USDT  entry:2.4861  exit:2.5601 profit:0.0277 reason: take_profit
+*    Trade Exit: AVAX/USDT  entry:18.3  exit:19.2 profit:0.0471 reason: take_profit
+*    Trade Exit: XRP/USDT  entry:1.9493  exit:2.0471 profit:0.0481 reason: take_profit
+*    Trade Exit: SOL/USDT  entry:121.3  exit:122.95 profit:0.0116 reason: unclog_12h
+*    Trade Exit: NEAR/USDT  entry:2.453  exit:2.473 profit:0.0061 reason: unclog_12h
+*    Trade Exit: AVAX/USDT  entry:17.22  exit:17.41 profit:0.009 reason: unclog_12h
+*    Trade Exit: LTC/USDT  entry:90.7  exit:92.71 profit:0.0201 reason: unclog_12h
+*    Trade Exit: XRP/USDT  entry:2.5058  exit:2.4338 profit:-0.0307 reason: trailing_stop_loss
+2026-11-11 08:22:14,414 - freqtrade.loggers.set_log_levels - INFO - Reducing verbosity for bias tester.
+2026-11-11 08:22:14,415 - freqtrade.optimize.analysis.lookahead - INFO - Found 93 trades, calculating 20 trades.
+2026-11-11 08:22:14,530 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2024-12-21 15:15:00 (1 days).
+2026-11-11 08:22:14,675 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2024-12-22 15:15:00 (2 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: AVAX/USDT  entry:38.41  exit:36.88 profit:-0.0418 reason: trailing_stop_loss
+2026-11-11 08:22:14,750 - freqtrade.optimize.analysis.lookahead - INFO - => found look ahead bias in column regime. 2.0 != 1.0
+2026-11-11 08:22:14,751 - freqtrade.optimize.analysis.lookahead - INFO - => found look ahead bias in column risk. nan != nan
+2026-11-11 08:22:14,751 - freqtrade.optimize.analysis.lookahead - INFO - => found look ahead bias in column %train_buy. nan != nan
+2026-11-11 08:22:14,751 - freqtrade.optimize.analysis.lookahead - INFO - => found look ahead bias in column %train_sell. nan != nan
+2026-11-11 08:22:14,751 - freqtrade.optimize.analysis.lookahead - INFO - => found look ahead bias in column %train_labels. nan != nan
+2026-11-11 08:22:14,755 - freqtrade.optimize.analysis.lookahead - INFO - => found look ahead bias in column flow. nan != nan
+2026-11-11 08:22:14,849 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2024-12-24 00:45:00 (3 days).
+2026-11-11 08:22:15,002 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2024-12-24 01:45:00 (3 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 12.132169005890614)]
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 12.132169005890614)]
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 12.132169005890614)]
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 12.132169005890614)]
+*    Trade Exit: ZEC/USDT  entry:64.62  exit:66.89 profit:0.0331 reason: take_profit
+2026-11-11 08:22:15,161 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2024-12-24 00:00:00 (3 days).
+2026-11-11 08:22:15,313 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2024-12-24 13:15:00 (4 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: NEAR/USDT  entry:5.429  exit:5.501 profit:0.0112 reason: unclog_12h
+2026-11-11 08:22:15,391 - freqtrade.optimize.analysis.lookahead - INFO - => found look ahead bias in column momentum. nan != nan
+2026-11-11 08:22:15,490 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-07 16:45:00 (18 days).
+2026-11-11 08:22:15,675 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-08 16:45:00 (19 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: DOT/USDT  entry:7.347  exit:6.793 profit:-0.0773 reason: trailing_stop_loss
+2026-11-11 08:22:15,895 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-15 17:30:00 (26 days).
+2026-11-11 08:22:16,098 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-15 22:00:00 (26 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: XRP/USDT  entry:2.9242  exit:2.9982 profit:0.0233 reason: take_profit
+2026-11-11 08:22:16,319 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-16 14:15:00 (27 days).
+2026-11-11 08:22:16,521 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-17 02:15:00 (27 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: SOL/USDT  entry:210.11  exit:214.51 profit:0.0189 reason: unclog_12h
+2026-11-11 08:22:16,756 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-18 05:45:00 (28 days).
+2026-11-11 08:22:16,966 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-19 05:45:00 (29 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: LTC/USDT  entry:128.02  exit:120.59 profit:-0.0599 reason: trailing_stop_loss
+2026-11-11 08:22:17,210 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-19 23:45:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: XRP/USDT  entry:2.9242  exit:2.9982 profit:0.0233 reason: take_profit
+2026-11-11 08:22:17,428 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 00:45:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: XRP/USDT  entry:2.9242  exit:2.9982 profit:0.0233 reason: take_profit
+*    Trade Exit: XRP/USDT  entry:2.8789  exit:3.0 profit:0.04 reason: take_profit
+2026-11-11 08:22:17,662 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-19 23:45:00 (30 days).
+2026-11-11 08:22:17,875 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 00:45:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: BCH/USDT  entry:420.9  exit:452.8 profit:0.0736 reason: take_profit
+2026-11-11 08:22:18,100 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-19 23:30:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: LTC/USDT  entry:128.02  exit:120.59 profit:-0.0599 reason: trailing_stop_loss
+2026-11-11 08:22:18,341 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 02:45:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: LTC/USDT  entry:128.02  exit:120.59 profit:-0.0599 reason: trailing_stop_loss
+*    Trade Exit: LTC/USDT  entry:113.79  exit:117.38 profit:0.0295 reason: take_profit
+2026-11-11 08:22:18,587 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 01:00:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: XRP/USDT  entry:2.9242  exit:2.9982 profit:0.0233 reason: take_profit
+*    Trade Exit: XRP/USDT  entry:2.8789  exit:3.0 profit:0.04 reason: take_profit
+2026-11-11 08:22:18,807 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 03:15:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: XRP/USDT  entry:2.9242  exit:2.9982 profit:0.0233 reason: take_profit
+*    Trade Exit: XRP/USDT  entry:2.8789  exit:3.0 profit:0.04 reason: take_profit
+*    Trade Exit: XRP/USDT  entry:3.0007  exit:3.105 profit:0.0327 reason: take_profit
+2026-11-11 08:22:19,041 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-19 23:00:00 (30 days).
+2026-11-11 08:22:19,262 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 06:30:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: AAVE/USDT  entry:315.06  exit:323.7 profit:0.0254 reason: take_profit
+2026-11-11 08:22:19,504 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-19 22:30:00 (30 days).
+2026-11-11 08:22:19,719 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 07:00:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: LINK/USDT  entry:24.3  exit:25.21 profit:0.0354 reason: take_profit
+2026-11-11 08:22:19,955 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-19 23:15:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: DOT/USDT  entry:7.347  exit:6.793 profit:-0.0773 reason: trailing_stop_loss
+2026-11-11 08:22:20,192 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 07:00:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: DOT/USDT  entry:7.347  exit:6.793 profit:-0.0773 reason: trailing_stop_loss
+*    Trade Exit: DOT/USDT  entry:6.316  exit:6.489 profit:0.0253 reason: take_profit
+2026-11-11 08:22:20,445 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-19 23:30:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: AVAX/USDT  entry:38.41  exit:36.88 profit:-0.0418 reason: trailing_stop_loss
+2026-11-11 08:22:20,676 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 07:00:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: AVAX/USDT  entry:38.41  exit:36.88 profit:-0.0418 reason: trailing_stop_loss
+*    Trade Exit: AVAX/USDT  entry:35.95  exit:36.86 profit:0.0233 reason: take_profit
+2026-11-11 08:22:20,927 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 00:15:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: NEAR/USDT  entry:5.429  exit:5.501 profit:0.0112 reason: unclog_12h
+2026-11-11 08:22:21,162 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 07:00:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: NEAR/USDT  entry:5.429  exit:5.501 profit:0.0112 reason: unclog_12h
+*    Trade Exit: NEAR/USDT  entry:4.962  exit:5.14 profit:0.0338 reason: take_profit
+2026-11-11 08:22:21,413 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 01:00:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: BCH/USDT  entry:420.9  exit:452.8 profit:0.0736 reason: take_profit
+2026-11-11 08:22:21,632 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 07:00:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: BCH/USDT  entry:420.9  exit:452.8 profit:0.0736 reason: take_profit
+*    Trade Exit: BCH/USDT  entry:429.6  exit:442.2 profit:0.0273 reason: take_profit
+2026-11-11 08:22:21,866 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-19 13:00:00 (30 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: SOL/USDT  entry:210.11  exit:214.51 profit:0.0189 reason: unclog_12h
+2026-11-11 08:22:22,087 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 13:00:00 (31 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: SOL/USDT  entry:210.11  exit:214.51 profit:0.0189 reason: unclog_12h
+*    Trade Exit: SOL/USDT  entry:280.41  exit:255.06 profit:-0.0922 reason: trailing_stop_loss
+2026-11-11 08:22:22,343 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 10:00:00 (31 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: AAVE/USDT  entry:315.06  exit:323.7 profit:0.0254 reason: take_profit
+2026-11-11 08:22:22,573 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 19:30:00 (31 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: AAVE/USDT  entry:315.06  exit:323.7 profit:0.0254 reason: take_profit
+*    Trade Exit: AAVE/USDT  entry:347.22  exit:358.18 profit:0.0295 reason: take_profit
+2026-11-11 08:22:22,825 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-20 22:00:00 (31 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: AAVE/USDT  entry:315.06  exit:323.7 profit:0.0254 reason: take_profit
+*    Trade Exit: AAVE/USDT  entry:347.22  exit:358.18 profit:0.0295 reason: take_profit
+2026-11-11 08:22:23,073 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-12-20 08:00:00 up to 2025-01-21 10:00:00 (32 days).
+    run mode: util_no_exchange
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 5.0
+        entry_enable_guards: True
+        entry_guard_threshold: 5.0
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.7819486217021943
+
+      Sell Parameters:
+        cexit_max_days: 10
+        cexit_take_profit: 0.022
+        enable_exit_signal: False
+        exit_close_norm_threshold: -0.6
+        exit_guard_threshold: -0.1
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 24.0
+        stoploss_grace_level: -0.27
+        cexit_enable_profit_checks: True
+    Forced CPU mode for lookahead analysis
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    ========================================================================
+    *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNNC_D3_FREE_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+*    Trade Exit: AAVE/USDT  entry:315.06  exit:323.7 profit:0.0254 reason: take_profit
+*    Trade Exit: AAVE/USDT  entry:347.22  exit:358.18 profit:0.0295 reason: take_profit
+*    Trade Exit: AAVE/USDT  entry:342.48  exit:351.93 profit:0.0255 reason: take_profit
+2026-11-11 08:22:23,254 - freqtrade.optimize.analysis.lookahead - INFO - Found targeted trade amount = 20 signals.
+2026-11-11 08:22:23,254 - freqtrade.loggers.set_log_levels - INFO - Restoring log verbosity.
+2026-11-11 08:22:23,254 - freqtrade.optimize.analysis.lookahead - INFO -  => NNNC_D3_FREE_f08 : bias detected!
+2026-11-11 08:22:23,255 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Checking look ahead bias via backtests of NNNC_D3_FREE_f08.py took 15 seconds.
+Analyzing trades ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20/20 100% • 0:00:08 • 0:00:00
+                                                                                   Lookahead Analysis                                                                                    
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃            filename ┃         strategy ┃ has_bias ┃ total_signals ┃ biased_entry_signals ┃ biased_exit_signals ┃                                                    biased_indicators ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ NNNC_D3_FREE_f08.py │ NNNC_D3_FREE_f08 │      Yes │            20 │                    0 │                   0 │ regime, risk, %train_buy, %train_sell, %train_labels, flow, momentum │
+└─────────────────────┴──────────────────┴──────────┴───────────────┴──────────────────────┴─────────────────────┴──────────────────────────────────────────────────────────────────────┘

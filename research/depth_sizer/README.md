@@ -40,3 +40,9 @@
   overlap (phi 0.51 in 2023-24).
 - **Caveats:** both halves are non-blind (the sign was picked on 2023-26), and there is no live depth source yet.
   The blind test is the 053 forward reading.
+- **Lookahead-analysis** (`lookahead_f08.log`, NNNC_D3_FREE_f08, 20 signals): 0 biased entry and 0 biased exit
+  signals.
+  - The "has_bias Yes" indicator list (regime, risk, %train_*, flow, momentum) is identical to 046's NNNC_BS_FREE_f08
+    and is the known label / training-column artefact (see the lookahead model-key memory).
+  - The depth file lookup can't be exercised by this tool, since the file doesn't truncate. Its causality comes from
+    053's `test_truncation` and the bar-close (T = t + 15 min) lookup test in `tests/test_mixin.py`.
