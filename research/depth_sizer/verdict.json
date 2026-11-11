@@ -1,0 +1,8 @@
+{
+ "rule_commit": "890cf939bd08b39834ff84034bee43ec2b884ac9",
+ "instrument_ok": false,
+ "verdict": "INSTRUMENT_FAILED",
+ "why": [
+  "instrument"
+ ]
+}

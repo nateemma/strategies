@@ -1,0 +1,140 @@
+{
+ "i_neutral": {
+  "f00": {
+   "hash": [
+    "1aded104ee9bc557",
+    "1aded104ee9bc557"
+   ],
+   "ok": true
+  },
+  "f08": {
+   "hash": [
+    "9f7663211660ec5e",
+    "9f7663211660ec5e"
+   ],
+   "ok": true
+  },
+  "ok": true
+ },
+ "ii_liveness": {
+  "folds_eligible": 12,
+  "folds_thin_higher": 12,
+  "mult_by_fold": {
+   "f00": [
+    1.4528,
+    0.7999
+   ],
+   "f01": [
+    1.4287,
+    0.7663
+   ],
+   "f02": [
+    1.3356,
+    0.7968
+   ],
+   "f03": [
+    1.3485,
+    0.7109
+   ],
+   "f04": [
+    1.4563,
+    0.7845
+   ],
+   "f05": [
+    1.3995,
+    0.7723
+   ],
+   "f06": [
+    1.3339,
+    0.772
+   ],
+   "f07": [
+    1.4107,
+    0.7499
+   ],
+   "f08": [
+    1.4107,
+    0.7789
+   ],
+   "f11": [
+    1.446,
+    0.7998
+   ],
+   "f12": [
+    1.4128,
+    0.8694
+   ],
+   "f14": [
+    1.4843,
+    0.8335
+   ]
+  },
+  "dose": 1.7988,
+  "thin_share": 0.2345,
+  "untagged": 0,
+  "ok": true
+ },
+ "iii_flag": {
+  "n": 982,
+  "agreement": 1.0,
+  "ok": true
+ },
+ "iv_entries": {
+  "d3_free": {
+   "n_arm": 982,
+   "n_ctl": 982,
+   "matched_share_of_ctl": 0.998982,
+   "only_arm": 1,
+   "only_ctl": 1,
+   "ok": true
+  },
+  "d3_placebo": {
+   "n_arm": 981,
+   "n_ctl": 982,
+   "matched_share_of_ctl": 0.997963,
+   "only_arm": 1,
+   "only_ctl": 2,
+   "ok": true
+  },
+  "d3bs_free": {
+   "n_arm": 982,
+   "n_ctl": 982,
+   "matched_share_of_ctl": 0.998982,
+   "only_arm": 1,
+   "only_ctl": 1,
+   "ok": true
+  },
+  "bs_free35": {
+   "n_arm": 982,
+   "n_ctl": 982,
+   "matched_share_of_ctl": 0.998982,
+   "only_arm": 1,
+   "only_ctl": 1,
+   "ok": true
+  },
+  "ok": true
+ },
+ "v_capital": {
+  "d3_free": {
+   "early": 0.9715,
+   "late": 0.8855,
+   "ok": false
+  },
+  "d3_placebo": {
+   "early": 0.9876,
+   "late": 0.9578,
+   "ok": true
+  },
+  "d3bs_free": {
+   "early": 0.9516,
+   "late": 0.8142,
+   "ok": false
+  },
+  "ok": false
+ },
+ "vi_wallet": {
+  "matched_share": 1.0,
+  "ok": true
+ },
+ "ok": false
+}
