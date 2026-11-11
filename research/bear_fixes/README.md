@@ -84,3 +84,22 @@ Both cuts **fail** the screen rule.
 - **Meanwhile the TP winners it cuts cost about the same in every era.**
 - **Conclusion:** after the +1% trigger, what separates 2022 is how big the losses get, not how often trades
   lose. Nothing known at the trigger predicts that size.
+
+## Follow-up: hard loss cap inside the 24 h grace window (pre-registered 1bfd254d)
+
+All five caps **fail** the screen rule.
+
+| cap | E0 Δpp | early Δpp | late Δpp | winners cut (E0/early/late) |
+|---|---|---|---|---|
+| −5% | +0.0 | −33.3 | −7.0 | 90 / 93 / 69 |
+| −8% | +4.2 | −25.6 | −10.5 | 31 / 44 / 38 |
+| −12% | +6.5 | −12.5 | −7.4 | 9 / 16 / 16 |
+| −3×ATR | +13.1 | −34.2 | −10.0 | 168 / 172 / 149 |
+| −5×ATR | +7.4 | −35.0 | −8.1 | 101 / 113 / 93 |
+
+- **Deep dips recover more often after 2022.** In early, 16 trades fell below −12% within 24 h and still finished
+  as winners. The early era is where the book's dip-recovery edge pays most, and every cap cuts into it.
+- **Losses below −5% are not unique to 2022:**
+  - E0: 93 such trades, −75 pp;
+  - early: 37 trades, −15 pp;
+  - late: 64 trades, −34 pp.
