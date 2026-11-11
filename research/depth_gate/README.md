@@ -70,3 +70,21 @@
   (extra cost 2.2 / 0.7 pp).
 - **Caveat:** history is priced on today's binance.us book. US liquidity differed in 2022-24, so the costs for those
   years are an assumption, not a measurement.
+
+## Part 3b: pair-agnostic OHLCV cost model (7418edc3 `preregistration_cost_ohlc.json`, `cost_ohlc.py`): NOT_VALIDATED
+
+- **Validation:** fit on 9 pairs, predict the 10th, repeat for each pair. Error is per-side cost at 900 USDT.
+
+| half-spread model | pooled error | pairs within 5 bps | AAVE / DOT / NEAR error |
+|---|---|---|---|
+| V (24 h volume), selected | 2.51 bps | 7 / 10 | 13.2 / 14.8 / 15.4 |
+| CS+V | 2.59 | 7 | 13.3 / 14.8 / 15.4 |
+| AR+V | 2.57 | 7 | 13.7 / 15.3 / 15.5 |
+| CS | 3.01 | 7 | 12.8 / 16.8 / 14.8 |
+| AR | 3.59 | 6 | 16.4 / 20.2 / 14.4 |
+
+- **Why it fails:** the three wide-spread pairs (16-18 bps half-spread) aren't explained by volume or by the OHLC
+  spread estimators. The model prices them at about 5 bps round trip against a measured ~35.
+- **Time holdout:** 2.31 bps vs 1.57 for the flat per-pair model M0.
+- **The restatement is not usable:** 10.75 %/yr net, median round trip 3.1 bps in 2022 rising to 4.8 in 2026. It
+  under-prices the expensive pairs. Part 3 (M0, 8.3 %/yr) stays the cost reference.
