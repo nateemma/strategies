@@ -1,0 +1,12 @@
+{
+ "amends": "preregistration_cost_ohlc.json (7418edc3), which ended NOT_VALIDATED (5148d708): AAVE / DOT / NEAR half-spreads (16-18 bps) unexplained by volume or the AR / CS candle estimators. Everything not named here is unchanged",
+ "added_inputs": {
+  "Z": "Lesmond (1999) zero-return share: fraction of the W = 96 candles (closed before T) with close == previous close",
+  "F": "flat-candle share: fraction of the W = 96 candles with high == low"
+ },
+ "candidate_models": "V+Z: ln hs = a + c ln qv24 + z ln(max(Z, 0.01)); V+F: same with F. Pooled OLS across pairs, as before. The five original models are NOT re-entered",
+ "selection_and_validation": "unchanged: the candidate with the lower LOPO pooled median absolute error of per-side cost at 900 USDT; VALIDATED if that error <= 5 bps AND >= 8 of 10 pairs <= 5 bps; else NOT_VALIDATED (then fix 2, trade counts, needs a download)",
+ "disclosure": "chosen after seeing which pairs failed; the leave-one-pair-out test still predicts each pair from the other nine, but the input choice is not blind",
+ "restatement": "as before, labelled by the verdict",
+ "nothing_adopted": true
+}
