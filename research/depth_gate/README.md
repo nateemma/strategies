@@ -126,3 +126,12 @@
 - **ZEC behaves as predicted:** about 20 bps in 2022-24 (it was illiquid then) vs 13.8 in 2026.
 - **The range is narrow:** 8.3-9.5 %/yr net across all three. The D3 sizer's net excess is +5.8..6.2 / +10.6..10.8
   in every variant.
+
+## Live-source check: binance.us recording vs UM archive D3 (`live_agreement.py`, descriptive)
+- **Overlap:** 2026-10-19 16:00 → 11-10 23:45 (2,111 bars). Nothing adopted.
+- **Overall tracking is weak:** level corr 0.33 (rank 0.16, changes 0.21), best at lag 0. Per-pair D1 corr is ≈ 0
+  except LTC 0.54.
+- **The thin tail agrees far above chance**, but mostly through one event. At matched 1% / 5% rates, 10 / 49 bars
+  are thin in both (day-shuffle null 0.2 / 5.7, p < 0.001). 41 of the 49 come from one episode on 10-29/30.
+- **Episodes:** binance.us catches 3 of 5 archive thin episodes at 1% and 10 of 27 at 5% (within ±1 h). It sees the
+  big market-wide thinning and misses most small ones. That is too few independent episodes to call it a proxy.

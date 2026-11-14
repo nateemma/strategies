@@ -1,0 +1,77 @@
+{
+ "overlap": [
+  "2026-10-19 16:00:00+00:00",
+  "2026-11-10 23:45:00+00:00",
+  2111
+ ],
+ "level_corr": 0.326,
+ "rank_corr": 0.164,
+ "change_corr": 0.214,
+ "daily_mean_corr": 0.329,
+ "lead_lag_corr (live shifted by k bars)": {
+  "-8": 0.224,
+  "-7": 0.213,
+  "-6": 0.222,
+  "-5": 0.234,
+  "-4": 0.245,
+  "-3": 0.245,
+  "-2": 0.241,
+  "-1": 0.263,
+  "0": 0.326,
+  "1": 0.268,
+  "2": 0.255,
+  "3": 0.237,
+  "4": 0.237,
+  "5": 0.225,
+  "6": 0.211,
+  "7": 0.193,
+  "8": 0.165
+ },
+ "per_pair_D1_corr": {
+  "ZEC": 0.115,
+  "XRP": -0.016,
+  "SOL": 0.065,
+  "LINK": 0.088,
+  "NEAR": -0.056,
+  "AAVE": -0.125,
+  "AVAX": 0.143,
+  "LTC": 0.538,
+  "BCH": -0.131,
+  "DOT": 0.165
+ },
+ "sd": {
+  "arc": 0.095,
+  "live": 0.091
+ },
+ "archive_cut_a_fires": 21,
+ "live_cut_a_fires": 6,
+ "flags": [
+  {
+   "rate": 0.01,
+   "n_flags": 22,
+   "both": 10,
+   "jaccard": 0.294,
+   "p_archive_thin_given_live_thin": 0.455,
+   "null_both_mean": 0.24,
+   "p_vs_null": 0.0
+  },
+  {
+   "rate": 0.05,
+   "n_flags": 106,
+   "both": 49,
+   "jaccard": 0.301,
+   "p_archive_thin_given_live_thin": 0.462,
+   "null_both_mean": 5.65,
+   "p_vs_null": 0.0
+  },
+  {
+   "rate": 0.1,
+   "n_flags": 212,
+   "both": 84,
+   "jaccard": 0.247,
+   "p_archive_thin_given_live_thin": 0.396,
+   "null_both_mean": 22.8,
+   "p_vs_null": 0.0
+  }
+ ]
+}
