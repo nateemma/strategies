@@ -1,0 +1,32 @@
+{
+ "title": "Adoption decision for the NNNC stake sizers: 046 burst, 054 depth, and the two combined. Written before any reading below exists",
+ "date": "2026-11-15",
+ "user_decision": "2026-11-15: the user asked for the decision to be pre-registered so it is mechanical ('do 1 then 3')",
+ "candidates": {
+  "BURST": "046 burst sizer on w_free at b150w (NNNC_BS_FREE; base 150, wallet 2500)",
+  "DEPTH": "054 depth sizer on w_free at b150w with trailing 90-day shares (NNNC_D3_FREE_T90). Live feature = what the 053 forward reading tests: binance.us top-20 D3, cut b (rank-matched expanding 1% quantile), because the UM futures source is geo-blocked (HTTP 451)",
+  "JOINT": "depth x burst (NNNC_D3BS_FREE_T90 at b150w35), only if BURST and DEPTH each qualify"
+ },
+ "evidence_so_far (not re-judged here)": {
+  "BURST": "046 PASS PROVISIONAL (+11.99 pp); 048 forward INCONCLUSIVE (-0.26 pp); fails 049 decile stratification",
+  "DEPTH": "054 t90 PASS (+12.15 pp, non-blind); robustness BROAD (5d40d180); 053 historical sizer PASS",
+  "JOINT": "054 t90 ADDS vs burst (+8.08 pp)"
+ },
+ "gates (all required, in order)": {
+  "G0_cost": "the 036 gate (research/live_pnl/gate.json) is open and the cost model is fitted. The candidate's net gain vs w_free under that model is > 0 in early AND late. Until then: WAIT_COST",
+  "G1_forward": {
+   "BURST": "the 048 reading re-run on the pooled blind window 2026-09-07 to the reading date (same frozen f14 arms, same rule): CONSISTENT. INCONSISTENT -> NOT_ADOPTED. INCONCLUSIVE -> WAIT_FORWARD",
+   "DEPTH": "the 053 amendment-1 forward reading (preregistration_amend1.json forward_rule, earliest at >= 30 losers with depth): FORWARD_CONSISTENT. FORWARD_INCONSISTENT -> NOT_ADOPTED. INSUFFICIENT_FIRES or INCONCLUSIVE -> WAIT_FORWARD",
+   "JOINT": "both of the above"
+  },
+  "G2_reference_book": "only if the depth sizer is tested on cs_aro (step 2, its own pre-registration): that result is reported. A FAIL there limits DEPTH to w_free; it does not block it"
+ },
+ "reading_schedule": "BURST forward: 2026-12-14, then monthly, alongside the binance.us depth check. DEPTH forward: monthly fire and loser count; the verdict at >= 30 losers (estimated May 2027). G0: when gate.json opens (84-day fallback about 2027-01-08)",
+ "outcome": {
+  "ADOPT_DRY_RUN": "all gates pass -> the candidate runs in a separate dry-run bot (never pids 2661 / 41849) for >= 28 days, stake settings unchanged. Real-money use is the user's decision after that",
+  "NOT_ADOPTED": "named gate failed -> diagnose before any re-test (no re-tuning on the same window)",
+  "WAIT_COST / WAIT_FORWARD": "no decision; re-read on schedule"
+ },
+ "frozen_settings": "base stake 150, wallet 2500 (3500 for JOINT); weights 2/(1+s) thin or burst, 1/(1+s) otherwise; s = trailing 90-day share (DEPTH), BURST_SHARES (BURST); no other parameter may change between this file and the decision",
+ "nothing_adopted": true
+}
