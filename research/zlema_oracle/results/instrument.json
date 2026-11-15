@@ -1,0 +1,43 @@
+{
+ "nnp": {
+  "off_identity_f00": true,
+  "off_identity_f08": true,
+  "model_keys": true,
+  "perfect_changes_trades": {
+   "zl12_h4": true,
+   "zl12_h16": true,
+   "zl12_h48": true,
+   "zl24_h4": true,
+   "zl24_h16": true,
+   "zl24_h48": true,
+   "zl48_h4": true,
+   "zl48_h16": true,
+   "zl48_h48": true,
+   "raw_h4": true,
+   "raw_h16": true,
+   "raw_h48": true
+  },
+  "ok": true
+ },
+ "wfree": {
+  "off_identity_f00": true,
+  "off_identity_f08": true,
+  "model_keys": true,
+  "perfect_changes_trades": {
+   "zl12_h4": true,
+   "zl12_h16": true,
+   "zl12_h48": true,
+   "zl24_h4": true,
+   "zl24_h16": true,
+   "zl24_h48": true,
+   "zl48_h4": true,
+   "zl48_h16": true,
+   "zl48_h48": true,
+   "raw_h4": true,
+   "raw_h16": true,
+   "raw_h48": true
+  },
+  "ok": true
+ },
+ "ok": true
+}

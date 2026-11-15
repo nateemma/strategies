@@ -1,0 +1,26 @@
+{"book": "nnp", "tag": "off", "ok": true, "last": " in 0.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_nnp_off_seed1.json"}
+{"book": "wfree", "tag": "off", "ok": true, "last": "n 0.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_wfree_off_seed1.json"}
+{"book": "nnp", "tag": "zl12_h4", "ok": true, "last": "3.1 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_nnp_zl12_h4_seed1.json"}
+{"book": "wfree", "tag": "zl12_h4", "ok": true, "last": "4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_wfree_zl12_h4_seed1.json"}
+{"book": "nnp", "tag": "zl12_h16", "ok": true, "last": ".4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_nnp_zl12_h16_seed1.json"}
+{"book": "wfree", "tag": "zl12_h16", "ok": true, "last": " min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_wfree_zl12_h16_seed1.json"}
+{"book": "nnp", "tag": "zl12_h48", "ok": true, "last": ".4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_nnp_zl12_h48_seed1.json"}
+{"book": "wfree", "tag": "zl12_h48", "ok": true, "last": " min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_wfree_zl12_h48_seed1.json"}
+{"book": "nnp", "tag": "zl24_h4", "ok": true, "last": "3.2 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_nnp_zl24_h4_seed1.json"}
+{"book": "wfree", "tag": "zl24_h4", "ok": true, "last": "5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_wfree_zl24_h4_seed1.json"}
+{"book": "nnp", "tag": "zl24_h16", "ok": true, "last": ".4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_nnp_zl24_h16_seed1.json"}
+{"book": "wfree", "tag": "zl24_h16", "ok": true, "last": " min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_wfree_zl24_h16_seed1.json"}
+{"book": "nnp", "tag": "zl24_h48", "ok": true, "last": ".5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_nnp_zl24_h48_seed1.json"}
+{"book": "wfree", "tag": "zl24_h48", "ok": true, "last": " min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_wfree_zl24_h48_seed1.json"}
+{"book": "nnp", "tag": "zl48_h4", "ok": true, "last": "3.2 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_nnp_zl48_h4_seed1.json"}
+{"book": "wfree", "tag": "zl48_h4", "ok": true, "last": "3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_wfree_zl48_h4_seed1.json"}
+{"book": "nnp", "tag": "zl48_h16", "ok": true, "last": ".1 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_nnp_zl48_h16_seed1.json"}
+{"book": "wfree", "tag": "zl48_h16", "ok": true, "last": " min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_wfree_zl48_h16_seed1.json"}
+{"book": "nnp", "tag": "zl48_h48", "ok": true, "last": ".2 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_nnp_zl48_h48_seed1.json"}
+{"book": "wfree", "tag": "zl48_h48", "ok": true, "last": " min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_wfree_zl48_h48_seed1.json"}
+{"book": "nnp", "tag": "raw_h4", "ok": true, "last": " 3.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_nnp_raw_h4_seed1.json"}
+{"book": "wfree", "tag": "raw_h4", "ok": true, "last": ".3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_wfree_raw_h4_seed1.json"}
+{"book": "nnp", "tag": "raw_h16", "ok": true, "last": "3.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_nnp_raw_h16_seed1.json"}
+{"book": "wfree", "tag": "raw_h16", "ok": true, "last": "3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_wfree_raw_h16_seed1.json"}
+{"book": "nnp", "tag": "raw_h48", "ok": true, "last": "3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_nnp_raw_h48_seed1.json"}
+{"book": "wfree", "tag": "raw_h48", "ok": true, "last": "3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_zo_wfree_raw_h48_seed1.json"}
