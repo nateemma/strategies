@@ -1,0 +1,34 @@
+{
+ "feature": "056-zlema-target-nnpredict",
+ "status": "REGISTERED 2026-11-15 on commit. User decision 2026-11-15: option 2 -- retrain NNPredict on the ZLEMA target directly, time one fold first.",
+ "question": "Does NNPredict trained on a ZLEMA-smoothed 16-bar target trade better, after costs, than the same model trained on the raw 16-bar target, on the same purged windows?",
+ "disclosure_R0": "Read before this file: 055 stage 1 (perfect knowledge: ZLEMA ceiling exists on the NNPredict book; ZLEMA minus RAW net5 positive in both eras only for zl12_h16, +403 / +710; zl24_h16 -2,114 / -1,521) and 055 stage-2 predictors (logistic BA on candidate bars: zl12_h16 .58/.56, zl24_h16 .59/.55, raw_h16 .505/.50; null control failed 4/42 era-cells, unresolved). The timing fold (tgt_zl24_16 f00) was TRAINED ONLY, never evaluated, before this file was committed. The timing fold's training step printed its IN-SAMPLE backtest on the training range 2021-01-01..2022-12-31 (tgt_zl24_16 f00: 3,096 trades, -26.7%; val rho 0.34, early stop at epoch 39); no out-of-sample result was produced.",
+ "arms": {
+  "tgt_raw16": "CONTROL. NNP_TGT_RAW16 = NNPredict_LSTM_RawInd trained on the raw-close target at H=16: clip((c[i+16]-c[i])/c[i]/atr_pct[i+16], +-8)/8",
+  "tgt_zl12_16": "NNP_TGT_ZL12_16: the same with c replaced by ZLEMA-12(close)",
+  "tgt_zl24_16": "NNP_TGT_ZL24_16: the same with ZLEMA-24(close)"
+ },
+ "held_fixed": "inputs (raw_ind; HORIZON stays 4, so recent_gain / current_gain are the default's), architecture, seed 1, gbb gate + operating point and all exits = the NNPredict defaults. Only get_training_labels differs (NNPredict/_zlema_target.py; tests utils/tests/test_zlema_target.py).",
+ "thresholds": "NOT re-derived. The signal gate is scale-invariant by construction (z-score of the prediction vs its own rolling 200-bar mean/std, entry_z 1.0, and a rolling 60th-percentile |pred| floor), introduced after the 2026-05 label-smoothing failure for exactly this case, so smoother predictions do not change its firing rate mechanically. This replaces the earlier 'thresholds re-derived on training data' wording (no fit-free procedure exists for it); signal rates are reported so a degenerate gate shows.",
+ "windows": "plan_nnp_lstm_ind_default's 15 test folds; train_timerange ends 1 day before test_start (040 T053 purge; the label reads 16 bars = 4 h). Every arm trains its own weights; one process at a time.",
+ "eras": {
+  "early": "f00-f07",
+  "late": "f08-f14"
+ },
+ "execution": "config_wf.json; fee 0.10%/side by the backtest; slippage 5 bps/side (verdict) and 15 (sensitivity); net = sum(profit_abs) - sum(stake * 2 * s)",
+ "instrument": {
+  "keys": "the three arms' model keys differ from each other and from NNPredict_LSTM_RawInd (07e32383f6647d1f); every fold record carries its arm's key",
+  "labels": "utils/tests/test_zlema_target.py passes (raw arm = point return at H=16; ZLEMA arm = the smoothed series; a label at t is unchanged by data after t+H)",
+  "liveness": "every arm has trades in both eras; per-fold entry counts reported",
+  "fail": "INSTRUMENT_FAILED: no verdict is read"
+ },
+ "rule": {
+  "PASS": "a ZLEMA arm PASSES iff in BOTH eras its net5 > 0 AND its net5 > tgt_raw16's net5",
+  "reported": "net15; per-fold net5 difference vs tgt_raw16 (count of folds won); net5 vs the nnp_lstm_ind_default records (unpurged, H=4 target: context only) and vs the w_free records (the width bar)",
+  "verdict": "per ZLEMA arm: PASS or FAIL. Both arms are judged; no multiplicity correction (2 arms), stated here."
+ },
+ "meaning": "PASS = the smoothed target beats the raw target for NNPredict on this book; it licenses an adoption study (seed 2 replication, comparison with w_free), never adoption. FAIL = no ZLEMA target for NNPredict at H=16 on this setup.",
+ "refusals": "results must post-date this file's commit; a missing or failed fold; a model key equal to another arm's",
+ "cost_estimate": "timing 2026-11-15: tgt_zl24_16 f00 trained in 2.5 min (shortest window); later folds up to ~2.7x the data, ~4-7 min each; 3 arms x 15 folds ~3-3.5 h incl. evaluation, one process at a time. f00 of tgt_zl24_16 reuses the timing weights (deterministic per seed).",
+ "nothing_adopted": true
+}
