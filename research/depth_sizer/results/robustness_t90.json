@@ -1,0 +1,218 @@
+{
+ "arm": "d3_free_t90_b150w",
+ "control": "w_free_b150w",
+ "d3": {
+  "total": 12.16,
+  "halves": {
+   "early": 4.15,
+   "late": 8.01
+  },
+  "trades": {
+   "arm": 982,
+   "ctl": 982,
+   "matched": 981,
+   "arm_only": 1,
+   "ctl_only": 1
+  },
+  "by_pair": {
+   "AAVE/USDT": 2.61,
+   "AVAX/USDT": 0.67,
+   "BCH/USDT": 0.63,
+   "DOT/USDT": 1.42,
+   "LINK/USDT": 1.01,
+   "LTC/USDT": -0.74,
+   "NEAR/USDT": 1.91,
+   "SOL/USDT": 0.39,
+   "XRP/USDT": 2.14,
+   "ZEC/USDT": 2.12
+  },
+  "lopo": {
+   "AAVE/USDT": {
+    "total": 9.55,
+    "early": 3.23,
+    "late": 6.31
+   },
+   "AVAX/USDT": {
+    "total": 11.48,
+    "early": 3.74,
+    "late": 7.74
+   },
+   "BCH/USDT": {
+    "total": 11.52,
+    "early": 3.56,
+    "late": 7.96
+   },
+   "DOT/USDT": {
+    "total": 10.74,
+    "early": 3.56,
+    "late": 7.18
+   },
+   "LINK/USDT": {
+    "total": 11.15,
+    "early": 3.24,
+    "late": 7.91
+   },
+   "LTC/USDT": {
+    "total": 12.9,
+    "early": 4.65,
+    "late": 8.25
+   },
+   "NEAR/USDT": {
+    "total": 10.25,
+    "early": 3.76,
+    "late": 6.48
+   },
+   "SOL/USDT": {
+    "total": 11.77,
+    "early": 4.19,
+    "late": 7.58
+   },
+   "XRP/USDT": {
+    "total": 10.02,
+    "early": 3.54,
+    "late": 6.48
+   },
+   "ZEC/USDT": {
+    "total": 10.03,
+    "early": 3.84,
+    "late": 6.19
+   }
+  },
+  "by_quarter": {
+   "2023Q1": 0.39,
+   "2023Q2": 0.69,
+   "2023Q3": 0.39,
+   "2023Q4": 0.16,
+   "2024Q1": 2.0,
+   "2024Q2": -0.95,
+   "2024Q3": -0.16,
+   "2024Q4": 1.59,
+   "2025Q1": 2.36,
+   "2025Q2": -0.21,
+   "2025Q3": 0.1,
+   "2025Q4": 4.01,
+   "2026Q1": 1.02,
+   "2026Q2": 0.43,
+   "2026Q3": 0.34
+  },
+  "drop_top_k_gain": {
+   "5": 7.64,
+   "10": 6.08,
+   "20": 3.67
+  },
+  "top10_share_of_total": 0.5,
+  "by_tag": {
+   "thin": 17.34,
+   "deep": -5.96,
+   "ctl_only": 0.78
+  }
+ },
+ "placebo": {
+  "total": 2.87,
+  "halves": {
+   "early": 2.94,
+   "late": -0.07
+  },
+  "trades": {
+   "arm": 981,
+   "ctl": 982,
+   "matched": 980,
+   "arm_only": 1,
+   "ctl_only": 2
+  },
+  "by_pair": {
+   "AAVE/USDT": -0.05,
+   "AVAX/USDT": 0.82,
+   "BCH/USDT": 0.19,
+   "DOT/USDT": 0.38,
+   "LINK/USDT": 0.54,
+   "LTC/USDT": -0.2,
+   "NEAR/USDT": 1.1,
+   "SOL/USDT": 0.73,
+   "XRP/USDT": 0.75,
+   "ZEC/USDT": -1.39
+  },
+  "lopo": {
+   "AAVE/USDT": {
+    "total": 2.92,
+    "early": 2.9,
+    "late": 0.02
+   },
+   "AVAX/USDT": {
+    "total": 2.05,
+    "early": 2.53,
+    "late": -0.48
+   },
+   "BCH/USDT": {
+    "total": 2.68,
+    "early": 2.67,
+    "late": 0.01
+   },
+   "DOT/USDT": {
+    "total": 2.49,
+    "early": 2.87,
+    "late": -0.38
+   },
+   "LINK/USDT": {
+    "total": 2.33,
+    "early": 2.38,
+    "late": -0.05
+   },
+   "LTC/USDT": {
+    "total": 3.07,
+    "early": 3.03,
+    "late": 0.04
+   },
+   "NEAR/USDT": {
+    "total": 1.77,
+    "early": 2.11,
+    "late": -0.33
+   },
+   "SOL/USDT": {
+    "total": 2.14,
+    "early": 2.03,
+    "late": 0.11
+   },
+   "XRP/USDT": {
+    "total": 2.12,
+    "early": 2.51,
+    "late": -0.39
+   },
+   "ZEC/USDT": {
+    "total": 4.26,
+    "early": 3.43,
+    "late": 0.83
+   }
+  },
+  "by_quarter": {
+   "2023Q1": 0.04,
+   "2023Q2": 0.65,
+   "2023Q3": -0.49,
+   "2023Q4": 1.13,
+   "2024Q1": 0.77,
+   "2024Q2": 1.39,
+   "2024Q3": -0.37,
+   "2024Q4": -0.23,
+   "2025Q1": 0.19,
+   "2025Q2": -0.29,
+   "2025Q3": 0.11,
+   "2025Q4": -0.2,
+   "2026Q1": -0.01,
+   "2026Q2": 0.21,
+   "2026Q3": -0.03
+  },
+  "drop_top_k_gain": {
+   "5": 1.06,
+   "10": 0.1,
+   "20": -1.4
+  },
+  "top10_share_of_total": 0.964,
+  "by_tag": {
+   "thin": 8.58,
+   "deep": -6.36,
+   "ctl_only": 0.65
+  }
+ },
+ "verdict": "BROAD",
+ "failed": []
+}
