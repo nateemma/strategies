@@ -135,3 +135,18 @@
   are thin in both (day-shuffle null 0.2 / 5.7, p < 0.001). 41 of the 49 come from one episode on 10-29/30.
 - **Episodes:** binance.us catches 3 of 5 archive thin episodes at 1% and 10 of 27 at 5% (within ±1 h). It sees the
   big market-wide thinning and misses most small ones. That is too few independent episodes to call it a proxy.
+- **Option 1, ±1% band (11-14):** binance.us depth is recomputed within ±1% of mid, the archive's definition,
+  instead of summing the top 20 levels. 26 of 28,020 snapshots have nothing within ±1% on one side and are dropped.
+
+  | live definition | level / change / daily corr | 1% tail: episodes caught | 5% tail: episodes caught |
+  |---|---|---|---|
+  | top-20 levels (before) | 0.33 / 0.21 / 0.33 | 3 of 5 | 10 of 27 |
+  | ±1% band, 10 pairs | 0.42 / 0.34 / 0.46 | 4 of 5 | 10 of 27 |
+  | ±1% band, 5 pairs whose top 20 fully reaches ±1% | 0.25 / 0.10 / 0.29 | 3 of 8 | 6 of 25 |
+
+  - The band definition helps modestly. Per-pair D1 is still ≈ 0 except LTC (0.55).
+  - The like-for-like comparison on fully covered pairs is *worse*. So the remaining gap comes from the venue, not
+    the measurement: binance.us pair books move independently of Binance futures, and only market-wide events are
+    shared.
+  - binance.us band-D3 swings more than the archive's (sd 0.13 vs 0.10; cut a fires 38 vs 21), so any live use
+    needs the rank-matched cut b.
