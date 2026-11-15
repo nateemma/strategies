@@ -1,0 +1,10 @@
+{
+ "sha256": "65f8e896d1254c19a75d37fe034bec7f51bc1551287aa9fb8fd3b1000b3c7a46",
+ "control": "cs_aro_b150w35",
+ "fallback_share_of_bars": 0.3982,
+ "s_d_quantiles": [
+  0.027,
+  0.25,
+  0.444
+ ]
+}
