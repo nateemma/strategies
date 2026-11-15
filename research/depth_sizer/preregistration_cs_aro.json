@@ -1,0 +1,35 @@
+{
+ "title": "054 step 2: the t90 depth sizer on the cs_aro reference book",
+ "date": "2026-11-15",
+ "user_decision": "2026-11-15: 'do 1 then 3, then 2 if warranted'; step 1 (robustness_t90, 5d40d180) = BROAD",
+ "why": "054 measured the sizer on the model-free w_free book. cs_aro (the NNNC reference) stakes by the control model's agree flag. This tests whether the depth gain carries over and composes with that sizer",
+ "not_blind": "same 2023-26 data and the same D3 feature as 054; cs_aro-with-depth P&L has never been read",
+ "config": "config_wf_b150w35.json (base 150, wallet 3500) for the control and every arm; the cs_aro stakes vary (agree weights), and 3500 gives headroom for x2",
+ "arms": {
+  "cs_aro_b150w35": "NNNC_CS_ARO f00-f14 (control), plan from plan_cs_aro.json (same thresholds)",
+  "d3cs_neutral_t90_b150w35": "NNNC_D3_CS_ARO_NEUTRAL_T90, weights (1, 1), f00 and f08 (check i)",
+  "d3cs_t90_b150w35": "NNNC_D3_CS_ARO_T90 f00-f14: (DepthSizerMixin, NNNC_CS_ARO), stake = cs_aro's stake x 2/(1+s) thin or 1/(1+s) deep",
+  "d3cs_placebo_t90_b150w35": "NNNC_D3_CS_ARO_PLACEBO_T90 f00-f14: the bar-hash placebo at the same share"
+ },
+ "shares": "results/shares_t90_cs_aro.feather from ref_book shares: the 054 amendment-2 recipe (trailing 90 d, MIN 10, same fallback) on cs_aro_b150w35 entries instead of w_free's; flags only, no P&L",
+ "model_key": "every arm must keep NNNC_CS_ARO's model key (ec1ada7bc813568f): models are reused, never retrained",
+ "instrument": {
+  "i_neutral": "d3cs_neutral trades_hash == cs_aro_b150w35 on f00 and f08",
+  "ii_liveness": "as 054 (realised thin/deep stake multiplier vs control, dose >= 1.5, no untagged trades)",
+  "iii_flag": "thin tag == independent D3 < log(0.7) on >= 99% of trades",
+  "iv_entries": "arm and placebo (pair, open_date) match >= 98% of the control's",
+  "v_capital": "mean stake vs control within +-10% in each half (two-sided)",
+  "fail": "INSTRUMENT_FAILED: no P&L is read"
+ },
+ "rule": {
+  "judge": "research.nnnc_switches.judge.judge_one, maps as 054 preregistration_t90.json; decision = research.depth_sizer.judge.decide (PASS needs judge_one PASS, paired IMPROVED, arm paired delta > placebo's, both half gains >= 1 pp)",
+  "paired_map": {"IMPROVED": "pass", "UNCHANGED": "pass", "WORSENED": "fail", "INCONCLUSIVE_UNDERPOWERED": "pass", "INCONCLUSIVE_ARM_LOSES": "pass", "INCONCLUSIVE_ABSORBED": "inconclusive", "UNRESOLVABLE": "inconclusive"},
+  "risk_map": {"IMPROVED": "pass", "UNCHANGED": "pass", "WORSENED": "fail", "UNRESOLVABLE": "inconclusive"},
+  "min_control_trades": 200
+ },
+ "meaning": "feeds G2 of research/sizer_adoption/preregistration.json: a FAIL limits DEPTH to w_free, it does not block it",
+ "folds": ["f00", "f01", "f02", "f03", "f04", "f05", "f06", "f07", "f08", "f09", "f10", "f11", "f12", "f13", "f14"],
+ "early": ["f00", "f01", "f02", "f03", "f04", "f05", "f06", "f07"],
+ "late": ["f08", "f09", "f10", "f11", "f12", "f13", "f14"],
+ "nothing_adopted": true
+}
