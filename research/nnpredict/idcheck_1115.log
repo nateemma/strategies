@@ -1,0 +1,11 @@
+[08:48:14] f00: generating NNP_IDCHK_f00
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[08:48:18] f00: model already present — skipping training
+[08:48:18] f00: model OK; evaluating 20230101-20230401
+[08:48:32] f00: evaluated  n_trades=406
+[08:48:32] f08: generating NNP_IDCHK_f08
+[08:48:32] f08: model already present — skipping training
+[08:48:32] f08: model OK; evaluating 20241221-20250321
+[08:48:47] f08: evaluated  n_trades=561
+[08:48:47] DONE 2/2 folds in 0.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_nnp_default_idcheck_1115_seed1.json
