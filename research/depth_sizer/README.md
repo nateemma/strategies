@@ -67,3 +67,20 @@
 - **Joint depth × burst now ADDS** (it was NO_ADD under the lagging share).
 - **Not blind:** this re-run was chosen after amendment 1's P&L had been read, on the same 2023-26 data. Both 054
   verdicts are confirmations on the data that suggested the sign. The blind test is 053's forward reading.
+
+## Step 2: the t90 depth sizer on cs_aro (464e06e3 `preregistration_cs_aro.json`, `ref_book.py`): PASS
+- **Setup:** control cs_aro_b150w35 (base 150, wallet 3500); the thin share is trailing 90 days from cs_aro's own
+  entries. Models are reused (key ec1ada7bc813568f).
+- **Instrument (all pass):** neutral identical on f00 and f08; dose 1.73; flag agreement 100%; entries 100%;
+  capital 1.06 / 1.00 (placebo 1.01 / 0.96).
+
+| arm vs cs_aro | early | late | paired | risk |
+|---|---|---|---|---|
+| **depth sizer** | +3.84 | +4.07 | **+7.90 pp, IMPROVED, p 0.0008** (CI 0.84-3.63 pp/yr) | Sharpe and maxDD UNCHANGED |
+| placebo | +2.47 | −1.65 | +0.82, UNCHANGED, p 0.56 | UNCHANGED |
+
+- **Carries over and composes with cs_aro's agree sizer,** but it is smaller than on w_free (+7.90 vs +12.15 pp,
+  about 2.1 vs 3.3 %/yr). Part of the depth gain overlaps what the control model already stakes up.
+- **Same caveat as 054:** early is close to the placebo (+3.84 vs +2.47), so the clear separation is late.
+- **Not blind:** same data and feature. This feeds G2 of research/sizer_adoption/preregistration.json: PASS, so
+  DEPTH is not limited to w_free.

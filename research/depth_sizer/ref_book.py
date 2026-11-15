@@ -146,7 +146,7 @@ def BI_refusals(rids) -> list[str]:
 
 
 def instrument() -> int:
-    ctl = control()
+    ctl = BI.trades(CTL)   # raw (string open_date), as the 054 checks expect
     out, ok = {}, True
     for f in ("f00", "f08"):
         a = C.ARMS_DIR / f"d3cs_neutral_t90_b150w35_{f}_{f.upper()}.json"

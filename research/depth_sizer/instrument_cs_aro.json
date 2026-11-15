@@ -1,0 +1,99 @@
+{
+ "i_neutral": {
+  "f00": true,
+  "f08": true,
+  "ok": true
+ },
+ "ii_liveness": {
+  "folds_eligible": 11,
+  "folds_thin_higher": 11,
+  "mult_by_fold": {
+   "f00": [
+    1.4244,
+    0.7174
+   ],
+   "f01": [
+    1.5812,
+    0.7938
+   ],
+   "f02": [
+    1.2525,
+    0.6816
+   ],
+   "f04": [
+    1.5206,
+    0.8055
+   ],
+   "f05": [
+    1.4305,
+    0.7236
+   ],
+   "f06": [
+    1.2622,
+    0.7113
+   ],
+   "f07": [
+    1.6567,
+    0.9185
+   ],
+   "f08": [
+    1.4873,
+    0.8394
+   ],
+   "f11": [
+    1.648,
+    0.8997
+   ],
+   "f12": [
+    1.4738,
+    0.9366
+   ],
+   "f14": [
+    1.6275,
+    0.9445
+   ]
+  },
+  "dose": 1.7261,
+  "thin_share": 0.2312,
+  "untagged": 0,
+  "ok": true
+ },
+ "iii_flag": {
+  "n": 931,
+  "agreement": 1.0,
+  "ok": true
+ },
+ "iv_entries": {
+  "d3": {
+   "n_arm": 931,
+   "n_ctl": 930,
+   "matched_share_of_ctl": 1.0,
+   "only_arm": 1,
+   "only_ctl": 0,
+   "ok": true
+  },
+  "placebo": {
+   "n_arm": 930,
+   "n_ctl": 930,
+   "matched_share_of_ctl": 1.0,
+   "only_arm": 0,
+   "only_ctl": 0,
+   "ok": true
+  },
+  "ok": true
+ },
+ "v_capital": {
+  "d3": {
+   "early": 1.0627,
+   "late": 0.9995,
+   "ok": true
+  },
+  "placebo": {
+   "early": 1.0097,
+   "late": 0.9621,
+   "ok": true
+  },
+  "ok": true
+ },
+ "ok": true
+}
