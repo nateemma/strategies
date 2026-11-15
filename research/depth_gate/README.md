@@ -150,3 +150,23 @@
     shared.
   - binance.us band-D3 swings more than the archive's (sd 0.13 vs 0.10; cut a fires 38 vs 21), so any live use
     needs the rank-matched cut b.
+
+## Venue question: at what stake would a deeper venue beat binance.us? (`size_curve.py`, descriptive)
+- **Method:** binance.us round-trip cost by stake size, from walking the recorded top-20 books (2026-10-16 → 11-14,
+  10 pairs), weighted by w_free trade counts per pair. Where the 20 levels run out, the cost is a lower bound.
+
+  | stake (USDT) | 150 | 300 | 1,000 | 2,500 | 5,000 | 10,000 | 25,000 |
+  |---|---|---|---|---|---|---|---|
+  | round trip (bps) | 15.5 | 16.1 | 18.2 | 21.7 | 26.9 | 87.7 | 404 |
+
+- **Break-even** = the stake where the binance.us cost exceeds another venue's extra fee. It assumes that venue has
+  zero spread and impact, the best case for it. Fees are lowest published tiers vs the backtest's 20 bps round trip.
+  - Kraken maker (+30 bps): about 5,000-5,500.
+  - Kraken taker (+60 bps): about 7,500-8,000.
+  - Coinbase taker (+100 bps): about 10,500.
+- **Pairs differ:** thin pairs (DOT, AAVE, AVAX) cross +30 bps at about 2,500-5,000. SOL and XRP never do, even at
+  50,000.
+- **Capacity:** at 10,000 the recorded book runs out in 72% of DOT and 56% of AVAX snapshots.
+- **Conclusion:** at today's 150-300 stakes, binance.us is the cheaper venue, since the cost is almost all spread.
+  A venue switch pays only at stakes of about 5,000-10,000 (wallets of about 80-170k at 6% per trade). At that
+  size the binding issue is capacity, not fees.
