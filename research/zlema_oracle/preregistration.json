@@ -1,0 +1,72 @@
+{
+ "feature": "055-zlema-trend-oracle",
+ "status": "REGISTERED 2026-11-15 on commit. User decisions 2026-11-15: spans 12, 24 and 48; horizons 4, 16, 48 confirmed; w_free judged too (both books under the same rule).",
+ "question": "Is a ZLEMA-smoothed trend a better TARGET for NNPredict than the raw forward return? Smoothing makes the target easier to predict but may make it worth less. Two parts: (1) the value of PERFECT knowledge of each target as an entry confirmation, after costs; (2) if it has value, whether the skill a forecaster needs (break-even balanced accuracy, BA) is reachable BEYOND what is already known at t.",
+ "nnpredict_status": "Identity check 2026-11-15: the adopted default (plan_nnp_lstm_ind_default) re-run on current code reproduces the 039 records on f00 and f08 exactly (trades_hash, model key, framework sha). The 039 records serve as off/control here. Legacy (unpurged) training windows, as recorded.",
+ "disclosure_R0": "Read before this file: 039's verdicts (NNPredict standalone loses; deciles rank 1-2 h outcomes inverted, 8 h weakly right); 049 (ZLEMA crossovers 2-17 bars earlier than EMA at equal whipsaw, but crossover trading loses after costs); 047 (crossings mechanically predictable, value = own return); the 2026-05 NNPredict label-smoothing failure. No oracle of any ZLEMA or raw-return target has been run on NNPredict.",
+ "books": {
+  "nnp": "NNPredict default (NNPredict_LSTM_RawInd, gbb gate + operating point), plan_nnp_lstm_ind_default, 15 folds; off = the 039 records (nnp_lstm_ind_default)",
+  "wfree": "w_free gbb width book (NNNC_W_FREE), plan_w_free, 15 folds; off = the w_free records"
+ },
+ "targets": {
+  "ZLEMA": "z = EMA_n(2*close - close.shift(L)), L = (n - 1) // 2 (EMA adjust=False, span n); value = log(z[t+h] / z[t]); bit = value > 0",
+  "RAW": "value = log(close[t+h] / close[t]); bit = value > 0 (the unsmoothed comparator, same horizons)",
+  "h_bars": [
+   4,
+   16,
+   48
+  ],
+  "nan": "last h bars of each window -> bit 0 (never entered)",
+  "applied": "LeakOracle AND on the book's final entry signal; entries only; magnitude sigma = trailing_sigma(close, h)",
+  "spans": [
+   12,
+   24,
+   48
+  ]
+ },
+ "eras": {
+  "early": "f00-f07",
+  "late": "f08-f14",
+  "E0_2022": "not available for NNPredict (no Y22 weights); omitted"
+ },
+ "execution": "as 044: config_wf.json, existing weights only (model_source; a missing model fails the fold), fee 0.10%/side applied by the backtest, slippage 5 bps/side (verdict) and 15 (sensitivity); net = sum(profit_abs) - sum(stake * 2 * s)",
+ "stage_1_gate": {
+  "arms": "per book: perfect cells for ZLEMA (3 spans x 3 h) and RAW (3 h) = 12 cells x 15 folds; off from the records",
+  "rule": "a (book, cell) PASSES iff in BOTH eras perfect net5 > 0 AND perfect net5 > off net5",
+  "comparison": "reported per (book, h): ZLEMA perfect net minus RAW perfect net (does smoothing cost value?)",
+  "stop": "a book with no passing ZLEMA cell -> DONT_BUILD_NO_CEILING for that book; stage 2 runs only on books and cells that pass"
+ },
+ "stage_2_if_a_ZLEMA_cell_passes": {
+  "ladder": "044's flip and magnitude grids, seeds 1-5, on the passing ZLEMA cells AND the RAW cell at the same h",
+  "break_even": "B(target, h, era) = 044's definition (magnitude governs)",
+  "predictors": {
+   "persistence": "BASELINE: the bit already implied at t: sign of log(z[t] / z[t-h]) for ZLEMA, of log(close[t] / close[t-h]) for RAW",
+   "logistic": "C = 1.0 on persistence features + ZLEMA slopes at 1, 4, 16 bars, RSI14, ADX14, ATR%, atr_pct_roll, relative volume, log returns over 1, 4, 16, 48 bars",
+   "nnpredict_replay": "descriptive: the sign of NNPredict's own recorded prediction as a predictor of each bit",
+   "null": "logistic on day-block-permuted labels; its BA CI must contain 0.5 in every era",
+   "achievable": "A = BA on the book's candidate bars with a 96-bar day-block bootstrap 95% CI; for non-persistence predictors also A - A(persistence), paired CI. Walk-forward per window, training candidates dated < test_start - h bars"
+  }
+ },
+ "verdict": {
+  "BUILD_ZLEMA_TARGET": "for some h, a ZLEMA cell has a non-persistence predictor with A >= B in BOTH eras, its A - A(persistence) lower CI bound > 0 in both, AND its margin (A - B) exceeds the best RAW predictor's margin at that h in both eras (smoothing must beat predicting the raw return)",
+  "PERSISTENCE_ONLY": "only persistence reaches B (report it as a simple rule, no model)",
+  "DONT_BUILD": "otherwise",
+  "meaning": "BUILD licenses training NNPredict on the ZLEMA target, as its own pre-registered feature, with the signal thresholds re-derived for the smoother predictions (2026-05 lesson). Never adoption",
+  "per_book": "each book gets its own verdict under the same rule"
+ },
+ "edge_diagnostics (descriptive)": {
+  "revision": "ZLEMA is causal; check it: values at T computed on data to T and to T+96 must be identical (0 revisions expected)",
+  "turning_point_lag": "median bars between turning points of a centred 25-bar MA (offline reference) and of ZLEMA-24 / EMA-24, per era",
+  "noise": "std of the 1-bar change of ZLEMA-24 vs EMA-24 (noise amplification of the de-lagging step)",
+  "known_share": "share of each target's bit already decided by persistence, per h"
+ },
+ "refusals": "results must post-date this file's commit; a missing window; the null control failed; a model key != the 039 record's",
+ "cost_estimate": "stage 1: 24 cells x 15 folds plus 4 off-identity folds, about 1.5-2 h, one process at a time",
+ "nothing_adopted": true,
+ "instrument": {
+  "off_identity": "each book's oracle base class in mode off reproduces its off record's trades_hash on f00 and f08",
+  "model_key": "every cell's fold records carry the off record's model key",
+  "perfect_changes_trades": "every perfect cell's trade set differs from off in both eras",
+  "fail": "INSTRUMENT_FAILED: no gate is read"
+ }
+}
