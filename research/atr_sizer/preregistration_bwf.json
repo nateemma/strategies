@@ -1,0 +1,21 @@
+{
+ "feature": "056o-bb-width-filter-b150",
+ "status": "REGISTERED 2026-11-16 on commit. User decision 2026-11-16: 'Run a bb_width filter arm in freqtrade first' (before the deferred blind f15 fold).",
+ "question": "On the tgt_raw16 NNPredict book at stake 150, does skipping entries whose signal-bar bb_width is at or below the fold's training-median cut beat the unsized book and ten random filters of the same share, in both eras?",
+ "disclosure": "Read before this file: 056k (verdict_filter.json): ATR filter net5 early ctl +34 / atrf +383 / placebo mean -50, late -683 / -81 / -443. 056m (verdict_bbw.json, offline, stake 900, linear stake approximation): bb_width median filter kept 35.4% / 38.3% of trades, net5 +6,145 / +1,234 vs ATR filter +4,477 / -191 (random p 0.0000 / 0.0003). No bb_width filter number exists in freqtrade.",
+ "config_folds_models": "as 056j/k: config_wf_b150w.json, f02-f14, tgt_raw16 weights by model key (model_source NNP_TGT_RAW16)",
+ "flag": "bb_width = 4 x std(close, 20, ddof=1) / mean(close, 20) at the signal bar (the analyzed dataframe's last row), computed in the mixin from close (056m's definition, not the strategy's possibly scaled column); hi = bb_width > the 056m cut for the fold (verdict_bbw.json bw_cuts: median over 055 nnp candidate bars dated < test_start - 16 bars), stored as bw_cuts.json keyed by MODEL_TRAIN_TIMERANGE",
+ "arms": {
+  "ctl_b150": "the existing 056j control results",
+  "bwf_b150": "NNP_TGT_RAW16_BWF_B150: ATR_SOURCE 'bbw', ATR_WEIGHTS (1.0, 0.0): stake x1 above the cut, x0 (no entry) at or below",
+  "plw01_b150 .. plw10_b150": "the same (1.0, 0.0) on the seeded hash of (pair, signal bar) below 0.37 (the mean of 056m's offline kept shares, disclosed above), seeds 301..310"
+ },
+ "instrument": "no executed bwf_b150 or plw trade may have a logged weight of 0 (else REFUSED); bwf_b150 hi flag vs offline bb_width (research/atr_sizer/bbw.py bb_width) > cut agreement >= 99% on executed trades (else REFUSED); mixin unit test for the bbw source passes before any run. Reported: trade counts and kept share per arm, capital-time (sum of stake x hours open)",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15 reported",
+ "rule": {
+  "PASS": "in BOTH eras: (a) bwf_b150 net5 > ctl_b150 net5; (b) daily net5 of bwf_b150 minus the MEAN daily net5 of the ten placebo filters, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "reported": "rank among the placebo filters; net5 per 10k stake-hours (bwf vs ctl vs placebo mean); bwf vs the 056k ATR filter atrf_b150: net5, net5 per capital-time, and the daily-difference bootstrap CI (descriptive, not judged)",
+  "meaning": "PASS = the bb_width filter is a candidate for the blind f15 fold alongside the 056k ATR filter (which to freeze is a separate decision informed by the reported head-to-head); FAIL = the offline width advantage does not survive freqtrade's path at stake 150."
+ },
+ "nothing_adopted": true
+}
