@@ -1,6 +1,6 @@
 """056i: per-fold ATR cuts, the three arm classes and their fold plans (preregistration.json). Runs nothing.
 
-    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.atr_sizer.build [--b150 | --filter | --rtilt]
+    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.atr_sizer.build [--b150 | --filter | --rtilt | --brk]
 """
 from __future__ import annotations
 
@@ -55,6 +55,9 @@ RUNS_R150 = {
                             f'    ATR_WEIGHTS = (1.0, 0.0)\n    R_SOURCE = "placebo"\n    R_PLACEBO_SEED = {200 + k}\n')
        for k in range(1, 11)},
 }
+
+#: 056n (preregistration_brk.json): breakout_gbb arms (hand-written classes, no mixin), on B150
+RUNS_BRK = {"brk_b150": ("NNP_TGT_RAW16_BRK", FOLDS_J, None), "brkt_b150": ("NNP_TGT_RAW16_BRKT", FOLDS_J, None)}
 
 
 def cuts() -> dict:
@@ -120,6 +123,11 @@ def main() -> int:
         return main_b150(RUNS_F150)
     if "--rtilt" in sys.argv:
         return main_b150(RUNS_R150)
+    if "--brk" in sys.argv:
+        for rid, (cls, folds, _) in RUNS_BRK.items():
+            (FOLDS / f"plan_{rid}.json").write_text(json.dumps(plan(rid, cls, folds, B150), indent=1) + "\n")
+            print(rid, cls)
+        return 0
     cut = cuts()
     (HERE / "cuts.json").write_text(json.dumps(cut, indent=1) + "\n")
     (HERE / "logs").mkdir(exist_ok=True)

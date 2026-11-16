@@ -1,0 +1,24 @@
+{
+ "feature": "056n-tgt-raw16-on-breakout-gbb",
+ "status": "REGISTERED 2026-11-16 on commit. User decision 2026-11-16: 'after the bb_width check, test breakout_gbb too' (the gbb trigger restricts the book to mean reversion).",
+ "questions": {
+  "Q1 model value": "On the momentum trigger breakout_gbb (guard_metric > 0.2 AND bb_width > 0.035), does requiring the tgt_raw16 model's entry beat the trigger alone?",
+  "Q2 book": "Does the model AND breakout_gbb book beat the model AND gbb reversion book (ctl_b150)?"
+ },
+ "disclosure": "Read before this file: 056j-m on the gbb book (ctl_b150 net5 early +34 / late -683 at stake 150); 024 (SimpleTrigger, no model): breakout_gbb momentum alone +25.19 pp best, wants no take-profit + 24 h unclog; 039: on gbb, model-AND-trigger lost to the trigger alone on st_g24_rev's exits. No NNPredict breakout_gbb number exists.",
+ "arms": {
+  "brk_b150": "NNP_TGT_RAW16_BRK: ENTRY_MODE trigger_and_model, TRIGGER_NAME breakout_gbb, FAMILY_EXIT_OVERRIDES momentum = {take_profit 10.0, unclog_12h_hours 24.0} (the ARM_D_FAMILY / 039 FAMM momentum set)",
+  "brkt_b150": "NNP_TGT_RAW16_BRKT: the same with ENTRY_MODE triggers (breakout_gbb alone, same exits)",
+  "ctl_b150": "the existing 056j control (model AND gbb, default exits)"
+ },
+ "config_folds_models": "config_wf_b150w.json, f02-f14 (early f02-f07, late f08-f14), tgt_raw16 weights by model key (TRIGGER_NAME / ENTRY_MODE / FAMILY_EXIT_OVERRIDES are MODEL_KEY_IGNORED); a missing model fails the fold",
+ "instrument": "every brk/brkt trade's enter_tag must carry the momentum family (else REFUSED); reported: exit_reason counts per arm, trade counts, peak open stake",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15 reported",
+ "rule": {
+  "Q1 PASS": "in BOTH eras: brk_b150 net5 - brkt_b150 net5, daily-difference 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "Q2 PASS": "in BOTH eras: brk_b150 net5 - ctl_b150 net5, same bootstrap, CI lower bound > 0",
+  "reported": "per-fold differences; net per 10k stake-hours; on brk_b150's trades, per-trade net5 by ATR% and bb_width halves (the 056m cuts) as a descriptive lead for a filter arm",
+  "meaning": "Q1 PASS = the model adds on the momentum trigger; Q2 PASS = the momentum book is the better base for the sizer/filter work. Separate verdicts; nothing adopted."
+ },
+ "nothing_adopted": true
+}

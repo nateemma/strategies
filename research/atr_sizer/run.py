@@ -12,7 +12,7 @@ import os
 import subprocess
 import sys
 
-from research.atr_sizer.build import HERE, RUNS, RUNS_B150, RUNS_F150, RUNS_R150
+from research.atr_sizer.build import HERE, RUNS, RUNS_B150, RUNS_F150, RUNS_R150, RUNS_BRK
 from research.burst_sizer.run import busy
 from research.zlema_oracle import zo
 from research.zlema_target.build import FOLDS
@@ -22,12 +22,14 @@ ROOT = zo.ROOT
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", action="append", choices=list(RUNS) + list(RUNS_B150) + list(RUNS_F150) + list(RUNS_R150))
+    ap.add_argument("--arm", action="append", choices=list(RUNS) + list(RUNS_B150) + list(RUNS_F150) + list(RUNS_R150) + list(RUNS_BRK))
+    ap.add_argument("--brk", action="store_true", help="056n: run the breakout_gbb arms (preregistration_brk.json)")
     ap.add_argument("--rtilt", action="store_true", help="056l: run every RUNS_R150 arm (preregistration_rtilt.json)")
     ap.add_argument("--filter", action="store_true", help="056k: run every RUNS_F150 arm (preregistration_filter.json)")
     ap.add_argument("--b150", action="store_true", help="056j: run every RUNS_B150 arm (preregistration_b150.json)")
     a = ap.parse_args(argv)
-    pre = HERE / ("preregistration_rtilt.json" if a.rtilt or any(x in RUNS_R150 for x in a.arm or []) else
+    pre = HERE / ("preregistration_brk.json" if a.brk or any(x in RUNS_BRK for x in a.arm or []) else
+                  "preregistration_rtilt.json" if a.rtilt or any(x in RUNS_R150 for x in a.arm or []) else
                   "preregistration_filter.json" if a.filter or any(x in RUNS_F150 for x in a.arm or []) else
                   "preregistration_b150.json" if a.b150 or any(x in RUNS_B150 for x in a.arm or []) else
                   "preregistration.json")
@@ -44,7 +46,7 @@ def main(argv=None) -> int:
         print("REFUSED:\n  " + "\n  ".join(bad))
         return 2
     env = {**os.environ, "PYTHONPATH": "user_data/strategies", "FT_MODEL_EVAL_STRICT": "1"}
-    for rid in a.arm or (list(RUNS_R150) if a.rtilt else list(RUNS_F150) if a.filter else list(RUNS_B150) if a.b150 else list(RUNS)):
+    for rid in a.arm or (list(RUNS_BRK) if a.brk else list(RUNS_R150) if a.rtilt else list(RUNS_F150) if a.filter else list(RUNS_B150) if a.b150 else list(RUNS)):
         print(f"== {rid}", flush=True)
         rc = subprocess.run([str(ROOT / ".venv" / "bin" / "python"), "user_data/strategies/evaluation/run_folds.py",
                              "--plan", str((FOLDS / f"plan_{rid}.json").relative_to(ROOT))], cwd=ROOT, env=env).returncode
