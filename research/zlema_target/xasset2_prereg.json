@@ -1,0 +1,25 @@
+{
+ "feature": "056e-relative-btc-vol-and-tree-screen",
+ "status": "REGISTERED 2026-11-16 on commit. User decision 2026-11-16: 'yes, do 1 and 2' (1 = BTC ATR% relative to its own 30-day median; 2 = boosted trees on the same features).",
+ "question": "Does the 056d early-only cross-asset lift on the raw 16-bar return persist into the late era if (R) BTC volatility is expressed relative to its own recent level, or (T) a non-linear model can use interactions?",
+ "disclosure": "Read before this file: 056d (xasset_verdict.json): logistic base .516/.501, aug .531/.506, aug-base CI early [.0032,.0257] late [-.0043,.0138]; aug spread +0.43%/+0.15%; top added coef btc_atr_pct. No number for the arms below has been computed.",
+ "data_candidates_eras_universe": "identical to 056d (xasset_prereg.json); same frame, same anchored walk-forward, purge 16 bars, f01-f07 early, f08-f14 late",
+ "features": {
+  "base": "055 FEATS (persistence + own-price), as 056d",
+  "aug": "056d FEATS + ADDED",
+  "aug_rel": "aug with btc_atr_pct replaced by btc_atr_rel = btc_atr_pct / rolling median of btc_atr_pct over the previous 2880 bars (30 days, includes t, min 960 bars); nothing else changed"
+ },
+ "arms": {
+  "R (judged)": "logistic (055 model, C=1.0) on aug_rel",
+  "T (judged)": "HistGradientBoostingClassifier on aug: max_iter 200, learning_rate 0.05, max_leaf_nodes 15, min_samples_leaf 200, no early stopping, random_state 1; fixed, not tuned",
+  "descriptive": "HGB on aug_rel; HGB on base (separates interactions with own-price features from cross-asset lift)"
+ },
+ "comparator": "the 056d logistic on base (the same predictions recomputed here)",
+ "rule": {
+  "PASS (per judged arm)": "raw_h16, in BOTH eras: (a) arm BA - base BA, paired 2000-draw day-block CI lower bound > 0; (b) up-vs-down mean raw 16-bar log return spread of the arm's calls, CI lower bound > 0",
+  "null": "each judged arm on day-block-permuted labels, 20 seeds; mean BA within 0.5 +- 0.01 per era, else that arm REFUSED",
+  "multiplicity": "2 judged arms, no correction (stated)",
+  "meaning": "PASS licenses that arm's inputs/model for an NNPredict retrain arm vs tgt_raw16 (separate decision). FAIL = the early-only pattern is not fixed by relative BTC vol or by interactions on these inputs."
+ },
+ "nothing_adopted": true
+}
