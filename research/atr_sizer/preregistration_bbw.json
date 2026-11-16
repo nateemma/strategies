@@ -1,0 +1,21 @@
+{
+ "feature": "056m-atr-filter-vs-bb-width",
+ "status": "REGISTERED 2026-11-16 on commit. User decision 2026-11-16: 'yes, queue the bb_width check after 056l' (every trade passes the gbb trigger, bb_width > 0.035; is the ATR filter just a stricter width cut?).",
+ "question": "On the tgt_raw16 book's trades, does the ATR% filter still pick better-than-random trades once bb_width is held fixed (within bb_width halves), in both eras?",
+ "disclosure": "Read before this file: 056k (ATR filter PASS in freqtrade), 056l (R' tilt FAIL late). No bb_width split of this book has been computed in this line of work; earlier (memory 'model ~ band-width sort') a model-free width book matched the NNNC books.",
+ "trades": "tgt_raw16 trades f02-f14 (stake 900 results), signal bar = open_date - 15 min; offline, linear stake approximation (as 056f-h)",
+ "flags": {
+  "ATR hi": "atr_pct_roll > cuts.json cut (056i/k, unchanged)",
+  "BW hi": "bb_width = (upper - lower) / middle of Bollinger(20, 2 std, pandas ddof=1; utils/DataframePopulator.py) at the signal bar > the median bb_width over 055 nnp candidate bars dated < test_start - 16 bars (same causal rule as the ATR cut)"
+ },
+ "filter_mechanics": "kept trades weight 1, others 0, rescaled within each group to sum to the group's trade count; random comparator keeps the same count uniformly at random within the group, 10,000 draws, seed 1; net5 judged",
+ "tests": {
+  "A (judged)": "ATR filter with groups = fold x BW half",
+  "B (reported)": "ATR filter alone and BW filter alone (groups = fold) vs random; ATR - BW filtered net5 with a 2000-draw calendar-day bootstrap of the daily difference; Spearman(atr_pct_roll, bb_width) and hi-flag agreement on trades; per-cell (ATR x BW) trade count and per-trade net5"
+ },
+ "rule": {
+  "PASS": "for BOTH BW halves in BOTH eras: ATR-filtered net5 > unfiltered net5 AND random p < 0.05 (4 conditions; each half has about half the trades, so power is lower: stated)",
+  "meaning": "PASS = the ATR filter carries information beyond band width within this reversion book; FAIL = report which half/era fails; the ATR filter may then be a width cut in disguise (B says how close)."
+ },
+ "nothing_adopted": true
+}
