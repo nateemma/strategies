@@ -103,9 +103,11 @@ def run() -> int:
     if bad:
         print("REFUSED:\n  " + "\n  ".join(bad))
         return 2
-    env = {**os.environ, "PYTHONPATH": "user_data/strategies", "FT_MODEL_EVAL_STRICT": "1"}
+    strict = {**os.environ, "PYTHONPATH": "user_data/strategies", "FT_MODEL_EVAL_STRICT": "1"}
+    train = {k: v for k, v in strict.items() if k != "FT_MODEL_EVAL_STRICT"}   # only CTL900 may train
     for rid in [CTL900, *ARMS]:
         print(f"== {rid}", flush=True)
+        env = train if rid == CTL900 else strict
         rc = subprocess.run([str(zo.ROOT / ".venv" / "bin" / "python"), "user_data/strategies/evaluation/run_folds.py",
                              "--plan", str((FOLDS / f"plan_{rid}.json").relative_to(zo.ROOT))], cwd=zo.ROOT,
                             env=env).returncode
