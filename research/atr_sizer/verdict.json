@@ -1,0 +1,123 @@
+{
+ "audit": {
+  "logged_share": 1.0,
+  "flag_agreement_uncapped": 1.0,
+  "max_abs_value_diff": 4.140978348428706e-05,
+  "capped_share_single_entry": 0.9717,
+  "hi_share": 0.5027,
+  "peak_open_stake": 12037.75
+ },
+ "eras": {
+  "early": {
+   "tgt_raw16": {
+    "n": 2859,
+    "net5": 788.77,
+    "net15": -1998.23,
+    "mean_stake": 487.41
+   },
+   "atr_w15": {
+    "n": 2859,
+    "net5": 2101.19,
+    "net15": -754.94,
+    "mean_stake": 499.5
+   },
+   "atr_placebo_w15": {
+    "n": 2859,
+    "net5": 1047.28,
+    "net15": -1573.17,
+    "mean_stake": 458.28
+   },
+   "atr_minus_placebo_ci": [
+    -5.78023,
+    2124.14338
+   ],
+   "per_fold": {
+    "f02": {
+     "atr_minus_control": 125.12,
+     "atr_minus_placebo": 148.78
+    },
+    "f03": {
+     "atr_minus_control": -21.87,
+     "atr_minus_placebo": -104.12
+    },
+    "f04": {
+     "atr_minus_control": 334.22,
+     "atr_minus_placebo": 295.33
+    },
+    "f05": {
+     "atr_minus_control": 237.31,
+     "atr_minus_placebo": 45.14
+    },
+    "f06": {
+     "atr_minus_control": 279.04,
+     "atr_minus_placebo": 254.73
+    },
+    "f07": {
+     "atr_minus_control": 358.6,
+     "atr_minus_placebo": 414.05
+    }
+   }
+  },
+  "late": {
+   "tgt_raw16": {
+    "n": 2661,
+    "net5": -2484.74,
+    "net15": -5003.61,
+    "mean_stake": 473.29
+   },
+   "atr_w15": {
+    "n": 2661,
+    "net5": -1597.82,
+    "net15": -4026.34,
+    "mean_stake": 456.32
+   },
+   "atr_placebo_w15": {
+    "n": 2661,
+    "net5": -2471.9,
+    "net15": -4874.58,
+    "mean_stake": 451.46
+   },
+   "atr_minus_placebo_ci": [
+    -60.3459,
+    1847.19639
+   ],
+   "per_fold": {
+    "f08": {
+     "atr_minus_control": 272.31,
+     "atr_minus_placebo": 131.27
+    },
+    "f09": {
+     "atr_minus_control": 71.65,
+     "atr_minus_placebo": 17.98
+    },
+    "f10": {
+     "atr_minus_control": -32.17,
+     "atr_minus_placebo": 25.38
+    },
+    "f11": {
+     "atr_minus_control": 484.96,
+     "atr_minus_placebo": 284.0
+    },
+    "f12": {
+     "atr_minus_control": 131.94,
+     "atr_minus_placebo": 265.6
+    },
+    "f13": {
+     "atr_minus_control": 34.05,
+     "atr_minus_placebo": 56.55
+    },
+    "f14": {
+     "atr_minus_control": -75.82,
+     "atr_minus_placebo": 93.3
+    }
+   }
+  }
+ },
+ "verdict": "FAIL",
+ "conditions": {
+  "early_a": true,
+  "early_b": false,
+  "late_a": true,
+  "late_b": false
+ }
+}

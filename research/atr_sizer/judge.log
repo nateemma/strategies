@@ -1,0 +1,4 @@
+early {"tgt_raw16": {"n": 2859, "net5": 788.77, "net15": -1998.23, "mean_stake": 487.41}, "atr_w15": {"n": 2859, "net5": 2101.19, "net15": -754.94, "mean_stake": 499.5}, "atr_placebo_w15": {"n": 2859, "net5": 1047.28, "net15": -1573.17, "mean_stake": 458.28}, "atr_minus_placebo_ci": [-5.78023, 2124.14338]}
+late {"tgt_raw16": {"n": 2661, "net5": -2484.74, "net15": -5003.61, "mean_stake": 473.29}, "atr_w15": {"n": 2661, "net5": -1597.82, "net15": -4026.34, "mean_stake": 456.32}, "atr_placebo_w15": {"n": 2661, "net5": -2471.9, "net15": -4874.58, "mean_stake": 451.46}, "atr_minus_placebo_ci": [-60.3459, 1847.19639]}
+audit {"logged_share": 1.0, "flag_agreement_uncapped": 1.0, "max_abs_value_diff": 4.140978348428706e-05, "capped_share_single_entry": 0.9717, "hi_share": 0.5027, "peak_open_stake": 12037.75}
+verdict FAIL {'early_a': True, 'early_b': False, 'late_a': True, 'late_b': False}
