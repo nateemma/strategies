@@ -1,0 +1,152 @@
+{
+ "n": 24555,
+ "btc_atr_rel_missing": 0.0,
+ "arms": {
+  "R": {
+   "early": {
+    "n": 10715,
+    "base_BA": 0.5161,
+    "arm_BA": 0.5289,
+    "arm_minus_base_ci": [
+     0.00155,
+     0.02491
+    ],
+    "arm_spread": 0.00315,
+    "arm_spread_ci": [
+     0.00013,
+     0.00615
+    ],
+    "arm_up_share": 0.8102,
+    "null_mean": 0.4932,
+    "null_sd": 0.0053,
+    "null_ok": true
+   },
+   "late": {
+    "n": 13222,
+    "base_BA": 0.5009,
+    "arm_BA": 0.5089,
+    "arm_minus_base_ci": [
+     -0.00137,
+     0.01674
+    ],
+    "arm_spread": 0.0025,
+    "arm_spread_ci": [
+     -0.00126,
+     0.00617
+    ],
+    "arm_up_share": 0.8831,
+    "null_mean": 0.4992,
+    "null_sd": 0.0013,
+    "null_ok": true
+   },
+   "verdict": "FAIL"
+  },
+  "T": {
+   "early": {
+    "n": 10715,
+    "base_BA": 0.5161,
+    "arm_BA": 0.526,
+    "arm_minus_base_ci": [
+     -0.0062,
+     0.02547
+    ],
+    "arm_spread": 0.00353,
+    "arm_spread_ci": [
+     0.00106,
+     0.0059
+    ],
+    "arm_up_share": 0.7278,
+    "null_mean": 0.4976,
+    "null_sd": 0.0076,
+    "null_ok": true
+   },
+   "late": {
+    "n": 13222,
+    "base_BA": 0.5009,
+    "arm_BA": 0.5033,
+    "arm_minus_base_ci": [
+     -0.01027,
+     0.01537
+    ],
+    "arm_spread": 0.00053,
+    "arm_spread_ci": [
+     -0.00162,
+     0.00294
+    ],
+    "arm_up_share": 0.7853,
+    "null_mean": 0.4979,
+    "null_sd": 0.0049,
+    "null_ok": true
+   },
+   "verdict": "FAIL"
+  },
+  "T_rel": {
+   "early": {
+    "n": 10715,
+    "base_BA": 0.5161,
+    "arm_BA": 0.5239,
+    "arm_minus_base_ci": [
+     -0.00734,
+     0.02302
+    ],
+    "arm_spread": 0.00279,
+    "arm_spread_ci": [
+     0.00035,
+     0.00506
+    ],
+    "arm_up_share": 0.7427
+   },
+   "late": {
+    "n": 13222,
+    "base_BA": 0.5009,
+    "arm_BA": 0.5145,
+    "arm_minus_base_ci": [
+     -0.00098,
+     0.02846
+    ],
+    "arm_spread": 0.0023,
+    "arm_spread_ci": [
+     -0.00034,
+     0.00512
+    ],
+    "arm_up_share": 0.7932
+   }
+  },
+  "T_base": {
+   "early": {
+    "n": 10715,
+    "base_BA": 0.5161,
+    "arm_BA": 0.5207,
+    "arm_minus_base_ci": [
+     -0.00796,
+     0.0178
+    ],
+    "arm_spread": 0.00118,
+    "arm_spread_ci": [
+     -0.00216,
+     0.00401
+    ],
+    "arm_up_share": 0.7651
+   },
+   "late": {
+    "n": 13222,
+    "base_BA": 0.5009,
+    "arm_BA": 0.5127,
+    "arm_minus_base_ci": [
+     0.0032,
+     0.02053
+    ],
+    "arm_spread": 0.00172,
+    "arm_spread_ci": [
+     -0.00028,
+     0.0037
+    ],
+    "arm_up_share": 0.8313
+   }
+  }
+ },
+ "verdict": {
+  "R": "FAIL",
+  "T": "FAIL"
+ }
+}
