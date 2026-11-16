@@ -13,5 +13,6 @@
   "reported": "per era: high/low share, per-trade net5 of high vs low, Spearman(score, per-trade net5), net15 versions, per-fold sign of (sized - unsized)",
   "meaning": "PASS = a sizer lead for a freqtrade backtest arm (separate decision); FAIL = the R ranking does not pay on this book's trades."
  },
- "nothing_adopted": true
+ "nothing_adopted": true,
+ "amendment_1": "2026-11-16, before re-run: first run REFUSED_UNSCORED (47% early / 41% late of trades unscored). Cause: the 055 sink candidates are logged only when the pair is free on the LeakOracle run's own trade path, so ~41% of the tgt_raw16 book's signal bars are absent. Fix: features and score are computed on every bar of the pair and read at each trade's signal bar; training is unchanged (055 candidate bars, 056e walk-forward). Also stated: f01 has no training candidates (f00 rows are excluded from d), so the early era is effectively f02-f07, as it was in 056c-e. Seen before this amendment, on the 59% scored subset only: sized > unsized both eras, random p 0.005 early / 0.048 late. Rule unchanged."
 }
