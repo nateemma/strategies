@@ -1,0 +1,21 @@
+{
+ "feature": "056l-cross-asset-score-tilt-on-atr-filter",
+ "status": "REGISTERED 2026-11-16 on commit. User decision 2026-11-16: 'Do 2, then 3' (3 = the cross-asset R score as a second tilt in freqtrade). Base chosen = the 056k ATR filter (it beat the 056j sizer late and per unit of capital); stated here before any 056l number.",
+ "question": "Among the entries the 056k ATR filter keeps, does tilting stake 1.5 / 0.5 by the cross-asset score R' beat the same tilt on a random hash, in both eras?",
+ "disclosure": "Read before this file: 056k (verdict_filter.json): filter net5 early +383 / late -81 at stake 150; 056f-h offline: R sizer adds beyond ATR (stratified p .0024 / .0067), combined R + ATR beat singles by point estimate only. No R' (ETH-free) number has been computed.",
+ "score_R_prime": "056e's R (logistic C=1.0 on 055 FEATS + 056d ADDED with btc_atr_rel) with ETH removed to keep the code pair-agnostic (BTC is the only allowed named pair): eth_ret_4 / eth_ret_16 dropped, market / breadth / dispersion / relative returns over the config whitelist + BTC (asserted equal to the 10 book pairs + BTC). Fitted per fold offline on 055 nnp candidate bars dated < test_start - 16 bars (as 056e); hi = probability > the median of the fold's training-fit probabilities. Exported as a table of (pair, signal-bar date, train_timerange, prob, hi) for every bar of every whitelist pair in each fold's test window; the strategy reads the table (backtest only; the 054 DEPTH_FEATURE precedent). Live use would need the features computed in-strategy (a separate build).",
+ "arms": {
+  "rt_b150": "NNP_TGT_RAW16_RT_B150: ATR filter (1.0 / 0.0, 056k cuts) x R' tilt (1.5 if R' hi else 0.5) on kept entries",
+  "rtp01_b150 .. rtp10_b150": "the same ATR filter x a 1.5 / 0.5 tilt on a seeded hash of (pair, signal bar) below 0.5, seeds 201..210"
+ },
+ "config_folds_models": "config_wf_b150w.json (max 10 x 225 = 2,250 <= tradable 2,475), f02-f14, tgt_raw16 weights by model key",
+ "instrument": "every executed rt_b150 trade: logged ATR weight 1 and logged R' weight equal to the table's hi flag at its signal bar (>= 99%, else REFUSED); the trade path must equal atrf_b150's (same pair/open/close; stake changes cannot change entries at this wallet) on >= 99% of trades, else REFUSED",
+ "offline_check (reported)": "R' as the 056f capital-neutral sizer on tgt_raw16 trades (056f machinery), to show what dropping ETH changed",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15 reported",
+ "rule": {
+  "PASS": "in BOTH eras: daily net5 of rt_b150 minus the MEAN daily net5 of the ten hash tilts, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "reported": "rt_b150 vs atrf_b150 (net5, net5 per 10k stake-hours); rank among the hash tilts; per-fold differences; net15",
+  "meaning": "PASS = R' adds to the ATR filter in freqtrade -> the live in-strategy R' build is licensed (separate decision); FAIL = R' does not add measurably to the filter."
+ },
+ "nothing_adopted": true
+}
