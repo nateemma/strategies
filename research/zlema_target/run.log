@@ -1,0 +1,100 @@
+== tgt_raw16
+[12:00:17] f00: training on 20210101-20221231
+[12:02:40] f00: evaluated  n_trades=296
+[12:02:40] f01: training on 20210101-20230331
+[12:05:29] f01: evaluated  n_trades=138
+[12:05:29] f02: training on 20210101-20230629
+[12:08:15] f02: evaluated  n_trades=161
+[12:08:15] f03: training on 20210101-20230927
+[12:11:58] f03: evaluated  n_trades=418
+[12:11:58] f04: training on 20210101-20231226
+[12:15:46] f04: evaluated  n_trades=704
+[12:15:46] f05: training on 20210101-20240325
+[12:19:55] f05: evaluated  n_trades=492
+[12:19:55] f06: training on 20210101-20240623
+[12:24:33] f06: evaluated  n_trades=381
+[12:24:33] f07: training on 20210101-20240921
+[12:29:39] f07: evaluated  n_trades=703
+[12:29:39] f08: training on 20210101-20241220
+[12:36:03] f08: evaluated  n_trades=663
+[12:36:03] f09: training on 20210101-20250320
+[12:43:18] f09: evaluated  n_trades=320
+[12:43:18] f10: training on 20210101-20250618
+[12:50:52] f10: evaluated  n_trades=352
+[12:50:52] f11: training on 20210101-20250916
+[12:57:52] f11: evaluated  n_trades=591
+[12:57:52] f12: training on 20210101-20251215
+[13:05:52] f12: evaluated  n_trades=288
+[13:05:52] f13: training on 20210101-20260315
+[13:13:49] f13: evaluated  n_trades=250
+[13:13:49] f14: training on 20210101-20260613
+[13:21:54] f14: evaluated  n_trades=197
+[13:21:54] DONE 15/15 folds in 81.7 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_tgt_raw16_seed1.json
+== tgt_zl12_16
+[13:21:59] f00: training on 20210101-20221231
+[13:24:37] f00: evaluated  n_trades=323
+[13:24:37] f01: training on 20210101-20230331
+[13:27:39] f01: evaluated  n_trades=138
+[13:27:39] f02: training on 20210101-20230629
+[13:31:04] f02: evaluated  n_trades=139
+[13:31:04] f03: training on 20210101-20230927
+[13:35:21] f03: evaluated  n_trades=382
+[13:35:21] f04: training on 20210101-20231226
+[13:39:38] f04: evaluated  n_trades=586
+[13:39:38] f05: training on 20210101-20240325
+[13:44:09] f05: evaluated  n_trades=432
+[13:44:09] f06: training on 20210101-20240623
+[13:48:56] f06: evaluated  n_trades=279
+[13:48:56] f07: training on 20210101-20240921
+[13:54:20] f07: evaluated  n_trades=600
+[13:54:20] f08: training on 20210101-20241220
+[14:00:36] f08: evaluated  n_trades=580
+[14:00:36] f09: training on 20210101-20250320
+[14:07:45] f09: evaluated  n_trades=232
+[14:07:45] f10: training on 20210101-20250618
+[14:15:10] f10: evaluated  n_trades=270
+[14:15:10] f11: training on 20210101-20250916
+[14:22:39] f11: evaluated  n_trades=523
+[14:22:39] f12: training on 20210101-20251215
+[14:30:11] f12: evaluated  n_trades=252
+[14:30:11] f13: training on 20210101-20260315
+[14:38:04] f13: evaluated  n_trades=257
+[14:38:04] f14: training on 20210101-20260613
+[14:46:27] f14: evaluated  n_trades=194
+[14:46:27] DONE 15/15 folds in 84.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_tgt_zl12_16_seed1.json
+== tgt_zl24_16
+[14:46:45] f00: evaluated  n_trades=172
+[14:46:45] f01: training on 20210101-20230331
+[14:50:06] f01: evaluated  n_trades=94
+[14:50:06] f02: training on 20210101-20230629
+[14:53:42] f02: evaluated  n_trades=86
+[14:53:42] f03: training on 20210101-20230927
+[14:58:13] f03: evaluated  n_trades=218
+[14:58:13] f04: training on 20210101-20231226
+[15:02:51] f04: evaluated  n_trades=417
+[15:02:51] f05: training on 20210101-20240325
+[15:07:08] f05: evaluated  n_trades=284
+[15:07:08] f06: training on 20210101-20240623
+[15:12:12] f06: evaluated  n_trades=166
+[15:12:12] f07: training on 20210101-20240921
+[15:17:41] f07: evaluated  n_trades=377
+[15:17:41] f08: training on 20210101-20241220
+[15:23:53] f08: evaluated  n_trades=396
+[15:23:53] f09: training on 20210101-20250320
+[15:30:59] f09: evaluated  n_trades=134
+[15:30:59] f10: training on 20210101-20250618
+[15:37:56] f10: evaluated  n_trades=149
+[15:37:56] f11: training on 20210101-20250916
+[15:44:57] f11: evaluated  n_trades=352
+[15:44:57] f12: training on 20210101-20251215
+[15:52:53] f12: evaluated  n_trades=170
+[15:52:53] f13: training on 20210101-20260315
+[16:01:52] f13: evaluated  n_trades=153
+[16:01:52] f14: training on 20210101-20260613
+[16:10:13] f14: evaluated  n_trades=101
+[16:10:13] DONE 15/15 folds in 83.7 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_tgt_zl24_16_seed1.json
+
+Saving session...
+...saving history...truncating history files...
+...completed.
+Deleting expired sessions...none found.
