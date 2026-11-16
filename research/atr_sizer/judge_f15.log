@@ -1,0 +1,53 @@
+{
+ "audit": {
+  "executed_with_zero_weight": 0,
+  "unlogged": 0,
+  "flag_agreement_A": 1.0,
+  "flag_agreement_B": 1.0
+ },
+ "days": 67,
+ "candidates": {
+  "bwf15": {
+   "kept_share_vs_ctl": 0.5393,
+   "net5": -47.91,
+   "ctl15_net5": -158.75,
+   "placebo_net5_mean": -98.69,
+   "placebo_net5_sd": 27.2,
+   "placebo_kept_share_mean": 0.6291,
+   "rank_among_placebos": 1,
+   "minus_placebo_mean": 50.77,
+   "minus_placebo_mean_ci": [
+    -30.92266,
+    135.4149
+   ],
+   "a_beats_ctl": true,
+   "b_ci_above_0": false
+  },
+  "bwa15": {
+   "kept_share_vs_ctl": 0.3979,
+   "net5": -52.18,
+   "ctl15_net5": -158.75,
+   "placebo_net5_mean": -68.29,
+   "placebo_net5_sd": 42.43,
+   "placebo_kept_share_mean": 0.5081,
+   "rank_among_placebos": 4,
+   "minus_placebo_mean": 16.11,
+   "minus_placebo_mean_ci": [
+    -68.44182,
+    107.30561
+   ],
+   "a_beats_ctl": true,
+   "b_ci_above_0": false
+  }
+ },
+ "B_minus_A": -4.27,
+ "B_minus_A_ci": [
+  -84.35909,
+  75.0914
+ ]
+}
+n {'tgt_raw16_f15': 382, 'ctl15': 382, 'bwf15': 206, 'bwa15': 152, 'plw01_15': 242, 'plw02_15': 229, 'plw03_15': 235, 'plw04_15': 241, 'plw05_15': 229, 'plw06_15': 232, 'plw07_15': 254, 'plw08_15': 256, 'plw09_15': 254, 'plw10_15': 231, 'plb01_15': 203, 'plb02_15': 188, 'plb03_15': 194, 'plb04_15': 196, 'plb05_15': 192, 'plb06_15': 201, 'plb07_15': 183, 'plb08_15': 203, 'plb09_15': 188, 'plb10_15': 193}
+net5 {'tgt_raw16_f15': -694.32, 'ctl15': -158.75, 'bwf15': -47.91, 'bwa15': -52.18, 'plw01_15': -91.66, 'plw02_15': -140.15, 'plw03_15': -107.74, 'plw04_15': -109.47, 'plw05_15': -60.25, 'plw06_15': -63.45, 'plw07_15': -98.72, 'plw08_15': -73.11, 'plw09_15': -133.59, 'plw10_15': -108.71, 'plb01_15': -110.68, 'plb02_15': -61.94, 'plb03_15': -39.92, 'plb04_15': -92.83, 'plb05_15': -20.92, 'plb06_15': -110.15, 'plb07_15': 9.79, 'plb08_15': -84.5, 'plb09_15': -54.35, 'plb10_15': -117.4}
+per_cap {'tgt_raw16_f15': -5.0966, 'ctl15': -4.5035, 'bwf15': -2.9701, 'bwa15': -4.4189, 'plw01_15': -4.3699, 'plw02_15': -6.4083, 'plw03_15': -5.0671, 'plw04_15': -4.9931, 'plw05_15': -2.985, 'plw06_15': -2.891, 'plw07_15': -4.316, 'plw08_15': -3.2739, 'plw09_15': -5.656, 'plw10_15': -5.2223, 'plb01_15': -5.94, 'plb02_15': -3.7685, 'plb03_15': -2.2605, 'plb04_15': -5.3688, 'plb05_15': -1.29, 'plb06_15': -6.4125, 'plb07_15': 0.6012, 'plb08_15': -4.8796, 'plb09_15': -3.5065, 'plb10_15': -7.3494}
+per_pair {"ctl15": {"AAVE/USDT": 1.69, "AVAX/USDT": -9.53, "BCH/USDT": -7.9, "DOT/USDT": -1.27, "LINK/USDT": -10.22, "LTC/USDT": -6.11, "NEAR/USDT": -47.58, "SOL/USDT": 4.37, "XRP/USDT": -31.43, "ZEC/USDT": -50.77}, "bwf15": {"AAVE/USDT": 0.61, "AVAX/USDT": 13.0, "BCH/USDT": -2.1, "DOT/USDT": 1.0, "LINK/USDT": -7.15, "LTC/USDT": -0.82, "NEAR/USDT": -32.57, "SOL/USDT": 3.7, "XRP/USDT": -4.69, "ZEC/USDT": -18.88}, "bwa15": {"AVAX/USDT": -2.61, "BCH/USDT": 0.94, "DOT/USDT": 6.6, "LINK/USDT": -6.16, "LTC/USDT": -4.83, "NEAR/USDT": -20.11, "SOL/USDT": 4.18, "XRP/USDT": -6.58, "ZEC/USDT": -23.61}}
+verdict {'bwf15': 'FAIL (direction holds, not significant)', 'bwa15': 'FAIL (direction holds, not significant)'}
