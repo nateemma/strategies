@@ -1,0 +1,133 @@
+{
+ "bw_cuts": {
+  "f02": 0.05094,
+  "f03": 0.04901,
+  "f04": 0.04834,
+  "f05": 0.04878,
+  "f06": 0.04873,
+  "f07": 0.0489,
+  "f08": 0.04932,
+  "f09": 0.04977,
+  "f10": 0.04941,
+  "f11": 0.04887,
+  "f12": 0.04966,
+  "f13": 0.0498,
+  "f14": 0.04969
+ },
+ "missing": 0,
+ "eras": {
+  "early": {
+   "n": 2859,
+   "unfiltered_net5": 788.77,
+   "spearman_atr_bw": 0.4033,
+   "hi_flag_agreement": 0.6212,
+   "A_bw_lo": {
+    "n": 1848,
+    "kept_share": 0.441,
+    "unfiltered_net5": -1477.46,
+    "atr_filtered_net5": 853.28,
+    "random_p": 0.004
+   },
+   "A_bw_hi": {
+    "n": 1011,
+    "kept_share": 0.7349,
+    "unfiltered_net5": 2266.23,
+    "atr_filtered_net5": 2854.91,
+    "random_p": 0.0844
+   },
+   "B_atr_filter": {
+    "kept_share": 0.5449,
+    "net5": 4477.11,
+    "random_p": 0.0001
+   },
+   "B_bw_filter": {
+    "kept_share": 0.3536,
+    "net5": 6144.9,
+    "random_p": 0.0
+   },
+   "B_atr_minus_bw": -1667.79,
+   "B_atr_minus_bw_ci": [
+    -5083.84195,
+    2281.72377
+   ],
+   "cells": {
+    "atr_hi_bw_hi": {
+     "n": 743,
+     "per_trade_net5": 2.9208
+    },
+    "atr_hi_bw_lo": {
+     "n": 815,
+     "per_trade_net5": 0.1763
+    },
+    "atr_lo_bw_hi": {
+     "n": 268,
+     "per_trade_net5": 0.3584
+    },
+    "atr_lo_bw_lo": {
+     "n": 1033,
+     "per_trade_net5": -1.5693
+    }
+   }
+  },
+  "late": {
+   "n": 2661,
+   "unfiltered_net5": -2484.74,
+   "spearman_atr_bw": 0.3662,
+   "hi_flag_agreement": 0.6426,
+   "A_bw_lo": {
+    "n": 1643,
+    "kept_share": 0.35,
+    "unfiltered_net5": -2572.72,
+    "atr_filtered_net5": -2383.91,
+    "random_p": 0.4151
+   },
+   "A_bw_hi": {
+    "n": 1018,
+    "kept_share": 0.6306,
+    "unfiltered_net5": 87.98,
+    "atr_filtered_net5": 1124.41,
+    "random_p": 0.0286
+   },
+   "B_atr_filter": {
+    "kept_share": 0.4573,
+    "net5": -190.61,
+    "random_p": 0.013
+   },
+   "B_bw_filter": {
+    "kept_share": 0.3826,
+    "net5": 1234.18,
+    "random_p": 0.0003
+   },
+   "B_atr_minus_bw": -1424.79,
+   "B_atr_minus_bw_ci": [
+    -3855.31244,
+    1280.56647
+   ],
+   "cells": {
+    "atr_hi_bw_hi": {
+     "n": 642,
+     "per_trade_net5": 0.9397
+    },
+    "atr_hi_bw_lo": {
+     "n": 575,
+     "per_trade_net5": -1.3311
+    },
+    "atr_lo_bw_hi": {
+     "n": 376,
+     "per_trade_net5": -1.3704
+    },
+    "atr_lo_bw_lo": {
+     "n": 1068,
+     "per_trade_net5": -1.6923
+    }
+   }
+  }
+ },
+ "verdict": "FAIL",
+ "conditions": {
+  "early_bw_lo": true,
+  "early_bw_hi": false,
+  "late_bw_lo": false,
+  "late_bw_hi": true
+ }
+}
