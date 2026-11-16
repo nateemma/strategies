@@ -1,0 +1,23 @@
+{
+ "feature": "056c-zlema-innovation-target-screen",
+ "status": "REGISTERED 2026-11-15 on commit. User decision 2026-11-15: 'yes, do 2 then 1' (option 1 = target only the part of the ZLEMA move not known at t; screen before any training).",
+ "question": "Is the not-yet-known part of a ZLEMA move (or a plain mean-path return) more learnable than the raw 16-bar point return on the NNPredict book's candidate bars, AND does that skill carry over to the raw return?",
+ "disclosure": "Read before this file: 055 (ZLEMA bit learnable .55-.59, raw point .50), 056 (retrain FAIL), 056 diagnostic (nets learn the ZLEMA bit; rho with raw return ~0), 056b (filter FAIL). No number for the targets below has been computed.",
+ "targets": {
+  "inn12_h16 / inn24_h16": "log z_n(t+16) - log zhat_n(t+16), zhat = the same ZLEMA recursion with every close after t replaced by c_t (random-walk forecast). Exactly: sum_k a(1-a)^(16-k) [2 d_k - 1{k>L} d_(k-L)] / z_n(t+16)-scale, d_k = c(t+k)/c(t) - 1, a = 2/(n+1), L = (n-1)//2; implemented as the weighted sum of d_k and checked against the brute-force recursion on 300 sampled bars (|diff| < 1e-6 relative, else REFUSED). Uses no price after t except as the target.",
+  "mpath_h16": "mean_{k=1..16} d_k (equal-weight mean future path)",
+  "raw_h16": "d_16 (the reference; the control)"
+ },
+ "bit": "target > 0",
+ "candidates": "the NNPredict book's gbb candidate bars inside each test window (055 sinks, NNP_ZL_raw_h16_fNN); folds f01-f07 early (f00 has no prior training data), f08-f14 late",
+ "predictors": "persistence = sign of the same construction ending at t (weights applied to the last 16 bars, anchored at t-16); logistic = 055's model and feature set (research/zlema_oracle/predict.py FEATS, C=1.0), anchored walk-forward, training candidates dated < test_start - 16 bars; the same logistic fitted to raw_h16 is the paired comparator",
+ "statistics": "BA per era; 2000-draw calendar-day block bootstrap, paired draws for differences",
+ "null": "logistic on day-block-permuted labels, 20 seeds per target; its mean BA must lie in 0.5 +- 0.01 per era, else REFUSED (this replaces 055's single-seed CI rule, which failed 4/42 from permutation variance)",
+ "rule": {
+  "PASS (per target, not raw_h16)": "in BOTH eras: (a) logistic BA - raw_h16 logistic BA, paired CI lower bound > 0; (b) logistic BA - persistence BA, CI lower bound > 0; (c) carry-over: mean raw 16-bar log return of candidate bars the target's logistic calls UP minus those it calls DOWN > 0, day-block CI lower bound > 0",
+  "reported": "the same spread (c) for raw_h16's logistic; the perfect-knowledge spread (mean raw 16-bar return when bit=1 minus bit=0) per target; base rates",
+  "verdict": "per target PASS / FAIL; 3 targets, no multiplicity correction (stated)"
+ },
+ "meaning": "PASS = the target is worth a LeakOracle ceiling run + a retrain arm (each a separate decision); FAIL = no such target at h=16 on this book's candidates. Nothing is trained or adopted here.",
+ "nothing_adopted": true
+}
