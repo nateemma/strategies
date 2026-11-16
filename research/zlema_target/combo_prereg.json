@@ -1,0 +1,18 @@
+{
+ "feature": "056h-combined-R-and-ATR-sizer",
+ "status": "REGISTERED 2026-11-16 on commit. User decision 2026-11-16: 'do 1' (combine the R score and pair ATR% into one sizer, offline).",
+ "question": "On the tgt_raw16 book's trades, does a sizer that tilts on both the 056f R score and the pair's atr_pct_roll beat unsized, random, and each of the two single sizers, in both eras?",
+ "disclosure": "Read before this file: 056g (placebo_verdict.json): R sized net5 +1,885 / -1,243; atr_pct_roll alone +2,129 / -1,333; unsized +689 / -2,485; R vs ATR hi agreement 48% early / 59% late. No combined number has been computed.",
+ "mechanics": "as 056g: same trades (f01 unscored -> weight 1), R hi and atr_pct_roll hi with the same per-fold causal thresholds, net5 judged, net15 reported",
+ "combined_weights": "both hi 2.0, exactly one hi 1.0, neither 0.5; rescaled within each fold to sum to the fold's trade count (capital-neutral). Singles as 056f/g: 1.5 / 0.5 rescaled. The combined tilt is stronger by construction (stated); a combined win is judged against the singles as they were registered.",
+ "comparators": {
+  "random": "the fold's combined weights permuted uniformly across its scored trades, 10,000 draws, seed 1",
+  "singles": "R-only and ATR-only sized net5; difference combined - single per trade = (w_comb - w_single) x net5, 2000-draw bootstrap over calendar days of the trade's open date, seed 1"
+ },
+ "rule": {
+  "PASS": "in BOTH eras: (a) combined sized net5 > unsized AND random p < 0.05; (b) combined - R CI lower bound > 0; (c) combined - ATR CI lower bound > 0",
+  "reported": "per-cell (both/one/neither) trade counts and per-trade net5; per-fold sign of combined - unsized; net15",
+  "meaning": "PASS = the combined rule is the sizer for the freqtrade arm (separate decision); if only (a) passes, the arm uses whichever single is chosen then. Nothing adopted."
+ },
+ "nothing_adopted": true
+}
