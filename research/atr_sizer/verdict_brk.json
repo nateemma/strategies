@@ -1,0 +1,141 @@
+{
+ "instrument": {
+  "momentum_tags": true,
+  "brkt_available": true,
+  "exit_reasons": {
+   "trailing_stop_loss": 167,
+   "roi": 135,
+   "model_exit ": 31,
+   "force_exit": 5,
+   "metric_overbought": 3,
+   "unclog_1d": 2,
+   "unclog_12h": 1,
+   "stop_loss": 1
+  }
+ },
+ "eras": {
+  "early": {
+   "brk_b150": {
+    "n": 89,
+    "net5": 15.59,
+    "net15": -10.46,
+    "per_10k_stake_hours": 2.4569,
+    "per_trade_net5": 0.1752
+   },
+   "ctl_b150": {
+    "n": 2860,
+    "net5": 33.84,
+    "net15": -795.14,
+    "per_10k_stake_hours": 0.1493,
+    "per_trade_net5": 0.0118
+   },
+   "brkt_b150": {
+    "n": 3394,
+    "net5": -901.72,
+    "net15": -1879.54,
+    "per_10k_stake_hours": -2.3385,
+    "per_trade_net5": -0.2657
+   },
+   "Q2_brk_minus_ctl": -18.25,
+   "Q2_ci": [
+    -697.4343,
+    715.25037
+   ],
+   "Q1_brk_minus_brkt": 917.31,
+   "Q1_ci": [
+    122.06066,
+    1684.53169
+   ],
+   "per_fold_n": {
+    "f02": 7,
+    "f03": 23,
+    "f04": 20,
+    "f05": 3,
+    "f06": 8,
+    "f07": 28
+   },
+   "cells": {
+    "atr_hi_bw_hi": {
+     "n": 52,
+     "per_trade_net5": 0.0858
+    },
+    "atr_hi_bw_lo": {
+     "n": 22,
+     "per_trade_net5": 0.8324
+    },
+    "atr_lo_bw_hi": {
+     "n": 8,
+     "per_trade_net5": -1.2984
+    },
+    "atr_lo_bw_lo": {
+     "n": 7,
+     "per_trade_net5": 0.4576
+    }
+   }
+  },
+  "late": {
+   "brk_b150": {
+    "n": 256,
+    "net5": -57.63,
+    "net15": -133.14,
+    "per_10k_stake_hours": -2.808,
+    "per_trade_net5": -0.2251
+   },
+   "ctl_b150": {
+    "n": 2662,
+    "net5": -683.15,
+    "net15": -1451.93,
+    "per_10k_stake_hours": -3.1491,
+    "per_trade_net5": -0.2566
+   },
+   "brkt_b150": {
+    "n": 3267,
+    "net5": -884.7,
+    "net15": -1819.98,
+    "per_10k_stake_hours": -2.2367,
+    "per_trade_net5": -0.2708
+   },
+   "Q2_brk_minus_ctl": 625.53,
+   "Q2_ci": [
+    53.32583,
+    1215.62025
+   ],
+   "Q1_brk_minus_brkt": 827.07,
+   "Q1_ci": [
+    14.12641,
+    1598.87408
+   ],
+   "per_fold_n": {
+    "f08": 36,
+    "f09": 38,
+    "f10": 38,
+    "f11": 32,
+    "f12": 19,
+    "f13": 25,
+    "f14": 68
+   },
+   "cells": {
+    "atr_hi_bw_hi": {
+     "n": 103,
+     "per_trade_net5": -0.3058
+    },
+    "atr_hi_bw_lo": {
+     "n": 44,
+     "per_trade_net5": -1.8824
+    },
+    "atr_lo_bw_hi": {
+     "n": 45,
+     "per_trade_net5": 0.3825
+    },
+    "atr_lo_bw_lo": {
+     "n": 64,
+     "per_trade_net5": 0.6169
+    }
+   }
+  }
+ },
+ "verdict": {
+  "Q2": "FAIL",
+  "Q1": "PASS"
+ }
+}
