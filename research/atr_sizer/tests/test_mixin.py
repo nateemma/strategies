@@ -68,3 +68,10 @@ def test_placebo_is_deterministic_and_near_half():
     assert set(ws) == {900.0, 300.0}
     assert 0.45 < np.mean(np.array(ws) == 900.0) < 0.55
     assert ws == [_stake(_strat(df.iloc[:i], 1.0, ATR_SOURCE="placebo")) for i in range(400, 2000)]
+
+
+def test_zero_weight_is_zero_stake():
+    df = _df()
+    v = atr_pct_roll_last(df)
+    assert _stake(_strat(df, v * 1.1, ATR_WEIGHTS=(1.0, 0.0))) == 0.0
+    assert _stake(_strat(df, v * 0.9, ATR_WEIGHTS=(1.0, 0.0))) == 600.0

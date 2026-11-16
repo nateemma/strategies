@@ -1,6 +1,6 @@
 """056i: per-fold ATR cuts, the three arm classes and their fold plans (preregistration.json). Runs nothing.
 
-    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.atr_sizer.build [--b150]
+    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.atr_sizer.build [--b150 | --filter]
 """
 from __future__ import annotations
 
@@ -36,6 +36,14 @@ RUNS_B150 = {
     "atr_b150": ("NNP_TGT_RAW16_ATR_B150", FOLDS_J, ""),
     **{f"pl{k:02d}_b150": (f"NNP_TGT_RAW16_ATR_PL{k:02d}_B150", FOLDS_J,
                            f'    ATR_SOURCE = "placebo"\n    ATR_PLACEBO_SEED = {100 + k}\n') for k in range(1, 11)},
+}
+
+#: 056k (preregistration_filter.json): ATR% as a filter, all on B150; control = 056j ctl_b150
+RUNS_F150 = {
+    "atrf_b150": ("NNP_TGT_RAW16_ATRF_B150", FOLDS_J, "    ATR_WEIGHTS = (1.0, 0.0)\n"),
+    **{f"plf{k:02d}_b150": (f"NNP_TGT_RAW16_ATRF_PL{k:02d}_B150", FOLDS_J,
+                            f'    ATR_WEIGHTS = (1.0, 0.0)\n    ATR_SOURCE = "placebo"\n    ATR_PLACEBO_SEED = {100 + k}\n')
+       for k in range(1, 11)},
 }
 
 
@@ -85,9 +93,9 @@ def plan(rid: str, cls: str, folds: tuple, config: str = CONFIG) -> dict:
     return p
 
 
-def main_b150() -> int:
+def main_b150(runs: dict) -> int:
     cut = json.loads((HERE / "cuts.json").read_text())     # 056i's cuts, unchanged
-    for rid, (cls, folds, body) in RUNS_B150.items():
+    for rid, (cls, folds, body) in runs.items():
         write_class(cls, body, cut, rid)
         p = plan(rid, cls, folds, B150)
         (FOLDS / f"plan_{rid}.json").write_text(json.dumps(p, indent=1) + "\n")
@@ -97,7 +105,9 @@ def main_b150() -> int:
 
 def main() -> int:
     if "--b150" in sys.argv:
-        return main_b150()
+        return main_b150(RUNS_B150)
+    if "--filter" in sys.argv:
+        return main_b150(RUNS_F150)
     cut = cuts()
     (HERE / "cuts.json").write_text(json.dumps(cut, indent=1) + "\n")
     (HERE / "logs").mkdir(exist_ok=True)

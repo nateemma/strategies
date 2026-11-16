@@ -1,0 +1,20 @@
+{
+ "feature": "056k-atr-filter-b150",
+ "status": "REGISTERED 2026-11-16 on commit. User decision 2026-11-16: 'Do 2, then 3' (2 = ATR% as a filter: skip low-ATR entries instead of halving them).",
+ "question": "On the tgt_raw16 NNPredict book at stake 150, does skipping entries whose signal-bar atr_pct_roll is at or below the fold's cut beat the unsized book and ten random filters of the same share, in both eras?",
+ "disclosure": "Read before this file: 056j (verdict_b150.json): sizer 1.5 / 0.5 net5 early ctl +34 / ATR +475 / placebo mean +69; late -683 / -372 / -637; per-trade offline (056h cells) low-ATR trades lose most late. No filter number exists in freqtrade.",
+ "config_folds_models": "as 056j: config_wf_b150w.json, f02-f14, tgt_raw16 weights by model key, cuts.json unchanged",
+ "arms": {
+  "ctl_b150": "the existing 056j control results (same config, folds, weights)",
+  "atrf_b150": "NNP_TGT_RAW16_ATRF_B150: ATR_WEIGHTS (1.0, 0.0): stake x1 above the cut, x0 (no entry: freqtrade skips a zero stake) at or below",
+  "plf01_b150 .. plf10_b150": "the same (1.0, 0.0) on the seeded hash of (pair, signal bar) below 0.5, seeds 101..110"
+ },
+ "instrument": "no executed atrf_b150 or plf trade may have a logged weight of 0 (else REFUSED); atrf_b150 flags vs offline >= 99% on executed trades (else REFUSED). Reported: trade counts per arm (the path changes: a skipped bar leaves the pair free), capital-time (sum of stake x hours open) per arm",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15 reported",
+ "rule": {
+  "PASS": "in BOTH eras: (a) atrf_b150 net5 > ctl_b150 net5; (b) daily net5 of atrf_b150 minus the MEAN daily net5 of the ten placebo filters, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "reported": "rank among the placebo filters; net5 per unit of capital-time (atrf vs ctl vs placebo mean); atrf vs the 056j sizer atr_b150 (net5 and net5 per capital-time), descriptive",
+  "meaning": "PASS = the filter is a candidate alongside the 056j sizer (choice between them is a separate decision); FAIL = skipping low-ATR entries is not distinguishable from a random skip."
+ },
+ "nothing_adopted": true
+}
