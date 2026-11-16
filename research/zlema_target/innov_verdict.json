@@ -1,0 +1,260 @@
+{
+ "instrument": {
+  "innovation_check_max_abs": {
+   "12": 4.0679265511656126e-16,
+   "24": 5.35162192338845e-16
+  },
+  "n": 24555
+ },
+ "targets": {
+  "inn12_h16": {
+   "early": {
+    "n": 10715,
+    "base_rate": 0.6014,
+    "logistic": 0.5136,
+    "persistence": 0.495,
+    "raw_logistic": 0.5161,
+    "minus_raw_ci": [
+     -0.008,
+     0.00271
+    ],
+    "minus_persistence_ci": [
+     0.00415,
+     0.03421
+    ],
+    "carry_spread": 0.00268,
+    "carry_spread_ci": [
+     -0.00083,
+     0.00614
+    ],
+    "raw_logistic_spread": 0.00203,
+    "raw_logistic_spread_ci": [
+     -0.00108,
+     0.00513
+    ],
+    "perfect_spread": 0.04009,
+    "null_mean": 0.4984,
+    "null_sd": 0.002,
+    "pred_up_share": 0.9215
+   },
+   "late": {
+    "n": 13222,
+    "base_rate": 0.56,
+    "logistic": 0.5012,
+    "persistence": 0.501,
+    "raw_logistic": 0.5009,
+    "minus_raw_ci": [
+     -0.00216,
+     0.0031
+    ],
+    "minus_persistence_ci": [
+     -0.01035,
+     0.01141
+    ],
+    "carry_spread": 0.00117,
+    "carry_spread_ci": [
+     -0.00363,
+     0.006
+    ],
+    "raw_logistic_spread": 0.00029,
+    "raw_logistic_spread_ci": [
+     -0.00365,
+     0.00455
+    ],
+    "perfect_spread": 0.03765,
+    "null_mean": 0.4999,
+    "null_sd": 0.0005,
+    "pred_up_share": 0.9759
+   },
+   "verdict": "FAIL"
+  },
+  "inn24_h16": {
+   "early": {
+    "n": 10715,
+    "base_rate": 0.6051,
+    "logistic": 0.5112,
+    "persistence": 0.4941,
+    "raw_logistic": 0.5161,
+    "minus_raw_ci": [
+     -0.01131,
+     0.00158
+    ],
+    "minus_persistence_ci": [
+     0.00069,
+     0.03442
+    ],
+    "carry_spread": 0.00358,
+    "carry_spread_ci": [
+     -4e-05,
+     0.00713
+    ],
+    "raw_logistic_spread": 0.00203,
+    "raw_logistic_spread_ci": [
+     -0.00108,
+     0.00513
+    ],
+    "perfect_spread": 0.03837,
+    "null_mean": 0.4986,
+    "null_sd": 0.0017,
+    "pred_up_share": 0.9396
+   },
+   "late": {
+    "n": 13222,
+    "base_rate": 0.5675,
+    "logistic": 0.4999,
+    "persistence": 0.4987,
+    "raw_logistic": 0.5009,
+    "minus_raw_ci": [
+     -0.00457,
+     0.00305
+    ],
+    "minus_persistence_ci": [
+     -0.01094,
+     0.01452
+    ],
+    "carry_spread": -0.00027,
+    "carry_spread_ci": [
+     -0.00672,
+     0.00678
+    ],
+    "raw_logistic_spread": 0.00029,
+    "raw_logistic_spread_ci": [
+     -0.00365,
+     0.00455
+    ],
+    "perfect_spread": 0.03632,
+    "null_mean": 0.4998,
+    "null_sd": 0.0003,
+    "pred_up_share": 0.9881
+   },
+   "verdict": "FAIL"
+  },
+  "mpath_h16": {
+   "early": {
+    "n": 10715,
+    "base_rate": 0.6114,
+    "logistic": 0.5068,
+    "persistence": 0.4926,
+    "raw_logistic": 0.5161,
+    "minus_raw_ci": [
+     -0.0171,
+     -0.00183
+    ],
+    "minus_persistence_ci": [
+     -0.00195,
+     0.03089
+    ],
+    "carry_spread": 0.00313,
+    "carry_spread_ci": [
+     -0.00165,
+     0.00788
+    ],
+    "raw_logistic_spread": 0.00203,
+    "raw_logistic_spread_ci": [
+     -0.00108,
+     0.00513
+    ],
+    "perfect_spread": 0.0364,
+    "null_mean": 0.4992,
+    "null_sd": 0.0013,
+    "pred_up_share": 0.9663
+   },
+   "late": {
+    "n": 13222,
+    "base_rate": 0.5742,
+    "logistic": 0.4998,
+    "persistence": 0.5077,
+    "raw_logistic": 0.5009,
+    "minus_raw_ci": [
+     -0.00564,
+     0.00343
+    ],
+    "minus_persistence_ci": [
+     -0.01991,
+     0.00485
+    ],
+    "carry_spread": -0.0008,
+    "carry_spread_ci": [
+     -0.011,
+     0.01198
+    ],
+    "raw_logistic_spread": 0.00029,
+    "raw_logistic_spread_ci": [
+     -0.00365,
+     0.00455
+    ],
+    "perfect_spread": 0.03418,
+    "null_mean": 0.4997,
+    "null_sd": 0.0004,
+    "pred_up_share": 0.996
+   },
+   "verdict": "FAIL"
+  },
+  "raw_h16": {
+   "early": {
+    "n": 10715,
+    "base_rate": 0.5979,
+    "logistic": 0.5161,
+    "persistence": 0.4948,
+    "raw_logistic": 0.5161,
+    "minus_raw_ci": [
+     0.0,
+     0.0
+    ],
+    "minus_persistence_ci": [
+     0.00823,
+     0.03583
+    ],
+    "carry_spread": 0.00203,
+    "carry_spread_ci": [
+     -0.00108,
+     0.00513
+    ],
+    "raw_logistic_spread": 0.00203,
+    "raw_logistic_spread_ci": [
+     -0.00108,
+     0.00513
+    ],
+    "perfect_spread": 0.04105,
+    "null_mean": 0.4989,
+    "null_sd": 0.0021,
+    "pred_up_share": 0.8988
+   },
+   "late": {
+    "n": 13222,
+    "base_rate": 0.5552,
+    "logistic": 0.5009,
+    "persistence": 0.5002,
+    "raw_logistic": 0.5009,
+    "minus_raw_ci": [
+     0.0,
+     0.0
+    ],
+    "minus_persistence_ci": [
+     -0.00846,
+     0.00984
+    ],
+    "carry_spread": 0.00029,
+    "carry_spread_ci": [
+     -0.00365,
+     0.00455
+    ],
+    "raw_logistic_spread": 0.00029,
+    "raw_logistic_spread_ci": [
+     -0.00365,
+     0.00455
+    ],
+    "perfect_spread": 0.0386,
+    "null_mean": 0.4998,
+    "null_sd": 0.0005,
+    "pred_up_share": 0.9653
+   }
+  }
+ },
+ "null_refused": [],
+ "verdict": {
+  "inn12_h16": "FAIL",
+  "inn24_h16": "FAIL",
+  "mpath_h16": "FAIL"
+ }
+}
