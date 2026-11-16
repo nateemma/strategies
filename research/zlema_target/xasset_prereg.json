@@ -1,0 +1,18 @@
+{
+ "feature": "056d-cross-asset-input-screen",
+ "status": "REGISTERED 2026-11-15 on commit. User decision 2026-11-15: 'yes, do 2' (cross-asset / market-wide inputs, screened offline before any NNPredict retrain).",
+ "question": "Do cross-asset and market-wide inputs make the raw 16-bar return on the NNPredict book's candidate bars learnable beyond the pair's own price features, with the skill showing in the raw return?",
+ "disclosure": "Read before this file: 055 / 056 / 056b / 056c (own-price features: raw_h16 logistic BA .516/.501; up-vs-down raw-return spread +0.20% / +0.03%, CIs include 0; perfect-knowledge spread ~4%). No cross-asset number has been computed.",
+ "universe": "fixed: BTC/USDT, ETH/USDT + the 10 book pairs (AAVE AVAX BCH DOT LINK LTC NEAR SOL XRP ZEC); equal-weight over pairs with a bar at that date (causal, no listing look-ahead beyond the fixed list)",
+ "features_added": "BTC ZLEMA-12/24/48 log slopes over 1/4/16 bars; BTC log returns 1/4/16/48; BTC RSI14 and ATR%; ETH log returns 4/16; market (equal-weight) log returns 1/4/16/48; pair minus market returns 4/16/48; breadth = share of universe with 16-bar return > 0; dispersion = cross-sectional std of 16-bar returns. All use bars <= t only.",
+ "base": "055's feature set (research/zlema_oracle/predict.py FEATS, persistence = the target's own past value), the same logistic (C=1.0), anchored walk-forward, training candidates dated < test_start - 16 bars",
+ "candidates_and_eras": "as 056c: nnp gbb candidate bars (055 sinks), f01-f07 early, f08-f14 late",
+ "targets": {"judged": "raw_h16 (log c[t+16]/c[t] > 0)", "descriptive": "mpath_h16, inn24_h16 (056c definitions)"},
+ "null": "the augmented logistic on day-block-permuted labels, 20 seeds; mean BA within 0.5 +- 0.01 per era, else REFUSED",
+ "rule": {
+  "PASS": "raw_h16, in BOTH eras: (a) augmented BA - base BA, paired 2000-draw day-block CI lower bound > 0; (b) up-vs-down mean raw 16-bar log return spread of the augmented model's calls, CI lower bound > 0",
+  "reported": "base and augmented BA and spread; cross-only model (added features + persistence) BA; the descriptive targets; logistic coefficient magnitudes (standardised) of the top added features",
+  "meaning": "PASS licenses adding these inputs to an NNPredict retrain arm vs tgt_raw16 (separate decision). FAIL = no cross-asset lift at h=16 on this book's candidates with a linear model."
+ },
+ "nothing_adopted": true
+}
