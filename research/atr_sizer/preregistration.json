@@ -1,0 +1,22 @@
+{
+ "feature": "056i-atr-sizer-freqtrade-arm",
+ "status": "REGISTERED 2026-11-16 on commit. User decision 2026-11-16: 'do 1' (freqtrade backtest of a single sizer; ATR% recommended because it needs no model in the strategy).",
+ "question": "Does a capital-neutral pair-ATR% stake tilt on the tgt_raw16 NNPredict book, run in freqtrade with real wallet, liquidity cap and trade path, beat the unsized book and a placebo tilt in both eras?",
+ "disclosure": "Read before this file: 056g/056h offline (linear-stake approximation): ATR-only sizer net5 +2,129 early / -1,333 late vs unsized +689 / -2,485, random p .0002 / .007. No freqtrade number for any ATR sizer exists.",
+ "arms": {
+  "control": "tgt_raw16 (existing results, config_wf.json, stake 900, wallet 10,000, max_open 10)",
+  "atr_neutral_w15 (instrument)": "NNP_TGT_RAW16_ATR_NEUTRAL, weights (1, 1), folds f00 and f08: trades must equal the control's exactly (pair, open_date, close_date, profit_abs) or the run is REFUSED",
+  "atr_w15": "NNP_TGT_RAW16_ATR: stake = proposed x 1.5 if the signal bar's atr_pct_roll > the fold's cut, else x 0.5; folds f02-f14",
+  "atr_placebo_w15": "NNP_TGT_RAW16_ATR_PLACEBO: the same 1.5 / 0.5 on a seeded hash of (pair, signal bar) below 0.5; folds f02-f14"
+ },
+ "sizer": "atr_pct_roll = 20-bar mean of ATR(14)/close (research/zlema_oracle/predict.py pair_frame definition), computed in custom_stake_amount on the last 1200 rows of the analyzed dataframe (the signal candle is the last row). Cut per fold = median of atr_pct_roll over 055 nnp candidate bars dated < test_start - 16 bars (056g's causal threshold, so the training hi share is 0.5 and 1.5 / 0.5 is capital-neutral at that share). f00/f01 have no cut (no training candidates) and are not run. The models are tgt_raw16's own weights, found by model key (sizer attributes and methods are MODEL_KEY_IGNORED); a missing model fails the fold, never trains.",
+ "config": "config_wf_w15.json = config_wf.json with dry_run_wallet 15,000 so ten 1.5x stakes (13,500) fit; stake 900 fixed means the control is wallet-independent, which the neutral arm checks.",
+ "instrument_audit": "after the run: the arm's stake on each trade must match the offline 056g atr_pct_roll hi flag at that signal bar (1350 vs 450 before the liquidity cap); agreement on uncapped trades >= 99% or REFUSED. Reported: share of entries capped by the liquidity headroom, max total open stake.",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps per trade, summed per era (early f02-f07, late f08-f14); net15 reported",
+ "rule": {
+  "PASS": "in BOTH eras: (a) atr_w15 net5 > control net5 over the same folds; (b) atr_w15 net5 - atr_placebo_w15 net5, daily-P&L difference with a 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "reported": "per-fold atr - control and atr - placebo; trade counts per arm (the trade path can change through wallet/cap); net15; mean stake per arm",
+  "meaning": "PASS = the ATR sizer is a candidate for the NNPredict book (adoption is a separate decision); FAIL = the offline gain does not survive real execution."
+ },
+ "nothing_adopted": true
+}

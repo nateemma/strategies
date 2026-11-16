@@ -1,0 +1,49 @@
+{
+ "run_id": "atr_neutral_w15",
+ "family": "NNPredict",
+ "base_strategy": "NNP_TGT_RAW16_ATR_NEUTRAL",
+ "anchored": true,
+ "min_train_days": 730,
+ "test_days": 90,
+ "data_start": "2021-01-01",
+ "data_end": "2026-09-07",
+ "config": "user_data/strategies/config/config_wf_w15.json",
+ "params_snapshot": null,
+ "params_sha": null,
+ "derived_from": "plan_tgt_raw16.json",
+ "train_purge_days": 1,
+ "model_source": "NNP_TGT_RAW16",
+ "note": "056i ATR sizer arm atr_neutral_w15 on tgt_raw16's own weights (research/atr_sizer/preregistration.json)",
+ "folds": [
+  {
+   "fold_id": "f00",
+   "train_start": "2021-01-01",
+   "train_end": "2022-12-31",
+   "test_start": "2023-01-01",
+   "test_end": "2023-04-01",
+   "test_timerange": "20230101-20230401",
+   "test_days": 90,
+   "train_timerange": "20210101-20221231",
+   "strategy_class": "NNP_TGT_RAW16_ATR_NEUTRAL_f00",
+   "model_dir": "user_data/strategies/saved_data/NNP_TGT_RAW16_f00",
+   "arm_tag": "atr_neutral_w15_f00",
+   "status": "planned"
+  },
+  {
+   "fold_id": "f08",
+   "train_start": "2021-01-01",
+   "train_end": "2024-12-20",
+   "test_start": "2024-12-21",
+   "test_end": "2025-03-21",
+   "test_timerange": "20241221-20250321",
+   "test_days": 90,
+   "train_timerange": "20210101-20241220",
+   "strategy_class": "NNP_TGT_RAW16_ATR_NEUTRAL_f08",
+   "model_dir": "user_data/strategies/saved_data/NNP_TGT_RAW16_f08",
+   "arm_tag": "atr_neutral_w15_f08",
+   "status": "planned"
+  }
+ ],
+ "validated": true,
+ "validation_errors": []
+}
