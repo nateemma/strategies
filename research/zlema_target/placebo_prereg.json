@@ -1,0 +1,21 @@
+{
+ "feature": "056g-sizer-vs-volatility-placebos",
+ "status": "REGISTERED 2026-11-16 on commit. User decision 2026-11-16: 'do 1' (check the 056f sizer against plain volatility sizers).",
+ "question": "Does the 056f R-score sizer add value on the tgt_raw16 book's trades once each trade's volatility state is controlled for, or is it a volatility sizer in disguise?",
+ "disclosure": "Read before this file: 056f (sizer_verdict.json, amendment 1): R sizer net5 early +689 -> +1,885, late -2,485 -> -1,243, random p .003/.003, late 7/7 folds. No placebo number has been computed. Earlier: 046 burst and 054 depth sizers found high-volatility entries pay.",
+ "trades_scores_mechanics": "identical to 056f after amendment 1: tgt_raw16 trades f01-f14 (f01 unscored, weight 1), R score on the trade's own signal bar, hi = above a per-fold causal threshold, weights 1.5 / 0.5 rescaled to sum to the group's trade count, net5 judged, 10,000 random draws, seed 1",
+ "volatility_controls": {
+  "V1 atr_pct_roll": "the pair's 20-bar mean ATR% at the signal bar; hi = above the median over that fold's training candidate bars",
+  "V2 btc_atr_rel": "BTC ATR% / its 30-day median at the signal bar; hi = above the median over that fold's training candidate bars",
+  "V3 burst": "dymi_period < 14 at the signal bar (research/burst_forward/dymi.py definition)"
+ },
+ "tests": {
+  "placebo sizers (reported)": "each V used as the sizer alone, same mechanics; and R minus V sized net5 per era",
+  "stratified R (judged)": "for each V: trades split into V-hi and V-lo; R's 1.5/0.5 sizing applied and rescaled within fold x stratum, so each stratum keeps its total stake (the V tilt is removed); random comparator draws the same hi count within fold x stratum"
+ },
+ "rule": {
+  "PASS": "for ALL three V, in BOTH eras: stratified-R sized net5 > unsized net5 AND random p < 0.05 (6 conditions, conjunctive; no further correction)",
+  "meaning": "PASS = R carries information beyond these volatility states -> a freqtrade backtest arm is licensed (separate decision). FAIL on any V = report which; R may still be a usable sizer but not demonstrated as new information beyond that V."
+ },
+ "nothing_adopted": true
+}
