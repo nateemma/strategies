@@ -1,0 +1,16 @@
+{
+ "feature": "056q-volreg-gate-screen",
+ "status": "REGISTERED 2026-11-16 on commit, BEFORE volreg is joined to any tgt_raw16 trade. User decision 2026-11-16: try the three entry-side regime fixes in sequence; this is option 1 (026's volatility-regime gate on this book, stacked on the bb_width filter).",
+ "question": "Does 026's volreg gate, transferred unchanged, remove losing trades from the stake-150 tgt_raw16 book with the 056o bb_width filter in BOTH eras, and more than a random filter of the same share?",
+ "disclosure": "Read before this file: 056o bwf_b150 (early +397.8 / late +90.2) and ctl_b150 per-era net5; the 056p f15 results and diagnostic (f15 market -25%/90d, win-rate drop, cascade days). volreg's value on any tgt_raw16 trade has not been computed. 026's cuts were chosen on a different book (SimpleTrigger gbb reversion, early half).",
+ "instrument": "utils.RegimeState.volreg (cross-pair median of std(log-ret, 96) over its trailing-2880 median) on the 10 book pairs, unchanged; a trade's state = value at its signal bar (open_date - 15 min), as-of ffill; NaN = on",
+ "cuts (transferred, not re-tuned)": {"C1 (primary)": "off when volreg < 1.033196702052918 (026 feasibility p33)", "C2 (reported)": "off when volreg < 1.3658023280926226 (026 stacked cut)"},
+ "trades": "primary bwf_b150 (f02-f14, early f02-f07 / late f08-f14); ctl_b150 reported; f15 (bwf15, ctl15) reported only: it has been seen",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps",
+ "rule": {
+  "SCREEN PASS (per cut, on bwf_b150)": "(a) off-state net5 sum < 0 in early AND late; (b) gated (on-only) net5 exceeds the 95th percentile of 200 random filters dropping the same share of trades (seeded hash of pair+signal bar) in at least one era and the placebo median in both; (c) off share of trades within [0.10, 0.70] in both eras; (d) late off bars are not one contiguous run over > 80% of late off bars",
+  "bucket caveat": "a trade-table split ignores slot substitution; a PASS only decides whether a freqtrade arm is built (its arms, controls and rule are pre-registered by a committed amendment before any arm is run)",
+  "next": "C1 PASS -> freqtrade arm on C1; C1 FAIL and C2 PASS -> report, arm on C2 only by user decision; both FAIL -> report and move to option 2 (market-trend gate)"
+ },
+ "nothing_adopted": true
+}
