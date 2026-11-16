@@ -41,12 +41,8 @@ def sized(n5: np.ndarray, hi: np.ndarray, groups: np.ndarray, ok: np.ndarray, rn
     return total, sims
 
 
-def main() -> int:
-    if not subprocess.run(["git", "log", "-1", "--format=%ct", "--", str(PREREG)], cwd=zo.STRAT, capture_output=True,
-                          text=True).stdout.strip() or subprocess.run(
-            ["git", "status", "--porcelain", "--", str(PREREG)], cwd=zo.STRAT, capture_output=True,
-            text=True).stdout.strip():
-        raise SystemExit("REFUSED: placebo_prereg.json is not committed and clean")
+def trades_frame() -> pd.DataFrame:
+    """tgt_raw16 trades f01-f14 with R score/hi and the volatility controls at each trade's signal bar."""
     d, full = S.frame()
     full["dymi_period"] = np.nan
     for pair in full["pair"].unique():
@@ -65,6 +61,16 @@ def main() -> int:
         cut = {fid: float(d.loc[d["date"] < a - purge, c].median()) for fid, (a, _) in P.windows("nnp").items()}
         t[f"{c}_hi"] = t[c] > t["fold_id"].map(cut)
     t["burst_hi"] = t["dymi_period"] < 14
+    return t
+
+
+def main() -> int:
+    if not subprocess.run(["git", "log", "-1", "--format=%ct", "--", str(PREREG)], cwd=zo.STRAT, capture_output=True,
+                          text=True).stdout.strip() or subprocess.run(
+            ["git", "status", "--porcelain", "--", str(PREREG)], cwd=zo.STRAT, capture_output=True,
+            text=True).stdout.strip():
+        raise SystemExit("REFUSED: placebo_prereg.json is not committed and clean")
+    t = trades_frame()
     V = {"V1_atr_pct_roll": "atr_pct_roll_hi", "V2_btc_atr_rel": "btc_atr_rel_hi", "V3_burst": "burst_hi"}
     doc, conds = {}, []
     for era in ("early", "late"):
