@@ -75,3 +75,21 @@ def test_zero_weight_is_zero_stake():
     v = atr_pct_roll_last(df)
     assert _stake(_strat(df, v * 1.1, ATR_WEIGHTS=(1.0, 0.0))) == 0.0
     assert _stake(_strat(df, v * 0.9, ATR_WEIGHTS=(1.0, 0.0))) == 600.0
+
+
+def test_r_tilt_table_and_placebo(tmp_path):
+    df = _df()
+    v = atr_pct_roll_last(df)
+    bar = df["date"].iloc[-1]
+    tab = pd.DataFrame({"pair": ["X/USDT"], "date": [bar], "train_timerange": ["k"], "prob": [0.7], "hi": [True]})
+    f = tmp_path / "r.feather"
+    tab.to_feather(f)
+    keep = dict(ATR_WEIGHTS=(1.0, 0.0), R_SOURCE="table", R_TABLE=str(f))
+    assert _stake(_strat(df, v * 0.9, **keep)) == 900.0           # kept, R hi -> 1.5x
+    tab["hi"] = False
+    tab.to_feather(f)
+    assert _stake(_strat(df, v * 0.9, **keep)) == 300.0           # kept, R lo -> 0.5x
+    assert _stake(_strat(df, v * 1.1, **keep)) == 0.0             # filtered: R never consulted
+    assert _stake(_strat(df.iloc[:-1], v * 0.0, **keep)) == 600.0  # bar missing from the table -> x1
+    p = _stake(_strat(df, v * 0.9, ATR_WEIGHTS=(1.0, 0.0), R_SOURCE="placebo", R_PLACEBO_SEED=201))
+    assert p in (900.0, 300.0)

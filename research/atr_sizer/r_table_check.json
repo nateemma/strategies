@@ -1,0 +1,30 @@
+{
+ "table_rows": 1116644,
+ "folds": [
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": {
+  "unscored": 0,
+  "unsized_net5": 788.77,
+  "Rprime_sized_net5": 2128.36,
+  "random_p": 0.0011
+ },
+ "late": {
+  "unscored": 0,
+  "unsized_net5": -2484.74,
+  "Rprime_sized_net5": -1497.28,
+  "random_p": 0.0097
+ }
+}

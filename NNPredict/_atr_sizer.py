@@ -34,10 +34,37 @@ class AtrSizerMixin:
     ATR_SOURCE = "atr"               # "atr" | "placebo"
     ATR_PLACEBO_SEED = 56
     ATR_PLACEBO_SHARE = 0.5
+    #: 056l second tilt on kept entries: None | "table" (R_TABLE hi flag at the signal bar) | "placebo" (seeded hash)
+    R_SOURCE: str | None = None
+    R_TABLE: str = ""
+    R_WEIGHTS = (1.5, 0.5)
+    R_PLACEBO_SEED = 201
     #: audit trail: one JSON line per stake decision (pair, current_time, last analyzed row date, value, weight)
     ATR_LOG: str | None = None
-    MODEL_KEY_IGNORED = ("ATR_CUTS", "ATR_WEIGHTS", "ATR_SOURCE", "ATR_PLACEBO_SEED", "ATR_PLACEBO_SHARE", "ATR_LOG")
-    MODEL_KEY_METHODS_IGNORED = ("custom_stake_amount", "atr_weight")
+    MODEL_KEY_IGNORED = ("ATR_CUTS", "ATR_WEIGHTS", "ATR_SOURCE", "ATR_PLACEBO_SEED", "ATR_PLACEBO_SHARE", "ATR_LOG",
+                         "R_SOURCE", "R_TABLE", "R_WEIGHTS", "R_PLACEBO_SEED")
+    MODEL_KEY_METHODS_IGNORED = ("custom_stake_amount", "atr_weight", "r_weight")
+
+    _r_hi = None
+
+    def r_weight(self, pair: str, bar) -> tuple[float, object]:
+        """(weight, hi flag or None) for the second tilt at signal bar `bar`."""
+        if self.R_SOURCE is None:
+            return 1.0, None
+        if self.R_SOURCE == "placebo":
+            ts = int((bar - pd.Timestamp(0, tz="UTC")) // pd.Timedelta(seconds=1))
+            hi = bool(placebo_u(pair, np.array([ts]), self.R_PLACEBO_SEED)[0] < 0.5)
+        elif self.R_SOURCE == "table":
+            if self._r_hi is None:
+                t = pd.read_feather(self.R_TABLE)
+                t = t[t["train_timerange"] == getattr(self, "MODEL_TRAIN_TIMERANGE", None)]
+                self._r_hi = dict(zip(zip(t["pair"], pd.to_datetime(t["date"], utc=True)), t["hi"].astype(bool)))
+            hi = self._r_hi.get((pair, bar))
+            if hi is None:
+                return 1.0, None
+        else:
+            raise ValueError(f"R_SOURCE {self.R_SOURCE!r}")
+        return float(self.R_WEIGHTS[0] if hi else self.R_WEIGHTS[1]), hi
 
     def atr_weight(self, pair: str, current_time=None) -> float:
         cut = self.ATR_CUTS.get(getattr(self, "MODEL_TRAIN_TIMERANGE", None))
@@ -57,10 +84,13 @@ class AtrSizerMixin:
         else:
             raise ValueError(f"ATR_SOURCE {self.ATR_SOURCE!r}")
         w = float(self.ATR_WEIGHTS[0] if hi else self.ATR_WEIGHTS[1])
+        rw, rhi = (1.0, None) if w == 0 else self.r_weight(pair, df["date"].iloc[-1])
+        w_atr, w = w, w * rw
         if self.ATR_LOG:
             with open(self.ATR_LOG, "a") as fh:
                 fh.write(json.dumps({"pair": pair, "current_time": str(current_time), "last_row": str(df["date"].iloc[-1]),
-                                     "atr_pct_roll": v, "cut": float(cut), "w": w}) + "\n")
+                                     "atr_pct_roll": v, "cut": float(cut), "w": w, "w_atr": w_atr,
+                                     "r_hi": rhi}) + "\n")
         return w
 
     def custom_stake_amount(self, pair, current_time, current_rate, proposed_stake, min_stake,
