@@ -1,0 +1,26 @@
+{
+ "feature": "056p-blind-forward-fold-f15",
+ "status": "REGISTERED 2026-11-16 on commit, BEFORE any f15 model is trained or any f15 bar is backtested. User decision 2026-11-16: 'do 1 and 3' (1 = the bb_width filter alone; 3 = the bb_width filter with the ATR filter stacked on top, pre-registered now). The deferred blind fold (memory project_056_forward_fold_deferred).",
+ "question": "On a fold no tgt_raw16 arm has seen (test 2026-09-07 .. 2026-11-16), does (A) the 056o bb_width filter and (B) the bb_width AND ATR% filter, at stake 150, beat the unfiltered book and random filters of the same share?",
+ "disclosure": "In-sample (f02-f14) results read before this file: 056k ATR filter PASS, 056o bb_width filter PASS (late +90 vs ctl -683), 056m offline cells (atr_hi & bw_hi per-trade net5 +2.92 early / +0.94 late, 26% / 24% of trades). The 2026-09-07..11-10 window was used by 048 (NNNC burst sizer, a different strategy) and the live dry-run bots trade it; no NNPredict / tgt_raw16 number on it has been computed or read.",
+ "fold": "f15: train 2021-01-01 .. 2026-09-06 (train_timerange 20210101-20260906, as the plan's 1-day purge pattern), test_timerange 20260907-20261116 (70 days), anchored, same feature/label/seed settings as plan_tgt_raw16.json",
+ "training": "tgt_raw16 f15 trained ONCE by a stake-900 control plan tgt_raw16_f15 (NNP_TGT_RAW16, config_wf.json, as f00-f14 were trained); every stake-150 arm reuses those weights via model_source (FT_MODEL_EVAL_STRICT=1). The stake-900 control is reported only.",
+ "cuts": "computed by build.py before any f15 backtest with the in-sample rules unchanged: ATR cut = median atr_pct_roll over 055 nnp candidate bars dated < 2026-09-07 - 16 bars (056i rule); bb_width cut = median bb_width (4 x std20 ddof 1 / mean20) over the same candidates excluding f00 (056m rule). Written to cuts_f15.json.",
+ "arms (config_wf_b150w.json)": {
+  "ctl15": "ATR_WEIGHTS (1.0, 1.0): unfiltered",
+  "bwf15": "(A) bb_width > bb cut: keep, else skip",
+  "bwa15": "(B) bb_width > bb cut AND atr_pct_roll > ATR cut: keep, else skip",
+  "plw01_15 .. plw10_15": "placebo for A: seeded hash of (pair, signal bar) below 0.37, seeds 301..310 (as 056o)",
+  "plb01_15 .. plb10_15": "placebo for B: hash below 0.25 (mean of 056m's offline both-hi shares), seeds 401..410"
+ },
+ "instrument": "no executed filtered or placebo trade may have a logged weight of 0; bwf15 and bwa15 flags vs offline values >= 99% on executed trades; else REFUSED. Mixin unit test for the stacked source passes before any run.",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15 reported",
+ "rule": {
+  "PASS (per candidate A, B)": "(a) candidate net5 > ctl15 net5; AND (b) daily net5 of the candidate minus the MEAN daily net5 of its own ten placebos, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "power": "one 70-day fold: (b) is a demanding test on ~70 days; a FAIL on (b) with (a) true is reported as 'direction holds, not significant', not as a reversal",
+  "reported": "trade counts and kept share vs ctl15; net5 per 10k stake-hours; rank among own placebos; B minus A daily-difference CI; net15; the stake-900 control's net5; per-pair net5 of ctl15 / A / B",
+  "one_shot": "f15 is run once with these arms; no arm, cut, share or rule is changed after any f15 result is read. A failed instrument check may be fixed and re-run only via a committed amendment that states what was seen.",
+  "meaning": "PASS = the filter's in-sample effect holds on unseen data (adoption into NNPredict is a separate decision); FAIL = it does not show on this fold."
+ },
+ "nothing_adopted": true
+}
