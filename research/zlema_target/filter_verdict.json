@@ -1,0 +1,93 @@
+{
+ "zl24_pos": {
+  "missing_pred": 0,
+  "early": {
+   "n": 3293,
+   "kept": 294,
+   "keep_share": 0.0893,
+   "net5_all": 1174.28,
+   "net5_kept": -202.96,
+   "net15_all": -2109.99,
+   "net15_kept": -441.42,
+   "per_trade_net5_kept": -0.6903,
+   "per_trade_net5_dropped": 0.4592,
+   "random_net5_mean": 99.21,
+   "random_p": 0.8664
+  },
+  "late": {
+   "n": 2661,
+   "kept": 251,
+   "keep_share": 0.0943,
+   "net5_all": -2484.74,
+   "net5_kept": -476.67,
+   "net15_all": -5003.61,
+   "net15_kept": -677.58,
+   "per_trade_net5_kept": -1.8991,
+   "per_trade_net5_dropped": -0.8332,
+   "random_net5_mean": -321.95,
+   "random_p": 0.6962
+  }
+ },
+ "zl12_pos": {
+  "missing_pred": 0,
+  "early": {
+   "n": 3293,
+   "kept": 885,
+   "keep_share": 0.2688,
+   "net5_all": 1174.28,
+   "net5_kept": -23.45,
+   "net15_all": -2109.99,
+   "net15_kept": -748.64,
+   "per_trade_net5_kept": -0.0265,
+   "per_trade_net5_dropped": 0.4974,
+   "random_net5_mean": 327.27,
+   "random_p": 0.8046
+  },
+  "late": {
+   "n": 2661,
+   "kept": 674,
+   "keep_share": 0.2533,
+   "net5_all": -2484.74,
+   "net5_kept": -1229.11,
+   "net15_all": -5003.61,
+   "net15_kept": -1750.87,
+   "per_trade_net5_kept": -1.8236,
+   "per_trade_net5_dropped": -0.6319,
+   "random_net5_mean": -678.71,
+   "random_p": 0.907
+  }
+ },
+ "zl24_above_mean": {
+  "missing_pred": 3,
+  "early": {
+   "n": 3293,
+   "kept": 277,
+   "keep_share": 0.0841,
+   "net5_all": 1174.28,
+   "net5_kept": -166.61,
+   "net15_all": -2109.99,
+   "net15_kept": -385.56,
+   "per_trade_net5_kept": -0.6015,
+   "per_trade_net5_dropped": 0.4446,
+   "random_net5_mean": 65.16,
+   "random_p": 0.8121
+  },
+  "late": {
+   "n": 2661,
+   "kept": 243,
+   "keep_share": 0.0913,
+   "net5_all": -2484.74,
+   "net5_kept": -282.64,
+   "net15_all": -5003.61,
+   "net15_kept": -477.26,
+   "per_trade_net5_kept": -1.1631,
+   "per_trade_net5_dropped": -0.9107,
+   "random_net5_mean": -318.94,
+   "random_p": 0.4493
+  }
+ },
+ "verdict": {
+  "zl24_pos": "FAIL",
+  "judged": "zl24_pos only; the others are descriptive"
+ }
+}
