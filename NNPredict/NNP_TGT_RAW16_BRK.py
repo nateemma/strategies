@@ -13,4 +13,5 @@ from NNP_TGT_RAW16 import NNP_TGT_RAW16  # noqa: E402
 class NNP_TGT_RAW16_BRK(NNP_TGT_RAW16):
     ENTRY_MODE = "trigger_and_model"
     TRIGGER_NAME = "breakout_gbb"
+    MODEL_ENTRY_FAMILY = "momentum"     # amendment 1: trigger_and_model tags entries by this family
     FAMILY_EXIT_OVERRIDES = {"momentum": {"take_profit": 10.0, "unclog_12h_hours": 24.0}}

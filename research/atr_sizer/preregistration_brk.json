@@ -20,5 +20,6 @@
   "reported": "per-fold differences; net per 10k stake-hours; on brk_b150's trades, per-trade net5 by ATR% and bb_width halves (the 056m cuts) as a descriptive lead for a filter arm",
   "meaning": "Q1 PASS = the model adds on the momentum trigger; Q2 PASS = the momentum book is the better base for the sizer/filter work. Separate verdicts; nothing adopted."
  },
- "nothing_adopted": true
+ "nothing_adopted": true,
+ "amendment_1": "2026-11-16, before any verdict: the first run's instrument check REFUSED. (1) brk_b150 trades were tagged 'model_entry' with no family: trigger_and_model tags entries by MODEL_ENTRY_FAMILY, which NNPredictStrategy sets to None, so the momentum exits were not applied (106 take_profit exits). Fix: NNP_TGT_RAW16_BRK declares MODEL_ENTRY_FAMILY = 'momentum' (as 039's FAMM arm). (2) brkt_b150 crashed: in triggers mode the model does not run, predict_sell is absent, BaseNNStrategy.get_exit_conditions returns None and BaseStrategy.populate_exit_trend indexes with it. Fix in the arm class only (framework unchanged): get_exit_conditions returns an all-False series when predict_sell is absent, i.e. no model exit signal (exit_long is an AND of the model condition and the guards, so this keeps the guards from exiting on their own). brkt therefore exits by stop / trailing / unclog / ROI only; Q1's comparison includes the model's exit signal (stated). Seen before this amendment, unjudged and from the mis-declared arm: brk 89 trades early / 264 late, net5 +14 / -76. Rule unchanged."
 }
