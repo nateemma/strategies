@@ -1,0 +1,168 @@
+{
+ "nan_state_trades": {
+  "bwf_b150": 0,
+  "ctl_b150": 0,
+  "bwf15": 0,
+  "ctl15": 0
+ },
+ "cuts": {
+  "C1": {
+   "cut": 1.033196702052918,
+   "books": {
+    "bwf_b150": {
+     "early": {
+      "n": 1689,
+      "off_share": 0.2173,
+      "net5": 397.84,
+      "off_net5": -170.88,
+      "on_net5": 568.72,
+      "off_per_trade": -0.466,
+      "on_per_trade": 0.43,
+      "placebo_on_net5_median": 318.69,
+      "placebo_p95": 436.9,
+      "rank_vs_placebo": 1
+     },
+     "late": {
+      "n": 1572,
+      "off_share": 0.2793,
+      "net5": 90.17,
+      "off_net5": -140.39,
+      "on_net5": 230.56,
+      "off_per_trade": -0.32,
+      "on_per_trade": 0.203,
+      "placebo_on_net5_median": 75.1,
+      "placebo_p95": 216.0,
+      "rank_vs_placebo": 7
+     }
+    },
+    "ctl_b150": {
+     "early": {
+      "n": 2860,
+      "off_share": 0.3094,
+      "net5": 33.84,
+      "off_net5": -385.27,
+      "on_net5": 419.11,
+      "off_per_trade": -0.435,
+      "on_per_trade": 0.212
+     },
+     "late": {
+      "n": 2662,
+      "off_share": 0.3479,
+      "net5": -683.15,
+      "off_net5": -437.44,
+      "on_net5": -245.72,
+      "off_per_trade": -0.472,
+      "on_per_trade": -0.142
+     }
+    },
+    "bwf15": {
+     "f15": {
+      "n": 206,
+      "off_share": 0.2718,
+      "net5": -47.91,
+      "off_net5": -69.11,
+      "on_net5": 21.2,
+      "off_per_trade": -1.234,
+      "on_per_trade": 0.141
+     }
+    },
+    "ctl15": {
+     "f15": {
+      "n": 382,
+      "off_share": 0.3613,
+      "net5": -158.75,
+      "off_net5": -148.43,
+      "on_net5": -10.32,
+      "off_per_trade": -1.076,
+      "on_per_trade": -0.042
+     }
+    }
+   },
+   "late_longest_off_run_share": 0.0479,
+   "a": true,
+   "b": true,
+   "c": true,
+   "d": true,
+   "verdict": "PASS"
+  },
+  "C2": {
+   "cut": 1.3658023280926226,
+   "books": {
+    "bwf_b150": {
+     "early": {
+      "n": 1689,
+      "off_share": 0.5542,
+      "net5": 397.84,
+      "off_net5": -262.18,
+      "on_net5": 660.01,
+      "off_per_trade": -0.28,
+      "on_per_trade": 0.877,
+      "placebo_on_net5_median": 175.39,
+      "placebo_p95": 319.37,
+      "rank_vs_placebo": 1
+     },
+     "late": {
+      "n": 1572,
+      "off_share": 0.6183,
+      "net5": 90.17,
+      "off_net5": -59.95,
+      "on_net5": 150.12,
+      "off_per_trade": -0.062,
+      "on_per_trade": 0.25,
+      "placebo_on_net5_median": 49.79,
+      "placebo_p95": 209.67,
+      "rank_vs_placebo": 28
+     }
+    },
+    "ctl_b150": {
+     "early": {
+      "n": 2860,
+      "off_share": 0.6392,
+      "net5": 33.84,
+      "off_net5": -618.51,
+      "on_net5": 652.35,
+      "off_per_trade": -0.338,
+      "on_per_trade": 0.632
+     },
+     "late": {
+      "n": 2662,
+      "off_share": 0.6803,
+      "net5": -683.15,
+      "off_net5": -752.29,
+      "on_net5": 69.13,
+      "off_per_trade": -0.415,
+      "on_per_trade": 0.081
+     }
+    },
+    "bwf15": {
+     "f15": {
+      "n": 206,
+      "off_share": 0.6019,
+      "net5": -47.91,
+      "off_net5": -61.82,
+      "on_net5": 13.91,
+      "off_per_trade": -0.499,
+      "on_per_trade": 0.17
+     }
+    },
+    "ctl15": {
+     "f15": {
+      "n": 382,
+      "off_share": 0.6832,
+      "net5": -158.75,
+      "off_net5": -150.5,
+      "on_net5": -8.26,
+      "off_per_trade": -0.577,
+      "on_per_trade": -0.068
+     }
+    }
+   },
+   "late_longest_off_run_share": 0.1033,
+   "a": true,
+   "b": true,
+   "c": true,
+   "d": true,
+   "verdict": "PASS"
+  }
+ }
+}
