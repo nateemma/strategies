@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.append(str(Path(__file__).resolve().parents[3] / "NNPredict"))
-from _atr_sizer import AtrSizerMixin, atr_pct_roll_last  # noqa: E402
+from _atr_sizer import AtrSizerMixin, atr_pct_roll_last, bb_width_last  # noqa: E402
 
 
 class _Base:
@@ -93,3 +93,12 @@ def test_r_tilt_table_and_placebo(tmp_path):
     assert _stake(_strat(df.iloc[:-1], v * 0.0, **keep)) == 600.0  # bar missing from the table -> x1
     p = _stake(_strat(df, v * 0.9, ATR_WEIGHTS=(1.0, 0.0), R_SOURCE="placebo", R_PLACEBO_SEED=201))
     assert p in (900.0, 300.0)
+
+
+def test_bbw_source_matches_offline_definition():
+    df = _df(n=500, seed=3)
+    c = df["close"]
+    off = (4 * c.rolling(20).std() / c.rolling(20).mean()).iloc[-1]
+    assert abs(bb_width_last(df) - off) < 1e-12
+    assert _stake(_strat(df, off * 0.9, ATR_SOURCE="bbw", ATR_WEIGHTS=(1.0, 0.0))) == 600.0
+    assert _stake(_strat(df, off * 1.1, ATR_SOURCE="bbw", ATR_WEIGHTS=(1.0, 0.0))) == 0.0

@@ -27,11 +27,17 @@ def atr_pct_roll_last(df: pd.DataFrame) -> float:
     return float(atr.rolling(20).mean().iloc[-1])
 
 
+def bb_width_last(df: pd.DataFrame) -> float:
+    """056o: 4 x std(close, 20, ddof=1) / mean(close, 20) at the last row (research/atr_sizer/bbw.py definition)."""
+    c = df["close"].astype(float).iloc[-20:]
+    return float(4 * c.std() / c.mean())
+
+
 class AtrSizerMixin:
     #: MODEL_TRAIN_TIMERANGE -> atr_pct_roll cut (None = no tilt for that fold)
     ATR_CUTS: dict = {}
     ATR_WEIGHTS = (1.5, 0.5)
-    ATR_SOURCE = "atr"               # "atr" | "placebo"
+    ATR_SOURCE = "atr"               # "atr" | "bbw" (056o: bb_width vs the cut) | "placebo"
     ATR_PLACEBO_SEED = 56
     ATR_PLACEBO_SHARE = 0.5
     #: 056l second tilt on kept entries: None | "table" (R_TABLE hi flag at the signal bar) | "placebo" (seeded hash)
@@ -73,11 +79,11 @@ class AtrSizerMixin:
         df, _ = self.dp.get_analyzed_dataframe(pair, self.timeframe)
         if df is None or len(df) < 40:
             return 1.0
-        v = atr_pct_roll_last(df)
+        v = bb_width_last(df) if self.ATR_SOURCE == "bbw" else atr_pct_roll_last(df)
         if self.ATR_SOURCE == "placebo":
             ts = int((df["date"].iloc[-1] - pd.Timestamp(0, tz="UTC")) // pd.Timedelta(seconds=1))
             hi = bool(placebo_u(pair, np.array([ts]), self.ATR_PLACEBO_SEED)[0] < self.ATR_PLACEBO_SHARE)
-        elif self.ATR_SOURCE == "atr":
+        elif self.ATR_SOURCE in ("atr", "bbw"):
             if not np.isfinite(v):
                 return 1.0
             hi = v > float(cut)
