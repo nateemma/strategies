@@ -1,0 +1,17 @@
+{
+ "feature": "056f-relative-vol-score-sizer",
+ "status": "REGISTERED 2026-11-16 on commit. User decision 2026-11-16: 'yes, do 1' (judge the 056e R model's ranking as a stake sizer on the existing book, offline).",
+ "question": "Does the 056e R model's probability (logistic on 055 FEATS + 056d ADDED with BTC ATR% relative to its 30-day median) rank the tgt_raw16 NNPredict book's trades well enough that capital-neutral sizing by it beats the same sizing at random, in both eras?",
+ "disclosure": "Read before this file: 056e (xasset2_verdict.json): R up-vs-down raw-16 spread on candidate bars +0.32% early (CI > 0) / +0.25% late (CI spans 0); models call UP on 81-88% of candidates. No per-trade number for this sizer has been computed; 056b showed zl24 pred > 0 kept trades did worse than dropped.",
+ "trades": "evaluation/folds/plan_tgt_raw16.json via zo._trades; signal bar = open_date - 15 min; f00 excluded (no prior training data, as 056c-e); early f01-f07, late f08-f14",
+ "score": "R's predict_proba on the signal bar, from the same anchored walk-forward as 056e (training candidates dated < test_start - 16 bars). A trade whose signal bar has no score keeps weight 1 and is counted; > 5% unscored in either era = REFUSED",
+ "sizing": "per fold: threshold = median of R's fitted probabilities on that fold's own training candidates (causal). Trades above it get weight 1.5, others 0.5; weights then rescaled within the fold so they sum to the fold's trade count (capital-neutral). Sized P&L = sum(weight x per-trade net). Linear scaling of profit with stake is an approximation (no wallet/capacity replay), stated.",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15 reported",
+ "comparator": "random: same per-fold count of 1.5-weight trades assigned uniformly at random, same rescaling, 10,000 draws, seed 1",
+ "rule": {
+  "PASS": "in BOTH eras: sized net5 > unsized net5 AND random p (share of draws with sized net5 >= observed) < 0.05",
+  "reported": "per era: high/low share, per-trade net5 of high vs low, Spearman(score, per-trade net5), net15 versions, per-fold sign of (sized - unsized)",
+  "meaning": "PASS = a sizer lead for a freqtrade backtest arm (separate decision); FAIL = the R ranking does not pay on this book's trades."
+ },
+ "nothing_adopted": true
+}
