@@ -1,0 +1,183 @@
+{
+ "n": 24555,
+ "added_missing_share": {
+  "mkt_ret_1": 0.0,
+  "mkt_ret_4": 0.0,
+  "mkt_ret_16": 0.0,
+  "mkt_ret_48": 0.0,
+  "breadth16": 0.0,
+  "disp16": 0.0,
+  "btc_zl12_s1": 0.0,
+  "btc_zl12_s4": 0.0,
+  "btc_zl12_s16": 0.0,
+  "btc_zl24_s1": 0.0,
+  "btc_zl24_s4": 0.0,
+  "btc_zl24_s16": 0.0,
+  "btc_zl48_s1": 0.0,
+  "btc_zl48_s4": 0.0,
+  "btc_zl48_s16": 0.0,
+  "btc_ret_1": 0.0,
+  "btc_ret_4": 0.0,
+  "btc_ret_16": 0.0,
+  "btc_ret_48": 0.0,
+  "btc_rsi14": 0.0,
+  "btc_atr_pct": 0.0,
+  "eth_ret_4": 0.0024,
+  "eth_ret_16": 0.0024,
+  "rel_ret_4": 0.0,
+  "rel_ret_16": 0.0,
+  "rel_ret_48": 0.0
+ },
+ "targets": {
+  "raw_h16": {
+   "early": {
+    "n": 10715,
+    "base_rate": 0.5979,
+    "base_BA": 0.5161,
+    "aug_BA": 0.5305,
+    "cross_only_BA": 0.5135,
+    "aug_minus_base_ci": [
+     0.00318,
+     0.02569
+    ],
+    "aug_spread": 0.00434,
+    "aug_spread_ci": [
+     0.00148,
+     0.0071
+    ],
+    "base_spread": 0.00203,
+    "aug_up_share": 0.8295,
+    "null_mean": 0.4933,
+    "null_sd": 0.0051
+   },
+   "late": {
+    "n": 13222,
+    "base_rate": 0.5552,
+    "base_BA": 0.5009,
+    "aug_BA": 0.506,
+    "cross_only_BA": 0.5045,
+    "aug_minus_base_ci": [
+     -0.00431,
+     0.01379
+    ],
+    "aug_spread": 0.00147,
+    "aug_spread_ci": [
+     -0.00196,
+     0.00509
+    ],
+    "base_spread": 0.00029,
+    "aug_up_share": 0.8754,
+    "null_mean": 0.499,
+    "null_sd": 0.0013
+   },
+   "top_added_coefs": {
+    "btc_atr_pct": 0.5519,
+    "btc_zl24_s16": 0.4511,
+    "btc_zl48_s4": 0.3076,
+    "btc_zl12_s4": 0.2781,
+    "eth_ret_16": 0.2467,
+    "btc_zl12_s16": 0.2196,
+    "disp16": 0.2051,
+    "mkt_ret_48": 0.1762
+   },
+   "verdict": "FAIL"
+  },
+  "mpath_h16": {
+   "early": {
+    "n": 10715,
+    "base_rate": 0.6114,
+    "base_BA": 0.5068,
+    "aug_BA": 0.5245,
+    "cross_only_BA": 0.513,
+    "aug_minus_base_ci": [
+     0.0083,
+     0.02781
+    ],
+    "aug_spread": 0.00434,
+    "aug_spread_ci": [
+     0.001,
+     0.00764
+    ],
+    "base_spread": 0.00313,
+    "aug_up_share": 0.8837
+   },
+   "late": {
+    "n": 13222,
+    "base_rate": 0.5742,
+    "base_BA": 0.4998,
+    "aug_BA": 0.5062,
+    "cross_only_BA": 0.5023,
+    "aug_minus_base_ci": [
+     -0.00044,
+     0.01358
+    ],
+    "aug_spread": 0.0033,
+    "aug_spread_ci": [
+     -0.00244,
+     0.01002
+    ],
+    "base_spread": -0.0008,
+    "aug_up_share": 0.9375
+   },
+   "top_added_coefs": {
+    "btc_atr_pct": 0.5354,
+    "btc_zl24_s4": 0.3139,
+    "btc_zl48_s1": 0.2456,
+    "disp16": 0.2455,
+    "btc_zl12_s16": 0.1703,
+    "mkt_ret_1": 0.168,
+    "eth_ret_16": 0.1661,
+    "btc_zl24_s16": 0.1656
+   }
+  },
+  "inn24_h16": {
+   "early": {
+    "n": 10715,
+    "base_rate": 0.6051,
+    "base_BA": 0.5112,
+    "aug_BA": 0.5207,
+    "cross_only_BA": 0.5101,
+    "aug_minus_base_ci": [
+     -0.00123,
+     0.02067
+    ],
+    "aug_spread": 0.0046,
+    "aug_spread_ci": [
+     0.00139,
+     0.00779
+    ],
+    "base_spread": 0.00358,
+    "aug_up_share": 0.8678
+   },
+   "late": {
+    "n": 13222,
+    "base_rate": 0.5675,
+    "base_BA": 0.4999,
+    "aug_BA": 0.5049,
+    "cross_only_BA": 0.5021,
+    "aug_minus_base_ci": [
+     -0.00179,
+     0.01179
+    ],
+    "aug_spread": 0.00242,
+    "aug_spread_ci": [
+     -0.00252,
+     0.00781
+    ],
+    "base_spread": -0.00027,
+    "aug_up_share": 0.9288
+   },
+   "top_added_coefs": {
+    "btc_atr_pct": 0.5,
+    "mkt_ret_48": 0.21,
+    "disp16": 0.2091,
+    "btc_zl24_s16": 0.2023,
+    "btc_ret_48": 0.1984,
+    "eth_ret_16": 0.18,
+    "mkt_ret_1": 0.1704,
+    "btc_zl12_s16": 0.1556
+   }
+  }
+ },
+ "verdict": "FAIL"
+}
