@@ -1,6 +1,6 @@
 """056i: per-fold ATR cuts, the three arm classes and their fold plans (preregistration.json). Runs nothing.
 
-    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.atr_sizer.build
+    PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.atr_sizer.build [--b150]
 """
 from __future__ import annotations
 
@@ -25,6 +25,17 @@ RUNS = {
     "atr_w15": ("NNP_TGT_RAW16_ATR", tuple(f"f{i:02d}" for i in range(2, 15)), ""),
     "atr_placebo_w15": ("NNP_TGT_RAW16_ATR_PLACEBO", tuple(f"f{i:02d}" for i in range(2, 15)),
                         '    ATR_SOURCE = "placebo"\n'),
+}
+
+
+B150 = "user_data/strategies/config/config_wf_b150w.json"
+FOLDS_J = tuple(f"f{i:02d}" for i in range(2, 15))
+#: 056j (preregistration_b150.json): run id -> (class, folds, extra class body), all on B150
+RUNS_B150 = {
+    "ctl_b150": ("NNP_TGT_RAW16_ATR_CTL_B150", FOLDS_J, "    ATR_WEIGHTS = (1.0, 1.0)\n"),
+    "atr_b150": ("NNP_TGT_RAW16_ATR_B150", FOLDS_J, ""),
+    **{f"pl{k:02d}_b150": (f"NNP_TGT_RAW16_ATR_PL{k:02d}_B150", FOLDS_J,
+                           f'    ATR_SOURCE = "placebo"\n    ATR_PLACEBO_SEED = {100 + k}\n') for k in range(1, 11)},
 }
 
 
@@ -53,13 +64,13 @@ def write_class(cls: str, body: str, cut: dict, rid: str) -> None:
         f"class {cls}(AtrSizerMixin, NNP_TGT_RAW16):\n    ATR_CUTS = {cd}\n    ATR_LOG = {log}\n{body}")
 
 
-def plan(rid: str, cls: str, folds: tuple) -> dict:
+def plan(rid: str, cls: str, folds: tuple, config: str = CONFIG) -> dict:
     sys.path.insert(0, str(STRAT / "evaluation"))
     from foldplan import validate_plan
 
     sp = json.loads((FOLDS / SRC).read_text())
     p = {k: v for k, v in sp.items() if k not in ("folds", "note", "validated", "validation_errors")}
-    p.update(run_id=rid, base_strategy=cls, derived_from=SRC, config=CONFIG, model_source=SOURCE,
+    p.update(run_id=rid, base_strategy=cls, derived_from=SRC, config=config, model_source=SOURCE,
              note=f"056i ATR sizer arm {rid} on tgt_raw16's own weights (research/atr_sizer/preregistration.json)")
     p["folds"] = [{**{k: f[k] for k in ("fold_id", "train_start", "train_end", "test_start", "test_end",
                                          "test_timerange", "test_days", "train_timerange")},
@@ -74,7 +85,19 @@ def plan(rid: str, cls: str, folds: tuple) -> dict:
     return p
 
 
+def main_b150() -> int:
+    cut = json.loads((HERE / "cuts.json").read_text())     # 056i's cuts, unchanged
+    for rid, (cls, folds, body) in RUNS_B150.items():
+        write_class(cls, body, cut, rid)
+        p = plan(rid, cls, folds, B150)
+        (FOLDS / f"plan_{rid}.json").write_text(json.dumps(p, indent=1) + "\n")
+        print(rid, cls, len(p["folds"]))
+    return 0
+
+
 def main() -> int:
+    if "--b150" in sys.argv:
+        return main_b150()
     cut = cuts()
     (HERE / "cuts.json").write_text(json.dumps(cut, indent=1) + "\n")
     (HERE / "logs").mkdir(exist_ok=True)

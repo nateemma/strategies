@@ -1,0 +1,21 @@
+{
+ "feature": "056j-atr-sizer-b150-multi-placebo",
+ "status": "REGISTERED 2026-11-16 on commit. User decision 2026-11-16: 'ok, do 1 and 2 together' (1 = smaller base stake so the liquidity cap stops compressing the tilt; 2 = several placebo seeds).",
+ "question": "With the tilt no longer compressed by the liquidity cap, does the ATR% stake tilt on the tgt_raw16 NNPredict book beat the unsized book and the mean of ten placebo tilts, in both eras?",
+ "disclosure": "Read before this file: 056i (verdict.json): at stake 900 the cap bound on 97% of single-entry trades, effective tilt ~1.15x / 0.84x; net5 early control +789 / ATR +2,101 / placebo +1,047, late -2,485 / -1,598 / -2,472; ATR - placebo CI [-6, +2,124] / [-60, +1,847] -> FAIL. Offline 056g: ATR sizer vs 10,000 random tilts p .0002 / .007. No b150 number exists for this book.",
+ "config": "config_wf_b150w.json (046: config_wf.json with stake 150, wallet 2,500; ten 1.5x stakes = 2,250 <= tradable 2,475)",
+ "arms": {
+  "ctl_b150": "NNP_TGT_RAW16_ATR_CTL_B150 (the mixin with weights (1, 1) = the unsized book at stake 150)",
+  "atr_b150": "NNP_TGT_RAW16_ATR_B150: 1.5 / 0.5 on atr_pct_roll vs the 056i cuts (cuts.json, unchanged)",
+  "pl01_b150 .. pl10_b150": "NNP_TGT_RAW16_ATR_PL{k}_B150: the same 1.5 / 0.5 on a seeded hash of (pair, signal bar) below 0.5, seeds 101..110"
+ },
+ "folds": "f02-f14 for every arm (early f02-f07, late f08-f14); tgt_raw16's own weights by model key, never trained",
+ "instrument": "ctl_b150 must have zero logged weight != 1; atr_b150 flags must agree with the offline atr_pct_roll flag on >= 99% of trades, else REFUSED. Reported: share of single-entry trades whose stake is below 150 x weight (cap binding), effective mean stake ratio of hi / lo trades vs ctl_b150 on matched trades, peak open stake",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15 reported",
+ "rule": {
+  "PASS": "in BOTH eras: (a) atr_b150 net5 > ctl_b150 net5; (b) daily net5 of atr_b150 minus the MEAN daily net5 of the ten placebos, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "reported": "atr_b150's rank among the ten placebos per era; the placebos' net5 mean and sd; per-fold differences; net15",
+  "meaning": "PASS = the ATR sizer is a candidate for adoption on the NNPredict book (adoption is a separate decision); FAIL = the improvement over the unsized book is not distinguishable from a random tilt."
+ },
+ "nothing_adopted": true
+}

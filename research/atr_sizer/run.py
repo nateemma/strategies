@@ -12,7 +12,7 @@ import os
 import subprocess
 import sys
 
-from research.atr_sizer.build import HERE, RUNS
+from research.atr_sizer.build import HERE, RUNS, RUNS_B150
 from research.burst_sizer.run import busy
 from research.zlema_oracle import zo
 from research.zlema_target.build import FOLDS
@@ -22,9 +22,11 @@ ROOT = zo.ROOT
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", action="append", choices=list(RUNS))
+    ap.add_argument("--arm", action="append", choices=list(RUNS) + list(RUNS_B150))
+    ap.add_argument("--b150", action="store_true", help="056j: run every RUNS_B150 arm (preregistration_b150.json)")
     a = ap.parse_args(argv)
-    pre = HERE / "preregistration.json"
+    pre = HERE / ("preregistration_b150.json" if a.b150 or any(x in RUNS_B150 for x in a.arm or []) else
+                  "preregistration.json")
     bad = []
     if not subprocess.run(["git", "log", "-1", "--format=%ct", "--", str(pre)], cwd=zo.STRAT, capture_output=True,
                           text=True).stdout.strip() or subprocess.run(
@@ -38,7 +40,7 @@ def main(argv=None) -> int:
         print("REFUSED:\n  " + "\n  ".join(bad))
         return 2
     env = {**os.environ, "PYTHONPATH": "user_data/strategies", "FT_MODEL_EVAL_STRICT": "1"}
-    for rid in a.arm or list(RUNS):
+    for rid in a.arm or (list(RUNS_B150) if a.b150 else list(RUNS)):
         print(f"== {rid}", flush=True)
         rc = subprocess.run([str(ROOT / ".venv" / "bin" / "python"), "user_data/strategies/evaluation/run_folds.py",
                              "--plan", str((FOLDS / f"plan_{rid}.json").relative_to(ROOT))], cwd=ROOT, env=env).returncode
