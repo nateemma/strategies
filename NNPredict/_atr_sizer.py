@@ -37,7 +37,9 @@ class AtrSizerMixin:
     #: MODEL_TRAIN_TIMERANGE -> atr_pct_roll cut (None = no tilt for that fold)
     ATR_CUTS: dict = {}
     ATR_WEIGHTS = (1.5, 0.5)
-    ATR_SOURCE = "atr"               # "atr" | "bbw" (056o: bb_width vs the cut) | "placebo"
+    ATR_SOURCE = "atr"               # "atr" | "bbw" (056o: bb_width vs the cut) | "both" (056p) | "placebo"
+    #: 056p "both": MODEL_TRAIN_TIMERANGE -> bb_width cut; hi needs atr_pct_roll > ATR_CUTS AND bb_width > BW_CUTS
+    BW_CUTS: dict = {}
     ATR_PLACEBO_SEED = 56
     ATR_PLACEBO_SHARE = 0.5
     #: 056l second tilt on kept entries: None | "table" (R_TABLE hi flag at the signal bar) | "placebo" (seeded hash)
@@ -47,7 +49,7 @@ class AtrSizerMixin:
     R_PLACEBO_SEED = 201
     #: audit trail: one JSON line per stake decision (pair, current_time, last analyzed row date, value, weight)
     ATR_LOG: str | None = None
-    MODEL_KEY_IGNORED = ("ATR_CUTS", "ATR_WEIGHTS", "ATR_SOURCE", "ATR_PLACEBO_SEED", "ATR_PLACEBO_SHARE", "ATR_LOG",
+    MODEL_KEY_IGNORED = ("ATR_CUTS", "ATR_WEIGHTS", "ATR_SOURCE", "ATR_PLACEBO_SEED", "ATR_PLACEBO_SHARE", "ATR_LOG", "BW_CUTS",
                          "R_SOURCE", "R_TABLE", "R_WEIGHTS", "R_PLACEBO_SEED")
     MODEL_KEY_METHODS_IGNORED = ("custom_stake_amount", "atr_weight", "r_weight")
 
@@ -87,6 +89,11 @@ class AtrSizerMixin:
             if not np.isfinite(v):
                 return 1.0
             hi = v > float(cut)
+        elif self.ATR_SOURCE == "both":
+            bw = bb_width_last(df)
+            if not (np.isfinite(v) and np.isfinite(bw)):
+                return 1.0
+            hi = v > float(cut) and bw > float(self.BW_CUTS[self.MODEL_TRAIN_TIMERANGE])
         else:
             raise ValueError(f"ATR_SOURCE {self.ATR_SOURCE!r}")
         w = float(self.ATR_WEIGHTS[0] if hi else self.ATR_WEIGHTS[1])
@@ -96,7 +103,8 @@ class AtrSizerMixin:
             with open(self.ATR_LOG, "a") as fh:
                 fh.write(json.dumps({"pair": pair, "current_time": str(current_time), "last_row": str(df["date"].iloc[-1]),
                                      "atr_pct_roll": v, "cut": float(cut), "w": w, "w_atr": w_atr,
-                                     "r_hi": rhi}) + "\n")
+                                     "r_hi": rhi,
+                                     "bb_width": bb_width_last(df) if self.ATR_SOURCE == "both" else None}) + "\n")
         return w
 
     def custom_stake_amount(self, pair, current_time, current_rate, proposed_stake, min_stake,

@@ -1,0 +1,35 @@
+{
+ "run_id": "bwf15",
+ "family": "NNPredict",
+ "base_strategy": "NNP_TGT_RAW16_F15_BWF",
+ "anchored": true,
+ "min_train_days": 730,
+ "test_days": 90,
+ "data_start": "2021-01-01",
+ "data_end": "2026-11-16",
+ "config": "user_data/strategies/config/config_wf_b150w.json",
+ "params_snapshot": null,
+ "params_sha": null,
+ "derived_from": "plan_tgt_raw16.json",
+ "train_purge_days": 1,
+ "note": "056p blind forward fold f15 arm bwf15 (research/atr_sizer/preregistration_f15.json)",
+ "model_source": "NNP_TGT_RAW16",
+ "folds": [
+  {
+   "fold_id": "f15",
+   "train_start": "2021-01-01",
+   "train_end": "2026-09-06",
+   "test_start": "2026-09-07",
+   "test_end": "2026-11-16",
+   "test_timerange": "20260907-20261116",
+   "test_days": 70,
+   "train_timerange": "20210101-20260906",
+   "strategy_class": "NNP_TGT_RAW16_F15_BWF_f15",
+   "model_dir": "user_data/strategies/saved_data/NNP_TGT_RAW16_f15",
+   "arm_tag": "bwf15_f15",
+   "status": "planned"
+  }
+ ],
+ "validated": true,
+ "validation_errors": []
+}

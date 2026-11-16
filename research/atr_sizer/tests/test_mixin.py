@@ -102,3 +102,12 @@ def test_bbw_source_matches_offline_definition():
     assert abs(bb_width_last(df) - off) < 1e-12
     assert _stake(_strat(df, off * 0.9, ATR_SOURCE="bbw", ATR_WEIGHTS=(1.0, 0.0))) == 600.0
     assert _stake(_strat(df, off * 1.1, ATR_SOURCE="bbw", ATR_WEIGHTS=(1.0, 0.0))) == 0.0
+
+
+def test_both_source_needs_both_cuts():
+    df = _df(n=500, seed=4)
+    a, b = atr_pct_roll_last(df), bb_width_last(df)
+    kw = dict(ATR_SOURCE="both", ATR_WEIGHTS=(1.0, 0.0))
+    assert _stake(_strat(df, a * 0.9, BW_CUTS={"k": b * 0.9}, **kw)) == 600.0
+    assert _stake(_strat(df, a * 1.1, BW_CUTS={"k": b * 0.9}, **kw)) == 0.0
+    assert _stake(_strat(df, a * 0.9, BW_CUTS={"k": b * 1.1}, **kw)) == 0.0
