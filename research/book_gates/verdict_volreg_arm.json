@@ -1,0 +1,167 @@
+{
+ "audit": {
+  "null_identical_f08": true,
+  "null_n": 440,
+  "bwf_f08_n": 440,
+  "executed_with_zero_weight": 0,
+  "unlogged_bwv": 0,
+  "flag_agreement_executed": 1.0
+ },
+ "eras": {
+  "early": {
+   "n": {
+    "bwf_b150": 1689,
+    "bwv_b150": 1345
+   },
+   "placebo_n_mean": 1508.8,
+   "net5": {
+    "bwf_b150": 397.84,
+    "bwv_b150": 520.23
+   },
+   "net15": {
+    "bwf_b150": -93.18,
+    "bwv_b150": 128.23
+   },
+   "net5_per_10k_stake_hours": {
+    "bwf_b150": 3.5358,
+    "bwv_b150": 6.2695
+   },
+   "placebo_net5": [
+    236.07,
+    422.92,
+    227.09,
+    217.04,
+    268.14,
+    370.14,
+    206.38,
+    206.19,
+    267.89,
+    275.68
+   ],
+   "placebo_net5_mean": 269.75,
+   "rank_among_placebos": 1,
+   "bwv_minus_placebo_mean": 250.48,
+   "bwv_minus_placebo_mean_ci": [
+    39.06459,
+    478.78923
+   ],
+   "bwv_minus_bwf": 122.4,
+   "bwv_minus_bwf_ci": [
+    -87.18753,
+    356.21284
+   ],
+   "per_pair_net5": {
+    "bwf_b150": {
+     "AAVE/USDT": 27.49,
+     "AVAX/USDT": 22.36,
+     "BCH/USDT": 35.42,
+     "DOT/USDT": 20.31,
+     "LINK/USDT": 8.68,
+     "LTC/USDT": -21.92,
+     "NEAR/USDT": 84.64,
+     "SOL/USDT": 69.76,
+     "XRP/USDT": 96.02,
+     "ZEC/USDT": 55.07
+    },
+    "bwv_b150": {
+     "AAVE/USDT": 35.72,
+     "AVAX/USDT": 55.42,
+     "BCH/USDT": 51.27,
+     "DOT/USDT": 54.69,
+     "LINK/USDT": 15.68,
+     "LTC/USDT": 2.16,
+     "NEAR/USDT": 100.04,
+     "SOL/USDT": 73.37,
+     "XRP/USDT": 82.21,
+     "ZEC/USDT": 49.66
+    }
+   }
+  },
+  "late": {
+   "n": {
+    "bwf_b150": 1572,
+    "bwv_b150": 1162
+   },
+   "placebo_n_mean": 1369.2,
+   "net5": {
+    "bwf_b150": 90.17,
+    "bwv_b150": 225.66
+   },
+   "net15": {
+    "bwf_b150": -365.17,
+    "bwv_b150": -111.1
+   },
+   "net5_per_10k_stake_hours": {
+    "bwf_b150": 0.8174,
+    "bwv_b150": 2.9825
+   },
+   "placebo_net5": [
+    178.59,
+    15.53,
+    21.46,
+    28.72,
+    42.01,
+    94.27,
+    213.42,
+    48.33,
+    122.03,
+    69.41
+   ],
+   "placebo_net5_mean": 83.38,
+   "rank_among_placebos": 1,
+   "bwv_minus_placebo_mean": 142.28,
+   "bwv_minus_placebo_mean_ci": [
+    -109.66346,
+    404.43269
+   ],
+   "bwv_minus_bwf": 135.49,
+   "bwv_minus_bwf_ci": [
+    -112.21382,
+    398.4109
+   ],
+   "per_pair_net5": {
+    "bwf_b150": {
+     "AAVE/USDT": 7.48,
+     "AVAX/USDT": -62.96,
+     "BCH/USDT": 45.27,
+     "DOT/USDT": -29.59,
+     "LINK/USDT": -42.17,
+     "LTC/USDT": 9.53,
+     "NEAR/USDT": -27.2,
+     "SOL/USDT": -20.18,
+     "XRP/USDT": 50.36,
+     "ZEC/USDT": 159.63
+    },
+    "bwv_b150": {
+     "AAVE/USDT": 24.53,
+     "AVAX/USDT": -42.22,
+     "BCH/USDT": 53.13,
+     "DOT/USDT": -37.66,
+     "LINK/USDT": -23.48,
+     "LTC/USDT": 40.03,
+     "NEAR/USDT": -11.29,
+     "SOL/USDT": 32.61,
+     "XRP/USDT": 69.39,
+     "ZEC/USDT": 120.63
+    }
+   }
+  }
+ },
+ "f15_reported": {
+  "bwf15": {
+   "n": 206,
+   "net5": -47.91
+  },
+  "bwv15": {
+   "n": 152,
+   "net5": 20.14
+  }
+ },
+ "verdict": "FAIL",
+ "conditions": {
+  "early_a": true,
+  "early_b": true,
+  "late_a": true,
+  "late_b": false
+ }
+}

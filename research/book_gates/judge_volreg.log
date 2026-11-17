@@ -1,0 +1,5 @@
+early {"n": {"bwf_b150": 1689, "bwv_b150": 1345}, "placebo_n_mean": 1508.8, "net5": {"bwf_b150": 397.84, "bwv_b150": 520.23}, "placebo_net5_mean": 269.75, "rank_among_placebos": 1, "bwv_minus_placebo_mean_ci": [39.06459, 478.78923], "bwv_minus_bwf": 122.4, "bwv_minus_bwf_ci": [-87.18753, 356.21284]}
+late {"n": {"bwf_b150": 1572, "bwv_b150": 1162}, "placebo_n_mean": 1369.2, "net5": {"bwf_b150": 90.17, "bwv_b150": 225.66}, "placebo_net5_mean": 83.38, "rank_among_placebos": 1, "bwv_minus_placebo_mean_ci": [-109.66346, 404.43269], "bwv_minus_bwf": 135.49, "bwv_minus_bwf_ci": [-112.21382, 398.4109]}
+f15 {'bwf15': {'n': 206, 'net5': -47.91}, 'bwv15': {'n': 152, 'net5': 20.14}}
+audit {"null_identical_f08": true, "null_n": 440, "bwf_f08_n": 440, "executed_with_zero_weight": 0, "unlogged_bwv": 0, "flag_agreement_executed": 1.0}
+verdict FAIL {'early_a': True, 'early_b': True, 'late_a': True, 'late_b': False}
