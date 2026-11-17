@@ -20,5 +20,14 @@
   "PASS B": "in EACH era: (a) q90h_b150 net5 > q90_b150 net5; AND (b) daily net5 of q90h_b150 minus the MEAN daily net5 of plh01..10, same bootstrap, CI lower bound > 0",
   "meaning": "PASS = beats the current rule and random gbb subsets in-sample (rule seen beforehand); the blind read is a later f16 amendment-free pre-registration; nothing adopted"
  },
- "nothing_adopted": true
+ "nothing_adopted": true,
+ "amendments": [
+  {
+   "n": 1,
+   "date": "2026-11-17",
+   "what_was_seen": "a smoke run of q90h_b150 on f08 only (10 trades, every one force-exited at the window end, i.e. the hold exit never fired); no other arm run",
+   "cause": "freqtrade evaluates custom_exit only when use_exit_signal is True (freqtrade/strategy/interface.py should_exit); the registered implementation set it False",
+   "change": "hold arms keep use_exit_signal True and suppress the strategy's exit signals by emitting none in populate_exit_trend; ROI {0: 100}, stoploss -0.99, use_custom_stoploss False unchanged; the registered intent (exit at exactly 16 bars, no stop / ROI / exit signal), arms, placebos, audit and rule are unchanged"
+  }
+ ]
 }

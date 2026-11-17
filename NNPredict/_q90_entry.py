@@ -7,7 +7,7 @@ Entry (replaces the model's rolling-z buy flag inside ENTRY_MODE trigger_and_mod
 Exit:
   HOLD_BARS None        the strategy's exits, untouched
             h           exit at the close of the h-th bar after entry (entry at bar t+1 open, exit at t+h close, the
-                        model's own forward-return window); ROI, exit signal and the stop are switched off
+                        model's own forward-return window); ROI, exit signals and the stop are switched off
 """
 
 from __future__ import annotations
@@ -38,11 +38,19 @@ class Q90EntryMixin:
             cls.minimal_roi = {"0": 100.0}
             cls.stoploss = -0.99
             cls.use_custom_stoploss = False
-            cls.use_exit_signal = False
+            # use_exit_signal stays True: freqtrade evaluates custom_exit only when it is (interface.should_exit);
+            # the strategy's exit SIGNALS are suppressed in populate_exit_trend instead (amendment 1)
 
     def populate_entry_trend(self, dataframe, metadata: dict):
         self._q90_pair = metadata.get("pair")
         return super().populate_entry_trend(dataframe, metadata)
+
+    def populate_exit_trend(self, dataframe, metadata: dict):
+        if self.HOLD_BARS:
+            dataframe.loc[:, "exit_tag"] = ""
+            dataframe["exit_long"] = 0
+            return dataframe
+        return super().populate_exit_trend(dataframe, metadata)
 
     def get_entry_conditions(self, dataframe):
         mask = super().get_entry_conditions(dataframe)          # computes predictions (%predict_gain) and tags
