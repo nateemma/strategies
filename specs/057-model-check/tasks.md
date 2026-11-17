@@ -81,7 +81,7 @@ are written before the code they test.
 - [X] T022c [US1] M2 IMMATERIAL → Constitution XI 1.2.0 amendment ratified by the user (commit 16104ed3; `specs/057-model-check/xi_amendment.md`); CreateScalers records fit spans; `saved_data/main_scaler.fitspan.json` written (span unrecorded, best match noted)
 - [X] T022d [US1] M3 warm-up sensitivity: commit `research/model_check/preregistration_warmup.json` (rule: as M2 — prediction rank corr ≥ 0.8, rank-IC diff CI ∋ 0, bwv f08 book diff CI ∋ 0 → IMMATERIAL), then re-run f08 inference and the bwv f08 book with `startup_candle_count = 4096` and `MODEL_TRAINED_WITH = {'startup_candle_count': 64}` on the existing weights → `research/model_check/verdict_warmup.json`; MATERIAL → a warm-up fix feature for NNPredict before the first card is judged
 - [X] T022e [US1] Commit `research/model_check/preregistration.json`: pass bar 057-v1 (FR-018), baseline settings (R4), statistics (R5), cost 10 bp, SHORT_HISTORY threshold 0.05, eras per model (`nnpredict__NNP_TGT_RAW16__tgt_raw16`: f00–f01 excluded, f02–f07 early, f08–f14 late, tgt_raw16_f15/f15 already_read); BEFORE T023
-- [ ] T023 [US1] Full tgt_raw16 card with `--extra-plan tgt_raw16_f15` (f02–f14 judged, f15 already-read block, f16 untouched): one heavy pass after 056u, nothing else running; commit `runs/nnpredict__NNP_TGT_RAW16__tgt_raw16/{report.json,card.md}`
+- [X] T023 [US1] Full tgt_raw16 card with `--extra-plan tgt_raw16_f15` (f02–f14 judged, f15 already-read block, f16 untouched): one heavy pass after 056u, nothing else running; commit `runs/nnpredict__NNP_TGT_RAW16__tgt_raw16/{report.json,card.md}`
 
 **Checkpoint**: MVP — the first real card with a verdict.
 
@@ -91,8 +91,8 @@ are written before the code they test.
 
 **Independent test**: the tgt_raw16 card's states section answers SC-004.
 
-- [ ] T024 [P] [US3] `core/states.py`: registered causal states — `bbw_hi` (bb_width vs trailing 2,880-bar median, `research/atr_sizer/bbw.py` definition), `volreg_on` (`utils.RegimeState.volreg`, C1 = 1.033196702052918, NaN = on); registry so a state is one entry; unavailable states reported, not dropped
-- [ ] T025 [US3] `core/scoring.py` additions: within-fold deciles pooled per era (gross / net of `--cost-bp`), monotonicity, top-decile net CI; per-state and per-pair skill with CIs; `candidate` view as a separately labelled slice (FR-004)
+- [X] T024 [P] [US3] `core/states.py`: registered causal states — `bbw_hi` (bb_width vs trailing 2,880-bar median, `research/atr_sizer/bbw.py` definition), `volreg_on` (`utils.RegimeState.volreg`, C1 = 1.033196702052918, NaN = on); registry so a state is one entry; unavailable states reported, not dropped
+- [X] T025 [US3] `core/scoring.py` additions: within-fold deciles pooled per era (gross / net of `--cost-bp`), monotonicity, top-decile net CI; per-state and per-pair skill with CIs; `candidate` view as a separately labelled slice (FR-004)
 - [ ] T026 [P] [US3] `tests/test_states_deciles.py`: synthetic model with skill only when a state is on → state split shows it, pooled does not hide it; decile monotonicity sign correct
 - [ ] T027 [US3] Re-score tgt_raw16 (no inference) and add the states/deciles sections to its card; write the 056 label-question answer into `memory/project_055_zlema_oracle.md` addendum
 
