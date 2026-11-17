@@ -1,0 +1,126 @@
+'/Users/philprice95/projects/freqtrade/user_data/strategies/NNPredict/NNP_TGT_RAW16_WU_f08.py'...
+'market', 'force_exit': 'market', 'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 
+'stoploss_on_exchange_limit_ratio': 0.99}.
+'unit': 'minutes'}.
+'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 'stoploss_on_exchange_limit_ratio': 0.99}
+    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/models/model_gbbpath_g0.02_h4__f0d5bf0196ab7089/model_gbbpath_g0.02_h4__f0d5bf0196ab7089.safetensors)...
+    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/models/model_gbbpath_g0.02_h4__f0d5bf0196ab7089/model_gbbpath_g0.02_h4__f0d5bf0196ab7089.safetensors
+    ========================================================================
+    *** This strategy is running COMPLETELY UNGATED.
+    *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1
+    *** The tuned gate lives in <Strategy>.json, which is NOT inherited by a
+    *** subclass. Give NNP_TGT_RAW16_WU_f08 its own .json, or its results
+    *** are not comparable with any gated strategy.
+    ========================================================================
+{
+ "n_bars": 86410,
+ "pred_rank_corr": 0.9982,
+ "rank_ic_fwd_ret": {
+  "b64": {
+   "metric": "rank_ic",
+   "value": 0.03532,
+   "ci": [
+    0.00114,
+    0.0698
+   ],
+   "n_bars": 86410,
+   "n_days": 91,
+   "status": "ok"
+  },
+  "wu": {
+   "metric": "rank_ic",
+   "value": 0.03398,
+   "ci": [
+    -0.00084,
+    0.06911
+   ],
+   "n_bars": 86410,
+   "n_days": 91,
+   "status": "ok"
+  }
+ },
+ "rank_ic_diff_wu_minus_64": {
+  "metric": "rank_ic",
+  "value": -0.00135,
+  "ci": [
+   -0.00499,
+   0.00095
+  ],
+  "n_bars": 86410,
+  "n_days": 91,
+  "status": "ok"
+ },
+ "rank_ic_by_warmup_reported": {
+  "b64": {
+   "short_warmup=True": {
+    "metric": "rank_ic",
+    "value": 0.03627,
+    "ci": [
+     -0.02496,
+     0.10496
+    ],
+    "n_bars": 28160,
+    "n_days": 30,
+    "status": "ok"
+   },
+   "short_warmup=False": {
+    "metric": "rank_ic",
+    "value": 0.03614,
+    "ci": [
+     -0.00455,
+     0.07777
+    ],
+    "n_bars": 58250,
+    "n_days": 62,
+    "status": "ok"
+   }
+  },
+  "wu": {
+   "short_warmup=True": {
+    "metric": "rank_ic",
+    "value": 0.0317,
+    "ci": [
+     -0.03261,
+     0.1034
+    ],
+    "n_bars": 28160,
+    "n_days": 30,
+    "status": "ok"
+   },
+   "short_warmup=False": {
+    "metric": "rank_ic",
+    "value": 0.03607,
+    "ci": [
+     -0.00466,
+     0.0775
+    ],
+    "n_bars": 58250,
+    "n_days": 62,
+    "status": "ok"
+   }
+  }
+ },
+ "short_warmup_share": 0.3259,
+ "first_bars_identical_share": 0.6491,
+ "bwv_f08": {
+  "n": {
+   "b64": 288,
+   "wu": 287
+  },
+  "net5": {
+   "b64": -30.02,
+   "wu": -25.27
+  },
+  "wu_minus_64": 4.76,
+  "ci": [
+   0.0,
+   14.26837
+  ]
+ },
+ "conditions": {
+  "pred_rank_corr_ge_0.8": true,
+  "rank_ic_diff_ci_contains_0": true,
+  "book_diff_ci_contains_0": true
+ },
+ "verdict": "IMMATERIAL"
+}
