@@ -1,0 +1,27 @@
+{
+ "feature": "056v-blind-forward-fold-f16",
+ "status": "REGISTERED 2026-11-17 on commit, BEFORE any f16 bar exists. User decision 2026-11-17: 'do 2 then 3' (3 = pre-register f16 as the blind test of the volreg gate and the post-cascade up-size). Written while 056u (x1.5 arm, in-sample) is running and BEFORE any 056u result is read; W is fixed at 1.5 here whatever 056u shows.",
+ "question": "On a fold no arm has seen (test 2026-11-17 .. 2027-01-25), does (A) the 056q volreg gate on top of the bb_width filter beat the bb_width filter alone and random same-share skips, and does (B) the 056u post-cascade x1.5 up-size on top of A beat A alone and random same-share x1.5 up-sizes?",
+ "disclosure": "In-sample (f02-f14) and f15 results read before this file: 056o bb_width filter PASS (late +90); 056p f15 ctl15 -159, bwf15 -48; 056q bwv_b150 early +520 / late +226 (late CI vs placebo spans 0, FAIL), f15 bwv15 +20; 056r trend gate FAIL; 056s half-stake FAIL (reversed); 056t x2 up-size REFUSED_AUDIT, descriptive early +1013 / late +282, f15 cup15 +54. The volreg cut C1 and K = 3 were chosen in-sample; f15 is therefore no longer blind for A or B. 2026-11-17 onward: no strategy result of any kind computed or read (the live dry-run bots trade it; their P&L is not read for this purpose).",
+ "fold": "f16: train 2021-01-01 .. 2026-11-16 (train_timerange 20210101-20261116, the f15 pattern), test_timerange 20261117-20270125 (70 days), anchored, same feature/label/seed settings as plan_tgt_raw16.json. Run only once the 15m feathers of all ten pairs cover 2027-01-25 23:45 UTC (downloading them needs the user's permission at the time).",
+ "training": "tgt_raw16 f16 trained ONCE by a stake-900 control plan tgt_raw16_f16 (as 056p); every stake-150 arm reuses those weights via model_source, FT_MODEL_EVAL_STRICT=1. The stake-900 control is reported only.",
+ "fixed_parameters": "bb_width cut = 056p rule (median bb_width over nnp raw_h16 candidates excluding f00, dated < 2026-11-17 - 16 bars), computed by the build before any f16 backtest and written to cuts_f16.json; VOLREG_CUT C1 = 1.033196702052918 (unchanged); volreg from the ten 15m feathers from 2022-01-01 (VOLREG_DATA_START, unchanged); CASCADE_K 3, CASCADE_W 1.5, placebo up-size share 0.23, gate placebo skip share 0.25 (as 056q / 056u).",
+ "arms (config_wf_b150w.json, f16)": {
+  "ctl16": "unfiltered, reported",
+  "bwf16": "bb_width > cut (056o): the comparator for A",
+  "bwv16": "(A) bb_width > cut AND NOT volreg < C1",
+  "plv01_16 .. plv10_16": "placebo for A: bb_width > cut AND seeded hash >= 0.25, seeds 701..710",
+  "cu16": "(B) A + stake x1.5 when >= 3 distinct pairs closed at a loss earlier the same UTC day",
+  "pld01_16 .. pld10_16": "placebo for B: A + seeded-hash x1.5 at share 0.23, seeds 711..720"
+ },
+ "instrument": "REFUSED unless: no executed trade with logged weight 0; bwv16 logged volreg on/off flag vs an offline recompute >= 99% of executed trades; cu16 logged hit flag vs an offline recount from its own closed trades >= 99%; cap parity: cu16 capped share of x1.5 entries (stake < 0.99 x 1.5 x its median non-up-sized stake) within 0.05 of its placebo mean. A failed check may be fixed and re-run only via a committed amendment that states what was seen.",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15, net5 per 10k stake-hours, trade counts, rank among own placebos, per-pair net5 reported",
+ "rule": {
+  "PASS A": "(a) bwv16 net5 > bwf16 net5; AND (b) daily net5 of bwv16 minus the MEAN daily net5 of plv01_16..plv10_16, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "PASS B": "(a) cu16 net5 > bwv16 net5; AND (b) daily net5 of cu16 minus the MEAN daily net5 of pld01_16..pld10_16, same bootstrap, CI lower bound > 0",
+  "power": "one 70-day fold: a FAIL on (b) with (a) true is reported as 'direction holds, not significant', not as a reversal",
+  "one_shot": "f16 is run once with these arms; no arm, cut, share, weight or rule is changed after any f16 result is read",
+  "meaning": "PASS = the in-sample effect holds on unseen data; adoption into NNPredict is a separate decision. Nothing adopted."
+ },
+ "nothing_adopted": true
+}
