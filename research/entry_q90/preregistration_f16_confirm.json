@@ -1,0 +1,23 @@
+{
+ "feature": "057g-f16-blind-confirmed-q90-entry",
+ "status": "REGISTERED 2026-11-17 on commit, BEFORE any f16 bar exists. User decision 2026-11-17: 'yes, 1 then 2' (2 = add the 2nd-bar-confirmed q90 entry to the blind fold f16). Separate file; research/entry_q90/preregistration_f16.json (plain q90 entry) and research/book_gates/preregistration_f16.json (056v) are unchanged and share the fold, training and control.",
+ "question": "On the blind fold f16 (test 2026-11-17 .. 2027-01-25), does the confirmed q90 entry (gbb AND predict_gain >= 0.07124346 on the signal bar AND the bar before), on the strategy's own exits, beat the current entry (ctl16) and ten random confirmed-gbb subsets of share 0.2134?",
+ "disclosure": "Read before this file: 057g in-sample (FAIL: early +60 vs first-bar q90 -47, n.s. vs placebos; LATE PASS +20 vs -278, CI [6, 621], +715 vs placebos CI [351, 1073]); f15 (already read) ctl15 -159, q9015 -34, q90c15 +53; 057e/f results and the transfer diagnosis. 2026-11-17 onward: nothing computed or read.",
+ "fold": "as preregistration_f16.json (057e): train once on 20210101-20261116 (stake-900 control plan tgt_raw16_f16), test 20261117-20270125; run only once the ten pairs' 15m feathers cover 2027-01-25 23:45 UTC (download needs the user's permission then)",
+ "fixed_parameters": "cut 0.07124346 (cuts_f16.json, unchanged); Q90_CONFIRM 2; placebo share 0.2134 (confirm_share.json), seeds 851..860; mixin NNPredict/_q90_entry.py as committed with 057g",
+ "arms (config_wf_b150w.json, f16)": {
+  "ctl16": "the current entry, strategy exits (shared)",
+  "q90c16": "confirmed q90 entry, strategy exits",
+  "pcc01_16 .. pcc10_16": "gbb on the bar and the bar before AND seeded hash < 0.2134 (seeds 851..860), strategy exits",
+  "reported": "q9016 (the plain q90 entry from preregistration_f16.json): q90c16 minus q9016 with the same bootstrap"
+ },
+ "instrument": "REFUSED unless >= 99% of q90c16 executed trades have the rule on the signal bar and the bar before (predictions from one strict inference pass of the f16 model, loaded with enough history that the first test bar has a previous bar), >= 99% of placebo trades satisfy their rule, and every arm's model key equals tgt_raw16 f16's",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15, trade counts, net5 per 10k stake-hours reported",
+ "rule": {
+  "PASS": "(a) q90c16 net5 > ctl16 net5; AND (b) daily net5 of q90c16 minus the MEAN daily net5 of the ten placebos, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "power": "one 70-day fold: a FAIL on (b) with (a) true is 'direction holds, not significant', not a reversal",
+  "one_shot": "run once with these arms; nothing is changed after any f16 result is read",
+  "meaning": "PASS = the confirmed entry's in-sample late gain holds on unseen data; adoption is a separate decision; nothing adopted"
+ },
+ "nothing_adopted": true
+}
