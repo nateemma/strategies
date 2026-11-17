@@ -1,0 +1,201 @@
+{
+ "cuts": {
+  "T7": {
+   "window_bars": 672,
+   "books": {
+    "bwf_b150": {
+     "early": {
+      "n": 1689,
+      "off_share": 0.4636,
+      "net5": 397.84,
+      "off_net5": -1.79,
+      "on_net5": 399.62,
+      "off_per_trade": -0.002,
+      "on_per_trade": 0.441,
+      "placebo_on_net5_median": 211.61,
+      "placebo_p95": 347.04,
+      "rank_vs_placebo": 6
+     },
+     "late": {
+      "n": 1572,
+      "off_share": 0.673,
+      "net5": 90.17,
+      "off_net5": 252.78,
+      "on_net5": -162.62,
+      "off_per_trade": 0.239,
+      "on_per_trade": -0.316,
+      "placebo_on_net5_median": 43.7,
+      "placebo_p95": 200.39,
+      "rank_vs_placebo": 197
+     }
+    },
+    "ctl_b150": {
+     "early": {
+      "n": 2860,
+      "off_share": 0.4437,
+      "net5": 33.84,
+      "off_net5": -295.67,
+      "on_net5": 329.51,
+      "off_per_trade": -0.233,
+      "on_per_trade": 0.207
+     },
+     "late": {
+      "n": 2662,
+      "off_share": 0.6356,
+      "net5": -683.15,
+      "off_net5": -234.19,
+      "on_net5": -448.97,
+      "off_per_trade": -0.138,
+      "on_per_trade": -0.463
+     }
+    },
+    "bwf15": {
+     "f15": {
+      "n": 206,
+      "off_share": 0.6311,
+      "net5": -47.91,
+      "off_net5": -20.74,
+      "on_net5": -27.18,
+      "off_per_trade": -0.16,
+      "on_per_trade": -0.358
+     }
+    },
+    "ctl15": {
+     "f15": {
+      "n": 382,
+      "off_share": 0.6518,
+      "net5": -158.75,
+      "off_net5": -98.6,
+      "on_net5": -60.16,
+      "off_per_trade": -0.396,
+      "on_per_trade": -0.452
+     }
+    },
+    "bwf_b150_volreg_on": {
+     "early": {
+      "n": 1322,
+      "off_share": 0.4297,
+      "net5": 568.72,
+      "off_net5": 131.18,
+      "on_net5": 437.53,
+      "off_per_trade": 0.231,
+      "on_per_trade": 0.58,
+      "placebo_on_net5_median": 325.74,
+      "placebo_p95": 448.05,
+      "rank_vs_placebo": 12
+     },
+     "late": {
+      "n": 1133,
+      "off_share": 0.6761,
+      "net5": 230.56,
+      "off_net5": 265.47,
+      "on_net5": -34.91,
+      "off_per_trade": 0.347,
+      "on_per_trade": -0.095,
+      "placebo_on_net5_median": 80.77,
+      "placebo_p95": 231.34,
+      "rank_vs_placebo": 181
+     }
+    }
+   },
+   "corr_trend_volreg_over_trades": -0.0082,
+   "joint_off_share": 0.1555,
+   "a": false,
+   "b": false,
+   "c": true,
+   "d": true,
+   "verdict": "FAIL",
+   "late_longest_off_run_share": 0.0465
+  },
+  "T3": {
+   "window_bars": 288,
+   "books": {
+    "bwf_b150": {
+     "early": {
+      "n": 1689,
+      "off_share": 0.5909,
+      "net5": 397.84,
+      "off_net5": 124.09,
+      "on_net5": 273.74,
+      "off_per_trade": 0.124,
+      "on_per_trade": 0.396
+     },
+     "late": {
+      "n": 1572,
+      "off_share": 0.6953,
+      "net5": 90.17,
+      "off_net5": 247.83,
+      "on_net5": -157.66,
+      "off_per_trade": 0.227,
+      "on_per_trade": -0.329
+     }
+    },
+    "ctl_b150": {
+     "early": {
+      "n": 2860,
+      "off_share": 0.5703,
+      "net5": 33.84,
+      "off_net5": -156.54,
+      "on_net5": 190.38,
+      "off_per_trade": -0.096,
+      "on_per_trade": 0.155
+     },
+     "late": {
+      "n": 2662,
+      "off_share": 0.6458,
+      "net5": -683.15,
+      "off_net5": -94.46,
+      "on_net5": -588.7,
+      "off_per_trade": -0.055,
+      "on_per_trade": -0.624
+     }
+    },
+    "bwf15": {
+     "f15": {
+      "n": 206,
+      "off_share": 0.6893,
+      "net5": -47.91,
+      "off_net5": 5.36,
+      "on_net5": -53.27,
+      "off_per_trade": 0.038,
+      "on_per_trade": -0.832
+     }
+    },
+    "ctl15": {
+     "f15": {
+      "n": 382,
+      "off_share": 0.6859,
+      "net5": -158.75,
+      "off_net5": -78.87,
+      "on_net5": -79.88,
+      "off_per_trade": -0.301,
+      "on_per_trade": -0.666
+     }
+    },
+    "bwf_b150_volreg_on": {
+     "early": {
+      "n": 1322,
+      "off_share": 0.5787,
+      "net5": 568.72,
+      "off_net5": 235.47,
+      "on_net5": 333.25,
+      "off_per_trade": 0.308,
+      "on_per_trade": 0.598
+     },
+     "late": {
+      "n": 1133,
+      "off_share": 0.7105,
+      "net5": 230.56,
+      "off_net5": 358.17,
+      "on_net5": -127.61,
+      "off_per_trade": 0.445,
+      "on_per_trade": -0.389
+     }
+    }
+   },
+   "corr_trend_volreg_over_trades": -0.1166,
+   "joint_off_share": 0.1598,
+   "late_longest_off_run_share": 0.0192
+  }
+ }
+}
