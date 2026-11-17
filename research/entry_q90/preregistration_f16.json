@@ -1,0 +1,22 @@
+{
+ "feature": "057e-f16-blind-q90-entry",
+ "status": "REGISTERED 2026-11-17 on commit, BEFORE any f16 bar exists. User decision 2026-11-17: 'yes: 3, 1, 2' (3 = add the previous-fold-q90 entry to the blind fold f16). A separate file; research/book_gates/preregistration_f16.json (056v) is unchanged and shares its fold, training and control.",
+ "question": "On the blind fold f16 (test 2026-11-17 .. 2027-01-25), does the 057e entry (gbb AND predict_gain >= the previous fold's out-of-sample pooled q90), on the strategy's own exits, beat the current entry (ctl16) and ten random gbb subsets of share 0.25?",
+ "disclosure": "Read before this file: 057e in-sample (A FAIL: early -47 vs ctl +34; LATE PASS +405 vs ctl CI [98, 709], +541 vs placebos CI [154, 900]); f15 (already read) ctl15 -159, q9015 -34; the 057 card and entry diagnosis. 2026-11-17 onward: nothing computed or read.",
+ "fold": "as 056v: f16 trains once on 20210101-20261116 (stake-900 control plan tgt_raw16_f16), test 20261117-20270125, run only once the ten pairs' 15m feathers cover 2027-01-25 23:45 UTC (download needs the user's permission then)",
+ "fixed_parameters": "f16 cut = 0.07124346 = the 90th percentile of tgt_raw16_f15's out-of-sample predict_gain over its whole test window (2026-09-07 .. 2026-11-16), ten pairs pooled, 67,200 bars (research/entry_q90/cuts_f16.json; computed 2026-11-17 from the 057 card's stored f15 predictions, the cuts.json rule); placebo share 0.25, seeds 821..830; mixin NNPredict/_q90_entry.py as committed with 057e amendment 1",
+ "arms (config_wf_b150w.json, f16)": {
+  "ctl16": "the current entry, strategy exits (shared with 056v)",
+  "q9016": "gbb AND predict_gain >= 0.07124346, strategy exits",
+  "plq01_16 .. plq10_16": "gbb AND seeded hash < 0.25 (seeds 821..830), strategy exits"
+ },
+ "instrument": "REFUSED unless >= 99% of q9016 executed trades have a signal bar with gbb AND predict_gain >= the cut (predictions from one strict inference pass of the f16 model), >= 99% of placebo trades have gbb AND hash < 0.25, and the model key of every arm class equals tgt_raw16 f16's",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15, trade counts, net5 per 10k stake-hours reported",
+ "rule": {
+  "PASS": "(a) q9016 net5 > ctl16 net5; AND (b) daily net5 of q9016 minus the MEAN daily net5 of the ten placebos, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "power": "one 70-day fold: (b) is demanding; a FAIL on (b) with (a) true is 'direction holds, not significant', not a reversal",
+  "one_shot": "run once with these arms; nothing is changed after any f16 result is read",
+  "meaning": "PASS = the late-era gain holds on unseen data; adoption is a separate decision; nothing adopted"
+ },
+ "nothing_adopted": true
+}
