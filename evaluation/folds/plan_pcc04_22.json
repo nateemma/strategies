@@ -1,0 +1,63 @@
+{
+ "run_id": "pcc04_22",
+ "family": "NNPredict",
+ "base_strategy": "NNP_TGT_RAW16_Y22_PCC04",
+ "anchored": true,
+ "min_train_days": 365,
+ "test_days": 90,
+ "data_start": "2021-01-01",
+ "data_end": "2022-12-27",
+ "config": "user_data/strategies/config/config_wf_b150w.json",
+ "params_snapshot": null,
+ "params_sha": null,
+ "derived_from": "plan_tgt_raw16.json",
+ "train_purge_days": 1,
+ "note": "057h 2022 read pcc04_22 (research/entry_q90/preregistration_y2022.json)",
+ "model_source": "NNP_TGT_RAW16",
+ "folds": [
+  {
+   "fold_id": "y2",
+   "train_start": "2021-01-01",
+   "train_end": "2022-03-31",
+   "test_start": "2022-04-01",
+   "test_end": "2022-06-30",
+   "test_timerange": "20220401-20220630",
+   "test_days": 90,
+   "train_timerange": "20210101-20220331",
+   "strategy_class": "NNP_TGT_RAW16_Y22_PCC04_y2",
+   "model_dir": "user_data/strategies/saved_data/NNP_TGT_RAW16_y2",
+   "arm_tag": "pcc04_22_y2",
+   "status": "planned"
+  },
+  {
+   "fold_id": "y3",
+   "train_start": "2021-01-01",
+   "train_end": "2022-06-29",
+   "test_start": "2022-06-30",
+   "test_end": "2022-09-28",
+   "test_timerange": "20220630-20220928",
+   "test_days": 90,
+   "train_timerange": "20210101-20220629",
+   "strategy_class": "NNP_TGT_RAW16_Y22_PCC04_y3",
+   "model_dir": "user_data/strategies/saved_data/NNP_TGT_RAW16_y3",
+   "arm_tag": "pcc04_22_y3",
+   "status": "planned"
+  },
+  {
+   "fold_id": "y4",
+   "train_start": "2021-01-01",
+   "train_end": "2022-09-27",
+   "test_start": "2022-09-28",
+   "test_end": "2022-12-27",
+   "test_timerange": "20220928-20221227",
+   "test_days": 90,
+   "train_timerange": "20210101-20220927",
+   "strategy_class": "NNP_TGT_RAW16_Y22_PCC04_y4",
+   "model_dir": "user_data/strategies/saved_data/NNP_TGT_RAW16_y4",
+   "arm_tag": "pcc04_22_y4",
+   "status": "planned"
+  }
+ ],
+ "validated": true,
+ "validation_errors": []
+}
