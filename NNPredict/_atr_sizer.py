@@ -33,11 +33,29 @@ def bb_width_last(df: pd.DataFrame) -> float:
     return float(4 * c.std() / c.mean())
 
 
+#: 056q: volreg is built from the pair feathers exactly as the offline screen (research/book_gates/screen_volreg.py)
+VOLREG_DATA_START = "2022-01-01"
+
+
+def volreg_series(datadir, pairs) -> pd.Series:
+    """utils.RegimeState.volreg on the whitelist's 15m feathers (causal; looked up at the signal bar)."""
+    sys.path.append(str(Path(__file__).resolve().parents[1]))
+    from utils import RegimeState as RS
+
+    frames = {}
+    for p in pairs:
+        f = pd.read_feather(Path(datadir) / f"{p.split('/')[0]}_USDT-15m.feather")
+        frames[p] = f[f["date"] >= pd.Timestamp(VOLREG_DATA_START, tz="UTC")].reset_index(drop=True)
+    return RS.volreg(frames).sort_index()
+
+
 class AtrSizerMixin:
     #: MODEL_TRAIN_TIMERANGE -> atr_pct_roll cut (None = no tilt for that fold)
     ATR_CUTS: dict = {}
     ATR_WEIGHTS = (1.5, 0.5)
     ATR_SOURCE = "atr"               # "atr" | "bbw" (056o: bb_width vs the cut) | "both" (056p) | "placebo"
+    #                                  | "bbw_volreg" (056q: bbw AND volreg >= VOLREG_CUT) | "bbw_placebo" (bbw AND hash >= share)
+    VOLREG_CUT = 1.033196702052918
     #: 056p "both": MODEL_TRAIN_TIMERANGE -> bb_width cut; hi needs atr_pct_roll > ATR_CUTS AND bb_width > BW_CUTS
     BW_CUTS: dict = {}
     ATR_PLACEBO_SEED = 56
@@ -50,10 +68,18 @@ class AtrSizerMixin:
     #: audit trail: one JSON line per stake decision (pair, current_time, last analyzed row date, value, weight)
     ATR_LOG: str | None = None
     MODEL_KEY_IGNORED = ("ATR_CUTS", "ATR_WEIGHTS", "ATR_SOURCE", "ATR_PLACEBO_SEED", "ATR_PLACEBO_SHARE", "ATR_LOG", "BW_CUTS",
-                         "R_SOURCE", "R_TABLE", "R_WEIGHTS", "R_PLACEBO_SEED")
+                         "VOLREG_CUT", "R_SOURCE", "R_TABLE", "R_WEIGHTS", "R_PLACEBO_SEED")
     MODEL_KEY_METHODS_IGNORED = ("custom_stake_amount", "atr_weight", "r_weight")
 
     _r_hi = None
+    _volreg = None
+
+    def volreg_at(self, bar) -> float:
+        if self._volreg is None:
+            type(self)._volreg = volreg_series(self.config["datadir"], self.config["exchange"]["pair_whitelist"])
+        s = self._volreg
+        i = s.index.searchsorted(bar, side="right") - 1
+        return float(s.iloc[i]) if i >= 0 else float("nan")
 
     def r_weight(self, pair: str, bar) -> tuple[float, object]:
         """(weight, hi flag or None) for the second tilt at signal bar `bar`."""
@@ -81,7 +107,7 @@ class AtrSizerMixin:
         df, _ = self.dp.get_analyzed_dataframe(pair, self.timeframe)
         if df is None or len(df) < 40:
             return 1.0
-        v = bb_width_last(df) if self.ATR_SOURCE == "bbw" else atr_pct_roll_last(df)
+        v = bb_width_last(df) if self.ATR_SOURCE in ("bbw", "bbw_volreg", "bbw_placebo") else atr_pct_roll_last(df)
         if self.ATR_SOURCE == "placebo":
             ts = int((df["date"].iloc[-1] - pd.Timestamp(0, tz="UTC")) // pd.Timedelta(seconds=1))
             hi = bool(placebo_u(pair, np.array([ts]), self.ATR_PLACEBO_SEED)[0] < self.ATR_PLACEBO_SHARE)
@@ -94,6 +120,17 @@ class AtrSizerMixin:
             if not (np.isfinite(v) and np.isfinite(bw)):
                 return 1.0
             hi = v > float(cut) and bw > float(self.BW_CUTS[self.MODEL_TRAIN_TIMERANGE])
+        elif self.ATR_SOURCE in ("bbw_volreg", "bbw_placebo"):
+            if not np.isfinite(v):
+                return 1.0
+            if self.ATR_SOURCE == "bbw_volreg":
+                vr = self.volreg_at(df["date"].iloc[-1])
+                second = not (vr < self.VOLREG_CUT)          # NaN = on (026 behaviour)
+            else:
+                ts = int((df["date"].iloc[-1] - pd.Timestamp(0, tz="UTC")) // pd.Timedelta(seconds=1))
+                vr = float(placebo_u(pair, np.array([ts]), self.ATR_PLACEBO_SEED)[0])
+                second = vr >= self.ATR_PLACEBO_SHARE
+            hi = v > float(cut) and second
         else:
             raise ValueError(f"ATR_SOURCE {self.ATR_SOURCE!r}")
         w = float(self.ATR_WEIGHTS[0] if hi else self.ATR_WEIGHTS[1])
@@ -104,7 +141,8 @@ class AtrSizerMixin:
                 fh.write(json.dumps({"pair": pair, "current_time": str(current_time), "last_row": str(df["date"].iloc[-1]),
                                      "atr_pct_roll": v, "cut": float(cut), "w": w, "w_atr": w_atr,
                                      "r_hi": rhi,
-                                     "bb_width": bb_width_last(df) if self.ATR_SOURCE == "both" else None}) + "\n")
+                                     "bb_width": bb_width_last(df) if self.ATR_SOURCE == "both" else None,
+                                     "second": vr if self.ATR_SOURCE in ("bbw_volreg", "bbw_placebo") else None}) + "\n")
         return w
 
     def custom_stake_amount(self, pair, current_time, current_rate, proposed_stake, min_stake,

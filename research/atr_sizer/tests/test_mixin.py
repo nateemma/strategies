@@ -111,3 +111,40 @@ def test_both_source_needs_both_cuts():
     assert _stake(_strat(df, a * 0.9, BW_CUTS={"k": b * 0.9}, **kw)) == 600.0
     assert _stake(_strat(df, a * 1.1, BW_CUTS={"k": b * 0.9}, **kw)) == 0.0
     assert _stake(_strat(df, a * 0.9, BW_CUTS={"k": b * 1.1}, **kw)) == 0.0
+
+
+def test_bbw_volreg_needs_bbw_and_calm_off(tmp_path):
+    """056q: keep iff bb_width > cut AND volreg at the signal bar >= VOLREG_CUT; the series matches RegimeState."""
+    from _atr_sizer import volreg_series
+    sys.path.append(str(Path(__file__).resolve().parents[3]))
+    from utils import RegimeState as RS
+
+    pairs = [f"P{i}/USDT" for i in range(6)]
+    n = 3200
+    frames = {}
+    for i, p in enumerate(pairs):
+        d = _df(n=n, vol=0.01 * (1 + 0.5 * np.sin(np.arange(n) / 400 + i)), seed=10 + i)
+        d["date"] = pd.date_range("2022-01-01", periods=n, freq="15min", tz="UTC")
+        d.to_feather(tmp_path / f"P{i}_USDT-15m.feather")
+        frames[p] = d
+    s = volreg_series(tmp_path, pairs)
+    ref = RS.volreg(frames).sort_index()
+    pd.testing.assert_series_equal(s, ref)
+    df = frames[pairs[0]]
+    bw = bb_width_last(df)
+    vr = float(ref.iloc[-1])
+    base = dict(ATR_SOURCE="bbw_volreg", ATR_WEIGHTS=(1.0, 0.0), config={"datadir": str(tmp_path),
+                "exchange": {"pair_whitelist": pairs}})
+    for cut_vr, want_on in ((vr * 0.9, True), (vr * 1.1, False)):
+        cls_kw = {**base, "VOLREG_CUT": cut_vr, "_volreg": None}
+        assert (_stake(_strat(df, bw * 0.9, **cls_kw)) > 0) == want_on
+    assert _stake(_strat(df, bw * 1.1, **{**base, "VOLREG_CUT": vr * 0.9, "_volreg": None})) == 0.0
+
+
+def test_bbw_placebo_needs_bbw_and_hash():
+    df = _df(n=500, seed=5)
+    bw = bb_width_last(df)
+    kw = dict(ATR_SOURCE="bbw_placebo", ATR_WEIGHTS=(1.0, 0.0))
+    assert _stake(_strat(df, bw * 0.9, ATR_PLACEBO_SHARE=0.0, **kw)) > 0     # hash >= 0 always
+    assert _stake(_strat(df, bw * 0.9, ATR_PLACEBO_SHARE=1.0, **kw)) == 0.0  # hash >= 1 never
+    assert _stake(_strat(df, bw * 1.1, ATR_PLACEBO_SHARE=0.0, **kw)) == 0.0

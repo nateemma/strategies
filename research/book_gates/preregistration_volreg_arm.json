@@ -1,0 +1,22 @@
+{
+ "feature": "056q-volreg-gate-arm",
+ "status": "REGISTERED 2026-11-16 on commit, after the 056q screen (verdict_volreg.json: C1 and C2 PASS on bwf_b150) and BEFORE any arm below is run. Per preregistration_volreg.json 'next': C1 PASS -> freqtrade arm on C1.",
+ "question": "In freqtrade at stake 150 on f02-f14, does the 056o bb_width filter plus 026's volreg gate (C1, off when volreg < 1.033196702052918) beat the bb_width filter alone and ten random filters of the same extra share stacked on the bb_width filter, in BOTH eras?",
+ "disclosure": "Read: the 056q screen (bwf_b150 gated on-trades early +568.7 / late +230.6 vs +397.8 / +90.2; f15 bwf15 gated +21.2 vs -47.9) and everything listed in preregistration_volreg.json.",
+ "implementation": "NNPredict/_atr_sizer.py ATR_SOURCE 'bbw_volreg': stake x 1 iff bb_width > the fold's bw cut (bw_cuts.json, unchanged from 056o) AND volreg at the signal bar >= VOLREG_CUT (NaN = on), else stake 0 (no trade). volreg = utils.RegimeState.volreg on the whitelist feathers from 2022-01-01, as the screen. 'bbw_placebo': bb_width > cut AND seeded hash >= ATR_PLACEBO_SHARE. Unit tests in research/atr_sizer/tests/test_mixin.py pass before any run. Post-model only (model key unchanged; FT_MODEL_EVAL_STRICT=1, tgt_raw16 weights via model_source).",
+ "arms (config_wf_b150w.json, f02-f14)": {
+  "bwv_b150": "bbw_volreg, C1",
+  "plv01_b150 .. plv10_b150": "bbw_placebo, share 0.25 (mean of the screen's in-sample C1 off shares 0.217 / 0.279), seeds 501..510",
+  "control": "bwf_b150 (056o run, unchanged code path; not re-run)",
+  "nul_b150 (f08 only)": "bbw_volreg with VOLREG_CUT = -inf: instrument null, must reproduce bwf_b150 f08 trades exactly",
+  "bwv15 (f15, reported only)": "bbw_volreg C1 with the f15 bw cut (cuts_f15.json) on the tgt_raw16_f15 weights; compared with bwf15; f15 has been seen, not judged"
+ },
+ "instrument": "REFUSED unless: nul_b150 f08 trades identical to bwf_b150 f08 (pair, open_date, close_date, profit_abs); no executed bwv/plv trade has logged weight 0; bwv executed-trade flags agree with the offline rule (bb_width > cut AND volreg >= C1) on >= 99%",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15 reported",
+ "rule": {
+  "PASS": "in EACH era (early f02-f07, late f08-f14): (a) bwv_b150 net5 > bwf_b150 net5; AND (b) daily net5 of bwv_b150 minus the MEAN daily net5 of the ten placebos, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "reported": "trade counts and kept share vs bwf_b150; rank among placebos; bwv - bwf daily CI; net15; per-pair; f15 bwv15 vs bwf15",
+  "meaning": "PASS = candidate for the next blind fold (f16) with option 2/3 results; nothing adopted"
+ },
+ "nothing_adopted": true
+}
