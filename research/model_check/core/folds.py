@@ -49,6 +49,12 @@ def _ts(s: str) -> pd.Timestamp:
 
 
 def load_plan(name: str, folds_dir: Path | None = None) -> dict:
+    """`name` is a plan in this repo's evaluation/folds (validated by its fold-plan rules) or a path to a plan JSON
+    (an outside user's own walk-forward plan: folds with fold_id, train_start/end, test_start/end)."""
+    if name.endswith(".json") and Path(name).exists():
+        plan = json.loads(Path(name).read_text())
+        plan.setdefault("run_id", Path(name).stem)
+        return plan
     p = (folds_dir or FOLDS_DIR) / f"plan_{name}.json"
     if not p.exists():
         raise Refused(f"plan {p} not found")
