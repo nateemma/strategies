@@ -30,7 +30,10 @@ class Q90EntryMixin:
     Q90_PLACEBO_SEED = 801
     HOLD_BARS: int | None = None
     HOLD_KEEP_STOP = False          # 057f: True keeps the strategy's own (custom, trailing) stop alongside the hold exit
-    MODEL_KEY_IGNORED = ("Q90_SOURCE", "Q90_CUTS", "Q90_PLACEBO_SHARE", "Q90_PLACEBO_SEED", "HOLD_BARS", "HOLD_KEEP_STOP")
+    Q90_CONFIRM = 1                 # 057g: 2 = enter only on the 2nd consecutive bar the rule holds (placebo: the 2nd
+    #                                 consecutive gbb bar, then the hash)
+    MODEL_KEY_IGNORED = ("Q90_SOURCE", "Q90_CUTS", "Q90_PLACEBO_SHARE", "Q90_PLACEBO_SEED", "HOLD_BARS", "HOLD_KEEP_STOP",
+                         "Q90_CONFIRM")
 
     _q90_pair = None
 
@@ -64,6 +67,9 @@ class Q90EntryMixin:
             return self._refuse(got, len(dataframe))
         _, masks, _ = got
         trig = np.logical_or.reduce(masks)
+        if int(self.Q90_CONFIRM) not in (1, 2):
+            raise ValueError(f"Q90_CONFIRM {self.Q90_CONFIRM!r}")
+        confirm = int(self.Q90_CONFIRM) == 2
         if self.Q90_SOURCE == "cut":
             cut = self.Q90_CUTS.get(getattr(self, "MODEL_TRAIN_TIMERANGE", None))
             if cut is None:
@@ -75,7 +81,13 @@ class Q90EntryMixin:
             keep = placebo_u(self._q90_pair, ts, self.Q90_PLACEBO_SEED) < self.Q90_PLACEBO_SHARE
         else:
             raise ValueError(f"Q90_SOURCE {self.Q90_SOURCE!r}")
-        new = trig & keep
+        if confirm and self.Q90_SOURCE == "cut":
+            rule = trig & keep
+            new = rule & np.r_[False, rule[:-1]]                 # the rule held on this bar AND the bar before
+        elif confirm:
+            new = trig & np.r_[False, trig[:-1]] & keep          # 2nd consecutive gbb bar, then the hash
+        else:
+            new = trig & keep
         self._st_tags = self._model_tags(new, len(dataframe))
         return new
 

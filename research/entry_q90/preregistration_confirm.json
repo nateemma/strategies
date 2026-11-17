@@ -1,0 +1,19 @@
+{
+ "feature": "057g-second-bar-confirmation",
+ "status": "REGISTERED 2026-11-17 on commit, BEFORE any arm below is run. User decision 2026-11-17: 'yes, 1 then 2' (1 = 2nd-consecutive-bar confirmation; 2 = then add it to the blind fold f16).",
+ "question": "On the stake-150 book, does entering only on the SECOND consecutive bar where gbb AND predict_gain >= the previous-fold q90 cut hold (strategy exits) beat the plain q90 entry (057e A, first bar) and ten random subsets of confirmed-gbb bars (gbb on the bar and the bar before) of the same share, in BOTH eras?",
+ "disclosure": "Designed after seeing research/entry_q90/diag_transfer.json: late rule bars at a run's first crossing earn +16 bp (16-bar forward) vs +39 for later bars (diff -23, CI [-35, -11]); early -5 n.s.; entered late bars -2 vs blocked rule bars +35. Also seen: 057e A early -47 / late -278 (late +541 vs placebos), 057e B and 057f (exits: era trade-off). Kept share of confirmed-gbb bars by this rule, computed before this file from the stored predictions: early 0.2124, late 0.2142, pooled 0.2134 (confirm_share.json) -> placebo share 0.2134.",
+ "implementation": "NNPredict/_q90_entry.py Q90_CONFIRM 2: cut arm -> rule = gbb & (%predict_gain >= cut); entry = rule[t] & rule[t-1] (same pair's frame); placebo -> gbb[t] & gbb[t-1] & placebo_u(pair, t, seed) < 0.2134. Strategy exits; AtrSizerMixin weights (1, 1); weights via model_source, strict; model keys asserted equal to NNP_TGT_RAW16 before running.",
+ "arms (config_wf_b150w.json, f02-f14)": {
+  "q90c_b150": "confirmed q90 entry",
+  "pcc01_b150 .. pcc10_b150": "confirmed-gbb placebo, share 0.2134, seeds 841..850",
+  "comparator": "q90_b150 (057e A, not re-run)",
+  "q90c15 (f15, reported only)": "with the f15 cut"
+ },
+ "instrument": "REFUSED unless >= 99% of q90c executed trades have rule true on the signal bar AND the bar before (057 card predictions, same weights); >= 99% of placebo trades have gbb on both bars AND hash < 0.2134",
+ "rule": {
+  "PASS": "in EACH era: (a) q90c_b150 net5 > q90_b150 net5; AND (b) daily net5 of q90c_b150 minus the MEAN daily net5 of pcc01..10, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "meaning": "PASS = confirmation beats the first-bar entry and random confirmed-gbb entries in-sample (designed after the diagnosis); its blind read is f16 (preregistration_f16_confirm.json, to follow); nothing adopted"
+ },
+ "nothing_adopted": true
+}

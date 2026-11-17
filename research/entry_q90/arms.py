@@ -40,6 +40,17 @@ RUNS_K = {
                             f'    Q90_SOURCE = "placebo"\n    Q90_PLACEBO_SEED = {830 + k}\n' + KEEP) for k in range(1, 11)},
 }
 F15_K = {"q90k15": ("NNP_TGT_RAW16_F15_Q90K", CUT + KEEP)}
+#: 057g (preregistration_confirm.json): 2nd-consecutive-bar confirmation on the q90 entry; strategy exits
+CONF = "    Q90_CONFIRM = 2\n"
+RUNS_C = {
+    "q90c_b150": ("NNP_TGT_RAW16_Q90C_B150", FOLDS_J, CUT + CONF),
+    **{f"pcc{k:02d}_b150": (f"NNP_TGT_RAW16_PCC{k:02d}_B150", FOLDS_J,
+                            f'    Q90_SOURCE = "placebo"\n    Q90_PLACEBO_SHARE = 0.2134\n    Q90_PLACEBO_SEED = {840 + k}\n'
+                            + CONF) for k in range(1, 11)},
+}
+F15_C = {"q90c15": ("NNP_TGT_RAW16_F15_Q90C", CUT + CONF)}
+if "--confirm" in sys.argv:
+    RUNS, F15, PREREG = RUNS_C, F15_C, HERE / "preregistration_confirm.json"
 if "--keepstop" in sys.argv:
     RUNS, F15, PREREG = RUNS_K, F15_K, HERE / "preregistration_keepstop.json"
 

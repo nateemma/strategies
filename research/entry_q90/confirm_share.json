@@ -1,0 +1,17 @@
+{
+ "by_era": {
+  "early": {
+   "R": 21702,
+   "Rc": 16072,
+   "gbb_confirmed": 75658,
+   "share_of_confirmed_gbb": 0.2124
+  },
+  "late": {
+   "R": 27520,
+   "Rc": 20316,
+   "gbb_confirmed": 94840,
+   "share_of_confirmed_gbb": 0.2142
+  }
+ },
+ "pooled_share": 0.2134
+}
