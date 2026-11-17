@@ -32,6 +32,16 @@ RUNS = {
                             f'    Q90_SOURCE = "placebo"\n    Q90_PLACEBO_SEED = {810 + k}\n' + HOLD) for k in range(1, 11)},
 }
 F15 = {"q9015": ("NNP_TGT_RAW16_F15_Q90", CUT), "q90h15": ("NNP_TGT_RAW16_F15_Q90H", CUT + HOLD)}
+#: 057f (preregistration_keepstop.json): hold-16 that keeps the strategy's stop; `--keepstop` builds / runs only these
+KEEP = HOLD + "    HOLD_KEEP_STOP = True\n"
+RUNS_K = {
+    "q90k_b150": ("NNP_TGT_RAW16_Q90K_B150", FOLDS_J, CUT + KEEP),
+    **{f"plk{k:02d}_b150": (f"NNP_TGT_RAW16_PLK{k:02d}_B150", FOLDS_J,
+                            f'    Q90_SOURCE = "placebo"\n    Q90_PLACEBO_SEED = {830 + k}\n' + KEEP) for k in range(1, 11)},
+}
+F15_K = {"q90k15": ("NNP_TGT_RAW16_F15_Q90K", CUT + KEEP)}
+if "--keepstop" in sys.argv:
+    RUNS, F15, PREREG = RUNS_K, F15_K, HERE / "preregistration_keepstop.json"
 
 
 def write_class(cls: str, body: str, rid: str) -> None:

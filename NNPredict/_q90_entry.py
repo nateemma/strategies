@@ -7,7 +7,8 @@ Entry (replaces the model's rolling-z buy flag inside ENTRY_MODE trigger_and_mod
 Exit:
   HOLD_BARS None        the strategy's exits, untouched
             h           exit at the close of the h-th bar after entry (entry at bar t+1 open, exit at t+h close, the
-                        model's own forward-return window); ROI, exit signals and the stop are switched off
+                        model's own forward-return window); ROI, exit signals and the framework's custom exits are off;
+                        the stop is off too unless HOLD_KEEP_STOP (057f) keeps the strategy's own stop
 """
 
 from __future__ import annotations
@@ -28,7 +29,8 @@ class Q90EntryMixin:
     Q90_PLACEBO_SHARE = 0.25
     Q90_PLACEBO_SEED = 801
     HOLD_BARS: int | None = None
-    MODEL_KEY_IGNORED = ("Q90_SOURCE", "Q90_CUTS", "Q90_PLACEBO_SHARE", "Q90_PLACEBO_SEED", "HOLD_BARS")
+    HOLD_KEEP_STOP = False          # 057f: True keeps the strategy's own (custom, trailing) stop alongside the hold exit
+    MODEL_KEY_IGNORED = ("Q90_SOURCE", "Q90_CUTS", "Q90_PLACEBO_SHARE", "Q90_PLACEBO_SEED", "HOLD_BARS", "HOLD_KEEP_STOP")
 
     _q90_pair = None
 
@@ -36,8 +38,9 @@ class Q90EntryMixin:
         super().__init_subclass__(**kwargs)
         if cls.HOLD_BARS:
             cls.minimal_roi = {"0": 100.0}
-            cls.stoploss = -0.99
-            cls.use_custom_stoploss = False
+            if not cls.HOLD_KEEP_STOP:
+                cls.stoploss = -0.99
+                cls.use_custom_stoploss = False
             # use_exit_signal stays True: freqtrade evaluates custom_exit only when it is (interface.should_exit);
             # the strategy's exit SIGNALS are suppressed in populate_exit_trend instead (amendment 1)
 

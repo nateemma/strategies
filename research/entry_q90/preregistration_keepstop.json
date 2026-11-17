@@ -1,0 +1,19 @@
+{
+ "feature": "057f-hold16-with-stop",
+ "status": "REGISTERED 2026-11-17 on commit, BEFORE any arm below is run. User decision 2026-11-17: 'yes: 3, 1, 2' (2 = the 16-bar hold that keeps the strategy's stop).",
+ "question": "On the stake-150 book with the 057e q90 entry, does exiting at 16 bars OR the strategy's own stop (whichever first; no ROI, no exit signal, no framework take-profit / unclog exits) beat the strategy's exits (arm A) and ten random gbb subsets with the same exit, in BOTH eras?",
+ "disclosure": "Read before this file: 057e A (strategy exits) early -47 / late -278; 057e B (hold-16, NO stop) early +221 (+268 vs A n.s.) / late -747 (-468 vs A, CI [-874, -84]); diag_transfer.json: early exits realise +8 bp/trade vs the trades' own 16-bar +32 (trailing stop 43% of exits, -278 bp gross each), late exits ~ the 16-bar return; late entries at a run's first crossing earn 23 bp less than later run bars. This arm was designed after seeing those: it keeps the stop that protected late entries and drops the take-profit / unclog / ROI / signal exits.",
+ "implementation": "NNPredict/_q90_entry.py with HOLD_BARS 16 and HOLD_KEEP_STOP True: custom_exit returns only hold16 at age >= 16 bars (framework custom exits bypassed), populate_exit_trend emits no exit signals, minimal_roi {0: 100}; the strategy's custom stoploss (ATR stop with grace, trailing as configured) unchanged. Entry, cuts and placebo construction exactly as 057e.",
+ "arms (config_wf_b150w.json, f02-f14)": {
+  "q90k_b150": "q90 cut entry + hold-16-or-stop",
+  "plk01_b150 .. plk10_b150": "placebo entry share 0.25, seeds 831..840, + hold-16-or-stop",
+  "comparator": "q90_b150 (057e A, not re-run)",
+  "q90k15 (f15, reported only)": "with the f15 cut"
+ },
+ "instrument": "REFUSED unless: >= 99% of q90k / placebo executed trades satisfy their entry rule (as 057e); every exit reason is hold16, a stop reason (stop_loss / trailing_stop_loss / stoploss_on_exchange) or force_exit at the window end; >= 99% of hold16 exits are exactly 16 bars; model keys equal NNP_TGT_RAW16 (checked before running)",
+ "rule": {
+  "PASS": "in EACH era: (a) q90k_b150 net5 > q90_b150 net5; AND (b) daily net5 of q90k_b150 minus the MEAN daily net5 of plk01..10, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "meaning": "PASS = the 16-bar horizon with the stop beats the strategy's exits and random entries with the same exit, in-sample (designed after seeing B and the transfer diagnosis); nothing adopted"
+ },
+ "nothing_adopted": true
+}
