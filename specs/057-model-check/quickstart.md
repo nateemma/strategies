@@ -7,7 +7,7 @@ the commands are in [contracts/cli.md](contracts/cli.md); writing an adapter is 
 
 - In `user_data/strategies`, with the repo `.venv`; local 15m feathers for the plan's pairs (no downloads).
 - The fold models are already trained (the check never trains). Check: every `model_dir` in the plan exists.
-- `research/model_check/preregistration.json` (the pass bar) is committed and clean.
+- `research/model_check/preregistration.json` (pass bar, eras per model, thresholds) is committed and clean.
 - Nothing heavy is running (`ps` shows only the live bots); the inference step refuses otherwise.
 
 ## Scenario 1 — the instrument on a synthetic model (no MLX, seconds)
@@ -20,13 +20,14 @@ Expected: all pass, including
 - a synthetic "model" equal to the target plus noise → MODEL_PASS;
 - a synthetic model of pure noise → MODEL_FAIL with the null at chance;
 - a deliberately broken scorer (labels shifted by one fold) → REFUSED_INSTRUMENT;
-- a fold whose `scaler_fit_end` ≥ its test start → marked void;
+- a shared fixed input scaler → permitted with its shift reported; a shared non-scaler fitted artefact → fold VOID (XI 1.2.0);
+- a causal input with a warm-up shorter than its window → `short_warmup` bars tagged and scored separately;
 - two runs → byte-identical report.
 
 ## Scenario 2 — the first real card: NNPredict tgt_raw16
 
 ```
-zsh -ic 'PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.model_check all --adapter nnpredict --plan tgt_raw16'
+zsh -ic 'PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.model_check all --adapter nnpredict --plan tgt_raw16 --extra-plan tgt_raw16_f15'
 ```
 
 Expected:
@@ -35,13 +36,15 @@ Expected:
 - the card's instrument section is all pass (else the verdict is REFUSED_INSTRUMENT and names the failed check);
 - the states section shows rank IC with CIs for `bbw_hi=False` and `bbw_hi=True` in each era — the answer to the
   056 label question;
-- f15 appears only in a separate "already-read fold" block; f16 does not appear.
+- f15 appears only in a separate "already-read fold" block; f16 does not appear;
+- the instrument section lists the shared fixed input scaler (permitted, XI 1.2.0) with its per-fold shift, SHORT_HISTORY on f02, and the warm-up parity shares;
+- the card shows the re-score wall time (< 10 min, SC-001).
 
 Re-score without inference (must take minutes and give an identical card):
 
 ```
-PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.model_check score --adapter nnpredict --plan tgt_raw16
-PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.model_check card  --adapter nnpredict --plan tgt_raw16
+PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.model_check score --adapter nnpredict --plan tgt_raw16 --extra-plan tgt_raw16_f15
+PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.model_check card  --adapter nnpredict --plan tgt_raw16 --extra-plan tgt_raw16_f15
 ```
 
 ## Scenario 3 — a model the repo has never seen (the guide's worked example)

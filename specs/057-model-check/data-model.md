@@ -25,7 +25,7 @@ Written once by the inference pass (the only heavy step).
 | Column | Meaning |
 |---|---|
 | `date`, `pair` | test-window bar (15m, UTC) |
-| `fold_id`, `era` | `early` (f02–f07), `late` (f08–f14), `blind` (any fold after the plan's in-sample folds), `excluded` (f00, f01) |
+| `fold_id`, `era` | as declared in the pre-registration: `early`, `late` (judged), `already_read`, `blind`, `excluded` |
 | `pred__<head>` | the model's output at the bar (regression value or traded-class probability) |
 | `target__<head>` | the model's own label at the bar |
 | `fwd_ret` | log(close[t+h] / open[t+1]) — what a trade entered next bar and held h bars earns, gross |
@@ -33,8 +33,9 @@ Written once by the inference pass (the only heavy step).
 | `state__bbw_hi` | bb_width > its trailing 2,880-bar median (causal) |
 | `state__volreg_on` | cross-pair volreg ≥ C1 (causal; NaN = on, as 056q) |
 | `candidate` | the strategy's own entry signal at the bar (optional view only, FR-004) |
+| `short_warmup` | causal inputs had less history than the normaliser window at this bar (FR-016b) |
 
-Attributes: code commit, plan hash, adapter version, scaler provenance per fold (`scaler_fit_end`).
+Attributes: code commit (recorded only), plan sha, adapter version, per-fold model-key hashes, fitted-artefact provenance per fold (`fit_span`).
 
 ## TrainingFrame (per pair, full history; `inputs/<PAIR>.parquet`)
 
@@ -63,10 +64,11 @@ Paired differences (`model − baseline`) are stored as `scorer = "model-minus-<
 
 `null_at_chance` (per era), `positive_control_above_chance` (per era), `replay_agreement` (per fold: bars
 checked, max abs diff, pass), `label_agreement` (share), `void_folds` (scaler span contains test window),
-`collapsed_folds`, `scaler` (per fold: `kind` shared|per_fold|none, `file`, `hash`, `fit_end` or `unrecorded`,
-`exposed` bool, `max_centre_shift`, `max_scale_ratio` over input columns, the per-column table in
-`scaler_exposure.parquet`). Any of the first four failing → verdict `REFUSED_INSTRUMENT`. Exposed folds follow the
-user's XI treatment (void, or PROVISIONAL label on every verdict and score).
+`collapsed_folds`, `artefacts` (per fold: each fitted artefact's `kind` fixed_input_scaler|other, `file`, `hash`,
+`fit_span` from its fit-span record, `shared` bool, `max_centre_shift`, `max_scale_ratio`; per-column table in
+`scaler_exposure.parquet`), `short_history_folds` (largest centre shift > 0.05), `void_folds` (a shared or test-span
+fitted artefact other than a fixed input scaler, XI 1.2.0), `warmup` (per fold share of `short_warmup` bars). Any of
+the first four failing → verdict `REFUSED_INSTRUMENT`; void folds are excluded and named.
 
 ## Report (`report.json`) and ModelCard (`card.md`)
 
@@ -78,4 +80,5 @@ user's XI treatment (void, or PROVISIONAL label on every verdict and score).
 ## State transitions
 
 `planned → predictions_written → baselines_fitted → scored → judged`. Each step refuses if its inputs are
-missing or stale (plan hash or code commit changed since `predictions_written`); re-scoring never re-runs inference.
+missing or stale (any fold's model-key hash, the adapter version or the plan sha changed since `predictions_written`;
+the repository commit is recorded but does not make tables stale); re-scoring never re-runs inference.

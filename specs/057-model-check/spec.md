@@ -75,13 +75,18 @@ the verdict means nothing; it is P1 alongside Story 1.
 2. **Given** any model, **When** the check runs, **Then** a positive control (a predictor that is a known function of
    the target with injected noise at a fixed level) is scored and its skill CI excludes chance; otherwise
    REFUSED_INSTRUMENT.
-3. **Given** the stored predictions, **When** a sample of bars (fixed seed, at least 200 per fold) is re-predicted
-   by running the model live, **Then** they agree within numeric tolerance; otherwise REFUSED_INSTRUMENT.
+3. **Given** the stored predictions, **When** the first bars of each fold's test window (at least 200 bars per fold,
+   loaded with exactly the same history as the full pass) are re-predicted by running the model live, **Then** they
+   agree within numeric tolerance; otherwise REFUSED_INSTRUMENT.
 4. **Given** a model's own training target recomputed by the check, **When** compared with the target the model was
    trained on (through the model class's own label method), **Then** they agree on at least 99.5% of bars.
-5. **Given** a fold whose inputs pass through a fitted scaler whose span contains that fold's test window or is
-   unrecorded, **When** the check runs, **Then** the fold is flagged SCALER-EXPOSED, the size of the exposure is
-   reported per input column, and the card applies the treatment the user chose (Constitution XI).
+5. **Given** a fold whose inputs pass through a shared fitted scaler, **When** the check runs, **Then** the card
+   states whether it is a permitted fixed input scaler (Constitution XI 1.2.0: per-column centre/scale, inputs only,
+   used identically live, fit span recorded) or a forbidden fitted artefact (void), reports the per-column shift a
+   per-fold refit would cause, and flags folds whose training history is much shorter than the scaler's span.
+6. **Given** a model whose causal input normalisation needs more history than the inference warm-up provides,
+   **When** the check runs, **Then** the card reports the share of test bars with incomplete input history and the
+   model's skill on those bars separately (warm-up parity).
 
 ---
 
@@ -203,19 +208,23 @@ through the guide's steps by someone who has not read the code, and produces a c
 
 - **FR-012**: A null model (the linear baseline fitted on labels permuted in calendar-day blocks) MUST score at chance
   (CI contains 0 for rank correlation / 0.5 for AUC and balanced accuracy) in every era.
-- **FR-013**: A positive control (the target plus a fixed level of seeded noise) MUST score with CI excluding chance
-  in every era.
-- **FR-014**: Stored predictions MUST agree with a live re-prediction of a seeded sample of at least 200 bars per fold
-  within a stated numeric tolerance.
+- **FR-013**: A positive control (the model's own target plus a fixed level of seeded noise) MUST score with CI
+  excluding chance against the realised forward return (the judged outcome) in every era.
+- **FR-014**: Stored predictions MUST agree with a live re-prediction of the first bars of each fold's test window
+  (at least 200 bars per fold, same load start and warm-up as the full pass, so causal inputs see identical history)
+  within an absolute tolerance of 1e-5.
 - **FR-015**: The recomputed target MUST agree with the model's training target on at least 99.5% of bars.
-- **FR-016**: The check MUST determine, per fold, the provenance of every fitted scaler applied to the model's inputs
-  (fit span, and whether it is per-fold or shared). A fold whose scaler was fitted on a span that contains its test
-  window, OR whose shared scaler has an unrecorded fit span, is SCALER-EXPOSED (Constitution XI). How exposed folds
-  are treated is decided by the user before the first card (see plan.md, "Constitution Check", XI): either void and
-  excluded, or scored and published with every result labelled PROVISIONAL (XI) under a written justification.
-- **FR-016a**: For every SCALER-EXPOSED fold the check MUST quantify the exposure: per input column, the shift between
-  the shared scaler's fitted centre/scale and the same statistics refitted on that fold's training span only,
-  reported in units of the training-span scale.
+- **FR-016**: The check MUST determine, per fold, the provenance of every fitted artefact applied to the model's
+  inputs or labels (kind, fit span from its recorded fit-span file, shared or per fold). Under Constitution XI 1.2.0 a
+  shared **fixed input scaler** (per-column centre/scale, inputs only, used identically live, fit span recorded) is
+  permitted; any other fitted artefact shared across folds, or fitted on a span containing the fold's test window,
+  makes that fold VOID (excluded, named on the card).
+- **FR-016a**: For every fold using a shared fixed input scaler the check MUST report, per input column, the shift
+  between the shared scaler's centre/scale and the same statistics refitted on that fold's training span only (in
+  training-span scale units), and MUST flag SHORT_HISTORY folds where the largest centre shift exceeds 0.05.
+- **FR-016b**: The check MUST report warm-up parity: per fold, the share of test bars at which any causally
+  normalised input had less history than the model's training used (inference warm-up shorter than the normaliser's
+  window), and the model's skill on those bars and on the remaining bars separately.
 - **FR-017**: If FR-012–FR-015 fail, the verdict MUST be REFUSED_INSTRUMENT and the card MUST name the failed check.
 
 **Verdict**
@@ -275,7 +284,9 @@ through the guide's steps by someone who has not read the code, and produces a c
 
 ## Assumptions
 
-- **Eras**: the repo's standard split (early f02–f07, late f08–f14) is used; f00/f01 are excluded as in the 055/056
+- **Eras**: declared per model in the pre-registration, never inferred; for tgt_raw16: early f02–f07, late f08–f14
+  (judged), already-read f15 (from the separate plan tgt_raw16_f15, reported only), blind f16+ (not touched); f00/f01
+  are excluded as in the 055/056
   studies; f15 is reported separately as already-read; f16 is not touched (blind for 056v).
 - **Cost assumption**: 10 bp round trip for the decile net view (5 bp per side, the 056 net5 convention); the
   view is descriptive.

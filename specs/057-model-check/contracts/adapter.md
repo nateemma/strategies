@@ -12,14 +12,20 @@ class Adapter(Protocol):
     def fold_predictions(self, plan: dict, fold: dict) -> pd.DataFrame: ...
         # one inference pass over the fold's test window through the fold's trained weights, strict (never trains);
         # columns: date, pair, pred__<head>, candidate (optional)
-    def fold_replay(self, plan: dict, fold: dict, timerange: str) -> pd.DataFrame: ...
-        # the same as fold_predictions over a short sub-range (the replay check)
+    def fold_replay(self, plan: dict, fold: dict, n_bars: int) -> pd.DataFrame: ...
+        # re-predicts the FIRST n_bars of the fold's test window with the same load start and warm-up as
+        # fold_predictions (causal normalisers then see identical history); the replay check
+    def warmup(self, plan: dict, fold: dict) -> dict: ...
+        # {"inference_startup": int, "normaliser_window": int | None} for warm-up parity (FR-016b)
+    def ensure_fold_classes(self, plan: dict) -> None: ...
+        # generate missing per-fold classes exactly as evaluation/run_folds.py does (they are untracked)
     def frame(self, pair: str) -> pd.DataFrame: ...
         # full-history per-pair frame: date, open, high, low, close, volume, and the model's input columns
     def label(self, df: pd.DataFrame, head: str) -> np.ndarray: ...   # via the model class's own label method
     def scaler_provenance(self, plan: dict, fold: dict) -> list[dict]: ...
-        # every fitted scaler applied to this fold's inputs: {"file", "hash", "columns", "fit_end" | None (unrecorded),
-        # "shared": bool, "center", "scale"}; [] = no fitted scaler (e.g. only causal normalisation)
+        # every fitted artefact applied to this fold's inputs or labels: {"kind": "fixed_input_scaler" | "other",
+        # "file", "hash", "columns", "fit_span" (from <name>.fitspan.json), "shared": bool, "center", "scale"};
+        # [] = none (e.g. only causal normalisation)
     def training_records(self, plan: dict, fold: dict) -> dict | None: ...  # per-epoch losses / stop epoch, or None
 ```
 

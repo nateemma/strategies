@@ -25,9 +25,10 @@ are written before the code they test.
 ## Phase 2: Foundational (blocks every story)
 
 - [ ] T003 `research/model_check/core/spec.py`: `ModelSpec` dataclass (fields per data-model.md, incl. `scaler_provenance`), `Adapter` Protocol exactly as contracts/adapter.md, `register()` / `get_adapter(name)` registry, `model_id()` = `<family>__<class>__<plan>`
-- [ ] T004 [P] `research/model_check/core/folds.py`: load and validate a fold plan (reuse `evaluation/foldplan.validate_plan`), era tagging (f00/f01 `excluded`, f02–f07 `early`, f08–f14 `late`, later folds `blind`), purge cut `test_start − horizon bars`
+- [ ] T004 [P] `research/model_check/core/folds.py`: load and validate a fold plan plus any `--extra-plan`s (reuse `evaluation/foldplan.validate_plan`), era tagging read from the pre-registration's `eras.<model_id>` (`early` / `late` judged, `already_read`, `blind`, `excluded`; an undeclared fold refuses), purge cut `test_start − horizon bars`
 - [ ] T005 [P] `research/model_check/core/stats.py`: rank IC, AUC, balanced accuracy, calendar-day block bootstrap (2,000 draws, seed 1; percentiles as `research/zlema_target/innov.py:ci`), paired-difference CI on shared draws; unit tests in `research/model_check/tests/test_stats.py` (known-answer cases, determinism)
-- [ ] T006 `research/model_check/core/store.py`: run-directory layout, parquet/JSON writers with stable column order and float formatting (byte-identical reruns), staleness stamp (code commit + plan sha) and the state machine `planned → predictions_written → baselines_fitted → scored → judged` (data-model.md)
+- [ ] T006 `research/model_check/core/store.py`: run-directory layout, parquet/JSON writers with stable column order and float formatting (byte-identical reruns), staleness stamp (every fold's model-key hash + adapter version + plan sha; repo commit recorded, not used for staleness) and the state machine `planned → predictions_written → baselines_fitted → scored → judged` (data-model.md)
+- [ ] T017 `research/model_check/core/scoring.py`: per fold and per era (eras from the pre-registration), both outcomes, model + every baseline: primary metric, balanced accuracy, CIs, `model-minus-<baseline>` paired CIs → `scores.parquet` (moved to Foundational: the US2 instrument tests need it)
 - [ ] T007 `research/model_check/core/busy.py`: refuse-if-heavy-job check (reuse `research/burst_sizer/run.busy`) and prereg-committed-and-clean check (the 056 `run()` pattern)
 
 **Checkpoint**: core primitives tested; no model family code yet.
@@ -43,16 +44,17 @@ are written before the code they test.
 ### Tests (write first, must fail)
 
 - [ ] T008 [P] [US2] `tests/test_instrument.py`: target+noise model → positive control and model above chance; pure-noise model → null at chance and MODEL_FAIL; scorer fed labels shifted by one fold → REFUSED_INSTRUMENT naming the check
-- [ ] T009 [P] [US2] `tests/test_scaler_exposure.py`: provenance with `fit_end ≥ test_start` or `fit_end=None` (shared) → fold SCALER-EXPOSED; per-column centre/scale shift computed vs a RobustScaler refit on the training span (FR-016a); treatment `void` excludes the fold, `provisional` labels every score
-- [ ] T010 [P] [US2] `tests/test_replay.py`: replay agreement passes at identical predictions, fails above tolerance (1e-5 abs) with the fold named
+- [ ] T009 [P] [US2] `tests/test_artefacts.py` (XI 1.2.0): a shared `fixed_input_scaler` with a fit-span record → permitted, per-column shift vs a RobustScaler refit on the training span reported (FR-016a), SHORT_HISTORY when the largest centre shift > 0.05; a shared `other` artefact (e.g. class weights, PCA) or any artefact fitted over the test window → fold VOID, excluded and named
+- [ ] T010 [P] [US2] `tests/test_replay.py`: replay of the first N test bars with the full pass's load start passes at identical predictions and fails above 1e-5 abs with the fold named; a replay with a shorter load start on a causal-normalised input is shown to differ (guards against the mid-window design)
+- [ ] T010b [P] [US2] `tests/test_warmup.py`: a synthetic causal input with window W and inference warm-up < W → `short_warmup` bars tagged and skill reported on both subsets (FR-016b)
 
 ### Implementation
 
-- [ ] T011 [US2] `core/baselines.py`: persistence, linear (ridge α 1 / logistic C 1, standardised on the training span), tree (HistGradientBoosting 200 it, depth 3, lr 0.05, seed 1), null (linear on day-block-permuted labels, `research/zlema_oracle/predict.py:day_permute`), positive control (target + N(0, (3·sd)²), seed 1); per-fold fit on the purged training span only; `unavailable:<reason>` on failure (research.md R4)
-- [ ] T012 [US2] `core/instrument.py`: null_at_chance, positive_control_above_chance (per era), replay_agreement (seeded ≥ 200 bars/fold), label_agreement (≥ 99.5%), scaler provenance + exposure table `scaler_exposure.parquet`, collapsed folds (pred sd < 1% of target sd); returns the InstrumentCheck block
-- [ ] T013 [US2] `core/verdict.py`: pass bar `057-v1` (FR-018) read from `preregistration.json`; REFUSED_INSTRUMENT if any of FR-012–FR-015 fail; XI treatment applied (`void` | `provisional`); per-head verdict + conditions
+- [ ] T011 [US2] `core/baselines.py`: persistence, linear (ridge α 1 / logistic C 1, standardised on the training span), tree (HistGradientBoosting 200 it, depth 3, lr 0.05, seed 1), null (linear on day-block-permuted labels, `research/zlema_oracle/predict.py:day_permute`), positive control (own target + N(0, (3·sd)²), seed 1, judged against the realised forward return); per-fold fit on the purged training span only; `unavailable:<reason>` on failure (research.md R4)
+- [ ] T012 [US2] `core/instrument.py`: null_at_chance, positive_control_above_chance (per era), replay_agreement (seeded ≥ 200 bars/fold), label_agreement (≥ 99.5%), fitted-artefact provenance (XI 1.2.0: fixed input scaler permitted + shift table `scaler_exposure.parquet` + SHORT_HISTORY flag; any other shared/test-span artefact → VOID), warm-up parity (FR-016b), collapsed folds (pred sd < 1% of target sd); returns the InstrumentCheck block
+- [ ] T013 [US2] `core/verdict.py`: pass bar `057-v1` (FR-018) read from `preregistration.json`; REFUSED_INSTRUMENT if any of FR-012–FR-015 fail; VOID folds excluded and named; per-head verdict + conditions (no provisional label: XI 1.2.0)
 
-**Checkpoint**: T008–T010 pass.
+**Checkpoint**: T008–T010b pass.
 
 ---
 
@@ -68,17 +70,18 @@ are written before the code they test.
 
 ### Implementation
 
-- [ ] T015 [US1] `core/predict.py`: the single inference pass: for each fold call `adapter.fold_predictions` (strict, never trains), write `predictions/fNN.parquet`; replay sub-ranges via `adapter.fold_replay`; refuses via T007
+- [ ] T015 [US1] `core/predict.py`: the single inference pass: for each fold call `adapter.fold_predictions` (strict, never trains), write `predictions/fNN.parquet`; replay the first `--replay-bars` test bars per fold via `adapter.fold_replay` (same load start and warm-up as the full pass); refuses via T007
 - [ ] T016 [US1] `core/frames.py`: per-pair TrainingFrame (inputs at the signal bar, own target via `adapter.label`, `fwd_ret = log(close[t+h]/open[t+1])`, state columns from T024), joined onto predictions
-- [ ] T017 [US1] `core/scoring.py`: per fold and per era, both outcomes, model + every baseline: primary metric, balanced accuracy, CIs, `model-minus-<baseline>` paired CIs → `scores.parquet`
-- [ ] T018 [US1] `core/card.py`: `report.json` (contracts/report.md) + `card.md` (sections in contract order; CIs everywhere; "unavailable" fields; PROVISIONAL (XI) banner when applicable; blind/already-read folds in their own block)
+- [ ] T018 [US1] `core/card.py`: `report.json` (contracts/report.md) + `card.md` (sections in contract order; CIs everywhere; "unavailable" fields; VOID and SHORT_HISTORY folds named, warm-up parity block, re-score wall time; blind/already-read folds in their own block)
 - [ ] T019 [US1] `__main__.py`: `predict | inputs | score | card | all` with options and exit codes per contracts/cli.md
-- [ ] T020 [US1] `adapters/nnpredict.py`: `spec()` (regression, head `predict_gain`, horizon `TARGET_H`, inputs = `model_inputs()`), `fold_predictions` / `fold_replay` via `research/nnnc_framework/signals.fold_table` (family NNPredict), `frame` (populated frame + `scale_dataframe()[model_inputs()]`), `label` (class `get_training_labels` on an uninitialised instance; agreement vs `%train_gain`), `scaler_provenance` from `saved_data/models/<key>/manifest.json` (main_scaler hash; `fit_end=None`, shared), `training_records` (R7: parse saved run logs if present, else None)
+- [ ] T020 [US1] `adapters/nnpredict.py`: `spec()` (regression, head `predict_gain`, horizon `TARGET_H`, inputs = `model_inputs()`), `fold_predictions` / `fold_replay` via `research/nnnc_framework/signals.fold_table` (family NNPredict), `frame` (populated frame + `scale_dataframe()[model_inputs()]`), `label` (class `get_training_labels` on an uninitialised instance; agreement vs `%train_gain`), `scaler_provenance` from `saved_data/models/<key>/manifest.json` (main_scaler hash; `fit_end=None`, shared), `training_records` (R7: parse saved run logs if present, else None), `warmup` (startup_candle_count vs raw8's 2,880-bar normaliser), `ensure_fold_classes` (generate missing untracked `NNP_TGT_RAW16_fNN.py` as run_folds does)
 - [ ] T021 [US1] Dry run on one fold (f08 only, `--folds f08`): replay and label agreement pass; record runtime for the full pass
 - [X] T022a [US1] M1 scaler shift: `research/model_check/scaler_shift.py` — per fold f00–f15 refit RobustScaler on the pooled training span (FeatureNormalizer cleaning), per-column centre shift / scale ratio vs `saved_data/main_scaler.pkl`, clip shares at ±10 → `research/model_check/scaler_shift.json`
 - [X] T022b [US1] M2 one-fold retrain: commit `research/model_check/preregistration_scaler.json` (plan XI decision rule); per-fold scaler for f08 (`NNPredict/_fold_scaler.py` mixin + builder), retrain tgt_raw16 f08 (one heavy job), compare predictions / rank IC / bwv f08 net5 vs the existing f08 → `research/model_check/verdict_scaler.json`
-- [ ] T022c [US1] Record the M2 outcome in `research/model_check/preregistration.json` (pass bar 057-v1 + XI treatment: PROVISIONAL pending amendment, or retrain-first); if IMMATERIAL, draft the Constitution XI amendment for the user; commit BEFORE T023
-- [ ] T023 [US1] Full tgt_raw16 card (f02–f14 judged, f15 already-read block, f16 untouched): one heavy pass after 056u, nothing else running; commit `runs/nnpredict__NNP_TGT_RAW16__tgt_raw16/{report.json,card.md}`
+- [X] T022c [US1] M2 IMMATERIAL → Constitution XI 1.2.0 amendment ratified by the user (commit 16104ed3; `specs/057-model-check/xi_amendment.md`); CreateScalers records fit spans; `saved_data/main_scaler.fitspan.json` written (span unrecorded, best match noted)
+- [ ] T022d [US1] M3 warm-up sensitivity: commit `research/model_check/preregistration_warmup.json` (rule: as M2 — prediction rank corr ≥ 0.8, rank-IC diff CI ∋ 0, bwv f08 book diff CI ∋ 0 → IMMATERIAL), then re-run f08 inference and the bwv f08 book with `startup_candle_count = 4096` and `MODEL_TRAINED_WITH = {'startup_candle_count': 64}` on the existing weights → `research/model_check/verdict_warmup.json`; MATERIAL → a warm-up fix feature for NNPredict before the first card is judged
+- [ ] T022e [US1] Commit `research/model_check/preregistration.json`: pass bar 057-v1 (FR-018), baseline settings (R4), statistics (R5), cost 10 bp, SHORT_HISTORY threshold 0.05, eras per model (`nnpredict__NNP_TGT_RAW16__tgt_raw16`: f00–f01 excluded, f02–f07 early, f08–f14 late, tgt_raw16_f15/f15 already_read); BEFORE T023
+- [ ] T023 [US1] Full tgt_raw16 card with `--extra-plan tgt_raw16_f15` (f02–f14 judged, f15 already-read block, f16 untouched): one heavy pass after 056u, nothing else running; commit `runs/nnpredict__NNP_TGT_RAW16__tgt_raw16/{report.json,card.md}`
 
 **Checkpoint**: MVP — the first real card with a verdict.
 
@@ -117,7 +120,8 @@ are written before the code they test.
 - [ ] T035 [P] `adapters/nnnc.py` (classification, traded class buy, `p_buy`; NNNC label methods; scaler provenance) — NNNC strategy research stays suspended
 - [ ] T036 [P] `adapters/nnmt.py` (one model per head, `p_<head>_<class>`)
 - [ ] T037 Cards for the cs_aro model and NNMT_LR_RI (one heavy pass each, sequential), committed as report.json + card.md
-- [ ] T038 Run quickstart Scenarios 1–4 end to end; fix discrepancies
+- [ ] T038 Run quickstart Scenarios 1–4 end to end; record the re-score wall time on the tgt_raw16 card and check it is < 10 min (SC-001); fix discrepancies
+- [ ] T038b User acceptance (SC-006, not automatable): the user (or someone who has not read the code) follows `docs/MODEL_CHECK.md` alone to produce the example card; record the outcome in the memory file
 - [ ] T039 Memory: new `project_057_model_check.md` (verdicts, the XI scaler finding and the chosen treatment), index line in MEMORY.md; offer the follow-ups (per-fold scaler feature = plan XI option 3; MLX training-history writer, R7)
 
 ---
@@ -126,13 +130,13 @@ are written before the code they test.
 
 - Phase 1 → Phase 2 → **US2 (Phase 3)** → **US1 (Phase 4)** → US3 / US4 (independent of each other) → US5 → Phase 8.
 - US2 precedes US1: the verdict must not exist before the instrument that can refuse it.
-- T022a–c (scaler measurements + committed pre-registration) block T023. T023 waits for 056u to finish (one heavy job).
+- T022d (M3) and T022e (committed pre-registration) block T023. T023 waits for 056u to finish (one heavy job).
 - T027 / T030 re-score only (no inference).
 
 ## Parallel opportunities
 
 - T002 with T001; T004 / T005 together after T003.
-- T008 / T009 / T010 together; T014 with T015–T019 in progress.
+- T008 / T009 / T010 / T010b together; T014 with T015–T019 in progress.
 - T024 / T026, T028 / T029, T031 / T035 / T036 are independent files.
 
 ## Implementation strategy

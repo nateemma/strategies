@@ -12,8 +12,11 @@ PYTHONPATH=.:evaluation ../../.venv/bin/python -m research.model_check <command>
 | `card` | writes `report.json` + `card.md` with the verdict | light | scores absent |
 | `all` | `predict` → `inputs` → `score` → `card` | as `predict` | as above |
 
-Options: `--folds f02-f14` (default: every fold in the plan; f00/f01 always `excluded`), `--cost-bp 10`,
-`--seed 1`, `--out research/model_check/runs`, `--replay-bars 200`.
+Options: `--folds f02-f14` (default: every fold in the plan), `--extra-plan <plan>` (repeatable; e.g. tgt_raw16_f15),
+`--cost-bp 10`, `--seed 1`, `--out research/model_check/runs`, `--replay-bars 200`. Eras for every fold come from the
+pre-registration (`research/model_check/preregistration.json` → `eras.<model_id>`); a fold with no declared era refuses.
+
+The card records the wall time of `score` + `card` (SC-001).
 
 Exit codes: `0` card written (any verdict), `2` refused (message names the reason), `1` error.
 Output is deterministic: the same inputs give byte-identical `report.json` and `card.md`.

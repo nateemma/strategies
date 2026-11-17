@@ -93,7 +93,7 @@ says results produced under it are void.
 
 **Decision for the check**: detect it (adapter `scaler_provenance` from each fold's manifest) and quantify it
 (FR-016a: per input column, the global scaler's centre/scale vs a RobustScaler refitted on the fold's training span
-only, in units of the training-span scale). Treatment: M1/M2 measurements and a pre-registered decision rule (plan.md, XI); PROVISIONAL label until then.
+only, in units of the training-span scale). Outcome: M1/M2 IMMATERIAL; Constitution XI amended to 1.2.0 (fixed input scaler permitted with recorded fit span). The check reports the shift and flags SHORT_HISTORY folds (largest centre shift > 0.05 IQR).
 
 **Rationale**: a RobustScaler is a fixed per-column affine map (median, IQR); the information it can carry from the
 test window is those two numbers per column. The measured shift tells how far each fold's inputs would move under a
@@ -110,3 +110,21 @@ per-fold scalers does, which this check must not do (FR-001).
 **Decision**: `research/model_check/preregistration.json` (pass bar version `057-v1`, the FR-018 clauses, the R4
 baseline settings, the R5 statistics, the cost assumption, the XI treatment the user chooses), committed before the
 first `predict` run; `predict` refuses unless it is committed and clean (the 056 pattern).
+
+## R11. Replay and warm-up parity (from /speckit-analyze F2)
+
+**Decision**: the replay check re-predicts the first ≥ 200 bars of each fold's test window with the same load start
+and `startup_candle_count` as the full pass (a mid-window sub-range would load less history and differ spuriously
+through the causal 2,880-bar normaliser). Warm-up parity: per fold, bars whose causal inputs had fewer than the
+normaliser's window (2,880) of history are tagged `short_warmup`; skill is reported on them and on the rest.
+
+**Rationale**: tgt_raw16's warm-up is 64 bars (BaseStrategy default) while raw8 needs ≥ 96 to be non-zero and 2,880
+for full normalisation; training normalises over the full history. The 039 REVX classes fixed this for their models
+with `startup_candle_count = 4096` + `MODEL_TRAINED_WITH = {'startup_candle_count': 64}`.
+
+## R12. Staleness and eras
+
+**Decision**: stored tables are stale when the model-key hash of any fold, the adapter version or the plan sha changes
+(not the repository commit, so unrelated commits do not force inference). Eras come from the pre-registration
+(per model), with `--extra-plan` adding plans whose folds are tagged as declared there (e.g. tgt_raw16_f15 →
+`already_read`).
