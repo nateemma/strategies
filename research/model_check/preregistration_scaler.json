@@ -1,0 +1,20 @@
+{
+ "feature": "057-M2-one-fold-scaler-retrain",
+ "status": "REGISTERED 2026-11-17 on commit, BEFORE the f08 per-fold-scaler model is trained. User decision 2026-11-17: 'update the plan and do both measurements' (specs/057-model-check/plan.md, Constitution Check XI).",
+ "question": "Does refitting NNPredict's main scaler on the fold's own training span (instead of the global saved_data/main_scaler.pkl) change what tgt_raw16 f08 predicts or earns?",
+ "disclosure": "M1 (scaler_shift.json) read before this file: the global scaler covers 6 of the 24 indicator inputs (bb_width, vwap_pos, vwap_neg, di_diff_scaled, sar_ratio, spread_ma); for f08 the largest centre shift is 0.0165 training-span IQR and the largest scale change 4.9%; clipped test bars 0.147% global vs 0.137% per-fold. The existing f08 model's results (bwv_b150 f08 trades) were read in 056q/056t.",
+ "arm": "NNP_TGT_RAW16_FS08 = NNP_TGT_RAW16 with main_scaler_name 'main_scaler_fs_f08' = RobustScaler (25, 75) fitted on the ten pairs' DataframePopulator MINIMAL indicators over f08's train timerange 20210101-20241220 (FeatureNormalizer cleaning), same columns and order as the global. Everything else identical (seed, settings, label, inputs); its own model key. Trained once by plan tgt_raw16_fs08 (f08 only, config_wf.json, as tgt_raw16 was); the stake-150 bb_width + volreg (C1) arm bwv_fs08 reuses those weights (model_source, FT_MODEL_EVAL_STRICT=1) with bwv_b150's f08 bw cut.",
+ "comparison (f08 test window 20241221-20250321)": {
+  "pred_rank_corr": "Spearman correlation between the two models' predict_gain over every test bar of the ten pairs",
+  "rank_ic": "Spearman of predict_gain vs realised log(close[t+16] / open[t+1]) for each model; difference CI by 2000-draw calendar-day block bootstrap (seed 1), paired on the same days",
+  "book": "bwv_fs08 net5 minus bwv_b150 f08 net5, daily paired, same bootstrap",
+  "reported": "own-target rank IC if the label is obtainable through the class's own method; trade counts; stake-900 control net5 of both models"
+ },
+ "rule": {
+  "IMMATERIAL": "pred_rank_corr >= 0.8 AND the rank_ic difference CI contains 0 AND the book net5 difference CI contains 0",
+  "MATERIAL": "otherwise",
+  "consequence": "IMMATERIAL -> propose a MINOR Constitution XI amendment (fixed, input-only, per-column scalers used identically live allowed with fit span recorded; labels, class weights, feature selection, PCA, GAN augmentation still per fold); 039-056 results stand; 057 cards carry PROVISIONAL (XI) until ratified. MATERIAL -> per-fold scaler fitting becomes its own feature and tgt_raw16 f00-f15 are retrained before any 057 card.",
+  "power": "one fold; a determinism check is implicit (same-seed training is bit-identical in this repo), so any difference is the scaler's, but one fold cannot rule out effects on other folds; M1 shows f08 is typical of f03-f14 (f02 larger)."
+ },
+ "nothing_adopted": true
+}

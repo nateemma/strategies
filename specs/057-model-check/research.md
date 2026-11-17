@@ -93,7 +93,7 @@ says results produced under it are void.
 
 **Decision for the check**: detect it (adapter `scaler_provenance` from each fold's manifest) and quantify it
 (FR-016a: per input column, the global scaler's centre/scale vs a RobustScaler refitted on the fold's training span
-only, in units of the training-span scale). Treatment of exposed folds is the user's decision (plan.md, XI).
+only, in units of the training-span scale). Treatment: M1/M2 measurements and a pre-registered decision rule (plan.md, XI); PROVISIONAL label until then.
 
 **Rationale**: a RobustScaler is a fixed per-column affine map (median, IQR); the information it can carry from the
 test window is those two numbers per column. The measured shift tells how far each fold's inputs would move under a

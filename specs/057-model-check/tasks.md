@@ -75,7 +75,9 @@ are written before the code they test.
 - [ ] T019 [US1] `__main__.py`: `predict | inputs | score | card | all` with options and exit codes per contracts/cli.md
 - [ ] T020 [US1] `adapters/nnpredict.py`: `spec()` (regression, head `predict_gain`, horizon `TARGET_H`, inputs = `model_inputs()`), `fold_predictions` / `fold_replay` via `research/nnnc_framework/signals.fold_table` (family NNPredict), `frame` (populated frame + `scale_dataframe()[model_inputs()]`), `label` (class `get_training_labels` on an uninitialised instance; agreement vs `%train_gain`), `scaler_provenance` from `saved_data/models/<key>/manifest.json` (main_scaler hash; `fit_end=None`, shared), `training_records` (R7: parse saved run logs if present, else None)
 - [ ] T021 [US1] Dry run on one fold (f08 only, `--folds f08`): replay and label agreement pass; record runtime for the full pass
-- [ ] T022 [US1] **DECISION GATE (user)**: present the measured f08 scaler exposure (T012 table) and the plan's XI options 1/2/3; record the choice in `research/model_check/preregistration.json` together with the pass bar 057-v1, baseline settings (R4), statistics (R5), cost 10 bp; commit it (stage explicitly) BEFORE T023
+- [ ] T022a [US1] M1 scaler shift: `research/model_check/scaler_shift.py` — per fold f00–f15 refit RobustScaler on the pooled training span (FeatureNormalizer cleaning), per-column centre shift / scale ratio vs `saved_data/main_scaler.pkl`, clip shares at ±10 → `research/model_check/scaler_shift.json`
+- [ ] T022b [US1] M2 one-fold retrain: commit `research/model_check/preregistration_scaler.json` (plan XI decision rule); per-fold scaler for f08 (`NNPredict/_fold_scaler.py` mixin + builder), retrain tgt_raw16 f08 (one heavy job), compare predictions / rank IC / bwv f08 net5 vs the existing f08 → `research/model_check/verdict_scaler.json`
+- [ ] T022c [US1] Record the M2 outcome in `research/model_check/preregistration.json` (pass bar 057-v1 + XI treatment: PROVISIONAL pending amendment, or retrain-first); if IMMATERIAL, draft the Constitution XI amendment for the user; commit BEFORE T023
 - [ ] T023 [US1] Full tgt_raw16 card (f02–f14 judged, f15 already-read block, f16 untouched): one heavy pass after 056u, nothing else running; commit `runs/nnpredict__NNP_TGT_RAW16__tgt_raw16/{report.json,card.md}`
 
 **Checkpoint**: MVP — the first real card with a verdict.
@@ -124,7 +126,7 @@ are written before the code they test.
 
 - Phase 1 → Phase 2 → **US2 (Phase 3)** → **US1 (Phase 4)** → US3 / US4 (independent of each other) → US5 → Phase 8.
 - US2 precedes US1: the verdict must not exist before the instrument that can refuse it.
-- T022 (user decision + committed pre-registration) blocks T023. T023 waits for 056u to finish (one heavy job).
+- T022a–c (scaler measurements + committed pre-registration) block T023. T023 waits for 056u to finish (one heavy job).
 - T027 / T030 re-score only (no inference).
 
 ## Parallel opportunities
