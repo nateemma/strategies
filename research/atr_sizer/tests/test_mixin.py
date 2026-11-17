@@ -148,3 +148,29 @@ def test_bbw_placebo_needs_bbw_and_hash():
     assert _stake(_strat(df, bw * 0.9, ATR_PLACEBO_SHARE=0.0, **kw)) > 0     # hash >= 0 always
     assert _stake(_strat(df, bw * 0.9, ATR_PLACEBO_SHARE=1.0, **kw)) == 0.0  # hash >= 1 never
     assert _stake(_strat(df, bw * 1.1, ATR_PLACEBO_SHARE=0.0, **kw)) == 0.0
+
+
+def test_cascade_count_upsizes_after_k_losing_pairs(monkeypatch):
+    """056t: x CASCADE_W iff >= CASCADE_K distinct pairs closed at a loss earlier the same UTC day."""
+    from types import SimpleNamespace as NS
+
+    from freqtrade.persistence import Trade
+
+    now = pd.Timestamp("2024-01-05 12:00", tz="UTC")
+    closed = [NS(pair="A", close_date=now - pd.Timedelta(hours=1), close_profit_abs=-1.0),
+              NS(pair="A", close_date=now - pd.Timedelta(hours=2), close_profit_abs=-1.0),   # same pair: counted once
+              NS(pair="B", close_date=now - pd.Timedelta(hours=3), close_profit_abs=-2.0),
+              NS(pair="C", close_date=now - pd.Timedelta(hours=13), close_profit_abs=-2.0),  # previous day
+              NS(pair="D", close_date=now, close_profit_abs=-2.0),                            # not strictly before
+              NS(pair="E", close_date=now - pd.Timedelta(hours=1), close_profit_abs=3.0)]     # a winner
+    monkeypatch.setattr(Trade, "get_trades_proxy", staticmethod(lambda **k: closed))
+    df = _df(n=500, seed=6)
+    bw = bb_width_last(df)
+    kw = dict(ATR_SOURCE="bbw", ATR_WEIGHTS=(1.0, 0.0), CASCADE_SOURCE="count", CASCADE_W=2.0)
+    s2 = _strat(df, bw * 0.9, CASCADE_K=2, **kw)
+    assert s2.losers_today(now) == 2
+    assert s2.custom_stake_amount("X", now, 1.0, 150.0, 0, 1e9, 1, "", "long") == 300.0
+    s3 = _strat(df, bw * 0.9, CASCADE_K=3, **kw)
+    assert s3.custom_stake_amount("X", now, 1.0, 150.0, 0, 1e9, 1, "", "long") == 150.0
+    s0 = _strat(df, bw * 1.1, CASCADE_K=2, **kw)                     # filtered out: stays 0
+    assert s0.custom_stake_amount("X", now, 1.0, 150.0, 0, 1e9, 1, "", "long") == 0.0

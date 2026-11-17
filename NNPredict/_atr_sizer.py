@@ -56,6 +56,13 @@ class AtrSizerMixin:
     ATR_SOURCE = "atr"               # "atr" | "bbw" (056o: bb_width vs the cut) | "both" (056p) | "placebo"
     #                                  | "bbw_volreg" (056q: bbw AND volreg >= VOLREG_CUT) | "bbw_placebo" (bbw AND hash >= share)
     VOLREG_CUT = 1.033196702052918
+    #: 056t up-size on kept entries: None | "count" (>= CASCADE_K distinct pairs closed at a loss earlier this UTC day)
+    #: | "placebo" (seeded hash < CASCADE_PLACEBO_SHARE); hit -> stake x CASCADE_W
+    CASCADE_SOURCE: str | None = None
+    CASCADE_K = 3
+    CASCADE_W = 2.0
+    CASCADE_PLACEBO_SHARE = 0.23
+    CASCADE_PLACEBO_SEED = 601
     #: 056p "both": MODEL_TRAIN_TIMERANGE -> bb_width cut; hi needs atr_pct_roll > ATR_CUTS AND bb_width > BW_CUTS
     BW_CUTS: dict = {}
     ATR_PLACEBO_SEED = 56
@@ -68,7 +75,8 @@ class AtrSizerMixin:
     #: audit trail: one JSON line per stake decision (pair, current_time, last analyzed row date, value, weight)
     ATR_LOG: str | None = None
     MODEL_KEY_IGNORED = ("ATR_CUTS", "ATR_WEIGHTS", "ATR_SOURCE", "ATR_PLACEBO_SEED", "ATR_PLACEBO_SHARE", "ATR_LOG", "BW_CUTS",
-                         "VOLREG_CUT", "R_SOURCE", "R_TABLE", "R_WEIGHTS", "R_PLACEBO_SEED")
+                         "VOLREG_CUT", "CASCADE_SOURCE", "CASCADE_K",
+                         "CASCADE_W", "CASCADE_PLACEBO_SHARE", "CASCADE_PLACEBO_SEED", "R_SOURCE", "R_TABLE", "R_WEIGHTS", "R_PLACEBO_SEED")
     MODEL_KEY_METHODS_IGNORED = ("custom_stake_amount", "atr_weight", "r_weight")
 
     _r_hi = None
@@ -80,6 +88,35 @@ class AtrSizerMixin:
         s = self._volreg
         i = s.index.searchsorted(bar, side="right") - 1
         return float(s.iloc[i]) if i >= 0 else float("nan")
+
+    def losers_today(self, current_time) -> int:
+        """distinct pairs with a trade closed at a loss in [UTC day start, current_time)."""
+        from freqtrade.persistence import Trade
+
+        t0 = pd.Timestamp(current_time).tz_convert("UTC").floor("D")
+        now = pd.Timestamp(current_time).tz_convert("UTC")
+        seen = set()
+        for tr in Trade.get_trades_proxy(is_open=False):
+            cd = tr.close_date_utc if getattr(tr, "close_date_utc", None) is not None else tr.close_date
+            if cd is None:
+                continue
+            cd = pd.Timestamp(cd)
+            cd = cd.tz_localize("UTC") if cd.tzinfo is None else cd.tz_convert("UTC")
+            if t0 <= cd < now and float(tr.close_profit_abs or 0.0) < 0:
+                seen.add(tr.pair)
+        return len(seen)
+
+    def cascade_weight(self, pair: str, bar, current_time) -> tuple[float, object]:
+        if self.CASCADE_SOURCE is None:
+            return 1.0, None
+        if self.CASCADE_SOURCE == "count":
+            k = self.losers_today(current_time)
+            return (float(self.CASCADE_W) if k >= self.CASCADE_K else 1.0), k
+        if self.CASCADE_SOURCE == "placebo":
+            ts = int((bar - pd.Timestamp(0, tz="UTC")) // pd.Timedelta(seconds=1))
+            u = float(placebo_u(pair, np.array([ts]), self.CASCADE_PLACEBO_SEED)[0])
+            return (float(self.CASCADE_W) if u < self.CASCADE_PLACEBO_SHARE else 1.0), u
+        raise ValueError(f"CASCADE_SOURCE {self.CASCADE_SOURCE!r}")
 
     def r_weight(self, pair: str, bar) -> tuple[float, object]:
         """(weight, hi flag or None) for the second tilt at signal bar `bar`."""
@@ -136,13 +173,16 @@ class AtrSizerMixin:
         w = float(self.ATR_WEIGHTS[0] if hi else self.ATR_WEIGHTS[1])
         rw, rhi = (1.0, None) if w == 0 else self.r_weight(pair, df["date"].iloc[-1])
         w_atr, w = w, w * rw
+        cw, ck = (1.0, None) if w == 0 else self.cascade_weight(pair, df["date"].iloc[-1], current_time)
+        w = w * cw
         if self.ATR_LOG:
             with open(self.ATR_LOG, "a") as fh:
                 fh.write(json.dumps({"pair": pair, "current_time": str(current_time), "last_row": str(df["date"].iloc[-1]),
                                      "atr_pct_roll": v, "cut": float(cut), "w": w, "w_atr": w_atr,
                                      "r_hi": rhi,
                                      "bb_width": bb_width_last(df) if self.ATR_SOURCE == "both" else None,
-                                     "second": vr if self.ATR_SOURCE in ("bbw_volreg", "bbw_placebo") else None}) + "\n")
+                                     "second": vr if self.ATR_SOURCE in ("bbw_volreg", "bbw_placebo") else None,
+                                     "cascade": ck, "cw": cw}) + "\n")
         return w
 
     def custom_stake_amount(self, pair, current_time, current_rate, proposed_stake, min_stake,
