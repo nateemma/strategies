@@ -61,6 +61,16 @@ class CreateScalers(BaseNNStrategy):
         # normalising the dataframe will handle columns appropriately and save the scaler
         norm_df = self.rolling_dataframe_normalise(combined_df)
 
+        # Constitution XI (1.2.0): a fixed input scaler shared across folds must have its fit span recorded beside it
+        if "date" in combined_df.columns:
+            import json
+            span = {"scaler": self.main_scaler_name, "fit_start": str(combined_df["date"].min()),
+                    "fit_end": str(combined_df["date"].max()), "rows": int(len(combined_df)),
+                    "pairs": int(self.pair_count)}
+            with open(Path(self.get_storage_location()) / f"{self.main_scaler_name}.fitspan.json", "w") as fh:
+                json.dump(span, fh, indent=1)
+            print(f"    Fit span recorded: {span}")
+
         # Fit a polymorphic tensor scaler on the SAME cleaned columns the
         # post-GAN pipeline will actually feed through. clean_for_tensor applies
         # the include_list filter + debug-column drop + NaN/inf handling but

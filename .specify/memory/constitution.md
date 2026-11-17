@@ -1,21 +1,21 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version change: 1.0.0 → 1.1.0
-Bump rationale: MINOR. One new principle (XI) and materially expanded guidance in the
-Repository and Code Constraints section. No existing principle was removed, renamed, or
-redefined.
+Version change: 1.1.0 → 1.2.0
+Bump rationale: MINOR. Principle XI materially refined from evidence (057 M1/M2): a fixed,
+input-only, per-column affine scaler used identically live may be shared across folds if
+its fit span is recorded; every other fitted artefact stays per fold. No principle removed
+or renamed; prior findings that relied on the shared NNPredict/NNNC main scaler stand.
 
-Modified principles: none.
+Modified principles: XI. No Data Leakage in Model Evaluation (scaler exception + evidence).
 
-Added sections:
-  - Core Principles XI. No Data Leakage in Model Evaluation
-  - Repository and Code Constraints: three new constraints (custom-code location,
-    Python environment, MLX classifier extension pattern)
+Added sections: none. Removed sections: none.
 
-Removed sections: none.
+Follow-up TODOs: CreateScalers writes a fit-span record beside each main scaler (done with
+this amendment); the existing saved_data/main_scaler.pkl span is unrecorded (best-matching
+expanding fit through 2026, written 2026-09-10) and is recorded as such.
 
-Follow-up TODOs: none. All placeholder tokens resolved; no deferred items.
+Previous: 1.0.0 → 1.1.0 added XI and expanded Repository and Code Constraints.
 -->
 
 # Freqtrade Strategy Research Constitution
@@ -152,11 +152,23 @@ start of its evaluation span, so that no training label draws on bars the evalua
 window contains.
 
 A cached scaler MUST NOT be reused for a fold whose evaluation window lies inside the span
-that scaler was fitted on; per-fold refitting is mandatory in that case. Recorded exposure:
-the production feature scaler is fitted once across the full training history and cached
-by strategy class name, so any walk-forward fold cut inside that history inherits a scaler
-that has already seen the fold's test bars. Model-evaluation results produced under such
-reuse are void and MUST NOT be recorded as findings.
+that scaler was fitted on; per-fold refitting is mandatory in that case, EXCEPT for a
+**fixed input scaler**: a per-column affine map (centre and scale only) fitted on input
+features alone — never on labels or anything derived from them — applied identically in
+training, backtest and live, with its fit span recorded beside it and its file hash in every
+model manifest that uses it. A fixed input scaler may be shared across folds. Everything
+else that is fitted — class weights, target scaling, feature selection or importance
+ranking, PCA or other learned projections, and generative augmentation — MUST still be
+fitted per fold on the training split only. Model-evaluation results produced under any
+other reuse are void and MUST NOT be recorded as findings.
+
+Recorded evidence (057, 2026-11-17): NNPredict's shared RobustScaler covers 6 of 24 inputs;
+refitting it per fold moves centres by at most 0.018 training-span IQR on f03–f14 (0.07–0.17
+on the shortest-history folds f00–f02) and scales by 3–8%; a pre-registered f08 retrain with
+a per-fold scaler predicted almost identically (rank correlation 0.98; rank IC vs the
+realised return 0.032 vs 0.035, difference CI [−0.010, +0.003]) and its stake-150 book moved
+by −43 net5 (CI [−172, +54]), within noise. Folds whose training history is much shorter than
+the shared scaler's span are flagged when evaluated.
 
 ## Repository and Code Constraints
 
@@ -238,4 +250,4 @@ wording, and non-semantic refinements.
 **Runtime guidance.** Day-to-day conventions that are not governance live in `AGENT_GUIDE.md`
 and in project memory. Those are subordinate to this document and MUST NOT contradict it.
 
-**Version**: 1.1.0 | **Ratified**: 2026-09-02 | **Last Amended**: 2026-09-16
+**Version**: 1.2.0 | **Ratified**: 2026-09-02 | **Last Amended**: 2026-11-17

@@ -1,4 +1,4 @@
-# DRAFT (not ratified): Constitution XI amendment, 1.1.0 -> 1.2.0 (MINOR)
+# RATIFIED 2026-11-17 (user: "do 3"): Constitution XI amendment, 1.1.0 -> 1.2.0 (MINOR)
 
 Evidence: 057 M1 (`research/model_check/scaler_shift.json`) and M2 (`research/model_check/verdict_scaler.json`,
 pre-registered in `preregistration_scaler.json`, verdict IMMATERIAL). Ratify only on the user's explicit approval.
