@@ -1,0 +1,53 @@
+{
+ "n_bars": 86410,
+ "pred_rank_corr": 0.9775,
+ "pred_sd": {
+  "global": 0.054433,
+  "fold": 0.045795
+ },
+ "rank_ic_fwd_ret": {
+  "global": 0.03532,
+  "fold": 0.03153
+ },
+ "rank_ic_diff_fold_minus_global": -0.0038,
+ "rank_ic_diff_ci": [
+  -0.01026,
+  0.00319
+ ],
+ "rank_ic_own_target_reported": {
+  "global": 0.07107,
+  "fold": 0.06709
+ },
+ "bwv_f08": {
+  "n": {
+   "global": 288,
+   "fold": 310
+  },
+  "net5": {
+   "global": -30.02,
+   "fold": -72.98
+  },
+  "fold_minus_global": -42.95,
+  "ci": [
+   -171.86737,
+   54.11291
+  ],
+  "identical_trades": false
+ },
+ "stake900_control_f08_reported": {
+  "global": {
+   "n": 663,
+   "profit_abs": -1119.73
+  },
+  "fold": {
+   "n": 714,
+   "profit_abs": -1127.07
+  }
+ },
+ "conditions": {
+  "pred_rank_corr_ge_0.8": true,
+  "rank_ic_diff_ci_contains_0": true,
+  "book_diff_ci_contains_0": true
+ },
+ "verdict": "IMMATERIAL"
+}
