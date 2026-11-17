@@ -79,42 +79,77 @@ Do not backtest only in bull markets (e.g., 2020). Include periods of poor perfo
 tree -d -L 1
 .
 ├── Anomaly
-├── archived
+├── Basket
+├── btc_corr
 ├── config
 ├── Debug
+├── Discriminators
+├── docs
+├── evaluation
 ├── Framework
+├── Funding
 ├── GANs
 ├── hyperopts
 ├── MLX
 ├── NNMT
 ├── NNNC
+├── NNPredict
+├── NNWavelet
+├── Predictors
 ├── reference
+├── regime
+├── research
+├── Reversion
 ├── saved_data
 ├── scripts
 ├── SimpleStrategies
+├── SimpleTrigger
 ├── Sklearn
+├── specs
+├── StateFilters
 ├── TSPredict
 └── utils
 ```
 
+**Strategies**
+
 - _Anomaly_ — anomaly-detection strategies (autoencoder + GANomaly variants)
-- _archived_ — abandoned strategies kept for reference/cut & paste
-- _config_ — exchange-specific config files (replaces old per-exchange subdirectories)
+- _Basket_ — slow portfolio-rebalancing strategies that hold a basket of coins rather than trading signals (incl. `MomentumRegimeBasket15mFast`); see [Basket/README.md](Basket/README.md)
 - _Debug_ — debug/visualisation strategies (all begin with `Debug`)
-- _Framework_ — universal base classes (`BaseStrategy`, `BaseNNStrategy`) and the mixins they compose (`StrategyDiagnostics`, `FeatureNormalizer`, `TrainingEngine`), plus `TrainingSignals` and `CreateScalers`
-- _GANs_ — GAN implementations + the unified `GANInterface` / `GANBackend` system that wraps them.  See `GANs/README.md` for backend details.
-- _hyperopts_ — custom hyperopt loss functions (copy to `user_data/hyperopts` to use)
-- _MLX_ — Apple MLX neural network components (Mamba, etc.) shared across strategy families
+- _Funding_ — funding-rate carry strategy (`FundingCarry`)
 - _NNMT_ — Neural Network Multi-Task classification strategies
 - _NNNC_ — Neural Network N-ary (trinary) classification strategies
-- _NNPredict_ — Neural Network regression strategies (predicted future gain). **Status (2026-10-20): every model loses standalone; its use is as a width-book stake sizer** (feature 039); see [NNPredict/README.md](NNPredict/README.md)
+- _NNPredict_ — Neural Network regression strategies (the model predicts a future gain instead of a class); see [NNPredict Family](#nnpredict-family) and [NNPredict/README.md](NNPredict/README.md)
+- _NNWavelet_ — neural networks on wavelet / FFT coefficients
 - _reference_ — example strategies from other authors (for learning purposes)
-- _saved_data_ — saved model files, scalers, and GAN state; models are named by model key (`models/`, `mainline/`), not by strategy name
-- _scripts_ — shell scripts for backtesting, hyperopt, dry-run, and live trading
+- _Reversion_ — `OversoldReversion`, the rebound counterpart of the momentum basket; see [Reversion/README.md](Reversion/README.md)
 - _SimpleStrategies_ — indicator-driven strategies (no ML); each file is a standalone strategy
+- _SimpleTrigger_ — model-free trigger strategies (e.g. the `gbb` Bollinger reversion trigger and `breakout_gbb`) on the shared entry framework; also the baseline every model strategy must beat
 - _Sklearn_ — sklearn-based classifier strategies (RandomForest, XGBoost, etc.) sharing the NN training/augmentation pipeline
+- _StateFilters_ — plotting strategies for the state-space / Koopman filter studies
 - _TSPredict_ — time-series prediction strategies using wavelets, FFTs, and DWT. **Status (2026-10-19): no forecasting approach works after costs** (feature 038); see [TSPredict/README.md](TSPredict/README.md) for the findings and references
-- _utils_ — shared utility code (classifiers, data manipulation, indicators, wavelets, etc.)
+
+**Shared code and models**
+
+- _Discriminators_ — "realness" discriminators and autoencoders used to assess GAN samples
+- _Framework_ — universal base classes (`BaseStrategy`, `BaseNNStrategy`) and the mixins they compose (`StrategyDiagnostics`, `FeatureNormalizer`, `TrainingEngine`), plus `TrainingSignals`, `CreateScalers` and `ModelKey`
+- _GANs_ — GAN implementations + the unified `GANInterface` / `GANBackend` system that wraps them.  See `GANs/README.md` for backend details.
+- _MLX_ — Apple MLX neural network components (Mamba, etc.) shared across strategy families
+- _Predictors_ — task-type-organized predictor hierarchy (classifiers / regressors, MLX and Keras); see [Predictors/README.md](Predictors/README.md)
+- _saved_data_ — saved model files, scalers, and GAN state; models are named by model key (`models/`, `mainline/`), not by strategy name
+- _utils_ — shared utility code (classifiers, data manipulation, indicators, wavelets, the entry framework, etc.)
+
+**Configuration, tooling and research**
+
+- _config_ — exchange-specific config files (replaces old per-exchange subdirectories)
+- _docs_ — study write-ups and guides (e.g. [docs/MODEL_CHECK.md](docs/MODEL_CHECK.md), [docs/EXIT_AND_BACKTEST_MECHANICS.md](docs/EXIT_AND_BACKTEST_MECHANICS.md))
+- _evaluation_ — the walk-forward fold harness every experiment runs on (`run_folds.py`, fold plans in `evaluation/folds/`); see [evaluation/README.md](evaluation/README.md)
+- _hyperopts_ — custom hyperopt loss functions (copy to `user_data/hyperopts` to use)
+- _regime_ — the market-phase / regime studies and their entry gate; see [regime/README.md](regime/README.md)
+- _research_ — one package per study (screens, arms, judges, verdicts, pre-registrations), e.g. `research/model_check/` (the framework-independent model check)
+- _scripts_ — shell scripts for backtesting, hyperopt, dry-run, and live trading
+- _specs_ — spec-kit feature specifications, plans and task lists (`specs/NNN-name/`)
+- _btc_corr_ — the BTC-behaviour study (does BTC price action predict altcoin returns?); see `btc_corr/FINAL_REPORT.md`
 
 > _**Note**: an older `NeuralNets/` directory used to hold a separate git repo with the NN base classes and scaler storage.  Its contents have been folded into `Framework/` (base classes) and `saved_data/` (scalers).  If you see references to `NeuralNets/` in older docs or branches, treat them as historical._
 
@@ -122,11 +157,11 @@ tree -d -L 1
 
 _NOTES_:
 
-- _**BinanceUS**_: I live in the USA, and most exchanges have blocked API access from here. All strategies should work, but you will need to run hyperopt to get good parameters for your exchange.
+- _**BinanceUS**_: I live in the USA, and most exchanges have blocked API access from here. All strategies should work, but you will need to find good parameters for your exchange.
 
 - _**Mac M1**_: My development machine is a Mac M1 laptop. All scripts are written for _zsh_ (the default macOS shell). See [README_MACM1.md](README_MACM1.md) for package notes.
 
-- _**MLX**_: Several strategies use neural network models implemented with Apple's MLX library (similar to PyTorch). Where possible, non-MLX alternatives are provided, but these are harder for me to test consistently.
+- _**MLX**_: Several strategies use neural network models implemented with Apple's MLX library (similar to PyTorch). Where possible, non-MLX alternatives are provided, but these are harder for me to test consistently. If you need a tensorflow version of a model, just let me know.
 
 
 ## Strategy Class Hierarchy
@@ -136,6 +171,7 @@ BaseStrategy(StrategyDiagnostics, IStrategy)                       (Framework/)
 ├── BaseNNStrategy(TrainingEngine, FeatureNormalizer, BaseStrategy)  (Framework/)
 │   ├── NNNCStrategy (NNNC/)        – N-ary (trinary) classifiers
 │   ├── NNMTStrategy (NNMT/)        – Multi-task classifiers
+│   ├── NNPredictStrategy (NNPredict/) – Regressors (predicted future gain); also mixes in EntryFrameworkMixin
 │   ├── NNAnomalyStrategy (Anomaly/) – Anomaly detection
 │   └── SklearnStrategy (Sklearn/)  – sklearn classifiers (RF, XGBoost, …)
 ├── SimpleStrategy (SimpleStrategies/)
@@ -166,9 +202,11 @@ I currently focus on strategies that revolve around one of several approaches:
 
 2. **Neural network classification** — trinary classifiers (sell/hold/buy) based on technical indicators. Base class is `BaseNNStrategy` (`Framework/`); per-family subclasses live in `NNNC/` (N-ary), `NNMT/` (multi-task), `Anomaly/`, and `Sklearn/`. Models are trained over long periods and saved to `saved_data/<StrategyName>/`.
 
-3. **Anomaly detection** — train on historical "normal" (hold) data, then flag anomalous points (unusually high reconstruction error) as buy/sell candidates. Variants use `NNAnomalyClassifier` (autoencoder) and `NNGANomalyClassifier` (GANomaly).
+3. **Neural network regression** — predict the future gain itself (a continuous value) rather than a class, and enter when the prediction is strong and a trigger agrees. Lives in `NNPredict/` (`NNPredictStrategy`, also on `BaseNNStrategy`).
 
-4. **Simple indicator strategies** — single-indicator or small-combination strategies in `SimpleStrategies/`. Each file is self-contained. I implemented these mostly to get a baseline for expected performance, but also to be able to visualise (through plots) how the various indicators behave so that I can use them in more complex strategies
+4. **Anomaly detection** — train on historical "normal" (hold) data, then flag anomalous points (unusually high reconstruction error) as buy/sell candidates. Variants use `NNAnomalyClassifier` (autoencoder) and `NNGANomalyClassifier` (GANomaly).
+
+5. **Simple indicator strategies** — single-indicator or small-combination strategies in `SimpleStrategies/`. Each file is self-contained. I implemented these mostly to get a baseline for expected performance, but also to be able to visualise (through plots) how the various indicators behave so that I can use them in more complex strategies. Do not trade using these strategies!
 
 
 ## Why consistent gains are so hard on a US exchange
@@ -301,6 +339,40 @@ not the default until slippage is measured (feature 036). See `AGENT_GUIDE.md`, 
 `NNMT/` uses multi-task classification — the model predicts several variables simultaneously, which reduces overfitting. Variants follow the same naming pattern as NNNC.
 
 **Status (040, 2026-10-24):** on the 15-fold harness NNMT trails the NNNC books (best arm, NNMT_LR_RI + 24 h grace, 40.9 pp vs `cs_aro` 60.0), the auxiliary heads do not rank trades, and multi-task training shows no measurable benefit; no default changed. See `NNMT/README.md` and `research/nnmt/report.md`.
+
+### NNPredict Family
+
+`NNPredict/` holds the regression counterpart of NNNC: the model predicts a **continuous future gain** (in ATR
+units, clipped and scaled to ±1) over a horizon `H`, not a sell/hold/buy class. Details in
+[NNPredict/README.md](NNPredict/README.md).
+
+- **Models**: `NNPredictStrategy` (`EntryFrameworkMixin` + `BaseNNStrategy`) with regressor back ends in
+  `NNPredict/NNPredictRegressor*.py` and `Predictors/`. The current base, `NNPredict_LSTM_RawInd`, is a plain MLX LSTM
+  (16-bar sequences) on the `raw_ind` input set: the shared 24 indicators, NNPredict's `current_gain` /
+  `recent_gain`, and the 8 causal raw-OHLCV inputs added for NNNC/NNMT (`NNPredict/_inputs.py`). Ridge, Coeff
+  (wavelet) and multi-horizon variants exist too. `NNP_TGT_RAW16` (the 16-bar raw-return target,
+  `NNPredict/_zlema_target.py`) is the model the 056/057 studies use.
+- **Entry**: the model's buy signal (a per-pair rolling z-score of the prediction plus a rolling magnitude floor)
+  **and** the gbb trigger (`ENTRY_MODE = "trigger_and_model"`, adopted in 039).
+- **Status (2026-11-17)**:
+  - 039: standalone, every NNPredict model loses; the gbb gate lifts the LSTM book from −12.7 to +29.7 pp, but on the
+    reference trigger book's exits the gbb trigger alone beats model-AND-gbb, and NNPredict's best use then was as a
+    stake sizer (feature 039, `research/nnpredict/report.md`).
+  - 056: on a stake-150 book, a bb_width filter passes in both eras, and a cross-pair volatility gate and a
+    post-loss up-size improve the early era strongly but miss significance late; the blind f15 fold was negative.
+  - 057 model check ([docs/MODEL_CHECK.md](docs/MODEL_CHECK.md)): the tgt_raw16 model has real out-of-sample skill
+    in both eras (rank IC ≈ 0.06–0.07 vs the realised 16-bar return; the top prediction decile clears 10 bp in both)
+    but a linear model and a small tree on the same inputs match it (`MODEL_FAIL` by the pre-registered bar). A
+    follow-up diagnosis found the entry's rolling-z buy rule keeps the *weaker* half of the model's best bars and the
+    exits give back ~18 bp/trade versus a 16-bar hold; arms testing a fixed-cut entry and a 16-bar exit are running
+    (`research/entry_q90/`).
+
+### Model check (any family)
+
+Before backtesting a new model's arms, `python -m research.model_check all --adapter <family> --plan <plan>` scores
+its out-of-sample predictions with no trading framework at all — against persistence, linear and tree baselines on
+the same inputs, with null and positive-control self-checks — and gives a pre-registered verdict. It ships with a
+worked example for models outside this repo. Guide: [docs/MODEL_CHECK.md](docs/MODEL_CHECK.md).
 
 ### Anomaly Family
 

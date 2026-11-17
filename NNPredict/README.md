@@ -4,6 +4,26 @@ The regression counterpart of `NNNC`: the model predicts a **continuous** future
 than a class, and a per-pair gate turns unusually strong predictions into entries. For setup, data,
 backtesting and the shared framework, see the [main README](../README.md).
 
+> **Status (2026-11-17, features 055–057).** The working model is `NNP_TGT_RAW16` (`NNPredict_LSTM_RawInd` trained on
+> the 16-bar raw-return target, `_zlema_target.py`), studied on a stake-150 book (`config_wf_b150w.json`, 10 slots).
+>
+> - **055/056 (ZLEMA targets, `research/zlema_target/`, `research/atr_sizer/`, `research/book_gates/`):** smoothed
+>   ZLEMA targets lose to the raw-16 control. On raw-16, a per-fold `bb_width` filter (`_atr_sizer.py`) PASSes both
+>   eras (late +90, the first positive late book); a cross-pair volatility gate and a post-loss ×1.5 up-size are
+>   rank 1 against placebos in both eras but significant early only; the blind fold f15 lost money (filter −48 vs
+>   control −159).
+> - **057 model check (`docs/MODEL_CHECK.md`, card `research/model_check/runs/nnpredict__NNP_TGT_RAW16__tgt_raw16/`):**
+>   framework-free, the model has real out-of-sample skill in both eras (rank IC vs the realised 16-bar return 0.059
+>   early, 0.071 late; the top prediction decile clears 10 bp in both) but a linear model and a small tree on the same
+>   inputs match or beat it, so `MODEL_FAIL` by the pre-registered bar: the LSTM adds nothing beyond its inputs. Its
+>   skill is positive in low band width too, so the book's low-width losses come from the entry, not the model.
+> - **057 entry diagnosis (`research/model_check/diag_entries.py`):** within the model's top-decile gbb bars, the
+>   rolling-z buy rule (below) keeps the half that earns ~30 bp less (both eras), and the strategy's exits give back
+>   ~18 bp/trade versus simply holding 16 bars. Arms testing a fixed previous-fold-q90 entry (`_q90_entry.py`) and a
+>   16-bar exit are running (`research/entry_q90/preregistration.json`).
+> - **Shared scaler / warm-up:** the global `main_scaler` (6 of 24 inputs) and the 64-bar inference warm-up were both
+>   measured IMMATERIAL (057 M2/M3); Constitution XI 1.2.0 permits the shared fixed input scaler.
+>
 > **Status (2026-10-20, feature 039 DONE, `research/nnpredict/report.md`):** on the 15-fold harness every
 > NNPredict model loses money standalone (best: Ridge on the excursion target at H = 32, −11.0 pp).
 > `NNPredictStrategy` carries the NNNC entry framework.
@@ -57,7 +77,9 @@ The floor is a rolling `magnitude_pctile` (0.60) percentile of |prediction| (`ma
 where the gbb trigger also fires (the 039 default gate) and the entry guards pass (open by default).
 
 This replaced the original rolling-quantile gate (q90/q10), which fired constantly when predictions
-were smooth (see memory: label smoothing backfires). The gate settings act after the model, so they
+were smooth (see memory: label smoothing backfires). The 057e arms test a different q90: a FIXED per-fold cut (the
+previous fold's out-of-sample 90th percentile, pooled across pairs) on top of the gbb trigger, not a rolling one; the
+057 diagnosis found the rolling z-score rule selects the weaker half of the model's top-decile bars. The gate settings act after the model, so they
 do not change the model key, and changing them reuses the trained weights (039 fix).
 
 ## Backends
@@ -84,4 +106,11 @@ do not change the model key, and changing them reuses the trained weights (039 f
 1. Create `NNPredict_<Name>.py`, inheriting `NNPredictStrategy` (or a concrete class).
 2. Choose the backend via `get_classifier_type()`, or `classifier_type` for MLX.
 3. Merge any parameter dict from the parent (`{**Parent.buy_params, ...}`).
-4. Evaluate it on the 15-fold harness (`evaluation/run_folds.py`). See 039's plans.
+4. Check the model itself first: `python -m research.model_check all --adapter nnpredict --plan <plan>` (the
+   `nnpredict` adapter covers any NNPredict regressor; declare its eras in `research/model_check/preregistration.json`).
+   It must beat persistence and a linear model on its own inputs before its arms are worth backtesting.
+5. Evaluate it on the 15-fold harness (`evaluation/run_folds.py`). See 039's and 056's plans.
+
+Post-model mixins (they never change the model key): `_atr_sizer.py` (056 per-fold filters / stake tilts / volatility
+gate / post-loss up-size), `_q90_entry.py` (057e fixed-cut entry and N-bar hold exit), `_operating_point.py`,
+`_pre039.py`.
