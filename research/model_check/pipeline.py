@@ -62,22 +62,45 @@ def predict(cx: Context, replay_bars: int) -> None:
         plan = cx.by_name[f.plan]
         print(f"== predict {f.key}", flush=True)
         pr = cx.adapter.fold_predictions(plan, f.raw).assign(fold_key=f.key)
+        pr = pr[f.test_mask(pd.to_datetime(pr["date"], utc=True))]   # test_start <= date < test_end (folds.py)
         cx.run.write_table(f"predictions/{f.plan}__{f.fold_id}.parquet", pr)
-        rp = cx.adapter.fold_replay(plan, f.raw, replay_bars)
-        col = f"pred__{cx.spec.heads[0]}"
-        first = pr.sort_values("date").groupby("pair").head(replay_bars // max(pr["pair"].nunique(), 1) + 1)
-        replay[f.key] = INS.replay_agreement(first, rp, col, replay_bars, tol)
+        replay[f.key] = _replay_one(cx, f, pr, replay_bars)
         print(f"   replay {replay[f.key]}", flush=True)
     cx.run.write_json("replay.json", replay)
     cx.run.advance("predictions_written", cx.identity())
 
 
+def _replay_one(cx: Context, f: Fold, stored: pd.DataFrame, replay_bars: int) -> dict:
+    """re-predict the first days of the fold (same load start) and compare EVERY bar the replay window covers (every
+    pair present there); >= replay_bars compared bars required (amendment 1, preregistration.json)."""
+    rp = cx.adapter.fold_replay(cx.by_name[f.plan], f.raw, replay_bars)
+    rp = rp[f.test_mask(pd.to_datetime(rp["date"], utc=True))]
+    return INS.replay_agreement(stored, rp, f"pred__{cx.spec.heads[0]}", replay_bars, cx.prereg["replay"]["tol"])
+
+
+def replay_only(cx: Context, replay_bars: int) -> None:
+    """re-run only the replay check against the stored predictions (no full inference pass)."""
+    require_heavy_ok(cx.prereg_path)
+    ident = cx.identity()
+    cx.run.require("predictions_written", ident)
+    out = {}
+    for f in cx.scored():
+        pr = cx.run.read_table(f"predictions/{f.plan}__{f.fold_id}.parquet")
+        pr["date"] = pd.to_datetime(pr["date"], utc=True)
+        out[f.key] = _replay_one(cx, f, pr[f.test_mask(pr["date"])], replay_bars)
+        print(f"   replay {f.key} {out[f.key]}", flush=True)
+    cx.run.write_json("replay.json", out)
+
+
 def inputs(cx: Context) -> None:
     ident = cx.identity()
     cx.run.require("predictions_written", ident)
-    preds = pd.concat([cx.run.read_table(f"predictions/{f.plan}__{f.fold_id}.parquet") for f in cx.scored()],
-                      ignore_index=True)
-    preds["date"] = pd.to_datetime(preds["date"], utc=True)
+    parts = []
+    for f in cx.scored():
+        pr = cx.run.read_table(f"predictions/{f.plan}__{f.fold_id}.parquet")
+        pr["date"] = pd.to_datetime(pr["date"], utc=True)
+        parts.append(pr[f.test_mask(pr["date"])])           # freqtrade's timerange includes the end bar
+    preds = pd.concat(parts, ignore_index=True)
     pairs = cx.adapter.pairs(cx.plans[0])
     train = FR.training_frame(cx.adapter, cx.spec, pairs, cx.prereg.get("states", {}))
     warm = {f.key: cx.adapter.warmup(cx.by_name[f.plan], f.raw) for f in cx.scored()}

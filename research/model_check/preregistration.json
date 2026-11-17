@@ -61,5 +61,15 @@
  "warmup": "warm-up parity is reported (FR-016b); M3 (preregistration_warmup.json, task T022d) decides whether a warm-up fix precedes the judged tgt_raw16 card",
  "xi": "Constitution 1.2.0: a shared fixed input scaler with a fit-span record is permitted; its per-fold shift is reported and folds with a largest centre shift > 0.05 training-span IQR are flagged SHORT_HISTORY; any other shared or test-span fitted artefact, or a scaler whose file hash no longer matches the manifest, voids the fold",
  "amendment": "this file is changed only by a committed amendment that states what was seen (FR-020)",
- "nothing_adopted": true
+ "nothing_adopted": true,
+ "amendments": [
+  {
+   "n": 1,
+   "date": "2026-11-17",
+   "what_was_seen": "the full tgt_raw16 card (all scores, verdict REFUSED_INSTRUMENT). The only failed check: f02 replay compared 189 bars (< 200); every compared bar on every fold matched exactly (max |diff| 0.0).",
+   "cause": "the replay compared only the first replay_bars // n_pairs + 1 = 21 bars per pair; at f02's start XRP has no data in the 3-day replay window, so 9 x 21 = 189",
+   "change": "the replay compares every bar the replay window covers (every pair present there); the requirement (>= 200 compared bars, max |diff| <= 1e-5) is unchanged. Nothing else in this file changes.",
+   "scope": "instrument sampling only; the pass bar, thresholds, statistics, states and eras are unchanged"
+  }
+ ]
 }

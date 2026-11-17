@@ -42,3 +42,11 @@ def test_shorter_load_start_differs_for_a_causal_normaliser():
     full = z(x).iloc[300:330].to_numpy()
     late = z(x.iloc[280:]).iloc[20:50].to_numpy()
     assert np.nanmax(np.abs(full - late)) > 1e-3
+
+
+def test_replay_counts_every_bar_of_the_window_across_present_pairs():
+    """amendment 1: a pair absent from the replay window must not shrink the compared count below the window's bars."""
+    d = pd.date_range("2024-01-01", periods=288, freq="15min", tz="UTC")
+    s = pd.concat([pd.DataFrame({"date": d, "pair": f"P{k}", "pred__y": 0.1 * k}) for k in range(9)], ignore_index=True)
+    res = replay_agreement(s, s.copy(), "pred__y", 200, 1e-5)
+    assert res["bars"] == 9 * 288 and res["pass"]

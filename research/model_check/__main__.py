@@ -17,7 +17,7 @@ from research.model_check.core.spec import Refused
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m research.model_check")
-    ap.add_argument("command", choices=("predict", "inputs", "score", "card", "all"))
+    ap.add_argument("command", choices=("predict", "replay", "inputs", "score", "card", "all"))
     ap.add_argument("--adapter", required=True)
     ap.add_argument("--plan", required=True)
     ap.add_argument("--extra-plan", action="append", default=[])
@@ -34,6 +34,8 @@ def main(argv=None) -> int:
         for s in steps:
             if s == "predict":
                 P.predict(cx, bars)
+            elif s == "replay":
+                P.replay_only(cx, bars)
             elif s == "inputs":
                 P.inputs(cx)
             elif s == "score":
