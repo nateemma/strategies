@@ -48,8 +48,8 @@ def _ts(s: str) -> pd.Timestamp:
     return pd.Timestamp(s, tz="UTC")
 
 
-def load_plan(name: str, folds_dir: Path = FOLDS_DIR) -> dict:
-    p = folds_dir / f"plan_{name}.json"
+def load_plan(name: str, folds_dir: Path | None = None) -> dict:
+    p = (folds_dir or FOLDS_DIR) / f"plan_{name}.json"
     if not p.exists():
         raise Refused(f"plan {p} not found")
     plan = json.loads(p.read_text())

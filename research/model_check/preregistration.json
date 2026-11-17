@@ -1,0 +1,65 @@
+{
+ "feature": "057-model-check-pass-bar",
+ "status": "REGISTERED 2026-11-17 on commit, BEFORE any real model's card is produced (the tgt_raw16 f08 dry run, task T021, follows this commit and is a test of the instrument, not a verdict).",
+ "disclosure": "Read before this file: every 056 backtest of NNPredict tgt_raw16 (f02-f15 book P&L by era, bb_width / volreg / cascade views); 056 diag (low-band-width entries' gross -13..-28 bp/trade at similar move size); 057 M1/M2 (f08 rank IC of predict_gain vs the realised 16-bar return 0.035 with the global scaler, 0.032 per-fold; own-target rank IC 0.071 / 0.067). No baseline, null, decile or state score of any model has been computed with this instrument on real data.",
+ "pass_bar": {
+  "version": "057-v1",
+  "judged_eras": [
+   "early",
+   "late"
+  ],
+  "outcome": "fwd_ret",
+  "rule": "MODEL_PASS iff in BOTH judged eras, vs the realised forward return: (a) the model's primary-metric (rank IC for regressors, AUC for classifiers) 95% day-block CI lower bound > chance; AND (b) the model's point value > persistence's and > the linear baseline's. Paired CI vs linear, the tree baseline, deciles, states, pairs and warm-up views are reported, not judged. REFUSED_INSTRUMENT if the null (model predictions, calendar days permuted within each fold; two-sided 0.001) is off chance, the positive control (own target + N(0,(3 sd)^2)) is not above chance (95% CI), any fold's replay disagrees (> 1e-5 abs on >= 200 first bars, same load start), or label agreement < 0.995.",
+  "beat": [
+   "persistence",
+   "linear"
+  ]
+ },
+ "baselines": "persistence = log(close[t]/close[t-h]); linear = ridge alpha 1 (logistic C 1) on inputs standardised on the training span; tree = HistGradientBoosting 200 it, depth 3, lr 0.05, seed 1; fitted per fold on the training span before test_start - h bars, every h-th bar per pair, on the model's own target",
+ "draws": 2000,
+ "seed": 1,
+ "cost_bp": 10.0,
+ "short_history_threshold": 0.05,
+ "label_agreement_min": 0.995,
+ "collapse_ratio": 0.01,
+ "replay": {
+  "bars": 200,
+  "tol": 1e-05
+ },
+ "states": {
+  "bbw_hi": {
+   "trail_bars": 2880
+  },
+  "volreg_on": {
+   "cut": 1.033196702052918,
+   "data_start": "2022-01-01",
+   "vol_bars": 96,
+   "trail_bars": 2880,
+   "min_pairs": 6
+  }
+ },
+ "eras": {
+  "nnpredict__NNP_TGT_RAW16__tgt_raw16": {
+   "f00": "excluded",
+   "f01": "excluded",
+   "f02": "early",
+   "f03": "early",
+   "f04": "early",
+   "f05": "early",
+   "f06": "early",
+   "f07": "early",
+   "f08": "late",
+   "f09": "late",
+   "f10": "late",
+   "f11": "late",
+   "f12": "late",
+   "f13": "late",
+   "f14": "late",
+   "tgt_raw16_f15/f15": "already_read"
+  }
+ },
+ "warmup": "warm-up parity is reported (FR-016b); M3 (preregistration_warmup.json, task T022d) decides whether a warm-up fix precedes the judged tgt_raw16 card",
+ "xi": "Constitution 1.2.0: a shared fixed input scaler with a fit-span record is permitted; its per-fold shift is reported and folds with a largest centre shift > 0.05 training-span IQR are flagged SHORT_HISTORY; any other shared or test-span fitted artefact, or a scaler whose file hash no longer matches the manifest, voids the fold",
+ "amendment": "this file is changed only by a committed amendment that states what was seen (FR-020)",
+ "nothing_adopted": true
+}

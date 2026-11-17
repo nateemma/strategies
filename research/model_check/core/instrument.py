@@ -72,6 +72,8 @@ def artefacts(prov: list[dict], fold: Fold, short_history_threshold: float) -> d
         over_test = end is not None and end >= fold.test_start
         r = {"kind": a["kind"], "file": a.get("file"), "hash": a.get("hash"), "shared": bool(a.get("shared")),
              "fit_span": span, "fitted_over_test_window": bool(over_test) if end is not None else "unknown"}
+        if a.get("hash_matches_current") is False:
+            void.append(f"{a.get('file')}: file changed since the model was trained (manifest hash mismatch)")
         if a["kind"] == "fixed_input_scaler":
             if not span:
                 void.append(f"{a.get('file')}: fixed input scaler without a fit-span record (XI 1.2.0)")

@@ -16,7 +16,8 @@ Options: `--folds f02-f14` (default: every fold in the plan), `--extra-plan <pla
 `--cost-bp 10`, `--seed 1`, `--out research/model_check/runs`, `--replay-bars 200`. Eras for every fold come from the
 pre-registration (`research/model_check/preregistration.json` → `eras.<model_id>`); a fold with no declared era refuses.
 
-The card records the wall time of `score` + `card` (SC-001).
+The wall time of `score` + `card` is written to `timing.json` beside the card (SC-001); it is kept out of
+`report.json` / `card.md` so reruns stay byte-identical (SC-003).
 
 Exit codes: `0` card written (any verdict), `2` refused (message names the reason), `1` error.
 Output is deterministic: the same inputs give byte-identical `report.json` and `card.md`.
