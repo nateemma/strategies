@@ -79,8 +79,9 @@ class Q90EntryMixin:
     def custom_exit(self, pair, trade, current_time, current_rate, current_profit, **kwargs):
         if self.HOLD_BARS:
             age = pd.Timestamp(current_time) - pd.Timestamp(trade.open_date_utc)
-            # current_time is the open of the candle being evaluated; its close is the exit price
-            if age >= pd.Timedelta(minutes=15 * (int(self.HOLD_BARS) - 1)):
+            # backtesting fills a custom exit at the OPEN of the evaluated candle: exiting at the open of bar t+h+1 (age h
+            # bars) = the close of bar t+h, the model's own forward window (amendment 1)
+            if age >= pd.Timedelta(minutes=15 * int(self.HOLD_BARS)):
                 return f"hold{int(self.HOLD_BARS)}"
             return None
         return super().custom_exit(pair, trade, current_time, current_rate, current_profit, **kwargs)

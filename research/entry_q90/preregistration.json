@@ -25,9 +25,9 @@
   {
    "n": 1,
    "date": "2026-11-17",
-   "what_was_seen": "a smoke run of q90h_b150 on f08 only (10 trades, every one force-exited at the window end, i.e. the hold exit never fired); no other arm run",
+   "what_was_seen": "a smoke run of q90h_b150 on f08 only (10 trades, every one force-exited at the window end, i.e. the hold exit never fired); no other arm run; after the use_exit_signal fix, a second f08 smoke of q90h_b150: 472 trades, all exit_reason hold16, every one 15 bars long",
    "cause": "freqtrade evaluates custom_exit only when use_exit_signal is True (freqtrade/strategy/interface.py should_exit); the registered implementation set it False",
-   "change": "hold arms keep use_exit_signal True and suppress the strategy's exit signals by emitting none in populate_exit_trend; ROI {0: 100}, stoploss -0.99, use_custom_stoploss False unchanged; the registered intent (exit at exactly 16 bars, no stop / ROI / exit signal), arms, placebos, audit and rule are unchanged"
+   "change": "hold arms keep use_exit_signal True and suppress the strategy's exit signals by emitting none in populate_exit_trend; ROI {0: 100}, stoploss -0.99, use_custom_stoploss False unchanged; the registered intent (exit at exactly 16 bars, no stop / ROI / exit signal), arms, placebos, audit and rule are unchanged. Also: backtesting fills a custom exit at the open of the evaluated candle, so the exit condition is age >= 16 bars (exit at the open of bar t+17 = the close of bar t+16), not >= 15; the audit's 'exactly 16 bars' applies to this."
   }
  ]
 }
