@@ -26,9 +26,12 @@ from research.zlema_target.build import FOLDS, STRAT
 HERE = Path(__file__).resolve().parent
 PREREG = HERE / "preregistration_y2022.json"
 TRAIN = "tgt_raw16_y22"
-TESTS = [("y1", "2022-01-01", "2022-04-01"), ("y2", "2022-04-01", "2022-06-30"),
-         ("y3", "2022-06-30", "2022-09-28"), ("y4", "2022-09-28", "2022-12-27")]
-JUDGE_FROM = pd.Timestamp("2022-01-31", tz="UTC")
+TRAIN_TESTS = [("y1", "2022-01-01", "2022-04-01"), ("y2", "2022-04-01", "2022-06-30"),
+               ("y3", "2022-06-30", "2022-09-28"), ("y4", "2022-09-28", "2022-12-27")]
+#: amendment 1: y1 cannot be trained (LINK / NEAR have no 2021 data; the trainer waits for every whitelisted pair),
+#: so the read starts at y2, whose cut comes from its own first 30 days; judging starts 2022-05-01
+TESTS = TRAIN_TESTS[1:]
+JUDGE_FROM = pd.Timestamp("2022-05-01", tz="UTC")
 RUNS = {"ctl22": ("NNP_TGT_RAW16_Y22_CTL", ""), "q90c22": ("NNP_TGT_RAW16_Y22_Q90C", CUT + CONF),
         "q9022": ("NNP_TGT_RAW16_Y22_Q90", CUT),
         **{f"pcc{k:02d}_22": (f"NNP_TGT_RAW16_Y22_PCC{k:02d}", '    Q90_SOURCE = "placebo"\n    Q90_PLACEBO_SHARE = 0.2134\n'
@@ -40,9 +43,9 @@ def _d(s: str) -> pd.Timestamp:
     return pd.Timestamp(s)
 
 
-def folds(cls: str, rid: str, source: str | None) -> list[dict]:
+def folds(cls: str, rid: str, source: str | None, tests=None) -> list[dict]:
     out = []
-    for fid, a, b in TESTS:
+    for fid, a, b in (tests or TESTS):
         te = _d(a) - pd.Timedelta(days=1)
         out.append({"fold_id": fid, "train_start": "2021-01-01", "train_end": str(te.date()), "test_start": a,
                     "test_end": b, "test_timerange": f"{_d(a):%Y%m%d}-{_d(b):%Y%m%d}", "test_days": 90,
@@ -62,7 +65,7 @@ def write_plan(rid: str, cls: str, config: str, source: str | None) -> None:
              min_train_days=365, note=f"057h 2022 read {rid} (research/entry_q90/preregistration_y2022.json)")
     if source:
         p["model_source"] = source
-    p["folds"] = folds(cls, rid, source)
+    p["folds"] = folds(cls, rid, source, TRAIN_TESTS if rid == TRAIN else TESTS)
     err = validate_plan(p)
     if err:
         raise SystemExit(f"REFUSED: {rid}: {err}")
@@ -94,6 +97,7 @@ def predict() -> int:
 
     ad = get_adapter("nnpredict")
     plan = json.loads((FOLDS / f"plan_{TRAIN}.json").read_text())
+    plan["folds"] = [f for f in plan["folds"] if f["fold_id"] in {t[0] for t in TESTS}]
     preds = {}
     for f in plan["folds"]:
         p = HERE / f"pred_{f['fold_id']}.parquet"
@@ -105,9 +109,9 @@ def predict() -> int:
     cuts, rows = {}, {}
     for i, f in enumerate(plan["folds"]):
         if i == 0:
-            d = preds["y1"]
+            d = preds[f["fold_id"]]
             src = d[pd.to_datetime(d.date, utc=True) < JUDGE_FROM]
-            how = "y1's own predictions 2022-01-01 .. 2022-01-30"
+            how = f"{f['fold_id']}'s own predictions {f['test_start']} .. {JUDGE_FROM.date()} (exclusive)"
         else:
             src = preds[plan["folds"][i - 1]["fold_id"]]
             how = f"{plan['folds'][i - 1]['fold_id']}'s whole test window"
@@ -141,7 +145,7 @@ def keys_match() -> list[str]:
 
     cfg = load_config(zo.ROOT / B150)
     bad = []
-    for f in folds(SOURCE, TRAIN, None):
+    for f in folds(SOURCE, TRAIN, None, TESTS):
         want = MK.locate_for(type(f"{SOURCE}_{f['fold_id']}", (load_strategy_class(SOURCE),),
                                   {"MODEL_TRAIN_TIMERANGE": f["train_timerange"], "MODEL_SEED": 1}), cfg).hash
         for cls, _ in RUNS.values():

@@ -14,7 +14,7 @@
  "cuts (fixed by rule before any arm runs)": "y2 = 90th percentile of y1's out-of-sample predict_gain over its whole test window, ten pairs pooled; y3 from y2; y4 from y3 (the 057e rule). y1 has no previous fold: its cut is the 90th percentile of y1's own predictions over 2022-01-01 .. 2022-01-30, and NO arm's trades opened before 2022-01-31 are judged (they are reported). Predictions come from one strict inference pass per fold (research/model_check nnpredict adapter); written to cuts_y2022.json before any arm is backtested.",
  "arms (config_wf_b150w.json, y1-y4)": {
   "ctl22": "the current entry (model rolling-z AND gbb), strategy exits",
-  "q90c22": "confirmed q90 entry (Q90_CONFIRM 2), strategy exits — JUDGED",
+  "q90c22": "confirmed q90 entry (Q90_CONFIRM 2), strategy exits \u2014 JUDGED",
   "pcc01_22 .. pcc10_22": "gbb on the bar and the bar before AND seeded hash < 0.2134, seeds 861..870, strategy exits",
   "q9022": "plain (first-bar) q90 entry, reported"
  },
@@ -26,5 +26,14 @@
   "one_shot": "run once; nothing changes after any 2022 result is read",
   "meaning": "PASS = the confirmed entry's gain holds in a distant, hostile era it was not designed on; adoption is a separate decision; nothing adopted"
  },
- "nothing_adopted": true
+ "nothing_adopted": true,
+ "amendments": [
+  {
+   "n": 1,
+   "date": "2026-11-17",
+   "what_was_seen": "the training run's log: y1 failed (no model artefact); y2 / y3 / y4 trained and their stake-900 control backtests printed trade counts only (695 / 412 / 233). No P&L, prediction, cut or arm result for 2022 read.",
+   "cause": "LINK (data from 2022-01-14) and NEAR (2022-01-20) have no bars in y1's 2021 training window; the trainer aggregates the whole whitelist before training, so y1 never trains (a 9-pair whitelist would change the model key the stake-150 arms share)",
+   "change": "the read starts at y2 (test 2022-04-01 .. 2022-06-30); y2 takes y1's role: its cut is the 90th percentile of its own predictions 2022-04-01 .. 2022-04-30 and no arm's trades opened before 2022-05-01 are judged; y3 from y2, y4 from y3 as registered; the judged window becomes 2022-05-01 .. 2022-12-27 (it still holds the May-June and November 2022 crashes). Arms, placebos, audit and rule otherwise unchanged."
+  }
+ ]
 }
