@@ -1,0 +1,24 @@
+{
+ "feature": "057e-q90-entry-and-hold16-exit",
+ "status": "REGISTERED 2026-11-17 on commit, BEFORE any arm below is run. User decision 2026-11-17: 'do 1 and 3, then phase 7' (1 = previous-fold cut entry; 3 = also a hold-16-bars exit arm).",
+ "question": "A: on the stake-150 tgt_raw16 book, does replacing the model's rolling-z buy flag with 'gbb AND predict_gain >= the previous fold's out-of-sample 90th percentile' beat the current entry and ten random gbb subsets of the same share, in BOTH eras? B: on top of A, does exiting at exactly 16 bars (the model's own horizon; no stop, ROI or exit signal) beat A's exits and ten random gbb subsets with the same exit, in BOTH eras?",
+ "disclosure": "Seen before this file (all in-sample): the 057 tgt_raw16 card (rank IC .059 / .071, top decile +10.8 / +16.9 bp net of 10 bp per bar); research/model_check/diag_entries.json (within top-decile & gbb bars the rolling-z rule's picks earn -30 / -31 bp less than the rest; executed trades realise ~18 bp/trade less than their 16-bar hold); research/model_check/screen_topdecile.json: this exact cut rule vs current candidates on 16-bar forward returns +10.9 [2.6, 19.0] early, +25.4 [16.8, 34.9] late; f15 not covered by the screen. The rule and the 16-bar exit were chosen after seeing these; the placebos test whether the gain beats random gbb subsets, f15 is reported only, and f16 is the blind fold (056v pre-registration, unchanged).",
+ "implementation": "NNPredict/_q90_entry.py Q90EntryMixin (post-model; get_entry_conditions / custom_exit / populate_entry_trend are model-key-ignored): Q90_SOURCE 'cut' -> trig & (%predict_gain >= Q90_CUTS[MODEL_TRAIN_TIMERANGE]); 'placebo' -> trig & (placebo_u(pair, signal bar, seed) < 0.25); None -> untouched. HOLD_BARS 16 -> custom_exit at age >= 15 bars (exit at the 16th bar's close), minimal_roi {0: 100}, stoploss -0.99, use_custom_stoploss False, use_exit_signal False. Cuts: research/entry_q90/cuts.json (fold k-1's pooled q90 of its test-window predict_gain; f01's from one strict inference pass). Arm classes = Q90EntryMixin + AtrSizerMixin (ATR_WEIGHTS (1, 1), no tilt) + NNP_TGT_RAW16; weights via model_source, FT_MODEL_EVAL_STRICT=1; model keys asserted equal to NNP_TGT_RAW16 before running.",
+ "arms (config_wf_b150w.json, f02-f14)": {
+  "q90_b150": "A: cut entry, strategy exits",
+  "plq01_b150 .. plq10_b150": "A placebos: placebo entry share 0.25 (the screen's kept share of gbb bars, 0.24 early / 0.26 late), seeds 801..810, strategy exits",
+  "q90h_b150": "B: cut entry, hold-16 exit",
+  "plh01_b150 .. plh10_b150": "B placebos: placebo entry share 0.25, seeds 811..820, hold-16 exit",
+  "control": "ctl_b150 (056j run, not re-run): the current entry, strategy exits",
+  "nuq_b150 (f08 only)": "Q90_SOURCE None: must reproduce ctl_b150 f08 trades exactly",
+  "q9015 / q90h15 (f15, reported only)": "A / B with the f15 cut (from f14) on the tgt_raw16_f15 weights"
+ },
+ "instrument": "REFUSED unless: nuq_b150 f08 identical to ctl_b150 f08; >= 99% of q90 / q90h executed trades have a signal bar with gbb AND stored predict_gain >= the fold cut (057 card predictions, same weights); >= 99% of placebo executed trades have gbb AND hash < 0.25; >= 99% of hold-arm trades exit with reason hold16 at exactly 16 bars (trades still open at the window end excepted); no executed trade with weight 0",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15, trade counts and net5 per 10k stake-hours reported",
+ "rule": {
+  "PASS A": "in EACH era (early f02-f07, late f08-f14): (a) q90_b150 net5 > ctl_b150 net5; AND (b) daily net5 of q90_b150 minus the MEAN daily net5 of plq01..10, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "PASS B": "in EACH era: (a) q90h_b150 net5 > q90_b150 net5; AND (b) daily net5 of q90h_b150 minus the MEAN daily net5 of plh01..10, same bootstrap, CI lower bound > 0",
+  "meaning": "PASS = beats the current rule and random gbb subsets in-sample (rule seen beforehand); the blind read is a later f16 amendment-free pre-registration; nothing adopted"
+ },
+ "nothing_adopted": true
+}
