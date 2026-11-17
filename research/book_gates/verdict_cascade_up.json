@@ -1,0 +1,119 @@
+{
+ "audit": {
+  "null_identical_f08": true,
+  "null_n": 288,
+  "bwv_f08_n": 288,
+  "executed_with_zero_weight": 0,
+  "unlogged_cup": 0,
+  "hit_flag_agreement_vs_offline_recount": 1.0,
+  "cup_hit_share": 0.2387,
+  "x2_entries": 6401,
+  "x2_capped": 6106,
+  "x2_capped_share": 0.9539
+ },
+ "eras": {
+  "early": {
+   "n": {
+    "bwv_b150": 1345,
+    "cup_b150": 1345
+   },
+   "net5": {
+    "bwv_b150": 520.23,
+    "cup_b150": 1013.45
+   },
+   "net15": {
+    "bwv_b150": 128.23,
+    "cup_b150": 547.12
+   },
+   "net5_per_10k_stake_hours": {
+    "bwv_b150": 6.2695,
+    "cup_b150": 10.6479,
+    "placebo_mean": 6.7106
+   },
+   "placebo_net5": [
+    634.3,
+    640.14,
+    649.06,
+    584.25,
+    664.87,
+    721.51,
+    730.8,
+    585.24,
+    617.59,
+    686.52
+   ],
+   "placebo_net5_mean": 651.43,
+   "rank_among_placebos": 1,
+   "cup_minus_placebo_mean": 362.02,
+   "cup_minus_placebo_mean_ci": [
+    160.66345,
+    605.98281
+   ],
+   "cup_minus_bwv": 493.22,
+   "cup_minus_bwv_ci": [
+    284.83936,
+    743.06059
+   ]
+  },
+  "late": {
+   "n": {
+    "bwv_b150": 1162,
+    "cup_b150": 1160
+   },
+   "net5": {
+    "bwv_b150": 225.66,
+    "cup_b150": 282.44
+   },
+   "net15": {
+    "bwv_b150": -111.1,
+    "cup_b150": -104.31
+   },
+   "net5_per_10k_stake_hours": {
+    "bwv_b150": 2.9825,
+    "cup_b150": 3.374,
+    "placebo_mean": 2.8661
+   },
+   "placebo_net5": [
+    265.44,
+    192.42,
+    254.18,
+    274.91,
+    190.36,
+    239.79,
+    247.29,
+    336.08,
+    230.5,
+    270.07
+   ],
+   "placebo_net5_mean": 250.1,
+   "rank_among_placebos": 2,
+   "cup_minus_placebo_mean": 32.34,
+   "cup_minus_placebo_mean_ci": [
+    -218.8099,
+    225.97381
+   ],
+   "cup_minus_bwv": 56.78,
+   "cup_minus_bwv_ci": [
+    -201.46867,
+    249.17483
+   ]
+  }
+ },
+ "f15_reported": {
+  "bwv15": {
+   "n": 152,
+   "net5": 20.14
+  },
+  "cup15": {
+   "n": 152,
+   "net5": 54.32
+  }
+ },
+ "verdict": "REFUSED_AUDIT",
+ "conditions": {
+  "early_a": true,
+  "early_b": true,
+  "late_a": true,
+  "late_b": false
+ }
+}
