@@ -1,0 +1,21 @@
+{
+ "feature": "056u-post-cascade-upsize-x1.5",
+ "status": "REGISTERED 2026-11-17 on commit, BEFORE any arm below is run. User decision 2026-11-17: 'do 2 then 3' = re-run 056t at x1.5, then pre-register f16.",
+ "question": "On the stake-150 bb_width + volreg (C1) book, does staking x1.5 on entries opened after >= 3 distinct pairs closed at a loss earlier the same UTC day beat the book without it and ten books up-sizing a random same-share set of entries by x1.5, in BOTH eras?",
+ "disclosure": "Everything 056t disclosed applies (rule seen in-sample in the 056s screen; K3 chosen from two seen cuts). 056t x2 results were SEEN (REFUSED_AUDIT, descriptive): early +1013 vs bwv +520, CI vs placebo [+161,+606]; late +282 vs +226, CI [-219,+226]; f15 +54 vs +20. Before writing this file the 056t trade logs were read for stake sizes only: x2 entries below 0.99 x 1.5 x the median normal stake = 30.3% cup / 28-30% placebos; normal stakes below 0.99 x median = 16%. So the per-pair liquidity cap binds at x1.5 too; this test cannot be cap-free, and the audit therefore requires cap PARITY between the arm and its placebos instead of an absent cap. The 056t 299.99 check is not reused (fees put an uncapped x2 at ~299.8).",
+ "implementation": "unchanged NNPredict/_atr_sizer.py (last change 1ea85650, the commit 056t ran on): CASCADE_SOURCE 'count' / 'placebo' with CASCADE_W 1.5. tgt_raw16 weights via model_source, FT_MODEL_EVAL_STRICT=1.",
+ "arms (config_wf_b150w.json, f02-f14)": {
+  "cu15_b150": "bbw_volreg C1 + count, K 3, W 1.5",
+  "pld01_b150 .. pld10_b150": "bbw_volreg C1 + placebo, share 0.23, W 1.5, seeds 611..620 (fresh draws, not 056t's)",
+  "control": "bwv_b150 (056q run, not re-run)",
+  "null": "nuc_b150 (056t, f08, W 1.0, same code commit) reused: it reproduced bwv_b150 f08 exactly (288/288)",
+  "cu1515 (f15, reported only)": "cu15 rule with the f15 bw cut on the tgt_raw16_f15 weights; vs bwv15 and cup15"
+ },
+ "instrument": "REFUSED unless: no executed trade with logged weight 0; logged hit flag (k >= 3) agrees with an offline recount from cu15_b150's own closed trades within each fold on >= 99% of executed trades; cap parity: capped share of x1.5 entries (stake < 0.99 x 1.5 x that run's median non-up-sized stake) for cu15_b150 within 0.05 of the placebo mean",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15 and net5 per 10k stake-hours reported",
+ "rule": {
+  "PASS": "in EACH era (early f02-f07, late f08-f14): (a) cu15_b150 net5 > bwv_b150 net5; AND (b) daily net5 of cu15_b150 minus the MEAN daily net5 of the ten placebos, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "meaning": "PASS = the post-cascade x1.5 up-size beats random up-sizing in-sample (direction seen beforehand); the blind read is f16 (preregistration_f16.json); nothing adopted"
+ },
+ "nothing_adopted": true
+}
