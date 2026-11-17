@@ -1,0 +1,1258 @@
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+== nuq_b150
+[10:09:02] f08: generating NNP_TGT_RAW16_NUQ_B150_f08
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:09:05] f08: model already present — skipping training
+[10:09:05] f08: model OK; evaluating 20241221-20250321
+[10:09:22] f08: evaluated  n_trades=663
+[10:09:22] DONE 1/1 folds in 0.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_nuq_b150_seed1.json
+== q90_b150
+[10:09:22] f02: generating NNP_TGT_RAW16_Q90_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:09:26] f02: model already present — skipping training
+[10:09:26] f02: model OK; evaluating 20230630-20230928
+[10:09:40] f02: evaluated  n_trades=140
+[10:09:40] f03: generating NNP_TGT_RAW16_Q90_B150_f03
+[10:09:40] f03: model already present — skipping training
+[10:09:40] f03: model OK; evaluating 20230928-20231227
+[10:09:53] f03: evaluated  n_trades=186
+[10:09:53] f04: generating NNP_TGT_RAW16_Q90_B150_f04
+[10:09:53] f04: model already present — skipping training
+[10:09:53] f04: model OK; evaluating 20231227-20240326
+[10:10:10] f04: evaluated  n_trades=645
+[10:10:10] f05: generating NNP_TGT_RAW16_Q90_B150_f05
+[10:10:10] f05: model already present — skipping training
+[10:10:10] f05: model OK; evaluating 20240326-20240624
+[10:10:27] f05: evaluated  n_trades=483
+[10:10:27] f06: generating NNP_TGT_RAW16_Q90_B150_f06
+[10:10:27] f06: model already present — skipping training
+[10:10:27] f06: model OK; evaluating 20240624-20240922
+[10:10:42] f06: evaluated  n_trades=371
+[10:10:42] f07: generating NNP_TGT_RAW16_Q90_B150_f07
+[10:10:42] f07: model already present — skipping training
+[10:10:42] f07: model OK; evaluating 20240922-20241221
+[10:10:59] f07: evaluated  n_trades=544
+[10:10:59] f08: generating NNP_TGT_RAW16_Q90_B150_f08
+[10:10:59] f08: model already present — skipping training
+[10:10:59] f08: model OK; evaluating 20241221-20250321
+[10:11:16] f08: evaluated  n_trades=513
+[10:11:16] f09: generating NNP_TGT_RAW16_Q90_B150_f09
+[10:11:16] f09: model already present — skipping training
+[10:11:16] f09: model OK; evaluating 20250321-20250619
+[10:11:31] f09: evaluated  n_trades=241
+[10:11:31] f10: generating NNP_TGT_RAW16_Q90_B150_f10
+[10:11:31] f10: model already present — skipping training
+[10:11:31] f10: model OK; evaluating 20250619-20250917
+[10:11:45] f10: evaluated  n_trades=207
+[10:11:45] f11: generating NNP_TGT_RAW16_Q90_B150_f11
+[10:11:45] f11: model already present — skipping training
+[10:11:45] f11: model OK; evaluating 20250917-20251216
+[10:11:59] f11: evaluated  n_trades=332
+[10:11:59] f12: generating NNP_TGT_RAW16_Q90_B150_f12
+[10:11:59] f12: model already present — skipping training
+[10:11:59] f12: model OK; evaluating 20251216-20260316
+[10:12:14] f12: evaluated  n_trades=191
+[10:12:14] f13: generating NNP_TGT_RAW16_Q90_B150_f13
+[10:12:14] f13: model already present — skipping training
+[10:12:14] f13: model OK; evaluating 20260316-20260614
+[10:12:30] f13: evaluated  n_trades=170
+[10:12:30] f14: generating NNP_TGT_RAW16_Q90_B150_f14
+[10:12:30] f14: model already present — skipping training
+[10:12:30] f14: model OK; evaluating 20260614-20260907
+[10:12:45] f14: evaluated  n_trades=87
+[10:12:45] DONE 13/13 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_q90_b150_seed1.json
+== plq01_b150
+[10:12:46] f02: generating NNP_TGT_RAW16_PLQ01_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:12:49] f02: model already present — skipping training
+[10:12:49] f02: model OK; evaluating 20230630-20230928
+[10:13:05] f02: evaluated  n_trades=189
+[10:13:05] f03: generating NNP_TGT_RAW16_PLQ01_B150_f03
+[10:13:05] f03: model already present — skipping training
+[10:13:05] f03: model OK; evaluating 20230928-20231227
+[10:13:22] f03: evaluated  n_trades=503
+[10:13:22] f04: generating NNP_TGT_RAW16_PLQ01_B150_f04
+[10:13:22] f04: model already present — skipping training
+[10:13:22] f04: model OK; evaluating 20231227-20240326
+[10:13:40] f04: evaluated  n_trades=737
+[10:13:40] f05: generating NNP_TGT_RAW16_PLQ01_B150_f05
+[10:13:40] f05: model already present — skipping training
+[10:13:40] f05: model OK; evaluating 20240326-20240624
+[10:13:58] f05: evaluated  n_trades=447
+[10:13:58] f06: generating NNP_TGT_RAW16_PLQ01_B150_f06
+[10:13:58] f06: model already present — skipping training
+[10:13:58] f06: model OK; evaluating 20240624-20240922
+[10:14:14] f06: evaluated  n_trades=331
+[10:14:14] f07: generating NNP_TGT_RAW16_PLQ01_B150_f07
+[10:14:14] f07: model already present — skipping training
+[10:14:14] f07: model OK; evaluating 20240922-20241221
+[10:14:33] f07: evaluated  n_trades=783
+[10:14:33] f08: generating NNP_TGT_RAW16_PLQ01_B150_f08
+[10:14:33] f08: model already present — skipping training
+[10:14:33] f08: model OK; evaluating 20241221-20250321
+[10:14:51] f08: evaluated  n_trades=750
+[10:14:51] f09: generating NNP_TGT_RAW16_PLQ01_B150_f09
+[10:14:51] f09: model already present — skipping training
+[10:14:51] f09: model OK; evaluating 20250321-20250619
+[10:15:07] f09: evaluated  n_trades=266
+[10:15:07] f10: generating NNP_TGT_RAW16_PLQ01_B150_f10
+[10:15:07] f10: model already present — skipping training
+[10:15:07] f10: model OK; evaluating 20250619-20250917
+[10:15:22] f10: evaluated  n_trades=296
+[10:15:22] f11: generating NNP_TGT_RAW16_PLQ01_B150_f11
+[10:15:22] f11: model already present — skipping training
+[10:15:22] f11: model OK; evaluating 20250917-20251216
+[10:15:39] f11: evaluated  n_trades=617
+[10:15:39] f12: generating NNP_TGT_RAW16_PLQ01_B150_f12
+[10:15:39] f12: model already present — skipping training
+[10:15:39] f12: model OK; evaluating 20251216-20260316
+[10:15:54] f12: evaluated  n_trades=312
+[10:15:54] f13: generating NNP_TGT_RAW16_PLQ01_B150_f13
+[10:15:54] f13: model already present — skipping training
+[10:15:54] f13: model OK; evaluating 20260316-20260614
+[10:16:09] f13: evaluated  n_trades=272
+[10:16:09] f14: generating NNP_TGT_RAW16_PLQ01_B150_f14
+[10:16:09] f14: model already present — skipping training
+[10:16:09] f14: model OK; evaluating 20260614-20260907
+[10:16:23] f14: evaluated  n_trades=211
+[10:16:23] DONE 13/13 folds in 3.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plq01_b150_seed1.json
+== plq02_b150
+[10:16:24] f02: generating NNP_TGT_RAW16_PLQ02_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:16:27] f02: model already present — skipping training
+[10:16:27] f02: model OK; evaluating 20230630-20230928
+[10:16:42] f02: evaluated  n_trades=180
+[10:16:42] f03: generating NNP_TGT_RAW16_PLQ02_B150_f03
+[10:16:42] f03: model already present — skipping training
+[10:16:42] f03: model OK; evaluating 20230928-20231227
+[10:16:58] f03: evaluated  n_trades=491
+[10:16:58] f04: generating NNP_TGT_RAW16_PLQ02_B150_f04
+[10:16:58] f04: model already present — skipping training
+[10:16:58] f04: model OK; evaluating 20231227-20240326
+[10:17:16] f04: evaluated  n_trades=707
+[10:17:16] f05: generating NNP_TGT_RAW16_PLQ02_B150_f05
+[10:17:16] f05: model already present — skipping training
+[10:17:16] f05: model OK; evaluating 20240326-20240624
+[10:17:32] f05: evaluated  n_trades=463
+[10:17:32] f06: generating NNP_TGT_RAW16_PLQ02_B150_f06
+[10:17:32] f06: model already present — skipping training
+[10:17:32] f06: model OK; evaluating 20240624-20240922
+[10:17:48] f06: evaluated  n_trades=324
+[10:17:48] f07: generating NNP_TGT_RAW16_PLQ02_B150_f07
+[10:17:48] f07: model already present — skipping training
+[10:17:48] f07: model OK; evaluating 20240922-20241221
+[10:18:06] f07: evaluated  n_trades=812
+[10:18:06] f08: generating NNP_TGT_RAW16_PLQ02_B150_f08
+[10:18:06] f08: model already present — skipping training
+[10:18:06] f08: model OK; evaluating 20241221-20250321
+[10:18:23] f08: evaluated  n_trades=749
+[10:18:23] f09: generating NNP_TGT_RAW16_PLQ02_B150_f09
+[10:18:23] f09: model already present — skipping training
+[10:18:23] f09: model OK; evaluating 20250321-20250619
+[10:18:38] f09: evaluated  n_trades=280
+[10:18:38] f10: generating NNP_TGT_RAW16_PLQ02_B150_f10
+[10:18:38] f10: model already present — skipping training
+[10:18:38] f10: model OK; evaluating 20250619-20250917
+[10:18:53] f10: evaluated  n_trades=291
+[10:18:53] f11: generating NNP_TGT_RAW16_PLQ02_B150_f11
+[10:18:53] f11: model already present — skipping training
+[10:18:53] f11: model OK; evaluating 20250917-20251216
+[10:19:10] f11: evaluated  n_trades=623
+[10:19:10] f12: generating NNP_TGT_RAW16_PLQ02_B150_f12
+[10:19:10] f12: model already present — skipping training
+[10:19:10] f12: model OK; evaluating 20251216-20260316
+[10:19:25] f12: evaluated  n_trades=315
+[10:19:25] f13: generating NNP_TGT_RAW16_PLQ02_B150_f13
+[10:19:25] f13: model already present — skipping training
+[10:19:25] f13: model OK; evaluating 20260316-20260614
+[10:19:40] f13: evaluated  n_trades=293
+[10:19:40] f14: generating NNP_TGT_RAW16_PLQ02_B150_f14
+[10:19:40] f14: model already present — skipping training
+[10:19:40] f14: model OK; evaluating 20260614-20260907
+[10:19:54] f14: evaluated  n_trades=226
+[10:19:54] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plq02_b150_seed1.json
+== plq03_b150
+[10:19:55] f02: generating NNP_TGT_RAW16_PLQ03_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:19:58] f02: model already present — skipping training
+[10:19:58] f02: model OK; evaluating 20230630-20230928
+[10:20:13] f02: evaluated  n_trades=183
+[10:20:13] f03: generating NNP_TGT_RAW16_PLQ03_B150_f03
+[10:20:13] f03: model already present — skipping training
+[10:20:13] f03: model OK; evaluating 20230928-20231227
+[10:20:29] f03: evaluated  n_trades=510
+[10:20:29] f04: generating NNP_TGT_RAW16_PLQ03_B150_f04
+[10:20:29] f04: model already present — skipping training
+[10:20:29] f04: model OK; evaluating 20231227-20240326
+[10:20:47] f04: evaluated  n_trades=734
+[10:20:47] f05: generating NNP_TGT_RAW16_PLQ03_B150_f05
+[10:20:47] f05: model already present — skipping training
+[10:20:47] f05: model OK; evaluating 20240326-20240624
+[10:21:03] f05: evaluated  n_trades=456
+[10:21:03] f06: generating NNP_TGT_RAW16_PLQ03_B150_f06
+[10:21:03] f06: model already present — skipping training
+[10:21:03] f06: model OK; evaluating 20240624-20240922
+[10:21:18] f06: evaluated  n_trades=333
+[10:21:18] f07: generating NNP_TGT_RAW16_PLQ03_B150_f07
+[10:21:18] f07: model already present — skipping training
+[10:21:18] f07: model OK; evaluating 20240922-20241221
+[10:21:36] f07: evaluated  n_trades=816
+[10:21:36] f08: generating NNP_TGT_RAW16_PLQ03_B150_f08
+[10:21:36] f08: model already present — skipping training
+[10:21:36] f08: model OK; evaluating 20241221-20250321
+[10:21:54] f08: evaluated  n_trades=742
+[10:21:54] f09: generating NNP_TGT_RAW16_PLQ03_B150_f09
+[10:21:54] f09: model already present — skipping training
+[10:21:54] f09: model OK; evaluating 20250321-20250619
+[10:22:09] f09: evaluated  n_trades=274
+[10:22:09] f10: generating NNP_TGT_RAW16_PLQ03_B150_f10
+[10:22:09] f10: model already present — skipping training
+[10:22:09] f10: model OK; evaluating 20250619-20250917
+[10:22:24] f10: evaluated  n_trades=299
+[10:22:24] f11: generating NNP_TGT_RAW16_PLQ03_B150_f11
+[10:22:24] f11: model already present — skipping training
+[10:22:24] f11: model OK; evaluating 20250917-20251216
+[10:22:41] f11: evaluated  n_trades=623
+[10:22:41] f12: generating NNP_TGT_RAW16_PLQ03_B150_f12
+[10:22:41] f12: model already present — skipping training
+[10:22:41] f12: model OK; evaluating 20251216-20260316
+[10:22:56] f12: evaluated  n_trades=307
+[10:22:56] f13: generating NNP_TGT_RAW16_PLQ03_B150_f13
+[10:22:56] f13: model already present — skipping training
+[10:22:56] f13: model OK; evaluating 20260316-20260614
+[10:23:11] f13: evaluated  n_trades=274
+[10:23:11] f14: generating NNP_TGT_RAW16_PLQ03_B150_f14
+[10:23:11] f14: model already present — skipping training
+[10:23:11] f14: model OK; evaluating 20260614-20260907
+[10:23:25] f14: evaluated  n_trades=209
+[10:23:25] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plq03_b150_seed1.json
+== plq04_b150
+[10:23:25] f02: generating NNP_TGT_RAW16_PLQ04_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:23:29] f02: model already present — skipping training
+[10:23:29] f02: model OK; evaluating 20230630-20230928
+[10:23:43] f02: evaluated  n_trades=179
+[10:23:43] f03: generating NNP_TGT_RAW16_PLQ04_B150_f03
+[10:23:43] f03: model already present — skipping training
+[10:23:43] f03: model OK; evaluating 20230928-20231227
+[10:23:59] f03: evaluated  n_trades=497
+[10:23:59] f04: generating NNP_TGT_RAW16_PLQ04_B150_f04
+[10:23:59] f04: model already present — skipping training
+[10:23:59] f04: model OK; evaluating 20231227-20240326
+[10:24:17] f04: evaluated  n_trades=749
+[10:24:17] f05: generating NNP_TGT_RAW16_PLQ04_B150_f05
+[10:24:17] f05: model already present — skipping training
+[10:24:17] f05: model OK; evaluating 20240326-20240624
+[10:24:33] f05: evaluated  n_trades=476
+[10:24:33] f06: generating NNP_TGT_RAW16_PLQ04_B150_f06
+[10:24:33] f06: model already present — skipping training
+[10:24:33] f06: model OK; evaluating 20240624-20240922
+[10:24:48] f06: evaluated  n_trades=342
+[10:24:48] f07: generating NNP_TGT_RAW16_PLQ04_B150_f07
+[10:24:48] f07: model already present — skipping training
+[10:24:48] f07: model OK; evaluating 20240922-20241221
+[10:25:06] f07: evaluated  n_trades=773
+[10:25:06] f08: generating NNP_TGT_RAW16_PLQ04_B150_f08
+[10:25:06] f08: model already present — skipping training
+[10:25:06] f08: model OK; evaluating 20241221-20250321
+[10:25:23] f08: evaluated  n_trades=702
+[10:25:23] f09: generating NNP_TGT_RAW16_PLQ04_B150_f09
+[10:25:23] f09: model already present — skipping training
+[10:25:23] f09: model OK; evaluating 20250321-20250619
+[10:25:38] f09: evaluated  n_trades=284
+[10:25:38] f10: generating NNP_TGT_RAW16_PLQ04_B150_f10
+[10:25:38] f10: model already present — skipping training
+[10:25:38] f10: model OK; evaluating 20250619-20250917
+[10:25:53] f10: evaluated  n_trades=315
+[10:25:53] f11: generating NNP_TGT_RAW16_PLQ04_B150_f11
+[10:25:53] f11: model already present — skipping training
+[10:25:53] f11: model OK; evaluating 20250917-20251216
+[10:26:10] f11: evaluated  n_trades=634
+[10:26:10] f12: generating NNP_TGT_RAW16_PLQ04_B150_f12
+[10:26:10] f12: model already present — skipping training
+[10:26:10] f12: model OK; evaluating 20251216-20260316
+[10:26:25] f12: evaluated  n_trades=313
+[10:26:25] f13: generating NNP_TGT_RAW16_PLQ04_B150_f13
+[10:26:25] f13: model already present — skipping training
+[10:26:25] f13: model OK; evaluating 20260316-20260614
+[10:26:40] f13: evaluated  n_trades=289
+[10:26:40] f14: generating NNP_TGT_RAW16_PLQ04_B150_f14
+[10:26:40] f14: model already present — skipping training
+[10:26:40] f14: model OK; evaluating 20260614-20260907
+[10:26:54] f14: evaluated  n_trades=220
+[10:26:54] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plq04_b150_seed1.json
+== plq05_b150
+[10:26:54] f02: generating NNP_TGT_RAW16_PLQ05_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:26:58] f02: model already present — skipping training
+[10:26:58] f02: model OK; evaluating 20230630-20230928
+[10:27:12] f02: evaluated  n_trades=170
+[10:27:12] f03: generating NNP_TGT_RAW16_PLQ05_B150_f03
+[10:27:12] f03: model already present — skipping training
+[10:27:12] f03: model OK; evaluating 20230928-20231227
+[10:27:28] f03: evaluated  n_trades=499
+[10:27:28] f04: generating NNP_TGT_RAW16_PLQ05_B150_f04
+[10:27:28] f04: model already present — skipping training
+[10:27:28] f04: model OK; evaluating 20231227-20240326
+[10:27:46] f04: evaluated  n_trades=757
+[10:27:46] f05: generating NNP_TGT_RAW16_PLQ05_B150_f05
+[10:27:46] f05: model already present — skipping training
+[10:27:46] f05: model OK; evaluating 20240326-20240624
+[10:28:02] f05: evaluated  n_trades=467
+[10:28:02] f06: generating NNP_TGT_RAW16_PLQ05_B150_f06
+[10:28:02] f06: model already present — skipping training
+[10:28:02] f06: model OK; evaluating 20240624-20240922
+[10:28:17] f06: evaluated  n_trades=353
+[10:28:17] f07: generating NNP_TGT_RAW16_PLQ05_B150_f07
+[10:28:17] f07: model already present — skipping training
+[10:28:17] f07: model OK; evaluating 20240922-20241221
+[10:28:34] f07: evaluated  n_trades=768
+[10:28:34] f08: generating NNP_TGT_RAW16_PLQ05_B150_f08
+[10:28:34] f08: model already present — skipping training
+[10:28:34] f08: model OK; evaluating 20241221-20250321
+[10:28:50] f08: evaluated  n_trades=696
+[10:28:50] f09: generating NNP_TGT_RAW16_PLQ05_B150_f09
+[10:28:50] f09: model already present — skipping training
+[10:28:50] f09: model OK; evaluating 20250321-20250619
+[10:29:05] f09: evaluated  n_trades=294
+[10:29:05] f10: generating NNP_TGT_RAW16_PLQ05_B150_f10
+[10:29:05] f10: model already present — skipping training
+[10:29:05] f10: model OK; evaluating 20250619-20250917
+[10:29:20] f10: evaluated  n_trades=269
+[10:29:20] f11: generating NNP_TGT_RAW16_PLQ05_B150_f11
+[10:29:20] f11: model already present — skipping training
+[10:29:20] f11: model OK; evaluating 20250917-20251216
+[10:29:36] f11: evaluated  n_trades=600
+[10:29:36] f12: generating NNP_TGT_RAW16_PLQ05_B150_f12
+[10:29:36] f12: model already present — skipping training
+[10:29:36] f12: model OK; evaluating 20251216-20260316
+[10:29:51] f12: evaluated  n_trades=303
+[10:29:51] f13: generating NNP_TGT_RAW16_PLQ05_B150_f13
+[10:29:51] f13: model already present — skipping training
+[10:29:51] f13: model OK; evaluating 20260316-20260614
+[10:30:06] f13: evaluated  n_trades=292
+[10:30:06] f14: generating NNP_TGT_RAW16_PLQ05_B150_f14
+[10:30:06] f14: model already present — skipping training
+[10:30:06] f14: model OK; evaluating 20260614-20260907
+[10:30:20] f14: evaluated  n_trades=211
+[10:30:20] DONE 13/13 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plq05_b150_seed1.json
+== plq06_b150
+[10:30:20] f02: generating NNP_TGT_RAW16_PLQ06_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:30:24] f02: model already present — skipping training
+[10:30:24] f02: model OK; evaluating 20230630-20230928
+[10:30:38] f02: evaluated  n_trades=182
+[10:30:38] f03: generating NNP_TGT_RAW16_PLQ06_B150_f03
+[10:30:38] f03: model already present — skipping training
+[10:30:38] f03: model OK; evaluating 20230928-20231227
+[10:30:54] f03: evaluated  n_trades=497
+[10:30:54] f04: generating NNP_TGT_RAW16_PLQ06_B150_f04
+[10:30:54] f04: model already present — skipping training
+[10:30:54] f04: model OK; evaluating 20231227-20240326
+[10:31:11] f04: evaluated  n_trades=731
+[10:31:11] f05: generating NNP_TGT_RAW16_PLQ06_B150_f05
+[10:31:11] f05: model already present — skipping training
+[10:31:11] f05: model OK; evaluating 20240326-20240624
+[10:31:27] f05: evaluated  n_trades=457
+[10:31:27] f06: generating NNP_TGT_RAW16_PLQ06_B150_f06
+[10:31:27] f06: model already present — skipping training
+[10:31:27] f06: model OK; evaluating 20240624-20240922
+[10:31:42] f06: evaluated  n_trades=340
+[10:31:42] f07: generating NNP_TGT_RAW16_PLQ06_B150_f07
+[10:31:42] f07: model already present — skipping training
+[10:31:42] f07: model OK; evaluating 20240922-20241221
+[10:31:59] f07: evaluated  n_trades=768
+[10:31:59] f08: generating NNP_TGT_RAW16_PLQ06_B150_f08
+[10:31:59] f08: model already present — skipping training
+[10:31:59] f08: model OK; evaluating 20241221-20250321
+[10:32:16] f08: evaluated  n_trades=723
+[10:32:16] f09: generating NNP_TGT_RAW16_PLQ06_B150_f09
+[10:32:16] f09: model already present — skipping training
+[10:32:16] f09: model OK; evaluating 20250321-20250619
+[10:32:31] f09: evaluated  n_trades=277
+[10:32:31] f10: generating NNP_TGT_RAW16_PLQ06_B150_f10
+[10:32:31] f10: model already present — skipping training
+[10:32:31] f10: model OK; evaluating 20250619-20250917
+[10:32:46] f10: evaluated  n_trades=305
+[10:32:46] f11: generating NNP_TGT_RAW16_PLQ06_B150_f11
+[10:32:46] f11: model already present — skipping training
+[10:32:46] f11: model OK; evaluating 20250917-20251216
+[10:33:02] f11: evaluated  n_trades=624
+[10:33:02] f12: generating NNP_TGT_RAW16_PLQ06_B150_f12
+[10:33:02] f12: model already present — skipping training
+[10:33:02] f12: model OK; evaluating 20251216-20260316
+[10:33:17] f12: evaluated  n_trades=310
+[10:33:17] f13: generating NNP_TGT_RAW16_PLQ06_B150_f13
+[10:33:17] f13: model already present — skipping training
+[10:33:17] f13: model OK; evaluating 20260316-20260614
+[10:33:31] f13: evaluated  n_trades=277
+[10:33:31] f14: generating NNP_TGT_RAW16_PLQ06_B150_f14
+[10:33:31] f14: model already present — skipping training
+[10:33:31] f14: model OK; evaluating 20260614-20260907
+[10:33:46] f14: evaluated  n_trades=222
+[10:33:46] DONE 13/13 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plq06_b150_seed1.json
+== plq07_b150
+[10:33:46] f02: generating NNP_TGT_RAW16_PLQ07_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:33:49] f02: model already present — skipping training
+[10:33:49] f02: model OK; evaluating 20230630-20230928
+[10:34:03] f02: evaluated  n_trades=183
+[10:34:03] f03: generating NNP_TGT_RAW16_PLQ07_B150_f03
+[10:34:03] f03: model already present — skipping training
+[10:34:03] f03: model OK; evaluating 20230928-20231227
+[10:34:19] f03: evaluated  n_trades=494
+[10:34:19] f04: generating NNP_TGT_RAW16_PLQ07_B150_f04
+[10:34:19] f04: model already present — skipping training
+[10:34:19] f04: model OK; evaluating 20231227-20240326
+[10:34:37] f04: evaluated  n_trades=751
+[10:34:37] f05: generating NNP_TGT_RAW16_PLQ07_B150_f05
+[10:34:37] f05: model already present — skipping training
+[10:34:37] f05: model OK; evaluating 20240326-20240624
+[10:34:53] f05: evaluated  n_trades=485
+[10:34:53] f06: generating NNP_TGT_RAW16_PLQ07_B150_f06
+[10:34:53] f06: model already present — skipping training
+[10:34:53] f06: model OK; evaluating 20240624-20240922
+[10:35:08] f06: evaluated  n_trades=341
+[10:35:08] f07: generating NNP_TGT_RAW16_PLQ07_B150_f07
+[10:35:08] f07: model already present — skipping training
+[10:35:08] f07: model OK; evaluating 20240922-20241221
+[10:35:25] f07: evaluated  n_trades=780
+[10:35:25] f08: generating NNP_TGT_RAW16_PLQ07_B150_f08
+[10:35:25] f08: model already present — skipping training
+[10:35:25] f08: model OK; evaluating 20241221-20250321
+[10:35:43] f08: evaluated  n_trades=711
+[10:35:43] f09: generating NNP_TGT_RAW16_PLQ07_B150_f09
+[10:35:43] f09: model already present — skipping training
+[10:35:43] f09: model OK; evaluating 20250321-20250619
+[10:35:57] f09: evaluated  n_trades=276
+[10:35:57] f10: generating NNP_TGT_RAW16_PLQ07_B150_f10
+[10:35:57] f10: model already present — skipping training
+[10:35:57] f10: model OK; evaluating 20250619-20250917
+[10:36:12] f10: evaluated  n_trades=299
+[10:36:12] f11: generating NNP_TGT_RAW16_PLQ07_B150_f11
+[10:36:12] f11: model already present — skipping training
+[10:36:12] f11: model OK; evaluating 20250917-20251216
+[10:36:28] f11: evaluated  n_trades=644
+[10:36:28] f12: generating NNP_TGT_RAW16_PLQ07_B150_f12
+[10:36:28] f12: model already present — skipping training
+[10:36:28] f12: model OK; evaluating 20251216-20260316
+[10:36:43] f12: evaluated  n_trades=315
+[10:36:43] f13: generating NNP_TGT_RAW16_PLQ07_B150_f13
+[10:36:43] f13: model already present — skipping training
+[10:36:43] f13: model OK; evaluating 20260316-20260614
+[10:36:58] f13: evaluated  n_trades=272
+[10:36:58] f14: generating NNP_TGT_RAW16_PLQ07_B150_f14
+[10:36:58] f14: model already present — skipping training
+[10:36:58] f14: model OK; evaluating 20260614-20260907
+[10:37:12] f14: evaluated  n_trades=218
+[10:37:12] DONE 13/13 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plq07_b150_seed1.json
+== plq08_b150
+[10:37:12] f02: generating NNP_TGT_RAW16_PLQ08_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:37:16] f02: model already present — skipping training
+[10:37:16] f02: model OK; evaluating 20230630-20230928
+[10:37:30] f02: evaluated  n_trades=194
+[10:37:30] f03: generating NNP_TGT_RAW16_PLQ08_B150_f03
+[10:37:30] f03: model already present — skipping training
+[10:37:30] f03: model OK; evaluating 20230928-20231227
+[10:37:46] f03: evaluated  n_trades=518
+[10:37:46] f04: generating NNP_TGT_RAW16_PLQ08_B150_f04
+[10:37:46] f04: model already present — skipping training
+[10:37:46] f04: model OK; evaluating 20231227-20240326
+[10:38:03] f04: evaluated  n_trades=769
+[10:38:03] f05: generating NNP_TGT_RAW16_PLQ08_B150_f05
+[10:38:03] f05: model already present — skipping training
+[10:38:03] f05: model OK; evaluating 20240326-20240624
+[10:38:19] f05: evaluated  n_trades=469
+[10:38:19] f06: generating NNP_TGT_RAW16_PLQ08_B150_f06
+[10:38:19] f06: model already present — skipping training
+[10:38:19] f06: model OK; evaluating 20240624-20240922
+[10:38:34] f06: evaluated  n_trades=325
+[10:38:34] f07: generating NNP_TGT_RAW16_PLQ08_B150_f07
+[10:38:34] f07: model already present — skipping training
+[10:38:34] f07: model OK; evaluating 20240922-20241221
+[10:38:52] f07: evaluated  n_trades=800
+[10:38:52] f08: generating NNP_TGT_RAW16_PLQ08_B150_f08
+[10:38:52] f08: model already present — skipping training
+[10:38:52] f08: model OK; evaluating 20241221-20250321
+[10:39:09] f08: evaluated  n_trades=731
+[10:39:09] f09: generating NNP_TGT_RAW16_PLQ08_B150_f09
+[10:39:09] f09: model already present — skipping training
+[10:39:09] f09: model OK; evaluating 20250321-20250619
+[10:39:23] f09: evaluated  n_trades=304
+[10:39:23] f10: generating NNP_TGT_RAW16_PLQ08_B150_f10
+[10:39:23] f10: model already present — skipping training
+[10:39:23] f10: model OK; evaluating 20250619-20250917
+[10:39:38] f10: evaluated  n_trades=297
+[10:39:38] f11: generating NNP_TGT_RAW16_PLQ08_B150_f11
+[10:39:39] f11: model already present — skipping training
+[10:39:39] f11: model OK; evaluating 20250917-20251216
+[10:39:54] f11: evaluated  n_trades=601
+[10:39:54] f12: generating NNP_TGT_RAW16_PLQ08_B150_f12
+[10:39:54] f12: model already present — skipping training
+[10:39:54] f12: model OK; evaluating 20251216-20260316
+[10:40:09] f12: evaluated  n_trades=326
+[10:40:09] f13: generating NNP_TGT_RAW16_PLQ08_B150_f13
+[10:40:09] f13: model already present — skipping training
+[10:40:09] f13: model OK; evaluating 20260316-20260614
+[10:40:24] f13: evaluated  n_trades=282
+[10:40:24] f14: generating NNP_TGT_RAW16_PLQ08_B150_f14
+[10:40:24] f14: model already present — skipping training
+[10:40:24] f14: model OK; evaluating 20260614-20260907
+[10:40:38] f14: evaluated  n_trades=222
+[10:40:38] DONE 13/13 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plq08_b150_seed1.json
+== plq09_b150
+[10:40:38] f02: generating NNP_TGT_RAW16_PLQ09_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:40:42] f02: model already present — skipping training
+[10:40:42] f02: model OK; evaluating 20230630-20230928
+[10:40:56] f02: evaluated  n_trades=193
+[10:40:56] f03: generating NNP_TGT_RAW16_PLQ09_B150_f03
+[10:40:56] f03: model already present — skipping training
+[10:40:56] f03: model OK; evaluating 20230928-20231227
+[10:41:13] f03: evaluated  n_trades=516
+[10:41:13] f04: generating NNP_TGT_RAW16_PLQ09_B150_f04
+[10:41:13] f04: model already present — skipping training
+[10:41:13] f04: model OK; evaluating 20231227-20240326
+[10:41:30] f04: evaluated  n_trades=760
+[10:41:30] f05: generating NNP_TGT_RAW16_PLQ09_B150_f05
+[10:41:30] f05: model already present — skipping training
+[10:41:30] f05: model OK; evaluating 20240326-20240624
+[10:41:47] f05: evaluated  n_trades=462
+[10:41:47] f06: generating NNP_TGT_RAW16_PLQ09_B150_f06
+[10:41:47] f06: model already present — skipping training
+[10:41:47] f06: model OK; evaluating 20240624-20240922
+[10:42:02] f06: evaluated  n_trades=321
+[10:42:02] f07: generating NNP_TGT_RAW16_PLQ09_B150_f07
+[10:42:02] f07: model already present — skipping training
+[10:42:02] f07: model OK; evaluating 20240922-20241221
+[10:42:19] f07: evaluated  n_trades=761
+[10:42:19] f08: generating NNP_TGT_RAW16_PLQ09_B150_f08
+[10:42:19] f08: model already present — skipping training
+[10:42:19] f08: model OK; evaluating 20241221-20250321
+[10:42:37] f08: evaluated  n_trades=733
+[10:42:37] f09: generating NNP_TGT_RAW16_PLQ09_B150_f09
+[10:42:37] f09: model already present — skipping training
+[10:42:37] f09: model OK; evaluating 20250321-20250619
+[10:42:51] f09: evaluated  n_trades=273
+[10:42:51] f10: generating NNP_TGT_RAW16_PLQ09_B150_f10
+[10:42:51] f10: model already present — skipping training
+[10:42:51] f10: model OK; evaluating 20250619-20250917
+[10:43:06] f10: evaluated  n_trades=266
+[10:43:06] f11: generating NNP_TGT_RAW16_PLQ09_B150_f11
+[10:43:06] f11: model already present — skipping training
+[10:43:06] f11: model OK; evaluating 20250917-20251216
+[10:43:23] f11: evaluated  n_trades=627
+[10:43:23] f12: generating NNP_TGT_RAW16_PLQ09_B150_f12
+[10:43:23] f12: model already present — skipping training
+[10:43:23] f12: model OK; evaluating 20251216-20260316
+[10:43:38] f12: evaluated  n_trades=311
+[10:43:38] f13: generating NNP_TGT_RAW16_PLQ09_B150_f13
+[10:43:38] f13: model already present — skipping training
+[10:43:38] f13: model OK; evaluating 20260316-20260614
+[10:43:53] f13: evaluated  n_trades=274
+[10:43:53] f14: generating NNP_TGT_RAW16_PLQ09_B150_f14
+[10:43:53] f14: model already present — skipping training
+[10:43:53] f14: model OK; evaluating 20260614-20260907
+[10:44:07] f14: evaluated  n_trades=221
+[10:44:07] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plq09_b150_seed1.json
+== plq10_b150
+[10:44:08] f02: generating NNP_TGT_RAW16_PLQ10_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:44:11] f02: model already present — skipping training
+[10:44:11] f02: model OK; evaluating 20230630-20230928
+[10:44:25] f02: evaluated  n_trades=177
+[10:44:25] f03: generating NNP_TGT_RAW16_PLQ10_B150_f03
+[10:44:25] f03: model already present — skipping training
+[10:44:25] f03: model OK; evaluating 20230928-20231227
+[10:44:42] f03: evaluated  n_trades=503
+[10:44:42] f04: generating NNP_TGT_RAW16_PLQ10_B150_f04
+[10:44:42] f04: model already present — skipping training
+[10:44:42] f04: model OK; evaluating 20231227-20240326
+[10:45:00] f04: evaluated  n_trades=724
+[10:45:00] f05: generating NNP_TGT_RAW16_PLQ10_B150_f05
+[10:45:00] f05: model already present — skipping training
+[10:45:00] f05: model OK; evaluating 20240326-20240624
+[10:45:17] f05: evaluated  n_trades=472
+[10:45:17] f06: generating NNP_TGT_RAW16_PLQ10_B150_f06
+[10:45:17] f06: model already present — skipping training
+[10:45:17] f06: model OK; evaluating 20240624-20240922
+[10:45:32] f06: evaluated  n_trades=324
+[10:45:32] f07: generating NNP_TGT_RAW16_PLQ10_B150_f07
+[10:45:32] f07: model already present — skipping training
+[10:45:32] f07: model OK; evaluating 20240922-20241221
+[10:45:50] f07: evaluated  n_trades=801
+[10:45:50] f08: generating NNP_TGT_RAW16_PLQ10_B150_f08
+[10:45:50] f08: model already present — skipping training
+[10:45:50] f08: model OK; evaluating 20241221-20250321
+[10:46:07] f08: evaluated  n_trades=739
+[10:46:07] f09: generating NNP_TGT_RAW16_PLQ10_B150_f09
+[10:46:08] f09: model already present — skipping training
+[10:46:08] f09: model OK; evaluating 20250321-20250619
+[10:46:22] f09: evaluated  n_trades=265
+[10:46:22] f10: generating NNP_TGT_RAW16_PLQ10_B150_f10
+[10:46:22] f10: model already present — skipping training
+[10:46:22] f10: model OK; evaluating 20250619-20250917
+[10:46:38] f10: evaluated  n_trades=306
+[10:46:38] f11: generating NNP_TGT_RAW16_PLQ10_B150_f11
+[10:46:38] f11: model already present — skipping training
+[10:46:38] f11: model OK; evaluating 20250917-20251216
+[10:46:54] f11: evaluated  n_trades=623
+[10:46:54] f12: generating NNP_TGT_RAW16_PLQ10_B150_f12
+[10:46:54] f12: model already present — skipping training
+[10:46:54] f12: model OK; evaluating 20251216-20260316
+[10:47:09] f12: evaluated  n_trades=306
+[10:47:09] f13: generating NNP_TGT_RAW16_PLQ10_B150_f13
+[10:47:09] f13: model already present — skipping training
+[10:47:09] f13: model OK; evaluating 20260316-20260614
+[10:47:24] f13: evaluated  n_trades=295
+[10:47:24] f14: generating NNP_TGT_RAW16_PLQ10_B150_f14
+[10:47:24] f14: model already present — skipping training
+[10:47:24] f14: model OK; evaluating 20260614-20260907
+[10:47:39] f14: evaluated  n_trades=227
+[10:47:39] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plq10_b150_seed1.json
+== q90h_b150
+[10:47:39] f02: generating NNP_TGT_RAW16_Q90H_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:47:43] f02: model already present — skipping training
+[10:47:43] f02: model OK; evaluating 20230630-20230928
+[10:47:55] f02: evaluated  n_trades=137
+[10:47:55] f03: generating NNP_TGT_RAW16_Q90H_B150_f03
+[10:47:55] f03: model already present — skipping training
+[10:47:55] f03: model OK; evaluating 20230928-20231227
+[10:48:07] f03: evaluated  n_trades=182
+[10:48:07] f04: generating NNP_TGT_RAW16_Q90H_B150_f04
+[10:48:07] f04: model already present — skipping training
+[10:48:07] f04: model OK; evaluating 20231227-20240326
+[10:48:21] f04: evaluated  n_trades=602
+[10:48:21] f05: generating NNP_TGT_RAW16_Q90H_B150_f05
+[10:48:21] f05: model already present — skipping training
+[10:48:21] f05: model OK; evaluating 20240326-20240624
+[10:48:33] f05: evaluated  n_trades=452
+[10:48:33] f06: generating NNP_TGT_RAW16_Q90H_B150_f06
+[10:48:33] f06: model already present — skipping training
+[10:48:33] f06: model OK; evaluating 20240624-20240922
+[10:48:46] f06: evaluated  n_trades=347
+[10:48:46] f07: generating NNP_TGT_RAW16_Q90H_B150_f07
+[10:48:46] f07: model already present — skipping training
+[10:48:46] f07: model OK; evaluating 20240922-20241221
+[10:48:59] f07: evaluated  n_trades=498
+[10:48:59] f08: generating NNP_TGT_RAW16_Q90H_B150_f08
+[10:48:59] f08: model already present — skipping training
+[10:48:59] f08: model OK; evaluating 20241221-20250321
+[10:49:13] f08: evaluated  n_trades=466
+[10:49:13] f09: generating NNP_TGT_RAW16_Q90H_B150_f09
+[10:49:13] f09: model already present — skipping training
+[10:49:13] f09: model OK; evaluating 20250321-20250619
+[10:49:25] f09: evaluated  n_trades=228
+[10:49:25] f10: generating NNP_TGT_RAW16_Q90H_B150_f10
+[10:49:25] f10: model already present — skipping training
+[10:49:25] f10: model OK; evaluating 20250619-20250917
+[10:49:37] f10: evaluated  n_trades=204
+[10:49:37] f11: generating NNP_TGT_RAW16_Q90H_B150_f11
+[10:49:37] f11: model already present — skipping training
+[10:49:37] f11: model OK; evaluating 20250917-20251216
+[10:49:50] f11: evaluated  n_trades=304
+[10:49:50] f12: generating NNP_TGT_RAW16_Q90H_B150_f12
+[10:49:50] f12: model already present — skipping training
+[10:49:50] f12: model OK; evaluating 20251216-20260316
+[10:50:03] f12: evaluated  n_trades=175
+[10:50:03] f13: generating NNP_TGT_RAW16_Q90H_B150_f13
+[10:50:03] f13: model already present — skipping training
+[10:50:03] f13: model OK; evaluating 20260316-20260614
+[10:50:16] f13: evaluated  n_trades=162
+[10:50:16] f14: generating NNP_TGT_RAW16_Q90H_B150_f14
+[10:50:16] f14: model already present — skipping training
+[10:50:16] f14: model OK; evaluating 20260614-20260907
+[10:50:28] f14: evaluated  n_trades=87
+[10:50:28] DONE 13/13 folds in 2.8 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_q90h_b150_seed1.json
+== plh01_b150
+[10:50:28] f02: generating NNP_TGT_RAW16_PLH01_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:50:32] f02: model already present — skipping training
+[10:50:32] f02: model OK; evaluating 20230630-20230928
+[10:50:44] f02: evaluated  n_trades=173
+[10:50:44] f03: generating NNP_TGT_RAW16_PLH01_B150_f03
+[10:50:44] f03: model already present — skipping training
+[10:50:44] f03: model OK; evaluating 20230928-20231227
+[10:50:57] f03: evaluated  n_trades=480
+[10:50:57] f04: generating NNP_TGT_RAW16_PLH01_B150_f04
+[10:50:57] f04: model already present — skipping training
+[10:50:57] f04: model OK; evaluating 20231227-20240326
+[10:51:11] f04: evaluated  n_trades=679
+[10:51:11] f05: generating NNP_TGT_RAW16_PLH01_B150_f05
+[10:51:11] f05: model already present — skipping training
+[10:51:11] f05: model OK; evaluating 20240326-20240624
+[10:51:24] f05: evaluated  n_trades=442
+[10:51:24] f06: generating NNP_TGT_RAW16_PLH01_B150_f06
+[10:51:24] f06: model already present — skipping training
+[10:51:24] f06: model OK; evaluating 20240624-20240922
+[10:51:37] f06: evaluated  n_trades=318
+[10:51:37] f07: generating NNP_TGT_RAW16_PLH01_B150_f07
+[10:51:37] f07: model already present — skipping training
+[10:51:37] f07: model OK; evaluating 20240922-20241221
+[10:51:50] f07: evaluated  n_trades=728
+[10:51:50] f08: generating NNP_TGT_RAW16_PLH01_B150_f08
+[10:51:50] f08: model already present — skipping training
+[10:51:50] f08: model OK; evaluating 20241221-20250321
+[10:52:04] f08: evaluated  n_trades=685
+[10:52:04] f09: generating NNP_TGT_RAW16_PLH01_B150_f09
+[10:52:04] f09: model already present — skipping training
+[10:52:04] f09: model OK; evaluating 20250321-20250619
+[10:52:16] f09: evaluated  n_trades=273
+[10:52:16] f10: generating NNP_TGT_RAW16_PLH01_B150_f10
+[10:52:17] f10: model already present — skipping training
+[10:52:17] f10: model OK; evaluating 20250619-20250917
+[10:52:29] f10: evaluated  n_trades=285
+[10:52:29] f11: generating NNP_TGT_RAW16_PLH01_B150_f11
+[10:52:29] f11: model already present — skipping training
+[10:52:29] f11: model OK; evaluating 20250917-20251216
+[10:52:43] f11: evaluated  n_trades=561
+[10:52:43] f12: generating NNP_TGT_RAW16_PLH01_B150_f12
+[10:52:43] f12: model already present — skipping training
+[10:52:43] f12: model OK; evaluating 20251216-20260316
+[10:52:56] f12: evaluated  n_trades=291
+[10:52:56] f13: generating NNP_TGT_RAW16_PLH01_B150_f13
+[10:52:56] f13: model already present — skipping training
+[10:52:56] f13: model OK; evaluating 20260316-20260614
+[10:53:09] f13: evaluated  n_trades=260
+[10:53:09] f14: generating NNP_TGT_RAW16_PLH01_B150_f14
+[10:53:09] f14: model already present — skipping training
+[10:53:09] f14: model OK; evaluating 20260614-20260907
+[10:53:21] f14: evaluated  n_trades=212
+[10:53:21] DONE 13/13 folds in 2.9 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plh01_b150_seed1.json
+== plh02_b150
+[10:53:22] f02: generating NNP_TGT_RAW16_PLH02_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:53:25] f02: model already present — skipping training
+[10:53:25] f02: model OK; evaluating 20230630-20230928
+[10:53:38] f02: evaluated  n_trades=175
+[10:53:38] f03: generating NNP_TGT_RAW16_PLH02_B150_f03
+[10:53:38] f03: model already present — skipping training
+[10:53:38] f03: model OK; evaluating 20230928-20231227
+[10:53:51] f03: evaluated  n_trades=473
+[10:53:51] f04: generating NNP_TGT_RAW16_PLH02_B150_f04
+[10:53:51] f04: model already present — skipping training
+[10:53:51] f04: model OK; evaluating 20231227-20240326
+[10:54:05] f04: evaluated  n_trades=683
+[10:54:05] f05: generating NNP_TGT_RAW16_PLH02_B150_f05
+[10:54:05] f05: model already present — skipping training
+[10:54:05] f05: model OK; evaluating 20240326-20240624
+[10:54:18] f05: evaluated  n_trades=448
+[10:54:18] f06: generating NNP_TGT_RAW16_PLH02_B150_f06
+[10:54:18] f06: model already present — skipping training
+[10:54:18] f06: model OK; evaluating 20240624-20240922
+[10:54:30] f06: evaluated  n_trades=312
+[10:54:30] f07: generating NNP_TGT_RAW16_PLH02_B150_f07
+[10:54:30] f07: model already present — skipping training
+[10:54:30] f07: model OK; evaluating 20240922-20241221
+[10:54:44] f07: evaluated  n_trades=776
+[10:54:44] f08: generating NNP_TGT_RAW16_PLH02_B150_f08
+[10:54:44] f08: model already present — skipping training
+[10:54:44] f08: model OK; evaluating 20241221-20250321
+[10:54:58] f08: evaluated  n_trades=671
+[10:54:58] f09: generating NNP_TGT_RAW16_PLH02_B150_f09
+[10:54:58] f09: model already present — skipping training
+[10:54:58] f09: model OK; evaluating 20250321-20250619
+[10:55:10] f09: evaluated  n_trades=267
+[10:55:10] f10: generating NNP_TGT_RAW16_PLH02_B150_f10
+[10:55:10] f10: model already present — skipping training
+[10:55:10] f10: model OK; evaluating 20250619-20250917
+[10:55:23] f10: evaluated  n_trades=309
+[10:55:23] f11: generating NNP_TGT_RAW16_PLH02_B150_f11
+[10:55:23] f11: model already present — skipping training
+[10:55:23] f11: model OK; evaluating 20250917-20251216
+[10:55:36] f11: evaluated  n_trades=568
+[10:55:36] f12: generating NNP_TGT_RAW16_PLH02_B150_f12
+[10:55:36] f12: model already present — skipping training
+[10:55:36] f12: model OK; evaluating 20251216-20260316
+[10:55:49] f12: evaluated  n_trades=290
+[10:55:49] f13: generating NNP_TGT_RAW16_PLH02_B150_f13
+[10:55:49] f13: model already present — skipping training
+[10:55:49] f13: model OK; evaluating 20260316-20260614
+[10:56:02] f13: evaluated  n_trades=265
+[10:56:02] f14: generating NNP_TGT_RAW16_PLH02_B150_f14
+[10:56:02] f14: model already present — skipping training
+[10:56:02] f14: model OK; evaluating 20260614-20260907
+[10:56:15] f14: evaluated  n_trades=222
+[10:56:15] DONE 13/13 folds in 2.9 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plh02_b150_seed1.json
+== plh03_b150
+[10:56:15] f02: generating NNP_TGT_RAW16_PLH03_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:56:19] f02: model already present — skipping training
+[10:56:19] f02: model OK; evaluating 20230630-20230928
+[10:56:32] f02: evaluated  n_trades=171
+[10:56:32] f03: generating NNP_TGT_RAW16_PLH03_B150_f03
+[10:56:32] f03: model already present — skipping training
+[10:56:32] f03: model OK; evaluating 20230928-20231227
+[10:56:46] f03: evaluated  n_trades=487
+[10:56:46] f04: generating NNP_TGT_RAW16_PLH03_B150_f04
+[10:56:46] f04: model already present — skipping training
+[10:56:46] f04: model OK; evaluating 20231227-20240326
+[10:56:59] f04: evaluated  n_trades=702
+[10:56:59] f05: generating NNP_TGT_RAW16_PLH03_B150_f05
+[10:56:59] f05: model already present — skipping training
+[10:56:59] f05: model OK; evaluating 20240326-20240624
+[10:57:13] f05: evaluated  n_trades=434
+[10:57:13] f06: generating NNP_TGT_RAW16_PLH03_B150_f06
+[10:57:13] f06: model already present — skipping training
+[10:57:13] f06: model OK; evaluating 20240624-20240922
+[10:57:25] f06: evaluated  n_trades=314
+[10:57:25] f07: generating NNP_TGT_RAW16_PLH03_B150_f07
+[10:57:25] f07: model already present — skipping training
+[10:57:25] f07: model OK; evaluating 20240922-20241221
+[10:57:39] f07: evaluated  n_trades=720
+[10:57:39] f08: generating NNP_TGT_RAW16_PLH03_B150_f08
+[10:57:39] f08: model already present — skipping training
+[10:57:39] f08: model OK; evaluating 20241221-20250321
+[10:57:52] f08: evaluated  n_trades=672
+[10:57:52] f09: generating NNP_TGT_RAW16_PLH03_B150_f09
+[10:57:52] f09: model already present — skipping training
+[10:57:52] f09: model OK; evaluating 20250321-20250619
+[10:58:05] f09: evaluated  n_trades=270
+[10:58:05] f10: generating NNP_TGT_RAW16_PLH03_B150_f10
+[10:58:05] f10: model already present — skipping training
+[10:58:05] f10: model OK; evaluating 20250619-20250917
+[10:58:18] f10: evaluated  n_trades=294
+[10:58:18] f11: generating NNP_TGT_RAW16_PLH03_B150_f11
+[10:58:18] f11: model already present — skipping training
+[10:58:18] f11: model OK; evaluating 20250917-20251216
+[10:58:32] f11: evaluated  n_trades=556
+[10:58:32] f12: generating NNP_TGT_RAW16_PLH03_B150_f12
+[10:58:32] f12: model already present — skipping training
+[10:58:32] f12: model OK; evaluating 20251216-20260316
+[10:58:45] f12: evaluated  n_trades=299
+[10:58:45] f13: generating NNP_TGT_RAW16_PLH03_B150_f13
+[10:58:45] f13: model already present — skipping training
+[10:58:45] f13: model OK; evaluating 20260316-20260614
+[10:58:57] f13: evaluated  n_trades=271
+[10:58:57] f14: generating NNP_TGT_RAW16_PLH03_B150_f14
+[10:58:57] f14: model already present — skipping training
+[10:58:57] f14: model OK; evaluating 20260614-20260907
+[10:59:10] f14: evaluated  n_trades=211
+[10:59:10] DONE 13/13 folds in 2.9 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plh03_b150_seed1.json
+== plh04_b150
+[10:59:11] f02: generating NNP_TGT_RAW16_PLH04_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[10:59:14] f02: model already present — skipping training
+[10:59:14] f02: model OK; evaluating 20230630-20230928
+[10:59:27] f02: evaluated  n_trades=180
+[10:59:27] f03: generating NNP_TGT_RAW16_PLH04_B150_f03
+[10:59:27] f03: model already present — skipping training
+[10:59:27] f03: model OK; evaluating 20230928-20231227
+[10:59:40] f03: evaluated  n_trades=478
+[10:59:40] f04: generating NNP_TGT_RAW16_PLH04_B150_f04
+[10:59:40] f04: model already present — skipping training
+[10:59:40] f04: model OK; evaluating 20231227-20240326
+[10:59:54] f04: evaluated  n_trades=710
+[10:59:54] f05: generating NNP_TGT_RAW16_PLH04_B150_f05
+[10:59:54] f05: model already present — skipping training
+[10:59:54] f05: model OK; evaluating 20240326-20240624
+[11:00:08] f05: evaluated  n_trades=435
+[11:00:08] f06: generating NNP_TGT_RAW16_PLH04_B150_f06
+[11:00:08] f06: model already present — skipping training
+[11:00:08] f06: model OK; evaluating 20240624-20240922
+[11:00:21] f06: evaluated  n_trades=313
+[11:00:21] f07: generating NNP_TGT_RAW16_PLH04_B150_f07
+[11:00:21] f07: model already present — skipping training
+[11:00:21] f07: model OK; evaluating 20240922-20241221
+[11:00:35] f07: evaluated  n_trades=717
+[11:00:35] f08: generating NNP_TGT_RAW16_PLH04_B150_f08
+[11:00:35] f08: model already present — skipping training
+[11:00:35] f08: model OK; evaluating 20241221-20250321
+[11:00:48] f08: evaluated  n_trades=655
+[11:00:48] f09: generating NNP_TGT_RAW16_PLH04_B150_f09
+[11:00:48] f09: model already present — skipping training
+[11:00:48] f09: model OK; evaluating 20250321-20250619
+[11:01:01] f09: evaluated  n_trades=274
+[11:01:01] f10: generating NNP_TGT_RAW16_PLH04_B150_f10
+[11:01:01] f10: model already present — skipping training
+[11:01:01] f10: model OK; evaluating 20250619-20250917
+[11:01:14] f10: evaluated  n_trades=282
+[11:01:14] f11: generating NNP_TGT_RAW16_PLH04_B150_f11
+[11:01:14] f11: model already present — skipping training
+[11:01:14] f11: model OK; evaluating 20250917-20251216
+[11:01:27] f11: evaluated  n_trades=569
+[11:01:27] f12: generating NNP_TGT_RAW16_PLH04_B150_f12
+[11:01:27] f12: model already present — skipping training
+[11:01:27] f12: model OK; evaluating 20251216-20260316
+[11:01:40] f12: evaluated  n_trades=303
+[11:01:40] f13: generating NNP_TGT_RAW16_PLH04_B150_f13
+[11:01:40] f13: model already present — skipping training
+[11:01:40] f13: model OK; evaluating 20260316-20260614
+[11:01:52] f13: evaluated  n_trades=263
+[11:01:52] f14: generating NNP_TGT_RAW16_PLH04_B150_f14
+[11:01:52] f14: model already present — skipping training
+[11:01:52] f14: model OK; evaluating 20260614-20260907
+[11:02:05] f14: evaluated  n_trades=209
+[11:02:05] DONE 13/13 folds in 2.9 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plh04_b150_seed1.json
+== plh05_b150
+[11:02:05] f02: generating NNP_TGT_RAW16_PLH05_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[11:02:08] f02: model already present — skipping training
+[11:02:08] f02: model OK; evaluating 20230630-20230928
+[11:02:21] f02: evaluated  n_trades=185
+[11:02:21] f03: generating NNP_TGT_RAW16_PLH05_B150_f03
+[11:02:21] f03: model already present — skipping training
+[11:02:21] f03: model OK; evaluating 20230928-20231227
+[11:02:34] f03: evaluated  n_trades=480
+[11:02:34] f04: generating NNP_TGT_RAW16_PLH05_B150_f04
+[11:02:34] f04: model already present — skipping training
+[11:02:34] f04: model OK; evaluating 20231227-20240326
+[11:02:48] f04: evaluated  n_trades=674
+[11:02:48] f05: generating NNP_TGT_RAW16_PLH05_B150_f05
+[11:02:48] f05: model already present — skipping training
+[11:02:48] f05: model OK; evaluating 20240326-20240624
+[11:03:01] f05: evaluated  n_trades=444
+[11:03:01] f06: generating NNP_TGT_RAW16_PLH05_B150_f06
+[11:03:01] f06: model already present — skipping training
+[11:03:01] f06: model OK; evaluating 20240624-20240922
+[11:03:14] f06: evaluated  n_trades=295
+[11:03:14] f07: generating NNP_TGT_RAW16_PLH05_B150_f07
+[11:03:14] f07: model already present — skipping training
+[11:03:14] f07: model OK; evaluating 20240922-20241221
+[11:03:28] f07: evaluated  n_trades=741
+[11:03:28] f08: generating NNP_TGT_RAW16_PLH05_B150_f08
+[11:03:28] f08: model already present — skipping training
+[11:03:28] f08: model OK; evaluating 20241221-20250321
+[11:03:42] f08: evaluated  n_trades=677
+[11:03:42] f09: generating NNP_TGT_RAW16_PLH05_B150_f09
+[11:03:42] f09: model already present — skipping training
+[11:03:42] f09: model OK; evaluating 20250321-20250619
+[11:03:55] f09: evaluated  n_trades=271
+[11:03:55] f10: generating NNP_TGT_RAW16_PLH05_B150_f10
+[11:03:55] f10: model already present — skipping training
+[11:03:55] f10: model OK; evaluating 20250619-20250917
+[11:04:08] f10: evaluated  n_trades=300
+[11:04:08] f11: generating NNP_TGT_RAW16_PLH05_B150_f11
+[11:04:08] f11: model already present — skipping training
+[11:04:08] f11: model OK; evaluating 20250917-20251216
+[11:04:22] f11: evaluated  n_trades=540
+[11:04:22] f12: generating NNP_TGT_RAW16_PLH05_B150_f12
+[11:04:22] f12: model already present — skipping training
+[11:04:22] f12: model OK; evaluating 20251216-20260316
+[11:04:35] f12: evaluated  n_trades=308
+[11:04:35] f13: generating NNP_TGT_RAW16_PLH05_B150_f13
+[11:04:35] f13: model already present — skipping training
+[11:04:35] f13: model OK; evaluating 20260316-20260614
+[11:04:48] f13: evaluated  n_trades=254
+[11:04:48] f14: generating NNP_TGT_RAW16_PLH05_B150_f14
+[11:04:48] f14: model already present — skipping training
+[11:04:48] f14: model OK; evaluating 20260614-20260907
+[11:05:00] f14: evaluated  n_trades=218
+[11:05:00] DONE 13/13 folds in 2.9 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plh05_b150_seed1.json
+== plh06_b150
+[11:05:01] f02: generating NNP_TGT_RAW16_PLH06_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[11:05:04] f02: model already present — skipping training
+[11:05:04] f02: model OK; evaluating 20230630-20230928
+[11:05:17] f02: evaluated  n_trades=176
+[11:05:17] f03: generating NNP_TGT_RAW16_PLH06_B150_f03
+[11:05:17] f03: model already present — skipping training
+[11:05:17] f03: model OK; evaluating 20230928-20231227
+[11:05:30] f03: evaluated  n_trades=449
+[11:05:30] f04: generating NNP_TGT_RAW16_PLH06_B150_f04
+[11:05:30] f04: model already present — skipping training
+[11:05:30] f04: model OK; evaluating 20231227-20240326
+[11:05:44] f04: evaluated  n_trades=675
+[11:05:44] f05: generating NNP_TGT_RAW16_PLH06_B150_f05
+[11:05:44] f05: model already present — skipping training
+[11:05:44] f05: model OK; evaluating 20240326-20240624
+[11:05:57] f05: evaluated  n_trades=447
+[11:05:57] f06: generating NNP_TGT_RAW16_PLH06_B150_f06
+[11:05:57] f06: model already present — skipping training
+[11:05:57] f06: model OK; evaluating 20240624-20240922
+[11:06:09] f06: evaluated  n_trades=332
+[11:06:09] f07: generating NNP_TGT_RAW16_PLH06_B150_f07
+[11:06:09] f07: model already present — skipping training
+[11:06:09] f07: model OK; evaluating 20240922-20241221
+[11:06:23] f07: evaluated  n_trades=727
+[11:06:23] f08: generating NNP_TGT_RAW16_PLH06_B150_f08
+[11:06:23] f08: model already present — skipping training
+[11:06:23] f08: model OK; evaluating 20241221-20250321
+[11:06:37] f08: evaluated  n_trades=693
+[11:06:37] f09: generating NNP_TGT_RAW16_PLH06_B150_f09
+[11:06:37] f09: model already present — skipping training
+[11:06:37] f09: model OK; evaluating 20250321-20250619
+[11:06:49] f09: evaluated  n_trades=269
+[11:06:49] f10: generating NNP_TGT_RAW16_PLH06_B150_f10
+[11:06:49] f10: model already present — skipping training
+[11:06:49] f10: model OK; evaluating 20250619-20250917
+[11:07:02] f10: evaluated  n_trades=289
+[11:07:02] f11: generating NNP_TGT_RAW16_PLH06_B150_f11
+[11:07:02] f11: model already present — skipping training
+[11:07:02] f11: model OK; evaluating 20250917-20251216
+[11:07:15] f11: evaluated  n_trades=587
+[11:07:15] f12: generating NNP_TGT_RAW16_PLH06_B150_f12
+[11:07:15] f12: model already present — skipping training
+[11:07:15] f12: model OK; evaluating 20251216-20260316
+[11:07:28] f12: evaluated  n_trades=306
+[11:07:28] f13: generating NNP_TGT_RAW16_PLH06_B150_f13
+[11:07:28] f13: model already present — skipping training
+[11:07:28] f13: model OK; evaluating 20260316-20260614
+[11:07:40] f13: evaluated  n_trades=277
+[11:07:40] f14: generating NNP_TGT_RAW16_PLH06_B150_f14
+[11:07:40] f14: model already present — skipping training
+[11:07:40] f14: model OK; evaluating 20260614-20260907
+[11:07:53] f14: evaluated  n_trades=223
+[11:07:53] DONE 13/13 folds in 2.9 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plh06_b150_seed1.json
+== plh07_b150
+[11:07:53] f02: generating NNP_TGT_RAW16_PLH07_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[11:07:57] f02: model already present — skipping training
+[11:07:57] f02: model OK; evaluating 20230630-20230928
+[11:08:09] f02: evaluated  n_trades=168
+[11:08:09] f03: generating NNP_TGT_RAW16_PLH07_B150_f03
+[11:08:09] f03: model already present — skipping training
+[11:08:09] f03: model OK; evaluating 20230928-20231227
+[11:08:22] f03: evaluated  n_trades=470
+[11:08:22] f04: generating NNP_TGT_RAW16_PLH07_B150_f04
+[11:08:22] f04: model already present — skipping training
+[11:08:22] f04: model OK; evaluating 20231227-20240326
+[11:08:35] f04: evaluated  n_trades=698
+[11:08:35] f05: generating NNP_TGT_RAW16_PLH07_B150_f05
+[11:08:35] f05: model already present — skipping training
+[11:08:35] f05: model OK; evaluating 20240326-20240624
+[11:08:48] f05: evaluated  n_trades=423
+[11:08:48] f06: generating NNP_TGT_RAW16_PLH07_B150_f06
+[11:08:48] f06: model already present — skipping training
+[11:08:48] f06: model OK; evaluating 20240624-20240922
+[11:09:01] f06: evaluated  n_trades=315
+[11:09:01] f07: generating NNP_TGT_RAW16_PLH07_B150_f07
+[11:09:01] f07: model already present — skipping training
+[11:09:01] f07: model OK; evaluating 20240922-20241221
+[11:09:14] f07: evaluated  n_trades=733
+[11:09:14] f08: generating NNP_TGT_RAW16_PLH07_B150_f08
+[11:09:14] f08: model already present — skipping training
+[11:09:14] f08: model OK; evaluating 20241221-20250321
+[11:09:28] f08: evaluated  n_trades=689
+[11:09:28] f09: generating NNP_TGT_RAW16_PLH07_B150_f09
+[11:09:28] f09: model already present — skipping training
+[11:09:28] f09: model OK; evaluating 20250321-20250619
+[11:09:41] f09: evaluated  n_trades=288
+[11:09:41] f10: generating NNP_TGT_RAW16_PLH07_B150_f10
+[11:09:41] f10: model already present — skipping training
+[11:09:41] f10: model OK; evaluating 20250619-20250917
+[11:09:54] f10: evaluated  n_trades=288
+[11:09:54] f11: generating NNP_TGT_RAW16_PLH07_B150_f11
+[11:09:54] f11: model already present — skipping training
+[11:09:54] f11: model OK; evaluating 20250917-20251216
+[11:10:08] f11: evaluated  n_trades=559
+[11:10:08] f12: generating NNP_TGT_RAW16_PLH07_B150_f12
+[11:10:08] f12: model already present — skipping training
+[11:10:08] f12: model OK; evaluating 20251216-20260316
+[11:10:21] f12: evaluated  n_trades=318
+[11:10:21] f13: generating NNP_TGT_RAW16_PLH07_B150_f13
+[11:10:21] f13: model already present — skipping training
+[11:10:21] f13: model OK; evaluating 20260316-20260614
+[11:10:33] f13: evaluated  n_trades=256
+[11:10:33] f14: generating NNP_TGT_RAW16_PLH07_B150_f14
+[11:10:33] f14: model already present — skipping training
+[11:10:33] f14: model OK; evaluating 20260614-20260907
+[11:10:46] f14: evaluated  n_trades=229
+[11:10:46] DONE 13/13 folds in 2.9 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plh07_b150_seed1.json
+== plh08_b150
+[11:10:46] f02: generating NNP_TGT_RAW16_PLH08_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[11:10:50] f02: model already present — skipping training
+[11:10:50] f02: model OK; evaluating 20230630-20230928
+[11:11:02] f02: evaluated  n_trades=181
+[11:11:02] f03: generating NNP_TGT_RAW16_PLH08_B150_f03
+[11:11:02] f03: model already present — skipping training
+[11:11:02] f03: model OK; evaluating 20230928-20231227
+[11:11:15] f03: evaluated  n_trades=476
+[11:11:15] f04: generating NNP_TGT_RAW16_PLH08_B150_f04
+[11:11:15] f04: model already present — skipping training
+[11:11:15] f04: model OK; evaluating 20231227-20240326
+[11:11:29] f04: evaluated  n_trades=688
+[11:11:29] f05: generating NNP_TGT_RAW16_PLH08_B150_f05
+[11:11:29] f05: model already present — skipping training
+[11:11:29] f05: model OK; evaluating 20240326-20240624
+[11:11:42] f05: evaluated  n_trades=440
+[11:11:42] f06: generating NNP_TGT_RAW16_PLH08_B150_f06
+[11:11:42] f06: model already present — skipping training
+[11:11:42] f06: model OK; evaluating 20240624-20240922
+[11:11:54] f06: evaluated  n_trades=321
+[11:11:54] f07: generating NNP_TGT_RAW16_PLH08_B150_f07
+[11:11:54] f07: model already present — skipping training
+[11:11:54] f07: model OK; evaluating 20240922-20241221
+[11:12:08] f07: evaluated  n_trades=748
+[11:12:08] f08: generating NNP_TGT_RAW16_PLH08_B150_f08
+[11:12:08] f08: model already present — skipping training
+[11:12:08] f08: model OK; evaluating 20241221-20250321
+[11:12:22] f08: evaluated  n_trades=670
+[11:12:22] f09: generating NNP_TGT_RAW16_PLH08_B150_f09
+[11:12:22] f09: model already present — skipping training
+[11:12:22] f09: model OK; evaluating 20250321-20250619
+[11:12:34] f09: evaluated  n_trades=254
+[11:12:34] f10: generating NNP_TGT_RAW16_PLH08_B150_f10
+[11:12:34] f10: model already present — skipping training
+[11:12:34] f10: model OK; evaluating 20250619-20250917
+[11:12:47] f10: evaluated  n_trades=290
+[11:12:47] f11: generating NNP_TGT_RAW16_PLH08_B150_f11
+[11:12:47] f11: model already present — skipping training
+[11:12:47] f11: model OK; evaluating 20250917-20251216
+[11:13:00] f11: evaluated  n_trades=550
+[11:13:00] f12: generating NNP_TGT_RAW16_PLH08_B150_f12
+[11:13:00] f12: model already present — skipping training
+[11:13:00] f12: model OK; evaluating 20251216-20260316
+[11:13:13] f12: evaluated  n_trades=297
+[11:13:13] f13: generating NNP_TGT_RAW16_PLH08_B150_f13
+[11:13:13] f13: model already present — skipping training
+[11:13:13] f13: model OK; evaluating 20260316-20260614
+[11:13:25] f13: evaluated  n_trades=262
+[11:13:25] f14: generating NNP_TGT_RAW16_PLH08_B150_f14
+[11:13:25] f14: model already present — skipping training
+[11:13:25] f14: model OK; evaluating 20260614-20260907
+[11:13:38] f14: evaluated  n_trades=223
+[11:13:38] DONE 13/13 folds in 2.9 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plh08_b150_seed1.json
+== plh09_b150
+[11:13:38] f02: generating NNP_TGT_RAW16_PLH09_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[11:13:42] f02: model already present — skipping training
+[11:13:42] f02: model OK; evaluating 20230630-20230928
+[11:13:54] f02: evaluated  n_trades=174
+[11:13:54] f03: generating NNP_TGT_RAW16_PLH09_B150_f03
+[11:13:54] f03: model already present — skipping training
+[11:13:54] f03: model OK; evaluating 20230928-20231227
+[11:14:07] f03: evaluated  n_trades=476
+[11:14:07] f04: generating NNP_TGT_RAW16_PLH09_B150_f04
+[11:14:07] f04: model already present — skipping training
+[11:14:07] f04: model OK; evaluating 20231227-20240326
+[11:14:20] f04: evaluated  n_trades=675
+[11:14:20] f05: generating NNP_TGT_RAW16_PLH09_B150_f05
+[11:14:20] f05: model already present — skipping training
+[11:14:20] f05: model OK; evaluating 20240326-20240624
+[11:14:33] f05: evaluated  n_trades=436
+[11:14:33] f06: generating NNP_TGT_RAW16_PLH09_B150_f06
+[11:14:33] f06: model already present — skipping training
+[11:14:33] f06: model OK; evaluating 20240624-20240922
+[11:14:46] f06: evaluated  n_trades=321
+[11:14:46] f07: generating NNP_TGT_RAW16_PLH09_B150_f07
+[11:14:46] f07: model already present — skipping training
+[11:14:46] f07: model OK; evaluating 20240922-20241221
+[11:14:59] f07: evaluated  n_trades=721
+[11:14:59] f08: generating NNP_TGT_RAW16_PLH09_B150_f08
+[11:14:59] f08: model already present — skipping training
+[11:14:59] f08: model OK; evaluating 20241221-20250321
+[11:15:13] f08: evaluated  n_trades=672
+[11:15:13] f09: generating NNP_TGT_RAW16_PLH09_B150_f09
+[11:15:13] f09: model already present — skipping training
+[11:15:13] f09: model OK; evaluating 20250321-20250619
+[11:15:25] f09: evaluated  n_trades=268
+[11:15:25] f10: generating NNP_TGT_RAW16_PLH09_B150_f10
+[11:15:25] f10: model already present — skipping training
+[11:15:25] f10: model OK; evaluating 20250619-20250917
+[11:15:38] f10: evaluated  n_trades=288
+[11:15:38] f11: generating NNP_TGT_RAW16_PLH09_B150_f11
+[11:15:38] f11: model already present — skipping training
+[11:15:38] f11: model OK; evaluating 20250917-20251216
+[11:15:51] f11: evaluated  n_trades=545
+[11:15:51] f12: generating NNP_TGT_RAW16_PLH09_B150_f12
+[11:15:51] f12: model already present — skipping training
+[11:15:51] f12: model OK; evaluating 20251216-20260316
+[11:16:04] f12: evaluated  n_trades=295
+[11:16:04] f13: generating NNP_TGT_RAW16_PLH09_B150_f13
+[11:16:04] f13: model already present — skipping training
+[11:16:04] f13: model OK; evaluating 20260316-20260614
+[11:16:16] f13: evaluated  n_trades=241
+[11:16:16] f14: generating NNP_TGT_RAW16_PLH09_B150_f14
+[11:16:16] f14: model already present — skipping training
+[11:16:16] f14: model OK; evaluating 20260614-20260907
+[11:16:28] f14: evaluated  n_trades=204
+[11:16:28] DONE 13/13 folds in 2.8 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plh09_b150_seed1.json
+== plh10_b150
+[11:16:29] f02: generating NNP_TGT_RAW16_PLH10_B150_f02
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[11:16:32] f02: model already present — skipping training
+[11:16:32] f02: model OK; evaluating 20230630-20230928
+[11:16:44] f02: evaluated  n_trades=182
+[11:16:44] f03: generating NNP_TGT_RAW16_PLH10_B150_f03
+[11:16:44] f03: model already present — skipping training
+[11:16:44] f03: model OK; evaluating 20230928-20231227
+[11:16:57] f03: evaluated  n_trades=488
+[11:16:57] f04: generating NNP_TGT_RAW16_PLH10_B150_f04
+[11:16:57] f04: model already present — skipping training
+[11:16:57] f04: model OK; evaluating 20231227-20240326
+[11:17:11] f04: evaluated  n_trades=692
+[11:17:11] f05: generating NNP_TGT_RAW16_PLH10_B150_f05
+[11:17:11] f05: model already present — skipping training
+[11:17:11] f05: model OK; evaluating 20240326-20240624
+[11:17:24] f05: evaluated  n_trades=427
+[11:17:24] f06: generating NNP_TGT_RAW16_PLH10_B150_f06
+[11:17:24] f06: model already present — skipping training
+[11:17:24] f06: model OK; evaluating 20240624-20240922
+[11:17:36] f06: evaluated  n_trades=322
+[11:17:36] f07: generating NNP_TGT_RAW16_PLH10_B150_f07
+[11:17:36] f07: model already present — skipping training
+[11:17:36] f07: model OK; evaluating 20240922-20241221
+[11:17:50] f07: evaluated  n_trades=722
+[11:17:50] f08: generating NNP_TGT_RAW16_PLH10_B150_f08
+[11:17:50] f08: model already present — skipping training
+[11:17:50] f08: model OK; evaluating 20241221-20250321
+[11:18:03] f08: evaluated  n_trades=684
+[11:18:03] f09: generating NNP_TGT_RAW16_PLH10_B150_f09
+[11:18:03] f09: model already present — skipping training
+[11:18:03] f09: model OK; evaluating 20250321-20250619
+[11:18:16] f09: evaluated  n_trades=265
+[11:18:16] f10: generating NNP_TGT_RAW16_PLH10_B150_f10
+[11:18:16] f10: model already present — skipping training
+[11:18:16] f10: model OK; evaluating 20250619-20250917
+[11:18:29] f10: evaluated  n_trades=287
+[11:18:29] f11: generating NNP_TGT_RAW16_PLH10_B150_f11
+[11:18:29] f11: model already present — skipping training
+[11:18:29] f11: model OK; evaluating 20250917-20251216
+[11:18:42] f11: evaluated  n_trades=559
+[11:18:42] f12: generating NNP_TGT_RAW16_PLH10_B150_f12
+[11:18:42] f12: model already present — skipping training
+[11:18:42] f12: model OK; evaluating 20251216-20260316
+[11:18:55] f12: evaluated  n_trades=299
+[11:18:55] f13: generating NNP_TGT_RAW16_PLH10_B150_f13
+[11:18:55] f13: model already present — skipping training
+[11:18:55] f13: model OK; evaluating 20260316-20260614
+[11:19:07] f13: evaluated  n_trades=275
+[11:19:07] f14: generating NNP_TGT_RAW16_PLH10_B150_f14
+[11:19:07] f14: model already present — skipping training
+[11:19:07] f14: model OK; evaluating 20260614-20260907
+[11:19:20] f14: evaluated  n_trades=204
+[11:19:20] DONE 13/13 folds in 2.8 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_plh10_b150_seed1.json
+== q9015
+[11:19:20] f15: generating NNP_TGT_RAW16_F15_Q90_f15
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[11:19:23] f15: model already present — skipping training
+[11:19:23] f15: model OK; evaluating 20260907-20261116
+[11:19:37] f15: evaluated  n_trades=260
+[11:19:37] DONE 1/1 folds in 0.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_q9015_seed1.json
+== q90h15
+[11:19:38] f15: generating NNP_TGT_RAW16_F15_Q90H_f15
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+[11:19:41] f15: model already present — skipping training
+[11:19:41] f15: model OK; evaluating 20260907-20261116
+[11:19:53] f15: evaluated  n_trades=242
+[11:19:53] DONE 1/1 folds in 0.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_q90h15_seed1.json
