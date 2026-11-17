@@ -93,16 +93,16 @@ are written before the code they test.
 
 - [X] T024 [P] [US3] `core/states.py`: registered causal states — `bbw_hi` (bb_width vs trailing 2,880-bar median, `research/atr_sizer/bbw.py` definition), `volreg_on` (`utils.RegimeState.volreg`, C1 = 1.033196702052918, NaN = on); registry so a state is one entry; unavailable states reported, not dropped
 - [X] T025 [US3] `core/scoring.py` additions: within-fold deciles pooled per era (gross / net of `--cost-bp`), monotonicity, top-decile net CI; per-state and per-pair skill with CIs; `candidate` view as a separately labelled slice (FR-004)
-- [ ] T026 [P] [US3] `tests/test_states_deciles.py`: synthetic model with skill only when a state is on → state split shows it, pooled does not hide it; decile monotonicity sign correct
-- [ ] T027 [US3] Re-score tgt_raw16 (no inference) and add the states/deciles sections to its card; write the 056 label-question answer into `memory/project_055_zlema_oracle.md` addendum
+- [X] T026 [P] [US3] `tests/test_states_deciles.py`: synthetic model with skill only when a state is on → state split shows it, pooled does not hide it; decile monotonicity sign correct
+- [X] T027 [US3] Re-score tgt_raw16 (no inference) and add the states/deciles sections to its card; write the 056 label-question answer into `memory/project_055_zlema_oracle.md` addendum (answer: skill positive in low bb_width; follow-up diag_entries.py: the rolling-z model_buy rule selects the worse half of top-decile gbb bars)
 
 ---
 
 ## Phase 6: User Story 4 — training health (P2)
 
-- [ ] T028 [P] [US4] `core/health.py`: per-fold pred sd + COLLAPSED, calibration slope, loss gap / stop epoch from `adapter.training_records`, seed-to-seed skill difference when `spec.seeds` lists a plan
-- [ ] T029 [P] [US4] `tests/test_health.py`: constant predictor → COLLAPSED and no skill; missing records → "unavailable"
-- [ ] T030 [US4] Add training health to the tgt_raw16 card (re-score only)
+- [X] T028 [P] [US4] (implemented inside `core/evaluate.py` + `core/instrument.collapsed` rather than a separate health.py) per-fold pred sd + COLLAPSED, calibration slope, loss gap / stop epoch from `adapter.training_records`, seed-to-seed skill difference when `spec.seeds` lists a plan
+- [X] T029 [P] [US4] `tests/test_health.py`: constant predictor → COLLAPSED and no skill; missing records → "unavailable"
+- [X] T030 [US4] Add training health to the tgt_raw16 card (re-score only)
 
 ---
 

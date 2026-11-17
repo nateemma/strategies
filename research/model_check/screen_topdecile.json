@@ -1,0 +1,179 @@
+{
+ "already_read": {
+  "current_candidates": {
+   "n": 2388,
+   "mean_bp": 25.742,
+   "ci": [
+    -3.11928,
+    61.35287
+   ],
+   "share": 0.0355
+  },
+  "gbb&pred>=q_exp": {
+   "n": 2828,
+   "mean_bp": 28.784,
+   "ci": [
+    -1.16165,
+    66.02913
+   ],
+   "share": 0.0421
+  },
+  "gbb&pred>=q_roll": {
+   "n": 2693,
+   "mean_bp": 29.695,
+   "ci": [
+    -0.3119,
+    66.76783
+   ],
+   "share": 0.0401
+  },
+  "gbb&pred>=q_prev": {
+   "n": 0,
+   "mean_bp": null,
+   "ci": [
+    null,
+    null
+   ],
+   "share": 0.0
+  },
+  "q_exp_minus_current": {
+   "diff_bp": 3.042,
+   "ci": [
+    -9.25655,
+    16.59374
+   ]
+  },
+  "q_roll_minus_current": {
+   "diff_bp": 3.953,
+   "ci": [
+    -8.11862,
+    16.74397
+   ]
+  },
+  "q_prev_minus_current": {
+   "diff_bp": null,
+   "ci": [
+    null,
+    null
+   ]
+  }
+ },
+ "early": {
+  "current_candidates": {
+   "n": 19631,
+   "mean_bp": 28.501,
+   "ci": [
+    8.47532,
+    48.26776
+   ],
+   "share": 0.038
+  },
+  "gbb&pred>=q_exp": {
+   "n": 16396,
+   "mean_bp": 35.274,
+   "ci": [
+    12.55977,
+    56.25902
+   ],
+   "share": 0.0317
+  },
+  "gbb&pred>=q_roll": {
+   "n": 17185,
+   "mean_bp": 33.846,
+   "ci": [
+    11.34285,
+    54.50854
+   ],
+   "share": 0.0332
+  },
+  "gbb&pred>=q_prev": {
+   "n": 20330,
+   "mean_bp": 39.354,
+   "ci": [
+    18.36186,
+    59.56953
+   ],
+   "share": 0.0393
+  },
+  "q_exp_minus_current": {
+   "diff_bp": 6.773,
+   "ci": [
+    -2.37016,
+    15.47643
+   ]
+  },
+  "q_roll_minus_current": {
+   "diff_bp": 5.345,
+   "ci": [
+    -2.75998,
+    13.03327
+   ]
+  },
+  "q_prev_minus_current": {
+   "diff_bp": 10.853,
+   "ci": [
+    2.57597,
+    18.96376
+   ]
+  }
+ },
+ "late": {
+  "current_candidates": {
+   "n": 19815,
+   "mean_bp": 7.664,
+   "ci": [
+    -8.24809,
+    24.46137
+   ],
+   "share": 0.033
+  },
+  "gbb&pred>=q_exp": {
+   "n": 23635,
+   "mean_bp": 24.54,
+   "ci": [
+    8.49076,
+    41.04827
+   ],
+   "share": 0.0394
+  },
+  "gbb&pred>=q_roll": {
+   "n": 23413,
+   "mean_bp": 24.647,
+   "ci": [
+    9.34272,
+    40.82632
+   ],
+   "share": 0.039
+  },
+  "gbb&pred>=q_prev": {
+   "n": 27520,
+   "mean_bp": 33.11,
+   "ci": [
+    18.77625,
+    46.86923
+   ],
+   "share": 0.0459
+  },
+  "q_exp_minus_current": {
+   "diff_bp": 16.875,
+   "ci": [
+    9.3073,
+    24.58516
+   ]
+  },
+  "q_roll_minus_current": {
+   "diff_bp": 16.983,
+   "ci": [
+    9.57217,
+    24.28381
+   ]
+  },
+  "q_prev_minus_current": {
+   "diff_bp": 25.445,
+   "ci": [
+    16.8031,
+    34.85748
+   ]
+  }
+ }
+}
