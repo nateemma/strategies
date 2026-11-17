@@ -69,9 +69,9 @@ the verdict means nothing; it is P1 alongside Story 1.
 
 **Acceptance Scenarios**:
 
-1. **Given** any model, **When** the check runs, **Then** a null model (same fitting procedure, labels permuted in
-   calendar-day blocks) is scored on the same bars and its skill CI contains chance in every era; otherwise the
-   verdict is REFUSED_INSTRUMENT.
+1. **Given** any model, **When** the check runs, **Then** a null model (the model's predictions with calendar days
+   permuted within each fold) is scored on the same bars and its skill CI contains chance in every judged era;
+   otherwise the verdict is REFUSED_INSTRUMENT.
 2. **Given** any model, **When** the check runs, **Then** a positive control (a predictor that is a known function of
    the target with injected noise at a fixed level) is scored and its skill CI excludes chance; otherwise
    REFUSED_INSTRUMENT.
@@ -206,8 +206,13 @@ through the guide's steps by someone who has not read the code, and produces a c
 
 **Instrument checks (refuse rather than report a wrong verdict)**
 
-- **FR-012**: A null model (the linear baseline fitted on labels permuted in calendar-day blocks) MUST score at chance
-  (CI contains 0 for rank correlation / 0.5 for AUC and balanced accuracy) in every era.
+- **FR-012**: A null model (the model's own test predictions with whole calendar days permuted within each fold:
+  same prediction distribution, alignment with outcomes broken) MUST score at chance in every judged era, judged
+  two-sided at 0.001 (|value − chance| < 3.29 × the bootstrap standard error; one permutation's own chance variation
+  would otherwise refuse ~5% of eras, while a broken pipeline shows a very large value); for a constant (collapsed) model the null is unavailable and
+  reported, not a failure. (Changed 2026-11-17 during implementation: a linear model fitted on permuted labels is not
+  a valid chance probe for rank metrics, because rank metrics ignore scale and its small random coefficients still
+  project onto informative inputs; a synthetic test showed it rejecting chance.)
 - **FR-013**: A positive control (the model's own target plus a fixed level of seeded noise) MUST score with CI
   excluding chance against the realised forward return (the judged outcome) in every era.
 - **FR-014**: Stored predictions MUST agree with a live re-prediction of the first bars of each fold's test window

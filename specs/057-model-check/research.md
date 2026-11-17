@@ -43,7 +43,10 @@ before `test_start − h` bars (purge ≥ horizon, Constitution XI), from 2021-0
 - persistence: log(close[t] / close[t−h]) (regression score; its sign for classification);
 - linear: ridge (alpha 1.0) / logistic (C 1.0) on standardised inputs (scaler fitted on the fold's training span);
 - tree: histogram gradient boosting, 200 iterations, max depth 3, learning rate 0.05, seed 1;
-- null: the linear baseline fitted on day-block-permuted labels (`research/zlema_oracle/predict.py:day_permute`);
+- null: the model's own test predictions with calendar days permuted within each fold (`day_permute`). Changed during
+  implementation: the linear baseline fitted on permuted labels is not a valid chance probe for rank metrics (scale-
+  free metrics let its small random coefficients project onto informative inputs; test_instrument showed it
+  rejecting chance in a synthetic late era);
 - positive control: target + N(0, (3 × sd(target))²), seed 1 (expected rank IC ≈ 0.3).
 
 **Rationale**: the question is "does the network add anything beyond simple models on the same inputs?"; last-bar

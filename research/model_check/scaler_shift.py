@@ -22,9 +22,11 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import RobustScaler
 
+
 STRAT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(STRAT))
-from utils.DataframePopulator import DataframePopulator, DatasetType  # noqa: E402
+from utils.DataframePopulator import DataframePopulator, DatasetType
+
 
 HERE = Path(__file__).resolve().parent
 DATA = STRAT.parent / "data" / "binanceus"

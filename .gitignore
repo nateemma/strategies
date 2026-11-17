@@ -103,3 +103,10 @@ NNNC/NNNC_W_FREE_WX_*.py
 NNNC/NNNC_W_FREE_WX_*.json
 NNNC/NNNC_W_FREE_Y22_WX_*.py
 NNNC/NNNC_W_FREE_Y22_WX_*.json
+
+# 057 model check: generated run tables (the judged report.json / card.md are committed)
+research/model_check/runs/**
+!research/model_check/runs/*/
+!research/model_check/runs/*/report.json
+!research/model_check/runs/*/card.md
+research/model_check/pred_f08_*.parquet

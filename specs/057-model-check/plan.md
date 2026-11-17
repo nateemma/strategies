@@ -102,7 +102,12 @@ specs/057-model-check/
 research/model_check/
 ├── __init__.py
 ├── __main__.py              # CLI: predict | inputs | score | card | all
-├── preregistration.json     # pass bar 057-v1 + XI treatment (committed before the first predict)
+├── preregistration.json     # pass bar 057-v1, eras per model, thresholds (committed before the first predict)
+├── scaler_shift.py          # M1: per-fold scaler refit vs the global (-> scaler_shift.json)
+├── build_scaler.py          # M2: f08 per-fold scaler, classes, plans, --run
+├── judge_scaler.py          # M2 verdict (-> verdict_scaler.json); preregistration_scaler.json
+├── build_warmup.py          # M3: 4,096-bar warm-up f08 inference + bwv book (preregistration_warmup.json)
+├── judge_warmup.py          # M3 verdict (-> verdict_warmup.json)
 ├── core/
 │   ├── spec.py              # ModelSpec, adapter registry
 │   ├── predict.py           # the single inference pass (busy/prereg refusal), replay check

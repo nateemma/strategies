@@ -12,14 +12,15 @@ import pickle
 import subprocess
 import sys
 
-from sklearn.preprocessing import RobustScaler
-
-from research.atr_sizer.build import B150, HERE as ATR
+from research.atr_sizer.build import B150
+from research.atr_sizer.build import HERE as ATR
 from research.book_gates.arms_volreg import C1
 from research.burst_sizer.run import busy
 from research.model_check.scaler_shift import HERE, STRAT, pooled, ts
 from research.zlema_oracle import zo
 from research.zlema_target.build import FOLDS
+from sklearn.preprocessing import RobustScaler
+
 
 PREREG = HERE / "preregistration_scaler.json"
 SRC = "plan_tgt_raw16.json"
@@ -44,7 +45,7 @@ def classes() -> None:
     head = "# pragma pylint: disable=C0103, C0114, C0115, C0116, C0301\n# type: ignore\n"
     imp = "import sys\nfrom pathlib import Path\n\nsys.path.append(str(Path(__file__).parent))\n\n"
     (STRAT / "NNPredict" / f"{CLS}.py").write_text(
-        head + f'"""057 M2: tgt_raw16 with the f08 per-fold main scaler (research/model_check/build_scaler.py; GENERATED)."""\n\n'
+        head + '"""057 M2: tgt_raw16 with the f08 per-fold main scaler (research/model_check/build_scaler.py; GENERATED)."""\n\n'
         + imp + "from NNP_TGT_RAW16 import NNP_TGT_RAW16  # noqa: E402\n\n\n"
         f'class {CLS}(NNP_TGT_RAW16):\n    main_scaler_name = "{NAME}"\n')
     bw = json.loads((ATR / "bw_cuts.json").read_text())

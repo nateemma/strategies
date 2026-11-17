@@ -17,19 +17,19 @@ are written before the code they test.
 
 ## Phase 1: Setup
 
-- [ ] T001 Create package skeleton `research/model_check/{__init__.py,__main__.py}`, `research/model_check/core/__init__.py`, `research/model_check/adapters/__init__.py`, `research/model_check/tests/__init__.py`; add `research/model_check/runs/` to the nested repo's `.gitignore` except `runs/*/report.json` and `runs/*/card.md`
-- [ ] T002 [P] Write `research/model_check/tests/conftest.py` with a synthetic model factory: N pairs × M folds of 15m bars, a known target, `pred = a·target + noise` (a and noise configurable), inputs that contain / do not contain the signal, seeded
+- [X] T001 Create package skeleton (`__main__.py` lands with the CLI in T019) `research/model_check/{__init__.py,__main__.py}`, `research/model_check/core/__init__.py`, `research/model_check/adapters/__init__.py`, `research/model_check/tests/__init__.py`; add `research/model_check/runs/` to the nested repo's `.gitignore` except `runs/*/report.json` and `runs/*/card.md`
+- [X] T002 [P] Write `research/model_check/tests/conftest.py` with a synthetic model factory: N pairs × M folds of 15m bars, a known target, `pred = a·target + noise` (a and noise configurable), inputs that contain / do not contain the signal, seeded
 
 ---
 
 ## Phase 2: Foundational (blocks every story)
 
-- [ ] T003 `research/model_check/core/spec.py`: `ModelSpec` dataclass (fields per data-model.md, incl. `scaler_provenance`), `Adapter` Protocol exactly as contracts/adapter.md, `register()` / `get_adapter(name)` registry, `model_id()` = `<family>__<class>__<plan>`
-- [ ] T004 [P] `research/model_check/core/folds.py`: load and validate a fold plan plus any `--extra-plan`s (reuse `evaluation/foldplan.validate_plan`), era tagging read from the pre-registration's `eras.<model_id>` (`early` / `late` judged, `already_read`, `blind`, `excluded`; an undeclared fold refuses), purge cut `test_start − horizon bars`
-- [ ] T005 [P] `research/model_check/core/stats.py`: rank IC, AUC, balanced accuracy, calendar-day block bootstrap (2,000 draws, seed 1; percentiles as `research/zlema_target/innov.py:ci`), paired-difference CI on shared draws; unit tests in `research/model_check/tests/test_stats.py` (known-answer cases, determinism)
-- [ ] T006 `research/model_check/core/store.py`: run-directory layout, parquet/JSON writers with stable column order and float formatting (byte-identical reruns), staleness stamp (every fold's model-key hash + adapter version + plan sha; repo commit recorded, not used for staleness) and the state machine `planned → predictions_written → baselines_fitted → scored → judged` (data-model.md)
-- [ ] T017 `research/model_check/core/scoring.py`: per fold and per era (eras from the pre-registration), both outcomes, model + every baseline: primary metric, balanced accuracy, CIs, `model-minus-<baseline>` paired CIs → `scores.parquet` (moved to Foundational: the US2 instrument tests need it)
-- [ ] T007 `research/model_check/core/busy.py`: refuse-if-heavy-job check (reuse `research/burst_sizer/run.busy`) and prereg-committed-and-clean check (the 056 `run()` pattern)
+- [X] T003 `research/model_check/core/spec.py`: `ModelSpec` dataclass (fields per data-model.md, incl. `scaler_provenance`), `Adapter` Protocol exactly as contracts/adapter.md, `register()` / `get_adapter(name)` registry, `model_id()` = `<family>__<class>__<plan>`
+- [X] T004 [P] `research/model_check/core/folds.py`: load and validate a fold plan plus any `--extra-plan`s (reuse `evaluation/foldplan.validate_plan`), era tagging read from the pre-registration's `eras.<model_id>` (`early` / `late` judged, `already_read`, `blind`, `excluded`; an undeclared fold refuses), purge cut `test_start − horizon bars`
+- [X] T005 [P] `research/model_check/core/stats.py`: rank IC, AUC, balanced accuracy, calendar-day block bootstrap (2,000 draws, seed 1; percentiles as `research/zlema_target/innov.py:ci`), paired-difference CI on shared draws; unit tests in `research/model_check/tests/test_stats.py` (known-answer cases, determinism)
+- [X] T006 `research/model_check/core/store.py`: run-directory layout, parquet/JSON writers with stable column order and float formatting (byte-identical reruns), staleness stamp (every fold's model-key hash + adapter version + plan sha; repo commit recorded, not used for staleness) and the state machine `planned → predictions_written → baselines_fitted → scored → judged` (data-model.md)
+- [X] T017 `research/model_check/core/scoring.py`: per fold and per era (eras from the pre-registration), both outcomes, model + every baseline: primary metric, balanced accuracy, CIs, `model-minus-<baseline>` paired CIs → `scores.parquet` (moved to Foundational: the US2 instrument tests need it)
+- [X] T007 `research/model_check/core/busy.py`: refuse-if-heavy-job check (reuse `research/burst_sizer/run.busy`) and prereg-committed-and-clean check (the 056 `run()` pattern)
 
 **Checkpoint**: core primitives tested; no model family code yet.
 
@@ -43,18 +43,18 @@ are written before the code they test.
 
 ### Tests (write first, must fail)
 
-- [ ] T008 [P] [US2] `tests/test_instrument.py`: target+noise model → positive control and model above chance; pure-noise model → null at chance and MODEL_FAIL; scorer fed labels shifted by one fold → REFUSED_INSTRUMENT naming the check
-- [ ] T009 [P] [US2] `tests/test_artefacts.py` (XI 1.2.0): a shared `fixed_input_scaler` with a fit-span record → permitted, per-column shift vs a RobustScaler refit on the training span reported (FR-016a), SHORT_HISTORY when the largest centre shift > 0.05; a shared `other` artefact (e.g. class weights, PCA) or any artefact fitted over the test window → fold VOID, excluded and named
-- [ ] T010 [P] [US2] `tests/test_replay.py`: replay of the first N test bars with the full pass's load start passes at identical predictions and fails above 1e-5 abs with the fold named; a replay with a shorter load start on a causal-normalised input is shown to differ (guards against the mid-window design)
-- [ ] T010b [P] [US2] `tests/test_warmup.py`: a synthetic causal input with window W and inference warm-up < W → `short_warmup` bars tagged and skill reported on both subsets (FR-016b)
+- [X] T008 [P] [US2] `tests/test_instrument.py`: target+noise model → positive control and model above chance; pure-noise model → null at chance and MODEL_FAIL; scorer fed labels shifted by one fold → REFUSED_INSTRUMENT naming the check
+- [X] T009 [P] [US2] `tests/test_artefacts.py` (XI 1.2.0): a shared `fixed_input_scaler` with a fit-span record → permitted, per-column shift vs a RobustScaler refit on the training span reported (FR-016a), SHORT_HISTORY when the largest centre shift > 0.05; a shared `other` artefact (e.g. class weights, PCA) or any artefact fitted over the test window → fold VOID, excluded and named
+- [X] T010 [P] [US2] `tests/test_replay.py`: replay of the first N test bars with the full pass's load start passes at identical predictions and fails above 1e-5 abs with the fold named; a replay with a shorter load start on a causal-normalised input is shown to differ (guards against the mid-window design)
+- [X] T010b [P] [US2] `tests/test_warmup.py`: a synthetic causal input with window W and inference warm-up < W → `short_warmup` bars tagged and skill reported on both subsets (FR-016b)
 
 ### Implementation
 
-- [ ] T011 [US2] `core/baselines.py`: persistence, linear (ridge α 1 / logistic C 1, standardised on the training span), tree (HistGradientBoosting 200 it, depth 3, lr 0.05, seed 1), null (linear on day-block-permuted labels, `research/zlema_oracle/predict.py:day_permute`), positive control (own target + N(0, (3·sd)²), seed 1, judged against the realised forward return); per-fold fit on the purged training span only; `unavailable:<reason>` on failure (research.md R4)
-- [ ] T012 [US2] `core/instrument.py`: null_at_chance, positive_control_above_chance (per era), replay_agreement (seeded ≥ 200 bars/fold), label_agreement (≥ 99.5%), fitted-artefact provenance (XI 1.2.0: fixed input scaler permitted + shift table `scaler_exposure.parquet` + SHORT_HISTORY flag; any other shared/test-span artefact → VOID), warm-up parity (FR-016b), collapsed folds (pred sd < 1% of target sd); returns the InstrumentCheck block
-- [ ] T013 [US2] `core/verdict.py`: pass bar `057-v1` (FR-018) read from `preregistration.json`; REFUSED_INSTRUMENT if any of FR-012–FR-015 fail; VOID folds excluded and named; per-head verdict + conditions (no provisional label: XI 1.2.0)
+- [X] T011 [US2] `core/baselines.py`: persistence, linear (ridge α 1 / logistic C 1, standardised on the training span), tree (HistGradientBoosting 200 it, depth 3, lr 0.05, seed 1), null (the model's predictions with calendar days permuted within the fold; see research.md R4 change note), positive control (own target + N(0, (3·sd)²), seed 1, judged against the realised forward return); per-fold fit on the purged training span only; `unavailable:<reason>` on failure (research.md R4)
+- [X] T012 [US2] `core/instrument.py`: null_at_chance, positive_control_above_chance (per era), replay_agreement (seeded ≥ 200 bars/fold), label_agreement (≥ 99.5%), fitted-artefact provenance (XI 1.2.0: fixed input scaler permitted + shift table `scaler_exposure.parquet` + SHORT_HISTORY flag; any other shared/test-span artefact → VOID), warm-up parity (FR-016b), collapsed folds (pred sd < 1% of target sd); returns the InstrumentCheck block
+- [X] T013 [US2] `core/verdict.py`: pass bar `057-v1` (FR-018) read from `preregistration.json`; REFUSED_INSTRUMENT if any of FR-012–FR-015 fail; VOID folds excluded and named; per-head verdict + conditions (no provisional label: XI 1.2.0)
 
-**Checkpoint**: T008–T010b pass.
+**Checkpoint**: T008–T010b pass (24 tests; 16/16 synthetic worlds give the right verdict). Implementation note: the null is the model's own predictions day-permuted within each fold, judged two-sided at 0.001 (spec FR-012 change note).
 
 ---
 

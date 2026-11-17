@@ -13,14 +13,14 @@ import sys
 
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
-
 from research.atr_sizer.judge import trades
 from research.burst_sizer.run import busy
 from research.model_check.scaler_shift import DATA, HERE, STRAT
 from research.zlema_oracle import zo
 from research.zlema_target import innov as I
 from research.zlema_target.build import FOLDS
+from scipy.stats import spearmanr
+
 
 OUT = HERE / "verdict_scaler.json"
 TEST = "20241221-20250321"
@@ -56,7 +56,7 @@ def outcomes(pairs) -> pd.DataFrame:
         fwd[:-H] = np.log(c[H:] / o[1:len(df) - H + 1])
         try:
             lab = s.get_training_labels(DataframePopulator().add_indicators(df.copy(), dataset_type=DatasetType.MINIMAL))
-        except Exception as e:  # noqa: BLE001 -- reported, not judged
+        except Exception as e:
             print("own target unavailable:", e)
             lab = np.full(len(df), np.nan)
         rows.append(pd.DataFrame({"date": df["date"], "pair": pair, "fwd_ret": fwd, "own": np.asarray(lab, float)}))

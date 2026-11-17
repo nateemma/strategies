@@ -15,6 +15,7 @@ All tables are per model under test, stored under `research/model_check/runs/<MO
 | `input_columns` | the model's own inputs, in order | baselines fit on these, at the signal bar |
 | `label(df) -> array` | the model's own training target, via the model class's label method | must match training on ≥ 99.5% of bars |
 | `training_records(fold)` | per-epoch loss / stop epoch if saved, else `None` | absent fields → "unavailable" |
+| `warmup(fold)` | inference warm-up bars and the causal normaliser window | drives warm-up parity (FR-016b) |
 | `scaler_provenance(fold)` | every fitted scaler on the inputs: file, hash, columns, fit span if recorded | from the fold's model manifest |
 | `seeds` | other plans that are the same model under another seed | optional |
 
