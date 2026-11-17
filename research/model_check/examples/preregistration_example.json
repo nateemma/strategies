@@ -1,0 +1,9 @@
+{
+ "feature": "057 worked example: the pass bar the guide's example model is checked against",
+ "note": "For your own model copy this file, set your model's eras, commit it, then run the check. Changing it after reading a card requires a committed amendment that says what you saw.",
+ "pass_bar": {"version": "057-v1", "beat": ["persistence", "linear"]},
+ "draws": 2000, "seed": 1, "cost_bp": 10.0, "short_history_threshold": 0.05, "label_agreement_min": 0.995,
+ "collapse_ratio": 0.01, "replay": {"bars": 200, "tol": 1e-5},
+ "states": {"bbw_hi": {"trail_bars": 2880}},
+ "eras": {"example_ridge__RidgeExample__ridge_example": {"f00": "excluded", "f01": "early", "f02": "early", "f03": "late", "f04": "late", "f05": "blind"}}
+}

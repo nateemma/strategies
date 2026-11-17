@@ -110,3 +110,4 @@ research/model_check/runs/**
 !research/model_check/runs/*/report.json
 !research/model_check/runs/*/card.md
 research/model_check/pred_f08_*.parquet
+research/model_check/examples/_world/

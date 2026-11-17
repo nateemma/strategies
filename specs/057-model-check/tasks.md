@@ -108,10 +108,10 @@ are written before the code they test.
 
 ## Phase 7: User Story 5 — a model the repo has never seen (P3)
 
-- [ ] T031 [P] [US5] `research/model_check/adapters/example_ridge.py` + its minimal strategy/plan fixture (a ridge regressor on a few causal inputs, two short folds, CPU, trains in the fixture only — the check itself still never trains)
-- [ ] T032 [US5] `docs/MODEL_CHECK.md`: what the check answers and what it does not (Constitution III), run commands, how to read each card section, adding an adapter step by step with the example, XI/scaler provenance requirements for adapters
-- [ ] T033 [US5] `tests/test_example_adapter.py`: example adapter produces a card; assert no file under `research/model_check/core/` changed (SC-005)
-- [ ] T034 [US5] Pointer in `AGENT_GUIDE.md` ("before backtesting a new model's arms, run the model check") — guidance only; making it mandatory is a separate constitution amendment
+- [X] T031 [P] [US5] `research/model_check/adapters/example_ridge.py` + `examples/ridge_world.py` (synthetic OHLCV + exogenous `flow`, per-fold ridge models trained by the example itself, plan JSON) + `examples/preregistration_example.json`; core gained one general feature in its own commit (f6238709: --plan accepts a JSON path) (a ridge regressor on a few causal inputs, two short folds, CPU, trains in the fixture only — the check itself still never trains)
+- [X] T032 [US5] `docs/MODEL_CHECK.md`: what the check answers and what it does not (Constitution III), run commands, how to read each card section, adding an adapter step by step with the example, XI/scaler provenance requirements for adapters
+- [X] T033 [US5] `tests/test_example_adapter.py`: example adapter produces a card; assert no file under `research/model_check/core/` changed (SC-005)
+- [X] T034 [US5] Pointer in `AGENT_GUIDE.md` ("before backtesting a new model's arms, run the model check") — guidance only; making it mandatory is a separate constitution amendment
 
 ---
 

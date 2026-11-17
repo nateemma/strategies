@@ -270,6 +270,11 @@ harness are in `evaluation/README.md`; why 15 folds (the power measurement) is i
 `regime/WALKFORWARD_POWER.md`; the early/late convention is in `evaluation/halves.py`. This
 section collects the conventions that studies have converged on.
 
+**Check the model before backtesting its arms (057).** `python -m research.model_check all --adapter <family>
+--plan <plan>` scores a trained model's out-of-sample predictions with no trading framework, against persistence /
+linear / tree baselines on the same inputs, with null and positive-control self-checks, and gives a pre-registered
+verdict (guide: `docs/MODEL_CHECK.md`). Guidance, not yet a gate: making it mandatory is a constitution amendment.
+
 **Geometry.** Training always starts on 2021-01-01 and covers at least 730 days; each test fold
 is the next 90 days. That gives 15 folds, `f00` (test 2023-01-01 → 2023-04-01) to `f14` (test
 2026-06-14 → 2026-09-07). Each fold's model is trained on its own training window only, so
