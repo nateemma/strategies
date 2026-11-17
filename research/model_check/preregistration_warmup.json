@@ -1,0 +1,20 @@
+{
+ "feature": "057-M3-warmup-sensitivity",
+ "status": "REGISTERED 2026-11-17 on commit, BEFORE the 4,096-bar warm-up inference or backtest is run. User decision 2026-11-17: 'yes, add the backtest warmup gap' (specs/057-model-check plan.md warm-up section, task T022d).",
+ "question": "tgt_raw16 runs with startup_candle_count 64 while its raw8 inputs are causally z-scored over up to 2,880 bars (min 96), so inference / backtests see raw8 = 0 for the first ~32 bars of each fold and short-window z-scores for ~30 days, unlike training. Does giving inference a 4,096-bar warm-up (same weights) change what f08 predicts or earns?",
+ "disclosure": "Read before this file: the 057 f08 dry run (T021): predict_gain rank IC vs the realised 16-bar return 0.0353, CI [0.0011, 0.0698]; short-warm-up share 0.326 of f08 test bars; the 056q bwv_b150 f08 book (net5 -30.02, 288 trades) and M2.",
+ "arm": "NNP_TGT_RAW16_WU = NNP_TGT_RAW16 with startup_candle_count 4096 and MODEL_TRAINED_WITH {'startup_candle_count': 64} (the 039 REVX pattern), so its model key resolves to the existing tgt_raw16 f08 weights (checked before running; refuse otherwise). Plans tgt_raw16_wu (f08, config_wf.json, model_source NNP_TGT_RAW16, strict) and bwv_wu (f08, stake-150 config, the 056q bb_width + volreg C1 book on the WU class, strict).",
+ "comparison (f08 test window 20241221-20250321)": {
+  "pred_rank_corr": "Spearman between the two predict_gain series over every f08 test bar",
+  "rank_ic": "Spearman of predict_gain vs the realised log(close[t+16]/open[t+1]) (gap-filled frames) per model; difference CI by 2000-draw calendar-day bootstrap (seed 1)",
+  "book": "bwv_wu net5 minus bwv_b150 f08 net5, daily paired, same bootstrap",
+  "reported": "rank IC on the short-warm-up bars (first 2,880 bars after the 64-bar load start) and on the rest, for both models"
+ },
+ "rule": {
+  "IMMATERIAL": "pred_rank_corr >= 0.8 AND the rank_ic difference CI contains 0 AND the book difference CI contains 0",
+  "MATERIAL": "otherwise",
+  "consequence": "IMMATERIAL -> the 057 tgt_raw16 card is produced on the existing 64-bar inference with warm-up parity reported. MATERIAL -> a warm-up fix for NNPredict (longer inference warm-up pinned as above, re-checked) becomes its own feature before the judged tgt_raw16 card, and every 056 conclusion is re-read with it.",
+  "power": "one fold; any difference is the warm-up's (same weights, deterministic inference)"
+ },
+ "nothing_adopted": true
+}
