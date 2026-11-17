@@ -1,0 +1,209 @@
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+{
+ "k_prior_distribution_bwf_b150": {
+  "0": 1558,
+  "1": 612,
+  "2": 331,
+  "3": 183,
+  "4": 222,
+  "5": 74,
+  "6": 54,
+  "7": 58,
+  "8": 91,
+  "9": 62,
+  "10": 16
+ },
+ "cuts": {
+  "K2": {
+   "K": 2,
+   "books": {
+    "bwf_b150": {
+     "early": {
+      "n": 1689,
+      "affected_share": 0.3612,
+      "net5": 397.84,
+      "affected_net5": 516.64,
+      "affected_per_trade": 0.847,
+      "affected_win_rate": 0.649,
+      "halved_book_net5": 139.52,
+      "placebo_median": 324.32,
+      "placebo_p95": 381.76,
+      "rank_vs_placebo": 201
+     },
+     "late": {
+      "n": 1572,
+      "affected_share": 0.306,
+      "net5": 90.17,
+      "affected_net5": -7.52,
+      "affected_per_trade": -0.016,
+      "affected_win_rate": 0.59,
+      "halved_book_net5": 93.93,
+      "placebo_median": 78.77,
+      "placebo_p95": 159.87,
+      "rank_vs_placebo": 77
+     }
+    },
+    "ctl_b150": {
+     "early": {
+      "n": 2860,
+      "affected_share": 0.4357,
+      "net5": 33.84,
+      "affected_net5": 550.27,
+      "affected_per_trade": 0.442,
+      "affected_win_rate": 0.621,
+      "halved_book_net5": -241.29
+     },
+     "late": {
+      "n": 2662,
+      "affected_share": 0.4192,
+      "net5": -683.15,
+      "affected_net5": -182.9,
+      "affected_per_trade": -0.164,
+      "affected_win_rate": 0.555,
+      "halved_book_net5": -591.71
+     }
+    },
+    "bwf15": {
+     "f15": {
+      "n": 206,
+      "affected_share": 0.3447,
+      "net5": -47.91,
+      "affected_net5": 21.79,
+      "affected_per_trade": 0.307,
+      "affected_win_rate": 0.577,
+      "halved_book_net5": -58.81
+     }
+    },
+    "ctl15": {
+     "f15": {
+      "n": 382,
+      "affected_share": 0.466,
+      "net5": -158.75,
+      "affected_net5": -10.97,
+      "affected_per_trade": -0.062,
+      "affected_win_rate": 0.556,
+      "halved_book_net5": -153.27
+     }
+    },
+    "bwf_b150_volreg_on": {
+     "early": {
+      "n": 1322,
+      "affected_share": 0.3427,
+      "net5": 568.72,
+      "affected_net5": 529.87,
+      "affected_per_trade": 1.17,
+      "affected_win_rate": 0.675,
+      "halved_book_net5": 303.78,
+      "placebo_median": 468.66,
+      "placebo_p95": 526.02,
+      "rank_vs_placebo": 201
+     },
+     "late": {
+      "n": 1133,
+      "affected_share": 0.316,
+      "net5": 230.56,
+      "affected_net5": 105.87,
+      "affected_per_trade": 0.296,
+      "affected_win_rate": 0.645,
+      "halved_book_net5": 177.63,
+      "placebo_median": 199.11,
+      "placebo_p95": 267.03,
+      "rank_vs_placebo": 134
+     }
+    }
+   },
+   "a": false,
+   "b": false,
+   "c": true,
+   "verdict": "FAIL"
+  },
+  "K3": {
+   "K": 3,
+   "books": {
+    "bwf_b150": {
+     "early": {
+      "n": 1689,
+      "affected_share": 0.2439,
+      "net5": 397.84,
+      "affected_net5": 534.56,
+      "affected_per_trade": 1.297,
+      "affected_win_rate": 0.684,
+      "halved_book_net5": 130.56
+     },
+     "late": {
+      "n": 1572,
+      "affected_share": 0.2214,
+      "net5": 90.17,
+      "affected_net5": 50.45,
+      "affected_per_trade": 0.145,
+      "affected_win_rate": 0.601,
+      "halved_book_net5": 64.94
+     }
+    },
+    "ctl_b150": {
+     "early": {
+      "n": 2860,
+      "affected_share": 0.3105,
+      "net5": 33.84,
+      "affected_net5": 438.59,
+      "affected_per_trade": 0.494,
+      "affected_win_rate": 0.628,
+      "halved_book_net5": -185.45
+     },
+     "late": {
+      "n": 2662,
+      "affected_share": 0.3099,
+      "net5": -683.15,
+      "affected_net5": -106.78,
+      "affected_per_trade": -0.129,
+      "affected_win_rate": 0.549,
+      "halved_book_net5": -629.77
+     }
+    },
+    "bwf15": {
+     "f15": {
+      "n": 206,
+      "affected_share": 0.1505,
+      "net5": -47.91,
+      "affected_net5": 36.73,
+      "affected_per_trade": 1.185,
+      "affected_win_rate": 0.677,
+      "halved_book_net5": -66.28
+     }
+    },
+    "ctl15": {
+     "f15": {
+      "n": 382,
+      "affected_share": 0.2513,
+      "net5": -158.75,
+      "affected_net5": -40.66,
+      "affected_per_trade": -0.424,
+      "affected_win_rate": 0.51,
+      "halved_book_net5": -138.42
+     }
+    },
+    "bwf_b150_volreg_on": {
+     "early": {
+      "n": 1322,
+      "affected_share": 0.2307,
+      "net5": 568.72,
+      "affected_net5": 594.75,
+      "affected_per_trade": 1.95,
+      "affected_win_rate": 0.748,
+      "halved_book_net5": 271.34
+     },
+     "late": {
+      "n": 1133,
+      "affected_share": 0.2224,
+      "net5": 230.56,
+      "affected_net5": 115.5,
+      "affected_per_trade": 0.458,
+      "affected_win_rate": 0.667,
+      "halved_book_net5": 172.81
+     }
+    }
+   }
+  }
+ }
+}
