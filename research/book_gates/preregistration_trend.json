@@ -1,0 +1,15 @@
+{
+ "feature": "056r-market-trend-gate-screen",
+ "status": "REGISTERED 2026-11-16 on commit, BEFORE any trailing-book-return value is joined to a tgt_raw16 trade. User decision 2026-11-16: the three entry-side fixes in sequence; this is option 2 (pause entries when the book's trailing return is negative). Written while the 056q volreg arms run; no 056q arm result has been read.",
+ "question": "Does skipping entries when the equal-weight book's trailing return is negative remove losing trades from the stake-150 bb_width-filtered book in BOTH eras, more than a random filter of the same share?",
+ "disclosure": "Motivated by the f15 diagnostic (book -25%/90d, win rate falling through the fold). Read before this file: 056q screen (volreg C1/C2 PASS) and everything in preregistration_volreg.json. 026's btctrend (BTC vs EMA768) STOPPED on the SimpleTrigger gbb book (off state profitable early).",
+ "instrument": "trend_W = mean over the 10 book pairs of log(close_t / close_{t-W}) on the 15m feathers from 2022-01-01 (NaN if < 6 pairs defined), at the signal bar (open_date - 15 min), as-of ffill; NaN = on",
+ "cuts (fixed, not tuned)": {"T7 (primary)": "off when trend_672 (7 days) < 0", "T3 (reported)": "off when trend_288 (3 days) < 0"},
+ "trades": "primary bwf_b150 (f02-f14); reported: ctl_b150, the volreg-C1-on subset of bwf_b150 (stacking), f15 bwf15/ctl15 (seen)",
+ "rule": {
+  "SCREEN PASS (T7, on bwf_b150)": "same as 056q: (a) off-state net5 < 0 in early AND late; (b) gated on-only net5 > 95th pct of 200 same-share random hash filters in >= 1 era and > their median in both; (c) off share in [0.10, 0.70] both eras; (d) late longest off run <= 80% of late off bars",
+  "reported": "the same statistics on the volreg-C1-on subset (does T7 add beyond volreg?), the T7/volreg state correlation over trades, T3",
+  "next": "T7 PASS -> freqtrade arm (pre-registered by amendment; stacked on volreg if 056q's arm passes, else on bwf); T7 FAIL -> report and move to option 3"
+ },
+ "nothing_adopted": true
+}
