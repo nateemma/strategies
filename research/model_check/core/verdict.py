@@ -21,6 +21,8 @@ def instrument_failures(inst: dict) -> list[str]:
     bad = []
     for name in ("null_at_chance", "positive_control_above_chance"):
         for era, ok in inst.get(name, {}).items():
+            if ok is None:                   # era not scored (e.g. a one-fold dry run): INCOMPLETE, not a failure
+                continue
             if ok is not True and not (name == "null_at_chance" and ok == "unavailable"):
                 bad.append(f"{name}[{era}]")
     for fold, r in inst.get("replay_agreement", {}).items():
@@ -49,9 +51,13 @@ def judge(skill_eras: dict, inst: dict, task: str, pass_bar: dict) -> dict:
         for base in pass_bar.get("beat", ("persistence", "linear")):
             bv = b[base][m]["value"]
             conds[f"{era}_beats_{base}"] = bool(np.isfinite(v) and (not np.isfinite(bv) or v > bv))
+    missing = [k for k, v in conds.items() if k.endswith("_present") and not v]
     if bad:
         verdict = "REFUSED_INSTRUMENT"
+    elif missing:
+        verdict = "INCOMPLETE"
     else:
         verdict = "MODEL_PASS" if all(conds.values()) else "MODEL_FAIL"
-    return {"verdict": verdict, "conditions": conds, "instrument_failures": bad, "pass_bar": pass_bar["version"],
+    return {"verdict": verdict, "conditions": conds, "instrument_failures": bad, "missing_eras": missing,
+            "pass_bar": pass_bar["version"],
             "meaning": ELIGIBILITY}

@@ -71,7 +71,8 @@ def artefacts(prov: list[dict], fold: Fold, short_history_threshold: float) -> d
             end = end.tz_localize("UTC")
         over_test = end is not None and end >= fold.test_start
         r = {"kind": a["kind"], "file": a.get("file"), "hash": a.get("hash"), "shared": bool(a.get("shared")),
-             "fit_span": span, "fitted_over_test_window": bool(over_test) if end is not None else "unknown"}
+             "fit_span": span, "fitted_over_test_window": bool(over_test) if end is not None else "unknown",
+             "hash_matches_current": a.get("hash_matches_current", "unknown")}
         if a.get("hash_matches_current") is False:
             void.append(f"{a.get('file')}: file changed since the model was trained (manifest hash mismatch)")
         if a["kind"] == "fixed_input_scaler":

@@ -120,7 +120,15 @@ class NNPredictAdapter:
         from utils.DataframePopulator import DatasetType
 
         strat = self._frame_strat
-        df = pd.read_feather(ROOT / "user_data" / "data" / "binanceus" / f"{pair.replace('/', '_')}-15m.feather")
+        strat.iteration_init()               # what populate_indicators does first (creates the populator)
+        strat.training_needed = False        # never trains
+        from freqtrade.data.history import load_pair_history
+
+        # freqtrade's own loader (missing candles filled), exactly as training / backtests / signals see the data;
+        # reading the raw feather instead mis-aligns h-bar labels and returns around data gaps (found by T021)
+        cfg = self._frame_cfg
+        df = load_pair_history(pair, cfg["timeframe"], Path(cfg["datadir"]), fill_up_missing=True,
+                               data_format=cfg.get("dataformat_ohlcv", "feather"))
         df = strat.check_precision_columns(df)
         df = strat.dataframePopulator.add_indicators(df, dataset_type=DatasetType.MINIMAL)
         df = strat.add_additional_indicators(df)
@@ -132,8 +140,8 @@ class NNPredictAdapter:
         return out
 
     def _input_columns(self, plan: dict) -> list[str]:
-        strat, _ = self._context(self._any_fold_class(plan), self._config(plan))
-        self._frame_strat = strat
+        strat, cfg = self._context(self._any_fold_class(plan), self._config(plan))
+        self._frame_strat, self._frame_cfg = strat, cfg
         probe = self._frame(self.pairs(plan)[0])
         return [c for c in probe.columns if c not in ("date", "open", "high", "low", "close", "volume", "__label")]
 
@@ -155,6 +163,8 @@ class NNPredictAdapter:
         same = total = 0
         from utils.DataframePopulator import DatasetType
 
+        strat.iteration_init()
+        strat.training_needed = False
         for pair, df in data.items():
             df = strat.check_precision_columns(df)
             df = strat.dataframePopulator.add_indicators(df, dataset_type=DatasetType.MINIMAL)

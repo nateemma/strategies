@@ -65,3 +65,11 @@ def test_null_catches_a_pipeline_that_does_not_permute(prereg, monkeypatch):
     r = _run("skilled", prereg)["heads"]["y"]
     assert r["verdict"]["verdict"] == "REFUSED_INSTRUMENT"
     assert "null_at_chance[early]" in r["verdict"]["instrument_failures"]
+
+
+def test_missing_judged_era_is_incomplete_not_refused(prereg):
+    table, train, folds = world("skilled")
+    table = table[table["era"] != "early"]
+    r = evaluate(table, train, folds, spec(), prereg, provenance=permitted_scaler(folds), replay=replay_ok(folds),
+                 label_agreement=1.0, draws=300)["heads"]["y"]
+    assert r["verdict"]["verdict"] == "INCOMPLETE" and r["verdict"]["instrument_failures"] == []
