@@ -1,0 +1,30 @@
+{
+ "feature": "057h-2022-distant-era-read",
+ "status": "REGISTERED 2026-11-17 on commit, BEFORE any 2022 model is trained or any 2022 bar is scored. User decision 2026-11-17: 'yes, do 1 and keep f16 as is' (1 = a 2022 fold, trained on data before it, as an earlier, distant-era read of the confirmed q90 entry).",
+ "question": "In 2022 (the hostile bear year; no 056/057 book test has used it), does the confirmed q90 entry (057g) beat the current entry and ten random confirmed-gbb subsets on the stake-150 book?",
+ "disclosure": "Read before this file: all 056/057 in-sample results on 2023-01..2026-09 (f00-f14) and f15, including 057g (early +60 n.s., late +20 PASS, f15 +53). 2022 has been used in this line only as TRAINING data for the f00-f15 models; the 2021-2022 era was studied for other strategies (NNNC 028 bear tests, 051/052 bear anatomy, 2022 width-book loss ~12%), so the market's 2022 character is known, but no tgt_raw16 / NNPredict / q90 number on 2022 has been computed or read.",
+ "folds (anchored, 90-day tests, the harness pattern)": {
+  "y1": "train 2021-01-01 .. 2021-12-31, test 2022-01-01 .. 2022-04-01",
+  "y2": "train 2021-01-01 .. 2022-03-31, test 2022-04-01 .. 2022-06-30",
+  "y3": "train 2021-01-01 .. 2022-06-29, test 2022-06-30 .. 2022-09-28",
+  "y4": "train 2021-01-01 .. 2022-09-27, test 2022-09-28 .. 2022-12-27",
+  "deviation": "training spans 365-635 days (the harness minimum is 730); AAVE, AVAX, DOT, LINK, NEAR start mid-2021 to Jan 2022, so early training has fewer pairs"
+ },
+ "training": "tgt_raw16 y1-y4 trained ONCE each by a stake-900 plan tgt_raw16_y22 (NNP_TGT_RAW16, config_wf.json, same settings and seed as plan_tgt_raw16); every stake-150 arm reuses those weights via model_source, FT_MODEL_EVAL_STRICT=1.",
+ "cuts (fixed by rule before any arm runs)": "y2 = 90th percentile of y1's out-of-sample predict_gain over its whole test window, ten pairs pooled; y3 from y2; y4 from y3 (the 057e rule). y1 has no previous fold: its cut is the 90th percentile of y1's own predictions over 2022-01-01 .. 2022-01-30, and NO arm's trades opened before 2022-01-31 are judged (they are reported). Predictions come from one strict inference pass per fold (research/model_check nnpredict adapter); written to cuts_y2022.json before any arm is backtested.",
+ "arms (config_wf_b150w.json, y1-y4)": {
+  "ctl22": "the current entry (model rolling-z AND gbb), strategy exits",
+  "q90c22": "confirmed q90 entry (Q90_CONFIRM 2), strategy exits — JUDGED",
+  "pcc01_22 .. pcc10_22": "gbb on the bar and the bar before AND seeded hash < 0.2134, seeds 861..870, strategy exits",
+  "q9022": "plain (first-bar) q90 entry, reported"
+ },
+ "instrument": "REFUSED unless >= 99% of q90c22 executed trades have the rule on the signal bar and the bar before (stored fold predictions + gbb), >= 99% of placebo trades satisfy their rule, and every arm's model key equals tgt_raw16's for its fold",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15, trade counts, net5 per 10k stake-hours, per-quarter net5 and the stake-900 control reported",
+ "rule": {
+  "PASS": "over 2022-01-31 .. 2022-12-27: (a) q90c22 net5 > ctl22 net5; AND (b) daily net5 of q90c22 minus the MEAN daily net5 of pcc01..10, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "power": "about 11 months: a FAIL on (b) with (a) true is 'direction holds, not significant', not a reversal",
+  "one_shot": "run once; nothing changes after any 2022 result is read",
+  "meaning": "PASS = the confirmed entry's gain holds in a distant, hostile era it was not designed on; adoption is a separate decision; nothing adopted"
+ },
+ "nothing_adopted": true
+}
