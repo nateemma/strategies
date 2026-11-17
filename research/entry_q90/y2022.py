@@ -241,7 +241,9 @@ def judge() -> int:
            "unjudged_january_net5": {k: round(float(v[~v.judged].net5.sum()), 2) for k, v in arms_.items()
                                      if k in ("ctl22", "q90c22", "q9022")},
            "a": bool(net["q90c22"] > net["ctl22"]), "b": bool(ci[0] > 0)}
-    ctl900 = zo._trades(json.loads((FOLDS / f"plan_{TRAIN}.json").read_text()))
+    tp = json.loads((FOLDS / f"plan_{TRAIN}.json").read_text())
+    tp["folds"] = [f for f in tp["folds"] if f["fold_id"] in {t[0] for t in TESTS}]     # amendment 1: no y1
+    ctl900 = zo._trades(tp)
     doc["stake900_control_profit_abs"] = round(float(ctl900.profit_abs.astype(float).sum()), 2)
     doc["verdict"] = "REFUSED_AUDIT" if refused else ("PASS" if doc["a"] and doc["b"] else
                                                       ("FAIL (direction holds, not significant)" if doc["a"] else "FAIL"))
