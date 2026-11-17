@@ -1,0 +1,196 @@
+{
+ "early": {
+  "rule_bars": 21702,
+  "runs": 5630,
+  "trades": 2369,
+  "run_len_median": 2.0,
+  "rule_bar_fwd": {
+   "n": 21702,
+   "mean_bp": 39.54,
+   "ci": [
+    19.76833,
+    58.18174
+   ]
+  },
+  "entered_fwd": {
+   "n": 2369,
+   "mean_bp": 32.072,
+   "ci": [
+    9.32813,
+    53.56712
+   ]
+  },
+  "blocked_fwd": {
+   "n": 19333,
+   "mean_bp": 40.455,
+   "ci": [
+    20.33633,
+    59.04814
+   ]
+  },
+  "entered_minus_blocked": {
+   "diff_bp": -8.383,
+   "ci": [
+    -23.76268,
+    6.64922
+   ]
+  },
+  "first_crossing_fwd": {
+   "n": 5630,
+   "mean_bp": 35.744,
+   "ci": [
+    19.08815,
+    51.85602
+   ]
+  },
+  "later_in_run_fwd": {
+   "n": 16072,
+   "mean_bp": 40.87,
+   "ci": [
+    18.39708,
+    61.38044
+   ]
+  },
+  "first_minus_later": {
+   "diff_bp": -5.125,
+   "ci": [
+    -20.04185,
+    12.74793
+   ]
+  },
+  "trade_pos_share_first": 0.7155,
+  "trade_vs_run": {
+   "entered_bp": 32.07,
+   "run_mean_bp": 47.85,
+   "run_best_bp": 144.57
+  },
+  "exits": {
+   "realised_gross_bp": 8.04,
+   "own_16bar_bp": 32.07,
+   "hold_hours_median": 3.75,
+   "exit_reasons": {
+    "trailing_stop_loss": 0.428,
+    "take_profit": 0.396,
+    "unclog_12h": 0.082,
+    "roi": 0.065,
+    "model_exit ": 0.027
+   },
+   "by_reason_gross_bp": {
+    "model_exit ": 97.3,
+    "roi": 300.1,
+    "stop_loss": -1715.3,
+    "take_profit": 249.9,
+    "trailing_stop_loss": -277.8,
+    "unclog_12h": 89.5,
+    "unclog_1d": 10.6
+   },
+   "by_reason_16bar_bp": {
+    "model_exit ": 34.3,
+    "roi": 177.9,
+    "stop_loss": -899.2,
+    "take_profit": 229.8,
+    "trailing_stop_loss": -174.0,
+    "unclog_12h": 47.2,
+    "unclog_1d": 14.1
+   }
+  }
+ },
+ "late": {
+  "rule_bars": 27520,
+  "runs": 7204,
+  "trades": 1741,
+  "run_len_median": 2.0,
+  "rule_bar_fwd": {
+   "n": 27520,
+   "mean_bp": 33.11,
+   "ci": [
+    18.77625,
+    46.86923
+   ]
+  },
+  "entered_fwd": {
+   "n": 1741,
+   "mean_bp": -1.832,
+   "ci": [
+    -29.84046,
+    26.78123
+   ]
+  },
+  "blocked_fwd": {
+   "n": 25779,
+   "mean_bp": 35.47,
+   "ci": [
+    21.95868,
+    48.85183
+   ]
+  },
+  "entered_minus_blocked": {
+   "diff_bp": -37.302,
+   "ci": [
+    -59.40536,
+    -15.49126
+   ]
+  },
+  "first_crossing_fwd": {
+   "n": 7204,
+   "mean_bp": 16.473,
+   "ci": [
+    -1.04653,
+    32.68319
+   ]
+  },
+  "later_in_run_fwd": {
+   "n": 20316,
+   "mean_bp": 39.009,
+   "ci": [
+    25.12604,
+    53.01125
+   ]
+  },
+  "first_minus_later": {
+   "diff_bp": -22.536,
+   "ci": [
+    -35.02754,
+    -10.95952
+   ]
+  },
+  "trade_pos_share_first": 0.6778,
+  "trade_vs_run": {
+   "entered_bp": -1.83,
+   "run_mean_bp": 1.28,
+   "run_best_bp": 79.9
+  },
+  "exits": {
+   "realised_gross_bp": -2.83,
+   "own_16bar_bp": -1.83,
+   "hold_hours_median": 3.5,
+   "exit_reasons": {
+    "trailing_stop_loss": 0.439,
+    "take_profit": 0.378,
+    "unclog_12h": 0.065,
+    "roi": 0.059,
+    "model_exit ": 0.044
+   },
+   "by_reason_gross_bp": {
+    "force_exit": 53.1,
+    "model_exit ": 95.2,
+    "roi": 300.0,
+    "stop_loss": -1731.5,
+    "take_profit": 271.0,
+    "trailing_stop_loss": -269.5,
+    "unclog_12h": 94.1,
+    "unclog_1d": 13.7
+   },
+   "by_reason_16bar_bp": {
+    "force_exit": 8.0,
+    "model_exit ": 38.7,
+    "roi": 173.8,
+    "stop_loss": -1210.8,
+    "take_profit": 207.7,
+    "trailing_stop_loss": -191.3,
+    "unclog_12h": 35.7,
+    "unclog_1d": -14.9
+   }
+  }
+ }
+}
