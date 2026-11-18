@@ -1,0 +1,218 @@
+{
+ "mt2d_ss": {
+  "20210101-20230101": 0.521,
+  "20210101-20230401": 0.5151,
+  "20210101-20230630": 0.5122,
+  "20210101-20230928": 0.5184,
+  "20210101-20231227": 0.5226,
+  "20210101-20240326": 0.5233,
+  "20210101-20240624": 0.5256,
+  "20210101-20240922": 0.5335,
+  "20210101-20241221": 0.5388,
+  "20210101-20250321": 0.5575,
+  "20210101-20250619": 0.5728,
+  "20210101-20250917": 0.566,
+  "20210101-20251216": 0.5755,
+  "20210101-20260316": 0.5775,
+  "20210101-20260614": 0.5752
+ },
+ "_picks": {
+  "mt2d_ss:f00": {
+   "run_starts": 500,
+   "finite": 500,
+   "entry_threshold": 0.8,
+   "below_share": 0.5
+  },
+  "mt2d_ss:f01": {
+   "run_starts": 963,
+   "finite": 963,
+   "entry_threshold": 0.8,
+   "below_share": 0.5005
+  },
+  "mt2d_ss:f02": {
+   "run_starts": 1201,
+   "finite": 1201,
+   "entry_threshold": 0.8,
+   "below_share": 0.4979
+  },
+  "mt2d_ss:f03": {
+   "run_starts": 1196,
+   "finite": 1196,
+   "entry_threshold": 0.8,
+   "below_share": 0.5008
+  },
+  "mt2d_ss:f04": {
+   "run_starts": 2314,
+   "finite": 2314,
+   "entry_threshold": 0.8,
+   "below_share": 0.5004
+  },
+  "mt2d_ss:f05": {
+   "run_starts": 4606,
+   "finite": 4606,
+   "entry_threshold": 0.8,
+   "below_share": 0.5002
+  },
+  "mt2d_ss:f06": {
+   "run_starts": 4968,
+   "finite": 4968,
+   "entry_threshold": 0.8,
+   "below_share": 0.5
+  },
+  "mt2d_ss:f07": {
+   "run_starts": 5756,
+   "finite": 5756,
+   "entry_threshold": 0.8,
+   "below_share": 0.5005
+  },
+  "mt2d_ss:f08": {
+   "run_starts": 6520,
+   "finite": 6520,
+   "entry_threshold": 0.8,
+   "below_share": 0.4994
+  },
+  "mt2d_ss:f09": {
+   "run_starts": 7003,
+   "finite": 7003,
+   "entry_threshold": 0.8,
+   "below_share": 0.4999
+  },
+  "mt2d_ss:f10": {
+   "run_starts": 5206,
+   "finite": 5206,
+   "entry_threshold": 0.8,
+   "below_share": 0.5
+  },
+  "mt2d_ss:f11": {
+   "run_starts": 6398,
+   "finite": 6398,
+   "entry_threshold": 0.8,
+   "below_share": 0.5
+  },
+  "mt2d_ss:f12": {
+   "run_starts": 3149,
+   "finite": 3149,
+   "entry_threshold": 0.8,
+   "below_share": 0.4995
+  },
+  "mt2d_ss:f13": {
+   "run_starts": 3648,
+   "finite": 3648,
+   "entry_threshold": 0.8,
+   "below_share": 0.5003
+  },
+  "mt2d_ss:f14": {
+   "run_starts": 3504,
+   "finite": 3504,
+   "entry_threshold": 0.8,
+   "below_share": 0.5
+  },
+  "mt2d_sv:f00": {
+   "run_starts": 500,
+   "finite": 500,
+   "entry_threshold": 0.8,
+   "below_share": 0.2
+  },
+  "mt2d_sv:f01": {
+   "run_starts": 963,
+   "finite": 963,
+   "entry_threshold": 0.8,
+   "below_share": 0.2004
+  },
+  "mt2d_sv:f02": {
+   "run_starts": 1201,
+   "finite": 1201,
+   "entry_threshold": 0.8,
+   "below_share": 0.2007
+  },
+  "mt2d_sv:f03": {
+   "run_starts": 1196,
+   "finite": 1196,
+   "entry_threshold": 0.8,
+   "below_share": 0.2007
+  },
+  "mt2d_sv:f04": {
+   "run_starts": 2314,
+   "finite": 2314,
+   "entry_threshold": 0.8,
+   "below_share": 0.2005
+  },
+  "mt2d_sv:f05": {
+   "run_starts": 4606,
+   "finite": 4606,
+   "entry_threshold": 0.8,
+   "below_share": 0.1993
+  },
+  "mt2d_sv:f06": {
+   "run_starts": 4968,
+   "finite": 4968,
+   "entry_threshold": 0.8,
+   "below_share": 0.1995
+  },
+  "mt2d_sv:f07": {
+   "run_starts": 5756,
+   "finite": 5756,
+   "entry_threshold": 0.8,
+   "below_share": 0.2
+  },
+  "mt2d_sv:f08": {
+   "run_starts": 6520,
+   "finite": 6520,
+   "entry_threshold": 0.8,
+   "below_share": 0.2
+  },
+  "mt2d_sv:f09": {
+   "run_starts": 7003,
+   "finite": 7003,
+   "entry_threshold": 0.8,
+   "below_share": 0.2001
+  },
+  "mt2d_sv:f10": {
+   "run_starts": 5206,
+   "finite": 5206,
+   "entry_threshold": 0.8,
+   "below_share": 0.2
+  },
+  "mt2d_sv:f11": {
+   "run_starts": 6398,
+   "finite": 6398,
+   "entry_threshold": 0.8,
+   "below_share": 0.1999
+  },
+  "mt2d_sv:f12": {
+   "run_starts": 3149,
+   "finite": 3149,
+   "entry_threshold": 0.8,
+   "below_share": 0.2001
+  },
+  "mt2d_sv:f13": {
+   "run_starts": 3648,
+   "finite": 3648,
+   "entry_threshold": 0.8,
+   "below_share": 0.2001
+  },
+  "mt2d_sv:f14": {
+   "run_starts": 3504,
+   "finite": 3504,
+   "entry_threshold": 0.8,
+   "below_share": 0.2001
+  }
+ },
+ "mt2d_sv": {
+  "20210101-20230101": 0.491,
+  "20210101-20230401": 0.4937,
+  "20210101-20230630": 0.4918,
+  "20210101-20230928": 0.4965,
+  "20210101-20231227": 0.4966,
+  "20210101-20240326": 0.4911,
+  "20210101-20240624": 0.4923,
+  "20210101-20240922": 0.4887,
+  "20210101-20241221": 0.4944,
+  "20210101-20250321": 0.502,
+  "20210101-20250619": 0.5219,
+  "20210101-20250917": 0.5064,
+  "20210101-20251216": 0.5204,
+  "20210101-20260316": 0.5338,
+  "20210101-20260614": 0.5315
+ }
+}
