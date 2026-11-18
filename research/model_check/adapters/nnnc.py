@@ -77,8 +77,18 @@ class NNMTAdapter(NNNCAdapter):
     version = "1"
     family = "NNMT"
     # NNMT's populate_indicators computes training class weights even at inference, and get_class_weights fails when a
-    # window lacks a class (IndexError at f03 with 3 days); a longer window, same load start, compares the same bars
+    # short window lacks a class (IndexError at f03, where XRP has no data until 2023-07, with 3 and 14 days)
     replay_min_days = 14
+
+    def fold_replay(self, plan: dict, fold: dict, n_bars: int) -> pd.DataFrame:
+        """the short replay; if NNMT's class-weight bug trips on it, the whole test window (same load start, every bar
+        compared: a stronger check, at the cost of a second full pass)."""
+        try:
+            return super().fold_replay(plan, fold, n_bars)
+        except IndexError:
+            print(f"   replay: short window lacks a class (NNMT get_class_weights); full window for {fold['fold_id']}",
+                  flush=True)
+            return self.fold_predictions(plan, fold)
 
     def _heads(self, strat) -> dict[str, str]:
         return {"trading": "p_buy", **{h: f"p_{h}_{cl[BUY]}" for h, cl in strat.HEAD_CLASSES.items()}}
