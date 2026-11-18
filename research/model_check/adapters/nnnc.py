@@ -8,7 +8,7 @@ provenance, label agreement, fold classes) and change only what differs:
         included); horizon HORIZON. No causal input normaliser (inputs go through the fixed main scaler only), so
         warm-up parity has no window.
   NNMT  one multi-task network, scored head by head (contracts/adapter.md: one model per head): `trading` (p_buy,
-        label == BUY) and each auxiliary head with its positive class (HEAD_CLASSES order, index 2: profit, bull,
+        label == BUY) and each TRAINED auxiliary head (task weight > 0) with its positive class (HEAD_CLASSES order, index 2: profit, bull,
         up, up, high) as p_<head>_<class>. fwd_ret is over HORIZON for every head; the auxiliary labels look
         PROFIT_HORIZON / lookahead_window bars ahead (recorded in spec.extra), so their own-target skill is the
         cleaner read. raw_ind carries raw8, so the causal normaliser window applies.
@@ -91,13 +91,19 @@ class NNMTAdapter(NNNCAdapter):
             return self.fold_predictions(plan, fold)
 
     def _heads(self, strat) -> dict[str, str]:
-        return {"trading": "p_buy", **{h: f"p_{h}_{cl[BUY]}" for h, cl in strat.HEAD_CLASSES.items()}}
+        """trained heads only: a head with task weight 0 (NNMT_MLX_Conv: regime, profit) is an untrained random
+        projection of the shared trunk, not a model output"""
+        w = getattr(strat, "_CLASSIFIER_TASK_WEIGHTS", None) or {}
+        return {"trading": "p_buy", **{h: f"p_{h}_{cl[BUY]}" for h, cl in strat.HEAD_CLASSES.items()
+                                       if w.get(h, 1.0) > 0}}
 
     def _extra(self, strat) -> dict:
         return {**super()._extra(strat), "input_set": getattr(strat, "INPUT_SET", None),
                 "aux_label_horizon": {"profit": int(strat.PROFIT_HORIZON),
                                       **{h: int(strat.lookahead_window) for h in strat.HEAD_CLASSES if h != "profit"}},
-                "head_positive_class": {h: cl[BUY] for h, cl in strat.HEAD_CLASSES.items()} | {"trading": "buy"}}
+                "head_positive_class": {h: cl[BUY] for h, cl in strat.HEAD_CLASSES.items()} | {"trading": "buy"},
+                "task_weights": getattr(strat, "_CLASSIFIER_TASK_WEIGHTS", None),
+                "untrained_heads_not_scored": sorted(set(strat.HEAD_CLASSES) - set(self._heads(strat)))}
 
     def _labels(self, strat, df: pd.DataFrame) -> dict[str, np.ndarray]:
         lab = strat.get_training_labels(df.copy())
@@ -109,3 +115,46 @@ class NNMTAdapter(NNNCAdapter):
         strat, _ = self._context(self._any_fold_class(plan), self._config(plan))
         raw = getattr(strat, "INPUT_SET", None) in ("raw", "raw_ind")
         return {"inference_startup": int(strat.startup_candle_count), "normaliser_window": NORM_WINDOW if raw else None}
+
+
+@register("nnmt2")
+class NNMT2Adapter(NNMTAdapter):
+    """NNMT2 (041): heads from HEAD_SPECS (trading, vx8..vx192, signal), each scored as its spec's target class
+    (e.g. mt2b: trading trade-vs-no-trade = the entry score, vxH move, signal buy = the direction head). The trading
+    and vx heads are direction-free, so against the forward return their positive control can sit at chance."""
+    name = "nnmt2"
+    version = "1"
+    replay_min_days = 2           # NNMT2's get_class_weights handles absent classes
+
+    def _classes(self, strat, head: str) -> tuple[str, ...]:
+        return tuple(strat.HEAD_CLASSES.get(head, ("sell", "hold", "buy")))
+
+    def _heads(self, strat) -> dict[str, str]:
+        w = getattr(strat, "_CLASSIFIER_TASK_WEIGHTS", None) or {}
+        return {h: f"p_{h}_{self._classes(strat, h)[int(s['target'])]}" for h, s in strat.HEAD_SPECS.items()
+                if w.get(h, 1.0) > 0}
+
+    def _extra(self, strat) -> dict:
+        heads = self._heads(strat)
+        return {"startup_candle_count": int(strat.startup_candle_count),
+                "classifier_type": str(getattr(strat, "classifier_type", None)),
+                "input_set": getattr(strat, "INPUT_SET", None),
+                "head_positive_class": {h: self._classes(strat, h)[int(strat.HEAD_SPECS[h]["target"])] for h in heads},
+                "head_label_horizon": {h: strat.HEAD_SPECS[h]["horizon"] for h in heads},
+                "task_weights": {h: getattr(strat, "_CLASSIFIER_TASK_WEIGHTS", {}).get(h) for h in heads},
+                "entry_score": getattr(strat, "ENTRY_SCORE", None)}
+
+    def _labels(self, strat, df: pd.DataFrame) -> dict[str, np.ndarray]:
+        lab = strat.get_training_labels(df.copy())
+        n = len(df)
+        out = {}
+        for h in self._heads(strat):
+            y = (np.asarray(lab[h]) == int(strat.HEAD_SPECS[h]["target"])).astype(float)
+            out[h] = np.r_[np.full(n - len(y), np.nan), y]      # labels cover the frame's tail
+        return out
+
+    def _label_trim(self, strat) -> int:
+        return max([self._horizon(strat), *[int(s["horizon"] or 0) for s in strat.HEAD_SPECS.values()]])
+
+    def fold_replay(self, plan: dict, fold: dict, n_bars: int) -> pd.DataFrame:
+        return NNPredictAdapter.fold_replay(self, plan, fold, n_bars)
