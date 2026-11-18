@@ -117,9 +117,9 @@ are written before the code they test.
 
 ## Phase 8: Optional diagnostics + polish
 
-- [ ] T035 [P] `adapters/nnnc.py` (classification, traded class buy, `p_buy`; NNNC label methods; scaler provenance) — NNNC strategy research stays suspended
-- [ ] T036 [P] `adapters/nnmt.py` (one model per head, `p_<head>_<class>`)
-- [ ] T037 Cards for the cs_aro model and NNMT_LR_RI (one heavy pass each, sequential), committed as report.json + card.md
+- [X] T035 [P] `adapters/nnnc.py` (classification, traded class buy, `p_buy`; NNNC label methods; scaler provenance) — NNNC strategy research stays suspended
+- [X] T036 [P] NNMT adapter (one network scored head by head, `p_<head>_<class>`) — built as `NNMTAdapter` in `adapters/nnnc.py` (shares the NNNC classification path)
+- [X] T037 Cards for the cs_aro model and NNMT_LR_RI (one heavy pass each, sequential), committed as report.json + card.md
 - [ ] T038 Run quickstart Scenarios 1–4 end to end; record the re-score wall time on the tgt_raw16 card and check it is < 10 min (SC-001); fix discrepancies
 - [ ] T038b User acceptance (SC-006, not automatable): the user (or someone who has not read the code) follows `docs/MODEL_CHECK.md` alone to produce the example card; record the outcome in the memory file
 - [ ] T039 Memory: new `project_057_model_check.md` (verdicts, the XI scaler finding and the chosen treatment), index line in MEMORY.md; offer the follow-ups (per-fold scaler feature = plan XI option 3; MLX training-history writer, R7)
