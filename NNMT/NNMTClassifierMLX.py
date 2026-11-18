@@ -949,7 +949,11 @@ class _NNMTHeadsLSTMModel(nn.Module):
             bad = [i for i in ins if i not in head_specs or head_specs[i]["classes"] != 2 or self.head_inputs.get(i)]
             if bad:
                 raise ValueError(f"head {h!r}: inputs {bad} must be declared 2-class heads without inputs of their own")
-        self.lstms = [nn.LSTM(num_features, num_filters) for _ in self.head_names]
+        # optional per-head "drop_tail": the head's LSTM ignores the last n input columns (057 follow-up: columns
+        # appended for one head only, e.g. cross-asset inputs for 'signal'); absent / 0 = every column (unchanged)
+        self.drop_tail = {h: int(spec.get("drop_tail") or 0) for h, spec in head_specs.items()}
+        self.num_features = num_features
+        self.lstms = [nn.LSTM(num_features - self.drop_tail[h], num_filters) for h in self.head_names]
         self.lns = [nn.LayerNorm(num_filters) for _ in self.head_names]
         self.drop = nn.Dropout(RAW_DROPOUT)
         self.heads = [_RawLSTMHead(num_filters + len(self.head_inputs[h]), num_filters, int(head_specs[h]["classes"]))
@@ -960,7 +964,8 @@ class _NNMTHeadsLSTMModel(nn.Module):
         order = sorted(range(len(self.head_names)), key=lambda i: bool(self.head_inputs[self.head_names[i]]))
         for i in order:
             h = self.head_names[i]
-            seq, _ = self.lstms[i](x)
+            d = self.drop_tail[h]
+            seq, _ = self.lstms[i](x if d == 0 else x[:, :, : self.num_features - d])
             z = self.drop(self.lns[i](seq[:, -1, :]))
             ins = self.head_inputs[h]
             if ins:
@@ -977,7 +982,9 @@ class NNMTClassifierMLX_LSTM_Heads(NNMTClassifierMLX_Base):
     def create_model(self, seq_len: int, num_features: int) -> nn.Module:
         if not self.head_specs:
             raise ValueError("NNMTClassifierMLX_LSTM_Heads.head_specs is empty: set it from the strategy's HEAD_SPECS")
-        num_filters = max(MIN_FILTER, nearest_power_of_2(num_features - 1))
+        # width from the columns every head sees (unchanged without drop_tail)
+        shared = num_features - max(int(s.get("drop_tail") or 0) for s in self.head_specs.values())
+        num_filters = max(MIN_FILTER, nearest_power_of_2(shared - 1))
         return _NNMTHeadsLSTMModel(num_features, num_filters, self.head_specs)
 
 

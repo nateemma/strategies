@@ -1,0 +1,94 @@
+{
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "decisions": [
+  "PASS (PROVISIONAL)",
+  "FAIL",
+  "INCONCLUSIVE"
+ ],
+ "date": "2026-11-18",
+ "title": "057 follow-up option 2 (user choice 2026-11-18): mt2d retrained with 26 cross-asset / market-wide inputs for its direction-only signal head only (mt2dxa)",
+ "label": "PROVISIONAL -- one era (2023-26), seed 1. Committed before any mt2dxa weight, table or score exists. Not blind to mt2d: its 057 card (signal head return AUC .515 / .522, ties linear .519 / .523 and tree .521 / .523; learned mean reversion) and its standalone fold records are known; option 1's arms (mt2d_ss / mt2d_sv) are running and unread. Nothing is adopted; adoption is the user's call.",
+ "why": "the 057 card: mt2d's direction head carries return information in both eras but no more than a linear model or a small tree on the same 32 inputs; per the cross-project lesson, the ceiling moves with NEW information, so this variant gives that head information the pair's own bars do not carry",
+ "model": {
+  "class": "NNMT2_LR_RI_TBA_BT_DIR_XA (XAssetInputMixin, NNMT/_xasset_inputs.py; model key 68ba0350422f8c06)",
+  "plan": "plan_mt2dxa (trains, seed 1, mt2d's windows)",
+  "inputs": "mt2d's 32 columns + 26 appended (056d's set: market log returns 1/4/16/48, breadth16, disp16, BTC ZLEMA 12/24/48 slopes over 1/4/16, BTC returns 1/4/16/48, BTC RSI14, BTC ATR%, ETH returns 4/16, own minus market return 4/16/48), each a trailing z-score (causal_norm, window 2880), pre-normalised (no fitted scaler); symbols' raw feathers from the config datadir, missing bars excluded from the market mean",
+  "routing": "every head except signal declares drop_tail 26 (its LSTM reads only mt2d's 32 columns at mt2d's width; NNMTClassifierMLX._NNMTHeadsLSTMModel); labels, task weights, seq_len, threshold 0.80, guards and exits are mt2d's; the whole network retrains, so the entries can move"
+ },
+ "verified_before_training": [
+  "drop_tail head output invariant to the appended columns; signal head not",
+  "model key differs from mt2d (5ee9ab71c607abe6); mt2d / mt2b keys unchanged by the classifier edit",
+  "features causal: computed on a truncated history == the full history on shared bars",
+  "adapter frame columns == model_inputs (58, the 26 last)"
+ ],
+ "primary": {
+  "what": "the 057 model card of mt2dxa (python -m research.model_check all --adapter nnmt2 --plan evaluation/folds/plan_mt2dxa.json; eras per research/model_check/preregistration.json amendment 6), signal head",
+  "pass": "signal head MODEL_PASS on the card's fixed bar (return AUC CI above chance in both eras, beats persistence AND the linear baseline in both eras; null at chance, positive control live); the card's linear and tree baselines get the same 58 inputs, so a PASS means the network uses them better than a linear model",
+  "descriptive": "mt2dxa minus mt2d signal-head return AUC per era (same bars), tree comparison, deciles, corr with bb_position / atr_norm; none of these decide"
+ },
+ "secondary": {
+  "what": "mt2dxa standalone (its own trading-head entries, mt2d's exits) vs mt2d: judge_one(mt2dxa, mt2d) (research.nnnc_switches.judge), rule above",
+  "reading": "the inputs reach only the signal head, which mt2d's entries do not use, so this half reads whether retraining moved the entries (expected small), not the cross-asset information; option 1's sizer / veto on mt2dxa's p(up) is a separate follow-up, run only if the user asks"
+ },
+ "second_seed": "any PASS is PROVISIONAL until repeated on seed 2",
+ "seen_before": [
+  "the 057 mt2d card and table",
+  "mt2d standalone fold records",
+  "056d (research/zlema_target/xasset.py): the same 26 inputs added to a logistic for NNPredict's raw 16-bar return: early-only gain, FAIL (late CI includes 0)",
+  "056e: BTC ATR ratio / HGB on 056d's set FAIL (late CIs include 0)"
+ ]
+}
