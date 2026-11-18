@@ -1,0 +1,90 @@
+{
+ "arm": "mt2dxa",
+ "control": "mt2d",
+ "verdict": "FAIL",
+ "failed": [
+  "early gain",
+  "late gain"
+ ],
+ "arm_trades": 4846,
+ "ctl_trades": 4858,
+ "arm_pp": 31.785,
+ "ctl_pp": 46.052,
+ "early_gain_pp": -2.308,
+ "late_gain_pp": -11.959,
+ "folds_changed": 14,
+ "paired": {
+  "verdict": "UNCHANGED",
+  "delta_pp": -14.263364254202996,
+  "ci_pp_yr": [
+   -13.422512735964988,
+   5.731942859245702
+  ],
+  "p": 0.4329
+ },
+ "risk": {
+  "days": 1345,
+  "arm": {
+   "sharpe": 0.6444077860107928,
+   "maxdd": 33.1721326099419,
+   "daily_sd": 0.7006249267689526
+  },
+  "ctl": {
+   "sharpe": 1.0170602115139393,
+   "maxdd": 21.633216538051883,
+   "daily_sd": 0.6431702966433099
+  },
+  "sharpe_delta": -0.3726524255031465,
+  "sharpe_ci": [
+   -1.0836598517807943,
+   0.31073556510125655
+  ],
+  "sharpe_p": 0.316,
+  "verdict_sharpe": "UNCHANGED",
+  "maxdd_delta": 11.538916071890014,
+  "maxdd_ci": [
+   -5.691363246756283,
+   21.942243598607682
+  ],
+  "maxdd_p": 0.481,
+  "verdict_maxdd": "UNCHANGED"
+ },
+ "halves": {
+  "early": {
+   "verdict": "UNCHANGED",
+   "p": 0.865,
+   "risk": [
+    "UNCHANGED",
+    "UNCHANGED"
+   ]
+  },
+  "late": {
+   "verdict": "INCONCLUSIVE_ARM_LOSES",
+   "p": 0.3332,
+   "risk": [
+    "UNCHANGED",
+    "UNCHANGED"
+   ]
+  }
+ },
+ "exits_arm": {
+  "metric_overbought": 64,
+  "roi": 532,
+  "stop_loss": 96,
+  "take_profit": 1791,
+  "trailing_stop_loss": 1141,
+  "unclog_12h": 1054,
+  "unclog_1d": 139,
+  "force_exit": 29
+ },
+ "exits_ctl": {
+  "metric_overbought": 83,
+  "roi": 533,
+  "stop_loss": 104,
+  "take_profit": 1816,
+  "trailing_stop_loss": 1136,
+  "unclog_12h": 1023,
+  "unclog_1d": 136,
+  "force_exit": 27
+ }
+}
