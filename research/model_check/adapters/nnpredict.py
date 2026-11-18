@@ -47,6 +47,7 @@ class NNPredictAdapter:
     def __init__(self):
         _paths()
         self._ctx = {}
+        self._unscaled = {}
 
     # ----------------------------------------------------------------- strategy access
     def _context(self, cls: str, config: str):
@@ -144,6 +145,7 @@ class NNPredictAdapter:
         strat.curr_pair = pair               # as populate_indicators sets it (per-pair input mixins read it)
         df = strat.dataframePopulator.add_indicators(df, dataset_type=DatasetType.MINIMAL)
         df = strat.add_additional_indicators(df)
+        self._unscaled[pair] = df            # the inputs before scaling (scaler refit for non-indicator inputs)
         lab = self._labels(strat, df)
         X = strat.scale_dataframe(df.copy())
         out = df[["date", "open", "high", "low", "close", "volume"]].reset_index(drop=True)
@@ -215,7 +217,7 @@ class NNPredictAdapter:
             with (storage / f"{sc_name}.pkl").open("rb") as fh:
                 sc = pickle.load(fh)  # noqa: S301 -- our own saved_data artefact
             span_p = storage / f"{sc_name}.fitspan.json"
-            fc, fs = self._fold_refit(sc, fold)
+            fc, fs = self._fold_refit(sc, fold, plan)
             out.append({"kind": "fixed_input_scaler", "file": f"{sc_name}.pkl", "hash": h,
                         "hash_matches_current": MK.file_sha(storage / f"{sc_name}.pkl") == h,
                         "shared": sc_name == "main_scaler",
@@ -224,13 +226,23 @@ class NNPredictAdapter:
                         "scale": sc.scale_.tolist(), "fold_center": fc, "fold_scale": fs})
         return out
 
-    def _fold_refit(self, sc, fold: dict):
+    def _fold_refit(self, sc, fold: dict, plan: dict):
         from research.model_check.scaler_shift import pooled, ts
         from sklearn.preprocessing import RobustScaler
 
         cols = list(sc.feature_names_in_)
         if getattr(self, "_pooled", None) is None:
-            self._pooled = pooled(cols)
+            try:
+                self._pooled = pooled(cols)          # indicator inputs: built as CreateScalers builds the global
+            except KeyError:                         # other inputs (e.g. raw price features): the strategy's own
+                self._input_columns(plan)            # frames before scaling, cleaned as FeatureNormalizer
+                parts = []
+                for pair in self.pairs(plan):
+                    self._frame(pair)
+                    u = self._unscaled[pair]
+                    parts.append(u[cols].replace([np.inf, -np.inf], 0).fillna(0)
+                                 .assign(date=pd.to_datetime(u["date"], utc=True).to_numpy()))
+                self._pooled = pd.concat(parts, ignore_index=True)
         d = self._pooled
         a, b = fold["train_timerange"].split("-")
         r = RobustScaler(quantile_range=sc.quantile_range).fit(d.loc[(d.date >= ts(a)) & (d.date <= ts(b, True)), cols])
