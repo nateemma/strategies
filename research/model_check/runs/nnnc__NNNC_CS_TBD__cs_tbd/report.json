@@ -1,0 +1,7379 @@
+{
+ "artefacts": {
+  "cs_tbd/f02": [
+   {
+    "centre_shift_iqr": {
+     "bb_width": -0.06683,
+     "di_diff_scaled": -0.00699,
+     "sar_ratio": 0.00679,
+     "spread_ma": -0.01435,
+     "vwap_neg": -0.02522,
+     "vwap_pos": 0.0
+    },
+    "file": "main_scaler.pkl",
+    "fit_span": {
+     "columns": [
+      "bb_width",
+      "vwap_pos",
+      "vwap_neg",
+      "di_diff_scaled",
+      "sar_ratio",
+      "spread_ma"
+     ],
+     "fit_end": "unrecorded (file written 2026-09-10 18:11 local; statistics best match an expanding fit over the ten wf pairs through 2026, research/model_check/scaler_shift.json)",
+     "fit_start": "unrecorded",
+     "recorded": "2026-11-17 retroactively, Constitution XI 1.2.0",
+     "scaler": "main_scaler"
+    },
+    "fitted_over_test_window": "unknown",
+    "hash": "05be2a28486120ed",
+    "hash_matches_current": true,
+    "kind": "fixed_input_scaler",
+    "max_abs_centre_shift": 0.06683,
+    "max_abs_log_scale_ratio": 0.08004,
+    "scale_ratio": {
+     "bb_width": 0.92308,
+     "di_diff_scaled": 1.03135,
+     "sar_ratio": 1.00877,
+     "spread_ma": 1.03972,
+     "vwap_neg": 1.01061,
+     "vwap_pos": 1.07061
+    },
+    "shared": true
+   }
+  ],
+  "cs_tbd/f03": [
+   {
+    "centre_shift_iqr": {
+     "bb_width": -0.0088,
+     "di_diff_scaled": -0.00389,
+     "sar_ratio": 0.00412,
+     "spread_ma": -0.00966,
+     "vwap_neg": -0.01574,
+     "vwap_pos": 0.0
+    },
+    "file": "main_scaler.pkl",
+    "fit_span": {
+     "columns": [
+      "bb_width",
+      "vwap_pos",
+      "vwap_neg",
+      "di_diff_scaled",
+      "sar_ratio",
+      "spread_ma"
+     ],
+     "fit_end": "unrecorded (file written 2026-09-10 18:11 local; statistics best match an expanding fit over the ten wf pairs through 2026, research/model_check/scaler_shift.json)",
+     "fit_start": "unrecorded",
+     "recorded": "2026-11-17 retroactively, Constitution XI 1.2.0",
+     "scaler": "main_scaler"
+    },
+    "fitted_over_test_window": "unknown",
+    "hash": "05be2a28486120ed",
+    "hash_matches_current": true,
+    "kind": "fixed_input_scaler",
+    "max_abs_centre_shift": 0.01574,
+    "max_abs_log_scale_ratio": 0.05939,
+    "scale_ratio": {
+     "bb_width": 0.94973,
+     "di_diff_scaled": 1.03109,
+     "sar_ratio": 1.00937,
+     "spread_ma": 1.03512,
+     "vwap_neg": 1.01674,
+     "vwap_pos": 1.06119
+    },
+    "shared": true
+   }
+  ],
+  "cs_tbd/f04": [
+   {
+    "centre_shift_iqr": {
+     "bb_width": 0.00367,
+     "di_diff_scaled": 5e-05,
+     "sar_ratio": 0.0041,
+     "spread_ma": -0.0114,
+     "vwap_neg": -0.01071,
+     "vwap_pos": 0.0
+    },
+    "file": "main_scaler.pkl",
+    "fit_span": {
+     "columns": [
+      "bb_width",
+      "vwap_pos",
+      "vwap_neg",
+      "di_diff_scaled",
+      "sar_ratio",
+      "spread_ma"
+     ],
+     "fit_end": "unrecorded (file written 2026-09-10 18:11 local; statistics best match an expanding fit over the ten wf pairs through 2026, research/model_check/scaler_shift.json)",
+     "fit_start": "unrecorded",
+     "recorded": "2026-11-17 retroactively, Constitution XI 1.2.0",
+     "scaler": "main_scaler"
+    },
+    "fitted_over_test_window": "unknown",
+    "hash": "05be2a28486120ed",
+    "hash_matches_current": true,
+    "kind": "fixed_input_scaler",
+    "max_abs_centre_shift": 0.0114,
+    "max_abs_log_scale_ratio": 0.05934,
+    "scale_ratio": {
+     "bb_width": 0.96598,
+     "di_diff_scaled": 1.03415,
+     "sar_ratio": 1.01029,
+     "spread_ma": 1.03411,
+     "vwap_neg": 1.0219,
+     "vwap_pos": 1.06114
+    },
+    "shared": true
+   }
+  ],
+  "cs_tbd/f05": [
+   {
+    "centre_shift_iqr": {
+     "bb_width": -0.00089,
+     "di_diff_scaled": 0.00141,
+     "sar_ratio": 0.00437,
+     "spread_ma": -0.01528,
+     "vwap_neg": -0.01083,
+     "vwap_pos": 0.0
+    },
+    "file": "main_scaler.pkl",
+    "fit_span": {
+     "columns": [
+      "bb_width",
+      "vwap_pos",
+      "vwap_neg",
+      "di_diff_scaled",
+      "sar_ratio",
+      "spread_ma"
+     ],
+     "fit_end": "unrecorded (file written 2026-09-10 18:11 local; statistics best match an expanding fit over the ten wf pairs through 2026, research/model_check/scaler_shift.json)",
+     "fit_start": "unrecorded",
+     "recorded": "2026-11-17 retroactively, Constitution XI 1.2.0",
+     "scaler": "main_scaler"
+    },
+    "fitted_over_test_window": "unknown",
+    "hash": "05be2a28486120ed",
+    "hash_matches_current": true,
+    "kind": "fixed_input_scaler",
+    "max_abs_centre_shift": 0.01528,
+    "max_abs_log_scale_ratio": 0.0593,
+    "scale_ratio": {
+     "bb_width": 0.96943,
+     "di_diff_scaled": 1.03611,
+     "sar_ratio": 1.01138,
+     "spread_ma": 1.03393,
+     "vwap_neg": 1.02256,
+     "vwap_pos": 1.06109
+    },
+    "shared": true
+   }
+  ],
+  "cs_tbd/f06": [
+   {
+    "centre_shift_iqr": {
+     "bb_width": 0.01014,
+     "di_diff_scaled": 0.00167,
+     "sar_ratio": 0.00288,
+     "spread_ma": -0.01622,
+     "vwap_neg": -0.00965,
+     "vwap_pos": 0.0
+    },
+    "file": "main_scaler.pkl",
+    "fit_span": {
+     "columns": [
+      "bb_width",
+      "vwap_pos",
+      "vwap_neg",
+      "di_diff_scaled",
+      "sar_ratio",
+      "spread_ma"
+     ],
+     "fit_end": "unrecorded (file written 2026-09-10 18:11 local; statistics best match an expanding fit over the ten wf pairs through 2026, research/model_check/scaler_shift.json)",
+     "fit_start": "unrecorded",
+     "recorded": "2026-11-17 retroactively, Constitution XI 1.2.0",
+     "scaler": "main_scaler"
+    },
+    "fitted_over_test_window": "unknown",
+    "hash": "05be2a28486120ed",
+    "hash_matches_current": true,
+    "kind": "fixed_input_scaler",
+    "max_abs_centre_shift": 0.01622,
+    "max_abs_log_scale_ratio": 0.05687,
+    "scale_ratio": {
+     "bb_width": 0.98366,
+     "di_diff_scaled": 1.03637,
+     "sar_ratio": 1.01238,
+     "spread_ma": 1.03386,
+     "vwap_neg": 1.02428,
+     "vwap_pos": 1.05852
+    },
+    "shared": true
+   }
+  ],
+  "cs_tbd/f07": [
+   {
+    "centre_shift_iqr": {
+     "bb_width": 0.015,
+     "di_diff_scaled": 0.00175,
+     "sar_ratio": 0.00226,
+     "spread_ma": -0.01486,
+     "vwap_neg": -0.00663,
+     "vwap_pos": 0.0
+    },
+    "file": "main_scaler.pkl",
+    "fit_span": {
+     "columns": [
+      "bb_width",
+      "vwap_pos",
+      "vwap_neg",
+      "di_diff_scaled",
+      "sar_ratio",
+      "spread_ma"
+     ],
+     "fit_end": "unrecorded (file written 2026-09-10 18:11 local; statistics best match an expanding fit over the ten wf pairs through 2026, research/model_check/scaler_shift.json)",
+     "fit_start": "unrecorded",
+     "recorded": "2026-11-17 retroactively, Constitution XI 1.2.0",
+     "scaler": "main_scaler"
+    },
+    "fitted_over_test_window": "unknown",
+    "hash": "05be2a28486120ed",
+    "hash_matches_current": true,
+    "kind": "fixed_input_scaler",
+    "max_abs_centre_shift": 0.015,
+    "max_abs_log_scale_ratio": 0.04978,
+    "scale_ratio": {
+     "bb_width": 0.9882,
+     "di_diff_scaled": 1.03495,
+     "sar_ratio": 1.01259,
+     "spread_ma": 1.03208,
+     "vwap_neg": 1.02359,
+     "vwap_pos": 1.05104
+    },
+    "shared": true
+   }
+  ],
+  "cs_tbd/f08": [
+   {
+    "centre_shift_iqr": {
+     "bb_width": 0.0026,
+     "di_diff_scaled": 0.00205,
+     "sar_ratio": 0.00278,
+     "spread_ma": -0.01641,
+     "vwap_neg": -0.0058,
+     "vwap_pos": 0.0
+    },
+    "file": "main_scaler.pkl",
+    "fit_span": {
+     "columns": [
+      "bb_width",
+      "vwap_pos",
+      "vwap_neg",
+      "di_diff_scaled",
+      "sar_ratio",
+      "spread_ma"
+     ],
+     "fit_end": "unrecorded (file written 2026-09-10 18:11 local; statistics best match an expanding fit over the ten wf pairs through 2026, research/model_check/scaler_shift.json)",
+     "fit_start": "unrecorded",
+     "recorded": "2026-11-17 retroactively, Constitution XI 1.2.0",
+     "scaler": "main_scaler"
+    },
+    "fitted_over_test_window": "unknown",
+    "hash": "05be2a28486120ed",
+    "hash_matches_current": true,
+    "kind": "fixed_input_scaler",
+    "max_abs_centre_shift": 0.01641,
+    "max_abs_log_scale_ratio": 0.04871,
+    "scale_ratio": {
+     "bb_width": 0.97438,
+     "di_diff_scaled": 1.03391,
+     "sar_ratio": 1.01152,
+     "spread_ma": 1.03125,
+     "vwap_neg": 1.02319,
+     "vwap_pos": 1.04992
+    },
+    "shared": true
+   }
+  ],
+  "cs_tbd/f09": [
+   {
+    "centre_shift_iqr": {
+     "bb_width": -0.01713,
+     "di_diff_scaled": 0.00115,
+     "sar_ratio": 0.00147,
+     "spread_ma": -0.01748,
+     "vwap_neg": -0.00347,
+     "vwap_pos": 0.0
+    },
+    "file": "main_scaler.pkl",
+    "fit_span": {
+     "columns": [
+      "bb_width",
+      "vwap_pos",
+      "vwap_neg",
+      "di_diff_scaled",
+      "sar_ratio",
+      "spread_ma"
+     ],
+     "fit_end": "unrecorded (file written 2026-09-10 18:11 local; statistics best match an expanding fit over the ten wf pairs through 2026, research/model_check/scaler_shift.json)",
+     "fit_start": "unrecorded",
+     "recorded": "2026-11-17 retroactively, Constitution XI 1.2.0",
+     "scaler": "main_scaler"
+    },
+    "fitted_over_test_window": "unknown",
+    "hash": "05be2a28486120ed",
+    "hash_matches_current": true,
+    "kind": "fixed_input_scaler",
+    "max_abs_centre_shift": 0.01748,
+    "max_abs_log_scale_ratio": 0.04288,
+    "scale_ratio": {
+     "bb_width": 0.96516,
+     "di_diff_scaled": 1.03256,
+     "sar_ratio": 1.01244,
+     "spread_ma": 1.03052,
+     "vwap_neg": 1.02241,
+     "vwap_pos": 1.04382
+    },
+    "shared": true
+   }
+  ],
+  "cs_tbd/f10": [
+   {
+    "centre_shift_iqr": {
+     "bb_width": -0.01593,
+     "di_diff_scaled": 0.00133,
+     "sar_ratio": 0.00167,
+     "spread_ma": -0.01683,
+     "vwap_neg": -0.00452,
+     "vwap_pos": 0.0
+    },
+    "file": "main_scaler.pkl",
+    "fit_span": {
+     "columns": [
+      "bb_width",
+      "vwap_pos",
+      "vwap_neg",
+      "di_diff_scaled",
+      "sar_ratio",
+      "spread_ma"
+     ],
+     "fit_end": "unrecorded (file written 2026-09-10 18:11 local; statistics best match an expanding fit over the ten wf pairs through 2026, research/model_check/scaler_shift.json)",
+     "fit_start": "unrecorded",
+     "recorded": "2026-11-17 retroactively, Constitution XI 1.2.0",
+     "scaler": "main_scaler"
+    },
+    "fitted_over_test_window": "unknown",
+    "hash": "05be2a28486120ed",
+    "hash_matches_current": true,
+    "kind": "fixed_input_scaler",
+    "max_abs_centre_shift": 0.01683,
+    "max_abs_log_scale_ratio": 0.03995,
+    "scale_ratio": {
+     "bb_width": 0.97562,
+     "di_diff_scaled": 1.02861,
+     "sar_ratio": 1.01018,
+     "spread_ma": 1.02894,
+     "vwap_neg": 1.01948,
+     "vwap_pos": 1.04076
+    },
+    "shared": true
+   }
+  ],
+  "cs_tbd/f11": [
+   {
+    "centre_shift_iqr": {
+     "bb_width": -0.00882,
+     "di_diff_scaled": 0.00078,
+     "sar_ratio": 0.00135,
+     "spread_ma": -0.01682,
+     "vwap_neg": -0.00647,
+     "vwap_pos": 0.0
+    },
+    "file": "main_scaler.pkl",
+    "fit_span": {
+     "columns": [
+      "bb_width",
+      "vwap_pos",
+      "vwap_neg",
+      "di_diff_scaled",
+      "sar_ratio",
+      "spread_ma"
+     ],
+     "fit_end": "unrecorded (file written 2026-09-10 18:11 local; statistics best match an expanding fit over the ten wf pairs through 2026, research/model_check/scaler_shift.json)",
+     "fit_start": "unrecorded",
+     "recorded": "2026-11-17 retroactively, Constitution XI 1.2.0",
+     "scaler": "main_scaler"
+    },
+    "fitted_over_test_window": "unknown",
+    "hash": "05be2a28486120ed",
+    "hash_matches_current": true,
+    "kind": "fixed_input_scaler",
+    "max_abs_centre_shift": 0.01682,
+    "max_abs_log_scale_ratio": 0.03731,
+    "scale_ratio": {
+     "bb_width": 0.98823,
+     "di_diff_scaled": 1.0267,
+     "sar_ratio": 1.00889,
+     "spread_ma": 1.02695,
+     "vwap_neg": 1.01454,
+     "vwap_pos": 1.03801
+    },
+    "shared": true
+   }
+  ],
+  "cs_tbd/f12": [
+   {
+    "centre_shift_iqr": {
+     "bb_width": -0.01294,
+     "di_diff_scaled": 0.00026,
+     "sar_ratio": 0.00191,
+     "spread_ma": -0.0156,
+     "vwap_neg": -0.00891,
+     "vwap_pos": 0.0
+    },
+    "file": "main_scaler.pkl",
+    "fit_span": {
+     "columns": [
+      "bb_width",
+      "vwap_pos",
+      "vwap_neg",
+      "di_diff_scaled",
+      "sar_ratio",
+      "spread_ma"
+     ],
+     "fit_end": "unrecorded (file written 2026-09-10 18:11 local; statistics best match an expanding fit over the ten wf pairs through 2026, research/model_check/scaler_shift.json)",
+     "fit_start": "unrecorded",
+     "recorded": "2026-11-17 retroactively, Constitution XI 1.2.0",
+     "scaler": "main_scaler"
+    },
+    "fitted_over_test_window": "unknown",
+    "hash": "05be2a28486120ed",
+    "hash_matches_current": true,
+    "kind": "fixed_input_scaler",
+    "max_abs_centre_shift": 0.0156,
+    "max_abs_log_scale_ratio": 0.03547,
+    "scale_ratio": {
+     "bb_width": 0.9814,
+     "di_diff_scaled": 1.02517,
+     "sar_ratio": 1.00829,
+     "spread_ma": 1.02618,
+     "vwap_neg": 1.0125,
+     "vwap_pos": 1.0361
+    },
+    "shared": true
+   }
+  ],
+  "cs_tbd/f13": [
+   {
+    "centre_shift_iqr": {
+     "bb_width": -0.01244,
+     "di_diff_scaled": 0.00041,
+     "sar_ratio": 0.00245,
+     "spread_ma": -0.01186,
+     "vwap_neg": -0.00925,
+     "vwap_pos": 0.0
+    },
+    "file": "main_scaler.pkl",
+    "fit_span": {
+     "columns": [
+      "bb_width",
+      "vwap_pos",
+      "vwap_neg",
+      "di_diff_scaled",
+      "sar_ratio",
+      "spread_ma"
+     ],
+     "fit_end": "unrecorded (file written 2026-09-10 18:11 local; statistics best match an expanding fit over the ten wf pairs through 2026, research/model_check/scaler_shift.json)",
+     "fit_start": "unrecorded",
+     "recorded": "2026-11-17 retroactively, Constitution XI 1.2.0",
+     "scaler": "main_scaler"
+    },
+    "fitted_over_test_window": "unknown",
+    "hash": "05be2a28486120ed",
+    "hash_matches_current": true,
+    "kind": "fixed_input_scaler",
+    "max_abs_centre_shift": 0.01244,
+    "max_abs_log_scale_ratio": 0.03246,
+    "scale_ratio": {
+     "bb_width": 0.98121,
+     "di_diff_scaled": 1.02269,
+     "sar_ratio": 1.00708,
+     "spread_ma": 1.02104,
+     "vwap_neg": 1.01209,
+     "vwap_pos": 1.03299
+    },
+    "shared": true
+   }
+  ],
+  "cs_tbd/f14": [
+   {
+    "centre_shift_iqr": {
+     "bb_width": 0.00018,
+     "di_diff_scaled": 0.00036,
+     "sar_ratio": 0.00244,
+     "spread_ma": -0.00992,
+     "vwap_neg": -0.00977,
+     "vwap_pos": 0.0
+    },
+    "file": "main_scaler.pkl",
+    "fit_span": {
+     "columns": [
+      "bb_width",
+      "vwap_pos",
+      "vwap_neg",
+      "di_diff_scaled",
+      "sar_ratio",
+      "spread_ma"
+     ],
+     "fit_end": "unrecorded (file written 2026-09-10 18:11 local; statistics best match an expanding fit over the ten wf pairs through 2026, research/model_check/scaler_shift.json)",
+     "fit_start": "unrecorded",
+     "recorded": "2026-11-17 retroactively, Constitution XI 1.2.0",
+     "scaler": "main_scaler"
+    },
+    "fitted_over_test_window": "unknown",
+    "hash": "05be2a28486120ed",
+    "hash_matches_current": true,
+    "kind": "fixed_input_scaler",
+    "max_abs_centre_shift": 0.00992,
+    "max_abs_log_scale_ratio": 0.03046,
+    "scale_ratio": {
+     "bb_width": 0.98589,
+     "di_diff_scaled": 1.02052,
+     "sar_ratio": 1.00643,
+     "spread_ma": 1.01867,
+     "vwap_neg": 1.01144,
+     "vwap_pos": 1.03093
+    },
+    "shared": true
+   }
+  ]
+ },
+ "baseline_fits": {
+  "cs_tbd/f02": {
+   "trading": {
+    "linear": {
+     "n_train": 14201,
+     "purge_cut": "2023-06-29 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2023-06-29 00:00:00+00:00"
+    },
+    "null": {
+     "kind": "model predictions, calendar days permuted within the fold",
+     "seed": 1,
+     "status": "ok"
+    },
+    "persistence": {
+     "status": "ok"
+    },
+    "positive_control": {
+     "noise_sd_over_target_sd": 3.0,
+     "seed": 1,
+     "status": "ok"
+    },
+    "tree": {
+     "n_train": 14201,
+     "purge_cut": "2023-06-29 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2023-06-29 00:00:00+00:00"
+    }
+   }
+  },
+  "cs_tbd/f03": {
+   "trading": {
+    "linear": {
+     "n_train": 16001,
+     "purge_cut": "2023-09-27 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2023-09-27 00:00:00+00:00"
+    },
+    "null": {
+     "kind": "model predictions, calendar days permuted within the fold",
+     "seed": 1,
+     "status": "ok"
+    },
+    "persistence": {
+     "status": "ok"
+    },
+    "positive_control": {
+     "noise_sd_over_target_sd": 3.0,
+     "seed": 1,
+     "status": "ok"
+    },
+    "tree": {
+     "n_train": 16001,
+     "purge_cut": "2023-09-27 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2023-09-27 00:00:00+00:00"
+    }
+   }
+  },
+  "cs_tbd/f04": {
+   "trading": {
+    "linear": {
+     "n_train": 17801,
+     "purge_cut": "2023-12-26 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2023-12-26 00:00:00+00:00"
+    },
+    "null": {
+     "kind": "model predictions, calendar days permuted within the fold",
+     "seed": 1,
+     "status": "ok"
+    },
+    "persistence": {
+     "status": "ok"
+    },
+    "positive_control": {
+     "noise_sd_over_target_sd": 3.0,
+     "seed": 1,
+     "status": "ok"
+    },
+    "tree": {
+     "n_train": 17801,
+     "purge_cut": "2023-12-26 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2023-12-26 00:00:00+00:00"
+    }
+   }
+  },
+  "cs_tbd/f05": {
+   "trading": {
+    "linear": {
+     "n_train": 19601,
+     "purge_cut": "2024-03-25 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2024-03-25 00:00:00+00:00"
+    },
+    "null": {
+     "kind": "model predictions, calendar days permuted within the fold",
+     "seed": 1,
+     "status": "ok"
+    },
+    "persistence": {
+     "status": "ok"
+    },
+    "positive_control": {
+     "noise_sd_over_target_sd": 3.0,
+     "seed": 1,
+     "status": "ok"
+    },
+    "tree": {
+     "n_train": 19601,
+     "purge_cut": "2024-03-25 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2024-03-25 00:00:00+00:00"
+    }
+   }
+  },
+  "cs_tbd/f06": {
+   "trading": {
+    "linear": {
+     "n_train": 21401,
+     "purge_cut": "2024-06-23 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2024-06-23 00:00:00+00:00"
+    },
+    "null": {
+     "kind": "model predictions, calendar days permuted within the fold",
+     "seed": 1,
+     "status": "ok"
+    },
+    "persistence": {
+     "status": "ok"
+    },
+    "positive_control": {
+     "noise_sd_over_target_sd": 3.0,
+     "seed": 1,
+     "status": "ok"
+    },
+    "tree": {
+     "n_train": 21401,
+     "purge_cut": "2024-06-23 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2024-06-23 00:00:00+00:00"
+    }
+   }
+  },
+  "cs_tbd/f07": {
+   "trading": {
+    "linear": {
+     "n_train": 23201,
+     "purge_cut": "2024-09-21 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2024-09-21 00:00:00+00:00"
+    },
+    "null": {
+     "kind": "model predictions, calendar days permuted within the fold",
+     "seed": 1,
+     "status": "ok"
+    },
+    "persistence": {
+     "status": "ok"
+    },
+    "positive_control": {
+     "noise_sd_over_target_sd": 3.0,
+     "seed": 1,
+     "status": "ok"
+    },
+    "tree": {
+     "n_train": 23201,
+     "purge_cut": "2024-09-21 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2024-09-21 00:00:00+00:00"
+    }
+   }
+  },
+  "cs_tbd/f08": {
+   "trading": {
+    "linear": {
+     "n_train": 25001,
+     "purge_cut": "2024-12-20 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2024-12-20 00:00:00+00:00"
+    },
+    "null": {
+     "kind": "model predictions, calendar days permuted within the fold",
+     "seed": 1,
+     "status": "ok"
+    },
+    "persistence": {
+     "status": "ok"
+    },
+    "positive_control": {
+     "noise_sd_over_target_sd": 3.0,
+     "seed": 1,
+     "status": "ok"
+    },
+    "tree": {
+     "n_train": 25001,
+     "purge_cut": "2024-12-20 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2024-12-20 00:00:00+00:00"
+    }
+   }
+  },
+  "cs_tbd/f09": {
+   "trading": {
+    "linear": {
+     "n_train": 26801,
+     "purge_cut": "2025-03-20 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2025-03-20 00:00:00+00:00"
+    },
+    "null": {
+     "kind": "model predictions, calendar days permuted within the fold",
+     "seed": 1,
+     "status": "ok"
+    },
+    "persistence": {
+     "status": "ok"
+    },
+    "positive_control": {
+     "noise_sd_over_target_sd": 3.0,
+     "seed": 1,
+     "status": "ok"
+    },
+    "tree": {
+     "n_train": 26801,
+     "purge_cut": "2025-03-20 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2025-03-20 00:00:00+00:00"
+    }
+   }
+  },
+  "cs_tbd/f10": {
+   "trading": {
+    "linear": {
+     "n_train": 28601,
+     "purge_cut": "2025-06-18 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2025-06-18 00:00:00+00:00"
+    },
+    "null": {
+     "kind": "model predictions, calendar days permuted within the fold",
+     "seed": 1,
+     "status": "ok"
+    },
+    "persistence": {
+     "status": "ok"
+    },
+    "positive_control": {
+     "noise_sd_over_target_sd": 3.0,
+     "seed": 1,
+     "status": "ok"
+    },
+    "tree": {
+     "n_train": 28601,
+     "purge_cut": "2025-06-18 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2025-06-18 00:00:00+00:00"
+    }
+   }
+  },
+  "cs_tbd/f11": {
+   "trading": {
+    "linear": {
+     "n_train": 30401,
+     "purge_cut": "2025-09-16 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2025-09-16 00:00:00+00:00"
+    },
+    "null": {
+     "kind": "model predictions, calendar days permuted within the fold",
+     "seed": 1,
+     "status": "ok"
+    },
+    "persistence": {
+     "status": "ok"
+    },
+    "positive_control": {
+     "noise_sd_over_target_sd": 3.0,
+     "seed": 1,
+     "status": "ok"
+    },
+    "tree": {
+     "n_train": 30401,
+     "purge_cut": "2025-09-16 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2025-09-16 00:00:00+00:00"
+    }
+   }
+  },
+  "cs_tbd/f12": {
+   "trading": {
+    "linear": {
+     "n_train": 32201,
+     "purge_cut": "2025-12-15 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2025-12-15 00:00:00+00:00"
+    },
+    "null": {
+     "kind": "model predictions, calendar days permuted within the fold",
+     "seed": 1,
+     "status": "ok"
+    },
+    "persistence": {
+     "status": "ok"
+    },
+    "positive_control": {
+     "noise_sd_over_target_sd": 3.0,
+     "seed": 1,
+     "status": "ok"
+    },
+    "tree": {
+     "n_train": 32201,
+     "purge_cut": "2025-12-15 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2025-12-15 00:00:00+00:00"
+    }
+   }
+  },
+  "cs_tbd/f13": {
+   "trading": {
+    "linear": {
+     "n_train": 34001,
+     "purge_cut": "2026-03-15 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2026-03-15 00:00:00+00:00"
+    },
+    "null": {
+     "kind": "model predictions, calendar days permuted within the fold",
+     "seed": 1,
+     "status": "ok"
+    },
+    "persistence": {
+     "status": "ok"
+    },
+    "positive_control": {
+     "noise_sd_over_target_sd": 3.0,
+     "seed": 1,
+     "status": "ok"
+    },
+    "tree": {
+     "n_train": 34001,
+     "purge_cut": "2026-03-15 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2026-03-15 00:00:00+00:00"
+    }
+   }
+  },
+  "cs_tbd/f14": {
+   "trading": {
+    "linear": {
+     "n_train": 35801,
+     "purge_cut": "2026-06-13 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2026-06-13 00:00:00+00:00"
+    },
+    "null": {
+     "kind": "model predictions, calendar days permuted within the fold",
+     "seed": 1,
+     "status": "ok"
+    },
+    "persistence": {
+     "status": "ok"
+    },
+    "positive_control": {
+     "noise_sd_over_target_sd": 3.0,
+     "seed": 1,
+     "status": "ok"
+    },
+    "tree": {
+     "n_train": 35801,
+     "purge_cut": "2026-06-13 12:00:00+00:00",
+     "seed": 1,
+     "status": "ok",
+     "train_end": "2026-06-13 00:00:00+00:00"
+    }
+   }
+  }
+ },
+ "heads": {
+  "trading": {
+   "economic": {
+    "early": {
+     "deciles": [
+      {
+       "gross_bp": -10.324,
+       "k": 1,
+       "n": 51695,
+       "net_bp": -20.324
+      },
+      {
+       "gross_bp": -6.571,
+       "k": 2,
+       "n": 51693,
+       "net_bp": -16.571
+      },
+      {
+       "gross_bp": -3.759,
+       "k": 3,
+       "n": 51694,
+       "net_bp": -13.759
+      },
+      {
+       "gross_bp": -0.679,
+       "k": 4,
+       "n": 51695,
+       "net_bp": -10.679
+      },
+      {
+       "gross_bp": 0.908,
+       "k": 5,
+       "n": 51693,
+       "net_bp": -9.092
+      },
+      {
+       "gross_bp": 3.089,
+       "k": 6,
+       "n": 51695,
+       "net_bp": -6.911
+      },
+      {
+       "gross_bp": 8.565,
+       "k": 7,
+       "n": 51694,
+       "net_bp": -1.435
+      },
+      {
+       "gross_bp": 17.223,
+       "k": 8,
+       "n": 51694,
+       "net_bp": 7.223
+      },
+      {
+       "gross_bp": 25.648,
+       "k": 9,
+       "n": 51693,
+       "net_bp": 15.648
+      },
+      {
+       "gross_bp": 64.27,
+       "k": 10,
+       "n": 51694,
+       "net_bp": 54.27
+      }
+     ],
+     "monotonicity": 1.0,
+     "top_decile_net_bp": {
+      "ci": [
+       24.92449,
+       84.37718
+      ],
+      "value": 54.27
+     }
+    },
+    "late": {
+     "deciles": [
+      {
+       "gross_bp": -6.615,
+       "k": 1,
+       "n": 60000,
+       "net_bp": -16.615
+      },
+      {
+       "gross_bp": -14.456,
+       "k": 2,
+       "n": 60001,
+       "net_bp": -24.456
+      },
+      {
+       "gross_bp": -10.787,
+       "k": 3,
+       "n": 59999,
+       "net_bp": -20.787
+      },
+      {
+       "gross_bp": -8.276,
+       "k": 4,
+       "n": 60000,
+       "net_bp": -18.276
+      },
+      {
+       "gross_bp": -7.427,
+       "k": 5,
+       "n": 60001,
+       "net_bp": -17.427
+      },
+      {
+       "gross_bp": -7.21,
+       "k": 6,
+       "n": 59999,
+       "net_bp": -17.21
+      },
+      {
+       "gross_bp": -3.948,
+       "k": 7,
+       "n": 60001,
+       "net_bp": -13.948
+      },
+      {
+       "gross_bp": -3.625,
+       "k": 8,
+       "n": 60000,
+       "net_bp": -13.625
+      },
+      {
+       "gross_bp": 6.132,
+       "k": 9,
+       "n": 60000,
+       "net_bp": -3.868
+      },
+      {
+       "gross_bp": 14.271,
+       "k": 10,
+       "n": 59999,
+       "net_bp": 4.271
+      }
+     ],
+     "monotonicity": 0.8182,
+     "top_decile_net_bp": {
+      "ci": [
+       -23.78548,
+       31.36712
+      ],
+      "value": 4.271
+     }
+    }
+   },
+   "instrument": {
+    "collapsed": {
+     "cs_tbd/f02": {
+      "collapsed": false,
+      "pred_sd": 0.00626435,
+      "target_sd": 0.47845727
+     },
+     "cs_tbd/f03": {
+      "collapsed": false,
+      "pred_sd": 0.00685217,
+      "target_sd": 0.49070516
+     },
+     "cs_tbd/f04": {
+      "collapsed": false,
+      "pred_sd": 0.00911922,
+      "target_sd": 0.47537205
+     },
+     "cs_tbd/f05": {
+      "collapsed": false,
+      "pred_sd": 0.00564908,
+      "target_sd": 0.46674797
+     },
+     "cs_tbd/f06": {
+      "collapsed": false,
+      "pred_sd": 0.00609725,
+      "target_sd": 0.4818303
+     },
+     "cs_tbd/f07": {
+      "collapsed": false,
+      "pred_sd": 0.00951876,
+      "target_sd": 0.47985795
+     },
+     "cs_tbd/f08": {
+      "collapsed": false,
+      "pred_sd": 0.006525,
+      "target_sd": 0.4764312
+     },
+     "cs_tbd/f09": {
+      "collapsed": false,
+      "pred_sd": 0.01882867,
+      "target_sd": 0.48556045
+     },
+     "cs_tbd/f10": {
+      "collapsed": false,
+      "pred_sd": 0.01624778,
+      "target_sd": 0.48741081
+     },
+     "cs_tbd/f11": {
+      "collapsed": false,
+      "pred_sd": 0.01707636,
+      "target_sd": 0.47354038
+     },
+     "cs_tbd/f12": {
+      "collapsed": false,
+      "pred_sd": 0.01577463,
+      "target_sd": 0.47848876
+     },
+     "cs_tbd/f13": {
+      "collapsed": false,
+      "pred_sd": 0.0158766,
+      "target_sd": 0.47952442
+     },
+     "cs_tbd/f14": {
+      "collapsed": false,
+      "pred_sd": 0.0134508,
+      "target_sd": 0.48898975
+     }
+    },
+    "collapsed_folds": [],
+    "label_agreement": 1.0,
+    "label_agreement_min": 0.995,
+    "null_at_chance": {
+     "early": true,
+     "late": true
+    },
+    "positive_control_above_chance": {
+     "early": true,
+     "late": true
+    },
+    "replay_agreement": {
+     "cs_tbd/f02": {
+      "bars": 3465,
+      "max_abs_diff": 0.0,
+      "pass": true
+     },
+     "cs_tbd/f03": {
+      "bars": 3850,
+      "max_abs_diff": 0.0,
+      "pass": true
+     },
+     "cs_tbd/f04": {
+      "bars": 3850,
+      "max_abs_diff": 0.0,
+      "pass": true
+     },
+     "cs_tbd/f05": {
+      "bars": 3850,
+      "max_abs_diff": 0.0,
+      "pass": true
+     },
+     "cs_tbd/f06": {
+      "bars": 3850,
+      "max_abs_diff": 0.0,
+      "pass": true
+     },
+     "cs_tbd/f07": {
+      "bars": 3850,
+      "max_abs_diff": 0.0,
+      "pass": true
+     },
+     "cs_tbd/f08": {
+      "bars": 3850,
+      "max_abs_diff": 0.0,
+      "pass": true
+     },
+     "cs_tbd/f09": {
+      "bars": 3850,
+      "max_abs_diff": 0.0,
+      "pass": true
+     },
+     "cs_tbd/f10": {
+      "bars": 3850,
+      "max_abs_diff": 0.0,
+      "pass": true
+     },
+     "cs_tbd/f11": {
+      "bars": 3850,
+      "max_abs_diff": 0.0,
+      "pass": true
+     },
+     "cs_tbd/f12": {
+      "bars": 3850,
+      "max_abs_diff": 0.0,
+      "pass": true
+     },
+     "cs_tbd/f13": {
+      "bars": 3850,
+      "max_abs_diff": 0.0,
+      "pass": true
+     },
+     "cs_tbd/f14": {
+      "bars": 3850,
+      "max_abs_diff": 0.0,
+      "pass": true
+     }
+    },
+    "warmup": {
+     "cs_tbd/f02": {
+      "short_warmup_share": 0.0
+     },
+     "cs_tbd/f03": {
+      "short_warmup_share": 0.0
+     },
+     "cs_tbd/f04": {
+      "short_warmup_share": 0.0
+     },
+     "cs_tbd/f05": {
+      "short_warmup_share": 0.0
+     },
+     "cs_tbd/f06": {
+      "short_warmup_share": 0.0
+     },
+     "cs_tbd/f07": {
+      "short_warmup_share": 0.0
+     },
+     "cs_tbd/f08": {
+      "short_warmup_share": 0.0
+     },
+     "cs_tbd/f09": {
+      "short_warmup_share": 0.0
+     },
+     "cs_tbd/f10": {
+      "short_warmup_share": 0.0
+     },
+     "cs_tbd/f11": {
+      "short_warmup_share": 0.0
+     },
+     "cs_tbd/f12": {
+      "short_warmup_share": 0.0
+     },
+     "cs_tbd/f13": {
+      "short_warmup_share": 0.0
+     },
+     "cs_tbd/f14": {
+      "short_warmup_share": 0.0
+     }
+    }
+   },
+   "primary_metric": "auc",
+   "skill": {
+    "eras": {
+     "early": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.49515,
+          0.52131
+         ],
+         "metric": "auc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.50816
+        },
+        "bal_acc": {
+         "ci": [
+          0.49977,
+          0.50039
+         ],
+         "metric": "bal_acc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.50008
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.49369,
+          0.5456
+         ],
+         "metric": "auc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.51901
+        },
+        "bal_acc": {
+         "ci": [
+          0.5066,
+          0.52201
+         ],
+         "metric": "bal_acc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.51455
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.0229,
+         0.04533
+        ],
+        "metric": "auc",
+        "n_bars": 516940,
+        "n_days": 540,
+        "status": "ok",
+        "value": 0.01085
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.00403,
+         0.07091
+        ],
+        "metric": "auc",
+        "n_bars": 516940,
+        "n_days": 540,
+        "status": "ok",
+        "value": 0.03326
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.02257,
+         0.04867
+        ],
+        "metric": "auc",
+        "n_bars": 516940,
+        "n_days": 540,
+        "status": "ok",
+        "value": 0.01274
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.48025,
+          0.52599
+         ],
+         "metric": "auc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.50263
+        },
+        "bal_acc": {
+         "ci": [
+          0.49319,
+          0.50942
+         ],
+         "metric": "bal_acc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.50147
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.46029,
+          0.51226
+         ],
+         "metric": "auc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.48575
+        },
+        "bal_acc": {
+         "ci": [
+          0.4809,
+          0.50035
+         ],
+         "metric": "bal_acc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.49078
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.57889,
+          0.5917
+         ],
+         "metric": "auc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.58508
+        },
+        "bal_acc": {
+         "ci": [
+          0.55907,
+          0.56306
+         ],
+         "metric": "bal_acc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.56102
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.49161,
+          0.52092
+         ],
+         "metric": "auc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.50627
+        },
+        "bal_acc": {
+         "ci": [
+          0.49994,
+          0.5003
+         ],
+         "metric": "bal_acc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.50012
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.52638,
+          0.54704
+         ],
+         "metric": "auc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.53672
+        },
+        "bal_acc": {
+         "ci": [
+          0.49974,
+          0.50043
+         ],
+         "metric": "bal_acc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.50007
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.4874,
+          0.52568
+         ],
+         "metric": "auc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.50682
+        },
+        "bal_acc": {
+         "ci": [
+          0.49971,
+          0.51256
+         ],
+         "metric": "bal_acc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.50618
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.05442,
+         -0.00539
+        ],
+        "metric": "auc",
+        "n_bars": 516940,
+        "n_days": 540,
+        "status": "ok",
+        "value": -0.02991
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.01237,
+         0.04495
+        ],
+        "metric": "auc",
+        "n_bars": 516940,
+        "n_days": 540,
+        "status": "ok",
+        "value": 0.01634
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.06909,
+         -0.01708
+        ],
+        "metric": "auc",
+        "n_bars": 516940,
+        "n_days": 540,
+        "status": "ok",
+        "value": -0.04326
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.48188,
+          0.51862
+         ],
+         "metric": "auc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.49975
+        },
+        "bal_acc": {
+         "ci": [
+          0.49243,
+          0.50605
+         ],
+         "metric": "bal_acc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.49947
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.47176,
+          0.51043
+         ],
+         "metric": "auc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.49048
+        },
+        "bal_acc": {
+         "ci": [
+          0.48395,
+          0.50044
+         ],
+         "metric": "bal_acc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.49231
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.68547,
+          0.694
+         ],
+         "metric": "auc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.68971
+        },
+        "bal_acc": {
+         "ci": [
+          0.63538,
+          0.63817
+         ],
+         "metric": "bal_acc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.63677
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.53839,
+          0.56206
+         ],
+         "metric": "auc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.55008
+        },
+        "bal_acc": {
+         "ci": [
+          0.50014,
+          0.50048
+         ],
+         "metric": "bal_acc",
+         "n_bars": 516940,
+         "n_days": 540,
+         "status": "ok",
+         "value": 0.5003
+        }
+       }
+      }
+     },
+     "late": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.4944,
+          0.5182
+         ],
+         "metric": "auc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.50671
+        },
+        "bal_acc": {
+         "ci": [
+          0.50017,
+          0.50085
+         ],
+         "metric": "bal_acc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.50051
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.48829,
+          0.52397
+         ],
+         "metric": "auc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.50617
+        },
+        "bal_acc": {
+         "ci": [
+          0.49744,
+          0.51099
+         ],
+         "metric": "bal_acc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.50435
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.02537,
+         0.02405
+        ],
+        "metric": "auc",
+        "n_bars": 600000,
+        "n_days": 625,
+        "status": "ok",
+        "value": -0.00055
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.00608,
+         0.05457
+        ],
+        "metric": "auc",
+        "n_bars": 600000,
+        "n_days": 625,
+        "status": "ok",
+        "value": 0.02485
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.03455,
+         0.01635
+        ],
+        "metric": "auc",
+        "n_bars": 600000,
+        "n_days": 625,
+        "status": "ok",
+        "value": -0.00954
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.48375,
+          0.51928
+         ],
+         "metric": "auc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.50098
+        },
+        "bal_acc": {
+         "ci": [
+          0.49295,
+          0.50692
+         ],
+         "metric": "bal_acc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.4996
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.45441,
+          0.50713
+         ],
+         "metric": "auc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.48132
+        },
+        "bal_acc": {
+         "ci": [
+          0.47514,
+          0.49701
+         ],
+         "metric": "bal_acc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.48602
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.57789,
+          0.58872
+         ],
+         "metric": "auc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.58328
+        },
+        "bal_acc": {
+         "ci": [
+          0.55794,
+          0.56185
+         ],
+         "metric": "bal_acc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.55993
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.5026,
+          0.52783
+         ],
+         "metric": "auc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.51571
+        },
+        "bal_acc": {
+         "ci": [
+          0.50051,
+          0.50221
+         ],
+         "metric": "bal_acc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.50134
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.52811,
+          0.54804
+         ],
+         "metric": "auc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.53849
+        },
+        "bal_acc": {
+         "ci": [
+          0.50091,
+          0.50179
+         ],
+         "metric": "bal_acc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.50133
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.49093,
+          0.52014
+         ],
+         "metric": "auc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.50543
+        },
+        "bal_acc": {
+         "ci": [
+          0.49791,
+          0.51001
+         ],
+         "metric": "bal_acc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.50406
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.05287,
+         -0.01322
+        ],
+        "metric": "auc",
+        "n_bars": 600000,
+        "n_days": 625,
+        "status": "ok",
+        "value": -0.03307
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.00053,
+         0.04769
+        ],
+        "metric": "auc",
+        "n_bars": 600000,
+        "n_days": 625,
+        "status": "ok",
+        "value": 0.02386
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.07811,
+         -0.03524
+        ],
+        "metric": "auc",
+        "n_bars": 600000,
+        "n_days": 625,
+        "status": "ok",
+        "value": -0.0567
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.48337,
+          0.51239
+         ],
+         "metric": "auc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.49766
+        },
+        "bal_acc": {
+         "ci": [
+          0.49151,
+          0.50318
+         ],
+         "metric": "bal_acc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.49727
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.45956,
+          0.50207
+         ],
+         "metric": "auc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.48157
+        },
+        "bal_acc": {
+         "ci": [
+          0.47476,
+          0.49323
+         ],
+         "metric": "bal_acc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.48363
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.68493,
+          0.69226
+         ],
+         "metric": "auc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.68856
+        },
+        "bal_acc": {
+         "ci": [
+          0.63427,
+          0.63688
+         ],
+         "metric": "bal_acc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.63554
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.55015,
+          0.57286
+         ],
+         "metric": "auc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.56212
+        },
+        "bal_acc": {
+         "ci": [
+          0.50226,
+          0.50411
+         ],
+         "metric": "bal_acc",
+         "n_bars": 600000,
+         "n_days": 625,
+         "status": "ok",
+         "value": 0.50317
+        }
+       }
+      }
+     }
+    },
+    "folds": {
+     "cs_tbd/f02": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.47335,
+          0.5205
+         ],
+         "metric": "auc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49739
+        },
+        "bal_acc": {
+         "ci": [
+          0.49881,
+          0.50071
+         ],
+         "metric": "bal_acc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49977
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.47886,
+          0.55513
+         ],
+         "metric": "auc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5168
+        },
+        "bal_acc": {
+         "ci": [
+          0.50045,
+          0.52376
+         ],
+         "metric": "bal_acc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51231
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.02738,
+         0.07037
+        ],
+        "metric": "auc",
+        "n_bars": 84940,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.01941
+       },
+       "model_minus_persistence": {
+        "ci": [
+         0.00044,
+         0.12086
+        ],
+        "metric": "auc",
+        "n_bars": 84940,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.06036
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.05468,
+         0.05439
+        ],
+        "metric": "auc",
+        "n_bars": 84940,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.00247
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.48106,
+          0.55864
+         ],
+         "metric": "auc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51946
+        },
+        "bal_acc": {
+         "ci": [
+          0.49548,
+          0.52661
+         ],
+         "metric": "bal_acc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5115
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.40648,
+          0.50683
+         ],
+         "metric": "auc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.45644
+        },
+        "bal_acc": {
+         "ci": [
+          0.44477,
+          0.49107
+         ],
+         "metric": "bal_acc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.46733
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.5653,
+          0.5913
+         ],
+         "metric": "auc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.57762
+        },
+        "bal_acc": {
+         "ci": [
+          0.55087,
+          0.55995
+         ],
+         "metric": "bal_acc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.55543
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.49242,
+          0.54401
+         ],
+         "metric": "auc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51927
+        },
+        "bal_acc": {
+         "ci": [
+          0.4997,
+          0.50128
+         ],
+         "metric": "bal_acc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50048
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.50991,
+          0.55004
+         ],
+         "metric": "auc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.53134
+        },
+        "bal_acc": {
+         "ci": [
+          0.49938,
+          0.50138
+         ],
+         "metric": "bal_acc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50035
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.47439,
+          0.53627
+         ],
+         "metric": "auc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50468
+        },
+        "bal_acc": {
+         "ci": [
+          0.49148,
+          0.51786
+         ],
+         "metric": "bal_acc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50472
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.06361,
+         0.01475
+        ],
+        "metric": "auc",
+        "n_bars": 84940,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.02666
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.01519,
+         0.07729
+        ],
+        "metric": "auc",
+        "n_bars": 84940,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.03007
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.08937,
+         -0.00633
+        ],
+        "metric": "auc",
+        "n_bars": 84940,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.05001
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.47488,
+          0.54674
+         ],
+         "metric": "auc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51051
+        },
+        "bal_acc": {
+         "ci": [
+          0.49199,
+          0.51818
+         ],
+         "metric": "bal_acc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50536
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.43576,
+          0.5106
+         ],
+         "metric": "auc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.4746
+        },
+        "bal_acc": {
+         "ci": [
+          0.46216,
+          0.49453
+         ],
+         "metric": "bal_acc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.47908
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.67888,
+          0.69896
+         ],
+         "metric": "auc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.68826
+        },
+        "bal_acc": {
+         "ci": [
+          0.63169,
+          0.63828
+         ],
+         "metric": "bal_acc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.63516
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.53274,
+          0.57443
+         ],
+         "metric": "auc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.55469
+        },
+        "bal_acc": {
+         "ci": [
+          0.4999,
+          0.50128
+         ],
+         "metric": "bal_acc",
+         "n_bars": 84940,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50058
+        }
+       }
+      }
+     },
+     "cs_tbd/f03": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.48593,
+          0.55096
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51904
+        },
+        "bal_acc": {
+         "ci": [
+          0.49994,
+          0.50115
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50051
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.45984,
+          0.56541
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51209
+        },
+        "bal_acc": {
+         "ci": [
+          0.49559,
+          0.52148
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50876
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.07522,
+         0.06597
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.00695
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.05794,
+         0.10543
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.02149
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.07836,
+         0.07064
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.00492
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.47138,
+          0.57379
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.52175
+        },
+        "bal_acc": {
+         "ci": [
+          0.49551,
+          0.5281
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51158
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.4362,
+          0.54742
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.4906
+        },
+        "bal_acc": {
+         "ci": [
+          0.4764,
+          0.51587
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.4964
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.57508,
+          0.61064
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5917
+        },
+        "bal_acc": {
+         "ci": [
+          0.56274,
+          0.57213
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.56749
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.48375,
+          0.54977
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51701
+        },
+        "bal_acc": {
+         "ci": [
+          0.5,
+          0.50003
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50001
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.5127,
+          0.56449
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.53886
+        },
+        "bal_acc": {
+         "ci": [
+          0.4997,
+          0.50083
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50025
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.45923,
+          0.53579
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49641
+        },
+        "bal_acc": {
+         "ci": [
+          0.48322,
+          0.505
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49452
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.09169,
+         0.01042
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.04246
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.05193,
+         0.06783
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.00735
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.11086,
+         -0.00629
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.05943
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.47001,
+          0.5542
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5105
+        },
+        "bal_acc": {
+         "ci": [
+          0.49275,
+          0.519
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50574
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.44595,
+          0.535
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.48906
+        },
+        "bal_acc": {
+         "ci": [
+          0.47268,
+          0.51126
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49181
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.67779,
+          0.70129
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.68898
+        },
+        "bal_acc": {
+         "ci": [
+          0.63397,
+          0.64108
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.63753
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.53049,
+          0.58194
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.55583
+        },
+        "bal_acc": {
+         "ci": [
+          0.5,
+          0.50005
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50001
+        }
+       }
+      }
+     },
+     "cs_tbd/f04": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.46503,
+          0.53592
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49998
+        },
+        "bal_acc": {
+         "ci": [
+          0.49977,
+          0.50057
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50016
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.45992,
+          0.57777
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51724
+        },
+        "bal_acc": {
+         "ci": [
+          0.49292,
+          0.53282
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51268
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.06635,
+         0.106
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.01725
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.04587,
+         0.13667
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.04353
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.06766,
+         0.11986
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.02392
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.44858,
+          0.55559
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50099
+        },
+        "bal_acc": {
+         "ci": [
+          0.47733,
+          0.5155
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49665
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.41148,
+          0.53473
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.47371
+        },
+        "bal_acc": {
+         "ci": [
+          0.45611,
+          0.50368
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.48076
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.57203,
+          0.60466
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.58784
+        },
+        "bal_acc": {
+         "ci": [
+          0.55812,
+          0.56711
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.56266
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.45136,
+          0.53438
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49332
+        },
+        "bal_acc": {
+         "ci": [
+          0.49994,
+          0.50017
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50005
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.5076,
+          0.56319
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.53427
+        },
+        "bal_acc": {
+         "ci": [
+          0.49943,
+          0.50046
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49993
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.46466,
+          0.55461
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50925
+        },
+        "bal_acc": {
+         "ci": [
+          0.48793,
+          0.52247
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50486
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.09058,
+         0.04058
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.02502
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.04698,
+         0.08236
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.01515
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.09828,
+         0.03632
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.03186
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.46775,
+          0.54543
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50586
+        },
+        "bal_acc": {
+         "ci": [
+          0.48502,
+          0.51513
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.4481,
+          0.54019
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.4941
+        },
+        "bal_acc": {
+         "ci": [
+          0.47195,
+          0.51289
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49225
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.67972,
+          0.69976
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.68926
+        },
+        "bal_acc": {
+         "ci": [
+          0.63272,
+          0.63982
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.63643
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.50899,
+          0.57341
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.54111
+        },
+        "bal_acc": {
+         "ci": [
+          0.5,
+          0.50021
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5001
+        }
+       }
+      }
+     },
+     "cs_tbd/f05": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.48425,
+          0.54449
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51374
+        },
+        "bal_acc": {
+         "ci": [
+          0.49872,
+          0.50053
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49967
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.47252,
+          0.57245
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.52171
+        },
+        "bal_acc": {
+         "ci": [
+          0.49825,
+          0.53112
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51447
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.06181,
+         0.08132
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.00797
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.02518,
+         0.1561
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.0621
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.06397,
+         0.08261
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.0073
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.46344,
+          0.55219
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50701
+        },
+        "bal_acc": {
+         "ci": [
+          0.48798,
+          0.52274
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50547
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.39812,
+          0.51819
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.45961
+        },
+        "bal_acc": {
+         "ci": [
+          0.44467,
+          0.49087
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.4691
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.56799,
+          0.59853
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.58303
+        },
+        "bal_acc": {
+         "ci": [
+          0.55363,
+          0.56386
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.55892
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.48274,
+          0.54542
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51441
+        },
+        "bal_acc": {
+         "ci": [
+          0.5,
+          0.5
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.52286,
+          0.57027
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.54679
+        },
+        "bal_acc": {
+         "ci": [
+          0.49926,
+          0.50108
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50017
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.48427,
+          0.55808
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.52106
+        },
+        "bal_acc": {
+         "ci": [
+          0.50488,
+          0.53178
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51827
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.07385,
+         0.02574
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.02574
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.01817,
+         0.11991
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.04744
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.09354,
+         0.01543
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.03969
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.46846,
+          0.54383
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50567
+        },
+        "bal_acc": {
+         "ci": [
+          0.48979,
+          0.52221
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50558
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.42204,
+          0.51851
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.47361
+        },
+        "bal_acc": {
+         "ci": [
+          0.45422,
+          0.49587
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.47653
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.68356,
+          0.70166
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.69268
+        },
+        "bal_acc": {
+         "ci": [
+          0.63506,
+          0.64186
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.63828
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.5335,
+          0.58739
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.56075
+        },
+        "bal_acc": {
+         "ci": [
+          0.5,
+          0.5
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5
+        }
+       }
+      }
+     },
+     "cs_tbd/f06": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.47228,
+          0.54994
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51251
+        },
+        "bal_acc": {
+         "ci": [
+          0.5002,
+          0.50148
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50079
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.47602,
+          0.58895
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.52978
+        },
+        "bal_acc": {
+         "ci": [
+          0.50084,
+          0.53845
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51896
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.0638,
+         0.1056
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.01726
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.06863,
+         0.13086
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.02811
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.06142,
+         0.11103
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.0202
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.44558,
+          0.54763
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49469
+        },
+        "bal_acc": {
+         "ci": [
+          0.47569,
+          0.51266
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49423
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.43782,
+          0.56593
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50166
+        },
+        "bal_acc": {
+         "ci": [
+          0.48031,
+          0.53317
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50644
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.56471,
+          0.59375
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.57927
+        },
+        "bal_acc": {
+         "ci": [
+          0.55206,
+          0.56065
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.55644
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.47166,
+          0.54392
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50957
+        },
+        "bal_acc": {
+         "ci": [
+          0.4999,
+          0.501
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50044
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.51078,
+          0.566
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.53867
+        },
+        "bal_acc": {
+         "ci": [
+          0.4996,
+          0.50176
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50058
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.48744,
+          0.56591
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5262
+        },
+        "bal_acc": {
+         "ci": [
+          0.50654,
+          0.53504
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.52056
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.0676,
+         0.0482
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.01248
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.02817,
+         0.11497
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.04302
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.08654,
+         0.0303
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.02997
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.4596,
+          0.53457
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49627
+        },
+        "bal_acc": {
+         "ci": [
+          0.48278,
+          0.51367
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49768
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.43507,
+          0.53115
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.48318
+        },
+        "bal_acc": {
+         "ci": [
+          0.47145,
+          0.51588
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.4939
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.67813,
+          0.69832
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.688
+        },
+        "bal_acc": {
+         "ci": [
+          0.63208,
+          0.63894
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.6354
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.52924,
+          0.58162
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.55616
+        },
+        "bal_acc": {
+         "ci": [
+          0.50026,
+          0.50133
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50077
+        }
+       }
+      }
+     },
+     "cs_tbd/f07": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.47969,
+          0.54783
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5145
+        },
+        "bal_acc": {
+         "ci": [
+          0.49912,
+          0.50058
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49985
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.45955,
+          0.59529
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5272
+        },
+        "bal_acc": {
+         "ci": [
+          0.49854,
+          0.53876
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51884
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.08067,
+         0.10993
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.0127
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.08779,
+         0.11717
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.01623
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.06749,
+         0.12527
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.02814
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.42213,
+          0.53843
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.48255
+        },
+        "bal_acc": {
+         "ci": [
+          0.46851,
+          0.50765
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.48828
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.439,
+          0.58189
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51097
+        },
+        "bal_acc": {
+         "ci": [
+          0.48859,
+          0.53764
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51367
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.57295,
+          0.60816
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.59015
+        },
+        "bal_acc": {
+         "ci": [
+          0.55888,
+          0.56962
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.56434
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.46114,
+          0.53655
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49906
+        },
+        "bal_acc": {
+         "ci": [
+          0.49951,
+          0.50049
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50001
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.5086,
+          0.56186
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.53552
+        },
+        "bal_acc": {
+         "ci": [
+          0.49858,
+          0.49989
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49927
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.45457,
+          0.55376
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50313
+        },
+        "bal_acc": {
+         "ci": [
+          0.48418,
+          0.52112
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50299
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.09898,
+         0.03756
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.03239
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.08174,
+         0.06399
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.00935
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.11165,
+         0.03054
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.04114
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.44194,
+          0.53293
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.48789
+        },
+        "bal_acc": {
+         "ci": [
+          0.47331,
+          0.50843
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49042
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.45473,
+          0.56744
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51248
+        },
+        "bal_acc": {
+         "ci": [
+          0.48925,
+          0.53451
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51225
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.68026,
+          0.70275
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.69114
+        },
+        "bal_acc": {
+         "ci": [
+          0.63392,
+          0.64131
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.63752
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.51238,
+          0.57576
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.54427
+        },
+        "bal_acc": {
+         "ci": [
+          0.49997,
+          0.50078
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50036
+        }
+       }
+      }
+     },
+     "cs_tbd/f08": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.45656,
+          0.5325
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49483
+        },
+        "bal_acc": {
+         "ci": [
+          0.50073,
+          0.50199
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5013
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.44373,
+          0.55205
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49727
+        },
+        "bal_acc": {
+         "ci": [
+          0.48017,
+          0.52145
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50087
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.07351,
+         0.08627
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.00244
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.07984,
+         0.113
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.01222
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.08508,
+         0.07771
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.00513
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.43192,
+          0.53471
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.48344
+        },
+        "bal_acc": {
+         "ci": [
+          0.46691,
+          0.50691
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.48693
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.41711,
+          0.55536
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.48505
+        },
+        "bal_acc": {
+         "ci": [
+          0.46263,
+          0.52289
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49342
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.5753,
+          0.60418
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5892
+        },
+        "bal_acc": {
+         "ci": [
+          0.55847,
+          0.56855
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.56355
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.46256,
+          0.54058
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5024
+        },
+        "bal_acc": {
+         "ci": [
+          0.4996,
+          0.50038
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49998
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.49836,
+          0.56127
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.53003
+        },
+        "bal_acc": {
+         "ci": [
+          0.50066,
+          0.50299
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50176
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.46222,
+          0.54494
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50201
+        },
+        "bal_acc": {
+         "ci": [
+          0.48719,
+          0.52217
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50418
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.08941,
+         0.03668
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.02801
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.05998,
+         0.09086
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.01158
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.11578,
+         0.0145
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.05229
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.45373,
+          0.53974
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49531
+        },
+        "bal_acc": {
+         "ci": [
+          0.47869,
+          0.51201
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49495
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.43698,
+          0.543
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49043
+        },
+        "bal_acc": {
+         "ci": [
+          0.46438,
+          0.51641
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.4911
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.68386,
+          0.70302
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.6933
+        },
+        "bal_acc": {
+         "ci": [
+          0.63559,
+          0.64248
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.6391
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.52057,
+          0.58592
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5543
+        },
+        "bal_acc": {
+         "ci": [
+          0.49987,
+          0.50069
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50026
+        }
+       }
+      }
+     },
+     "cs_tbd/f09": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.46427,
+          0.5214
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49447
+        },
+        "bal_acc": {
+         "ci": [
+          0.49964,
+          0.50207
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50078
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.45509,
+          0.54273
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49835
+        },
+        "bal_acc": {
+         "ci": [
+          0.47959,
+          0.51271
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49613
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.0486,
+         0.06124
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.00388
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.04865,
+         0.12109
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.03893
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.07075,
+         0.04957
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.01324
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.47988,
+          0.55428
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51512
+        },
+        "bal_acc": {
+         "ci": [
+          0.49305,
+          0.52635
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50954
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.38755,
+          0.53502
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.45943
+        },
+        "bal_acc": {
+         "ci": [
+          0.44472,
+          0.5016
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.47318
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.57162,
+          0.60197
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.58595
+        },
+        "bal_acc": {
+         "ci": [
+          0.55566,
+          0.56463
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.56019
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.47979,
+          0.54033
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51159
+        },
+        "bal_acc": {
+         "ci": [
+          0.50054,
+          0.50509
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50256
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.49097,
+          0.53798
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51523
+        },
+        "bal_acc": {
+         "ci": [
+          0.49933,
+          0.50198
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50059
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.45613,
+          0.52661
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49124
+        },
+        "bal_acc": {
+         "ci": [
+          0.47808,
+          0.50899
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49344
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.0649,
+         0.01856
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.02399
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.04834,
+         0.09223
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.02255
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.0961,
+         -0.00668
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.05321
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.48328,
+          0.54672
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51417
+        },
+        "bal_acc": {
+         "ci": [
+          0.49246,
+          0.52731
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50905
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.40917,
+          0.53041
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.46869
+        },
+        "bal_acc": {
+         "ci": [
+          0.45575,
+          0.50189
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.47879
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.6761,
+          0.6996
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.68734
+        },
+        "bal_acc": {
+         "ci": [
+          0.63022,
+          0.63705
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.6337
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.51468,
+          0.57208
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.54445
+        },
+        "bal_acc": {
+         "ci": [
+          0.50046,
+          0.50619
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50318
+        }
+       }
+      }
+     },
+     "cs_tbd/f10": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.4795,
+          0.53881
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50867
+        },
+        "bal_acc": {
+         "ci": [
+          0.49996,
+          0.50131
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5006
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.45412,
+          0.53494
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49403
+        },
+        "bal_acc": {
+         "ci": [
+          0.47721,
+          0.50933
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49326
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.06413,
+         0.0336
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.01463
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.09022,
+         0.06929
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.01008
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.06665,
+         0.03376
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.01525
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.45747,
+          0.53823
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49807
+        },
+        "bal_acc": {
+         "ci": [
+          0.47663,
+          0.51253
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49507
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.42647,
+          0.57715
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50412
+        },
+        "bal_acc": {
+         "ci": [
+          0.48306,
+          0.52739
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50693
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.5658,
+          0.59625
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.57986
+        },
+        "bal_acc": {
+         "ci": [
+          0.5541,
+          0.56338
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.55873
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.48061,
+          0.5369
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50929
+        },
+        "bal_acc": {
+         "ci": [
+          0.50191,
+          0.50696
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50427
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.51344,
+          0.5611
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.53726
+        },
+        "bal_acc": {
+         "ci": [
+          0.49985,
+          0.50146
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50064
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.47805,
+          0.54612
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5128
+        },
+        "bal_acc": {
+         "ci": [
+          0.49288,
+          0.52315
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50804
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.06623,
+         0.01661
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.02447
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.04064,
+         0.07854
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.01831
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.09515,
+         -0.0076
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.05039
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.45799,
+          0.51663
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.48731
+        },
+        "bal_acc": {
+         "ci": [
+          0.4763,
+          0.50207
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.48904
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.4389,
+          0.54662
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49449
+        },
+        "bal_acc": {
+         "ci": [
+          0.47631,
+          0.51665
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49654
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.67687,
+          0.69738
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.68667
+        },
+        "bal_acc": {
+         "ci": [
+          0.63139,
+          0.63836
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.63494
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.54097,
+          0.58515
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.56319
+        },
+        "bal_acc": {
+         "ci": [
+          0.50278,
+          0.50845
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50548
+        }
+       }
+      }
+     },
+     "cs_tbd/f11": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.47307,
+          0.53548
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50386
+        },
+        "bal_acc": {
+         "ci": [
+          0.4996,
+          0.50098
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5003
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.46762,
+          0.55151
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50891
+        },
+        "bal_acc": {
+         "ci": [
+          0.48749,
+          0.52022
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50415
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.0488,
+         0.06082
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.00505
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.03319,
+         0.11332
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.04184
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.05628,
+         0.05773
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.00047
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.48072,
+          0.56196
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5203
+        },
+        "bal_acc": {
+         "ci": [
+          0.49516,
+          0.53106
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5122
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.39759,
+          0.53598
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.46708
+        },
+        "bal_acc": {
+         "ci": [
+          0.44096,
+          0.49793
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.47003
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.56651,
+          0.59521
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.58068
+        },
+        "bal_acc": {
+         "ci": [
+          0.55234,
+          0.5627
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.55769
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.48121,
+          0.53876
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50939
+        },
+        "bal_acc": {
+         "ci": [
+          0.49949,
+          0.50217
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50086
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.51972,
+          0.56514
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.54197
+        },
+        "bal_acc": {
+         "ci": [
+          0.50033,
+          0.50206
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50111
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.47494,
+          0.54594
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50926
+        },
+        "bal_acc": {
+         "ci": [
+          0.49013,
+          0.52209
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50584
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.07494,
+         0.00945
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.0327
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.02432,
+         0.0766
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.02527
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.09342,
+         -0.00296
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.04843
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.47322,
+          0.54079
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50633
+        },
+        "bal_acc": {
+         "ci": [
+          0.4892,
+          0.51897
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50364
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.43114,
+          0.5326
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.48399
+        },
+        "bal_acc": {
+         "ci": [
+          0.4552,
+          0.5052
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.48158
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.6846,
+          0.70177
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.69281
+        },
+        "bal_acc": {
+         "ci": [
+          0.63567,
+          0.64274
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.63931
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.53372,
+          0.5828
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.55769
+        },
+        "bal_acc": {
+         "ci": [
+          0.50055,
+          0.504
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50221
+        }
+       }
+      }
+     },
+     "cs_tbd/f12": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.48548,
+          0.54202
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51361
+        },
+        "bal_acc": {
+         "ci": [
+          0.49928,
+          0.50132
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50034
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.48424,
+          0.55993
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.52214
+        },
+        "bal_acc": {
+         "ci": [
+          0.50351,
+          0.53201
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51789
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.04047,
+         0.0612
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.00853
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.03382,
+         0.12892
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.04837
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.04927,
+         0.05894
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.00081
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.45981,
+          0.53839
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49877
+        },
+        "bal_acc": {
+         "ci": [
+          0.48307,
+          0.51389
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.4984
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.40146,
+          0.54692
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.47377
+        },
+        "bal_acc": {
+         "ci": [
+          0.45736,
+          0.51372
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.48436
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.56415,
+          0.59344
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.57822
+        },
+        "bal_acc": {
+         "ci": [
+          0.55236,
+          0.56315
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.55791
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.48797,
+          0.55299
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.52133
+        },
+        "bal_acc": {
+         "ci": [
+          0.49783,
+          0.50389
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50093
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.53364,
+          0.58304
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.55894
+        },
+        "bal_acc": {
+         "ci": [
+          0.50086,
+          0.50345
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50206
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.48613,
+          0.55067
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51864
+        },
+        "bal_acc": {
+         "ci": [
+          0.49874,
+          0.52377
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51132
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.08414,
+         0.00425
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.04031
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.0004,
+         0.1286
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.06305
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.11626,
+         -0.01892
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.07043
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.46406,
+          0.53179
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49758
+        },
+        "bal_acc": {
+         "ci": [
+          0.48499,
+          0.51348
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49914
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.397,
+          0.51275
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.45559
+        },
+        "bal_acc": {
+         "ci": [
+          0.43919,
+          0.4866
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.4621
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.67771,
+          0.6977
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.68754
+        },
+        "bal_acc": {
+         "ci": [
+          0.63181,
+          0.6382
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.63507
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.55941,
+          0.61715
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.58907
+        },
+        "bal_acc": {
+         "ci": [
+          0.50409,
+          0.51018
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50706
+        }
+       }
+      }
+     },
+     "cs_tbd/f13": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.49341,
+          0.54516
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.51965
+        },
+        "bal_acc": {
+         "ci": [
+          0.49885,
+          0.50062
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49975
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.46147,
+          0.54708
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50421
+        },
+        "bal_acc": {
+         "ci": [
+          0.48913,
+          0.51991
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50409
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.06405,
+         0.03501
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.01544
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.02419,
+         0.10121
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.03845
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.0866,
+         0.01817
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.03563
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.44835,
+          0.53216
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49026
+        },
+        "bal_acc": {
+         "ci": [
+          0.47912,
+          0.51434
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49726
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.40632,
+          0.52844
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.46576
+        },
+        "bal_acc": {
+         "ci": [
+          0.44308,
+          0.49504
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.46916
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.57142,
+          0.59677
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.58372
+        },
+        "bal_acc": {
+         "ci": [
+          0.55496,
+          0.56503
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.56011
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.51413,
+          0.56677
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.53984
+        },
+        "bal_acc": {
+         "ci": [
+          0.49943,
+          0.50177
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50058
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.52432,
+          0.56929
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.54699
+        },
+        "bal_acc": {
+         "ci": [
+          0.50025,
+          0.50226
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.5012
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.47217,
+          0.54288
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50582
+        },
+        "bal_acc": {
+         "ci": [
+          0.48817,
+          0.51771
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50256
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.0826,
+         7e-05
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.04118
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.01869,
+         0.08602
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": 0.03188
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.10997,
+         -0.02267
+        ],
+        "metric": "auc",
+        "n_bars": 86400,
+        "n_days": 90,
+        "status": "ok",
+        "value": -0.06766
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.45952,
+          0.52403
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49184
+        },
+        "bal_acc": {
+         "ci": [
+          0.48159,
+          0.51053
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.49597
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.42467,
+          0.52393
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.47394
+        },
+        "bal_acc": {
+         "ci": [
+          0.45396,
+          0.49725
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.47591
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.6806,
+          0.69839
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.68903
+        },
+        "bal_acc": {
+         "ci": [
+          0.63201,
+          0.63919
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.63558
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.54917,
+          0.59804
+         ],
+         "metric": "auc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.57348
+        },
+        "bal_acc": {
+         "ci": [
+          0.49997,
+          0.50302
+         ],
+         "metric": "bal_acc",
+         "n_bars": 86400,
+         "n_days": 90,
+         "status": "ok",
+         "value": 0.50146
+        }
+       }
+      }
+     },
+     "cs_tbd/f14": {
+      "fwd_ret": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.48162,
+          0.53656
+         ],
+         "metric": "auc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.50964
+        },
+        "bal_acc": {
+         "ci": [
+          0.49955,
+          0.5017
+         ],
+         "metric": "bal_acc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.50062
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.4684,
+          0.56987
+         ],
+         "metric": "auc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.5181
+        },
+        "bal_acc": {
+         "ci": [
+          0.49806,
+          0.52924
+         ],
+         "metric": "bal_acc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.51311
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.05559,
+         0.07835
+        ],
+        "metric": "auc",
+        "n_bars": 81600,
+        "n_days": 85,
+        "status": "ok",
+        "value": 0.00846
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.05978,
+         0.07989
+        ],
+        "metric": "auc",
+        "n_bars": 81600,
+        "n_days": 85,
+        "status": "ok",
+        "value": 0.01293
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.07093,
+         0.07936
+        ],
+        "metric": "auc",
+        "n_bars": 81600,
+        "n_days": 85,
+        "status": "ok",
+        "value": 0.00262
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.44217,
+          0.53801
+         ],
+         "metric": "auc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.49049
+        },
+        "bal_acc": {
+         "ci": [
+          0.48095,
+          0.51133
+         ],
+         "metric": "bal_acc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.49605
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.43053,
+          0.59051
+         ],
+         "metric": "auc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.50517
+        },
+        "bal_acc": {
+         "ci": [
+          0.47192,
+          0.52391
+         ],
+         "metric": "bal_acc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.49862
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.5694,
+          0.60285
+         ],
+         "metric": "auc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.58474
+        },
+        "bal_acc": {
+         "ci": [
+          0.55629,
+          0.5655
+         ],
+         "metric": "bal_acc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.56086
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.47861,
+          0.54843
+         ],
+         "metric": "auc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.51548
+        },
+        "bal_acc": {
+         "ci": [
+          0.49695,
+          0.50267
+         ],
+         "metric": "bal_acc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.49983
+        }
+       }
+      },
+      "own_target": {
+       "linear": {
+        "auc": {
+         "ci": [
+          0.50862,
+          0.5611
+         ],
+         "metric": "auc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.53515
+        },
+        "bal_acc": {
+         "ci": [
+          0.50061,
+          0.50315
+         ],
+         "metric": "bal_acc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.50182
+        }
+       },
+       "model": {
+        "auc": {
+         "ci": [
+          0.46695,
+          0.55502
+         ],
+         "metric": "auc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.51043
+        },
+        "bal_acc": {
+         "ci": [
+          0.49401,
+          0.5241
+         ],
+         "metric": "bal_acc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.5091
+        }
+       },
+       "model_minus_linear": {
+        "ci": [
+         -0.08143,
+         0.03666
+        ],
+        "metric": "auc",
+        "n_bars": 81600,
+        "n_days": 85,
+        "status": "ok",
+        "value": -0.02472
+       },
+       "model_minus_persistence": {
+        "ci": [
+         -0.04343,
+         0.07278
+        ],
+        "metric": "auc",
+        "n_bars": 81600,
+        "n_days": 85,
+        "status": "ok",
+        "value": 0.01632
+       },
+       "model_minus_tree": {
+        "ci": [
+         -0.10327,
+         0.03069
+        ],
+        "metric": "auc",
+        "n_bars": 81600,
+        "n_days": 85,
+        "status": "ok",
+        "value": -0.03896
+       },
+       "null": {
+        "auc": {
+         "ci": [
+          0.4565,
+          0.53739
+         ],
+         "metric": "auc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.49699
+        },
+        "bal_acc": {
+         "ci": [
+          0.48061,
+          0.50877
+         ],
+         "metric": "bal_acc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.49482
+        }
+       },
+       "persistence": {
+        "auc": {
+         "ci": [
+          0.42989,
+          0.5663
+         ],
+         "metric": "auc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.49411
+        },
+        "bal_acc": {
+         "ci": [
+          0.47047,
+          0.5167
+         ],
+         "metric": "bal_acc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.4938
+        }
+       },
+       "positive_control": {
+        "auc": {
+         "ci": [
+          0.67303,
+          0.69514
+         ],
+         "metric": "auc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.68335
+        },
+        "bal_acc": {
+         "ci": [
+          0.62801,
+          0.63434
+         ],
+         "metric": "bal_acc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.63115
+        }
+       },
+       "tree": {
+        "auc": {
+         "ci": [
+          0.51734,
+          0.57888
+         ],
+         "metric": "auc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.54939
+        },
+        "bal_acc": {
+         "ci": [
+          0.49847,
+          0.50493
+         ],
+         "metric": "bal_acc",
+         "n_bars": 81600,
+         "n_days": 85,
+         "status": "ok",
+         "value": 0.50175
+        }
+       }
+      }
+     }
+    }
+   },
+   "training_health": {
+    "cs_tbd/f02": {
+     "calib_slope": 0.147569,
+     "collapsed": false,
+     "loss_gap": "unavailable",
+     "pred_sd": 0.00626435,
+     "stop_epoch": "unavailable",
+     "target_sd": 0.47845727
+    },
+    "cs_tbd/f03": {
+     "calib_slope": 0.251801,
+     "collapsed": false,
+     "loss_gap": "unavailable",
+     "pred_sd": 0.00685217,
+     "stop_epoch": "unavailable",
+     "target_sd": 0.49070516
+    },
+    "cs_tbd/f04": {
+     "calib_slope": 0.202803,
+     "collapsed": false,
+     "loss_gap": "unavailable",
+     "pred_sd": 0.00911922,
+     "stop_epoch": "unavailable",
+     "target_sd": 0.47537205
+    },
+    "cs_tbd/f05": {
+     "calib_slope": 0.235834,
+     "collapsed": false,
+     "loss_gap": "unavailable",
+     "pred_sd": 0.00564908,
+     "stop_epoch": "unavailable",
+     "target_sd": 0.46674797
+    },
+    "cs_tbd/f06": {
+     "calib_slope": 0.449717,
+     "collapsed": false,
+     "loss_gap": "unavailable",
+     "pred_sd": 0.00609725,
+     "stop_epoch": "unavailable",
+     "target_sd": 0.4818303
+    },
+    "cs_tbd/f07": {
+     "calib_slope": 0.302726,
+     "collapsed": false,
+     "loss_gap": "unavailable",
+     "pred_sd": 0.00951876,
+     "stop_epoch": "unavailable",
+     "target_sd": 0.47985795
+    },
+    "cs_tbd/f08": {
+     "calib_slope": 0.025977,
+     "collapsed": false,
+     "loss_gap": "unavailable",
+     "pred_sd": 0.006525,
+     "stop_epoch": "unavailable",
+     "target_sd": 0.4764312
+    },
+    "cs_tbd/f09": {
+     "calib_slope": 0.029654,
+     "collapsed": false,
+     "loss_gap": "unavailable",
+     "pred_sd": 0.01882867,
+     "stop_epoch": "unavailable",
+     "target_sd": 0.48556045
+    },
+    "cs_tbd/f10": {
+     "calib_slope": -0.011256,
+     "collapsed": false,
+     "loss_gap": "unavailable",
+     "pred_sd": 0.01624778,
+     "stop_epoch": "unavailable",
+     "target_sd": 0.48741081
+    },
+    "cs_tbd/f11": {
+     "calib_slope": 0.091409,
+     "collapsed": false,
+     "loss_gap": "unavailable",
+     "pred_sd": 0.01707636,
+     "stop_epoch": "unavailable",
+     "target_sd": 0.47354038
+    },
+    "cs_tbd/f12": {
+     "calib_slope": 0.089637,
+     "collapsed": false,
+     "loss_gap": "unavailable",
+     "pred_sd": 0.01577463,
+     "stop_epoch": "unavailable",
+     "target_sd": 0.47848876
+    },
+    "cs_tbd/f13": {
+     "calib_slope": 0.010825,
+     "collapsed": false,
+     "loss_gap": "unavailable",
+     "pred_sd": 0.0158766,
+     "stop_epoch": "unavailable",
+     "target_sd": 0.47952442
+    },
+    "cs_tbd/f14": {
+     "calib_slope": 0.13058,
+     "collapsed": false,
+     "loss_gap": "unavailable",
+     "pred_sd": 0.0134508,
+     "stop_epoch": "unavailable",
+     "target_sd": 0.48898975
+    }
+   },
+   "verdict": {
+    "conditions": {
+     "early_beats_linear": true,
+     "early_beats_persistence": true,
+     "early_ci_above_chance": false,
+     "late_beats_linear": false,
+     "late_beats_persistence": true,
+     "late_ci_above_chance": false
+    },
+    "instrument_failures": [],
+    "meaning": "MODEL_PASS makes this model eligible for backtested arms; MODEL_FAIL is grounds to diagnose the model before running arms. Neither adopts nor rejects a strategy: adoption is decided by cost- and stop-aware backtest P&L (Constitution III).",
+    "missing_eras": [],
+    "pass_bar": "057-v1",
+    "verdict": "MODEL_FAIL"
+   },
+   "views": {
+    "bbw_hi": {
+     "early": {
+      "bbw_hi=False": {
+       "ci": [
+        0.48343,
+        0.53133
+       ],
+       "metric": "auc",
+       "n_bars": 253757,
+       "n_days": 540,
+       "status": "ok",
+       "value": 0.50689
+      },
+      "bbw_hi=True": {
+       "ci": [
+        0.48924,
+        0.552
+       ],
+       "metric": "auc",
+       "n_bars": 263183,
+       "n_days": 540,
+       "status": "ok",
+       "value": 0.52056
+      }
+     },
+     "late": {
+      "bbw_hi=False": {
+       "ci": [
+        0.48277,
+        0.52206
+       ],
+       "metric": "auc",
+       "n_bars": 308004,
+       "n_days": 624,
+       "status": "ok",
+       "value": 0.50242
+      },
+      "bbw_hi=True": {
+       "ci": [
+        0.49068,
+        0.529
+       ],
+       "metric": "auc",
+       "n_bars": 291996,
+       "n_days": 625,
+       "status": "ok",
+       "value": 0.51025
+      }
+     }
+    },
+    "candidate": {
+     "early": {
+      "candidate=False": {
+       "ci": [
+        0.49266,
+        0.54223
+       ],
+       "metric": "auc",
+       "n_bars": 513322,
+       "n_days": 540,
+       "status": "ok",
+       "value": 0.51726
+      },
+      "candidate=True": {
+       "ci": [
+        0.31495,
+        0.75167
+       ],
+       "metric": "auc",
+       "n_bars": 3618,
+       "n_days": 157,
+       "status": "ok",
+       "value": 0.53194
+      }
+     },
+     "late": {
+      "candidate=False": {
+       "ci": [
+        0.48814,
+        0.52298
+       ],
+       "metric": "auc",
+       "n_bars": 593544,
+       "n_days": 625,
+       "status": "ok",
+       "value": 0.50549
+      },
+      "candidate=True": {
+       "ci": [
+        0.44328,
+        0.62482
+       ],
+       "metric": "auc",
+       "n_bars": 6456,
+       "n_days": 273,
+       "status": "ok",
+       "value": 0.53406
+      }
+     }
+    },
+    "pair": {
+     "early": {
+      "pair=AAVE/USDT": {
+       "ci": [
+        0.4922,
+        0.56379
+       ],
+       "metric": "auc",
+       "n_bars": 51840,
+       "n_days": 540,
+       "status": "ok",
+       "value": 0.5273
+      },
+      "pair=AVAX/USDT": {
+       "ci": [
+        0.48506,
+        0.55361
+       ],
+       "metric": "auc",
+       "n_bars": 51840,
+       "n_days": 540,
+       "status": "ok",
+       "value": 0.51969
+      },
+      "pair=BCH/USDT": {
+       "ci": [
+        0.48379,
+        0.55161
+       ],
+       "metric": "auc",
+       "n_bars": 51840,
+       "n_days": 540,
+       "status": "ok",
+       "value": 0.51723
+      },
+      "pair=DOT/USDT": {
+       "ci": [
+        0.48297,
+        0.55473
+       ],
+       "metric": "auc",
+       "n_bars": 51840,
+       "n_days": 540,
+       "status": "ok",
+       "value": 0.51835
+      },
+      "pair=LINK/USDT": {
+       "ci": [
+        0.47377,
+        0.53854
+       ],
+       "metric": "auc",
+       "n_bars": 51840,
+       "n_days": 540,
+       "status": "ok",
+       "value": 0.50681
+      },
+      "pair=LTC/USDT": {
+       "ci": [
+        0.47645,
+        0.54395
+       ],
+       "metric": "auc",
+       "n_bars": 51840,
+       "n_days": 540,
+       "status": "ok",
+       "value": 0.50988
+      },
+      "pair=NEAR/USDT": {
+       "ci": [
+        0.4857,
+        0.55441
+       ],
+       "metric": "auc",
+       "n_bars": 51840,
+       "n_days": 540,
+       "status": "ok",
+       "value": 0.51947
+      },
+      "pair=SOL/USDT": {
+       "ci": [
+        0.49049,
+        0.55584
+       ],
+       "metric": "auc",
+       "n_bars": 51840,
+       "n_days": 540,
+       "status": "ok",
+       "value": 0.52353
+      },
+      "pair=XRP/USDT": {
+       "ci": [
+        0.49596,
+        0.56996
+       ],
+       "metric": "auc",
+       "n_bars": 50380,
+       "n_days": 525,
+       "status": "ok",
+       "value": 0.53217
+      },
+      "pair=ZEC/USDT": {
+       "ci": [
+        0.50328,
+        0.56793
+       ],
+       "metric": "auc",
+       "n_bars": 51840,
+       "n_days": 540,
+       "status": "ok",
+       "value": 0.53667
+      }
+     },
+     "late": {
+      "pair=AAVE/USDT": {
+       "ci": [
+        0.48669,
+        0.53909
+       ],
+       "metric": "auc",
+       "n_bars": 60000,
+       "n_days": 625,
+       "status": "ok",
+       "value": 0.51329
+      },
+      "pair=AVAX/USDT": {
+       "ci": [
+        0.46755,
+        0.52113
+       ],
+       "metric": "auc",
+       "n_bars": 60000,
+       "n_days": 625,
+       "status": "ok",
+       "value": 0.49439
+      },
+      "pair=BCH/USDT": {
+       "ci": [
+        0.48824,
+        0.53767
+       ],
+       "metric": "auc",
+       "n_bars": 60000,
+       "n_days": 625,
+       "status": "ok",
+       "value": 0.51244
+      },
+      "pair=DOT/USDT": {
+       "ci": [
+        0.48134,
+        0.53155
+       ],
+       "metric": "auc",
+       "n_bars": 60000,
+       "n_days": 625,
+       "status": "ok",
+       "value": 0.50654
+      },
+      "pair=LINK/USDT": {
+       "ci": [
+        0.47855,
+        0.52939
+       ],
+       "metric": "auc",
+       "n_bars": 60000,
+       "n_days": 625,
+       "status": "ok",
+       "value": 0.50464
+      },
+      "pair=LTC/USDT": {
+       "ci": [
+        0.47731,
+        0.53193
+       ],
+       "metric": "auc",
+       "n_bars": 60000,
+       "n_days": 625,
+       "status": "ok",
+       "value": 0.50481
+      },
+      "pair=NEAR/USDT": {
+       "ci": [
+        0.48468,
+        0.53858
+       ],
+       "metric": "auc",
+       "n_bars": 60000,
+       "n_days": 625,
+       "status": "ok",
+       "value": 0.51204
+      },
+      "pair=SOL/USDT": {
+       "ci": [
+        0.46551,
+        0.51958
+       ],
+       "metric": "auc",
+       "n_bars": 60000,
+       "n_days": 625,
+       "status": "ok",
+       "value": 0.49299
+      },
+      "pair=XRP/USDT": {
+       "ci": [
+        0.48245,
+        0.53837
+       ],
+       "metric": "auc",
+       "n_bars": 60000,
+       "n_days": 625,
+       "status": "ok",
+       "value": 0.51072
+      },
+      "pair=ZEC/USDT": {
+       "ci": [
+        0.48168,
+        0.54335
+       ],
+       "metric": "auc",
+       "n_bars": 60000,
+       "n_days": 625,
+       "status": "ok",
+       "value": 0.51178
+      }
+     }
+    },
+    "short_warmup": {
+     "early": {
+      "short_warmup=False": {
+       "ci": [
+        0.49369,
+        0.5456
+       ],
+       "metric": "auc",
+       "n_bars": 516940,
+       "n_days": 540,
+       "status": "ok",
+       "value": 0.51901
+      }
+     },
+     "late": {
+      "short_warmup=False": {
+       "ci": [
+        0.48829,
+        0.52397
+       ],
+       "metric": "auc",
+       "n_bars": 600000,
+       "n_days": 625,
+       "status": "ok",
+       "value": 0.50617
+      }
+     }
+    },
+    "volreg_on": {
+     "early": {
+      "volreg_on=False": {
+       "ci": [
+        0.47668,
+        0.52701
+       ],
+       "metric": "auc",
+       "n_bars": 285224,
+       "n_days": 412,
+       "status": "ok",
+       "value": 0.50134
+      },
+      "volreg_on=True": {
+       "ci": [
+        0.49511,
+        0.5698
+       ],
+       "metric": "auc",
+       "n_bars": 231716,
+       "n_days": 341,
+       "status": "ok",
+       "value": 0.53174
+      }
+     },
+     "late": {
+      "volreg_on=False": {
+       "ci": [
+        0.4856,
+        0.52551
+       ],
+       "metric": "auc",
+       "n_bars": 355770,
+       "n_days": 505,
+       "status": "ok",
+       "value": 0.50528
+      },
+      "volreg_on=True": {
+       "ci": [
+        0.48206,
+        0.53586
+       ],
+       "metric": "auc",
+       "n_bars": 244230,
+       "n_days": 392,
+       "status": "ok",
+       "value": 0.50871
+      }
+     }
+    }
+   }
+  }
+ },
+ "judged_eras": [
+  "early",
+  "late"
+ ],
+ "n_bars": {
+  "early": 516940,
+  "late": 600000
+ },
+ "provenance": {
+  "adapter": "nnnc@1",
+  "commit": "abc6281d",
+  "cost_bp": 10.0,
+  "eras": {
+   "cs_tbd/f00": "excluded",
+   "cs_tbd/f01": "excluded",
+   "cs_tbd/f02": "early",
+   "cs_tbd/f03": "early",
+   "cs_tbd/f04": "early",
+   "cs_tbd/f05": "early",
+   "cs_tbd/f06": "early",
+   "cs_tbd/f07": "early",
+   "cs_tbd/f08": "late",
+   "cs_tbd/f09": "late",
+   "cs_tbd/f10": "late",
+   "cs_tbd/f11": "late",
+   "cs_tbd/f12": "late",
+   "cs_tbd/f13": "late",
+   "cs_tbd/f14": "late"
+  },
+  "extra_plans": [],
+  "model_keys": {
+   "cs_tbd/f02": "lstmraw_triplebarrier_g0.02_h48__411e41ae45ef6c18",
+   "cs_tbd/f03": "lstmraw_triplebarrier_g0.02_h48__cc615b50d24a68f7",
+   "cs_tbd/f04": "lstmraw_triplebarrier_g0.02_h48__f61bd0a6d2235def",
+   "cs_tbd/f05": "lstmraw_triplebarrier_g0.02_h48__78f0a3784cd2ee4a",
+   "cs_tbd/f06": "lstmraw_triplebarrier_g0.02_h48__5216096c207ad53b",
+   "cs_tbd/f07": "lstmraw_triplebarrier_g0.02_h48__b243d2eb3eeb347b",
+   "cs_tbd/f08": "lstmraw_triplebarrier_g0.02_h48__890b191692ce64a1",
+   "cs_tbd/f09": "lstmraw_triplebarrier_g0.02_h48__a8919531f1440453",
+   "cs_tbd/f10": "lstmraw_triplebarrier_g0.02_h48__be44c968b45da52f",
+   "cs_tbd/f11": "lstmraw_triplebarrier_g0.02_h48__a83a8e4f0cf1162d",
+   "cs_tbd/f12": "lstmraw_triplebarrier_g0.02_h48__5e2386d3045b7623",
+   "cs_tbd/f13": "lstmraw_triplebarrier_g0.02_h48__b093b30f7a013413",
+   "cs_tbd/f14": "lstmraw_triplebarrier_g0.02_h48__a68895bdeff413fb"
+  },
+  "pass_bar": "057-v1",
+  "plan_sha": "1e96c187e94e5678",
+  "seed": 1,
+  "warmup": {
+   "cs_tbd/f02": {
+    "inference_startup": 64,
+    "normaliser_window": null
+   },
+   "cs_tbd/f03": {
+    "inference_startup": 64,
+    "normaliser_window": null
+   },
+   "cs_tbd/f04": {
+    "inference_startup": 64,
+    "normaliser_window": null
+   },
+   "cs_tbd/f05": {
+    "inference_startup": 64,
+    "normaliser_window": null
+   },
+   "cs_tbd/f06": {
+    "inference_startup": 64,
+    "normaliser_window": null
+   },
+   "cs_tbd/f07": {
+    "inference_startup": 64,
+    "normaliser_window": null
+   },
+   "cs_tbd/f08": {
+    "inference_startup": 64,
+    "normaliser_window": null
+   },
+   "cs_tbd/f09": {
+    "inference_startup": 64,
+    "normaliser_window": null
+   },
+   "cs_tbd/f10": {
+    "inference_startup": 64,
+    "normaliser_window": null
+   },
+   "cs_tbd/f11": {
+    "inference_startup": 64,
+    "normaliser_window": null
+   },
+   "cs_tbd/f12": {
+    "inference_startup": 64,
+    "normaliser_window": null
+   },
+   "cs_tbd/f13": {
+    "inference_startup": 64,
+    "normaliser_window": null
+   },
+   "cs_tbd/f14": {
+    "inference_startup": 64,
+    "normaliser_window": null
+   }
+  }
+ },
+ "short_history_folds": [
+  "cs_tbd/f02"
+ ],
+ "spec": {
+  "extra": {
+   "classifier_type": "ClassifierTypeMLX.LSTM_RAW",
+   "positive_class_index": 2,
+   "startup_candle_count": 64
+  },
+  "family": "nnnc",
+  "heads": [
+   "trading"
+  ],
+  "horizon": 48,
+  "input_columns": [
+   "bb_width",
+   "atr_norm",
+   "rsi_scaled",
+   "mfi_scaled",
+   "guard_metric_pos",
+   "guard_metric_neg",
+   "gain_norm",
+   "macdhist_norm",
+   "ema_fast_norm",
+   "macd_pos",
+   "macd_neg",
+   "fastk_scaled",
+   "fast_diff",
+   "adx_scaled",
+   "aroonosc_scaled",
+   "bb_position",
+   "vwap_pos",
+   "vwap_neg",
+   "di_diff_scaled",
+   "sar_ratio",
+   "spread_ma",
+   "cci_scaled",
+   "fisher_ss",
+   "cg_ss"
+  ],
+  "model_class": "NNNC_CS_TBD",
+  "plan": "cs_tbd",
+  "seeds": [],
+  "task": "classification",
+  "timeframe_minutes": 15,
+  "traded_class": "buy"
+ },
+ "void_folds": [],
+ "void_reasons": {}
+}
