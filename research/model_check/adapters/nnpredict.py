@@ -141,6 +141,7 @@ class NNPredictAdapter:
         df = load_pair_history(pair, cfg["timeframe"], Path(cfg["datadir"]), fill_up_missing=True,
                                data_format=cfg.get("dataformat_ohlcv", "feather"))
         df = strat.check_precision_columns(df)
+        strat.curr_pair = pair               # as populate_indicators sets it (per-pair input mixins read it)
         df = strat.dataframePopulator.add_indicators(df, dataset_type=DatasetType.MINIMAL)
         df = strat.add_additional_indicators(df)
         lab = self._labels(strat, df)
