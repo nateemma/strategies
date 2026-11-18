@@ -254,7 +254,7 @@ class StrategyDiagnostics:
         print(classification_report(y_true, y_pred, digits=3, zero_division=0))
 
         # 2. Confusion Matrix
-        cm = confusion_matrix(y_true, y_pred)
+        cm = confusion_matrix(y_true, y_pred, labels=[0, 1, 2])  # a short window may hold one class
         print("\n--- Confusion Matrix ---")
         print("Rows = True, Columns = Predicted")
         print(f"{'':<8} {'Sell':>8} {'Hold':>8} {'Buy':>8}")
