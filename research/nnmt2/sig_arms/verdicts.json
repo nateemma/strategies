@@ -1,0 +1,183 @@
+{
+ "label": "PROVISIONAL -- one era (2023-26). Committed before any threshold or arm record exists. NOT blind in either half: the 057 mt2d model card (research/model_check/runs/nnmt2__NNMT2_LR_RI_TBA_BT_DIR__041_mt2d) showed, per bar and in both eras, that inside the trading head's top decile the half with p(up) >= its median earns more 48-bar forward return (60 vs 25 bp early, 32 vs -1 bp late). That is a per-bar forward-return split, not trades with mt2d's exits, stops, wallet and stake; the backtest is the test. Nothing is adopted; adoption is the user's call.",
+ "verdicts": {
+  "mt2d_ss vs mt2d": {
+   "arm": "mt2d_ss",
+   "control": "mt2d",
+   "verdict": "PASS",
+   "failed": [],
+   "arm_trades": 4860,
+   "ctl_trades": 4858,
+   "arm_pp": 54.822,
+   "ctl_pp": 46.052,
+   "early_gain_pp": 4.530000000000001,
+   "late_gain_pp": 4.239999999999998,
+   "folds_changed": 15,
+   "paired": {
+    "verdict": "UNCHANGED",
+    "delta_pp": 8.77462131185932,
+    "ci_pp_yr": [
+     -0.6204697561777298,
+     5.424089864281399
+    ],
+    "p": 0.1205
+   },
+   "risk": {
+    "days": 1344,
+    "arm": {
+     "sharpe": 1.2333409556339656,
+     "maxdd": 18.024938230793516,
+     "daily_sd": 0.6318571225840609
+    },
+    "ctl": {
+     "sharpe": 1.0174393036448068,
+     "maxdd": 21.633216538051883,
+     "daily_sd": 0.6434090260510272
+    },
+    "sharpe_delta": 0.21590165198915878,
+    "sharpe_ci": [
+     -0.0305758848724413,
+     0.45650504349276455
+    ],
+    "sharpe_p": 0.086,
+    "verdict_sharpe": "UNCHANGED",
+    "maxdd_delta": -3.6082783072583666,
+    "maxdd_ci": [
+     -7.035125619989833,
+     2.0284122863852803
+    ],
+    "maxdd_p": 0.412,
+    "verdict_maxdd": "UNCHANGED"
+   },
+   "halves": {
+    "early": {
+     "verdict": "UNCHANGED",
+     "p": 0.2267,
+     "risk": [
+      "UNCHANGED",
+      "UNCHANGED"
+     ]
+    },
+    "late": {
+     "verdict": "UNCHANGED",
+     "p": 0.3026,
+     "risk": [
+      "UNCHANGED",
+      "UNCHANGED"
+     ]
+    }
+   },
+   "exits_arm": {
+    "metric_overbought": 83,
+    "roi": 533,
+    "stop_loss": 105,
+    "take_profit": 1817,
+    "trailing_stop_loss": 1136,
+    "unclog_12h": 1023,
+    "unclog_1d": 136,
+    "force_exit": 27
+   },
+   "exits_ctl": {
+    "metric_overbought": 83,
+    "roi": 533,
+    "stop_loss": 104,
+    "take_profit": 1816,
+    "trailing_stop_loss": 1136,
+    "unclog_12h": 1023,
+    "unclog_1d": 136,
+    "force_exit": 27
+   }
+  },
+  "mt2d_sv vs mt2d": {
+   "arm": "mt2d_sv",
+   "control": "mt2d",
+   "verdict": "PASS",
+   "failed": [],
+   "arm_trades": 4425,
+   "ctl_trades": 4858,
+   "arm_pp": 58.706,
+   "ctl_pp": 46.052,
+   "early_gain_pp": 4.098000000000006,
+   "late_gain_pp": 8.556,
+   "folds_changed": 15,
+   "paired": {
+    "verdict": "UNCHANGED",
+    "delta_pp": 12.657131561423148,
+    "ci_pp_yr": [
+     -2.920497933476718,
+     9.895112798526588
+    ],
+    "p": 0.3006
+   },
+   "risk": {
+    "days": 1344,
+    "arm": {
+     "sharpe": 1.3651771062822193,
+     "maxdd": 15.318905016923939,
+     "daily_sd": 0.6112806621387179
+    },
+    "ctl": {
+     "sharpe": 1.0174393036448068,
+     "maxdd": 21.633216538051883,
+     "daily_sd": 0.6434090260510272
+    },
+    "sharpe_delta": 0.3477378026374125,
+    "sharpe_ci": [
+     0.0003125508286857761,
+     0.7607466001872607
+    ],
+    "sharpe_p": 0.05,
+    "verdict_sharpe": "IMPROVED",
+    "maxdd_delta": -6.314311521127944,
+    "maxdd_ci": [
+     -11.439937288932846,
+     1.8359323145440962
+    ],
+    "maxdd_p": 0.341,
+    "verdict_maxdd": "UNCHANGED"
+   },
+   "halves": {
+    "early": {
+     "verdict": "UNCHANGED",
+     "p": 0.6783,
+     "risk": [
+      "UNCHANGED",
+      "UNCHANGED"
+     ]
+    },
+    "late": {
+     "verdict": "UNCHANGED",
+     "p": 0.224,
+     "risk": [
+      "UNCHANGED",
+      "UNCHANGED"
+     ]
+    }
+   },
+   "exits_arm": {
+    "metric_overbought": 63,
+    "roi": 508,
+    "stop_loss": 93,
+    "take_profit": 1673,
+    "trailing_stop_loss": 1011,
+    "unclog_12h": 919,
+    "unclog_1d": 133,
+    "force_exit": 25
+   },
+   "exits_ctl": {
+    "metric_overbought": 83,
+    "roi": 533,
+    "stop_loss": 104,
+    "take_profit": 1816,
+    "trailing_stop_loss": 1136,
+    "unclog_12h": 1023,
+    "unclog_1d": 136,
+    "force_exit": 27
+   }
+  }
+ },
+ "decision": {
+  "mt2d_ss": "PASS (PROVISIONAL)",
+  "mt2d_sv": "PASS (PROVISIONAL)"
+ }
+}
