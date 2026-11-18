@@ -1,0 +1,95 @@
+{
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "decisions": [
+  "PASS (PROVISIONAL)",
+  "FAIL",
+  "INCONCLUSIVE"
+ ],
+ "date": "2026-11-18",
+ "title": "057 follow-up (user option 1, 2026-11-18): mt2d's own direction head p(up) on mt2d's own entries -- a capital-neutral sizer (mt2d_ss) and a bottom-20% veto (mt2d_sv), each judged against plain mt2d",
+ "label": "PROVISIONAL -- one era (2023-26). Committed before any threshold or arm record exists. NOT blind in either half: the 057 mt2d model card (research/model_check/runs/nnmt2__NNMT2_LR_RI_TBA_BT_DIR__041_mt2d) showed, per bar and in both eras, that inside the trading head's top decile the half with p(up) >= its median earns more 48-bar forward return (60 vs 25 bp early, 32 vs -1 bp late). That is a per-bar forward-return split, not trades with mt2d's exits, stops, wallet and stake; the backtest is the test. Nothing is adopted; adoption is the user's call.",
+ "why": "user request 2026-11-18 (option 1 of 3; options 2 and 3 are retrains, queued after this): does mt2d's direction head, which ranks the forward return above chance in both eras on the 057 card, pay as a filter or sizer on mt2d's own entries?",
+ "arms": {
+  "mt2d_ss": {
+   "class": "NNMT2_LR_RI_TBA_BT_DIR_SS (SignalSizerMixin, NNMT/_signal_sizer.py; model key 5ee9ab71c607abe6 = mt2d)",
+   "plan": "plan_mt2d_ss (model_source plan_mt2d: never trains)",
+   "control": "mt2d",
+   "rule": "entries unchanged (p_trading_trade >= 0.80); stake x STAKE_WEIGHTS (1.0 agree / 0.5 disagree) / (s*1.0 + (1-s)*0.5) at s = AGREE_SHARE 0.5, i.e. 1.333x where p(up) >= the fold's threshold, 0.667x below (NaN = disagree); composes with tr_scale's weight; the fillable cap and max_stake still apply"
+  },
+  "mt2d_sv": {
+   "class": "NNMT2_LR_RI_TBA_BT_DIR_SV (SignalVetoMixin on HeadVetoMixin; same key)",
+   "plan": "plan_mt2d_sv (never trains)",
+   "control": "mt2d",
+   "rule": "no entry where p(up) < the fold's threshold (NaN vetoes)"
+  }
+ },
+ "score": "p(up) = the model's own signal-head softmax column 1 (_head_probs['signal'][:, 1]) = the signal table's p_signal_up",
+ "thresholds": "per fold and arm: the 0.5 (mt2d_ss) / 0.2 (mt2d_sv) quantile of p(up) over the run starts (first bar of each entry run) of the fold's validation tail (research/width_relative/pick._frames: the last 1 - TRAIN_DATA_SPLIT of the training window, which the weights never fit), sizer / veto off, 4 dp; research/nnmt2/sig_arms.py pick",
+ "instrument": {
+  "per_fold": "research/nnmt2/sig_arms.py check vs the committed MT2D_fNN signal table: entry threshold 0.80 and the picked arm threshold loaded; every trade's signal bar (open_date - 15m) has p_trading_trade >= 0.80; mt2d_sv: p(up) >= its threshold; mt2d_ss: every trade tagged :agree/:disagree and agree == (p(up) >= threshold); no unscored trade; no zero-trade fold",
+  "fail": "INCONCLUSIVE, no P&L read"
+ },
+ "pass": "per arm, judge_one(arm, mt2d) PASS (research.nnnc_switches.judge.judge_one, rule above); either half gain < 1 pp -> INCONCLUSIVE pending seed 2",
+ "second_seed": "any PASS is PROVISIONAL until repeated on seed 2 (mt2d seed-2 weights would have to be trained first)",
+ "reading": "judged separately; mt2d_ss is the direct test of the ranking (capital-neutral, same trades unless the stake changes wallet capacity); mt2d_sv frees wallet slots, so its trade set is not a subset of mt2d's.",
+ "seen_before": [
+  "the 057 mt2d card and its table (above)",
+  "mt2d standalone fold records (regime/arms/mt2d_fNN_FNN.json)",
+  "041: cs_nnmt2d (p(up) as a sizer on the width book) FAIL vs cs_aro, PASS vs w_aro",
+  "041: vx48 veto on mt2b FAIL"
+ ]
+}
