@@ -37,8 +37,11 @@ def _paths():
 
 @register("nnpredict")
 class NNPredictAdapter:
+    """Also the base of the NNNC / NNMT adapters (same BaseNNStrategy pipeline): they override `family`, `spec`,
+    `fold_predictions`, `_labels` and `warmup`."""
     name = "nnpredict"
     version = "1"
+    family = FAMILY
 
     def __init__(self):
         _paths()
@@ -49,7 +52,7 @@ class NNPredictAdapter:
         if cls not in self._ctx:
             from pick_threshold import _load_fold_context
 
-            self._ctx[cls] = _load_fold_context(cls, FAMILY, config)
+            self._ctx[cls] = _load_fold_context(cls, self.family, config)
         return self._ctx[cls]
 
     def _config(self, plan: dict) -> str:
@@ -62,12 +65,19 @@ class NNPredictAdapter:
     # ----------------------------------------------------------------- contract
     def spec(self, plan: dict) -> ModelSpec:
         strat, _ = self._context(self._any_fold_class(plan), self._config(plan))
-        h = int(getattr(strat, "TARGET_H", getattr(strat, "HORIZON", 0)))
+        h = self._horizon(strat)
         cols = tuple(self._input_columns(plan))
         return ModelSpec(family=self.name, model_class=plan["base_strategy"], plan=plan["run_id"], task="regression",
                          horizon=h, heads=("predict_gain",), input_columns=cols,
                          extra={"input_set": getattr(strat, "INPUT_SET", None),
                                 "startup_candle_count": int(strat.startup_candle_count)})
+
+    def _horizon(self, strat) -> int:
+        return int(getattr(strat, "TARGET_H", getattr(strat, "HORIZON", 0)))
+
+    def _labels(self, strat, df: pd.DataFrame) -> dict[str, np.ndarray]:
+        """{head: the strategy's own training target} on a frame built like training builds it."""
+        return {"predict_gain": np.asarray(strat.get_training_labels(df.copy()), float)}
 
     def ensure_fold_classes(self, plan: dict) -> None:
         from run_folds import generate_fold
@@ -78,8 +88,8 @@ class NNPredictAdapter:
             snap = snap if snap.is_absolute() else ROOT / snap
             params = json.loads(snap.read_text())
         for f in plan["folds"]:
-            if not (STRAT / FAMILY / f"{f['strategy_class']}.py").exists():
-                generate_fold(f, plan["base_strategy"], FAMILY, params)
+            if not (STRAT / self.family / f"{f['strategy_class']}.py").exists():
+                generate_fold(f, plan["base_strategy"], self.family, params)
 
     def pairs(self, plan: dict) -> list[str]:
         _, cfg = self._context(self._any_fold_class(plan), self._config(plan))
@@ -100,7 +110,7 @@ class NNPredictAdapter:
     def fold_predictions(self, plan: dict, fold: dict, timerange: str | None = None) -> pd.DataFrame:
         from research.nnnc_framework.signals import fold_table
 
-        t = fold_table(fold["strategy_class"], timerange or fold["test_timerange"], family=FAMILY)
+        t = fold_table(fold["strategy_class"], timerange or fold["test_timerange"], family=self.family)
         return pd.DataFrame({"date": pd.to_datetime(t["date"], utc=True), "pair": t["pair"],
                              "pred__predict_gain": t["predict_gain"].to_numpy(float),
                              "candidate": t["enter_long"].astype(bool).to_numpy()})
@@ -132,21 +142,23 @@ class NNPredictAdapter:
         df = strat.check_precision_columns(df)
         df = strat.dataframePopulator.add_indicators(df, dataset_type=DatasetType.MINIMAL)
         df = strat.add_additional_indicators(df)
-        lab = np.asarray(strat.get_training_labels(df.copy()), float)
+        lab = self._labels(strat, df)
         X = strat.scale_dataframe(df.copy())
         out = df[["date", "open", "high", "low", "close", "volume"]].reset_index(drop=True)
         out = pd.concat([out, X.reset_index(drop=True)], axis=1)
-        out["__label"] = lab
+        for head, v in lab.items():
+            out[f"__label__{head}"] = v
         return out
 
     def _input_columns(self, plan: dict) -> list[str]:
         strat, cfg = self._context(self._any_fold_class(plan), self._config(plan))
         self._frame_strat, self._frame_cfg = strat, cfg
         probe = self._frame(self.pairs(plan)[0])
-        return [c for c in probe.columns if c not in ("date", "open", "high", "low", "close", "volume", "__label")]
+        return [c for c in probe.columns
+                if c not in ("date", "open", "high", "low", "close", "volume") and not c.startswith("__label__")]
 
     def label(self, df: pd.DataFrame, head: str) -> np.ndarray:
-        return df["__label"].to_numpy(float)
+        return df[f"__label__{head}"].to_numpy(float)
 
     def trained_label_agreement(self, plan: dict, folds) -> float:
         """the adapter's full-history label vs the label the strategy computes on data loaded the way training loads
@@ -169,17 +181,20 @@ class NNPredictAdapter:
             df = strat.check_precision_columns(df)
             df = strat.dataframePopulator.add_indicators(df, dataset_type=DatasetType.MINIMAL)
             df = strat.add_additional_indicators(df)
-            a = pd.Series(np.asarray(strat.get_training_labels(df.copy()), float),
-                          index=pd.to_datetime(df["date"], utc=True))
             full = self._frame(pair)
-            b = pd.Series(full["__label"].to_numpy(float), index=pd.to_datetime(full["date"], utc=True))
-            j = pd.concat([a.rename("a"), b.rename("b")], axis=1, join="inner")
-            # the last horizon bars of a training slice cannot see their future: training masks/zeros them
-            j = j.iloc[: max(0, len(j) - int(getattr(strat, "TARGET_H", 0)))]
-            ok = np.isclose(j["a"], j["b"], atol=1e-6) | (j["a"].isna() & j["b"].isna())
-            same += int(ok.sum())
-            total += len(j)
+            for head, v in self._labels(strat, df).items():
+                a = pd.Series(v, index=pd.to_datetime(df["date"], utc=True))
+                b = pd.Series(full[f"__label__{head}"].to_numpy(float), index=pd.to_datetime(full["date"], utc=True))
+                j = pd.concat([a.rename("a"), b.rename("b")], axis=1, join="inner")
+                # the last horizon bars of a training slice cannot see their future: training masks/zeros them
+                j = j.iloc[: max(0, len(j) - self._label_trim(strat))]
+                ok = np.isclose(j["a"], j["b"], atol=1e-6) | (j["a"].isna() & j["b"].isna())
+                same += int(ok.sum())
+                total += len(j)
         return round(same / total, 6) if total else float("nan")
+
+    def _label_trim(self, strat) -> int:
+        return int(getattr(strat, "TARGET_H", 0))
 
     def scaler_provenance(self, plan: dict, fold: dict) -> list[dict]:
         from Framework import ModelKey as MK

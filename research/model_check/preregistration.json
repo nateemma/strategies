@@ -56,6 +56,40 @@
    "f13": "late",
    "f14": "late",
    "tgt_raw16_f15/f15": "already_read"
+  },
+  "nnnc__NNNC_CS_ARO__cs_aro": {
+   "f00": "excluded",
+   "f01": "excluded",
+   "f02": "early",
+   "f03": "early",
+   "f04": "early",
+   "f05": "early",
+   "f06": "early",
+   "f07": "early",
+   "f08": "late",
+   "f09": "late",
+   "f10": "late",
+   "f11": "late",
+   "f12": "late",
+   "f13": "late",
+   "f14": "late"
+  },
+  "nnmt__NNMT_LR_RI_PreG24__040_mt_lr_ri": {
+   "f00": "excluded",
+   "f01": "excluded",
+   "f02": "early",
+   "f03": "early",
+   "f04": "early",
+   "f05": "early",
+   "f06": "early",
+   "f07": "early",
+   "f08": "late",
+   "f09": "late",
+   "f10": "late",
+   "f11": "late",
+   "f12": "late",
+   "f13": "late",
+   "f14": "late"
   }
  },
  "warmup": "warm-up parity is reported (FR-016b); M3 (preregistration_warmup.json, task T022d) decides whether a warm-up fix precedes the judged tgt_raw16 card",
@@ -70,6 +104,13 @@
    "cause": "the replay compared only the first replay_bars // n_pairs + 1 = 21 bars per pair; at f02's start XRP has no data in the 3-day replay window, so 9 x 21 = 189",
    "change": "the replay compares every bar the replay window covers (every pair present there); the requirement (>= 200 compared bars, max |diff| <= 1e-5) is unchanged. Nothing else in this file changes.",
    "scope": "instrument sampling only; the pass bar, thresholds, statistics, states and eras are unchanged"
+  },
+  {
+   "n": 2,
+   "date": "2026-11-17",
+   "what_was_seen": "no model-check score of either model. Seen before: every backtest of the ARO weights (wf_aro_b030, cs_aro and its sizer arms) and of NNMT_LR_RI (040/041 arms), all eras; 034 S1 (ARO p_buy AUC 0.53-0.62 within gbb candidates); 040 aux-head skill/relevance screens. Not blind: diagnostic cards (T037), nothing adopted.",
+   "change": "adds eras for nnnc__NNNC_CS_ARO__cs_aro and nnmt__NNMT_LR_RI_PreG24__040_mt_lr_ri, the same split as tgt_raw16 (f00-f01 excluded, f02-f07 early, f08-f14 late). Classification heads are scored as the positive class (index 2: buy; NNMT aux bull/high/up/up/profit) vs the rest.",
+   "scope": "eras for two new model ids only; the pass bar, thresholds, statistics, states and the tgt_raw16 eras are unchanged"
   }
  ]
 }
