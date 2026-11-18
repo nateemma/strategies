@@ -175,6 +175,23 @@
    "f12": "late",
    "f13": "late",
    "f14": "late"
+  },
+  "nnmt2__NNMT2_LR_RI_TBA_BT_DIR_RS__057_mt2drs": {
+   "f00": "excluded",
+   "f01": "excluded",
+   "f02": "early",
+   "f03": "early",
+   "f04": "early",
+   "f05": "early",
+   "f06": "early",
+   "f07": "early",
+   "f08": "late",
+   "f09": "late",
+   "f10": "late",
+   "f11": "late",
+   "f12": "late",
+   "f13": "late",
+   "f14": "late"
   }
  },
  "warmup": "warm-up parity is reported (FR-016b); M3 (preregistration_warmup.json, task T022d) decides whether a warm-up fix precedes the judged tgt_raw16 card",
@@ -223,6 +240,13 @@
    "date": "2026-11-18",
    "what_was_seen": "the mt2d card (signal head ties linear / tree); nothing of mt2dxa (not yet trained).",
    "change": "adds eras for nnmt2__NNMT2_LR_RI_TBA_BT_DIR_XA__057_mt2dxa (same split)",
+   "scope": "eras for one new model id only"
+  },
+  {
+   "n": 7,
+   "date": "2026-11-18",
+   "what_was_seen": "the mt2d card; nothing of mt2drs (not yet trained).",
+   "change": "adds eras for nnmt2__NNMT2_LR_RI_TBA_BT_DIR_RS__057_mt2drs (same split)",
    "scope": "eras for one new model id only"
   }
  ]

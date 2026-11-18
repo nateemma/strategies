@@ -1,0 +1,92 @@
+{
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "decisions": [
+  "PASS (PROVISIONAL)",
+  "FAIL",
+  "INCONCLUSIVE"
+ ],
+ "date": "2026-11-18",
+ "title": "057 follow-up option 3 (user choice 2026-11-18): mt2d retrained with its direction-only signal head on the sign of the 48-bar return (mt2drs)",
+ "label": "PROVISIONAL -- one era (2023-26), seed 1. Committed before any mt2drs weight, table or score exists. Not blind to mt2d (its 057 card and fold records); option 1 (mt2d_ss / mt2d_sv) and option 2 (mt2dxa) are running / queued and unread. Nothing is adopted; adoption is the user's call.",
+ "why": "the first option 3 (up-weight the direction loss) is inert by construction: the signal head's loss trains only its own LSTM / decode (separate LSTM, stacked inputs behind a stop-gradient) and Adam cancels a constant loss weight; the user chose instead to change WHAT the head learns: the target the card and the trades are judged on (user idea 2026-11-03: return sign instead of first touch)",
+ "model": {
+  "class": "NNMT2_LR_RI_TBA_BT_DIR_RS (model key ff63b2f3da857d4f)",
+  "plan": "plan_mt2drs (trains, seed 1, mt2d's windows)",
+  "label": "signal: up = log(close[t+48] / open[t+1]) > 0, down < 0 (= the card's fwd_ret sign); last 48 bars and exact zeros UNKNOWN (masked, 2.3% of bars on the first pair vs ~15% barrier timeouts in mt2d); every other head, input and setting is mt2d's; the whole network retrains"
+ },
+ "verified_before_training": [
+  "model key differs from mt2d (5ee9ab71c607abe6) and mt2dxa (68ba0350422f8c06)",
+  "adapter label == (card fwd_ret > 0) on every labelled bar of the first pair; up share 0.497",
+  "inputs = mt2d's 32"
+ ],
+ "primary": {
+  "what": "the 057 model card of mt2drs (research.model_check all --adapter nnmt2 --plan evaluation/folds/plan_mt2drs.json; eras per research/model_check/preregistration.json amendment 7), signal head",
+  "pass": "signal head MODEL_PASS on the card's fixed bar (return AUC CI above chance in both eras; beats persistence AND the linear baseline in both eras; null at chance; positive control live). Own target == return sign here, so own-label and return skill should nearly coincide",
+  "descriptive": "mt2drs minus mt2d signal-head return AUC per era (same bars), vs tree, deciles, top-decile net, corr with bb_position / atr_norm; none of these decide"
+ },
+ "secondary": {
+  "what": "mt2drs standalone vs mt2d: judge_one(mt2drs, mt2d) (research.nnnc_switches.judge), rule above",
+  "reading": "mt2d's entries use the trading head, not the signal head, so this reads how much retraining moved the entries; option 1's sizer / veto on mt2drs's p(up) is a separate follow-up, run only if the user asks"
+ },
+ "second_seed": "any PASS is PROVISIONAL until repeated on seed 2",
+ "seen_before": [
+  "the 057 mt2d card and table",
+  "mt2d standalone fold records",
+  "041 MT2W (direction loss weighted by barrier size) FAIL",
+  "041: return-sign and first-touch direction agree on 78% of barrier-hit bars"
+ ]
+}
