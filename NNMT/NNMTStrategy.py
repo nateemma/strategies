@@ -387,29 +387,21 @@ class NNMTStrategy(TrScaleMixin, StakeWeightMixin, EntryFrameworkMixin, BaseNNSt
         "_apply_classifier_overrides", "_balance_iteratively", "_apply_post_gan_scaler",
     )
 
-    def get_class_weights(self, category_array):
-        """Get class weights for a given category array (each entry is a class identifier)"""
+    def get_class_weights(self, category_array, n_classes: int = 3):
+        """Balanced class weights (total / (n_present * count)) over the classes PRESENT, indexed by class id over
+        n_classes and normalised to sum to 1; an absent class gets weight 0.
 
-        # Get unique classes and their counts
-        unique_classes, class_counts = np.unique(category_array, return_counts=True)
-
-        # The correct class counts: [10101 (Sell), 188300 (Hold), 9088 (Buy)]
-        counts = np.array(class_counts)
-        total_samples = np.sum(counts)
-        num_classes = len(counts)
-
-        # Calculate the balanced weight for all classes using the standard formula
-        balanced_weights = total_samples / (num_classes * counts)
-
-        # Map the calculated weights to the cweights_array based on class index
-        # [6.847, 0.367, 7.610]
-        cweights_array = np.zeros(num_classes)
-        for i, weight in zip(unique_classes, balanced_weights):
-            cweights_array[i] = weight
-
-        # normalise the weights to sum to 1
-        cweights_array = cweights_array / np.sum(cweights_array)
-        return cweights_array
+        Identical to the previous version whenever every class is present (always on a training window). The
+        previous version sized its array by the number of classes present, so a frame missing a class raised
+        IndexError -- and populate_indicators calls get_training_labels at inference too, so a short window (a
+        replay, a dry/live run on little history) crashed (found by 057, NNMT_LR_RI f03/f11). The model key
+        records where this method is defined, not its source, so no model is re-keyed."""
+        y = np.asarray(category_array, dtype=int)
+        counts = np.bincount(y, minlength=n_classes).astype(float)
+        present = counts > 0
+        w = np.zeros(len(counts))
+        w[present] = counts.sum() / (present.sum() * counts[present])
+        return w / w.sum()
 
     def get_cumulative_distribution(self, probabilities: np.ndarray) -> np.ndarray:
         """Utility function to get cumulative distribution of probabilities"""
