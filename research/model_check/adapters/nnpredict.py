@@ -42,6 +42,7 @@ class NNPredictAdapter:
     name = "nnpredict"
     version = "1"
     family = FAMILY
+    replay_min_days = 2
 
     def __init__(self):
         _paths()
@@ -118,7 +119,7 @@ class NNPredictAdapter:
     def fold_replay(self, plan: dict, fold: dict, n_bars: int) -> pd.DataFrame:
         """the first bars of the test window, same load start and warm-up as the full pass (only the end differs)."""
         start = pd.Timestamp(fold["test_start"])
-        days = max(2, math.ceil(n_bars / 96) + 1)
+        days = max(self.replay_min_days, math.ceil(n_bars / 96) + 1)
         tr = f"{start:%Y%m%d}-{start + pd.Timedelta(days=days):%Y%m%d}"
         return self.fold_predictions(plan, fold, tr)
 

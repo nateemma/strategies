@@ -76,6 +76,9 @@ class NNMTAdapter(NNNCAdapter):
     name = "nnmt"
     version = "1"
     family = "NNMT"
+    # NNMT's populate_indicators computes training class weights even at inference, and get_class_weights fails when a
+    # window lacks a class (IndexError at f03 with 3 days); a longer window, same load start, compares the same bars
+    replay_min_days = 14
 
     def _heads(self, strat) -> dict[str, str]:
         return {"trading": "p_buy", **{h: f"p_{h}_{cl[BUY]}" for h, cl in strat.HEAD_CLASSES.items()}}
