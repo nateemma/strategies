@@ -123,7 +123,7 @@ class NNMT2Adapter(NNMTAdapter):
     (e.g. mt2b: trading trade-vs-no-trade = the entry score, vxH move, signal buy = the direction head). The trading
     and vx heads are direction-free, so against the forward return their positive control can sit at chance."""
     name = "nnmt2"
-    version = "1"
+    version = "2"                 # 2: UNKNOWN (-1) labels -> NaN (unscored), e.g. mt2d's direction-only signal head
     replay_min_days = 2           # NNMT2's get_class_weights handles absent classes
 
     def _classes(self, strat, head: str) -> tuple[str, ...]:
@@ -149,7 +149,9 @@ class NNMT2Adapter(NNMTAdapter):
         n = len(df)
         out = {}
         for h in self._heads(strat):
-            y = (np.asarray(lab[h]) == int(strat.HEAD_SPECS[h]["target"])).astype(float)
+            raw = np.asarray(lab[h], dtype=int)
+            # a label the strategy leaves undefined (UNKNOWN = -1: barrier timeout / tie) is not "not target"
+            y = np.where(raw < 0, np.nan, (raw == int(strat.HEAD_SPECS[h]["target"])).astype(float))
             out[h] = np.r_[np.full(n - len(y), np.nan), y]      # labels cover the frame's tail
         return out
 
