@@ -1,0 +1,402 @@
+{
+ "aux_used": [
+  "multi_horizon_vote",
+  "optimal_signals",
+  "local_extrema",
+  "risk_adj_future",
+  "future_sharpe_nomask"
+ ],
+ "aux_dropped_by_audit": [],
+ "stride": 4,
+ "eras": {
+  "early": {
+   "a": {
+    "ret_auc": {
+     "metric": "auc",
+     "value": 0.48136,
+     "ci": [
+      0.45352,
+      0.5083
+     ],
+     "n_bars": 177219,
+     "n_days": 273,
+     "status": "ok"
+    },
+    "own_auc": {
+     "metric": "auc",
+     "value": 0.53941,
+     "ci": [
+      0.5201,
+      0.55945
+     ],
+     "n_bars": 177219,
+     "n_days": 273,
+     "status": "ok"
+    },
+    "top_decile_net_bp": {
+     "value": -10.231,
+     "ci": [
+      -33.0038,
+      11.70532
+     ]
+    }
+   },
+   "b_all": {
+    "ret_auc": {
+     "metric": "auc",
+     "value": 0.48082,
+     "ci": [
+      0.45113,
+      0.50919
+     ],
+     "n_bars": 177219,
+     "n_days": 273,
+     "status": "ok"
+    },
+    "own_auc": {
+     "metric": "auc",
+     "value": 0.54045,
+     "ci": [
+      0.51993,
+      0.56172
+     ],
+     "n_bars": 177219,
+     "n_days": 273,
+     "status": "ok"
+    },
+    "top_decile_net_bp": {
+     "value": -7.961,
+     "ci": [
+      -29.39303,
+      12.72823
+     ]
+    },
+    "ret_auc_minus_a": {
+     "metric": "auc",
+     "value": -0.00053,
+     "ci": [
+      -0.00605,
+      0.00507
+     ],
+     "n_bars": 177219,
+     "n_days": 273,
+     "status": "ok"
+    },
+    "own_auc_minus_a": {
+     "metric": "auc",
+     "value": 0.00104,
+     "ci": [
+      -0.00331,
+      0.00578
+     ],
+     "n_bars": 177219,
+     "n_days": 273,
+     "status": "ok"
+    }
+   },
+   "b_lab": {
+    "ret_auc": {
+     "metric": "auc",
+     "value": 0.48059,
+     "ci": [
+      0.45052,
+      0.50945
+     ],
+     "n_bars": 177219,
+     "n_days": 273,
+     "status": "ok"
+    },
+    "own_auc": {
+     "metric": "auc",
+     "value": 0.54055,
+     "ci": [
+      0.52014,
+      0.56239
+     ],
+     "n_bars": 177219,
+     "n_days": 273,
+     "status": "ok"
+    },
+    "top_decile_net_bp": {
+     "value": -7.275,
+     "ci": [
+      -28.00353,
+      12.76739
+     ]
+    },
+    "ret_auc_minus_a": {
+     "metric": "auc",
+     "value": -0.00077,
+     "ci": [
+      -0.00635,
+      0.00508
+     ],
+     "n_bars": 177219,
+     "n_days": 273,
+     "status": "ok"
+    },
+    "own_auc_minus_a": {
+     "metric": "auc",
+     "value": 0.00113,
+     "ci": [
+      -0.00332,
+      0.00599
+     ],
+     "n_bars": 177219,
+     "n_days": 273,
+     "status": "ok"
+    }
+   },
+   "b_vol": {
+    "ret_auc": {
+     "metric": "auc",
+     "value": 0.48044,
+     "ci": [
+      0.45243,
+      0.50738
+     ],
+     "n_bars": 177219,
+     "n_days": 273,
+     "status": "ok"
+    },
+    "own_auc": {
+     "metric": "auc",
+     "value": 0.53923,
+     "ci": [
+      0.52002,
+      0.559
+     ],
+     "n_bars": 177219,
+     "n_days": 273,
+     "status": "ok"
+    },
+    "top_decile_net_bp": {
+     "value": -7.307,
+     "ci": [
+      -29.94881,
+      14.89825
+     ]
+    },
+    "ret_auc_minus_a": {
+     "metric": "auc",
+     "value": -0.00092,
+     "ci": [
+      -0.00363,
+      0.00179
+     ],
+     "n_bars": 177219,
+     "n_days": 273,
+     "status": "ok"
+    },
+    "own_auc_minus_a": {
+     "metric": "auc",
+     "value": -0.00018,
+     "ci": [
+      -0.00249,
+      0.00214
+     ],
+     "n_bars": 177219,
+     "n_days": 273,
+     "status": "ok"
+    }
+   }
+  },
+  "late": {
+   "a": {
+    "ret_auc": {
+     "metric": "auc",
+     "value": 0.49657,
+     "ci": [
+      0.46891,
+      0.52512
+     ],
+     "n_bars": 170119,
+     "n_days": 268,
+     "status": "ok"
+    },
+    "own_auc": {
+     "metric": "auc",
+     "value": 0.54784,
+     "ci": [
+      0.52545,
+      0.57015
+     ],
+     "n_bars": 170119,
+     "n_days": 268,
+     "status": "ok"
+    },
+    "top_decile_net_bp": {
+     "value": -15.849,
+     "ci": [
+      -47.61227,
+      12.81368
+     ]
+    }
+   },
+   "b_all": {
+    "ret_auc": {
+     "metric": "auc",
+     "value": 0.49467,
+     "ci": [
+      0.46542,
+      0.52445
+     ],
+     "n_bars": 170119,
+     "n_days": 268,
+     "status": "ok"
+    },
+    "own_auc": {
+     "metric": "auc",
+     "value": 0.54678,
+     "ci": [
+      0.52322,
+      0.5703
+     ],
+     "n_bars": 170119,
+     "n_days": 268,
+     "status": "ok"
+    },
+    "top_decile_net_bp": {
+     "value": -18.969,
+     "ci": [
+      -50.56771,
+      9.21089
+     ]
+    },
+    "ret_auc_minus_a": {
+     "metric": "auc",
+     "value": -0.0019,
+     "ci": [
+      -0.00659,
+      0.00282
+     ],
+     "n_bars": 170119,
+     "n_days": 268,
+     "status": "ok"
+    },
+    "own_auc_minus_a": {
+     "metric": "auc",
+     "value": -0.00106,
+     "ci": [
+      -0.00488,
+      0.00272
+     ],
+     "n_bars": 170119,
+     "n_days": 268,
+     "status": "ok"
+    }
+   },
+   "b_lab": {
+    "ret_auc": {
+     "metric": "auc",
+     "value": 0.4937,
+     "ci": [
+      0.46469,
+      0.52397
+     ],
+     "n_bars": 170119,
+     "n_days": 268,
+     "status": "ok"
+    },
+    "own_auc": {
+     "metric": "auc",
+     "value": 0.54536,
+     "ci": [
+      0.52176,
+      0.5692
+     ],
+     "n_bars": 170119,
+     "n_days": 268,
+     "status": "ok"
+    },
+    "top_decile_net_bp": {
+     "value": -17.211,
+     "ci": [
+      -49.76839,
+      11.85747
+     ]
+    },
+    "ret_auc_minus_a": {
+     "metric": "auc",
+     "value": -0.00287,
+     "ci": [
+      -0.00721,
+      0.00145
+     ],
+     "n_bars": 170119,
+     "n_days": 268,
+     "status": "ok"
+    },
+    "own_auc_minus_a": {
+     "metric": "auc",
+     "value": -0.00248,
+     "ci": [
+      -0.00599,
+      0.00103
+     ],
+     "n_bars": 170119,
+     "n_days": 268,
+     "status": "ok"
+    }
+   },
+   "b_vol": {
+    "ret_auc": {
+     "metric": "auc",
+     "value": 0.49707,
+     "ci": [
+      0.46887,
+      0.52606
+     ],
+     "n_bars": 170119,
+     "n_days": 268,
+     "status": "ok"
+    },
+    "own_auc": {
+     "metric": "auc",
+     "value": 0.54856,
+     "ci": [
+      0.5259,
+      0.57081
+     ],
+     "n_bars": 170119,
+     "n_days": 268,
+     "status": "ok"
+    },
+    "top_decile_net_bp": {
+     "value": -15.904,
+     "ci": [
+      -47.49121,
+      12.78408
+     ]
+    },
+    "ret_auc_minus_a": {
+     "metric": "auc",
+     "value": 0.0005,
+     "ci": [
+      -0.00181,
+      0.00305
+     ],
+     "n_bars": 170119,
+     "n_days": 268,
+     "status": "ok"
+    },
+    "own_auc_minus_a": {
+     "metric": "auc",
+     "value": 0.00072,
+     "ci": [
+      -0.00117,
+      0.00277
+     ],
+     "n_bars": 170119,
+     "n_days": 268,
+     "status": "ok"
+    }
+   }
+  }
+ },
+ "verdict": {
+  "b_all": "NO",
+  "b_lab": "NO",
+  "b_vol": "NO"
+ }
+}
