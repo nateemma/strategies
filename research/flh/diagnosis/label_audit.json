@@ -1,0 +1,381 @@
+{
+ "pair": "SOL/USDT",
+ "inputs": "aro24",
+ "rows": {
+  "multi_horizon_vote": {
+   "provider": "NNNC_LB_MHV",
+   "shares": {
+    "sell": 0.011,
+    "hold": 0.717,
+    "buy": 0.272
+   },
+   "forward_reach": 48,
+   "past_reach": 0,
+   "changed_after_k": 0,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "bb_width",
+     "auc": 0.557
+    },
+    "signal_vs_hold": {
+     "input": "bb_width",
+     "auc": 0.5662
+    }
+   }
+  },
+  "risk_adj_future": {
+   "provider": "NNNC_LB_RAF",
+   "shares": {
+    "sell": 0.004,
+    "hold": 0.984,
+    "buy": 0.011
+   },
+   "forward_reach": 24,
+   "past_reach": 0,
+   "changed_after_k": 0,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "cg_ss",
+     "auc": 0.477
+    },
+    "signal_vs_hold": {
+     "input": "bb_width",
+     "auc": 0.5333
+    }
+   }
+  },
+  "optimal_signals": {
+   "provider": "NNNC_LB_OPT",
+   "shares": {
+    "sell": 0.366,
+    "hold": 0.292,
+    "buy": 0.342
+   },
+   "forward_reach": 48,
+   "past_reach": 0,
+   "changed_after_k": 0,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "bb_width",
+     "auc": 0.587
+    },
+    "signal_vs_hold": {
+     "input": "bb_width",
+     "auc": 0.6788
+    }
+   }
+  },
+  "future_sharpe": {
+   "provider": "NNNC_LB_FSH",
+   "shares": {
+    "sell": 0.183,
+    "hold": 0.634,
+    "buy": 0.183
+   },
+   "forward_reach": 28,
+   "past_reach": 107,
+   "changed_after_k": 7,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "adx_scaled",
+     "auc": 0.7783
+    },
+    "signal_vs_hold": {
+     "input": "adx_scaled",
+     "auc": 0.8581
+    }
+   }
+  },
+  "local_extrema": {
+   "provider": "NNNC_LB_LEX",
+   "shares": {
+    "sell": 0.074,
+    "hold": 0.851,
+    "buy": 0.075
+   },
+   "forward_reach": 46,
+   "past_reach": 0,
+   "changed_after_k": 0,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "bb_width",
+     "auc": 0.5498
+    },
+    "signal_vs_hold": {
+     "input": "bb_width",
+     "auc": 0.5422
+    }
+   }
+  },
+  "forward_mae": {
+   "provider": "NNNC_LS_FMAE",
+   "shares": {
+    "sell": 0.319,
+    "hold": 0.36,
+    "buy": 0.322
+   },
+   "forward_reach": 48,
+   "past_reach": 0,
+   "changed_after_k": 0,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "bb_width",
+     "auc": 0.576
+    },
+    "signal_vs_hold": {
+     "input": "bb_width",
+     "auc": 0.5797
+    }
+   }
+  },
+  "quantile_future": {
+   "provider": "NNNC_LS_QF",
+   "shares": {
+    "sell": 0.2,
+    "hold": 0.627,
+    "buy": 0.173
+   },
+   "forward_reach": 4734,
+   "past_reach": 4911,
+   "changed_after_k": 53,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "bb_width",
+     "auc": 0.6407
+    },
+    "signal_vs_hold": {
+     "input": "bb_width",
+     "auc": 0.6969
+    }
+   }
+  },
+  "future_sharpe_nomask": {
+   "provider": "NNNC_LB_FSH",
+   "shares": {
+    "sell": 0.338,
+    "hold": 0.338,
+    "buy": 0.325
+   },
+   "forward_reach": 44,
+   "past_reach": 0,
+   "changed_after_k": 0,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "bb_width",
+     "auc": 0.5875
+    },
+    "signal_vs_hold": {
+     "input": "bb_width",
+     "auc": 0.656
+    }
+   }
+  },
+  "triple_barrier_atr": {
+   "provider": "NNNC_CS_TBA",
+   "shares": {
+    "sell": 0.373,
+    "hold": 0.288,
+    "buy": 0.338
+   },
+   "forward_reach": 48,
+   "past_reach": 62,
+   "changed_after_k": 41,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "atr_norm",
+     "auc": 0.4601
+    },
+    "signal_vs_hold": {
+     "input": "bb_width",
+     "auc": 0.3721
+    }
+   }
+  },
+  "gbb_path": {
+   "provider": "NNNC_A_Raw_Open",
+   "shares": {
+    "sell": 0.058,
+    "hold": 0.844,
+    "buy": 0.098
+   },
+   "forward_reach": 28,
+   "past_reach": 19,
+   "changed_after_k": 18,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "bb_width",
+     "auc": 0.8857
+    },
+    "signal_vs_hold": {
+     "input": "bb_width",
+     "auc": 0.914
+    }
+   }
+  },
+  "ret_sign_h48": {
+   "provider": null,
+   "shares": {
+    "sell": 0.503,
+    "hold": 0.0,
+    "buy": 0.495
+   },
+   "forward_reach": 48,
+   "past_reach": 0,
+   "changed_after_k": 0,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "atr_norm",
+     "auc": 0.5175
+    },
+    "signal_vs_hold": null
+   }
+  },
+  "ls_bog": {
+   "provider": "NNNC_LS_BOG",
+   "shares": {
+    "sell": 0.012,
+    "hold": 0.918,
+    "buy": 0.07
+   },
+   "forward_reach": 0,
+   "past_reach": 4,
+   "changed_after_k": 5,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "bb_width",
+     "auc": 0.8855
+    },
+    "signal_vs_hold": {
+     "input": "guard_metric_pos",
+     "auc": 0.8726
+    }
+   }
+  },
+  "ls_fexp": {
+   "provider": "NNNC_LS_FEXP",
+   "shares": {
+    "sell": 0.158,
+    "hold": 0.678,
+    "buy": 0.163
+   },
+   "forward_reach": 0,
+   "past_reach": 107,
+   "changed_after_k": 6,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "adx_scaled",
+     "auc": 0.7748
+    },
+    "signal_vs_hold": {
+     "input": "adx_scaled",
+     "auc": 0.8363
+    }
+   }
+  },
+  "ls_fmae": {
+   "provider": "NNNC_LS_FMAE",
+   "shares": {
+    "sell": 0.319,
+    "hold": 0.36,
+    "buy": 0.322
+   },
+   "forward_reach": 48,
+   "past_reach": 0,
+   "changed_after_k": 0,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "bb_width",
+     "auc": 0.576
+    },
+    "signal_vs_hold": {
+     "input": "bb_width",
+     "auc": 0.5797
+    }
+   }
+  },
+  "ls_lmf": {
+   "provider": "NNNC_LS_LMF",
+   "shares": {
+    "sell": 0.041,
+    "hold": 0.906,
+    "buy": 0.053
+   },
+   "forward_reach": 44,
+   "past_reach": 3,
+   "changed_after_k": 1,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "fast_diff",
+     "auc": 0.7819
+    },
+    "signal_vs_hold": {
+     "input": "rsi_scaled",
+     "auc": 0.4387
+    }
+   }
+  },
+  "ls_mmr": {
+   "provider": "NNNC_LS_MMR",
+   "shares": {
+    "sell": 0.311,
+    "hold": 0.383,
+    "buy": 0.306
+   },
+   "forward_reach": 48,
+   "past_reach": 0,
+   "changed_after_k": 0,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "bb_width",
+     "auc": 0.5732
+    },
+    "signal_vs_hold": {
+     "input": "bb_width",
+     "auc": 0.6076
+    }
+   }
+  },
+  "ls_qf": {
+   "provider": "NNNC_LS_QF",
+   "shares": {
+    "sell": 0.2,
+    "hold": 0.627,
+    "buy": 0.173
+   },
+   "forward_reach": 4734,
+   "past_reach": 4911,
+   "changed_after_k": 53,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "bb_width",
+     "auc": 0.6407
+    },
+    "signal_vs_hold": {
+     "input": "bb_width",
+     "auc": 0.6969
+    }
+   }
+  },
+  "ls_tb": {
+   "provider": "NNNC_LS_TB",
+   "shares": {
+    "sell": 0.411,
+    "hold": 0.296,
+    "buy": 0.293
+   },
+   "forward_reach": 48,
+   "past_reach": 0,
+   "changed_after_k": 0,
+   "single_input": {
+    "buy_vs_rest": {
+     "input": "bb_width",
+     "auc": 0.5398
+    },
+    "signal_vs_hold": {
+     "input": "bb_width",
+     "auc": 0.6704
+    }
+   }
+  }
+ }
+}
