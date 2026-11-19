@@ -9,7 +9,8 @@ from pathlib import Path
 from research.model_check.core.spec import Refused
 
 
-HEAVY = r"freqtrade (backtesting|lookahead-analysis|hyperopt)|run_folds\.py|research\.model_check (predict|all)"
+HEAVY = (r"freqtrade (backtesting|lookahead-analysis|hyperopt)|run_folds\.py|research\.model_check (predict|all)"
+         r"|research\.flh (cell|repro|diagnose|matrix)")      # 058 harness training
 
 
 def busy() -> list[str]:

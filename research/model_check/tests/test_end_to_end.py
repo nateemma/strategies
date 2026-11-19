@@ -117,3 +117,17 @@ def test_missing_fold_model_refuses(env, capsys):
 def test_score_before_predict_refuses(env):
     pre, out = env
     assert _cli(pre, out, "score") == 2
+
+
+def test_default_eras_fallback(env, tmp_path):
+    """058 analyze G1: a prereg with `default_eras` covers model ids it does not list; without it, refuse."""
+    pre, out = env
+    base = json.loads(pre.read_text())
+    no_ids = {k: v for k, v in base.items() if k != "eras"}
+    p1 = tmp_path / "prereg_default.json"
+    p1.write_text(json.dumps({**no_ids, "default_eras": ERAS}))
+    assert _cli(p1, out) == 0
+    p2 = tmp_path / "prereg_none.json"
+    p2.write_text(json.dumps(no_ids))
+    with pytest.raises(Refused):
+        P.Context("synthetic_e2e", "synthetic", [], None, prereg=p2)

@@ -35,6 +35,8 @@ class Context:
         self.by_name = {p["run_id"]: p for p in self.plans}
         self.spec = self.adapter.spec(self.plans[0])
         eras = self.prereg.get("eras", {}).get(self.spec.model_id)
+        if eras is None:                  # 058: a prereg may declare one era map (by fold id) for every model it covers
+            eras = self.prereg.get("default_eras")
         if eras is None:
             raise Refused(f"no eras declared for {self.spec.model_id} in {prereg.name}")
         self.folds = [f for f in folds_for(self.plans, eras) if fold_ids is None or f.fold_id in fold_ids]
