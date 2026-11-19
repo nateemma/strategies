@@ -74,6 +74,7 @@ class LabelEntry:
     params: dict = field(default_factory=dict)
     row_filter: tuple = ()                     # e.g. (("volume", "gt", 0.0),): last bar must pass (train and val)
     uses_past: bool = True                     # strategy labels read indicators (bars <= t) as well
+    drop_columns: tuple = ()                   # frame columns removed before the provider's labels (e.g. a mask)
 
 
 LABELS: dict[str, LabelEntry] = {}
@@ -94,6 +95,10 @@ def _builtin_labels() -> None:
                      "local_extrema": "NNNC_LB_LEX", "forward_mae": "NNNC_LS_FMAE",
                      "quantile_future": "NNNC_LS_QF"}.items():
         register_label(tag, strategy=cls)
+    # future Sharpe without its present-state mask: labels_future_sharpe(_sell) zero every signal where the bar's own
+    # adx_scaled <= -0.2 (df.get falls back to zeros > -0.2 when the column is absent); 058 found adx_scaled alone
+    # scores AUC .77 against the masked label. uses_past=False: the self-test must see no dependence on bars < t.
+    register_label("future_sharpe_nomask", strategy="NNNC_LB_FSH", drop_columns=("adx_scaled",), uses_past=False)
     # ATR triple barrier exactly as cs_tba (volume > 0 rows only)
     register_label("triple_barrier_atr", strategy="NNNC_CS_TBA", row_filter=(("volume", "gt", 0.0),))
     # the indicator label (reference: every architecture reproduces it)

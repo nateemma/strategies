@@ -33,7 +33,7 @@ def compute(entry, raw: pd.DataFrame, pair: str, provider=None) -> tuple[np.ndar
         frame = raw
     else:
         frame = provider.frame(raw, pair)
-        y = provider.labels(frame)
+        y = provider.labels(frame.drop(columns=[c for c in entry.drop_columns if c in frame.columns]))
         if len(frame) != len(raw):
             raise RuntimeError(f"{entry.name}: provider frame changed the row count ({len(raw)} -> {len(frame)})")
     rf = np.ones(len(frame), bool)

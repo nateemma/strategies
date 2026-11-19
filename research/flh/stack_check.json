@@ -1,0 +1,12 @@
+{
+ "id": "058-stack-check-v1",
+ "registered": "2026-11-19, before any run",
+ "question": "does a tree for the ATR triple barrier (cs_tba's label) gain return AUC from out-of-fold predictions of other forward labels and of forward volatility, over the same tree on the inputs alone?",
+ "main_label": "triple_barrier_atr",
+ "inputs": "aro24 (current bar)",
+ "aux_candidates": ["multi_horizon_vote", "optimal_signals", "local_extrema", "risk_adj_future", "future_sharpe_nomask"],
+ "aux_selection": "a candidate is used iff the label audit (diagnosis/label_audit.json) measured past_reach 0 (reads only future bars)",
+ "aux_volatility": "log(std r[t+1..t+48] / std r[t-47..t]), regression",
+ "folds": ["f02", "f04", "f06", "f08", "f11", "f14"],
+ "rule": "per arm (b_all, b_lab, b_vol vs a): ADDS iff the paired return-AUC difference b - a is > 0 with 95% day-block CI lower bound > 0 in BOTH eras; SUGGESTIVE iff the point estimate is > 0 in both eras but a CI spans 0; otherwise NO. Own-label AUC and top-decile net are reported, not judged. ADDS or SUGGESTIVE on b_all / b_lab => build the harness stacked cell (shared encoder + aux heads + TB head). Nothing is adopted."
+}
