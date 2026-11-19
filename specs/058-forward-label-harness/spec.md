@@ -136,8 +136,9 @@ was read, and every promoted or rejected cell shows which condition decided it.
 **Acceptance Scenarios**:
 
 1. **Given** a finished matrix, **When** promotion is computed, **Then** a cell is promoted only if, in both eras,
-   its return-AUC CI lies above 0.5, it beats the same-window linear and tree baselines, and its top-decile net
-   return is positive.
+   its return-AUC CI lies above 0.5, its return AUC exceeds the same-window linear and tree baselines' (point
+   estimates, as the 057-v1 bar), and its top-decile net return is positive. CI-significant beats (difference CI
+   above 0) are reported alongside but do not decide.
 2. **Given** the rule was committed after the matrix results were first read, **When** promotion is computed,
    **Then** the output is labelled exploratory.
 
@@ -204,8 +205,8 @@ A user (in this repo or externally) adds an architecture and runs it through the
   TCN, Wavenet, MLP, xLSTM) at 2–3 declared capacity sizes per architecture.
 - **FR-009**: Linear and gradient-boosted tree baselines MUST be fitted on the same bars, the same label and the same
   input window as the model (windowed inputs given to the baselines in a declared, fixed summary form).
-- **FR-010**: Each cell MUST include a null control (labels permuted in calendar-day blocks; must score at chance) and
-  the positive control used by the 057 card.
+- **FR-010**: Each cell MUST include the 057 card's null control (the model's own test predictions shuffled in whole
+  calendar-day blocks within the fold; must score at chance) and its positive control.
 - **FR-011**: Training MUST be deterministic for a given seed; a cell MAY declare a second seed, and the table MUST
   show seed spread when present.
 
@@ -232,8 +233,8 @@ A user (in this repo or externally) adds an architecture and runs it through the
 - **FR-019**: The harness MUST produce a comparison table and a capacity readout per (label, input) group: skill vs
   model size and vs window length, each with confidence intervals, next to the baselines.
 - **FR-020**: Promotion to backtested arms MUST use a rule committed before the matrix results are read (return AUC
-  CI above 0.5, beats the same-window linear and tree baselines, and positive top-decile net return, all in both
-  eras). The harness MUST NOT adopt anything.
+  CI above 0.5, return AUC above the same-window linear and tree baselines' by point estimate, and positive top-decile
+  net return, all in both eras; difference CIs reported, not deciding). The harness MUST NOT adopt anything.
 - **FR-021**: A screening fold subset (3 early + 3 late folds) MUST be available for speed, and any promoted cell MUST
   be confirmed on all scorable folds before it is reported as promoted.
 
@@ -265,7 +266,8 @@ A user (in this repo or externally) adds an architecture and runs it through the
   the baselines alone at most 5 minutes — versus 70–120 minutes per model through backtest training.
 - **SC-002**: The reproduction check passes: the harness's cs_tba card agrees with the 057 cs_tba card within ±0.01
   return AUC and ±0.01 own-label AUC in each era, on an identical set of scored bars.
-- **SC-003**: Re-running any cell with the same seed gives a byte-identical report.
+- **SC-003**: Re-running any cell with the same seed gives a report identical to the 4th decimal on every metric; any
+  deviation (e.g. from non-deterministic GPU kernels) is recorded in the cell's summary.
 - **SC-004**: The recipe diagnosis ends with either an LSTM whose own-label AUC on the multi-horizon-vote label is
   within 0.01 of the same-window tree's in both eras, or a written diagnosis of why no declared variant gets there.
 - **SC-005**: A first matrix of at least 40 cells (≥4 labels × ≥2 input windows × ≥4 architectures + sizes) completes

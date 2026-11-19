@@ -35,6 +35,6 @@ Expansion order = labels × inputs × windows × archs × sizes × seeds (determ
 that order, skipping complete ones, one at a time.
 
 ## Pre-registration `research/flh/preregistration.json` (committed before reads)
-- `eras` by fold id (applies to every `flh__*` model id), `screen_folds`, `gate` tolerance (AUC ±0.01, inference
+- `default_eras` by fold id (applies to every `flh__*` model id via the 057 lookup fallback; analyze G1), `screen_folds`, `gate` tolerance (AUC ±0.01, inference
   parity 1e-5), `recipe_bar` (own-AUC within 0.01 of tree, both eras), `promotion` rule (FR-020), `pass_bar`
   (057-v1 for the card's own verdict), `cost_bp`.

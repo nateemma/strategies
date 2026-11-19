@@ -61,10 +61,13 @@ strategy-specific code in the core
 | IX (orthogonality) | N/A | |
 | X (structural, not per-pair) | PASS | pair-agnostic core; per-pair results reported only |
 | XI (no leakage, 1.2.0) | PASS | harness mode fits scalers per fold on training rows, purges label horizon from training and validation; production mode (gate only) reuses the global scaler, as 057 permits and records |
-| Repo constraints | PASS | code under `user_data/strategies/research/flh`; no strategy code in Framework; `.venv`; explicit staging; 057 core touched only to register the adapter and extend `busy.HEAVY` |
+| Repo constraints | PASS | code under `user_data/strategies/research/flh`; no strategy code in Framework; `.venv`; explicit staging; 057 core touched only to register the adapter, extend `busy.HEAVY`, and add an opt-in `default_eras` (eras by fold id) to the pre-registration lookup |
 
-Post-design re-check (after Phase 1): unchanged, PASS. The one 057-core change beyond registration — none needed;
-the windowed-baseline requirement is met inside the adapter's `frame()` (research R2).
+Post-design re-check (after Phase 1 and /speckit-analyze): PASS. 057-core changes: adapter registration, `busy.HEAVY`,
+and `default_eras` (analyze G1: every cell has a new model id, and the pre-registration must be committed before
+predict, so per-id eras would need a commit per cell). The windowed-baseline requirement is met inside the adapter's
+`frame()` (research R2). XI disclosure (analyze G2): production mode reports the global `main_scaler` as a fixed input
+scaler with its fit-span record; harness mode reports per-fold, non-shared scalers fitted before the test window.
 
 ## Project Structure
 
@@ -111,6 +114,7 @@ research/flh/
 
 research/model_check/adapters/flh.py   # 057 adapter over harness runs (+ registration in adapters/__init__.py)
 research/model_check/core/busy.py      # HEAVY regex gains `research\.flh (cell|repro|diagnose|matrix)`
+research/model_check/core/folds.py     # eras lookup falls back to prereg["default_eras"] (by fold id) when present
 docs/FLH.md                            # user documentation (incl. plugging in an architecture)
 ```
 
