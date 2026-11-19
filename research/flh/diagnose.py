@@ -78,6 +78,9 @@ def run(label: str | None = None, inputs: str | None = None, window: int | None 
     base["class_spread"] = _class_spread(run_dir(base["hash"]), c.fold_ids(), label, rec["pairs"])
     rows.append(base)
     adopted = "production" if base["meets_bar"] else None
+    if adopted:
+        (HERE / "recipes" / "harness-v1.json").write_text(json.dumps({**R.PRODUCTION.as_dict(), "name": "harness-v1",
+                                                                      "adopted_from": "production"}, indent=1) + "\n")
     if adopted is None:
         spec = json.loads(vpath.read_text())
         for v in spec["variants"]:

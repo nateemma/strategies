@@ -73,7 +73,12 @@ class Provider:
         return np.asarray(self.strat.get_training_labels(frame.copy()), dtype=int)
 
     def source_hash(self) -> str:
-        return hashlib.sha256(Path(inspect.getfile(type(self.strat))).read_bytes()).hexdigest()[:12]
+        """the provider's own source file (StrategyResolver loads classes dynamically, so inspect cannot find it)"""
+        for fam in ("NNNC", "NNMT", "NNPredict"):
+            f = STRAT / fam / f"{self.cls}.py"
+            if f.exists():
+                return hashlib.sha256(f.read_bytes()).hexdigest()[:12]
+        raise FileNotFoundError(f"provider source for {self.cls} not found")
 
 
 def _code_hash(*parts) -> str:
