@@ -1,0 +1,131 @@
+---
+description: "Tasks for 058 forward-label feasibility harness"
+---
+
+# Tasks: 058 forward-label feasibility harness
+
+**Input**: `specs/058-forward-label-harness/` (plan.md, spec.md, research.md, data-model.md, contracts/, quickstart.md)
+
+**Tests**: included — the spec requires synthetic look-ahead tests (FR-007, SC-007), determinism (SC-003) and resume
+(SC-005) checks.
+
+**Paths**: relative to `user_data/strategies`. Package `research/flh/`. Run with
+`PYTHONPATH=.:evaluation ../../.venv/bin/python`.
+
+**HEAVY** = trains MLX on real data; must not start while the 057 queue (or any run_folds / 057 predict) runs.
+
+## Format: `[ID] [P?] [Story] Description`
+
+## Phase 1: Setup
+
+- [ ] T001 Create package skeleton `research/flh/{__init__.py,__main__.py}`, `research/flh/tests/__init__.py`, `research/flh/matrices/`, and add `research/flh/cache/` and `research/flh/runs/*/folds/` to `.gitignore`
+- [ ] T002 [P] Extend `research/model_check/core/busy.py` HEAVY regex with `research\.flh (cell|repro|diagnose|matrix)` and add `research/flh/busy.py` re-exporting `require_heavy_ok` for flh commands (exit 3 when busy)
+
+---
+
+## Phase 2: Foundational (blocks all stories)
+
+- [ ] T003 [P] Implement `research/flh/registry.py`: `register_arch / register_label / register_inputs`, lookups by name (exit 2 on unknown), built-in archs from `ClassifierTypeMLX` with size maps (`s/m/l` → attribute overrides, e.g. `_LSTMVariantBase.v_width`), `memory_class`, exclusions (ROCKET, Mamba, Mamba2, TSMamba) per contracts/architecture.md
+- [ ] T004 [P] Implement `research/flh/labels.py`: wrappers over `Framework/TrainingSignals` LabelMethods (multi_horizon_vote 6, risk_adj_future 5, optimal_signals 9, future_sharpe 10, local_extrema 13, forward_mae 0), ATR triple barrier as `NNNC/_atr_barrier_label.py`, `ret_sign` (h param; UNKNOWN for zero/incomplete), `fwd_ret_reg`; each with declared params and horizon; class3 convention SELL 0 / HOLD 1 / BUY 2
+- [ ] T005 Implement the look-ahead self-test in `research/flh/labels.py` (`selftest(name)`: perturb a synthetic OHLCV series at bar k, measure the set of label bars that change; PASS iff ⊆ [k−H, k] unless `uses_past`; returns measured reach) — depends on T004
+- [ ] T006 [P] Test `research/flh/tests/test_labels.py`: every registered label passes its self-test; a deliberately leaky label (uses close[t+H+5]) FAILS; ret_sign matches `NNMT/NNMT2_LR_RI_TBA_BT_DIR_RS.signal_labels` on a synthetic frame
+- [ ] T007 [P] Implement `research/flh/inputs.py`: input sets `aro24` (strategy steps of `NNNC_A_Raw_Open`: MINIMAL indicators + `add_additional_indicators`, its `include_list` columns, unscaled), `raw8` (`add_raw8_features`), `raw8_xa` (raw8 + `NNMT/_xasset_inputs.py`); per-pair full-history frames via freqtrade's `load_pair_history(fill_up_missing=True)`; parquet cache `research/flh/cache/<inputs>__<code_hash>/<pair>.parquet`; causality check by perturbation
+- [ ] T008 Implement `research/flh/windows.py`: per-fold RobustScaler fitted on training rows only (inf/NaN→0, clip ±10 as production); lazy per-pair windowing on the continuous scaled series (index arrays, no full tensor materialisation for W=256); row roles: train = rows with t+H < val_start, val = last 20% of the training span purged by H from train and with t+H < test_start, test = test window; window-completeness exclusion; optional row filter (volume > 0 on the last bar); counts per pair — depends on T007
+- [ ] T009 [P] Test `research/flh/tests/test_windows.py`: no training or validation row's label reaches the test window or validation start; window context never crosses a pair or uses zero padding except at data start; scaler statistics equal a RobustScaler fitted on training rows alone
+- [ ] T010 Implement `research/flh/cells.py`: Cell dataclass, canonical JSON, `cell_hash` (label / input code hashes + harness version), run-dir layout (contracts/cell.md), `is_complete`, Matrix load + deterministic expansion + exclusions — depends on T003
+- [ ] T011 [P] Test `research/flh/tests/test_cells.py`: hash stable across runs, changes with any field or label param, matrix expansion order and exclusions
+- [ ] T012 Write `research/flh/preregistration.json`: eras by fold (f00/f01 excluded, f02–f07 early, f08–f14 late), screen folds f02/f04/f06/f08/f11/f14, gate tolerance (AUC ±0.01, inference parity 1e-5), recipe bar (own-AUC within 0.01 of tree both eras), promotion rule (FR-020), pass_bar 057-v1, cost_bp 10; commit it before any harness card exists
+
+**Checkpoint**: registries, labels (self-tested), cached frames, leak-free windows, cell identity.
+
+---
+
+## Phase 3: User Story 1 — score one cell fast (P1) 🎯 MVP
+
+**Goal**: one (label, inputs, window, arch, size, recipe, seed, folds) cell → trained folds → 057 card.
+**Independent test**: quickstart step 4.
+
+- [ ] T013 [US1] Implement `research/flh/recipe.py`: Recipe dataclass (data-model.md), `production` defaults (focal with alpha from balanced weights and gamma from the max/min ratio as `Predictors/MLXClassifierNary.py:587-611`, Adam 1e-4, plateau 8 ×0.1 floor 1e-6, early stop 20 on val_mcc, ≤100 epochs, batch 2048, clip 1.0), named variants loadable from JSON
+- [ ] T014 [US1] Implement `research/flh/train.py`: build the arch module via `create_model(seq_len, F)` on a size-overridden dynamic subclass; seed `random/np.random/mx.random` from the cell seed before construction and per epoch; training loop with the recipe's objective, weighting, lr schedule, early-stop metric (val_mcc | val_loss | val_auc_buy), best-weight restore, non-finite batch skip; per-epoch curves; save weights to the cell run dir; inference → softmax p_buy; memory pre-flight (exit 6); timing + peak memory — depends on T008, T013
+- [ ] T015 [US1] Implement the 057 adapter `research/model_check/adapters/flh.py` (+ import in `research/model_check/adapters/__init__.py`): `spec` from stored `cell.json` (task classification, head `buy`, traded_class buy, horizon = label H, input_columns = windowed summary columns per research R2, extra: model inputs, window, recipe, mode); `frame(pair)` = cached inputs + summary columns (lags 0,1,2,4,…,W/2; rolling mean/std over W) + OHLC; `label` = (label == BUY) with UNKNOWN → NaN; `fold_predictions` from stored parquet; `fold_replay` re-predicting ≥200 bars from saved weights; `model_key` = cell_hash + fold weight hash; `trained_label_agreement` measured; `scaler_provenance` = per-fold fitted scaler as a non-shared artefact with `fit_end` < test start; `training_records` from curves (loss_gap, stop_epoch); `warmup` = window
+- [ ] T016 [US1] Implement `cell` command in `research/flh/__main__.py`: busy check, cache check, train + predict each fold, write `cell.json` / `summary.json`, write the cell's era map into the harness prereg view, run `research.model_check all --adapter flh` with `prereg=research/flh/preregistration.json`, print one summary line — depends on T014, T015
+- [ ] T017 [P] [US1] Test `research/flh/tests/test_end_to_end.py`: synthetic 3-pair world with a planted learnable label; a tiny MLP cell trains, predicts and produces a 057 report with own-AUC > 0.6, null at chance; rerun gives an identical report (SC-003, measured)
+- [ ] T018 [US1] HEAVY: run quickstart step 4 (multi_horizon_vote, aro24, W16, LSTM_RAW m, production recipe, screen folds); check its tree / linear own-AUCs are consistent with the 057 lb_mhv card on the same folds; record timing vs SC-001
+
+**Checkpoint**: MVP — any cell can be carded in minutes.
+
+---
+
+## Phase 4: User Story 2 — reproduction gate (P1)
+
+**Goal**: prove the harness agrees with run_folds before trusting it. **Independent test**: quickstart step 3.
+
+- [ ] T019 [US2] Implement `research/flh/production.py`: for each cs_tba fold, load the fold strategy class, build per-pair frames over `train_timerange` + startup with freqtrade's loader in whitelist order, run the strategy's indicator / label steps, call its `TrainingEngine.train_model(frames, labels, classifier, pair_names)` with weight path and checkpoint stem redirected into `research/flh/runs/repro/<fold>/` (never `saved_data/models`, never a shared `/tmp` stem); inference via the strategy's own scale / tensor / predict path on the test window
+- [ ] T020 [US2] Implement `research/flh/repro.py` + `repro` command: (a) inference parity — production weights from `saved_data/models` through T019's inference vs the stored 057 cs_tba predictions, max |Δ| ≤ 1e-5 per fold; (b) retrain parity — T019 retrain predictions carded via the flh adapter (production mode), per-era own and return AUC vs the 057 cs_tba card within ±0.01, identical scored-bar set, prediction correlation per fold; write `research/flh/repro.json`, exit 5 on FAIL
+- [ ] T021 [US2] Make `matrix` and `diagnose` refuse (exit 5) unless `research/flh/repro.json` is PASS for the current harness version — depends on T020
+- [ ] T022 [US2] HEAVY: run `repro` on cs_tba f02–f14; if FAIL, diagnose the mismatch (inference first, then data, then training) before any harness reading; commit `repro.json`
+
+**Checkpoint**: the instrument is trusted.
+
+---
+
+## Phase 5: User Story 3 — recipe diagnosis (P1)
+
+**Goal**: an LSTM recipe that learns forward labels as well as the tree. **Independent test**: quickstart step 5.
+
+- [ ] T023 [US3] Implement `research/flh/diagnose.py` + command: run the production recipe on the label and write diagnostics first (per-fold class shares, per-class prediction spread, per-epoch train / val loss and metric, best epoch, focal alpha / gamma used); then run declared variants one space at a time from `research/flh/recipes/variants_v1.json` (objective → early-stop metric → lr → class weighting), each vs the same-window tree; stop at the first meeting the recipe bar; write `research/flh/diagnosis/<label>.json` + `.md`
+- [ ] T024 [US3] Write and commit `research/flh/recipes/variants_v1.json` (the declared variant list, research R7) before running T025
+- [ ] T025 [US3] HEAVY: run `diagnose --label multi_horizon_vote --inputs aro24 --window 16`; adopt the passing recipe as `harness-v1` in `research/flh/recipe.py` (or record why none passes and stop for the user's call); commit diagnosis
+
+**Checkpoint**: recipe fixed and recorded.
+
+---
+
+## Phase 6: User Story 4 — matrix and capacity readout (P2)
+
+**Goal**: run label × input × window × arch × size unattended; answer "does depth / context beat the tree?".
+**Independent test**: a 2×1×2×2 matrix, interrupted and resumed, no cell trained twice.
+
+- [ ] T026 [US4] Implement `research/flh/matrix.py` + `matrix` command: expand, skip complete cells, one cell at a time, busy check between cells, per-cell failure logged and skipped (exit code recorded), `--dry-run` lists cells with estimated time and memory
+- [ ] T027 [P] [US4] Test `research/flh/tests/test_matrix.py`: resume after a simulated interruption skips complete cells and never retrains; a changed definition is a new cell
+- [ ] T028 [US4] Implement `research/flh/readout.py` + `table` command: per (label, inputs) group, every arch × size × window next to same-window linear and tree (057 report fields), own-AUC, return AUC, minus-linear / minus-tree CIs, top decile; capacity readout (skill vs size, vs window, with CIs); "unlearnable on these inputs" flag when no model or baseline beats chance on its own target; "does any arch beat the tree in both eras?" per group (SC-006)
+- [ ] T029 [US4] Write and commit `research/flh/matrices/m1.json` (≥ 40 cells: labels multi_horizon_vote, triple_barrier_atr, ret_sign h48, future_sharpe (or whichever pass self-test and B+ learnability); inputs aro24 W16, raw8 W16/64/256, raw8_xa W64; archs LSTM_RAW s/m/l, Transformer m/l, TCN m, xLSTM m, MLP m; seed 1; screen folds)
+- [ ] T030 [US4] HEAVY: run m1 (interrupt once deliberately and resume, SC-005); generate the table
+
+---
+
+## Phase 7: User Story 5 — pre-registered promotion (P2)
+
+- [ ] T031 [US5] Implement `research/flh/promote.py` + command: apply the committed rule per cell (per-era conditions recorded); label output exploratory if the rule's commit is newer than the first m1 report; promoted cells queued for confirmation on all folds (`folds: all`)
+- [ ] T032 [US5] Run `promote` on m1; confirm promoted cells on f02–f14 (HEAVY); report promoted / rejected with deciding conditions
+
+---
+
+## Phase 8: User Story 6 — plug-in and docs (P3)
+
+- [ ] T033 [P] [US6] Add a worked example architecture `research/flh/examples/tiny_gru.py` registered via `register_arch` without touching the core
+- [ ] T034 [US6] Write `docs/FLH.md`: what the harness measures and does not, commands, cell / matrix files, registering an architecture / label / input set, the gate, reading the table; link from `docs/MODEL_CHECK.md`
+- [ ] T035 [P] [US6] Test `research/flh/tests/test_plugin.py`: the example arch registers and runs a synthetic cell
+
+---
+
+## Phase 9: Polish
+
+- [ ] T036 Record results in memory (project_058 file + MEMORY.md line) and `docs/MODEL_CHECK.md` rows for promoted cells
+- [ ] T037 Run quickstart.md end to end; mark checklist
+
+## Dependencies & order
+
+- Setup → Foundational (T003–T012) → US1 (T013–T018) → US2 (T019–T022) → US3 (T023–T025) → US4 (T026–T030) → US5 (T031–T032); US6 any time after US1.
+- HEAVY tasks (T018, T022, T025, T030, T032) run strictly one at a time and only after the 057 B/B+/C queue finishes; all non-heavy tasks (code + synthetic tests) can proceed while it runs.
+- Within US1, the gate (US2) must PASS before any harness number is read as a finding; T018's timing run may precede it (it is instrument calibration, not a finding).
+
+## Parallel opportunities
+
+- T003, T004, T007 (different files) in parallel; T006, T009, T011 tests in parallel once their modules exist.
+- T017 alongside T018 prep; T033–T035 alongside US4.
+
+## Implementation strategy
+
+MVP = Phases 1–3 (one card per cell). Then the gate (US2) — nothing is read until it passes — then the recipe (US3),
+then the matrix (US4) and promotion (US5). Docs / plug-in example (US6) last.
