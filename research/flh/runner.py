@@ -78,14 +78,14 @@ def train_cell(cell, rec: dict) -> dict:
     return summ
 
 
-def card(cell, rec: dict, matrix: str = "adhoc") -> dict:
+def card(cell, rec: dict, matrix: str = "adhoc", out: Path | None = None) -> dict:
     from research.flh.cells import PREREG, fold_plan, run_dir
     from research.model_check import pipeline as P
 
     plan = {"run_id": matrix, "flh_cell": rec["hash"], "folds": fold_plan(cell.fold_ids())}
     pp = run_dir(rec["hash"]) / "plan.json"
     _write_json(pp, plan)
-    cx = P.Context("flh", str(pp), [], None, prereg=PREREG)
+    cx = P.Context("flh", str(pp), [], None, prereg=PREREG, out=out)
     bars = cx.prereg["replay"]["bars"]
     P.predict(cx, bars)
     P.inputs(cx)
