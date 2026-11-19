@@ -1,0 +1,17 @@
+{
+ "name": "m1",
+ "note": "058 first matrix (T029), committed BEFORE any harness result exists. Recipe harness-v1 = the variant adopted by the recipe diagnosis (research/flh/recipes/harness-v1.json, written by `diagnose`); if diagnosis adopts none, this matrix is not run and the user decides. Screen folds; promotion per preregistration.json.",
+ "recipe": "harness-v1",
+ "seeds": [1],
+ "folds": "screen",
+ "labels": [{"name": "multi_horizon_vote"}, {"name": "ret_sign_h48"}],
+ "inputs": [{"name": "aro24", "windows": [16]},
+            {"name": "raw8", "windows": [16, 64, 256]},
+            {"name": "raw8_xa", "windows": [64]}],
+ "archs": [{"name": "LSTM_RAW", "sizes": ["m", "l"]},
+           {"name": "Transformer", "sizes": ["m"]},
+           {"name": "TCN_FAM", "sizes": ["m"]},
+           {"name": "XLSTM", "sizes": ["m"]},
+           {"name": "MLP", "sizes": ["m"]}],
+ "exclude": []
+}

@@ -42,6 +42,15 @@ def main(argv=None) -> int:
     m = sub.add_parser("matrix")
     m.add_argument("--matrix", required=True)
     m.add_argument("--dry-run", action="store_true")
+    r = sub.add_parser("repro")
+    r.add_argument("--folds", default=None, help="subset (a subset run is never a PASS)")
+    g = sub.add_parser("diagnose")
+    g.add_argument("--label", default=None)
+    g.add_argument("--inputs", default=None)
+    g.add_argument("--window", type=int, default=None)
+    g.add_argument("--variants", default=None)
+    pr = sub.add_parser("promote")
+    pr.add_argument("--matrix", required=True)
     t = sub.add_parser("table")
     t.add_argument("--matrix", required=True)
     t.add_argument("--out", default=None)
@@ -72,6 +81,24 @@ def main(argv=None) -> int:
             if not a.dry_run:
                 _busy_ok()
             return run_matrix(a.matrix, dry_run=a.dry_run)
+        if a.cmd == "repro":
+            from research.flh.repro import run as repro_run
+
+            _busy_ok()
+            return 0 if repro_run(a.folds.split(",") if a.folds else None)["pass"] else 5
+        if a.cmd == "diagnose":
+            from research.flh.diagnose import run as diag_run
+            from research.flh.repro import require_pass
+
+            _busy_ok()
+            require_pass()
+            diag_run(a.label, a.inputs, a.window, a.variants)
+            return 0
+        if a.cmd == "promote":
+            from research.flh.promote import promote
+
+            promote(a.matrix)
+            return 0
         if a.cmd == "table":
             from research.flh.readout import table
 

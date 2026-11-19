@@ -1,0 +1,17 @@
+{
+ "note": "058 recipe variants (research R7), committed BEFORE any diagnosis run. Applied over production in this order, one parameter space at a time; the first variant whose LSTM_RAW own-label AUC is >= the same-window tree's minus 0.01 in both eras (preregistration recipe_bar) is adopted as harness-v1. Spaces later in the list are not tried once one passes.",
+ "variants": [
+  {"name": "v1_es_val_loss", "space": "early_stop_metric", "early_stop_metric": "val_loss",
+   "why": "argmax val MCC is near 0 for a weak, roughly balanced 3-class label; its best epoch may be the first"},
+  {"name": "v2_es_val_auc", "space": "early_stop_metric", "early_stop_metric": "val_auc_buy",
+   "why": "monitor the quantity the card scores (p_buy ranking)"},
+  {"name": "v3_ce_weighted", "space": "objective", "early_stop_metric": "val_auc_buy", "objective": "ce_weighted",
+   "why": "focal down-weights easy examples; on a weak label every example is hard and the modulation is noise"},
+  {"name": "v4_lr_1e3", "space": "lr", "early_stop_metric": "val_auc_buy", "lr": 0.001,
+   "why": "1e-4 with patience 20 may stop before the LSTM moves off its initial near-uniform output"},
+  {"name": "v5_lr_3e4", "space": "lr", "early_stop_metric": "val_auc_buy", "lr": 0.0003,
+   "why": "intermediate rate if 1e-3 overfits"},
+  {"name": "v6_no_class_weights", "space": "class_weighting", "early_stop_metric": "val_auc_buy",
+   "class_weighting": "none", "why": "balanced weights reshape the decision surface for argmax; AUC needs none"}
+ ]
+}

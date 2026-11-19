@@ -118,9 +118,18 @@ def replay_fold(rec: dict, fold: dict, n_bars: int) -> pd.DataFrame:
 
     cell = Cell(**rec["cell"])
     fdir = Path(rec["dir"]) / "folds" / fold["fold_id"]
+    start = pd.Timestamp(fold["test_start"], tz="UTC")
+    if cell.mode == "production":                       # the gate: the strategy's own inference on the saved weights
+        from research.flh import production as PR
+        from research.model_check.core.folds import load_plan
+
+        pf = next(f for f in load_plan("cs_tba")["folds"] if f["fold_id"] == fold["fold_id"])
+        end = start + pd.Timedelta(days=max(2, n_bars // 96 + 1))
+        p = PR.infer(pf, weights=next(fdir.glob("*.safetensors")),
+                     timerange=f"{start:%Y%m%d}-{end:%Y%m%d}", test_end=str(end))
+        return pd.DataFrame({"date": p["date"], "pair": p["pair"], "pred__buy": p["p_buy"]})
     sc = json.loads((fdir / "scaler.json").read_text())
     data, cols = load_pairs(cell.inputs, cell.label, rec["pairs"])
-    start = pd.Timestamp(fold["test_start"], tz="UTC")
     short = dict(fold, test_end=str((start + pd.Timedelta(days=max(2, n_bars // 96 + 1))).date()))
     fd = fold_data(data, short, rec["horizon"], cell.window, test_only=True,
                    scaler=(np.asarray(sc["centre"], np.float32), np.asarray(sc["scale"], np.float32),

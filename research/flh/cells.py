@@ -34,8 +34,14 @@ class Cell:
     def hash(self) -> str:
         from research.flh.inputs import inputs_dir, labels_dir
 
+        from research.flh.recipe import get as get_recipe
+
         ld, idr = labels_dir(self.label).name, inputs_dir(self.inputs)[0].name
-        h = hashlib.sha256((self.canonical() + ld + idr + HARNESS_VERSION).encode())
+        try:                                      # the recipe's CONTENT, not just its name, keys the cell
+            rc = json.dumps(get_recipe(self.recipe).as_dict(), sort_keys=True)
+        except KeyError:
+            rc = self.recipe
+        h = hashlib.sha256((self.canonical() + ld + idr + rc + HARNESS_VERSION).encode())
         return h.hexdigest()[:12]
 
     def fold_ids(self) -> list[str]:

@@ -77,8 +77,8 @@ class FLHAdapter:
 
     def model_key(self, plan: dict, fold: dict) -> str:
         c = self._load(plan)
-        w = Path(c["dir"]) / "folds" / fold["fold_id"] / "weights.safetensors"
-        wh = hashlib.sha256(w.read_bytes()).hexdigest()[:12] if w.exists() else "missing"
+        ws = sorted((Path(c["dir"]) / "folds" / fold["fold_id"]).glob("*.safetensors"))
+        wh = hashlib.sha256(ws[0].read_bytes()).hexdigest()[:12] if ws else "missing"
         return f"flh__{c['hash']}__{fold['fold_id']}__{wh}"
 
     # ------------------------------------------------------------------ predictions
