@@ -1,0 +1,88 @@
+{
+ "feature": "058-forward-label-harness",
+ "status": "REGISTERED 2026-11-19 on commit, BEFORE any harness cell, gate or diagnosis result exists.",
+ "disclosure": "Read before this file: all 057 cards to date (14 NNNC incl. lb_raf / lb_mhv: LSTM own-AUC .50 on both, tree .587/.572 and linear .546/.542 on multi_horizon_vote; wr_gbr_sz the only NNNC MODEL_PASS), the NNMT2 mt2d / xa / rs cards, and 057 group C's design (no results yet).",
+ "pass_bar": {
+  "version": "057-v1",
+  "judged_eras": [
+   "early",
+   "late"
+  ],
+  "outcome": "fwd_ret",
+  "rule": "MODEL_PASS iff in BOTH judged eras, vs the realised forward return: (a) the model's primary-metric (rank IC for regressors, AUC for classifiers) 95% day-block CI lower bound > chance; AND (b) the model's point value > persistence's and > the linear baseline's. Paired CI vs linear, the tree baseline, deciles, states, pairs and warm-up views are reported, not judged. REFUSED_INSTRUMENT if the null (model predictions, calendar days permuted within each fold; two-sided 0.001) is off chance, the positive control (own target + N(0,(3 sd)^2)) is not above chance (95% CI), any fold's replay disagrees (> 1e-5 abs on >= 200 first bars, same load start), or label agreement < 0.995.",
+  "beat": [
+   "persistence",
+   "linear"
+  ]
+ },
+ "baselines": "persistence = log(close[t]/close[t-h]); linear = ridge alpha 1 (logistic C 1) on inputs standardised on the training span; tree = HistGradientBoosting 200 it, depth 3, lr 0.05, seed 1; fitted per fold on the training span before test_start - h bars, every h-th bar per pair, on the model's own target",
+ "draws": 2000,
+ "seed": 1,
+ "cost_bp": 10.0,
+ "short_history_threshold": 0.05,
+ "label_agreement_min": 0.995,
+ "collapse_ratio": 0.01,
+ "replay": {
+  "bars": 200,
+  "tol": 1e-05
+ },
+ "states": {
+  "bbw_hi": {
+   "trail_bars": 2880
+  },
+  "volreg_on": {
+   "cut": 1.033196702052918,
+   "data_start": "2022-01-01",
+   "vol_bars": 96,
+   "trail_bars": 2880,
+   "min_pairs": 6
+  }
+ },
+ "default_eras": {
+  "f00": "excluded",
+  "f01": "excluded",
+  "f02": "early",
+  "f03": "early",
+  "f04": "early",
+  "f05": "early",
+  "f06": "early",
+  "f07": "early",
+  "f08": "late",
+  "f09": "late",
+  "f10": "late",
+  "f11": "late",
+  "f12": "late",
+  "f13": "late",
+  "f14": "late"
+ },
+ "fold_plan": "evaluation/folds/plan_cs_tba.json (f00-f14; f15 and later are never used by the harness)",
+ "screen_folds": [
+  "f02",
+  "f04",
+  "f06",
+  "f08",
+  "f11",
+  "f14"
+ ],
+ "gate": {
+  "target": "nnnc__NNNC_CS_TBA__cs_tba",
+  "inference_parity_max_abs": 1e-05,
+  "auc_tol": 0.01,
+  "rule": "PASS iff (a) production weights through the harness inference path reproduce the stored 057 cs_tba predictions within 1e-5 on every scored fold, and (b) a production-mode retrain's card has own-label and return AUC within 0.01 of the 057 cs_tba card in each judged era, on an identical scored-bar set. Prediction correlation per fold is reported, not judged."
+ },
+ "recipe_bar": {
+  "label": "multi_horizon_vote",
+  "inputs": "aro24",
+  "window": 16,
+  "folds": "screen",
+  "rule": "a recipe variant meets the bar iff the LSTM_RAW own-label AUC is >= the same-window tree's minus 0.01 in BOTH eras; variants tried one parameter space at a time in the committed order of research/flh/recipes/variants_v1.json; the first that meets it is adopted as harness-v1"
+ },
+ "promotion": {
+  "rule": "a cell is PROMOTED to a backtested arm iff in BOTH judged eras: (a) its return-AUC 95% CI lower bound > 0.5; (b) its return AUC > the same-window linear baseline's AND > the same-window tree's (point estimates, as 057-v1); (c) its top-decile net forward return (cost_bp) > 0. Difference CIs (model minus linear / tree) are reported alongside and do not decide. Promotion on screen folds is provisional until confirmed on f02-f14 by the same rule.",
+  "exploratory_if_committed_after_first_read": true
+ },
+ "baseline_window": "for a cell with window W the card's baselines see, per base input column: the value at lags 0,1,2,4,...,W/2 and the rolling mean and std over W (research R2)",
+ "nothing_adopted": true,
+ "amendment": "this file is changed only by a committed amendment that states what was seen",
+ "amendments": []
+}
