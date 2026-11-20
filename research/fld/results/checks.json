@@ -1,0 +1,240 @@
+{
+ "future": {
+  "pass": true,
+  "stats": {
+   "ret_1": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "ret_2": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "ret_4": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "ret_8": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "ret_16": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "ret_32": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "ret_48": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "ret_96": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "mfe_8": {
+    "pass": true,
+    "changed": 27,
+    "outside": []
+   },
+   "mae_8": {
+    "pass": true,
+    "changed": 4,
+    "outside": []
+   },
+   "rv_8": {
+    "pass": true,
+    "changed": 27,
+    "outside": []
+   },
+   "rng_8": {
+    "pass": true,
+    "changed": 24,
+    "outside": []
+   },
+   "tr_8": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "mfe_16": {
+    "pass": true,
+    "changed": 51,
+    "outside": []
+   },
+   "mae_16": {
+    "pass": true,
+    "changed": 4,
+    "outside": []
+   },
+   "rv_16": {
+    "pass": true,
+    "changed": 51,
+    "outside": []
+   },
+   "rng_16": {
+    "pass": true,
+    "changed": 48,
+    "outside": []
+   },
+   "tr_16": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "mfe_48": {
+    "pass": true,
+    "changed": 147,
+    "outside": []
+   },
+   "mae_48": {
+    "pass": true,
+    "changed": 3,
+    "outside": []
+   },
+   "rv_48": {
+    "pass": true,
+    "changed": 147,
+    "outside": []
+   },
+   "rng_48": {
+    "pass": true,
+    "changed": 144,
+    "outside": []
+   },
+   "tr_48": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "mfe_96": {
+    "pass": true,
+    "changed": 291,
+    "outside": []
+   },
+   "mae_96": {
+    "pass": true,
+    "changed": 3,
+    "outside": []
+   },
+   "rv_96": {
+    "pass": true,
+    "changed": 291,
+    "outside": []
+   },
+   "rng_96": {
+    "pass": true,
+    "changed": 288,
+    "outside": []
+   },
+   "tr_96": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "bfirst_16_k1": {
+    "pass": true,
+    "changed": 222,
+    "outside": []
+   },
+   "bfirst_16_k2": {
+    "pass": true,
+    "changed": 117,
+    "outside": []
+   },
+   "bfirst_48_k1": {
+    "pass": true,
+    "changed": 288,
+    "outside": []
+   },
+   "bfirst_48_k2": {
+    "pass": true,
+    "changed": 175,
+    "outside": []
+   },
+   "xs_rank_8": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "mkt_rel_8": {
+    "pass": true,
+    "changed": 293,
+    "outside": []
+   },
+   "xs_rank_16": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "mkt_rel_16": {
+    "pass": true,
+    "changed": 294,
+    "outside": []
+   },
+   "xs_rank_48": {
+    "pass": true,
+    "changed": 6,
+    "outside": []
+   },
+   "mkt_rel_48": {
+    "pass": true,
+    "changed": 294,
+    "outside": []
+   }
+  },
+  "pairs": 10
+ },
+ "input_sets": {
+  "aro24": {
+   "causal": {
+    "input_set": "aro24",
+    "pass": true,
+    "first_changed_before_k": null
+   },
+   "coverage": {
+    "f02": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f04": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f06": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f08": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f11": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f14": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    }
+   },
+   "base_columns": 24
+  }
+ }
+}

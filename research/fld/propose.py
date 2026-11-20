@@ -72,10 +72,10 @@ def run_fold(dz: DZ.Design, F: dict[str, pd.DataFrame], partial: bool, lam: floa
         for i, p in enumerate(dz.pairs):
             m = pi == i
             t = F[p]
-            if null_shift is not None:
+            if null_shift is not None:                  # null control: Y rows of random whole days (pre-registration)
                 t = t.copy()
                 ycols = [c for c, mm in FU.columns().items() if mm.get("y")]
-                t[ycols] = np.roll(t[ycols].to_numpy(float), null_shift[p], axis=0)
+                t[ycols] = t[ycols].to_numpy(float)[null_shift[p]]
             yb = y_block(t, partial)
             Ys.append(yb[0][ti[m]])
             if partial:
@@ -184,7 +184,15 @@ def propose(set_name: str, partial: bool, planted_col: str | None = None, null: 
                 z = np.nan_to_num((z - np.nanmean(z)) / (np.nanstd(z) or 1.0))
                 return 0.2 * z + rng.normal(size=len(z))
             planted = {"train": col("train"), "test": col("test")}
-        shift = {p: int(96 * (30 + rng.integers(0, 61))) for p in dz.pairs} if null else None
+        shift = None
+        if null:
+            shift = {}
+            for p in dz.pairs:
+                n = len(F[p])
+                nd = n // 96
+                day = np.arange(n) // 96
+                rd = np.random.default_rng(7).integers(0, nd, size=nd + 1)
+                shift[p] = np.minimum(rd[day] * 96 + np.arange(n) % 96, n - 1)
         r = run_fold(dz, F, partial, c["lambda"], c["k"], planted, shift)
         parts[fold["fold_id"]] = r
         weights[fold["fold_id"]] = r["weights"]
