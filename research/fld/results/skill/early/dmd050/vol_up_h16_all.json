@@ -1,0 +1,99 @@
+{
+ "status": "ok",
+ "label": "vol_up_h16_all",
+ "set": "dmd050",
+ "era": "early",
+ "type": "volatility",
+ "h": 16,
+ "folds": [
+  "f02",
+  "f04",
+  "f06"
+ ],
+ "coverage": {
+  "f02": {
+   "train_share": 0.9804,
+   "test_share": 0.9981,
+   "covered": true
+  },
+  "f04": {
+   "train_share": 0.9842,
+   "test_share": 1.0,
+   "covered": true
+  },
+  "f06": {
+   "train_share": 0.9872,
+   "test_share": 1.0,
+   "covered": true
+  }
+ },
+ "train_share_class2": {
+  "f02": 0.18137074723205882,
+  "f04": 0.18386774975060569,
+  "f06": 0.18492395982783358
+ },
+ "features": 182,
+ "info": {
+  "kind": "narrow",
+  "base_columns": 26
+ },
+ "learners": {
+  "linear": {
+   "own_auc": {
+    "value": 0.65048,
+    "ci": [
+     0.62409,
+     0.67807
+    ],
+    "n_bars": 177219,
+    "positives": 34600
+   },
+   "return_auc": {
+    "value": 0.49732,
+    "ci": [
+     0.4553,
+     0.53985
+    ],
+    "n_bars": 177219,
+    "positives": 87576
+   },
+   "width_filter_bp": {
+    "value": 33.337,
+    "ci": [
+     -9.82412,
+     91.02877
+    ],
+    "trades": 180
+   }
+  },
+  "tree": {
+   "own_auc": {
+    "value": 0.66048,
+    "ci": [
+     0.62928,
+     0.69067
+    ],
+    "n_bars": 177219,
+    "positives": 34600
+   },
+   "return_auc": {
+    "value": 0.49823,
+    "ci": [
+     0.45329,
+     0.5432
+    ],
+    "n_bars": 177219,
+    "positives": 87576
+   },
+   "width_filter_bp": {
+    "value": 37.567,
+    "ci": [
+     -16.89634,
+     93.25609
+    ],
+    "trades": 180
+   }
+  }
+ },
+ "seconds": 23.8
+}

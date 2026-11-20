@@ -1,0 +1,255 @@
+{
+ "both32": {
+  "reference": "aro24",
+  "direction": {
+   "labels": 50,
+   "value": 0.00246,
+   "ci": [
+    -0.00051,
+    0.00571
+   ]
+  },
+  "volatility": {
+   "labels": 8,
+   "value": 0.0077,
+   "ci": [
+    0.0031,
+    0.01255
+   ]
+  },
+  "value": 0.00246,
+  "ci": [
+   -0.00051,
+   0.00571
+  ]
+ },
+ "depth053": {
+  "reference": "aro24",
+  "value": null,
+  "ci": ""
+ },
+ "dmd050": {
+  "reference": "aro24@dmd050",
+  "direction": {
+   "labels": 19,
+   "value": -0.0113,
+   "ci": [
+    -0.0392,
+    0.01637
+   ]
+  },
+  "value": -0.0113,
+  "ci": [
+   -0.0392,
+   0.01637
+  ]
+ },
+ "ind045": {
+  "reference": "aro24",
+  "direction": {
+   "labels": 50,
+   "value": 0.00247,
+   "ci": [
+    -0.01102,
+    0.01566
+   ]
+  },
+  "volatility": {
+   "labels": 8,
+   "value": -0.02062,
+   "ci": [
+    -0.03136,
+    -0.00921
+   ]
+  },
+  "value": 0.00247,
+  "ci": [
+   -0.01102,
+   0.01566
+  ]
+ },
+ "ni_ms_bv": {
+  "reference": "aro24",
+  "direction": {
+   "labels": 50,
+   "value": -0.00607,
+   "ci": [
+    -0.02104,
+    0.00886
+   ]
+  },
+  "volatility": {
+   "labels": 8,
+   "value": -0.00069,
+   "ci": [
+    -0.01443,
+    0.01255
+   ]
+  },
+  "value": -0.00607,
+  "ci": [
+   -0.02104,
+   0.00886
+  ]
+ },
+ "ni_ms_vr": {
+  "reference": "aro24",
+  "direction": {
+   "labels": 50,
+   "value": -0.00793,
+   "ci": [
+    -0.03212,
+    0.01203
+   ]
+  },
+  "volatility": {
+   "labels": 8,
+   "value": -0.0015,
+   "ci": [
+    -0.01244,
+    0.00918
+   ]
+  },
+  "value": -0.00793,
+  "ci": [
+   -0.03212,
+   0.01203
+  ]
+ },
+ "ni_of_trg": {
+  "reference": "aro24",
+  "direction": {
+   "labels": 50,
+   "value": 0.00098,
+   "ci": [
+    -0.00124,
+    0.00334
+   ]
+  },
+  "volatility": {
+   "labels": 8,
+   "value": 0.00816,
+   "ci": [
+    0.00454,
+    0.01163
+   ]
+  },
+  "value": 0.00098,
+  "ci": [
+   -0.00124,
+   0.00334
+  ]
+ },
+ "np051": {
+  "reference": "aro24",
+  "direction": {
+   "labels": 50,
+   "value": -0.0296,
+   "ci": [
+    -0.0586,
+    0.00075
+   ]
+  },
+  "volatility": {
+   "labels": 8,
+   "value": -0.10394,
+   "ci": [
+    -0.15034,
+    -0.05928
+   ]
+  },
+  "value": -0.0296,
+  "ci": [
+   -0.0586,
+   0.00075
+  ]
+ },
+ "raw16": {
+  "reference": "aro24",
+  "direction": {
+   "labels": 50,
+   "value": 0.00165,
+   "ci": [
+    -0.00419,
+    0.00706
+   ]
+  },
+  "volatility": {
+   "labels": 8,
+   "value": 0.00649,
+   "ci": [
+    -0.00049,
+    0.01279
+   ]
+  },
+  "value": 0.00165,
+  "ci": [
+   -0.00419,
+   0.00706
+  ]
+ },
+ "raw8": {
+  "reference": "aro24",
+  "direction": {
+   "labels": 50,
+   "value": 0.00529,
+   "ci": [
+    -0.00645,
+    0.0171
+   ]
+  },
+  "volatility": {
+   "labels": 8,
+   "value": -0.0227,
+   "ci": [
+    -0.03375,
+    -0.01085
+   ]
+  },
+  "value": 0.00529,
+  "ci": [
+   -0.00645,
+   0.0171
+  ]
+ },
+ "raw8_xa": {
+  "reference": "aro24",
+  "direction": {
+   "labels": 50,
+   "value": 2e-05,
+   "ci": [
+    -0.02677,
+    0.02839
+   ]
+  },
+  "volatility": {
+   "labels": 8,
+   "value": -0.01088,
+   "ci": [
+    -0.0302,
+    0.00787
+   ]
+  },
+  "value": 2e-05,
+  "ci": [
+   -0.02677,
+   0.02839
+  ]
+ },
+ "sf049": {
+  "reference": "aro24@sf049",
+  "direction": {
+   "labels": 19,
+   "value": 0.00152,
+   "ci": [
+    -0.01866,
+    0.02065
+   ]
+  },
+  "value": 0.00152,
+  "ci": [
+   -0.01866,
+   0.02065
+  ]
+ }
+}

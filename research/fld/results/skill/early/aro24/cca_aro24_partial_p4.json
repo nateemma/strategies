@@ -1,0 +1,97 @@
+{
+ "status": "ok",
+ "label": "cca_aro24_partial_p4",
+ "set": "aro24",
+ "era": "early",
+ "type": "direction",
+ "h": 48,
+ "folds": [
+  "f02",
+  "f04",
+  "f06"
+ ],
+ "coverage": {
+  "f02": {
+   "train_share": 1.0,
+   "test_share": 1.0,
+   "covered": true
+  },
+  "f04": {
+   "train_share": 1.0,
+   "test_share": 1.0,
+   "covered": true
+  },
+  "f06": {
+   "train_share": 1.0,
+   "test_share": 1.0,
+   "covered": true
+  }
+ },
+ "train_share_class2": {
+  "f02": 0.4990391117121606,
+  "f04": 0.4984566258648217,
+  "f06": 0.5000510266563253
+ },
+ "features": 168,
+ "info": {
+  "kind": "narrow",
+  "base_columns": 24
+ },
+ "learners": {
+  "linear": {
+   "own_auc": {
+    "value": 0.55481,
+    "ci": [
+     0.52642,
+     0.58565
+    ],
+    "n_bars": 117667,
+    "positives": 62192
+   },
+   "return_auc": {
+    "value": 0.50476,
+    "ci": [
+     0.47502,
+     0.5363
+    ],
+    "n_bars": 177219,
+    "positives": 87862
+   },
+   "top_decile_net_bp": {
+    "value": 10.925,
+    "ci": [
+     -23.21043,
+     46.25871
+    ]
+   }
+  },
+  "tree": {
+   "own_auc": {
+    "value": 0.5598,
+    "ci": [
+     0.52946,
+     0.58996
+    ],
+    "n_bars": 117667,
+    "positives": 62192
+   },
+   "return_auc": {
+    "value": 0.49902,
+    "ci": [
+     0.46909,
+     0.52994
+    ],
+    "n_bars": 177219,
+    "positives": 87862
+   },
+   "top_decile_net_bp": {
+    "value": -2.287,
+    "ci": [
+     -35.1596,
+     30.00746
+    ]
+   }
+  }
+ },
+ "seconds": 16.7
+}
