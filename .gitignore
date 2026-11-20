@@ -114,5 +114,6 @@ research/model_check/examples/_world/
 
 # 058 forward-label harness: caches and per-fold weights / predictions (cell.json + summary.json committed)
 research/flh/cache/
+research/fld/cache/
 research/flh/runs/*/folds/
 research/flh/runs/*/plan.json

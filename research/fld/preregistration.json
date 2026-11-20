@@ -1,0 +1,273 @@
+{
+ "id": "059-fld-v1",
+ "date": "2026-11-20",
+ "note": "Committed before any 059 result exists (FR-012). Spec specs/059-label-discovery (spec, research R1-R9). Amendments are dated and only before the results they affect.",
+ "folds": [
+  "f02",
+  "f04",
+  "f06",
+  "f08",
+  "f11",
+  "f14"
+ ],
+ "eras": {
+  "f02": "early",
+  "f04": "early",
+  "f06": "early",
+  "f08": "late",
+  "f11": "late",
+  "f14": "late"
+ },
+ "fold_plan": "evaluation/folds/plan_cs_tba.json",
+ "selection_era": "early",
+ "confirmation_era": "late (unread until results/verdict_early.json is committed)",
+ "future_statistics": "research/fld/future.py columns(): ret_h h in {1,2,4,8,16,32,48,96}; mfe/mae/rv/rng/tr h in {8,16,48,96}; bfirst h in {16,48} k in {1,2} (barriers +-k*sigma96*sqrt(h), high/low touch, same-bar double touch = 0); xs_rank and mkt_rel h in {8,16,48} (>= 6 pairs); sigma96 = trailing 96-bar std of 1-bar log returns, the only past quantity; any window containing or starting on a filled bar is unknown",
+ "leak_rule": "perturb bar k (OHLC x1.05, volume x2+1): a statistic at t may change only for t in [k-h, k], plus [k, k+96] for sigma-scaled ones; any other change refuses the statistic",
+ "input_sets": [
+  "aro24",
+  "raw8",
+  "raw8_xa",
+  "both32",
+  "raw16",
+  "ni_ms_vr",
+  "ni_ms_bv",
+  "ni_of_trg",
+  "ind045",
+  "sf049",
+  "dmd050",
+  "np051",
+  "depth053"
+ ],
+ "input_summary": {
+  "windows": [
+   16,
+   64,
+   256
+  ],
+  "per_column": "current, trailing mean, change x_t - x_{t-w+1}",
+  "wide_threshold_columns": 40,
+  "wide_rule": "per fold on that fold's training rows (stride 8): median/IQR standardise, drop columns with |rho| > 0.95 to an earlier kept column, PCA(8), then the summaries of the components"
+ },
+ "coverage_rule": "a set covers a fold iff >= 80% of the fold's test bars and >= 50% of its training bars (volume > 0) have any base value; uncovered folds are reported, never scored; comparisons with price-only inputs use only the bars the narrower set covers (train and test)",
+ "training_rows": "train_start <= date < test_start, t + max(h, label h) < first test bar of the pair (purge), volume > 0, label known, every 4th bar per pair",
+ "cca": {
+  "x": "the fold-assembled input features (standardised per fold on training rows, NaN -> 0, clipped +-10)",
+  "y": "future statistics with y=True in future.columns(), standardised per fold",
+  "rows": "training rows every 8th bar with complete y and t + 96 < test start",
+  "lambda": 0.1,
+  "lambda_note": "ridge added to the correlation matrices of standardised blocks (= 0.1 x trace / p)",
+  "k": 4,
+  "strength": "Spearman rank correlation of the test-span canonical scores u_k = X a_k and v_k = Y b_k, pooled per era, 95% day-block bootstrap CI (057 stats)",
+  "return_relation": "Spearman(u_k, ret_48), per era, CI",
+  "loadings": "structure correlations corr(v_k, y_j) on the test span",
+  "alignment": "per fold, pairs are matched to f02's by the largest |corr| of structure-correlation vectors (greedy) and sign-flipped to agree",
+  "volatility_partial": "y residualised on {rv_h, rng_h, |ret_h|} (h in 8,16,48,96) by training-span OLS; the volatility columns themselves are removed from y",
+  "beyond_volatility": "TRUE iff some partialled pair has strength CI lower > 0 in BOTH eras",
+  "proposed_labels": "each partialled pair whose early strength CI lower > 0 (at most 4), plus the raw run's leading pair whose structure-correlation mass on the volatility block is < 50% if its early CI lower > 0; chosen on the early era only and recorded in verdict_early.json; label = tercile split of v_k's training-span distribution (top = 2), type direction"
+ },
+ "controls": {
+  "cca_positive": "aro24 X plus one planted column x = 0.2 * z(mkt_rel_16) + N(0,1) (control run only): PASS iff some raw pair has strength CI lower > 0 in both eras and mkt_rel_16 is among its 3 largest |structure correlations|",
+  "cca_null": "Y circularly shifted per pair by 30 + U(0, 60) days within each fold (breaks alignment, keeps autocorrelation): PASS iff no pair has strength CI lower > 0 in both eras",
+  "oracle_calibration": "degraded score AUC vs target within +-0.005 at every grid level on the aro24 early test rows of dir_vs_k1.0_h48_all",
+  "rule": "every later command refuses unless all three pass"
+ },
+ "grid": {
+  "kinds": [
+   {
+    "kind": "dir_abs",
+    "horizons": [
+     8,
+     16,
+     48,
+     96
+    ],
+    "states": [
+     "all",
+     "low_bbw",
+     "burst"
+    ],
+    "state_horizons": [
+     16,
+     48
+    ],
+    "rule": "ret_h > 0.25 sigma96 sqrt(h) = 2, < -0.25 sigma96 sqrt(h) = 0, else 1"
+   },
+   {
+    "kind": "dir_vs",
+    "params": [
+     {
+      "k": 0.5
+     },
+     {
+      "k": 1.0
+     }
+    ],
+    "horizons": [
+     8,
+     16,
+     48,
+     96
+    ],
+    "states": [
+     "all",
+     "low_bbw",
+     "burst"
+    ],
+    "state_horizons": [
+     16,
+     48
+    ],
+    "rule": "ret_h > k sigma96 sqrt(h) = 2, < -k sigma96 sqrt(h) = 0"
+   },
+   {
+    "kind": "dir_mkt",
+    "horizons": [
+     8,
+     16,
+     48
+    ],
+    "states": [
+     "all",
+     "low_bbw",
+     "burst"
+    ],
+    "state_horizons": [
+     16,
+     48
+    ],
+    "rule": "mkt_rel_h > 0.5 = 2, < -0.5 = 0"
+   },
+   {
+    "kind": "dir_xs",
+    "horizons": [
+     8,
+     16,
+     48
+    ],
+    "states": [
+     "all",
+     "low_bbw",
+     "burst"
+    ],
+    "state_horizons": [
+     16,
+     48
+    ],
+    "rule": "xs_rank_h >= 2/3 = 2, <= 1/3 = 0"
+   },
+   {
+    "kind": "bfirst",
+    "params": [
+     {
+      "k": 1
+     },
+     {
+      "k": 2
+     }
+    ],
+    "horizons": [
+     16,
+     48
+    ],
+    "states": [
+     "all",
+     "low_bbw",
+     "burst"
+    ],
+    "state_horizons": [
+     16,
+     48
+    ],
+    "rule": "upper barrier first = 2, lower first = 0, neither / same bar = 1"
+   },
+   {
+    "kind": "vol_up",
+    "horizons": [
+     8,
+     16,
+     48,
+     96
+    ],
+    "states": [
+     "all"
+    ],
+    "rule": "rv_h / sigma96 > 1.25 = 2, < 0.8 = 0"
+   },
+   {
+    "kind": "range_hit",
+    "horizons": [
+     8,
+     16,
+     48,
+     96
+    ],
+    "states": [
+     "all"
+    ],
+    "rule": "rng_h > 2 sigma96 sqrt(h) = 2, else 0"
+   }
+  ],
+  "states": {
+   "low_bbw": "bb_width(20, 2) = 4 std / mean at or below its trailing 30-day 1/3 quantile (min 10 days)",
+   "burst": "dymi_period < 14 (DataframePopulator.calc_dymi_fast's period rule)"
+  },
+  "count": "58 grid labels (30 unconditional + 28 state-conditional) + proposed labels"
+ },
+ "learners": {
+  "linear": "LogisticRegression(C=1, lbfgs, max_iter=300) on per-fold RobustScaler inputs, NaN -> 0, clipped +-10",
+  "tree": "HistGradientBoostingClassifier(max_iter=200, max_depth=3, learning_rate=0.05, random_state=1), unscaled",
+  "target": "class 2 vs rest (long-only)",
+  "best_learner": "the learner with the higher early-era own AUC point estimate, per cell"
+ },
+ "metrics": {
+  "own": "AUC of the learner score vs 1[y == 2] on the fold's known test bars, pooled per era, day-block CI (2,000 draws, seed 1)",
+  "return": "AUC of the score vs tr_h > 0 (h = the label's horizon)",
+  "top_decile_net_bp": "057 decile_table on 1e4 * tr_h, cost 10 bp"
+ },
+ "oracle": {
+  "auc_grid": [
+   0.5,
+   0.52,
+   0.54,
+   0.56,
+   0.58,
+   0.6,
+   0.62,
+   0.64,
+   0.66,
+   0.68,
+   0.7,
+   0.75,
+   0.8,
+   0.9,
+   1.0
+  ],
+  "seeds": 20,
+  "score": "s = d * 1[y == 2] + N(0, 1), d = sqrt(2) * Phi^-1(AUC); AUC 1.0 = the label itself",
+  "direction_valuation": "long-only entries: per pair and fold, bars with s at or above the pair-fold (1 - q) quantile, q = the label's training-span class-2 share capped at 0.10; non-overlapping (next entry after the previous exit); enter open[t+1], exit close[t+h] (= tr_h); net = 1e4 * tr_h - 10 bp; value = mean net bp per trade; market-relative / cross-sectional labels also report the traded bars' mean mkt_rel_h",
+  "volatility_valuation": "w_free width-book trades (research/burst_sizer/instrument.trades('w_free')) on the screen folds; signal bar = open_date - 15 min; trades whose signal-bar label is unknown are dropped; keep the trades whose s is in the top half (per fold, averaged over the 20 seeds); value = mean profit_ratio (bp) of kept trades minus the all-trade mean (the exact expectation of a random half-keep)",
+  "break_even": "the AUC at which the value curve (mean over seeds) first crosses 0 from below, linear interpolation; CI from day-block draws of the per-level values",
+  "no_ceiling": "value at AUC 1.0 <= 0",
+  "insufficient_events": "fewer than 200 class-2 test bars (direction) or fewer than 100 width-book trades (volatility) in the era",
+  "random_entry_reference": "the direction value at AUC 0.50 (random entries) is reported beside the break-even: a break-even of 0.50 means random long entries already pay in that era (drift), and the verdict then still needs achievable skill significantly above 0.50"
+ },
+ "verdict": {
+  "test": "early era, best learner: p = share of day-block draws with own AUC - early break-even <= 0 (one-sided)",
+  "multiple_testing": "Holm-Bonferroni over every scored cell (label x input set), family-wise alpha 0.05",
+  "early_pass": "Holm-adjusted p < 0.05",
+  "late_confirm": "late own AUC point >= late break-even AND the learner's own realised value > 0 (direction: top-decile net bp; volatility: the learner-score width-book filter value)",
+  "feasible": "early_pass AND late_confirm",
+  "statuses": [
+   "feasible",
+   "not_feasible",
+   "no_ceiling",
+   "insufficient_events",
+   "not_covered"
+  ],
+  "adopts": "nothing; a feasible cell is a candidate for a 058 harness cell or a backtested arm"
+ },
+ "comparison_vs_price_only": "for each non-price-only set: aro24 refitted on the same covered bars (train and test); paired difference of the best learner's own AUC on identical test bars, day-block CI",
+ "cost_bp": 10,
+ "operation": "CPU-only, OMP 2 threads, nice 10, free-memory floor 8 GB",
+ "skill_purge": "training rows purged by 96 bars (the longest horizon) for every label, so all labels of a set share one training row set per fold"
+}
