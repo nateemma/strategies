@@ -86,7 +86,7 @@ def summarise(X: np.ndarray, names: list[str], windows=(16, 64, 256)) -> tuple[n
 def summarised(name: str, pair: str) -> tuple[pd.DataFrame, list[str]]:
     """cached summary table of a narrow set (date + features)."""
     e = input_set(name)
-    d = R.CACHE / "inputs" / f"{name}__{R.code_hash('inputs', name, e.summary)}"
+    d = R.CACHE / "inputs" / f"{name}__{R.code_hash('inputs', name, e.summary, files=('inputs.py', 'builtin.py', 'runner.py'))}"
     p = d / f"{pair.replace('/', '_')}.parquet"
     if p.exists():
         f = pd.read_parquet(p)

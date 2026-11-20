@@ -105,3 +105,31 @@ def proposed_values(v: np.ndarray, train_rows: np.ndarray) -> np.ndarray:
     """research R3: a proposed label is the tercile split of a combination's training-span distribution."""
     lo, hi = np.nanpercentile(v[train_rows], [100 / 3, 200 / 3])
     return _three(v >= hi, v <= lo, np.isfinite(v))
+
+
+def leak_check(lab: Label, frames: dict[str, pd.DataFrame], pair: str, ks=(2000, 3000, 4000)) -> dict:
+    """a label kind (unconditioned: states are declared present-state masks) may change at bar t only for
+    t in [k - h, k + 96] when bar k is perturbed (its future window, its reference bar, and sigma96's trailing window);
+    anything else means the kind reads the past and is refused (FR-002, user story 4)."""
+    from research.fld import future as FU
+
+    base_lab = Label(lab.name, lab.kind, lab.h, lab.params, "all", lab.source)
+
+    def lab_of(fr):
+        t = FU.cross_sectional({p: pd.concat([FU.per_pair(f), FU.states(f).drop(columns="date")], axis=1)
+                                for p, f in fr.items()})[pair]
+        return base_lab.values(t)
+
+    y0 = lab_of(frames)
+    bad, changed = [], 0
+    for k in ks:
+        pf = dict(frames)
+        f = frames[pair].copy()
+        for col in ("open", "high", "low", "close"):
+            f.loc[k, col] *= 1.05
+        f.loc[k, "volume"] = f.loc[k, "volume"] * 2 + 1
+        pf[pair] = f
+        ch = np.flatnonzero(lab_of(pf) != y0)
+        changed += len(ch)
+        bad += [int(x) for x in ch[(ch < k - lab.h) | (ch > k + FU.SIGMA_N)][:5]]
+    return {"pass": not bad, "changed": changed, "outside": bad}

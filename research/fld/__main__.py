@@ -69,6 +69,15 @@ def cmd_build(a) -> int:
     leak = FU.leak_check(frames, R.pairs()[2])
     checks = json.loads((R.RESULTS / "checks.json").read_text()) if (R.RESULTS / "checks.json").exists() else {}
     checks["future"] = {"pass": all(v["pass"] for v in leak.values()), "stats": leak, "pairs": len(tabs)}
+    from research.fld import labels as L
+
+    kinds = {}
+    for lab in _grid():
+        key = (lab.kind, lab.h, lab.params)
+        if key not in kinds:
+            kinds[key] = L.leak_check(lab, frames, R.pairs()[2])
+    checks["label_kinds"] = {f"{k}_h{h}{''.join(f'_{a}{b}' for a, b in p)}": v for (k, h, p), v in kinds.items()}
+    checks["future"]["pass"] = checks["future"]["pass"] and all(v["pass"] for v in kinds.values())
     checks.setdefault("input_sets", {})
     for s in _sets(a.sets):
         try:

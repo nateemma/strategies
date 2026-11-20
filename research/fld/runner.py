@@ -47,10 +47,11 @@ def memory_ok() -> bool:
     return free_memory_gb() >= MEM_FLOOR_GB
 
 
-def code_hash(*parts) -> str:
-    """hash of this package's source plus the declared parts: any code change re-keys every cache (FR-022)."""
+def code_hash(*parts, files: tuple[str, ...] | None = None) -> str:
+    """hash of the source files that produce a cache (default: the whole package) plus the declared parts, so a code
+    change re-keys only the caches it can affect (FR-022)."""
     h = hashlib.sha256()
-    for f in sorted(HERE.glob("*.py")):
+    for f in sorted(HERE.glob("*.py")) if files is None else [HERE / x for x in files]:
         h.update(f.read_bytes())
     h.update(json.dumps(parts, sort_keys=True, default=str).encode())
     return h.hexdigest()[:12]

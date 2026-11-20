@@ -110,7 +110,7 @@ def run(set_name: str, labels: list, era: str, only_covered: bool = True) -> int
         for lab in todo:
             R.write_json(out_path(era, set_name, lab.name), {"status": "not_covered", "coverage": cov})
         return 0
-    wt = width_trades()
+    wt = width_trades() if any(lab.type == "volatility" for lab in todo) else None
     designs = {}
     for f in folds:
         dz = DZ.design(set_name, f, F, PURGE, STRIDE)
@@ -122,7 +122,7 @@ def run(set_name: str, labels: list, era: str, only_covered: bool = True) -> int
         t0 = time.time()
         scores = {k: [] for k in L}
         ys, trs, dates, fids, pairs_ = [], [], [], [], []
-        wsc = {k: np.full(len(wt), np.nan) for k in L}
+        wsc = {k: np.full(len(wt), np.nan) for k in L} if wt is not None else {}
         shares = {}
         for f in folds:
             dz, pi_tr, ti_tr, Xtr, pi_te, ti_te, Xte = designs[f["fold_id"]]

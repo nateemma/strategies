@@ -130,7 +130,7 @@ def states(df: pd.DataFrame) -> pd.DataFrame:
 def build(pairs: list[str] | None = None) -> dict[str, pd.DataFrame]:
     """all statistics + states for every pair, cached by code hash."""
     pairs = list(pairs or R.pairs())
-    d = R.CACHE / "future" / R.code_hash("future", pairs)
+    d = R.CACHE / "future" / R.code_hash("future", pairs, files=("future.py", "runner.py"))
     if d.exists() and all((d / f"{p.replace('/', '_')}.parquet").exists() for p in pairs):
         return {p: pd.read_parquet(d / f"{p.replace('/', '_')}.parquet") for p in pairs}
     tabs = {}
