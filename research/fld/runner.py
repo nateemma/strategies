@@ -93,20 +93,30 @@ def pairs() -> tuple[str, ...]:
 
 
 def ohlcv(pair: str) -> pd.DataFrame:
-    """full-history 15m OHLCV with missing candles filled (filled bars: volume 0, flat), cached."""
+    """full-history 15m OHLCV with missing candles filled, cached. `filled` marks candles absent from the data file
+    (inserted by the loader); a real zero-volume candle is NOT a gap (thin binanceus pairs have many)."""
     p = CACHE / "ohlcv" / f"{pair.replace('/', '_')}.parquet"
     if p.exists():
         return pd.read_parquet(p)
+    from freqtrade.data.history import load_pair_history
     from research.flh.inputs import Provider
 
-    df = Provider("NNNC_A_Raw_Open").raw(pair)[["date", "open", "high", "low", "close", "volume"]].copy()
+    prov = Provider("NNNC_A_Raw_Open")
+    df = prov.raw(pair)[["date", "open", "high", "low", "close", "volume"]].copy()
     df["date"] = pd.to_datetime(df["date"], utc=True)
+    c = prov.cfg
+    real = load_pair_history(pair, c["timeframe"], Path(c["datadir"]), fill_up_missing=False,
+                             data_format=c.get("dataformat_ohlcv", "feather"))
+    df["filled"] = ~df["date"].isin(pd.to_datetime(real["date"], utc=True))
     p.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(p, index=False)
     return df
 
 
 def gap_bar(df: pd.DataFrame) -> np.ndarray:
-    """a filled (missing) candle: zero volume and flat."""
+    """a candle missing from the data file (the `filled` column); frames without it fall back to zero volume and
+    flat (synthetic test frames)."""
+    if "filled" in df.columns:
+        return df["filled"].to_numpy(bool)
     o, h, l, c = (df[k].to_numpy(float) for k in ("open", "high", "low", "close"))
     return (df["volume"].to_numpy(float) <= 0) & (o == h) & (h == l) & (l == c)
