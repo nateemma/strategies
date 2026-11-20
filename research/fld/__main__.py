@@ -4,8 +4,13 @@
 """
 from __future__ import annotations
 
-import argparse
-import json
+import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(_v, "2")              # FR-021: before numpy / sklearn load (light_mode is too late)
+
+import argparse  # noqa: E402
+import json  # noqa: E402
 import pickle
 import sys
 import time
