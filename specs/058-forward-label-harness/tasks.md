@@ -130,3 +130,11 @@ description: "Tasks for 058 forward-label feasibility harness"
 
 MVP = Phases 1–3 (one card per cell). Then the gate (US2) — nothing is read until it passes — then the recipe (US3),
 then the matrix (US4) and promotion (US5). Docs / plug-in example (US6) last.
+
+## Follow-up (user request 2026-11-20)
+
+- [ ] T038 After m1 and the 059 study are both complete: check production NNNC's class weighting. The recipe
+  diagnosis (research/flh/diagnosis/multi_horizon_vote.md) found class weights were why the LSTM learned nothing
+  on mhv (production .501/.507 vs no class weights .611/.581). First a harness cell pair on gbb_path labels (aro24
+  W16, production recipe vs harness-v1, screen folds, own and return AUC vs tree); only if harness-v1 clearly wins,
+  a run_folds retrain arm with class weights off, carded by 057 and backtested against cs_aro / w_free
