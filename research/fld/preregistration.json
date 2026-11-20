@@ -287,6 +287,14 @@
    "date": "2026-11-20",
    "what": "amendment 3: direction-only target, realised-value requirement, exact width-book valuation",
    "why": "aro24 early skill and oracle results HAD been read (no verdict computed): (1) direction learners scored BUY vs rest, where 'big up move' rewards predicting volatility (own AUC .55-.62 with return AUC ~.50), while the oracle's errors are random, so own-vs-break-even compared different kinds of skill (25 of 62 cells had lower CI > break-even, realised values mostly n.s.); (2) the realised-value checks are added with CIs because the oracle cannot represent a learner whose value comes from present state (vol labels: perfect knowledge no_ceiling, learner filter +51..+66 bp from present bb_width / ATR, the 056 effect); (3) the simulated width-book placebo carried ~3 bp of Monte Carlo noise at a random score (break-even 0.50 by noise). All three make the rule stricter; none can create a pass. User approval 2026-11-20."
+  },
+  {
+   "date": "2026-11-20",
+   "what": "amendment 4: count-based coverage for a set whose history starts inside the early era (depth053)",
+   "before": "a fold is covered iff >= 80% of its test bars and >= 50% of its training bars have a value",
+   "rule": "a set with no early fold covered by the share rule is scored under a count rule: a fold is covered iff >= 80% of its test bars have a value and its training bars with a value number at least half the smallest full early training set (f02, all pairs: 440,410 bars -> floor 220,205). Such a set trains and tests only on bars where it has a value, in both eras. Its cells form a separate Holm family; the main family (654 cells, committed 40291192) is unchanged.",
+   "why": "the expanding training window from 2021 keeps depth053's share below 50% at every early fold (f02 20%, f04 36%, f06 48% = 329,624 bars), so it had no early reading at all; f06 has 75% of the bars every other set trains on at f02. Read after the early verdict was committed and before any depth053 skill result was computed (all 62 early cells were not_covered).",
+   "effect": "depth053 early = f06 only; late f08 / f11 / f14 (449,537 / 616,785 / 766,301 bars)."
   }
  ]
 }

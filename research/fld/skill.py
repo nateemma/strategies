@@ -94,6 +94,50 @@ def out_path(era: str, set_name: str, label: str, mask_set: str | None = None):
     return R.RESULTS / "skill" / era / d / f"{label}.json"
 
 
+# ------------------------------------------------------------------ amendment 4: count-based coverage
+def _train_bars(set_name: str | None, fold: dict) -> int:
+    """live (volume > 0) training bars of the fold, all pairs; with a set, only those where it has any base value."""
+    from research.fld import inputs as I
+
+    n = 0
+    for pair in R.pairs():
+        px = R.ohlcv(pair)
+        d = px["date"]
+        tr = (px["volume"].to_numpy(float) > 0) & (d >= fold["train_start"]).to_numpy() & (d < fold["test_start"]).to_numpy()
+        if set_name is not None:
+            b = I.base(set_name, pair)
+            assert len(b) == len(px)
+            tr &= b.drop(columns="date").notna().any(axis=1).to_numpy()
+        n += int(tr.sum())
+    return n
+
+
+def count_floor() -> int:
+    """half the smallest full early training set of the study (the f02 window, every pair)."""
+    return min(_train_bars(None, f) for f in R.folds() if f["era"] == "early") // 2
+
+
+def count_coverage(set_name: str, fold_id: str) -> dict:
+    """covered iff >= 80% of the fold's test bars have a value (the share rule) and the training bars that have a
+    value number at least count_floor()."""
+    from research.fld import inputs as I
+
+    f = next(x for x in R.folds() if x["fold_id"] == fold_id)
+    c = I.coverage(set_name, f)
+    k, floor = _train_bars(set_name, f), count_floor()
+    return {"train_bars": k, "count_floor": floor, "covered": bool(c["test_share"] >= 0.8 and k >= floor)}
+
+
+def count_rule_set(set_name: str) -> bool:
+    """a set scored under amendment 4: no early fold passes the share rule but one passes the count rule."""
+    from research.fld import inputs as I
+
+    early = [f for f in R.folds() if f["era"] == "early"]
+    if any(I.coverage(set_name, f)["covered"] for f in early):
+        return False
+    return any(count_coverage(set_name, f["fold_id"])["covered"] for f in early)
+
+
 def run(set_name: str, labels: list, era: str, only_covered: bool = True, mask_set: str | None = None) -> int:
     """one input set x the given labels on one era's screen folds. Resumable per (set, label, era). With `mask_set`,
     training and test rows are restricted to the bars where `mask_set` has any base value and the folds to those it
@@ -108,6 +152,9 @@ def run(set_name: str, labels: list, era: str, only_covered: bool = True, mask_s
         return 0
     F = DZ.future()
     cov = {f["fold_id"]: I.coverage(mask_set or set_name, f) for f in folds}
+    by_count = mask_set is None and count_rule_set(set_name)
+    if by_count:                                     # amendment 4: count-based coverage for a late-starting set
+        cov = {k: {**c, **count_coverage(set_name, k)} for k, c in cov.items()}
     folds = [f for f in folds if cov[f["fold_id"]]["covered"] or not only_covered]
     if not folds:
         for lab in todo:
@@ -115,8 +162,8 @@ def run(set_name: str, labels: list, era: str, only_covered: bool = True, mask_s
         return 0
     wt = width_trades() if any(lab.type == "volatility" for lab in todo) else None
     has = None
-    if mask_set is not None:
-        has = {p: I.base(mask_set, p).drop(columns="date").notna().any(axis=1).to_numpy() for p in R.pairs()}
+    if mask_set is not None or by_count:             # amendment 4: a count-covered set trains / tests on its own bars
+        has = {p: I.base(mask_set or set_name, p).drop(columns="date").notna().any(axis=1).to_numpy() for p in R.pairs()}
     designs = {}
     for f in folds:
         dz = DZ.design(set_name, f, F, PURGE, STRIDE)
@@ -170,6 +217,7 @@ def run(set_name: str, labels: list, era: str, only_covered: bool = True, mask_s
         fold_arr = np.concatenate(fids)
         res = {"status": "ok", "label": lab.name, "set": set_name, "era": era, "type": lab.type, "h": lab.h,
                "folds": [f["fold_id"] for f in folds], "coverage": cov, "train_share_class2": shares,
+               "coverage_rule": "count" if by_count else "share",
                "features": len(designs[folds[0]["fold_id"]][0].names), "info": designs[folds[0]["fold_id"]][0].info,
                "learners": {}}
         for name in L:

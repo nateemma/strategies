@@ -66,15 +66,22 @@ def early(proposed_choice: dict | None = None) -> dict:
             L = r["learners"][best]
             real = L.get("top_decile_net_bp") or L.get("width_filter_bp") or {}
             c.update(best=best, achievable=L["own_auc"], break_even=o["break_even_auc"],
-                     random_value_bp=o["random_value_bp"], p=p, realised=real)
+                     random_value_bp=o["random_value_bp"], p=p, realised=real,
+                     family="count" if r.get("coverage_rule") == "count" else "main")   # amendment 4
             scored.append(c)
         cells.append(c)
-    for c, a in zip(scored, holm([c["p"] for c in scored])):
-        c["p_holm"] = a
-        lo = (c["realised"].get("ci") or [float("nan")])[0]
-        c["early_pass"] = bool(a < 0.05 and np.isfinite(lo) and lo > 0)       # amendment 3
-        c["status"] = "early_pass" if c["early_pass"] else "not_feasible"
-    out = {"cells": cells, "n_scored": len(scored), "n_early_pass": sum(c.get("early_pass", False) for c in scored),
+    fam = {k: [c for c in scored if c["family"] == k] for k in ("main", "count")}   # amendment 4: separate Holm
+    for group in fam.values():
+        for c, a in zip(group, holm([c["p"] for c in group]) if group else []):
+            c["p_holm"] = a
+            lo = (c["realised"].get("ci") or [float("nan")])[0]
+            c["early_pass"] = bool(a < 0.05 and np.isfinite(lo) and lo > 0)       # amendment 3
+            c["status"] = "early_pass" if c["early_pass"] else "not_feasible"
+    out = {"cells": cells, "n_scored": len(fam["main"]),
+           "n_early_pass": sum(c.get("early_pass", False) for c in fam["main"]),
+           "count_family": {"n_scored": len(fam["count"]),
+                            "n_early_pass": sum(c.get("early_pass", False) for c in fam["count"]),
+                            "sets": sorted({c["set"] for c in fam["count"]})},
            "proposed_label_choice": proposed_choice or {}}
     R.write_json(EARLY, out)
     return out
