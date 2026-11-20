@@ -138,7 +138,8 @@ def run(set_name: str, labels: list, era: str, only_covered: bool = True, mask_s
             yall = {p: lab.for_fold(f["fold_id"], F[p]) for p in dz.pairs}
             ytr = np.concatenate([yall[p][ti_tr[pi_tr == i]] for i, p in enumerate(dz.pairs)])
             yte = np.concatenate([yall[p][ti_te[pi_te == i]] for i, p in enumerate(dz.pairs)])
-            k_tr = ytr >= 0
+            # amendment 3: direction labels learn BUY vs SELL (hold dropped); volatility labels class 2 vs rest
+            k_tr = (ytr == 0) | (ytr == 2) if lab.type == "direction" else ytr >= 0
             yb = (ytr[k_tr] == 2).astype(int)
             shares[f["fold_id"]] = float(yb.mean()) if len(yb) else float("nan")
             h = lab.h
@@ -161,7 +162,8 @@ def run(set_name: str, labels: list, era: str, only_covered: bool = True, mask_s
                     wsc[name][np.flatnonzero(m)] = v
             ys.append(yte); trs.append(tr_te); dates.append(dte); fids.append(np.full(len(yte), f["fold_id"]))
         y = np.concatenate(ys).astype(float)
-        y = np.where(y >= 0, (y == 2).astype(float), np.nan)
+        scored = ((y == 0) | (y == 2)) if lab.type == "direction" else (y >= 0)
+        y = np.where(scored, (y == 2).astype(float), np.nan)
         tr_all = np.concatenate(trs)
         d = pd.Series(np.concatenate(dates))
         days = Days.of(d)

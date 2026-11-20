@@ -216,11 +216,11 @@
  "learners": {
   "linear": "LogisticRegression(C=1, lbfgs, max_iter=300) on per-fold RobustScaler inputs, NaN -> 0, clipped +-10",
   "tree": "HistGradientBoostingClassifier(max_iter=200, max_depth=3, learning_rate=0.05, random_state=1), unscaled",
-  "target": "class 2 vs rest (long-only)",
+  "target": "direction labels: BUY (2) vs SELL (0), hold rows dropped from training; volatility labels: class 2 vs rest (amendment 3)",
   "best_learner": "the learner with the higher early-era own AUC point estimate, per cell"
  },
  "metrics": {
-  "own": "AUC of the learner score vs 1[y == 2] on the fold's known test bars, pooled per era, day-block CI (2,000 draws, seed 1)",
+  "own": "AUC of the learner score vs BUY on the fold's known test bars with y in {0, 2} (direction) or vs 1[y == 2] on all known bars (volatility), pooled per era, day-block CI",
   "return": "AUC of the score vs tr_h > 0 (h = the label's horizon)",
   "top_decile_net_bp": "057 decile_table on 1e4 * tr_h, cost 10 bp"
  },
@@ -243,9 +243,9 @@
    1.0
   ],
   "seeds": 20,
-  "score": "s = d * 1[y == 2] + N(0, 1), d = sqrt(2) * Phi^-1(AUC); AUC 1.0 = the label itself",
+  "score": "direction: s = (d / 2) * (1[y == 2] - 1[y == 0]) + N(0, 1) on every known bar (hold bars carry no information), so BUY-vs-SELL AUC = Phi(d / sqrt(2)); volatility: s = d * 1[y == 2] + N(0, 1); d = sqrt(2) * Phi^-1(AUC); AUC 1.0 uses d = 8 (amendment 3)",
   "direction_valuation": "long-only entries: per pair and fold, bars with s at or above the pair-fold (1 - q) quantile, q = the label's training-span class-2 share capped at 0.10; non-overlapping (next entry after the previous exit); enter open[t+1], exit close[t+h] (= tr_h); net = 1e4 * tr_h - 10 bp; value = mean net bp per trade; market-relative / cross-sectional labels also report the traded bars' mean mkt_rel_h",
-  "volatility_valuation": "w_free width-book trades (research/burst_sizer/instrument.trades('w_free')) on the screen folds; signal bar = open_date - 15 min; trades whose signal-bar label is unknown are dropped; keep the trades whose s is in the top half (per fold, averaged over the 20 seeds); value = mean profit_ratio (bp) of kept trades minus the all-trade mean (the exact expectation of a random half-keep)",
+  "volatility_valuation": "w_free width-book trades on the screen folds; signal bar = open_date - 15 min; trades with an unknown signal-bar label dropped; keep the top half by s per fold, with EXACT expected keep rates (no simulation): per fold, m solves q1 Phi(d - m) + q0 Phi(-m) = 1/2, keep rate Phi(d - m) for y = 1 and Phi(-m) for y = 0; value = keep-weighted mean profit_ratio (bp) minus the all-trade mean, so a random score gives exactly 0 (amendment 3)",
   "break_even": "the AUC at which the value curve (mean over seeds) first crosses 0 from below, linear interpolation; CI from day-block draws of the per-level values",
   "no_ceiling": "value at AUC 1.0 <= 0",
   "insufficient_events": "fewer than 200 class-2 test bars (direction) or fewer than 100 width-book trades (volatility) in the era",
@@ -254,8 +254,8 @@
  "verdict": {
   "test": "early era, best learner: p = share of day-block draws with own AUC - early break-even <= 0 (one-sided)",
   "multiple_testing": "Holm-Bonferroni over every scored cell (label x input set), family-wise alpha 0.05",
-  "early_pass": "Holm-adjusted p < 0.05",
-  "late_confirm": "late own AUC point >= late break-even AND the learner's own realised value > 0 (direction: top-decile net bp; volatility: the learner-score width-book filter value)",
+  "early_pass": "Holm-adjusted p < 0.05 AND the best learner's own realised value (direction: top-decile net bp; volatility: width-book filter value) has CI lower > 0 in the early era (amendment 3)",
+  "late_confirm": "late own AUC point >= late break-even AND the learner's own realised value has CI lower > 0 in the late era (amendment 3; was: point > 0)",
   "feasible": "early_pass AND late_confirm",
   "statuses": [
    "feasible",
@@ -282,6 +282,11 @@
    "what": "cca_null construction (second)",
    "before": "Y of a uniformly random whole day of the SAME pair, same bar of day",
    "why": "that null also FAILED (controls_v2.json: pairs 1, 2, 4 above chance in both eras, all loading on rv / rng, e.g. pair 1 .112 early / .166 late on rv_96). It kept pair identity (X tells a volatile pair from a quiet one; Y keeps the pair's vol level) and bar of day (intraday volatility seasonality): real, trivial sources of predictable volatility, recorded as a finding for the report. A pipeline null must break both; still no skill / oracle / verdict result computed."
+  },
+  {
+   "date": "2026-11-20",
+   "what": "amendment 3: direction-only target, realised-value requirement, exact width-book valuation",
+   "why": "aro24 early skill and oracle results HAD been read (no verdict computed): (1) direction learners scored BUY vs rest, where 'big up move' rewards predicting volatility (own AUC .55-.62 with return AUC ~.50), while the oracle's errors are random, so own-vs-break-even compared different kinds of skill (25 of 62 cells had lower CI > break-even, realised values mostly n.s.); (2) the realised-value checks are added with CIs because the oracle cannot represent a learner whose value comes from present state (vol labels: perfect knowledge no_ceiling, learner filter +51..+66 bp from present bb_width / ATR, the 056 effect); (3) the simulated width-book placebo carried ~3 bp of Monte Carlo noise at a random score (break-even 0.50 by noise). All three make the rule stricter; none can create a pass. User approval 2026-11-20."
   }
  ]
 }

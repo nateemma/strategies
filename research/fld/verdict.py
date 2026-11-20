@@ -63,13 +63,16 @@ def early(proposed_choice: dict | None = None) -> dict:
             draws = np.load(R.RESULTS / "skill" / "early" / s / f"{lab}__{best}__draws.npy")
             draws = draws[np.isfinite(draws)]
             p = float(np.mean(draws - be <= 0)) if len(draws) and be is not None else 1.0
-            c.update(best=best, achievable=r["learners"][best]["own_auc"], break_even=o["break_even_auc"],
-                     random_value_bp=o["random_value_bp"], p=p)
+            L = r["learners"][best]
+            real = L.get("top_decile_net_bp") or L.get("width_filter_bp") or {}
+            c.update(best=best, achievable=L["own_auc"], break_even=o["break_even_auc"],
+                     random_value_bp=o["random_value_bp"], p=p, realised=real)
             scored.append(c)
         cells.append(c)
     for c, a in zip(scored, holm([c["p"] for c in scored])):
         c["p_holm"] = a
-        c["early_pass"] = bool(a < 0.05)
+        lo = (c["realised"].get("ci") or [float("nan")])[0]
+        c["early_pass"] = bool(a < 0.05 and np.isfinite(lo) and lo > 0)       # amendment 3
         c["status"] = "early_pass" if c["early_pass"] else "not_feasible"
     out = {"cells": cells, "n_scored": len(scored), "n_early_pass": sum(c.get("early_pass", False) for c in scored),
            "proposed_label_choice": proposed_choice or {}}
@@ -100,7 +103,9 @@ def late() -> dict:
         L = r["learners"][c["best"]]
         be = o["break_even_auc"]["value"]
         real = (L.get("top_decile_net_bp") or L.get("width_filter_bp") or {}).get("value")
-        ok = o["status"] == "ok" and be is not None and L["own_auc"]["value"] >= be and real is not None and real > 0
+        lo = ((L.get("top_decile_net_bp") or L.get("width_filter_bp") or {}).get("ci") or [float("nan")])[0]
+        ok = (o["status"] == "ok" and be is not None and L["own_auc"]["value"] >= be and real is not None
+              and np.isfinite(lo) and lo > 0)                                  # amendment 3: realised CI > 0
         c.update(late_own_auc=L["own_auc"], late_break_even=o["break_even_auc"], late_realised=real,
                  late="confirm" if ok else "fail", status="feasible" if ok else "not_feasible")
     R.write_json(FINAL, ev)

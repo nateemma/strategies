@@ -12,12 +12,37 @@ from research.fld import design as DZ
 from research.fld import runner as R
 
 
+D_PERFECT = 8.0
+
+
+def separation(auc: float) -> float:
+    return D_PERFECT if auc >= 1.0 else float(np.sqrt(2) * norm.ppf(auc))
+
+
 def degraded(y: np.ndarray, auc: float, rng) -> np.ndarray:
-    """s = d * y + N(0, 1) has AUC Phi(d / sqrt(2)) against y; AUC 1.0 returns y itself (+ tiny tie-break noise)."""
-    if auc >= 1.0:
-        return y + 1e-6 * rng.random(len(y))
-    d = np.sqrt(2) * norm.ppf(auc)
-    return d * y + rng.normal(size=len(y))
+    """s = d * y + N(0, 1): AUC Phi(d / sqrt(2)) of s against binary y (AUC 1.0: d = 8)."""
+    return separation(auc) * y + rng.normal(size=len(y))
+
+
+def degraded3(y3: np.ndarray, auc: float, rng) -> np.ndarray:
+    """direction labels (amendment 3): s = (d / 2) * (1[BUY] - 1[SELL]) + N(0, 1) on every bar; hold bars carry no
+    information, and BUY-vs-SELL AUC = Phi(d / sqrt(2))."""
+    sgn = (y3 == 2).astype(float) - (y3 == 0).astype(float)
+    return 0.5 * separation(auc) * sgn + rng.normal(size=len(y3))
+
+
+def keep_rates(y: np.ndarray, auc: float) -> np.ndarray:
+    """exact expected keep rate of each trade when the top half by s = d * y + N(0, 1) is kept (amendment 3): the
+    median m solves q1 Phi(d - m) + q0 Phi(-m) = 1/2."""
+    from scipy.optimize import brentq
+
+    d = separation(auc)
+    q1 = float(np.mean(y))
+    if q1 in (0.0, 1.0) or d == 0:
+        return np.full(len(y), 0.5)
+    f = lambda m: q1 * norm.cdf(d - m) + (1 - q1) * norm.cdf(-m) - 0.5
+    m = brentq(f, -20, 20)
+    return np.where(y > 0, norm.cdf(d - m), norm.cdf(-m))
 
 
 def entries(s: np.ndarray, q: float, h: int) -> np.ndarray:
@@ -79,7 +104,7 @@ def run_label(lab, era: str, wt: pd.DataFrame | None = None) -> dict:
                 ytr_all.append(y[tr_mask[p] & (y >= 0)])
                 m = te_mask[p] & (y >= 0) & np.isfinite(F[p][f"tr_{h}"].to_numpy(float))
                 idx = np.flatnonzero(m)
-                blocks.append({"fold": f["fold_id"], "y": (y[idx] == 2).astype(float), "idx": idx,
+                blocks.append({"fold": f["fold_id"], "y": y[idx].astype(float), "idx": idx,
                                "tr": F[p][f"tr_{h}"].to_numpy(float)[idx],
                                "mrel": F[p][f"mkt_rel_{min(h, 48)}"].to_numpy(float)[idx] if h in (8, 16, 48) else None,
                                "date": pd.DatetimeIndex(F[p]["date"])[idx]})
@@ -102,7 +127,7 @@ def run_label(lab, era: str, wt: pd.DataFrame | None = None) -> dict:
             rng = np.random.default_rng(1000 + li)
             for _ in range(seeds):
                 for b in blocks:
-                    s = degraded(b["y"], a, rng)
+                    s = degraded3(b["y"], a, rng)
                     e = entries(s, b["q"], h)
                     if not len(e):
                         continue
@@ -141,12 +166,10 @@ def run_label(lab, era: str, wt: pd.DataFrame | None = None) -> dict:
         Dk = np.zeros((len(levels), days.W.shape[1])); Dkp = np.zeros_like(Dk)
         Dp = days.sums(np.column_stack([pr, np.ones(len(pr))]))
         for li, a in enumerate(levels):
-            rng = np.random.default_rng(2000 + li)
             k = np.zeros(len(T))
-            for _ in range(seeds):
-                s = degraded(T["y"].to_numpy(float), a, rng)
-                k += pd.Series(s).groupby(T["fold_id"].to_numpy()).transform(lambda x: x >= x.median()).to_numpy(float)
-            k /= seeds
+            for fid in T["fold_id"].unique():
+                m = (T["fold_id"] == fid).to_numpy()
+                k[m] = keep_rates(T["y"].to_numpy(float)[m], a)
             S = days.sums(np.column_stack([k * pr, k]))
             Dkp[li], Dk[li] = S[:, 0], S[:, 1]
         base = Dp[:, 0].sum() / Dp[:, 1].sum()

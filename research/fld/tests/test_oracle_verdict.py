@@ -40,3 +40,25 @@ def test_cell_status_precedence():
     assert V.cell_status({"status": "ok"}, {"status": "no_ceiling"}) == "no_ceiling"
     assert V.cell_status({"status": "ok"}, {"status": "insufficient_events"}) == "insufficient_events"
     assert V.cell_status({"status": "ok"}, {"status": "ok"}) is None
+
+
+def test_direction_score_hits_its_target_buy_vs_sell_auc():
+    rng = np.random.default_rng(1)
+    y3 = rng.choice([0, 1, 2], size=60000, p=[0.2, 0.6, 0.2])
+    sig = y3 != 1
+    for a in (0.55, 0.65, 0.8):
+        s = O.degraded3(y3, a, rng)
+        assert abs(roc_auc_score(y3[sig] == 2, s[sig]) - a) < 0.006
+    s = O.degraded3(y3, 0.5, rng)                 # hold bars carry no information
+    assert abs(roc_auc_score(y3 == 1, s) - 0.5) < 0.01
+
+
+def test_exact_keep_rates():
+    y = (np.random.default_rng(2).random(400) < 0.3).astype(float)
+    assert np.allclose(O.keep_rates(y, 0.5), 0.5)                      # random score: no information
+    for a in (0.6, 0.8, 1.0):
+        k = O.keep_rates(y, a)
+        assert abs(k.mean() - 0.5) < 1e-6 and k[y > 0].mean() > k[y == 0].mean()
+    rng = np.random.default_rng(3)                                       # matches simulation
+    sim = np.mean([(lambda s: s >= np.median(s))(O.degraded(y, 0.7, rng)) for _ in range(4000)], axis=0)
+    assert abs(sim[y > 0].mean() - O.keep_rates(y, 0.7)[y > 0].mean()) < 0.01
