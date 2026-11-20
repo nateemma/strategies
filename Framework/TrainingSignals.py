@@ -100,6 +100,18 @@ def _max_adverse_excursion(close: np.ndarray, horizon: int) -> np.ndarray:
     return out
 
 
+def _max_adverse_excursion_short(close: np.ndarray, horizon: int) -> np.ndarray:
+    # MAE for a SHORT: worst adverse (upward) move from entry within the future window
+    n = len(close)
+    out = np.full(n, np.nan, dtype=float)
+    for t in range(n):
+        end = min(n, t + horizon + 1)
+        if t + 1 < end:
+            future = close[t + 1 : end]
+            out[t] = np.nanmax((future - close[t]) / close[t])
+    return out
+
+
 # ------------------------------
 # Methods
 # ------------------------------
@@ -148,9 +160,7 @@ def labels_forward_return_mae_cap(
     sell_horizon = horizon  # Use same horizon as buy function (should match if passed consistently)
     min_future = _rolling_min_forward(close, sell_horizon)
     sell_mfe = (close - min_future) / close  # favorable move for sell (down)
-    sell_mae = _max_adverse_excursion(close[::-1], sell_horizon)[
-        ::-1
-    ]  # adverse move upward
+    sell_mae = _max_adverse_excursion_short(close, sell_horizon)  # adverse move upward
 
     if atr_scale is not None:
         # Reuse atr calculated above
@@ -336,7 +346,7 @@ def labels_quantile_future_return(
     sell = fut_ret_sell <= sell_thr
 
     if max_drawdown is not None:
-        mae_sell = _max_adverse_excursion(close[::-1], horizon)[::-1]
+        mae_sell = _max_adverse_excursion_short(close, horizon)
         if atr_scale is not None:
             atr = _atr(df)
             max_dd_arr_sell = np.maximum(max_drawdown, (atr / close) * atr_scale)
@@ -380,9 +390,7 @@ def labels_quantile_future_return_sell(
 
     if max_drawdown is not None:
         # For sell, MAE is the maximum adverse excursion upward (against the sell)
-        mae = _max_adverse_excursion(close[::-1], horizon)[
-            ::-1
-        ]  # Reverse for sell perspective
+        mae = _max_adverse_excursion_short(close, horizon)
         if atr_scale is not None:
             atr = _atr(df)
             max_dd_arr = np.maximum(max_drawdown, (atr / close) * atr_scale)
@@ -480,7 +488,7 @@ def labels_local_min_followthrough(
             is_local_max[t] = True
     min_future = _rolling_min_forward(close, horizon)
     sell_mfe = (close - min_future) / close  # favorable move for sell (down)
-    sell_mae = _max_adverse_excursion(close[::-1], horizon)[::-1]  # adverse move upward
+    sell_mae = _max_adverse_excursion_short(close, horizon)  # adverse move upward
     sell = is_local_max & (sell_mfe >= sell_min_loss) & (sell_mae <= max_drawdown)
     sell = np.where(np.isnan(sell_mfe) | np.isnan(sell_mae), False, sell)
 
@@ -513,7 +521,7 @@ def labels_local_min_followthrough_sell(
             is_local_max[t] = True
     min_future = _rolling_min_forward(close, horizon)
     mfe = (close - min_future) / close  # favorable move for sell (down)
-    mae = _max_adverse_excursion(close[::-1], horizon)[::-1]  # adverse move upward
+    mae = _max_adverse_excursion_short(close, horizon)  # adverse move upward
     sell = is_local_max & (mfe >= min_loss) & (mae <= max_drawdown)
     sell = np.where(np.isnan(mfe) | np.isnan(mae), 0, sell.astype(int))
     return pd.Series(sell, index=df.index, dtype=float)
@@ -1527,7 +1535,7 @@ def labels_gbb_fwdmae_sell(
     close = _safe_close(df)
     min_future = _rolling_min_forward(close, horizon)
     mfe = (close - min_future) / close  # favourable move for sell (down)
-    mae = _max_adverse_excursion(close[::-1], horizon)[::-1]  # adverse move upward
+    mae = _max_adverse_excursion_short(close, horizon)  # adverse move upward
 
     if atr_scale is not None:
         atr = _atr(df)
@@ -3478,9 +3486,7 @@ def get_train_sell_signals(
         close = _safe_close(df)
         min_future = _rolling_min_forward(close, horizon)
         mfe = (close - min_future) / close  # favorable move for sell (down)
-        mae = _max_adverse_excursion(close[::-1], horizon)[
-            ::-1
-        ]  # reusing MAE function approx
+        mae = _max_adverse_excursion_short(close, horizon)  # adverse move upward
 
         if atr_scale is not None:
             atr = _atr(df)
