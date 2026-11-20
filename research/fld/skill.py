@@ -89,31 +89,40 @@ def filter_value(tr: pd.DataFrame, score_at: np.ndarray) -> dict:
     return {"value": round(float(tot[0] / tot[1] - tot[2] / tot[3]), 3), "ci": ci(draws), "trades": int(len(t))}
 
 
-def out_path(era: str, set_name: str, label: str):
-    return R.RESULTS / "skill" / era / set_name / f"{label}.json"
+def out_path(era: str, set_name: str, label: str, mask_set: str | None = None):
+    d = set_name if mask_set is None else f"{set_name}@{mask_set}"
+    return R.RESULTS / "skill" / era / d / f"{label}.json"
 
 
-def run(set_name: str, labels: list, era: str, only_covered: bool = True) -> int:
-    """one input set x the given labels on one era's screen folds. Resumable per (set, label, era)."""
+def run(set_name: str, labels: list, era: str, only_covered: bool = True, mask_set: str | None = None) -> int:
+    """one input set x the given labels on one era's screen folds. Resumable per (set, label, era). With `mask_set`,
+    training and test rows are restricted to the bars where `mask_set` has any base value and the folds to those it
+    covers (the paired comparison vs price-only inputs, FR-019); results go to <set>@<mask_set>."""
     from research.fld import inputs as I
     from research.model_check.core.stats import Days, decile_table
 
     pre = R.prereg()
     folds = [f for f in R.folds() if f["era"] == era]
-    todo = [lab for lab in labels if not out_path(era, set_name, lab.name).exists()]
+    todo = [lab for lab in labels if not out_path(era, set_name, lab.name, mask_set).exists()]
     if not todo:
         return 0
     F = DZ.future()
-    cov = {f["fold_id"]: I.coverage(set_name, f) for f in folds}
+    cov = {f["fold_id"]: I.coverage(mask_set or set_name, f) for f in folds}
     folds = [f for f in folds if cov[f["fold_id"]]["covered"] or not only_covered]
     if not folds:
         for lab in todo:
-            R.write_json(out_path(era, set_name, lab.name), {"status": "not_covered", "coverage": cov})
+            R.write_json(out_path(era, set_name, lab.name, mask_set), {"status": "not_covered", "coverage": cov})
         return 0
     wt = width_trades() if any(lab.type == "volatility" for lab in todo) else None
+    has = None
+    if mask_set is not None:
+        has = {p: I.base(mask_set, p).drop(columns="date").notna().any(axis=1).to_numpy() for p in R.pairs()}
     designs = {}
     for f in folds:
         dz = DZ.design(set_name, f, F, PURGE, STRIDE)
+        if has is not None:
+            dz.train = {p: dz.train[p] & has[p] for p in dz.pairs}
+            dz.test = {p: dz.test[p] & has[p] for p in dz.pairs}
         pi_tr, ti_tr = dz.rows("train")
         pi_te, ti_te = dz.rows("test")
         designs[f["fold_id"]] = (dz, pi_tr, ti_tr, dz.matrix(pi_tr, ti_tr), pi_te, ti_te, dz.matrix(pi_te, ti_te))
@@ -171,11 +180,11 @@ def run(set_name: str, labels: list, era: str, only_covered: bool = True) -> int
             else:
                 r["width_filter_bp"] = filter_value(wt, wsc[name])
             res["learners"][name] = r
-            p = out_path(era, set_name, lab.name)
+            p = out_path(era, set_name, lab.name, mask_set)
             p.parent.mkdir(parents=True, exist_ok=True)
             np.save(p.with_name(f"{lab.name}__{name}__draws.npy"), draws.astype(np.float32))
         res["seconds"] = round(time.time() - t0, 1)
-        R.write_json(out_path(era, set_name, lab.name), res)
+        R.write_json(out_path(era, set_name, lab.name, mask_set), res)
         lr = res["learners"]
         print(f"   skill {era} {set_name} {lab.name}: own lin {lr['linear']['own_auc']['value']} tree "
               f"{lr['tree']['own_auc']['value']} | ret tree {lr['tree']['return_auc']['value']} ({res['seconds']} s)",

@@ -29,6 +29,8 @@ def holm(p: list[float]) -> list[float]:
 def _skill(era: str) -> dict:
     out = {}
     for f in (R.RESULTS / "skill" / era).glob("*/*.json"):
+        if "@" in f.parent.name:                     # paired price-only refits (vs_price_only), not cells
+            continue
         r = json.loads(f.read_text())
         out[(f.parent.name, f.stem)] = r
     return out
@@ -119,3 +121,38 @@ def table(v: dict) -> pd.DataFrame:
         t["margin"] = t["own_lo"] - t["break_even"]
         t = t.sort_values(["status", "margin"], ascending=[True, False])
     return t
+
+
+def vs_price_only(era: str = "early", ref: str = "aro24") -> dict:
+    """FR-019: per input set, the paired difference in the tree's own AUC vs price-only inputs on identical bars,
+    averaged over labels of each type (direction / volatility), with the CI of the averaged paired draws."""
+    from research.model_check.core.stats import ci
+
+    base = R.RESULTS / "skill" / era
+    out = {}
+    for sdir in sorted(base.glob("*")):
+        s = sdir.name
+        if s == ref or "@" in s:
+            continue
+        rdir = base / f"{ref}@{s}" if (base / f"{ref}@{s}").exists() else base / ref
+        by_type = {}
+        for f in sdir.glob("*.json"):
+            g = rdir / f.name
+            if not g.exists():
+                continue
+            a, b = json.loads(f.read_text()), json.loads(g.read_text())
+            if a.get("status") != "ok" or b.get("status") != "ok":
+                continue
+            da = np.load(sdir / f"{f.stem}__tree__draws.npy")
+            db = np.load(rdir / f"{f.stem}__tree__draws.npy")
+            if len(da) != len(db) or a["learners"]["tree"]["own_auc"]["n_bars"] != b["learners"]["tree"]["own_auc"]["n_bars"]:
+                continue                               # not the same bars: no paired difference
+            point = a["learners"]["tree"]["own_auc"]["value"] - b["learners"]["tree"]["own_auc"]["value"]
+            by_type.setdefault(a["type"], []).append((point, da - db))
+        out[s] = {"reference": rdir.name, **{t: {"labels": len(v), "value": round(float(np.mean([p for p, _ in v])), 5),
+                                                  "ci": ci(np.nanmean(np.vstack([d for _, d in v]), axis=0))}
+                                              for t, v in by_type.items()}}
+        out[s]["value"] = out[s].get("direction", {}).get("value")
+        out[s]["ci"] = out[s].get("direction", {}).get("ci", "")
+    R.write_json(R.RESULTS / "vs_price_only.json", out)
+    return out

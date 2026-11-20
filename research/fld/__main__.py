@@ -194,6 +194,26 @@ def cmd_verdict(a) -> int:
     return 0
 
 
+def cmd_compare(a) -> int:
+    """FR-019: refit price-only inputs on the bars a partly covered set covers, then the paired differences."""
+    from research.fld import inputs as I
+    from research.fld import skill as S
+    from research.fld import verdict as V
+
+    if not _controls_ok():
+        print("refused: controls not passed"); return 2
+    for s in R.prereg()["input_sets"]:
+        if s == "aro24":
+            continue
+        cov = [I.coverage(s, f) for f in R.folds() if f["era"] == a.era]
+        if any(c["covered"] for c in cov) and not all(c["train_share"] > 0.99 and c["test_share"] > 0.99 for c in cov):
+            S.run("aro24", _grid() + [], a.era, mask_set=s)
+    out = V.vs_price_only(a.era)
+    for s, v in out.items():
+        print(f"vs price-only {s}: direction {v.get('direction')} volatility {v.get('volatility')}")
+    return 0
+
+
 def cmd_report(a) -> int:
     from research.fld import report as RP
 
@@ -222,11 +242,12 @@ def main(argv=None) -> int:
     o = sub.add_parser("oracle"); o.add_argument("--era", choices=("early", "late"), required=True)
     o.add_argument("--labels", default="")
     v = sub.add_parser("verdict"); v.add_argument("--era", choices=("early", "late"), required=True)
+    c = sub.add_parser("compare"); c.add_argument("--era", choices=("early", "late"), default="early")
     sub.add_parser("report")
     sub.add_parser("status")
     a = ap.parse_args(argv)
     return {"build": cmd_build, "controls": cmd_controls, "propose": cmd_propose, "skill": cmd_skill,
-            "oracle": cmd_oracle, "verdict": cmd_verdict, "report": cmd_report, "status": cmd_status}[a.cmd](a)
+            "oracle": cmd_oracle, "verdict": cmd_verdict, "compare": cmd_compare, "report": cmd_report, "status": cmd_status}[a.cmd](a)
 
 
 if __name__ == "__main__":

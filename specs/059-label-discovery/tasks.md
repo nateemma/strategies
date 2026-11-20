@@ -122,7 +122,7 @@ loadings and return relation.
 - [X] T026 [P] [US3] Builders for np051 (`research/nonprice_gate` regime table, one publication-day lag then forward
   fill; L6 excluded) and depth053 (`research/depth_gate/features.py` D1–D4 and raw depth, 2023-01-01 → 2026-09-07);
   sets whose source files are absent are reported `excluded` with the reason (FR-006)
-- [ ] T027 [US3] Paired comparison vs price-only in `research/fld/verdict.py`: for each set, aro24 refitted on the
+- [X] T027 [US3] Paired comparison vs price-only in `research/fld/verdict.py`: for each set, aro24 refitted on the
   same covered bars (train and test), paired Δ achievable AUC with day-block CIs (FR-019)
 - [ ] T028 [US3] `report` in `research/fld/verdict.py`: ranked feasibility table, per-set block (coverage,
   beyond-volatility, feasible labels, Δ vs price-only, column count), and the named next lever with evidence →
