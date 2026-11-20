@@ -1,6 +1,6 @@
 {
  "name": "m1",
- "note": "058 first matrix (T029), committed BEFORE any harness result exists. Recipe harness-v1 = the variant adopted by the recipe diagnosis (research/flh/recipes/harness-v1.json, written by `diagnose`); if diagnosis adopts none, this matrix is not run and the user decides. Screen folds; promotion per preregistration.json. Amended 2026-11-19 (still before any harness result): + triple_barrier_atr and future_sharpe_nomask (future_sharpe's ADX mask removed, same day), to meet SC-005's >=4 labels; cells run label-major, so the first two labels finish first.",
+ "note": "058 first matrix (T029), committed BEFORE any harness result exists. Recipe harness-v1 = the variant adopted by the recipe diagnosis (research/flh/recipes/harness-v1.json, written by `diagnose`); if diagnosis adopts none, this matrix is not run and the user decides. Screen folds; promotion per preregistration.json. Amended 2026-11-19 (still before any harness result): + triple_barrier_atr and future_sharpe_nomask (future_sharpe's ADX mask removed, same day), to meet SC-005's >=4 labels; cells run label-major, so the first two labels finish first. Run order changed 2026-11-19 (before any harness result, cells unchanged): triple_barrier_atr moved ahead of ret_sign_h48 so mhv and TB finish first.",
  "recipe": "harness-v1",
  "seeds": [
   1
@@ -11,10 +11,10 @@
    "name": "multi_horizon_vote"
   },
   {
-   "name": "ret_sign_h48"
+   "name": "triple_barrier_atr"
   },
   {
-   "name": "triple_barrier_atr"
+   "name": "ret_sign_h48"
   },
   {
    "name": "future_sharpe_nomask"
