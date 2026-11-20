@@ -1,6 +1,7 @@
 # CLI contract: `python -m research.fld <command>`
 
-Run from `user_data/strategies` with `PYTHONPATH=.:evaluation`. Every command is CPU-only, `nice`d, 2 threads,
+Run from `user_data/strategies` with `PYTHONPATH=.:evaluation`. Output formats and the verdict status values are
+defined once in [data-model.md](../data-model.md). Every command is CPU-only, `nice`d, 2 threads,
 cached and resumable. Exit codes: 0 ok, 1 check failed, 2 refused (prerequisite missing: pre-registration not
 committed, early verdict not committed before `late`, memory floor), 5 incomplete.
 

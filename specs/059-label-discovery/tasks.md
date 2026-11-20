@@ -90,14 +90,15 @@ loadings and return relation.
 - [ ] T019 [US2] Achievable skill in `research/fld/skill.py`: per cell and fold, logistic/ridge on per-fold
   RobustScaler inputs and HGB(200, depth 3, lr 0.05) on identical rows; own AUC, return AUC, top-decile net (cost
   10 bp); per-era tables with CIs; cell cache keyed per research R8; `--era early` only reads early folds (FR-013)
-- [ ] T020 [US2] Degraded oracle in `research/fld/oracle.py`: s = d·y + N(0,1) with d = √2·Φ⁻¹(AUC); entry valuation
+- [ ] T020 [US2] Degraded oracle in `research/fld/oracle.py`, long-only with y = 1[BUY]: s = d·y + N(0,1) with d = √2·Φ⁻¹(AUC); entry valuation
   (top-q per pair, q = training positive share ≤ 10%, non-overlapping, enter open[t+1], exit at the label's horizon
   or barrier, −10 bp) and width-book valuation (w_free trades from `research/burst_sizer/instrument.trades`, keep or
-  double top-half by entry-bar score vs 20 random placebos); break-even AUC with CI; no_ceiling /
-  insufficient_events (FR-015–017)
+  double top-half by entry-bar score vs 20 random placebos); break-even AUC with CI; market-relative / cross-sectional labels also
+  report the traded bars' market-relative return; no_ceiling / insufficient_events (FR-015–017)
 - [ ] T021 [US2] Verdict in `research/fld/verdict.py`: one-sided paired bootstrap p (achievable − break-even, best
   learner, early), Holm over all cells, early rule; `verdict --era early` writes `results/verdict_early.json`;
-  `--era late` refuses (exit 2) unless that file is committed in git, then confirms (FR-014, FR-018)
+  `--era late` refuses (exit 2) unless that file is committed in git, then confirms: late achievable point ≥ break-even AND learner realised value > 0 (FR-014, FR-018); the
+  early-only choice of proposed labels (research R3) is recorded in verdict_early.json
 - [ ] T022 [US2] Learner-realised value check in `research/fld/verdict.py`: per cell, realised top-decile net
   (direction) or realised width-book filter value (volatility) from the learner's own scores, shown beside the
   AUC comparison (research R6)
@@ -115,8 +116,8 @@ loadings and return relation.
 - [ ] T024 [P] [US3] Builders in `research/fld/inputs.py` for both32 (Provider `NNNC_NI_B32`), raw16 (Provider of the
   tgt_raw16 NNPredict class), ni_ms_vr / ni_ms_bv / ni_of_trg (`user_data/data/new_inputs/<PAIR>.parquet` columns
   joined to aro24, per `NNNC/_new_inputs.py`)
-- [ ] T025 [P] [US3] Builders for ind045 (`research/indicator_voi` value columns, de-duplicated by |ρ| > 0.95 on the
-  first training span, PCA-8 summaries), sf049 (`utils/StateFilters` rolling outputs, declared list), dmd050
+- [ ] T025 [P] [US3] Builders for ind045 (`research/indicator_voi` value columns, de-duplicated by |ρ| > 0.95 PER FOLD on
+  that fold's training rows, PCA-8 summaries per fold; Constitution XI), sf049 (`utils/StateFilters` rolling outputs, declared list), dmd050
   (`utils/KoopmanDMD` online outputs, declared list)
 - [ ] T026 [P] [US3] Builders for np051 (`research/nonprice_gate` regime table, one publication-day lag then forward
   fill; L6 excluded) and depth053 (`research/depth_gate/features.py` D1–D4 and raw depth, 2023-01-01 → 2026-09-07);

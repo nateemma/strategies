@@ -204,7 +204,8 @@ get a complete report without editing core code.
 **Achievable skill (Story 2)**
 
 - **FR-013**: For each label × input set the utility MUST fit a linear model and a gradient-boosted tree (the 057
-  tree baseline settings) on purged walk-forward folds (the plan_cs_tba fold plan and eras; training spans purged
+  tree baseline settings) on purged walk-forward folds (the 058 screen subset of the plan_cs_tba folds, f02 / f04 / f06
+  early and f08 / f11 / f14 late, and its eras; training spans purged
   by the label horizon; scalers fitted on training spans only per Constitution XI) and report own-label skill
   (AUC for classes, R² or rank correlation for continuous labels) and return skill (AUC vs the realised forward
   return), per era, with 95% day-block bootstrap CIs.
@@ -216,7 +217,10 @@ get a complete report without editing core code.
 - **FR-015**: For each label the utility MUST estimate break-even skill by a degraded-oracle sweep: perfect future
   knowledge of the label with errors injected at increasing rates, valued after the project's cost assumptions,
   reporting the skill at which value crosses zero, with a CI.
-- **FR-016**: Direction-type labels MUST be valued as entry signals with declared exits; volatility-type labels
+- **FR-016**: Valuation is long-only (spot): the scored class of a direction label is BUY vs rest (sell bars count
+  as not-buy) for both achievable and required skill. Direction-type labels MUST be valued as entry signals with
+  declared exits on absolute net return (market-relative and cross-sectional labels also report their own
+  market-relative return beside it); volatility-type labels
   MUST be valued as a sizer or filter on the existing width book; the valuation used is recorded per label.
 - **FR-017**: A label whose perfect-knowledge value is not positive MUST be reported as "no ceiling"; a label with
   too few events MUST be reported as "insufficient events".
@@ -225,7 +229,8 @@ get a complete report without editing core code.
 
 - **FR-018**: The verdict per label × input set MUST follow a committed pre-registered rule: feasible iff
   achievable skill's lower CI is at or above break-even in the early era after multiple-testing control over the
-  full grid, and the late era confirms it (achievable point estimate at or above break-even). Nothing is adopted;
+  full grid, and the late era confirms it (achievable point estimate at or above break-even AND the learner's own
+  realised value, top-decile net or filter value, above zero). Nothing is adopted;
   feasible labels become candidates for 058 harness cells or backtested arms.
 - **FR-019**: The study MUST report, per input set: date coverage and uncovered folds; whether anything orthogonal
   to volatility is predictable (FR-010); its feasible labels if any; and the paired difference in achievable skill
@@ -235,8 +240,8 @@ get a complete report without editing core code.
 
 **Operation**
 
-- **FR-021**: The utility MUST run on CPU only and MUST NOT start while it would breach the one-heavy-job rule; it
-  MUST be light enough to run alongside a GPU training job.
+- **FR-021**: The utility MUST run on CPU only and be light enough to run alongside one GPU training job (it is
+  the declared light companion to the one-heavy-job rule); it MUST NOT run alongside another CPU study.
 - **FR-022**: Built statistics, inputs and per-cell results MUST be cached by content and the study MUST be
   resumable: rerunning skips completed cells and recomputes only what changed.
 - **FR-023**: The utility MUST be documented for reuse (registering an input set, registering a label family,

@@ -57,7 +57,8 @@ Each decision: what was chosen, why, what else was considered.
 - **Alternatives**: mutual-information search (rejected: noisy in high dimension, no CI machinery); a neural "most
   predictable label" learner (rejected: GPU, and 057/058 show nets do not beat trees on these inputs).
 - **From combinations to labels**: each leading combination v = Yb on the volatility-partialled run (and the raw
-  run's leading non-volatility pair if any) becomes a proposed label by tercile split of its training-span
+  run's leading non-volatility pair if any, chosen on the EARLY era only and recorded in the early verdict file)
+  becomes a proposed label by tercile split of its training-span
   distribution (top = 2, bottom = 0, middle = 1), screened like grid labels on its own input set and on the price-only
   baseline. Pre-registered: the construction rule, not the label's identity (FR-012).
 
@@ -71,15 +72,16 @@ Each decision: what was chosen, why, what else was considered.
 | `both32` | Provider(NNNC_NI_B32) frame | 32 | full |
 | `raw16` | Provider(tgt_raw16 NNPredict class) frame | 16 | full |
 | `ni_ms_vr`, `ni_ms_bv`, `ni_of_trg` | data/new_inputs cache (035), each with aro24 | 24 + set | 035 coverage.json |
-| `ind045` | 045 indicator library values (research/indicator_voi columns), causal | ~100 after a declared de-duplication | full |
+| `ind045` | 045 indicator library values (research/indicator_voi columns), causal | ~100; de-duplicated per fold (|ρ| > 0.95 on that fold's training rows) | full |
 | `sf049` | utils/StateFilters rolling outputs (049 library) | declared | full |
 | `dmd050` | utils/KoopmanDMD online outputs (050) | declared | full |
 | `np051` | research/nonprice_gate regime table (daily, forward-filled with a one-day publication lag) | 12 | 2021–26, L6 excluded |
-| `depth053` | research/depth_gate features (UM bookDepth) | D1–D4 + raw | 2023-01-01 → 2026-09-07 |
+| `depth053` | research/depth_gate features (UM bookDepth) | D1–D4 + raw | 2023-01-01 → 2026-09-07 (f02 training < 50% covered: expect early = f04, f06 only) |
 
 - **Trailing summaries** (FR-007): for each input column c, the current value plus mean and change (c_t − c_{t−w+1})
   over w ∈ {16, 64, 256}, i.e. four values per column; sets above 40 columns (ind045) summarise only their first 8
-  principal components fitted on the training span (fold-fitted, Constitution XI).
+  principal components; both the de-duplication and the PCA are fitted per fold on that fold's training rows only
+  (Constitution XI: feature selection and projections are per-fold fits).
 - **Causality**: every set passes the flh perturbation check before use (FR-005); daily non-price data are lagged by
   one publication day before forward fill and the check is run on the lagged table.
 - **Coverage**: a fold is covered by a set iff the set has ≥ 80% of the fold's test bars and ≥ 50% of its training
@@ -107,13 +109,15 @@ Each decision: what was chosen, why, what else was considered.
 
 ## R6. Required skill (FR-015–017)
 
-- **Decision: AUC-matched degraded oracle**, offline. For a label y (binary after the label's own rule), build the
+- **Decision: AUC-matched degraded oracle**, offline and long-only (spot; binanceus has no shorts). For a label y =
+  1[BUY] (sell and hold bars are 0; the same BUY-vs-rest target the learners are scored on), build the
   degraded score s = d · y + ε, ε ~ N(0, 1), so the score's AUC against y is Φ(d / √2); sweep the target AUC over
   {0.50, 0.52, …, 0.70, 0.75, 0.80, 0.90, 1.0} with 20 seeds each. Value of a score:
   - **direction labels (entry use)**: per pair, take the top-q bars by s (q = the label's training-span positive
     share, capped at 10%), one position at a time per pair (non-overlapping: the next entry only after the previous
-    exit), enter at open[t+1], exit at the label's own horizon or barrier, net = gross − 10 bp; value = mean net bp
-    per trade and trades per day; break-even AUC = the interpolated AUC where mean net crosses 0 (CI from seeds ×
+    exit), enter at open[t+1], exit at the label's own horizon or barrier, net = gross − 10 bp on ABSOLUTE return;
+    value = mean net bp per trade and trades per day; market-relative / cross-sectional labels additionally report the
+    traded bars' mean market-relative return (what the label predicts) beside the absolute value; break-even AUC = the interpolated AUC where mean net crosses 0 (CI from seeds ×
     day blocks).
   - **volatility labels (filter / sizer use)**: on the w_free trade list (the width book, 044/056 precedent), keep
     or double-stake trades whose entry-bar score is in the top half; value = paired difference in per-trade net
@@ -146,7 +150,8 @@ Each decision: what was chosen, why, what else was considered.
   Count: 32 unconditional + 28 conditional = 60 grid labels (+ ≤ 4 per set proposed) × 13 sets ≈ 830 cells.
 - **Multiple testing**: Holm–Bonferroni across all cells on the early-era one-sided test "achievable AUC −
   break-even AUC > 0" (bootstrap p-value from the day-block draws, paired); family-wise α = 0.05. Late era:
-  confirmation only (point estimate ≥ break-even and same sign of realised value), no further correction.
+  confirmation only (achievable point estimate ≥ break-even AND the learner's realised value > 0; FR-018), no
+  further correction.
 - **Why Holm, not Romano–Wolf**: the cells are strongly dependent (same bars, overlapping labels), which makes Holm
   conservative; conservative is the right side for a screen whose output is "worth a harness cell". Romano–Wolf is
   documented as the alternative if Holm leaves nothing and the user wants a less conservative read.
