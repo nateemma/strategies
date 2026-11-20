@@ -21,8 +21,10 @@ def base(name: str, pair: str) -> pd.DataFrame:
     e = input_set(name)
     px = R.ohlcv(pair)
     if e.provider is not None:
-        from research.flh.inputs import load_inputs
+        from research.flh.inputs import build_inputs, inputs_dir, load_inputs
 
+        if inputs_dir(e.provider)[1] is None:
+            build_inputs(e.provider)                    # flh's frame cache + its perturbation check
         f, cols = load_inputs(e.provider, pair)
         f = f[["date"] + cols].copy()
     else:
@@ -131,25 +133,30 @@ def fold_features(name: str, fold: dict, train_mask: dict[str, np.ndarray]) -> t
             f, names = summarised(name, pair)
             out[pair] = f[names].to_numpy(np.float32)
         return out, names, {"kind": "narrow", "base_columns": ncols}
-    bases = {pair: base(name, pair) for pair in R.pairs()}
     cols = [c for c in first.columns if c != "date"]
-    fit = np.vstack([bases[p][cols].to_numpy(float)[train_mask[p]][::8] for p in R.pairs()])
+    del first
+    # pass 1 (one pair at a time; ind045 is ~1 GB per pair): the fold's training rows, every 8th
+    fit = np.vstack([base(name, p)[cols].to_numpy(np.float32)[train_mask[p]][::8] for p in R.pairs()]).astype(float)
     med = np.nanmedian(fit, axis=0)
     iqr = np.nanpercentile(fit, 75, axis=0) - np.nanpercentile(fit, 25, axis=0)
     iqr = np.where(iqr > 0, iqr, 1.0)
     Z = np.nan_to_num((fit - med) / iqr, nan=0.0, posinf=0.0, neginf=0.0)
-    corr = np.corrcoef(Z, rowvar=False)
+    del fit
+    sd = Z.std(axis=0)
+    live = np.flatnonzero(sd > 0)
+    corr = np.corrcoef(Z[:, live], rowvar=False)
     keep = []
-    for j in range(len(cols)):
-        if np.nanstd(Z[:, j]) == 0:
-            continue
-        if not any(abs(corr[j, i]) > 0.95 for i in keep):
-            keep.append(j)
+    for a, j in enumerate(live):
+        if not any(abs(corr[a, b]) > 0.95 for b, _ in keep):
+            keep.append((a, j))
+    keep = [j for _, j in keep]
     pca = PCA(n_components=min(e.pca_k, len(keep)), random_state=1).fit(np.clip(Z[:, keep], -10, 10))
+    del Z
     out, names = {}, None
-    for pair in R.pairs():
-        x = np.nan_to_num((bases[pair][cols].to_numpy(float) - med) / iqr, nan=0.0, posinf=0.0, neginf=0.0)
+    for pair in R.pairs():                              # pass 2: project every bar, then summarise
+        x = np.nan_to_num((base(name, pair)[cols].to_numpy(float) - med) / iqr, nan=0.0, posinf=0.0, neginf=0.0)
         pcs = pca.transform(np.clip(x[:, keep], -10, 10))
+        del x
         X, names = summarise(pcs, [f"pc{i + 1}" for i in range(pcs.shape[1])], e.summary["windows"])
         out[pair] = X
     return out, names, {"kind": "wide", "base_columns": ncols, "kept_after_dedup": len(keep),

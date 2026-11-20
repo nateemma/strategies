@@ -67,7 +67,7 @@
  },
  "controls": {
   "cca_positive": "aro24 X plus one planted column x = 0.2 * z(mkt_rel_16) + N(0,1) (control run only): PASS iff some raw pair has strength CI lower > 0 in both eras and mkt_rel_16 is among its 3 largest |structure correlations|",
-  "cca_null": "each pair's future block replaced by that of a uniformly random whole day from the pair's full history (same bar of day, seed 7; breaks any alignment, including slow volatility regimes): PASS iff no pair has strength CI lower > 0 in both eras",
+  "cca_null": "every row's future block replaced by that of a uniformly random (pair, bar) row of the pooled full history (seed 7): breaks time alignment, pair identity and bar-of-day; PASS iff no pair has strength CI lower > 0 in both eras",
   "oracle_calibration": "degraded score AUC vs target within +-0.005 at every grid level on the aro24 early test rows of dir_vs_k1.0_h48_all",
   "rule": "every later command refuses unless all three pass"
  },
@@ -276,6 +276,12 @@
    "what": "cca_null construction",
    "before": "Y circularly shifted per pair by 30 + U(0, 60) days within each fold",
    "why": "that null FAILED (controls_v1.json: pair 1 strength .157 early / .350 late, loading rv_96 / rv_48 / rv_16): volatility memory spans more than 90 days, so a 1-3 month shift keeps Y predictable from X; this is a property of the data, not the pipeline. A random-day null removes the alignment entirely. No real result (skill, oracle, verdict) had been computed; the positive-control run itself shows aro24's raw canonical pairs, which do not enter any verdict."
+  },
+  {
+   "date": "2026-11-20",
+   "what": "cca_null construction (second)",
+   "before": "Y of a uniformly random whole day of the SAME pair, same bar of day",
+   "why": "that null also FAILED (controls_v2.json: pairs 1, 2, 4 above chance in both eras, all loading on rv / rng, e.g. pair 1 .112 early / .166 late on rv_96). It kept pair identity (X tells a volatile pair from a quiet one; Y keeps the pair's vol level) and bar of day (intraday volatility seasonality): real, trivial sources of predictable volatility, recorded as a finding for the report. A pipeline null must break both; still no skill / oracle / verdict result computed."
   }
  ]
 }

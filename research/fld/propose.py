@@ -72,10 +72,8 @@ def run_fold(dz: DZ.Design, F: dict[str, pd.DataFrame], partial: bool, lam: floa
         for i, p in enumerate(dz.pairs):
             m = pi == i
             t = F[p]
-            if null_shift is not None:                  # null control: Y rows of random whole days (pre-registration)
-                t = t.copy()
-                ycols = [c for c, mm in FU.columns().items() if mm.get("y")]
-                t[ycols] = t[ycols].to_numpy(float)[null_shift[p]]
+            if null_shift is not None:                  # null control: Y rows of random pooled (pair, bar) rows
+                t = null_shift[p]
             yb = y_block(t, partial)
             Ys.append(yb[0][ti[m]])
             if partial:
@@ -174,6 +172,16 @@ def propose(set_name: str, partial: bool, planted_col: str | None = None, null: 
     F = DZ.future()
     parts, weights, info = {}, {}, {}
     rng = np.random.default_rng(7)
+    null_tables = None
+    if null:                                           # pre-registration controls.cca_null
+        ycols = [c for c, m in FU.columns().items() if m.get("y")]
+        pool = np.vstack([F[p][ycols].to_numpy(float) for p in F])
+        g = np.random.default_rng(7)
+        null_tables = {}
+        for p in F:
+            t = F[p].copy()
+            t[ycols] = pool[g.integers(0, len(pool), size=len(t))]
+            null_tables[p] = t
     for fold in R.folds():
         dz = DZ.design(set_name, fold, F, PURGE, STRIDE)
         planted = None
@@ -184,15 +192,7 @@ def propose(set_name: str, partial: bool, planted_col: str | None = None, null: 
                 z = np.nan_to_num((z - np.nanmean(z)) / (np.nanstd(z) or 1.0))
                 return 0.2 * z + rng.normal(size=len(z))
             planted = {"train": col("train"), "test": col("test")}
-        shift = None
-        if null:
-            shift = {}
-            for p in dz.pairs:
-                n = len(F[p])
-                nd = n // 96
-                day = np.arange(n) // 96
-                rd = np.random.default_rng(7).integers(0, nd, size=nd + 1)
-                shift[p] = np.minimum(rd[day] * 96 + np.arange(n) % 96, n - 1)
+        shift = null_tables if null else None
         r = run_fold(dz, F, partial, c["lambda"], c["k"], planted, shift)
         parts[fold["fold_id"]] = r
         weights[fold["fold_id"]] = r["weights"]
