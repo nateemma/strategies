@@ -1,0 +1,1915 @@
+{
+ "cells": [
+  {
+   "set": "aro24",
+   "label": "bfirst_k1_h16_all",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.54581,
+    "ci": [
+     0.51889,
+     0.57421
+    ],
+    "n_bars": 79549,
+    "positives": 37499
+   },
+   "break_even": {
+    "value": 0.5486,
+    "ci": [
+     0.5017,
+     0.58946
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -7.767,
+   "p": 0.5945,
+   "realised": {
+    "value": -0.967,
+    "ci": [
+     -11.70976,
+     10.75085
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "bfirst_k1_h16_burst",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.54741,
+    "ci": [
+     0.5193,
+     0.57277
+    ],
+    "n_bars": 19614,
+    "positives": 9428
+   },
+   "break_even": {
+    "value": 0.5235,
+    "ci": [
+     0.5,
+     0.56501
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -6.856,
+   "p": 0.0495,
+   "realised": {
+    "value": -3.229,
+    "ci": [
+     -13.90743,
+     8.58278
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "bfirst_k1_h16_low_bbw",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.54002,
+    "ci": [
+     0.50747,
+     0.57287
+    ],
+    "n_bars": 23143,
+    "positives": 10687
+   },
+   "break_even": {
+    "value": 0.6046,
+    "ci": [
+     0.55389,
+     0.64934
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -14.274,
+   "p": 1.0,
+   "realised": {
+    "value": 11.348,
+    "ci": [
+     -4.46141,
+     31.55708
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "bfirst_k1_h48_all",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.54805,
+    "ci": [
+     0.51142,
+     0.58495
+    ],
+    "n_bars": 86627,
+    "positives": 40656
+   },
+   "break_even": {
+    "value": 0.5138,
+    "ci": [
+     0.5,
+     0.63107
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -3.403,
+   "p": 0.0325,
+   "realised": {
+    "value": 13.827,
+    "ci": [
+     -22.51969,
+     49.40205
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "bfirst_k1_h48_burst",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.55427,
+    "ci": [
+     0.51886,
+     0.58889
+    ],
+    "n_bars": 20398,
+    "positives": 9730
+   },
+   "break_even": {
+    "value": 0.5,
+    "ci": [
+     0.5,
+     0.55718
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": 2.038,
+   "p": 0.0015,
+   "realised": {
+    "value": 24.072,
+    "ci": [
+     -5.14705,
+     54.09542
+    ]
+   },
+   "p_holm": 0.07050000000000001,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "bfirst_k1_h48_low_bbw",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.54119,
+    "ci": [
+     0.50283,
+     0.57816
+    ],
+    "n_bars": 26866,
+    "positives": 12164
+   },
+   "break_even": {
+    "value": 0.5862,
+    "ci": [
+     0.50196,
+     0.66162
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -18.799,
+   "p": 0.9915,
+   "realised": {
+    "value": 9.073,
+    "ci": [
+     -14.96438,
+     33.11391
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "bfirst_k2_h16_all",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.61355,
+    "ci": [
+     0.56309,
+     0.6653
+    ],
+    "n_bars": 21335,
+    "positives": 9710
+   },
+   "break_even": {
+    "value": 0.5767,
+    "ci": [
+     0.5,
+     0.64433
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -7.574,
+   "p": 0.0745,
+   "realised": {
+    "value": -5.056,
+    "ci": [
+     -18.17388,
+     8.41568
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "bfirst_k2_h16_burst",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.61048,
+    "ci": [
+     0.55747,
+     0.66366
+    ],
+    "n_bars": 5540,
+    "positives": 2580
+   },
+   "break_even": {
+    "value": 0.545,
+    "ci": [
+     0.5,
+     0.60859
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -4.888,
+   "p": 0.0065,
+   "realised": {
+    "value": -11.166,
+    "ci": [
+     -23.02063,
+     1.80951
+    ]
+   },
+   "p_holm": 0.27299999999999996,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "bfirst_k2_h16_low_bbw",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.60271,
+    "ci": [
+     0.5426,
+     0.66308
+    ],
+    "n_bars": 6162,
+    "positives": 2677
+   },
+   "break_even": {
+    "value": 0.6694,
+    "ci": [
+     0.59359,
+     0.74222
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -13.947,
+   "p": 0.986,
+   "realised": {
+    "value": 0.605,
+    "ci": [
+     -11.20875,
+     14.12618
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "bfirst_k2_h48_all",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.6251,
+    "ci": [
+     0.56297,
+     0.68767
+    ],
+    "n_bars": 22894,
+    "positives": 10577
+   },
+   "break_even": {
+    "value": 0.5376,
+    "ci": [
+     0.5,
+     0.70697
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -3.192,
+   "p": 0.004,
+   "realised": {
+    "value": -0.847,
+    "ci": [
+     -30.16398,
+     27.91025
+    ]
+   },
+   "p_holm": 0.17200000000000001,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "bfirst_k2_h48_burst",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.62133,
+    "ci": [
+     0.56163,
+     0.68768
+    ],
+    "n_bars": 5709,
+    "positives": 2628
+   },
+   "break_even": {
+    "value": 0.5028,
+    "ci": [
+     0.5,
+     0.60304
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -1.137,
+   "p": 0.0005,
+   "realised": {
+    "value": -3.287,
+    "ci": [
+     -30.15695,
+     23.75415
+    ]
+   },
+   "p_holm": 0.0245,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "bfirst_k2_h48_low_bbw",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.6072,
+    "ci": [
+     0.53867,
+     0.68237
+    ],
+    "n_bars": 7601,
+    "positives": 3449
+   },
+   "break_even": {
+    "value": 0.6163,
+    "ci": [
+     0.5,
+     0.74554
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -17.261,
+   "p": 0.6075,
+   "realised": {
+    "value": -0.782,
+    "ci": [
+     -23.49193,
+     20.4945
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "cca_aro24_partial_p1",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.64871,
+    "ci": [
+     0.59563,
+     0.70066
+    ],
+    "n_bars": 115438,
+    "positives": 54294
+   },
+   "break_even": {
+    "value": 0.9127,
+    "ci": [
+     0.5,
+     0.98293
+    ],
+    "draws_never_break_even": 0.3775
+   },
+   "random_value_bp": -3.403,
+   "p": 1.0,
+   "realised": {
+    "value": 26.978,
+    "ci": [
+     -32.4525,
+     91.82415
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "cca_aro24_partial_p2",
+   "status": "no_ceiling"
+  },
+  {
+   "set": "aro24",
+   "label": "cca_aro24_partial_p3",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.57448,
+    "ci": [
+     0.55613,
+     0.59341
+    ],
+    "n_bars": 113435,
+    "positives": 56962
+   },
+   "break_even": {
+    "value": 0.5179,
+    "ci": [
+     0.5,
+     0.69696
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -3.403,
+   "p": 0.0,
+   "realised": {
+    "value": 9.931,
+    "ci": [
+     -14.43345,
+     34.09192
+    ]
+   },
+   "p_holm": 0.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "cca_aro24_partial_p4",
+   "status": "no_ceiling"
+  },
+  {
+   "set": "aro24",
+   "label": "dir_abs_h16_all",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.55246,
+    "ci": [
+     0.52212,
+     0.5819
+    ],
+    "n_bars": 129015,
+    "positives": 64830
+   },
+   "break_even": {
+    "value": 0.5361,
+    "ci": [
+     0.50133,
+     0.56478
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -7.767,
+   "p": 0.1485,
+   "realised": {
+    "value": 12.33,
+    "ci": [
+     -1.01899,
+     26.0536
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_abs_h16_burst",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.56942,
+    "ci": [
+     0.53797,
+     0.59934
+    ],
+    "n_bars": 30439,
+    "positives": 15428
+   },
+   "break_even": {
+    "value": 0.5169,
+    "ci": [
+     0.5,
+     0.54584
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -6.856,
+   "p": 0.0015,
+   "realised": {
+    "value": 10.874,
+    "ci": [
+     -1.33058,
+     23.76765
+    ]
+   },
+   "p_holm": 0.07050000000000001,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_abs_h16_low_bbw",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.52372,
+    "ci": [
+     0.4926,
+     0.55412
+    ],
+    "n_bars": 38343,
+    "positives": 18406
+   },
+   "break_even": {
+    "value": 0.5707,
+    "ci": [
+     0.54053,
+     0.60292
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -14.274,
+   "p": 0.9985,
+   "realised": {
+    "value": 14.211,
+    "ci": [
+     -2.80264,
+     34.82151
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_abs_h48_all",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.53082,
+    "ci": [
+     0.48658,
+     0.57373
+    ],
+    "n_bars": 129351,
+    "positives": 64552
+   },
+   "break_even": {
+    "value": 0.5115,
+    "ci": [
+     0.5,
+     0.61575
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -3.403,
+   "p": 0.197,
+   "realised": {
+    "value": 37.495,
+    "ci": [
+     -14.98886,
+     94.61839
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_abs_h48_burst",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.54122,
+    "ci": [
+     0.50457,
+     0.57598
+    ],
+    "n_bars": 30356,
+    "positives": 15243
+   },
+   "break_even": {
+    "value": 0.5,
+    "ci": [
+     0.5,
+     0.54614
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": 2.038,
+   "p": 0.0135,
+   "realised": {
+    "value": 29.583,
+    "ci": [
+     -17.59846,
+     79.31282
+    ]
+   },
+   "p_holm": 0.5265,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_abs_h48_low_bbw",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.5169,
+    "ci": [
+     0.48037,
+     0.5501
+    ],
+    "n_bars": 38901,
+    "positives": 18528
+   },
+   "break_even": {
+    "value": 0.5582,
+    "ci": [
+     0.50168,
+     0.62551
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -18.799,
+   "p": 0.9915,
+   "realised": {
+    "value": 9.759,
+    "ci": [
+     -20.65045,
+     43.60046
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_abs_h8_all",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.55218,
+    "ci": [
+     0.52731,
+     0.57698
+    ],
+    "n_bars": 129001,
+    "positives": 65228
+   },
+   "break_even": {
+    "value": 0.5454,
+    "ci": [
+     0.52814,
+     0.56239
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -9.093,
+   "p": 0.2995,
+   "realised": {
+    "value": -0.077,
+    "ci": [
+     -6.75169,
+     6.96786
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_abs_h96_all",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.52279,
+    "ci": [
+     0.47687,
+     0.56898
+    ],
+    "n_bars": 130396,
+    "positives": 64575
+   },
+   "break_even": {
+    "value": 0.5,
+    "ci": [
+     0.5,
+     0.68605
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": 3.157,
+   "p": 0.178,
+   "realised": {
+    "value": 51.124,
+    "ci": [
+     -34.05411,
+     147.09373
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_mkt_h16_all",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.57005,
+    "ci": [
+     0.55036,
+     0.59064
+    ],
+    "n_bars": 54442,
+    "positives": 28836
+   },
+   "break_even": {
+    "value": 0.5815,
+    "ci": [
+     0.5028,
+     0.66413
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -7.767,
+   "p": 0.855,
+   "realised": {
+    "value": -10.458,
+    "ci": [
+     -19.35866,
+     -1.79427
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_mkt_h16_burst",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.59302,
+    "ci": [
+     0.56617,
+     0.6174
+    ],
+    "n_bars": 13688,
+    "positives": 7142
+   },
+   "break_even": {
+    "value": 0.5483,
+    "ci": [
+     0.5,
+     0.59335
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -6.856,
+   "p": 0.0005,
+   "realised": {
+    "value": -5.729,
+    "ci": [
+     -15.26779,
+     4.1284
+    ]
+   },
+   "p_holm": 0.0245,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_mkt_h16_low_bbw",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.56198,
+    "ci": [
+     0.53956,
+     0.58431
+    ],
+    "n_bars": 16500,
+    "positives": 8833
+   },
+   "break_even": {
+    "value": 0.6638,
+    "ci": [
+     0.60297,
+     0.7521
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -14.274,
+   "p": 1.0,
+   "realised": {
+    "value": -3.203,
+    "ci": [
+     -11.07997,
+     5.20889
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_mkt_h48_all",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.54195,
+    "ci": [
+     0.50972,
+     0.57453
+    ],
+    "n_bars": 52581,
+    "positives": 29021
+   },
+   "break_even": {
+    "value": 0.5426,
+    "ci": [
+     0.5,
+     0.78954
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -3.403,
+   "p": 0.517,
+   "realised": {
+    "value": -17.466,
+    "ci": [
+     -47.81428,
+     8.43891
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_mkt_h48_burst",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.55082,
+    "ci": [
+     0.51538,
+     0.58481
+    ],
+    "n_bars": 12633,
+    "positives": 6915
+   },
+   "break_even": {
+    "value": 0.5,
+    "ci": [
+     0.5,
+     0.60898
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": 2.038,
+   "p": 0.0025,
+   "realised": {
+    "value": -6.165,
+    "ci": [
+     -28.11587,
+     16.19609
+    ]
+   },
+   "p_holm": 0.11,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_mkt_h48_low_bbw",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.54752,
+    "ci": [
+     0.50172,
+     0.59403
+    ],
+    "n_bars": 16209,
+    "positives": 9095
+   },
+   "break_even": {
+    "value": 0.6496,
+    "ci": [
+     0.50232,
+     0.80839
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -18.799,
+   "p": 1.0,
+   "realised": {
+    "value": -10.509,
+    "ci": [
+     -42.09127,
+     15.70083
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_mkt_h8_all",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.60083,
+    "ci": [
+     0.58862,
+     0.61338
+    ],
+    "n_bars": 57587,
+    "positives": 29756
+   },
+   "break_even": {
+    "value": 0.5987,
+    "ci": [
+     0.55848,
+     0.63629
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -9.093,
+   "p": 0.3545,
+   "realised": {
+    "value": -7.84,
+    "ci": [
+     -13.37772,
+     -2.31568
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k0.5_h16_all",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.55047,
+    "ci": [
+     0.52076,
+     0.57956
+    ],
+    "n_bars": 90155,
+    "positives": 45269
+   },
+   "break_even": {
+    "value": 0.5424,
+    "ci": [
+     0.50145,
+     0.5765
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -7.767,
+   "p": 0.3025,
+   "realised": {
+    "value": 9.295,
+    "ci": [
+     -2.97076,
+     22.11882
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k0.5_h16_burst",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.57019,
+    "ci": [
+     0.53684,
+     0.60294
+    ],
+    "n_bars": 21839,
+    "positives": 11080
+   },
+   "break_even": {
+    "value": 0.5177,
+    "ci": [
+     0.5,
+     0.55203
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -6.856,
+   "p": 0.0015,
+   "realised": {
+    "value": 8.196,
+    "ci": [
+     -3.35017,
+     20.78786
+    ]
+   },
+   "p_holm": 0.07050000000000001,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k0.5_h16_low_bbw",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.52071,
+    "ci": [
+     0.49013,
+     0.55133
+    ],
+    "n_bars": 26602,
+    "positives": 12681
+   },
+   "break_even": {
+    "value": 0.5834,
+    "ci": [
+     0.54556,
+     0.61758
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -14.274,
+   "p": 1.0,
+   "realised": {
+    "value": 17.83,
+    "ci": [
+     1.61055,
+     37.97032
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k0.5_h48_all",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.53155,
+    "ci": [
+     0.48501,
+     0.57511
+    ],
+    "n_bars": 90448,
+    "positives": 44895
+   },
+   "break_even": {
+    "value": 0.513,
+    "ci": [
+     0.5,
+     0.63374
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -3.403,
+   "p": 0.218,
+   "realised": {
+    "value": 34.915,
+    "ci": [
+     -14.7902,
+     87.14763
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k0.5_h48_burst",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.54145,
+    "ci": [
+     0.50198,
+     0.57791
+    ],
+    "n_bars": 21382,
+    "positives": 10664
+   },
+   "break_even": {
+    "value": 0.5,
+    "ci": [
+     0.5,
+     0.54978
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": 2.038,
+   "p": 0.021,
+   "realised": {
+    "value": 15.715,
+    "ci": [
+     -23.86452,
+     57.01841
+    ]
+   },
+   "p_holm": 0.798,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k0.5_h48_low_bbw",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.51962,
+    "ci": [
+     0.48119,
+     0.5541
+    ],
+    "n_bars": 27567,
+    "positives": 12991
+   },
+   "break_even": {
+    "value": 0.5702,
+    "ci": [
+     0.50198,
+     0.64604
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -18.799,
+   "p": 0.9985,
+   "realised": {
+    "value": 16.732,
+    "ci": [
+     -13.03817,
+     49.36287
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k0.5_h8_all",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.5541,
+    "ci": [
+     0.53068,
+     0.57794
+    ],
+    "n_bars": 90941,
+    "positives": 45927
+   },
+   "break_even": {
+    "value": 0.5516,
+    "ci": [
+     0.53208,
+     0.57097
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -9.093,
+   "p": 0.415,
+   "realised": {
+    "value": -2.236,
+    "ci": [
+     -8.48435,
+     4.4546
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k0.5_h96_all",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.51604,
+    "ci": [
+     0.46912,
+     0.56387
+    ],
+    "n_bars": 92067,
+    "positives": 45499
+   },
+   "break_even": {
+    "value": 0.5,
+    "ci": [
+     0.5,
+     0.70692
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": 3.157,
+   "p": 0.2555,
+   "realised": {
+    "value": 29.834,
+    "ci": [
+     -43.26877,
+     112.28248
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k1.0_h16_all",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.54287,
+    "ci": [
+     0.51027,
+     0.57682
+    ],
+    "n_bars": 40975,
+    "positives": 20527
+   },
+   "break_even": {
+    "value": 0.5628,
+    "ci": [
+     0.50211,
+     0.62306
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -7.767,
+   "p": 0.8805,
+   "realised": {
+    "value": 3.325,
+    "ci": [
+     -7.66398,
+     15.62164
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k1.0_h16_burst",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.55145,
+    "ci": [
+     0.51428,
+     0.5875
+    ],
+    "n_bars": 10339,
+    "positives": 5226
+   },
+   "break_even": {
+    "value": 0.5341,
+    "ci": [
+     0.5,
+     0.57288
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -6.856,
+   "p": 0.18,
+   "realised": {
+    "value": 8.237,
+    "ci": [
+     -3.11079,
+     20.70959
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k1.0_h16_low_bbw",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.51802,
+    "ci": [
+     0.48436,
+     0.55248
+    ],
+    "n_bars": 12170,
+    "positives": 5746
+   },
+   "break_even": {
+    "value": 0.6301,
+    "ci": [
+     0.56539,
+     0.68537
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -14.274,
+   "p": 1.0,
+   "realised": {
+    "value": -3.736,
+    "ci": [
+     -15.52534,
+     9.38019
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k1.0_h48_all",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.55456,
+    "ci": [
+     0.50537,
+     0.60324
+    ],
+    "n_bars": 41638,
+    "positives": 20929
+   },
+   "break_even": {
+    "value": 0.5228,
+    "ci": [
+     0.5,
+     0.71611
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -3.403,
+   "p": 0.1075,
+   "realised": {
+    "value": 20.397,
+    "ci": [
+     -16.22247,
+     56.86714
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k1.0_h48_burst",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.5599,
+    "ci": [
+     0.51202,
+     0.60821
+    ],
+    "n_bars": 9994,
+    "positives": 5051
+   },
+   "break_even": {
+    "value": 0.5,
+    "ci": [
+     0.5,
+     0.58619
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": 2.038,
+   "p": 0.0065,
+   "realised": {
+    "value": 17.789,
+    "ci": [
+     -16.26471,
+     55.78221
+    ]
+   },
+   "p_holm": 0.27299999999999996,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k1.0_h48_low_bbw",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.529,
+    "ci": [
+     0.47776,
+     0.57853
+    ],
+    "n_bars": 13155,
+    "positives": 6325
+   },
+   "break_even": {
+    "value": 0.6072,
+    "ci": [
+     0.50208,
+     0.71626
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -18.799,
+   "p": 0.9995,
+   "realised": {
+    "value": 4.635,
+    "ci": [
+     -17.944,
+     26.94267
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k1.0_h8_all",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.53562,
+    "ci": [
+     0.51392,
+     0.55723
+    ],
+    "n_bars": 41638,
+    "positives": 20836
+   },
+   "break_even": {
+    "value": 0.5789,
+    "ci": [
+     0.54869,
+     0.61082
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -9.093,
+   "p": 1.0,
+   "realised": {
+    "value": -4.202,
+    "ci": [
+     -9.8662,
+     1.59726
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_vs_k1.0_h96_all",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.5419,
+    "ci": [
+     0.48799,
+     0.59424
+    ],
+    "n_bars": 43371,
+    "positives": 22304
+   },
+   "break_even": {
+    "value": 0.5,
+    "ci": [
+     0.5,
+     0.79676
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": 3.157,
+   "p": 0.06,
+   "realised": {
+    "value": 11.449,
+    "ci": [
+     -40.65927,
+     61.35934
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_xs_h16_all",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.57442,
+    "ci": [
+     0.55112,
+     0.59831
+    ],
+    "n_bars": 122355,
+    "positives": 70290
+   },
+   "break_even": {
+    "value": 0.5564,
+    "ci": [
+     0.50202,
+     0.60897
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -7.767,
+   "p": 0.0635,
+   "realised": {
+    "value": -4.074,
+    "ci": [
+     -13.0443,
+     5.0703
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_xs_h16_burst",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.59534,
+    "ci": [
+     0.5708,
+     0.61963
+    ],
+    "n_bars": 29018,
+    "positives": 16717
+   },
+   "break_even": {
+    "value": 0.5311,
+    "ci": [
+     0.5,
+     0.57127
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -6.856,
+   "p": 0.0,
+   "realised": {
+    "value": -6.484,
+    "ci": [
+     -16.48036,
+     3.51098
+    ]
+   },
+   "p_holm": 0.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_xs_h16_low_bbw",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.56958,
+    "ci": [
+     0.54627,
+     0.59301
+    ],
+    "n_bars": 35399,
+    "positives": 20822
+   },
+   "break_even": {
+    "value": 0.6257,
+    "ci": [
+     0.5645,
+     0.68366
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -14.274,
+   "p": 1.0,
+   "realised": {
+    "value": -0.737,
+    "ci": [
+     -9.71655,
+     10.59417
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_xs_h48_all",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.55369,
+    "ci": [
+     0.52531,
+     0.58467
+    ],
+    "n_bars": 123269,
+    "positives": 70038
+   },
+   "break_even": {
+    "value": 0.5172,
+    "ci": [
+     0.5,
+     0.67825
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -3.403,
+   "p": 0.007,
+   "realised": {
+    "value": -16.461,
+    "ci": [
+     -49.13132,
+     12.60366
+    ]
+   },
+   "p_holm": 0.28,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_xs_h48_burst",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.57431,
+    "ci": [
+     0.54662,
+     0.60184
+    ],
+    "n_bars": 29007,
+    "positives": 16581
+   },
+   "break_even": {
+    "value": 0.5,
+    "ci": [
+     0.5,
+     0.58037
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": 2.038,
+   "p": 0.0,
+   "realised": {
+    "value": -11.084,
+    "ci": [
+     -40.35622,
+     15.90454
+    ]
+   },
+   "p_holm": 0.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_xs_h48_low_bbw",
+   "status": "not_feasible",
+   "best": "tree",
+   "achievable": {
+    "value": 0.55003,
+    "ci": [
+     0.51169,
+     0.59058
+    ],
+    "n_bars": 35479,
+    "positives": 20885
+   },
+   "break_even": {
+    "value": 0.613,
+    "ci": [
+     0.50215,
+     0.71468
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -18.799,
+   "p": 0.9985,
+   "realised": {
+    "value": 7.109,
+    "ci": [
+     -17.92722,
+     30.49948
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "dir_xs_h8_all",
+   "status": "not_feasible",
+   "best": "linear",
+   "achievable": {
+    "value": 0.58625,
+    "ci": [
+     0.56538,
+     0.60799
+    ],
+    "n_bars": 122320,
+    "positives": 70311
+   },
+   "break_even": {
+    "value": 0.5714,
+    "ci": [
+     0.54294,
+     0.60186
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": -9.093,
+   "p": 0.087,
+   "realised": {
+    "value": -8.467,
+    "ci": [
+     -13.9792,
+     -3.12185
+    ]
+   },
+   "p_holm": 1.0,
+   "early_pass": false
+  },
+  {
+   "set": "aro24",
+   "label": "range_hit_h16_all",
+   "status": "no_ceiling"
+  },
+  {
+   "set": "aro24",
+   "label": "range_hit_h48_all",
+   "status": "no_ceiling"
+  },
+  {
+   "set": "aro24",
+   "label": "range_hit_h8_all",
+   "status": "early_pass",
+   "best": "tree",
+   "achievable": {
+    "value": 0.64929,
+    "ci": [
+     0.63035,
+     0.67048
+    ],
+    "n_bars": 177219,
+    "positives": 27239
+   },
+   "break_even": {
+    "value": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": 0.0,
+   "p": 0.0,
+   "realised": {
+    "value": 56.44,
+    "ci": [
+     15.29998,
+     100.92553
+    ],
+    "trades": 180
+   },
+   "p_holm": 0.0,
+   "early_pass": true
+  },
+  {
+   "set": "aro24",
+   "label": "range_hit_h96_all",
+   "status": "early_pass",
+   "best": "tree",
+   "achievable": {
+    "value": 0.64131,
+    "ci": [
+     0.59803,
+     0.68467
+    ],
+    "n_bars": 177219,
+    "positives": 40430
+   },
+   "break_even": {
+    "value": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": 0.0,
+   "p": 0.0,
+   "realised": {
+    "value": 40.65,
+    "ci": [
+     1.89952,
+     82.07347
+    ],
+    "trades": 180
+   },
+   "p_holm": 0.0,
+   "early_pass": true
+  },
+  {
+   "set": "aro24",
+   "label": "vol_up_h16_all",
+   "status": "no_ceiling"
+  },
+  {
+   "set": "aro24",
+   "label": "vol_up_h48_all",
+   "status": "no_ceiling"
+  },
+  {
+   "set": "aro24",
+   "label": "vol_up_h8_all",
+   "status": "early_pass",
+   "best": "tree",
+   "achievable": {
+    "value": 0.67643,
+    "ci": [
+     0.656,
+     0.69807
+    ],
+    "n_bars": 177219,
+    "positives": 31535
+   },
+   "break_even": {
+    "value": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ],
+    "draws_never_break_even": 0.0
+   },
+   "random_value_bp": 0.0,
+   "p": 0.0,
+   "realised": {
+    "value": 56.961,
+    "ci": [
+     19.70209,
+     100.00307
+    ],
+    "trades": 180
+   },
+   "p_holm": 0.0,
+   "early_pass": true
+  },
+  {
+   "set": "aro24",
+   "label": "vol_up_h96_all",
+   "status": "no_ceiling"
+  }
+ ],
+ "n_scored": 55,
+ "n_early_pass": 3,
+ "proposed_label_choice": {}
+}
