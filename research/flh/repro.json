@@ -1,0 +1,158 @@
+{
+ "harness_version": "1",
+ "folds": [
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "inference_parity": {
+  "f02": {
+   "bars_stored": 84940,
+   "bars_harness": 84940,
+   "bars_both": 84940,
+   "max_abs_diff": 0.0
+  },
+  "f03": {
+   "bars_stored": 86400,
+   "bars_harness": 86400,
+   "bars_both": 86400,
+   "max_abs_diff": 0.0
+  },
+  "f04": {
+   "bars_stored": 86400,
+   "bars_harness": 86400,
+   "bars_both": 86400,
+   "max_abs_diff": 0.0
+  },
+  "f05": {
+   "bars_stored": 86400,
+   "bars_harness": 86400,
+   "bars_both": 86400,
+   "max_abs_diff": 0.0
+  },
+  "f06": {
+   "bars_stored": 86400,
+   "bars_harness": 86400,
+   "bars_both": 86400,
+   "max_abs_diff": 0.0
+  },
+  "f07": {
+   "bars_stored": 86400,
+   "bars_harness": 86400,
+   "bars_both": 86400,
+   "max_abs_diff": 0.0
+  },
+  "f08": {
+   "bars_stored": 86400,
+   "bars_harness": 86400,
+   "bars_both": 86400,
+   "max_abs_diff": 0.0
+  },
+  "f09": {
+   "bars_stored": 86400,
+   "bars_harness": 86400,
+   "bars_both": 86400,
+   "max_abs_diff": 0.0
+  },
+  "f10": {
+   "bars_stored": 86400,
+   "bars_harness": 86400,
+   "bars_both": 86400,
+   "max_abs_diff": 0.0
+  },
+  "f11": {
+   "bars_stored": 86400,
+   "bars_harness": 86400,
+   "bars_both": 86400,
+   "max_abs_diff": 0.0
+  },
+  "f12": {
+   "bars_stored": 86400,
+   "bars_harness": 86400,
+   "bars_both": 86400,
+   "max_abs_diff": 0.0
+  },
+  "f13": {
+   "bars_stored": 86400,
+   "bars_harness": 86400,
+   "bars_both": 86400,
+   "max_abs_diff": 0.0
+  },
+  "f14": {
+   "bars_stored": 81600,
+   "bars_harness": 81600,
+   "bars_both": 81600,
+   "max_abs_diff": 0.0
+  }
+ },
+ "inference_pass": true,
+ "retrain_parity": {
+  "harness": {
+   "early": {
+    "own": 0.54901,
+    "ret": 0.49321
+   },
+   "late": {
+    "own": 0.55361,
+    "ret": 0.50517
+   }
+  },
+  "card": {
+   "early": {
+    "own": 0.54629,
+    "ret": 0.48875
+   },
+   "late": {
+    "own": 0.55518,
+    "ret": 0.50495
+   }
+  },
+  "deltas": {
+   "early": {
+    "own": 0.0027,
+    "ret": 0.0045
+   },
+   "late": {
+    "own": -0.0016,
+    "ret": 0.0002
+   }
+  },
+  "n_bars": {
+   "harness": {
+    "early": 516940,
+    "late": 600000
+   },
+   "card": {
+    "early": 516940,
+    "late": 600000
+   }
+  },
+  "pred_corr": {
+   "f03": 0.8382477859442032,
+   "f04": 0.879659429952071,
+   "f05": 0.8866359309669406,
+   "f06": 0.9497327992402192,
+   "f07": 0.9058860176755716,
+   "f08": 0.9449724393016762,
+   "f09": 0.9366846432133854,
+   "f10": 0.9347728954037559,
+   "f11": 0.9502464591126863,
+   "f12": 0.9237406093817188,
+   "f13": 0.9456642177156795,
+   "f14": 0.9555168177732019,
+   "f02": 0.9299412324619261
+  },
+  "pass": true
+ },
+ "pass": true
+}

@@ -51,7 +51,7 @@ def get(name: str) -> Recipe:
     p = HERE / "recipes" / f"{name}.json"
     if p.exists():
         d = json.loads(p.read_text())
-        return replace(PRODUCTION, **{k: d[k] for k in d if k not in ("space", "why")})
+        return replace(PRODUCTION, **{k: d[k] for k in d if k not in ("space", "why", "adopted_from")})
     raise KeyError(f"recipe {name!r} not found")
 
 

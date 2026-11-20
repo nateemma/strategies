@@ -1,0 +1,17 @@
+{
+ "name": "harness-v1",
+ "objective": "focal",
+ "class_weighting": "none",
+ "lr": 0.0001,
+ "plateau_patience": 8,
+ "plateau_factor": 0.1,
+ "lr_floor": 1e-06,
+ "early_stop_metric": "val_auc_buy",
+ "patience": 20,
+ "max_epochs": 100,
+ "batch_size": 2048,
+ "grad_clip": 1.0,
+ "val_fraction": 0.2,
+ "train_stride": 1,
+ "adopted_from": "v6_no_class_weights"
+}
