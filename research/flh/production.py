@@ -9,7 +9,8 @@ freqtrade's backtest loop.
              class weights, shuffle 42, focal loss, val_mcc early stop, all inherited — with the classifier's weight
              path redirected into research/flh/runs/<gate>/<fold>/ (never saved_data/models, never a shared /tmp stem)
   inference  the strategy's own scale_dataframe -> df_to_tensor(tensor_method) -> classifier.predict on frames loaded
-             over the test timerange + startup; p_buy = softmax column BUY
+             over the test timerange + startup; p_buy = softmax column BUY; each pair's first startup_candle_count loaded
+             rows unscored, as backtesting's trim_dataframes
 """
 from __future__ import annotations
 
@@ -102,6 +103,8 @@ def infer(fold: dict, clf=None, weights: Path | None = None, timerange: str | No
                                               method=strat.tensor_method)
         p = np.asarray(clf.predict(x), float)
         d = pd.to_datetime(df["date"], utc=True)
-        m = ((d >= t0) & (d < t1)).to_numpy()
+        # backtesting's trim_dataframes drops each pair's first startup_candle_count rows of the loaded frame; for a pair
+        # whose data starts inside the window (e.g. a relisting) those rows are test bars, unscored by run_folds
+        m = ((d >= t0) & (d < t1)).to_numpy() & (np.arange(len(df)) >= strat.startup_candle_count)
         out.append(pd.DataFrame({"date": d[m].to_numpy(), "pair": pair, "p_buy": p[m, BUY]}))
     return pd.concat(out, ignore_index=True)
