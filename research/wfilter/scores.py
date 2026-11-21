@@ -72,7 +72,8 @@ def _rows_at(dz, pair_dates: pd.DataFrame):
     return np.concatenate(pi), np.concatenate(ti), np.concatenate(keep)
 
 
-def run(set_name: str) -> dict:
+def run(set_name: str, label: str = LABEL, out: Path = OUT, offline_pnl: bool = True) -> dict:
+    """label / out / offline_pnl: 062 reuses this procedure for dir_mkt_h8_all without computing offline P&L."""
     from research.fld import addendum_repr  # noqa: F401  (har)
     from research.fld import addendum_xa  # noqa: F401  (har_xa)
     from research.fld import builtin  # noqa: F401
@@ -81,7 +82,7 @@ def run(set_name: str) -> dict:
     from research.fld import runner as R
     from research.fld import skill as S
 
-    lab = next(x for x in L.grid(R.prereg()["grid"]) if x.name == LABEL)
+    lab = next(x for x in L.grid(R.prereg()["grid"]) if x.name == label)
     F = DZ.future()
     Tree = S._learners()["tree"]
     folds = plan_folds(CONTROL)
@@ -105,6 +106,11 @@ def run(set_name: str) -> dict:
         ppi, pti, _ = _rows_at(dz, prev.reset_index(drop=True))
         thr[f["train_timerange"]] = float(np.median(m.score(dz.matrix(ppi, pti))))
         own = ctl[ctl["fold_id"] == f["fold_id"]].reset_index(drop=True)
+        prev = own
+        if not offline_pnl:
+            print(f"   {set_name} {label} {f['fold_id']}: thr {thr[f['train_timerange']]:.4f} from {len(ppi)} bars "
+                  f"({time.time() - t0:.0f} s)", flush=True)
+            continue
         opi, oti, oidx = _rows_at(dz, own)
         so = m.score(dz.matrix(opi, oti))
         kept = so >= thr[f["train_timerange"]]
@@ -115,13 +121,14 @@ def run(set_name: str) -> dict:
                                  "seconds": round(time.time() - t0, 1)}
         print(f"   {set_name} {f['fold_id']}: thr {thr[f['train_timerange']]:.4f} from {len(ppi)} bars; "
               f"own {offline[f['fold_id']]}", flush=True)
-        prev = own
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     tab = pd.concat(rows, ignore_index=True)
     tab["score"] = tab["score"].astype(np.float32)
-    tab.to_feather(OUT / f"scores_{set_name}.feather")
-    R.write_json(OUT / f"thresholds_{set_name}.json", thr)
-    R.write_json(OUT / f"offline_{set_name}.json", offline)
+    tag = set_name if label == LABEL else f"{set_name}__{label}"
+    tab.to_feather(out / f"scores_{tag}.feather")
+    R.write_json(out / f"thresholds_{tag}.json", thr)
+    if offline_pnl:
+        R.write_json(out / f"offline_{tag}.json", offline)
     return offline
 
 
