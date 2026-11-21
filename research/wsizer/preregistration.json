@@ -1,0 +1,23 @@
+{
+ "feature": "061-range-hit-width-sizer",
+ "status": "REGISTERED 2026-11-21 on commit, before any 061 arm is run. User decision 2026-11-21: 'yes, do 1' to option 1 after 060's verdict (2f4aaee0): use the range-hit score capital-neutrally as a stake sizer instead of a veto. The NNNC suspension is lifted for this feature only (run with --user-approved).",
+ "label": "PROVISIONAL -- one book (w_free at stake 150, wallet 2500), halves as the persistence test; NOT blind: 060's veto P&L was read on every fold of both halves (wf_xa early 725 vs 972, late 272 vs 83; per 10k stake-hours better in both halves; wf_har worse early).",
+ "question": "On w_free_b150w, does staking entries whose signal-bar range-hit score is at or above the fold's causal threshold up (x1.333) and the rest down (x0.667), entries unchanged, beat the unsized book and ten random day-block sizers of the same share, in both halves?",
+ "disclosure": "Read before this file: 059 verdict (range_hit_h8_all width filter: raw8_xa late-confirmed, har late only); 060 verdict.json (both FAIL; placebos not share-matched because per-bar vetoes re-enter a bar later -- does not arise here: a sizer leaves entries unchanged, checked by iv). Design check read before registering (no P&L): share of w_free_b150w trades with score >= threshold: raw8_xa early .448 / late .460 (mean stake x0.966 / x0.974), har .458 / .513; per fold uneven (raw8_xa f07 .16, f10 .00, f12 .74, f13 .19).",
+ "score_threshold": "060's score tables and thresholds UNCHANGED (research/wfilter/results; sha256 in tables.json, checked by build.py): per fold, 059's tree on range_hit_h8_all fitted on bars before the fold; threshold = the median of that model's scores at the previous fold's w_free_b150w signal bars.",
+ "sizer": "NNNC/_score_sizer.py ScoreSizerMixin: hi = score >= threshold; stake = proposed x w / (s x 2 + (1 - s) x 1), w = 2 on ':hi', 1 on ':lo', s = 0.5 (the threshold's causal share) -> x1.333 / x0.667; a signal bar with no score keeps x1 (':na'). Entries untouched (tags gain ':hi' / ':lo' / ':na'; exits read the family prefix only).",
+ "config_folds": "config_wf_b150w.json (stake 150, wallet 2500; 10 open x 150 x 1.333 = 2000 < 2475 tradable); folds f00..f14 of plan_w_free_b150w.json; early = f00..f07, late = f08..f14; control = the existing w_free_b150w results (never re-run here)",
+ "arms": {
+  "rs_neutral": "NNNC_RS_NEUTRAL: raw8_xa tags with weights (1, 1): instrument arm, f00 and f08 only; must equal w_free_b150w's trades exactly",
+  "rs_xa": "NNNC_RS_XA: raw8_xa scores -- the primary arm",
+  "rs_har": "NNNC_RS_HAR: har scores -- secondary arm, judged by the same rule, reported separately",
+  "rsp01 .. rsp10": "NNNC_RS_PL01..10: hi iff a seeded hash of (pair, signal DAY) < 0.5, seeds 611..620, same weights: the flag persists within a pair-day like the score; the same ten placebos serve both arms"
+ },
+ "instrument": "INSTRUMENT_FAILED (no P&L read) if: (i) rs_neutral differs from w_free_b150w on f00 or f08 (any trade); (iv) for any sized arm or placebo, its (pair, open_date) set matches < 98% of w_free_b150w's; (v) mean stake per trade vs w_free_b150w outside +-10% in either half; (ii) the realised hi/lo stake-multiplier ratio on control-matched trades < 1.5, or any untagged trade; (iii) for rs_xa / rs_har, the ':hi'/':lo'/':na' tag equals the score-vs-threshold recomputation on < 99% of trades, or > 1% of trades have no score.",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15 reported",
+ "rule": {
+  "PASS": "for an arm, in BOTH halves: (a) arm net5 > w_free_b150w net5; (b) daily net5 of the arm minus the MEAN daily net5 of the ten placebo sizers, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "reported": "rank among the placebos; net5 per 10k stake-hours; hi vs lo net5 per trade; per-fold net5 and per-fold mean stake vs control; fold-capital-normalised net5 (each fold's arm net5 rescaled to the control's mean stake: how much of the result is fold-level exposure, since per-fold hi shares are uneven); capped hi entries; pp of the 2500 wallet and %/yr (pp / 3.68)",
+  "multiplicity": "two arms on one rule; both verdicts are reported and neither is adopted -- a PASS makes the arm a candidate for a blind forward read, nothing more"
+ }
+}
