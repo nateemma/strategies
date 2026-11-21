@@ -310,6 +310,18 @@
    "comparison": "paired tree own-AUC difference vs raw8 on identical bars, per label type (direction / volatility), with the CI of the averaged paired day-block draws; information loss = raw8_plus > raw8 with CI > 0; better representation = har > raw8 with CI > 0",
    "verdict": "same early / late rule as the study (amendment 3); the two sets form their own Holm family (addendum1); the main and count families are unchanged",
    "registered_before": "any addendum-1 input was built or any result computed (main study complete: 40291192 early, 600f4494 late)"
+  },
+  {
+   "id": "addendum2",
+   "date": "2026-11-21",
+   "what": "har + cross-asset: does adding raw8_xa's 26 cross-asset columns (mt2dxa, flh xasset_extra) to har's multi-scale representation carry more than either alone? (user 2026-11-21: 'yes, register har plus cross-asset too', after 060 found raw8_xa -- not har -- worked as a width filter)",
+   "sets": {
+    "har_xa": "har (NNNC_HAR provider, NNNC/_har_features.py) + the same 26 cross-asset columns raw8_xa adds (research/flh/inputs.py xasset_extra), through flh's input cache and perturbation check"
+   },
+   "labels": "the 58-label grid only (no CCA-proposed labels); break-evens are the committed grid oracle results",
+   "comparison": "paired tree own-AUC difference on identical bars, per label type, with the CI of the averaged paired day-block draws: (1) har_xa vs har = does cross-asset add to har (CI > 0); (2) har_xa vs raw8_xa = is har the better base given cross-asset (CI > 0)",
+   "verdict": "same early / late rule as the study (amendment 3); har_xa forms its own Holm family (addendum2); the main, count and addendum1 families are unchanged; the early verdict is committed before the late era is read",
+   "registered_before": "any har_xa input was built or any har_xa result computed"
   }
  ]
 }
