@@ -1,0 +1,30 @@
+{
+ "name": "t038_v1",
+ "note": "T038 (specs/058-forward-label-harness/tasks.md), committed before any result: production NNNC's class weighting. The recipe diagnosis found class weights were why the LSTM learned nothing on mhv; this pair trains ARO's own gbb_path label on aro24 W16 with the production recipe vs harness-v1 (class weights off), screen folds. Read own and return AUC vs the card's tree. A run_folds retrain arm follows only if harness-v1 clearly wins (own AUC CI above production's).",
+ "recipe": "harness-v1",
+ "seeds": [
+  1
+ ],
+ "folds": "screen",
+ "archs": [
+  {
+   "name": "LSTM_RAW",
+   "sizes": [
+    "m"
+   ]
+  }
+ ],
+ "labels": [
+  {
+   "name": "gbb_path"
+  }
+ ],
+ "inputs": [
+  {
+   "name": "aro24",
+   "windows": [
+    16
+   ]
+  }
+ ]
+}

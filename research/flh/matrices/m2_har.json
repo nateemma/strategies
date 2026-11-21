@@ -1,0 +1,33 @@
+{
+ "name": "m2_har",
+ "note": "059 addendum 1 follow-up, committed before any result: har (13 multi-scale price-path columns, NNNC/_har_features.py) beat raw8 by +.035/+.046 volatility AUC in 059 (tree, both eras). Does the network see it? har W16 LSTM_RAW m on multi_horizon_vote and triple_barrier_atr (harness-v1, screen folds); the comparators are m1's raw8 W16 LSTM_RAW m cells (same recipe, folds, arch, window).",
+ "recipe": "harness-v1",
+ "seeds": [
+  1
+ ],
+ "folds": "screen",
+ "archs": [
+  {
+   "name": "LSTM_RAW",
+   "sizes": [
+    "m"
+   ]
+  }
+ ],
+ "labels": [
+  {
+   "name": "multi_horizon_vote"
+  },
+  {
+   "name": "triple_barrier_atr"
+  }
+ ],
+ "inputs": [
+  {
+   "name": "har",
+   "windows": [
+    16
+   ]
+  }
+ ]
+}

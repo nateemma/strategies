@@ -137,6 +137,7 @@ def _builtin_inputs() -> None:
     register_inputs("aro24", "NNNC_A_Raw_Open")           # ARO's 24 indicators
     register_inputs("raw8", "NNNC_ForwardMAE_Raw")        # the 8 raw price features
     register_inputs("raw8_xa", "NNNC_ForwardMAE_Raw", extra=xasset_extra)   # + mt2dxa's 26 cross-asset columns
+    register_inputs("har", "NNNC_HAR")                    # 059 addendum 1: multi-scale returns / realised / Parkinson vol
 
 
 def inputs(name: str) -> InputEntry:

@@ -52,21 +52,16 @@ def raw8_plus(pair: str, px: pd.DataFrame) -> pd.DataFrame:
 
 
 def har(pair: str, px: pd.DataFrame) -> pd.DataFrame:
-    c, h, l = (px[k].astype(float) for k in ("close", "high", "low"))
-    lc = np.log(c)
-    r1 = lc.diff()
-    out = {"date": px["date"]}
-    for n in (1, 4, 16, 64, 256):
-        out[f"ret_{n}"] = (lc - lc.shift(n)).to_numpy()
-    rv = {}
-    for n in (4, 16, 64, 256):
-        rv[n] = np.sqrt((r1 ** 2).rolling(n, min_periods=n).sum())
-        out[f"lrv_{n}"] = np.log(rv[n] + 1e-8).to_numpy()
-    pk = np.log(h / l) ** 2 / (4 * np.log(2))
-    for n in (16, 64, 256):
-        out[f"lpark_{n}"] = np.log(np.sqrt(pk.rolling(n, min_periods=n).mean()) + 1e-8).to_numpy()
-    out["rv16_256"] = np.log((rv[16] + 1e-8) / (rv[256] * np.sqrt(16 / 256) + 1e-8)).to_numpy()
-    return pd.DataFrame(out)
+    """NNNC/_har_features.py (shared with the 058 provider NNNC_HAR)."""
+    import sys
+
+    from research.fld import runner as R
+
+    if str(R.STRAT / "NNNC") not in sys.path:
+        sys.path.insert(0, str(R.STRAT / "NNNC"))
+    from _har_features import har_columns
+
+    return pd.DataFrame({"date": px["date"], **har_columns(px)})
 
 
 if "raw8_plus" not in INPUT_SETS:
