@@ -1,0 +1,23 @@
+{
+ "feature": "060-range-hit-width-filter",
+ "status": "REGISTERED 2026-11-20 on commit, before any score table, threshold or arm result exists. User decision 2026-11-20: 'ok, do those' to: turn 059's late-confirmed raw8_xa range_hit_h8 width filter into a width-book filter arm, with a har variant beside it. The NNNC suspension is lifted for this feature only (run with --user-approved).",
+ "label": "PROVISIONAL -- one book (w_free at stake 150, wallet 2500), halves as the persistence test; NOT blind: 059 read offline width-filter values on folds f02/f04/f06 (early) and f08/f11/f14 (late) of the v1 w_free book; folds f00, f01, f03, f05, f07, f09, f10, f12, f13 were never read by any filter.",
+ "question": "On w_free_b150w, does skipping entries whose signal-bar range-hit score is below the fold's causal threshold beat the unfiltered book and ten random filters of the same share, in both halves?",
+ "disclosure": "Read before this file: 059 verdict.json (600f4494): range_hit_h8_all as a width-book filter (keep the top half per fold, threshold = median of the fold's OWN test trades, i.e. not causal), tree learner: raw8_xa early +52.9 bp [+6.1, +104.2], late +73.0 [+11.1, +135.7] (confirmed); ind045 +50.7 / +59.7 (confirmed); har (addendum 1, 1b0e9cd8) early not an early pass for this label, late +58.3 [+4.9, +117.7]; every other set's late interval spans 0. 044: perfect forward-width knowledge loses to the width book.",
+ "score": "research/wfilter/scores.py: per w_free fold f00..f14, 059's tree learner (HGB 200 / depth 3 / lr .05, fld skill.py Tree) fitted on the fold's purged training rows (059 design: train_start 2021-01-01, purge 96 bars, stride 4) on 059's input set (raw8_xa: 059 builtin; har: NNNC/_har_features.py) with 059's trailing summaries, target range_hit_h8_all (class 2 vs rest); every bar of the test window scored.",
+ "threshold": "per fold: the median of the same model's scores at the previous fold's w_free_b150w signal bars (open_date - 15 min; for f00 the last 2022 fold f03 of w_free_y22_b150w), all inside the model's training span and before its test window. Keep = score >= threshold. A signal bar with no score is kept (counted; the instrument check bounds it).",
+ "config_folds": "config_wf_b150w.json (stake 150, wallet 2500); folds f00..f14 of plan_w_free_b150w.json; early = f00..f07, late = f08..f14; control = the existing w_free_b150w results (never re-run here)",
+ "arms": {
+  "wf_neutral": "NNNC_WF_NEUTRAL: the filter mixin with source 'none' (mask unchanged): instrument arm, f00 and f08 only; must equal w_free_b150w's trades exactly",
+  "wf_xa": "NNNC_WF_XA: source 'table', raw8_xa scores -- the primary arm",
+  "wf_har": "NNNC_WF_HAR: source 'table', har scores -- secondary arm, judged by the same rule, reported separately",
+  "wfp01 .. wfp10": "NNNC_WF_PL01..10: source 'placebo': keep iff a seeded hash of (pair, signal bar) < 0.5 (the threshold's nominal keep share), seeds 601..610; the same ten placebos serve both arms"
+ },
+ "instrument": "REFUSED if: wf_neutral differs from w_free_b150w on f00 or f08 (any trade); an executed wf_xa / wf_har trade's signal bar has score < threshold; more than 1% of executed table-arm signal bars have no score. Reported: trades and kept share per arm and fold, realised keep share vs 0.5, capital-time.",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15 reported",
+ "rule": {
+  "PASS": "for an arm, in BOTH halves: (a) arm net5 > w_free_b150w net5; (b) daily net5 of the arm minus the MEAN daily net5 of the ten placebo filters, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "reported": "rank among the placebos per half; net5 per 10k stake-hours; per-fold net5; pp of the 2500 wallet and %/yr (pp / 3.68)",
+  "multiplicity": "two arms on one rule; both verdicts are reported and neither is adopted -- a PASS makes the arm a candidate for a blind forward read, nothing more"
+ }
+}
