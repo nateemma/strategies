@@ -97,4 +97,6 @@ def load_matrix(path: str | Path) -> Matrix:
                 if any(all(d.get(k) == v for k, v in e.items()) for e in ex):
                     continue
                 cells.append(c)
+    if m.get("order") == "window_first":         # run order only (hashes unchanged): short windows first, stable
+        cells.sort(key=lambda c: c.window)
     return Matrix(m["name"], cells)
