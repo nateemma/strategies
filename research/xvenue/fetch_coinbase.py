@@ -42,17 +42,17 @@ def _get(url: str, tries: int = 6):
     raise RuntimeError(f"failed after {tries} tries: {url}")
 
 
-def fetch(pid: str) -> pd.DataFrame:
-    cache = DIR / f"{pid}.jsonl"
+def fetch(pid: str, start=START, end=END, suffix: str = "") -> pd.DataFrame:
+    cache = DIR / f"{pid}{suffix}.jsonl"
     done = {}
     if cache.exists():
         for line in cache.read_text().splitlines():
             r = json.loads(line)
             done[r["a"]] = r["rows"]
-    a = START
+    a = start
     with cache.open("a") as fh:
-        while a <= END:
-            b = min(a + STEP - pd.Timedelta(minutes=15), END)   # inclusive end: 300 bars
+        while a <= end:
+            b = min(a + STEP - pd.Timedelta(minutes=15), end)   # inclusive end: 300 bars
             key = a.isoformat()
             if key not in done:
                 rows = _get(URL.format(pid=pid, a=a.strftime("%Y-%m-%dT%H:%M:%SZ"), b=b.strftime("%Y-%m-%dT%H:%M:%SZ")))
@@ -65,22 +65,29 @@ def fetch(pid: str) -> pd.DataFrame:
     t = pd.DataFrame(rows, columns=["time", "low", "high", "open", "close", "volume"])
     t["time"] = pd.to_datetime(t.time, unit="s", utc=True)
     t = t.drop_duplicates("time").sort_values("time").reset_index(drop=True)
-    return t[(t.time >= START) & (t.time <= END)][["time", "open", "high", "low", "close", "volume"]]
+    return t[(t.time >= start) & (t.time <= end)][["time", "open", "high", "low", "close", "volume"]]
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    """--ext: the 066 top-up, END + 15 min .. the last closed bar now, written as <PID>_ext.feather"""
+    ext = "--ext" in (argv if argv is not None else sys.argv[1:])
+    start, end, suffix = START, END, ""
+    if ext:
+        start = END + pd.Timedelta(minutes=15)
+        end = pd.Timestamp.now(tz="UTC").floor("15min") - pd.Timedelta(minutes=15)
+        suffix = "_ext"
     DIR.mkdir(parents=True, exist_ok=True)
     man = {}
     for pid in PRODUCTS:
         t0 = time.time()
-        t = fetch(pid)
-        p = DIR / f"{pid}.feather"
+        t = fetch(pid, start, end, suffix)
+        p = DIR / f"{pid}{suffix}.feather"
         t.reset_index(drop=True).to_feather(p)
         man[pid] = {"bars": int(len(t)), "first": str(t.time.min()) if len(t) else None,
                     "last": str(t.time.max()) if len(t) else None,
                     "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
         print(f"   {pid}: {len(t)} bars {man[pid]['first']} .. {man[pid]['last']} ({time.time() - t0:.0f} s)", flush=True)
-    (DATA / "external" / "manifest_coinbase.json").write_text(json.dumps(man, indent=1) + "\n")
+    (DATA / "external" / f"manifest_coinbase{suffix}.json").write_text(json.dumps(man, indent=1) + "\n")
     return 0
 
 
