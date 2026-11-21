@@ -61,3 +61,17 @@ def test_promotion_rule():
     bad2 = json.loads(json.dumps(good))
     bad2["early"]["ret"] = [0.53, [0.49, 0.57]]
     assert not decide(bad2)["promoted"]
+
+
+@pytest.mark.slow
+def test_mlp_trains_with_one_row_tail_batch(tmp_path):
+    """m1 cells cc8ce1d2fa5f / cc48471ce76e: a 1-row last batch crashed BatchNorm; it is now skipped."""
+    from research.flh.recipe import PRODUCTION
+    from research.flh.tests.test_core import FOLD, _pairs
+    from research.flh.train import build_model, train_fold
+    from research.flh.windows import fold_data
+
+    fd = fold_data(_pairs(), FOLD, 8, 8)
+    n = len(fd.windows("train")[1])
+    model = build_model("MLP", "m", 8, 2, seed=1)
+    train_fold(model, fd, replace(PRODUCTION, max_epochs=1, batch_size=n - 1, train_stride=1), 1, tmp_path)

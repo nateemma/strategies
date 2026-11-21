@@ -34,15 +34,20 @@ def register_arch(name: str, cls, sizes: dict[str, dict] | None = None, excluded
     ARCHS[name] = ArchEntry(name, cls, sizes or {"m": {}}, excluded)
 
 
+_BUILTINS_LOADED = False
+
+
 def _builtin_archs() -> None:
-    if ARCHS:
+    global _BUILTINS_LOADED
+    if _BUILTINS_LOADED:            # not `if ARCHS`: a plug-in registered first must not hide the built-ins
         return
     from NNNClassifierMLX import ClassifierTypeMLX, _LSTMVariantBase
 
     for m in ClassifierTypeMLX:
         cls = m.value
         sizes = _LSTM_SIZES if isinstance(cls, type) and issubclass(cls, _LSTMVariantBase) else None
-        register_arch(m.name, cls, sizes, _EXCLUDED.get(m.name))
+        ARCHS.setdefault(m.name, ArchEntry(m.name, cls, sizes or {"m": {}}, _EXCLUDED.get(m.name)))
+    _BUILTINS_LOADED = True
 
 
 def arch(name: str) -> ArchEntry:

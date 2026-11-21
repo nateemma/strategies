@@ -131,6 +131,8 @@ def train_fold(model, fd, recipe, seed: int, out: Path) -> dict:
         losses, nan_run = [], 0
         for i in range(0, len(perm), recipe.batch_size):
             b = perm[i:i + recipe.batch_size]
+            if len(b) < 2:      # a 1-row tail batch: BatchNorm (MLP) cannot train on it; only ever the last batch
+                continue
             X = mx.array(fd.batch(pi[b], t[b]))
             Y = mx.array(eye[ytr[b]])
             loss, g = lg(model, X, Y)
