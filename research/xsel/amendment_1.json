@@ -1,0 +1,8 @@
+{
+ "feature": "062-dir-mkt-selector",
+ "amendment": 1,
+ "date": "2026-11-21",
+ "status": "COMMITTED after the arms ran and the audit refused, BEFORE any P&L statistic of xs_bar / xs_size / placebos was computed (judge stopped at the refusal; no verdict field was written).",
+ "what": "audit 'weight_applied_share' compared the arm stake with control stake x weight. The mixin scales the PROPOSED 150 stake before the base liquidity cap, so where the control stake is cap-bound the expected stake is min(weight x 150, control stake), and an up-weight may also be clipped by the cap between the control stake and the target. Measured: 18% of entries are cap-bound in control; every one of the 54 (xs_bar) / 205 (xs_size) / 49-58 (placebos) strict mismatches is one of these two cap cases; 0 unexplained.",
+ "new_check": "expected = min(w x 150, control stake) if control stake < 148.5 else w x control stake; a trade passes if |stake/expected - 1| <= 0.01 OR (w > 1 and min(control, 150) <= stake < expected, i.e. an up-weight clipped by the cap). Refuse if that share < 0.99 for any arm. The clipped up-weight counts are reported (as 061 reported capped_hi). Thresholds, arms, placebos and the verdict rule are unchanged."
+}
