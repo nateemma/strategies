@@ -40,6 +40,16 @@ def _oracle(era: str) -> dict:
     return {f.stem: json.loads(f.read_text()) for f in (R.RESULTS / "oracle" / era).glob("*.json")}
 
 
+def _family(set_name: str, r: dict) -> str:
+    """Holm family: amendment 4's count-covered sets and addendum 1's representation sets are tested apart from the
+    committed main family."""
+    from research.fld.addendum_repr import ADDENDUM_SETS
+
+    if set_name in ADDENDUM_SETS:
+        return "addendum1"
+    return "count" if r.get("coverage_rule") == "count" else "main"
+
+
 def cell_status(sk: dict, orc: dict | None) -> str | None:
     if sk.get("status") == "not_covered":
         return "not_covered"
@@ -67,10 +77,10 @@ def early(proposed_choice: dict | None = None) -> dict:
             real = L.get("top_decile_net_bp") or L.get("width_filter_bp") or {}
             c.update(best=best, achievable=L["own_auc"], break_even=o["break_even_auc"],
                      random_value_bp=o["random_value_bp"], p=p, realised=real,
-                     family="count" if r.get("coverage_rule") == "count" else "main")   # amendment 4
+                     family=_family(s, r))
             scored.append(c)
         cells.append(c)
-    fam = {k: [c for c in scored if c["family"] == k] for k in ("main", "count")}   # amendment 4: separate Holm
+    fam = {k: [c for c in scored if c["family"] == k] for k in ("main", "count", "addendum1")}   # separate Holm
     for group in fam.values():
         for c, a in zip(group, holm([c["p"] for c in group]) if group else []):
             c["p_holm"] = a
@@ -82,6 +92,9 @@ def early(proposed_choice: dict | None = None) -> dict:
            "count_family": {"n_scored": len(fam["count"]),
                             "n_early_pass": sum(c.get("early_pass", False) for c in fam["count"]),
                             "sets": sorted({c["set"] for c in fam["count"]})},
+           "addendum1_family": {"n_scored": len(fam["addendum1"]),
+                                "n_early_pass": sum(c.get("early_pass", False) for c in fam["addendum1"]),
+                                "sets": sorted({c["set"] for c in fam["addendum1"]})},
            "proposed_label_choice": proposed_choice or {}}
     R.write_json(EARLY, out)
     return out
@@ -135,7 +148,7 @@ def table(v: dict) -> pd.DataFrame:
     return t
 
 
-def vs_price_only(era: str = "early", ref: str = "aro24") -> dict:
+def vs_price_only(era: str = "early", ref: str = "aro24", sets: list[str] | None = None, out_path=None) -> dict:
     """FR-019: per input set, the paired difference in the tree's own AUC vs price-only inputs on identical bars,
     averaged over labels of each type (direction / volatility), with the CI of the averaged paired draws."""
     from research.model_check.core.stats import ci
@@ -144,7 +157,7 @@ def vs_price_only(era: str = "early", ref: str = "aro24") -> dict:
     out = {}
     for sdir in sorted(base.glob("*")):
         s = sdir.name
-        if s == ref or "@" in s:
+        if s == ref or "@" in s or (sets and s not in sets):
             continue
         rdir = base / f"{ref}@{s}" if (base / f"{ref}@{s}").exists() else base / ref
         by_type = {}
@@ -166,5 +179,5 @@ def vs_price_only(era: str = "early", ref: str = "aro24") -> dict:
                                               for t, v in by_type.items()}}
         out[s]["value"] = out[s].get("direction", {}).get("value")
         out[s]["ci"] = out[s].get("direction", {}).get("ci", "")
-    R.write_json(R.RESULTS / "vs_price_only.json", out)
+    R.write_json(R.RESULTS / "vs_price_only.json" if out_path is None else out_path, out)
     return out

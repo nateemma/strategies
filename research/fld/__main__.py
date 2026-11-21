@@ -18,6 +18,7 @@ import time
 from research.fld import runner as R
 
 R.light_mode()
+from research.fld import addendum_repr  # noqa: E402,F401  (addendum 1 input sets)
 
 
 def _sets(arg: str) -> list[str]:
@@ -207,6 +208,11 @@ def cmd_compare(a) -> int:
 
     if not _controls_ok():
         print("refused: controls not passed"); return 2
+    if a.ref:                                        # addendum 1: paired vs a named reference on identical bars
+        out = V.vs_price_only(a.era, ref=a.ref, sets=_sets(a.sets), out_path=R.RESULTS / f"vs_{a.ref}_{a.era}.json")
+        for s, v in out.items():
+            print(f"vs {a.ref} {s}: direction {v.get('direction')} volatility {v.get('volatility')}")
+        return 0
     for s in R.prereg()["input_sets"]:
         if s == "aro24":
             continue
@@ -248,6 +254,7 @@ def main(argv=None) -> int:
     o.add_argument("--labels", default="")
     v = sub.add_parser("verdict"); v.add_argument("--era", choices=("early", "late"), required=True)
     c = sub.add_parser("compare"); c.add_argument("--era", choices=("early", "late"), default="early")
+    c.add_argument("--ref", default=""); c.add_argument("--sets", default="")
     sub.add_parser("report")
     sub.add_parser("status")
     a = ap.parse_args(argv)

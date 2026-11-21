@@ -296,5 +296,20 @@
    "why": "the expanding training window from 2021 keeps depth053's share below 50% at every early fold (f02 20%, f04 36%, f06 48% = 329,624 bars), so it had no early reading at all; f06 has 75% of the bars every other set trains on at f02. Read after the early verdict was committed and before any depth053 skill result was computed (all 62 early cells were not_covered).",
    "effect": "depth053 early = f06 only; late f08 / f11 / f14 (449,537 / 616,785 / 766,301 bars)."
   }
+ ],
+ "addenda": [
+  {
+   "id": "addendum1",
+   "date": "2026-11-20",
+   "what": "representation study: does raw8's normalisation lose information, and does a better representation of the same OHLCV carry more?",
+   "sets": {
+    "raw8_plus": "raw8 + long-window volume level (2016-bar z of log volume and log dollar volume), log dollar volume, log(close / 30-day mean close), gap and zero-volume flags",
+    "har": "log returns over 1/4/16/64/256 bars, log realised vol over 4/16/64/256, log Parkinson vol over 16/64/256, log(rv16 / (rv256 * sqrt(16/256)))"
+   },
+   "labels": "the 58-label grid only (no CCA-proposed labels); break-evens are the committed grid oracle results",
+   "comparison": "paired tree own-AUC difference vs raw8 on identical bars, per label type (direction / volatility), with the CI of the averaged paired day-block draws; information loss = raw8_plus > raw8 with CI > 0; better representation = har > raw8 with CI > 0",
+   "verdict": "same early / late rule as the study (amendment 3); the two sets form their own Holm family (addendum1); the main and count families are unchanged",
+   "registered_before": "any addendum-1 input was built or any result computed (main study complete: 40291192 early, 600f4494 late)"
+  }
  ]
 }
