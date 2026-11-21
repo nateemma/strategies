@@ -1,0 +1,328 @@
+{
+ "audit": {
+  "neutral_equals_control": true,
+  "neutral_trades": 107,
+  "wf_xa": {
+   "trades": 589,
+   "no_score_share": 0.0,
+   "executed_below_threshold": 0
+  },
+  "wf_har": {
+   "trades": 576,
+   "no_score_share": 0.0,
+   "executed_below_threshold": 0
+  }
+ },
+ "wf_xa": {
+  "early": {
+   "folds": [
+    "f00",
+    "f01",
+    "f02",
+    "f03",
+    "f04",
+    "f05",
+    "f06",
+    "f07"
+   ],
+   "n": {
+    "w_free_b150w": 504,
+    "wf_xa": 293
+   },
+   "kept_share_vs_ctl": 0.5813,
+   "net5": {
+    "w_free_b150w": 972.15,
+    "wf_xa": 725.33
+   },
+   "net15": 639.33,
+   "pp_of_2500": -9.87,
+   "pct_per_year_vs_ctl": -5.01,
+   "net5_per_10k_stake_hours": {
+    "w_free_b150w": 13.5051,
+    "wf_xa": 18.3083
+   },
+   "placebo_net5_mean": 805.19,
+   "placebo_net5_sd": 86.32,
+   "placebo_kept_share_mean": 0.8268,
+   "rank_among_placebos": 9,
+   "minus_placebo_mean": -79.86,
+   "minus_placebo_mean_ci": [
+    -321.402,
+    186.799
+   ],
+   "minus_control": -246.83,
+   "minus_control_ci": [
+    -496.786,
+    55.033
+   ],
+   "per_fold_net5": {
+    "f00": {
+     "w_free_b150w": 57.5,
+     "wf_xa": 39.2
+    },
+    "f01": {
+     "w_free_b150w": 86.46,
+     "wf_xa": 98.97
+    },
+    "f02": {
+     "w_free_b150w": 58.34,
+     "wf_xa": 42.71
+    },
+    "f03": {
+     "w_free_b150w": 136.84,
+     "wf_xa": 104.42
+    },
+    "f04": {
+     "w_free_b150w": 228.13,
+     "wf_xa": 195.61
+    },
+    "f05": {
+     "w_free_b150w": 26.44,
+     "wf_xa": -6.2
+    },
+    "f06": {
+     "w_free_b150w": 110.68,
+     "wf_xa": 81.68
+    },
+    "f07": {
+     "w_free_b150w": 267.76,
+     "wf_xa": 168.94
+    }
+   }
+  },
+  "late": {
+   "folds": [
+    "f08",
+    "f09",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14"
+   ],
+   "n": {
+    "w_free_b150w": 478,
+    "wf_xa": 296
+   },
+   "kept_share_vs_ctl": 0.6192,
+   "net5": {
+    "w_free_b150w": 83.07,
+    "wf_xa": 272.23
+   },
+   "net15": 185.55,
+   "pp_of_2500": 7.57,
+   "pct_per_year_vs_ctl": 4.39,
+   "net5_per_10k_stake_hours": {
+    "w_free_b150w": 1.1632,
+    "wf_xa": 6.4144
+   },
+   "placebo_net5_mean": -29.98,
+   "placebo_net5_sd": 88.03,
+   "placebo_kept_share_mean": 0.8025,
+   "rank_among_placebos": 1,
+   "minus_placebo_mean": 302.2,
+   "minus_placebo_mean_ci": [
+    44.697,
+    602.932
+   ],
+   "minus_control": 189.15,
+   "minus_control_ci": [
+    -63.38,
+    474.161
+   ],
+   "per_fold_net5": {
+    "f08": {
+     "w_free_b150w": 158.45,
+     "wf_xa": 155.36
+    },
+    "f09": {
+     "w_free_b150w": 66.81,
+     "wf_xa": 23.77
+    },
+    "f10": {
+     "w_free_b150w": -1.89,
+     "wf_xa": -7.83
+    },
+    "f11": {
+     "w_free_b150w": -114.96,
+     "wf_xa": 23.04
+    },
+    "f12": {
+     "w_free_b150w": 56.96,
+     "wf_xa": 75.49
+    },
+    "f13": {
+     "w_free_b150w": -37.5,
+     "wf_xa": 43.0
+    },
+    "f14": {
+     "w_free_b150w": -44.79,
+     "wf_xa": -40.6
+    }
+   }
+  },
+  "conditions": {
+   "early_a": false,
+   "early_b": false,
+   "late_a": true,
+   "late_b": true
+  },
+  "verdict": "FAIL"
+ },
+ "wf_har": {
+  "early": {
+   "folds": [
+    "f00",
+    "f01",
+    "f02",
+    "f03",
+    "f04",
+    "f05",
+    "f06",
+    "f07"
+   ],
+   "n": {
+    "w_free_b150w": 504,
+    "wf_har": 272
+   },
+   "kept_share_vs_ctl": 0.5397,
+   "net5": {
+    "w_free_b150w": 972.15,
+    "wf_har": 564.29
+   },
+   "net15": 484.67,
+   "pp_of_2500": -16.31,
+   "pct_per_year_vs_ctl": -8.28,
+   "net5_per_10k_stake_hours": {
+    "w_free_b150w": 13.5051,
+    "wf_har": 14.7868
+   },
+   "placebo_net5_mean": 805.19,
+   "placebo_net5_sd": 86.32,
+   "placebo_kept_share_mean": 0.8268,
+   "rank_among_placebos": 11,
+   "minus_placebo_mean": -240.89,
+   "minus_placebo_mean_ci": [
+    -443.918,
+    -37.471
+   ],
+   "minus_control": -407.86,
+   "minus_control_ci": [
+    -618.643,
+    -184.147
+   ],
+   "per_fold_net5": {
+    "f00": {
+     "w_free_b150w": 57.5,
+     "wf_har": 24.26
+    },
+    "f01": {
+     "w_free_b150w": 86.46,
+     "wf_har": 92.59
+    },
+    "f02": {
+     "w_free_b150w": 58.34,
+     "wf_har": 41.38
+    },
+    "f03": {
+     "w_free_b150w": 136.84,
+     "wf_har": 81.81
+    },
+    "f04": {
+     "w_free_b150w": 228.13,
+     "wf_har": 190.76
+    },
+    "f05": {
+     "w_free_b150w": 26.44,
+     "wf_har": -22.07
+    },
+    "f06": {
+     "w_free_b150w": 110.68,
+     "wf_har": 59.85
+    },
+    "f07": {
+     "w_free_b150w": 267.76,
+     "wf_har": 95.72
+    }
+   }
+  },
+  "late": {
+   "folds": [
+    "f08",
+    "f09",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14"
+   ],
+   "n": {
+    "w_free_b150w": 478,
+    "wf_har": 304
+   },
+   "kept_share_vs_ctl": 0.636,
+   "net5": {
+    "w_free_b150w": 83.07,
+    "wf_har": 124.79
+   },
+   "net15": 36.54,
+   "pp_of_2500": 1.67,
+   "pct_per_year_vs_ctl": 0.97,
+   "net5_per_10k_stake_hours": {
+    "w_free_b150w": 1.1632,
+    "wf_har": 2.8002
+   },
+   "placebo_net5_mean": -29.98,
+   "placebo_net5_sd": 88.03,
+   "placebo_kept_share_mean": 0.8025,
+   "rank_among_placebos": 2,
+   "minus_placebo_mean": 154.77,
+   "minus_placebo_mean_ci": [
+    -28.748,
+    348.849
+   ],
+   "minus_control": 41.72,
+   "minus_control_ci": [
+    -149.206,
+    256.886
+   ],
+   "per_fold_net5": {
+    "f08": {
+     "w_free_b150w": 158.45,
+     "wf_har": 126.4
+    },
+    "f09": {
+     "w_free_b150w": 66.81,
+     "wf_har": 24.68
+    },
+    "f10": {
+     "w_free_b150w": -1.89,
+     "wf_har": 0.0
+    },
+    "f11": {
+     "w_free_b150w": -114.96,
+     "wf_har": -48.07
+    },
+    "f12": {
+     "w_free_b150w": 56.96,
+     "wf_har": 57.78
+    },
+    "f13": {
+     "w_free_b150w": -37.5,
+     "wf_har": -44.6
+    },
+    "f14": {
+     "w_free_b150w": -44.79,
+     "wf_har": 8.59
+    }
+   }
+  },
+  "conditions": {
+   "early_a": false,
+   "early_b": false,
+   "late_a": true,
+   "late_b": false
+  },
+  "verdict": "FAIL"
+ }
+}
