@@ -16,7 +16,7 @@ import sys
 from research.model_check.core.busy import busy, committed_and_clean
 from research.wsizer.build import HERE, STRAT, runs
 
-ORDER = ("rs_neutral", "rs_xa", "rs_har", *[f"rsp{k:02d}" for k in range(1, 11)])
+ORDER = ("rs_neutral", "rs_xa", "rs_har", *[f"rsp{k:02d}" for k in range(1, 11)], "rs_harxa")
 
 
 def main(argv=None) -> int:
@@ -25,8 +25,9 @@ def main(argv=None) -> int:
     ap.add_argument("--user-approved", action="store_true")
     a = ap.parse_args(argv)
     bad = []
-    if not committed_and_clean(HERE / "preregistration.json"):
-        bad.append("preregistration.json is not committed and clean")
+    for pr in ("preregistration.json", "preregistration_harxa.json"):
+        if not committed_and_clean(HERE / pr):
+            bad.append(f"{pr} is not committed and clean")
     if not a.user_approved:
         bad.append("--user-approved not given (NNNC suspension)")
     if not os.environ.get("FREQTRADE__API_SERVER__JWT_SECRET_KEY"):

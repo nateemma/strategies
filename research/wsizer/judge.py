@@ -13,7 +13,7 @@ import pandas as pd
 from research.wfilter.judge import CONTROL, FOLDS, _key, cap_time, ci, trades
 from research.wsizer.build import HERE, TABLE, WF
 
-ARMS = ("rs_xa", "rs_har")
+ARMS = ("rs_xa", "rs_har", "rs_harxa")   # rs_harxa: preregistration_harxa.json (judged by the same rule)
 PLACEBOS = tuple(f"rsp{k:02d}" for k in range(1, 11))
 VERDICT = HERE / "verdict.json"
 

@@ -20,7 +20,7 @@ DOC = "(feature 061, research/wsizer/build.py; GENERATED, preregistration.json)"
 BASE = "NNNC_W_FREE"
 SRC_PLAN = "plan_w_free_b150w.json"
 ALL = tuple(f"f{i:02d}" for i in range(15))
-TABLE = {"xa": "raw8_xa", "har": "har"}
+TABLE = {"xa": "raw8_xa", "har": "har", "harxa": "har_xa"}   # harxa: preregistration_harxa.json
 SEEDS = {k: 610 + k for k in range(1, 11)}
 
 
@@ -50,10 +50,20 @@ def runs() -> dict:
 
 
 def check_tables() -> None:
+    """060's tables must match its tables.json; a later table (har_xa) is recorded in tables_added.json on first
+    build and must match it afterwards"""
     want = json.loads((WF / "tables.json").read_text())
-    for name, h in want.items():
-        if hashlib.sha256((WF / name).read_bytes()).hexdigest() != h:
-            raise SystemExit(f"REFUSED: {name} differs from 060's tables.json")
+    added_p = HERE / "tables_added.json"
+    added = json.loads(added_p.read_text()) if added_p.exists() else {}
+    for s in TABLE.values():
+        name = f"scores_{s}.feather"
+        h = hashlib.sha256((WF / name).read_bytes()).hexdigest()
+        ref = want.get(name, added.get(name))
+        if ref is None:
+            added[name] = h
+        elif h != ref:
+            raise SystemExit(f"REFUSED: {name} differs from its recorded sha256")
+    added_p.write_text(json.dumps(added, indent=1) + "\n")
 
 
 def main() -> int:
