@@ -1,0 +1,13 @@
+{
+ "feature": "065 Coinbase-gap sizer (061 sizer, 064 score)",
+ "status": "REGISTERED 2026-11-21 on commit, BEFORE the score table or any rs_cbgap backtest exists. User 2026-11-21: 'start with 1' -- option 1 after 064 = the Coinbase gap as a capital-neutral sizer on w_free. The NNNC suspension is lifted for this arm (--user-approved; user-approved feature).",
+ "arm": "rs_cbgap = NNNC_RS_CBGAP: 061's ScoreSizerMixin on w_free_b150w; score = 064's Coinbase gap at the signal bar t, gap_t = log((coinbase close_t / USDT-USD close_t) / binance.us close_t) (both bar-t closes, known at t's close; entry at t+1 open as for every arm); no score where the Coinbase bar is missing or has volume 0 (':na', weight 1). hi iff gap_t >= the fold's threshold = median gap at the PREVIOUS fold's w_free_b150w signal bars (f00: the last 2022 fold of w_free_y22_b150w), the 060/061 threshold rule. Weights x1.333 / x0.667 at s = 0.5. Higher gap = binance.us below the leading venue = up-weight (064's sign; fixed here, no sign search).",
+ "table": "research/xvenue/cbgap_table.py writes research/wfilter/results/scores_cbgap.feather (pair, date, fold_id, score) and thresholds_cbgap.json; sha256 recorded in research/wsizer/tables_added.json by wsizer/build.py before the arm runs",
+ "control_placebos": "the same control (w_free_b150w recorded) and the same ten day-block placebo sizers rsp01..rsp10 already run for 061 (not re-run)",
+ "instrument": "061's checks unchanged (entries >= 98% matched, capital +-10% per half, dose >= 1.5 / no untagged, tag == score on >= 99%, no-score <= 1%)",
+ "rule": "061's rule unchanged: in BOTH halves (a) net5 > w_free_b150w and (b) daily net5 minus the placebo-mean daily net5, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+ "reported": "per half: %/yr vs control, rank among the 10 placebos, hi vs lo net per trade, capped hi entries, per-fold net; beside rs_xa / rs_har / rs_harxa",
+ "disclosure": "NOT blind: 063/064 read the gap's forward returns on these bars (from the next us open), and 061's three arms have been read. The book's entries are reversion dips; whether a large gap at a dip helps its trades was not measured.",
+ "next": "PASS or not, the user asked for the other two 064 options as well if 'there is something here': (2) the binance.us spread on large-gap bars and (3) a pre-registered 16/32-bar horizon screen.",
+ "adoption": "none; a PASS also needs a live Coinbase feed in the strategy (not built)."
+}
