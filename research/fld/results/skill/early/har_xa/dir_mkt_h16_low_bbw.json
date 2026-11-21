@@ -1,0 +1,98 @@
+{
+ "status": "ok",
+ "label": "dir_mkt_h16_low_bbw",
+ "set": "har_xa",
+ "era": "early",
+ "type": "direction",
+ "h": 16,
+ "folds": [
+  "f02",
+  "f04",
+  "f06"
+ ],
+ "coverage": {
+  "f02": {
+   "train_share": 1.0,
+   "test_share": 1.0,
+   "covered": true
+  },
+  "f04": {
+   "train_share": 1.0,
+   "test_share": 1.0,
+   "covered": true
+  },
+  "f06": {
+   "train_share": 1.0,
+   "test_share": 1.0,
+   "covered": true
+  }
+ },
+ "train_share_class2": {
+  "f02": 0.5489886219974716,
+  "f04": 0.5432140445644834,
+  "f06": 0.5476483624722974
+ },
+ "coverage_rule": "share",
+ "features": 273,
+ "info": {
+  "kind": "narrow",
+  "base_columns": 39
+ },
+ "learners": {
+  "linear": {
+   "own_auc": {
+    "value": 0.56085,
+    "ci": [
+     0.53,
+     0.59138
+    ],
+    "n_bars": 16500,
+    "positives": 8833
+   },
+   "return_auc": {
+    "value": 0.51398,
+    "ci": [
+     0.49121,
+     0.53713
+    ],
+    "n_bars": 177219,
+    "positives": 87576
+   },
+   "top_decile_net_bp": {
+    "value": 7.806,
+    "ci": [
+     -5.12489,
+     22.55394
+    ]
+   }
+  },
+  "tree": {
+   "own_auc": {
+    "value": 0.57371,
+    "ci": [
+     0.54624,
+     0.60109
+    ],
+    "n_bars": 16500,
+    "positives": 8833
+   },
+   "return_auc": {
+    "value": 0.51497,
+    "ci": [
+     0.4936,
+     0.53606
+    ],
+    "n_bars": 177219,
+    "positives": 87576
+   },
+   "top_decile_net_bp": {
+    "value": 4.033,
+    "ci": [
+     -5.4925,
+     15.1233
+    ]
+   }
+  }
+ },
+ "seconds": 4.9
+}

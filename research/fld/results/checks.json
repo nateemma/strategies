@@ -803,6 +803,46 @@
     }
    },
    "base_columns": 13
+  },
+  "har_xa": {
+   "causal": {
+    "input_set": "har_xa",
+    "pass": true,
+    "first_changed_before_k": null
+   },
+   "coverage": {
+    "f02": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f04": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f06": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f08": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f11": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f14": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    }
+   },
+   "base_columns": 39
   }
  },
  "label_kinds": {
