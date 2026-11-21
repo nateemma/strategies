@@ -143,6 +143,7 @@ def _builtin_inputs() -> None:
     register_inputs("raw8", "NNNC_ForwardMAE_Raw")        # the 8 raw price features
     register_inputs("raw8_xa", "NNNC_ForwardMAE_Raw", extra=xasset_extra)   # + mt2dxa's 26 cross-asset columns
     register_inputs("har", "NNNC_HAR")                    # 059 addendum 1: multi-scale returns / realised / Parkinson vol
+    register_inputs("har_xa", "NNNC_HAR", extra=xasset_extra)   # 059 addendum 2: har + mt2dxa's 26 cross-asset columns
 
 
 def inputs(name: str) -> InputEntry:

@@ -74,6 +74,7 @@ def _rows_at(dz, pair_dates: pd.DataFrame):
 
 def run(set_name: str) -> dict:
     from research.fld import addendum_repr  # noqa: F401  (har)
+    from research.fld import addendum_xa  # noqa: F401  (har_xa)
     from research.fld import builtin  # noqa: F401
     from research.fld import design as DZ
     from research.fld import labels as L

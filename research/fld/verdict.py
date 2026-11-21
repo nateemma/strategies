@@ -44,9 +44,12 @@ def _family(set_name: str, r: dict) -> str:
     """Holm family: amendment 4's count-covered sets and addendum 1's representation sets are tested apart from the
     committed main family."""
     from research.fld.addendum_repr import ADDENDUM_SETS
+    from research.fld.addendum_xa import ADDENDUM2_SETS
 
     if set_name in ADDENDUM_SETS:
         return "addendum1"
+    if set_name in ADDENDUM2_SETS:
+        return "addendum2"
     return "count" if r.get("coverage_rule") == "count" else "main"
 
 
@@ -80,7 +83,7 @@ def early(proposed_choice: dict | None = None) -> dict:
                      family=_family(s, r))
             scored.append(c)
         cells.append(c)
-    fam = {k: [c for c in scored if c["family"] == k] for k in ("main", "count", "addendum1")}   # separate Holm
+    fam = {k: [c for c in scored if c["family"] == k] for k in ("main", "count", "addendum1", "addendum2")}   # separate Holm
     for group in fam.values():
         for c, a in zip(group, holm([c["p"] for c in group]) if group else []):
             c["p_holm"] = a
@@ -95,6 +98,9 @@ def early(proposed_choice: dict | None = None) -> dict:
            "addendum1_family": {"n_scored": len(fam["addendum1"]),
                                 "n_early_pass": sum(c.get("early_pass", False) for c in fam["addendum1"]),
                                 "sets": sorted({c["set"] for c in fam["addendum1"]})},
+           "addendum2_family": {"n_scored": len(fam["addendum2"]),
+                                "n_early_pass": sum(c.get("early_pass", False) for c in fam["addendum2"]),
+                                "sets": sorted({c["set"] for c in fam["addendum2"]})},
            "proposed_label_choice": proposed_choice or {}}
     R.write_json(EARLY, out)
     return out

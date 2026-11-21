@@ -19,6 +19,7 @@ from research.fld import runner as R
 
 R.light_mode()
 from research.fld import addendum_repr  # noqa: E402,F401  (addendum 1 input sets)
+from research.fld import addendum_xa  # noqa: E402,F401  (addendum 2 input set)
 
 
 def _sets(arg: str) -> list[str]:
