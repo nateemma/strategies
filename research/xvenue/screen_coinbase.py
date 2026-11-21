@@ -62,8 +62,19 @@ def _tradable(T: pd.DataFrame, top: str, rng) -> dict:
     return out
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    """--h 16,32 --tag horizon: 067 (preregistration_horizon.json); default = 064"""
+    import argparse
+
     from research.wfilter.scores import plan_folds
+
+    global H
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--h", default="")
+    ap.add_argument("--tag", default="coinbase")
+    a = ap.parse_args(argv)
+    if a.h:
+        H = tuple(int(x) for x in a.h.split(","))
 
     rng = np.random.default_rng(1)
     usdt = _cb("USDT-USD").close
@@ -91,7 +102,7 @@ def main() -> int:
             k = E[["gap", f"ro_{h}"]].notna().all(axis=1)
             ic, ci = _boot_ic(E.gap[k].to_numpy(), E[f"ro_{h}"][k].to_numpy(), E.day[k].to_numpy(), rng)
             r["C1_ic"][f"h{h}"] = {"ic": round(ic, 4), "ci": [round(v, 4) for v in ci]}
-        r["C1_present"] = bool(r["C1_ic"]["h2"]["ci"][0] > 0)
+        r["C1_present"] = bool(r["C1_ic"][f"h{2 if 2 in H else H[0]}"]["ci"][0] > 0)
         r["C2"] = _tradable(E, "top", rng)
         h_ok = [h for h in H if all(r["C2"][g][f"h{h}"]["pass"] for g in ("all", "non_stale", "ex_thin"))]
         r["C2_pass_h"] = h_ok
@@ -102,12 +113,12 @@ def main() -> int:
                                                     "global": round(float(B[B.top_g][f"ro_{h}"].mean() * 1e4), 2)}
                                            for h in H},
                    "top_overlap_share": round(float((B.top & B.top_g).sum() / max(B.top_g.sum(), 1)), 4)}
-        r["per_pair"] = {s: {"ic_h2": round(float(E[E.pair == s][["gap", "ro_2"]].corr(method="spearman").iloc[0, 1]), 4),
-                             "top_gross_h8_bp": round(float(E[(E.pair == s) & E.top].ro_8.mean() * 1e4), 1),
+        r["per_pair"] = {s: {f"ic_h{H[0]}": round(float(E[E.pair == s][["gap", f"ro_{H[0]}"]].corr(method="spearman").iloc[0, 1]), 4),
+                             f"top_gross_h{H[-1]}_bp": round(float(E[(E.pair == s) & E.top][f"ro_{H[-1]}"].mean() * 1e4), 1),
                              "top_n": int((E[(E.pair == s)].top).sum())} for s in PAIRS}
         q = E[E.top].trades.rank(pct=True)
-        r["C2_h4_gross_by_trades_tercile_bp"] = {
-            n: round(float(E[E.top].ro_4[(q > a) & (q <= b)].mean() * 1e4), 2)
+        r[f"C2_h{H[0]}_gross_by_trades_tercile_bp"] = {
+            n: round(float(E[E.top][f"ro_{H[0]}"][(q > a) & (q <= b)].mean() * 1e4), 2)
             for n, a, b in (("low", 0, 1 / 3), ("mid", 1 / 3, 2 / 3), ("high", 2 / 3, 1))}
         r["xcorr_us_on_lagged_coinbase"] = {f"lag{L_}": round(float(E[["ru", f"rc_lag{L_}"]].dropna().corr().iloc[0, 1]), 4)
                                             for L_ in range(5)}
@@ -117,11 +128,11 @@ def main() -> int:
     out["C2_pass_h_both"] = both
     out["verdict"] = "PASS" if both else "FAIL"
     OUT.mkdir(exist_ok=True)
-    (OUT / "screen_coinbase.json").write_text(json.dumps(out, indent=1) + "\n")
+    (OUT / f"screen_{a.tag}.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: out[k] for k in ("C1_present_both", "C2_pass_h_both", "verdict")}))
     for era in ("early", "late"):
         r = out["eras"][era]
-        print(era, "IC h2", r["C1_ic"]["h2"], "| net", {h: r["C2"]["all"][h]["net_bp"] for h in r["C2"]["all"]},
+        print(era, "IC", r["C1_ic"], "| net", {h: r["C2"]["all"][h]["net_bp"] for h in r["C2"]["all"]},
               "| ex_thin", {h: r["C2"]["ex_thin"][h]["net_bp"] for h in r["C2"]["ex_thin"]}, "| C3", r["C3"])
     return 0
 
