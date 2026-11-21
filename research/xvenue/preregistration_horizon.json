@@ -1,0 +1,9 @@
+{
+ "feature": "067 Coinbase gap at 16/32-bar horizons (063/064 option 3)",
+ "status": "REGISTERED 2026-11-21 on commit, BEFORE any 16- or 32-bar statistic is computed. User request as 066.",
+ "label": "NOT blind: same bars, folds and gap as 064 (whose gross was still rising at h = 8).",
+ "method": "064's screen_coinbase unchanged except h in (16, 32): entry at the next binance.us open, target ro_h = log(us_close_{t+h} / us_open_{t+1}), per-fold top-decile cut from the training span, 30 bp round trip, day bootstrap, Holm over the two horizons within era",
+ "rule": "PASS if some h in (16, 32) has Holm p < 0.05 and CI lower > 0 in BOTH eras on all three subsets (all, non-stale, ex ZEC/AAVE/NEAR) -- 064's rule",
+ "disclosure": "Horizons chosen after seeing 064's h = 1..8 profile. A 16-32 bar hold overlaps the book's own holding period; a PASS is a standalone data finding, not a book arm.",
+ "adoption": "none."
+}

@@ -1,0 +1,12 @@
+{
+ "feature": "066 binance.us quoted cost on large-gap bars (063/064 option 2)",
+ "status": "REGISTERED 2026-11-21 on commit, BEFORE any depth snapshot is joined to a Coinbase gap. User 2026-11-21: 'start with 1, but assuming there is something here the other items look good too'; 065 rank 1/11 both halves and additive to rs_xa. Coinbase top-up download 2026-09-08 .. now (user: 'ok to download more coinbase data if needed').",
+ "label": "FORWARD and out of sample: the 036 live1 depth recordings (2026-10-16 onward) postdate every fold and every 063-065 statistic.",
+ "data": "data/live_nnnc/live1/depth-*.jsonl.gz, trigger 'schedule' rows (20-level binance.us book at each 15m boundary T, all 10 pairs); Coinbase 15m candles; USDT-USD",
+ "features": "at boundary T: gap_last = log(cb_usdt of the bar ending at T / binance.us last close of that bar) (as 064) and gap_mid = log(cb_usdt / binance.us book mid at T)",
+ "cut": "top decile = gap_last >= the 90th percentile of 064's gap over fold f14's test window (fixed before the join)",
+ "measures": "per top-decile snapshot and h = 4, 8, 16: (a) mid-to-mid return mid_{T+h}/mid_T; (b) round trip = sell VWAP at T+h (walk bids, stake 150) / buy VWAP at T (walk asks, stake 150); (c) half-spread and walk cost at entry; all in bp, pooled and per pair, with day-bootstrap CIs (2000, seed 1)",
+ "questions": "Q1 how much of the last-trade gap is present in the quote (gap_mid vs gap_last on the top decile); Q2 the realised round-trip cost on large-gap bars vs the 30 bp assumption; Q3 the round-trip net (b) on the top decile vs all snapshots",
+ "rule": "descriptive (about 37 days; ~10% of ~35k pair-snapshots): no pass/fail. Reported as the cost input for any gap arm; a top-decile round-trip net (b) at h = 8 with CI lower > 0 is noted as 'forward-consistent'.",
+ "adoption": "none."
+}
