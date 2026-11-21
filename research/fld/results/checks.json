@@ -721,6 +721,88 @@
     }
    },
    "base_columns": 4
+  },
+  "raw8_plus": {
+   "causal": {
+    "input_set": "raw8_plus",
+    "pass": true,
+    "first_changed_before_k": null,
+    "first_truncation_diff": null
+   },
+   "coverage": {
+    "f02": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f04": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f06": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f08": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f11": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f14": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    }
+   },
+   "base_columns": 14
+  },
+  "har": {
+   "causal": {
+    "input_set": "har",
+    "pass": true,
+    "first_changed_before_k": null,
+    "first_truncation_diff": null
+   },
+   "coverage": {
+    "f02": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f04": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f06": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f08": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f11": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f14": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    }
+   },
+   "base_columns": 13
   }
  },
  "label_kinds": {
