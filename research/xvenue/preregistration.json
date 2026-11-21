@@ -1,0 +1,21 @@
+{
+ "feature": "063-cross-venue-lead-lag",
+ "status": "REGISTERED 2026-11-21 on commit, before any cross-venue statistic is computed. User 2026-11-21: 'on 62, yes, start with option 1, then coinbase if it looks promising' -- option 1 = Binance global historical data as the leading venue for binance.us. No download is needed: 035 (research/new_inputs/fetch.py) already fetched data.binance.vision spot 15m klines for the 10 book pairs + BTC/ETH, 2021-01-01 .. 2026-09-07 (sha256-verified), and binance.us API 15m klines with per-bar trade counts. CPU-only, no freqtrade, no NNNC model: not covered by the NNNC suspension.",
+ "label": "PROVISIONAL; NOT blind: 059 read dir_mkt skill on the same bars; 035 read the global order-flow inputs (taker share, trade counts, global/US volume) -- not the price gap studied here.",
+ "question": "Does Binance global's 15m price lead binance.us's for the 10 book pairs, so that the gap between the venues predicts the binance.us pair's next 1..8 bars (a) above chance, (b) after a 30 bp round trip, and (c) does it account for 062's dir_mkt_h8 skill? Lead-lag here is the data question; whether it can be traded live is a separate question (execution at the binance.us quote, not the last trade).",
+ "data": {
+  "global": "data/external/global_spot/<PAIR>USDT/*.zip, 15m closes (open_time in ms before 2025, us from 2025); a 15m bar is aligned by its open time",
+  "us": "the backtests' own binance.us 15m candles (user_data/data/binanceus/<PAIR>_USDT-15m.feather) for prices; data/external/us_spot/<PAIR>USDT/klines.jsonl for per-bar trade counts",
+  "span": "the 15 w_free fold test windows f00..f14 (early f00..f07, late f08..f14), cut at 2026-09-07 23:45 (f14 loses its last days; reported)"
+ },
+ "features": "at bar t (both venues' bar t closed): gap_t = log(close_global_t / close_us_t); dg_k = global k-bar log return - us k-bar log return, k = 1, 2, 4, 8. All causal.",
+ "targets": "us forward log return r_h = log(close_us_{t+h} / close_us_t), h = 1, 2, 4, 8; 059's dir_mkt_h8_all class 2 vs rest (research/fld)",
+ "tests": {
+  "T1_leadlag": "per era, Spearman IC of gap_t and of dg_1 with r_h, pooled over pairs; 2000-draw calendar-day bootstrap CI (seed 1). Lead-lag PRESENT if the IC CI lower bound > 0 for gap at h = 1 in BOTH eras.",
+  "T2_tradable": "per fold, deciles of gap from the fold's TRAINING span (bars before the test window, causal); top-decile test bars: mean r_h minus 30 bp, per era, same bootstrap; Holm over h = 1, 2, 4, 8 within each era. PROMISING (-> the Coinbase step) if some h has Holm-adjusted p < 0.05 and CI lower > 0 in BOTH eras, AND the same holds on bars whose us bar t had >= the pair's median trade count (not stale prints).",
+  "T3_explains_dir_mkt": "own AUC on dir_mkt_h8_all (class 2 vs rest) of (i) dg_8 alone, (ii) gap alone, (iii) a per-fold HGB (200 / depth 3 / lr .05) on [gap, dg_1, dg_2, dg_4, dg_8] fitted on the fold's training span; reported beside 059's raw8_xa tree (.622 early / .638 late). Descriptive: the share of the skill a cross-venue gap reproduces."
+ },
+ "reported": "per era and h: IC and top-decile gross / net with CIs, by us trade-count tercile of bar t; share of bars with |gap| > 30 bp; per-pair IC; the 1..4-bar cross-correlation of us and global returns; coverage per pair and fold",
+ "next": "PROMISING -> register the Coinbase step (Coinbase public 15m candles as the US-accessible leading venue; needs a download, asked first). Not promising -> report; no further step is implied.",
+ "adoption": "none. A PROMISING result is a data finding; trading it needs the live-execution check (quote vs last trade) and a leading-venue feed that is legally accessible (not Binance global from the US)."
+}
