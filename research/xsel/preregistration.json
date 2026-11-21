@@ -1,0 +1,29 @@
+{
+ "feature": "062-dir-mkt-selector",
+ "status": "REGISTERED 2026-11-21 on commit, before any dir_mkt score table, weight table or 062 arm result exists, and before 061's verdict.json is read. User 2026-11-21: 'yes, register the dir_mkt selector study'. The NNNC suspension is lifted for this feature only (run with --user-approved).",
+ "label": "PROVISIONAL -- one book (w_free at stake 150, wallet 2500), halves as the persistence test; NOT blind: 059 read dir_mkt skill on folds f02/f04/f06 and f08/f11/f14.",
+ "question": "059's only direction-type label whose skill holds late is market-relative direction (dir_mkt_h8_all: the pair's 8-bar return minus the market's, vol-scaled, > +0.5 / < -0.5). Valued long-only it lost; valued as a RELATIVE bet it was never measured. On w_free_b150w, does tilting stake toward the entries predicted to beat the market -- (a) among entries opened on the same signal bar, which cancels the shared market move, and (b) across all entries at a causal threshold -- beat the unweighted book and random tilts of the same form, in both halves?",
+ "disclosure": "Read before this file: 059 skill (tree own AUC, class 2 vs rest) dir_mkt_h8_all raw8_xa .622 [.611,.632] early / .638 [.625,.651] late, raw8 .609/.625, aro24 .601/.615; long-only realised value early raw8_xa -3.41 bp [-8.16,+1.66] (not_feasible). The book's shape (no P&L): 10 pairs and 10 slots, so candidates never compete for a slot; 124 of 790 signal bars carry >= 2 entries (316 of 982 trades); hold length median 30 bars (10% 4, 25% 8, 75% 69, 90% 96). Selection among slot-limited candidates is therefore not possible on this book; (a) is the causal selector form (same-bar stake reweighting).",
+ "score": "research/wfilter/scores.py run() with label dir_mkt_h8_all and set raw8_xa (060's procedure unchanged: per w_free fold f00..f14, 059's tree on the fold's purged training rows, class 2 = beats the market vs rest, every test bar scored); no offline P&L is computed for 062 (offline=False).",
+ "weights": {
+  "xs_bar": "on a control signal bar with k >= 2 entries: w = 2 for entries whose score >= the bar's median entry score, 1 otherwise, divided by the bar's mean w (stake-neutral within the bar); single-entry bars w = 1",
+  "xs_size": "every entry: threshold = the median of the fold model's scores at the previous fold's control signal bars (for f00 the last 2022 fold of w_free_y22_b150w); w = 2/1.5 (x1.333) at or above, 1/1.5 (x0.667) below; no score -> 1",
+  "table": "research/xsel/build.py writes one (pair, signal bar, weight) table per arm from the score table and w_free_b150w's recorded entries (a signal bar's entry set is known at that bar's close; a sizer leaves entries unchanged, checked by iv). NNNC/_weight_sizer.py WeightSizerMixin tags each signal row ':w<weight>' from the table and scales the stake by it (missing row -> 1)."
+ },
+ "config_folds": "config_wf_b150w.json (stake 150, wallet 2500; max stake per entry 150 x 2 x k/(k+1) at k = 2 is 200; 10 open <= 2000 < 2475 tradable); folds f00..f14 of plan_w_free_b150w.json; early f00..f07, late f08..f14; control = the recorded w_free_b150w results (not re-run)",
+ "arms": {
+  "xs_neutral": "all weights 1: instrument, f00 and f08; must equal w_free_b150w exactly",
+  "xs_bar": "PRIMARY: the same-bar selector",
+  "xs_size": "SECONDARY: the threshold sizer",
+  "xsp01 .. xsp10": "placebos for xs_bar: the bar's entries ranked by a seeded hash of (pair, bar) instead of the score, same weight rule, seeds 621..630",
+  "xs_size placebos": "061's rsp01..rsp10 (day-block hash < 0.5, x1.333 / x0.667: the same construction), reused as run for 061"
+ },
+ "instrument": "INSTRUMENT_FAILED (no P&L read) if: (i) xs_neutral differs from w_free_b150w on f00 or f08; (iv) any sized arm's or placebo's (pair, open_date) set matches < 98% of the control's; (v) mean stake per trade vs control outside +-10% in either half; (ii) the realised stake multiplier on control-matched trades equals the table weight within 1% on < 99% of trades; for xs_size > 1% of trades without a score.",
+ "net": "net5 = profit_abs - stake x 2 x 5 bps (judged); net15 reported",
+ "rule": {
+  "PASS": "for an arm, in BOTH halves: (a) arm net5 > w_free_b150w net5; (b) daily net5 of the arm minus the MEAN daily net5 of its ten placebos, 2000-draw calendar-day bootstrap (seed 1), CI lower bound > 0",
+  "reported": "rank among placebos; net5 per 10k stake-hours; for xs_bar the relative component (each multi-entry bar's sum of (w - 1) x net5, which is market-neutral within the bar) and the number of multi-entry bars per half; per-fold net5; pp of the 2500 wallet and %/yr (pp / 3.68); a lead-lag diagnostic: 059-style own AUC of the single causal feature -(pair 8-bar log return - market 8-bar log return) for dir_mkt_h8_all per era (how much of the skill is the pair catching up with a market move, i.e. non-synchronous prices on binance.us)",
+  "power": "xs_bar touches ~316 trades on ~124 bars; an INCONCLUSIVE-looking CI is the expected outcome unless the relative effect is large",
+  "multiplicity": "two arms on one rule; both reported, neither adopted -- a PASS makes the arm a candidate for a blind forward read"
+ }
+}
