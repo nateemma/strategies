@@ -1,0 +1,22 @@
+{
+ "feature": "064-coinbase-lead-lag (063 step 2)",
+ "status": "REGISTERED 2026-11-21 on commit, BEFORE the Coinbase download (user 2026-11-21: 'yes, ok to download coinbase data'). 063 was PROMISING by rule; its post-hoc audit (audit_fill.json) showed 22-29 bp of the top-decile gross is the binance.us close -> next-open jump, so this step judges from the NEXT binance.us OPEN only.",
+ "label": "PROVISIONAL; NOT blind: 063 read the Binance-global gap on the same binance.us bars and folds.",
+ "question": "Does Coinbase (a US-accessible venue) lead binance.us like Binance global does, with a gap that pays after costs when entered at the next binance.us bar's open?",
+ "data": {
+  "coinbase": "api.exchange.coinbase.com/products/<SYM>-USD/candles, granularity 900, 2021-01-01 .. 2026-09-07 23:45 UTC, 10 book pairs + USDT-USD; stored data/external/coinbase/<PRODUCT>.feather (time = bar open, UTC). A product's bars before its first Coinbase candle are missing (coverage reported per pair and fold).",
+  "us": "as 063 (binance.us feathers; us_spot klines.jsonl trade counts)",
+  "conversion": "cb_usdt_t = cb_close_t / usdtusd_close_t (binance.us quotes USDT); a bar with no USDT-USD close uses the last known within 4 bars, else missing",
+  "span": "063's 15 w_free fold test windows, early f00..f07 / late f08..f14, cut at 2026-09-07 23:45"
+ },
+ "features": "at bar t (both venues' bar t closed): gap_t = log(cb_usdt_t / us_close_t); missing if either close is missing or the Coinbase bar has volume 0",
+ "targets": "ro_h = log(us_close_{t+h} / us_open_{t+1}), h = 1, 2, 4, 8 (entry at the first binance.us trade after the signal)",
+ "tests": {
+  "C1_leadlag": "per era, Spearman IC of gap_t with ro_h, pooled; 2000-draw calendar-day bootstrap (seed 1). PRESENT if the CI lower bound > 0 at h = 2 in BOTH eras.",
+  "C2_tradable": "per fold, gap decile cut from the fold's training span (pooled pairs, 96-bar purge); top-decile test bars: mean ro_h - 30 bp, day bootstrap, Holm over h within era. PASS if some h has Holm p < 0.05 and CI lower > 0 in BOTH eras, AND the same h does on bars whose us bar t had >= the pair's median trade count, AND on the top decile with ZEC, AAVE, NEAR excluded (the three pairs whose 063 gap exceeded 30 bp on > 40% of bars).",
+  "C3_vs_global": "descriptive: same C1/C2 numbers for 063's Binance-global gap on the SAME bars (both gaps known), and the correlation of the two gaps; the share of the global gap's next-open top-decile gross that the Coinbase gap reproduces."
+ },
+ "reported": "per era, h and pair: IC, top-decile gross / net with CIs; break-even round-trip cost (gross) per h; per trade-count tercile; per-pair coverage; us/Coinbase return cross-correlation at lags 0..4",
+ "next": "PASS -> measure the binance.us quoted spread on large-gap bars (live depth recordings or a forward recording) before any strategy arm; the 30 bp cost is an assumption for these pairs. FAIL -> report.",
+ "adoption": "none."
+}
