@@ -29,6 +29,20 @@
    },
    "tag_matches_score": 1.0
   },
+  "rs_harxa": {
+   "trades": 982,
+   "entries_matched_share": 1.0,
+   "hi_share": 0.558,
+   "na_share": 0.0,
+   "untagged": 0,
+   "dose_hi_over_lo": 1.8141,
+   "capped_hi": 124,
+   "mean_stake_vs_ctl": {
+    "early": 0.9742,
+    "late": 1.0688
+   },
+   "tag_matches_score": 1.0
+  },
   "rsp01": {
    "trades": 981,
    "entries_matched_share": 0.999,
@@ -517,6 +531,187 @@
   },
   "conditions": {
    "early_a": false,
+   "early_b": false,
+   "late_a": true,
+   "late_b": true
+  },
+  "verdict": "FAIL"
+ },
+ "rs_harxa": {
+  "early": {
+   "folds": [
+    "f00",
+    "f01",
+    "f02",
+    "f03",
+    "f04",
+    "f05",
+    "f06",
+    "f07"
+   ],
+   "n": {
+    "w_free_b150w": 504,
+    "rs_harxa": 504
+   },
+   "net5": {
+    "w_free_b150w": 972.15,
+    "rs_harxa": 1020.67
+   },
+   "net15": 878.05,
+   "pp_of_2500": 1.94,
+   "pct_per_year_vs_ctl": 0.98,
+   "net5_per_10k_stake_hours": {
+    "w_free_b150w": 13.5051,
+    "rs_harxa": 14.7762
+   },
+   "hi_vs_lo_net5_per_trade": {
+    ":hi": 3.092,
+    ":lo": 1.078
+   },
+   "placebo_net5_mean": 964.76,
+   "placebo_net5_sd": 47.87,
+   "rank_among_placebos": 3,
+   "minus_placebo_mean": 55.91,
+   "minus_placebo_mean_ci": [
+    -75.324,
+    179.654
+   ],
+   "minus_control": 48.52,
+   "minus_control_ci": [
+    -69.299,
+    168.824
+   ],
+   "per_fold_net5": {
+    "f00": {
+     "w_free_b150w": 57.5,
+     "rs_harxa": 60.97
+    },
+    "f01": {
+     "w_free_b150w": 86.46,
+     "rs_harxa": 92.14
+    },
+    "f02": {
+     "w_free_b150w": 58.34,
+     "rs_harxa": 62.78
+    },
+    "f03": {
+     "w_free_b150w": 136.84,
+     "rs_harxa": 149.21
+    },
+    "f04": {
+     "w_free_b150w": 228.13,
+     "rs_harxa": 260.16
+    },
+    "f05": {
+     "w_free_b150w": 26.44,
+     "rs_harxa": 14.9
+    },
+    "f06": {
+     "w_free_b150w": 110.68,
+     "rs_harxa": 112.86
+    },
+    "f07": {
+     "w_free_b150w": 267.76,
+     "rs_harxa": 267.66
+    }
+   },
+   "fold_capital_normalised_net5": 1058.68,
+   "per_fold_mean_stake_vs_ctl": {
+    "f00": 0.908,
+    "f01": 1.03,
+    "f02": 1.103,
+    "f03": 0.961,
+    "f04": 1.036,
+    "f05": 1.024,
+    "f06": 1.005,
+    "f07": 0.858
+   }
+  },
+  "late": {
+   "folds": [
+    "f08",
+    "f09",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14"
+   ],
+   "n": {
+    "w_free_b150w": 478,
+    "rs_harxa": 478
+   },
+   "net5": {
+    "w_free_b150w": 83.07,
+    "rs_harxa": 269.24
+   },
+   "net15": 122.05,
+   "pp_of_2500": 7.45,
+   "pct_per_year_vs_ctl": 4.32,
+   "net5_per_10k_stake_hours": {
+    "w_free_b150w": 1.1632,
+    "rs_harxa": 3.6181
+   },
+   "hi_vs_lo_net5_per_trade": {
+    ":hi": 1.273,
+    ":lo": -0.758
+   },
+   "placebo_net5_mean": 55.38,
+   "placebo_net5_sd": 59.01,
+   "rank_among_placebos": 1,
+   "minus_placebo_mean": 213.86,
+   "minus_placebo_mean_ci": [
+    66.838,
+    377.623
+   ],
+   "minus_control": 186.17,
+   "minus_control_ci": [
+    43.221,
+    347.796
+   ],
+   "per_fold_net5": {
+    "f08": {
+     "w_free_b150w": 158.45,
+     "rs_harxa": 220.38
+    },
+    "f09": {
+     "w_free_b150w": 66.81,
+     "rs_harxa": 59.61
+    },
+    "f10": {
+     "w_free_b150w": -1.89,
+     "rs_harxa": -2.18
+    },
+    "f11": {
+     "w_free_b150w": -114.96,
+     "rs_harxa": -50.82
+    },
+    "f12": {
+     "w_free_b150w": 56.96,
+     "rs_harxa": 77.59
+    },
+    "f13": {
+     "w_free_b150w": -37.5,
+     "rs_harxa": -6.84
+    },
+    "f14": {
+     "w_free_b150w": -44.79,
+     "rs_harxa": -28.49
+    }
+   },
+   "fold_capital_normalised_net5": 268.56,
+   "per_fold_mean_stake_vs_ctl": {
+    "f08": 1.005,
+    "f09": 0.921,
+    "f10": 0.756,
+    "f11": 1.142,
+    "f12": 1.163,
+    "f13": 0.855,
+    "f14": 1.068
+   }
+  },
+  "conditions": {
+   "early_a": true,
    "early_b": false,
    "late_a": true,
    "late_b": true

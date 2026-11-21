@@ -150,6 +150,8 @@ def main() -> int:
         m.fit(pd.concat(X_tr), pd.concat(y_tr))
         for te in test_rows[-len(frames):]:
             k = (te.y >= 0) & te[feats].notna().all(1)
+            if not k.any():     # a pair-fold with no labelled test bar (f14 cut at the data end)
+                continue
             auc_rows.append(pd.DataFrame({"era": era, "y": (te.y[k] == 2).astype(int).to_numpy(),
                                           "hgb": m.predict_proba(te.loc[k, feats])[:, 1],
                                           "gap": te.gap[k].to_numpy(), "dg_8": te.dg_8[k].to_numpy()}))

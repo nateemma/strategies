@@ -40,7 +40,13 @@ def audit(arms: dict) -> dict:
         w["date"] = pd.to_datetime(w["date"], utc=True)
         x = m.merge(w, left_on=["pair", "signal"], right_on=["pair", "date"], how="left")
         want = x.weight.fillna(1.0).to_numpy(float)
-        r["weight_applied_share"] = round(float((np.abs(mult.to_numpy() / want - 1) <= 0.01).mean()), 5)
+        # amendment_1.json: the weight scales the proposed 150 before the liquidity cap
+        cs, s = x.ctl_stake.astype(float).to_numpy(), x.stake_amount.astype(float).to_numpy()
+        exp = np.where(cs < 148.5, np.minimum(want * 150.0, cs), want * cs)
+        clip = (want > 1) & (s < exp) & (s >= np.minimum(cs, 150.0) * 0.99)
+        r["weight_applied_share"] = round(float(((np.abs(s / exp - 1) <= 0.01) | clip).mean()), 5)
+        r["strict_weight_applied_share"] = round(float((np.abs(mult.to_numpy() / want - 1) <= 0.01).mean()), 5)
+        r["upweight_clipped_by_cap"] = int((clip & (np.abs(s / exp - 1) > 0.01)).sum())
         r["moved_share"] = round(float((np.abs(want - 1) > 1e-9).mean()), 4)
         out[rid] = r
     return out
