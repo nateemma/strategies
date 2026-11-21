@@ -1,0 +1,98 @@
+{
+ "status": "ok",
+ "label": "bfirst_k2_h16_burst",
+ "set": "aro24",
+ "era": "late",
+ "type": "direction",
+ "h": 16,
+ "folds": [
+  "f08",
+  "f11",
+  "f14"
+ ],
+ "coverage": {
+  "f08": {
+   "train_share": 1.0,
+   "test_share": 1.0,
+   "covered": true
+  },
+  "f11": {
+   "train_share": 1.0,
+   "test_share": 1.0,
+   "covered": true
+  },
+  "f14": {
+   "train_share": 1.0,
+   "test_share": 0.9858,
+   "covered": true
+  }
+ },
+ "train_share_class2": {
+  "f08": 0.45413068274401175,
+  "f11": 0.4579245543733591,
+  "f14": 0.46131093232371034
+ },
+ "coverage_rule": "share",
+ "features": 168,
+ "info": {
+  "kind": "narrow",
+  "base_columns": 24
+ },
+ "learners": {
+  "linear": {
+   "own_auc": {
+    "value": 0.56864,
+    "ci": [
+     0.50318,
+     0.63894
+    ],
+    "n_bars": 4941,
+    "positives": 2432
+   },
+   "return_auc": {
+    "value": 0.4932,
+    "ci": [
+     0.46058,
+     0.5279
+    ],
+    "n_bars": 169314,
+    "positives": 82825
+   },
+   "top_decile_net_bp": {
+    "value": -3.261,
+    "ci": [
+     -23.07243,
+     16.85811
+    ]
+   }
+  },
+  "tree": {
+   "own_auc": {
+    "value": 0.59643,
+    "ci": [
+     0.52543,
+     0.67535
+    ],
+    "n_bars": 4941,
+    "positives": 2432
+   },
+   "return_auc": {
+    "value": 0.48456,
+    "ci": [
+     0.44618,
+     0.52609
+    ],
+    "n_bars": 169314,
+    "positives": 82825
+   },
+   "top_decile_net_bp": {
+    "value": 3.543,
+    "ci": [
+     -13.49676,
+     22.59915
+    ]
+   }
+  }
+ },
+ "seconds": 5.9
+}

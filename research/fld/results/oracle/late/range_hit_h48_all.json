@@ -1,0 +1,78 @@
+{
+ "label": "range_hit_h48_all",
+ "era": "late",
+ "status": "no_ceiling",
+ "valuation": "width_book_filter",
+ "curve": [
+  {
+   "auc": 0.5,
+   "value_bp": 0.0
+  },
+  {
+   "auc": 0.52,
+   "value_bp": -3.823
+  },
+  {
+   "auc": 0.54,
+   "value_bp": -7.643
+  },
+  {
+   "auc": 0.56,
+   "value_bp": -11.46
+  },
+  {
+   "auc": 0.58,
+   "value_bp": -15.272
+  },
+  {
+   "auc": 0.6,
+   "value_bp": -19.075
+  },
+  {
+   "auc": 0.62,
+   "value_bp": -22.868
+  },
+  {
+   "auc": 0.64,
+   "value_bp": -26.649
+  },
+  {
+   "auc": 0.66,
+   "value_bp": -30.414
+  },
+  {
+   "auc": 0.68,
+   "value_bp": -34.16
+  },
+  {
+   "auc": 0.7,
+   "value_bp": -37.882
+  },
+  {
+   "auc": 0.75,
+   "value_bp": -47.052
+  },
+  {
+   "auc": 0.8,
+   "value_bp": -55.94
+  },
+  {
+   "auc": 0.9,
+   "value_bp": -72.064
+  },
+  {
+   "auc": 1.0,
+   "value_bp": -82.167
+  }
+ ],
+ "perfect_value_bp": -82.167,
+ "random_value_bp": 0.0,
+ "break_even_auc": {
+  "value": 0.5,
+  "ci": [
+   0.5,
+   0.5
+  ],
+  "draws_never_break_even": 0.0
+ }
+}

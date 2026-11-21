@@ -1,0 +1,108 @@
+{
+ "label": "cca_depth053_partial_p4",
+ "era": "late",
+ "status": "ok",
+ "valuation": "entries",
+ "curve": [
+  {
+   "auc": 0.5,
+   "value_bp": -14.581,
+   "trades_per_day": 10.967,
+   "mkt_rel": 0.0471
+  },
+  {
+   "auc": 0.52,
+   "value_bp": -15.426,
+   "trades_per_day": 10.955,
+   "mkt_rel": 0.0453
+  },
+  {
+   "auc": 0.54,
+   "value_bp": -12.255,
+   "trades_per_day": 10.943,
+   "mkt_rel": 0.0428
+  },
+  {
+   "auc": 0.56,
+   "value_bp": -11.647,
+   "trades_per_day": 10.95,
+   "mkt_rel": 0.0467
+  },
+  {
+   "auc": 0.58,
+   "value_bp": -10.027,
+   "trades_per_day": 10.945,
+   "mkt_rel": 0.0491
+  },
+  {
+   "auc": 0.6,
+   "value_bp": -6.327,
+   "trades_per_day": 10.938,
+   "mkt_rel": 0.0499
+  },
+  {
+   "auc": 0.62,
+   "value_bp": -6.558,
+   "trades_per_day": 10.917,
+   "mkt_rel": 0.0508
+  },
+  {
+   "auc": 0.64,
+   "value_bp": -3.656,
+   "trades_per_day": 10.908,
+   "mkt_rel": 0.0515
+  },
+  {
+   "auc": 0.66,
+   "value_bp": -3.819,
+   "trades_per_day": 10.905,
+   "mkt_rel": 0.0475
+  },
+  {
+   "auc": 0.68,
+   "value_bp": 1.498,
+   "trades_per_day": 10.904,
+   "mkt_rel": 0.0524
+  },
+  {
+   "auc": 0.7,
+   "value_bp": 2.614,
+   "trades_per_day": 10.889,
+   "mkt_rel": 0.0519
+  },
+  {
+   "auc": 0.75,
+   "value_bp": 8.359,
+   "trades_per_day": 10.837,
+   "mkt_rel": 0.0558
+  },
+  {
+   "auc": 0.8,
+   "value_bp": 12.984,
+   "trades_per_day": 10.794,
+   "mkt_rel": 0.0584
+  },
+  {
+   "auc": 0.9,
+   "value_bp": 26.58,
+   "trades_per_day": 10.667,
+   "mkt_rel": 0.0635
+  },
+  {
+   "auc": 1.0,
+   "value_bp": 41.771,
+   "trades_per_day": 10.439,
+   "mkt_rel": 0.077
+  }
+ ],
+ "perfect_value_bp": 41.771,
+ "random_value_bp": -14.581,
+ "break_even_auc": {
+  "value": 0.6744,
+  "ci": [
+   0.5,
+   0.88042
+  ],
+  "draws_never_break_even": 0.0
+ }
+}

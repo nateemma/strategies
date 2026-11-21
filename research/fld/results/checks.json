@@ -357,7 +357,45 @@
    "base_columns": 32
   },
   "raw16": {
-   "excluded": "OperationalException: Impossible to load Strategy 'NNP_TGT_RAW16'. This class does not exist or contains Python code errors."
+   "causal": {
+    "input_set": "raw16",
+    "pass": true,
+    "first_changed_before_k": null,
+    "first_truncation_diff": null
+   },
+   "coverage": {
+    "f02": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f04": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f06": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f08": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f11": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    },
+    "f14": {
+     "train_share": 1.0,
+     "test_share": 1.0,
+     "covered": true
+    }
+   },
+   "base_columns": 34
   },
   "ni_ms_vr": {
    "causal": {
