@@ -20,7 +20,7 @@ DOC = "(feature 061, research/wsizer/build.py; GENERATED, preregistration.json)"
 BASE = "NNNC_W_FREE"
 SRC_PLAN = "plan_w_free_b150w.json"
 ALL = tuple(f"f{i:02d}" for i in range(15))
-TABLE = {"xa": "raw8_xa", "har": "har", "harxa": "har_xa"}   # harxa: preregistration_harxa.json
+TABLE = {"xa": "raw8_xa", "har": "har", "harxa": "har_xa", "cbgap": "cbgap"}   # harxa / cbgap: preregistration_<tag>.json
 SEEDS = {k: 610 + k for k in range(1, 11)}
 
 
@@ -41,7 +41,7 @@ def runs() -> dict:
                           "instrument arm: raw8_xa tags, weights (1, 1); must equal w_free",
                           lambda: _table_body("raw8_xa", (1.0, 1.0)))}
     for tag, s in TABLE.items():
-        out[f"rs_{tag}"] = (f"NNNC_RS_{tag.upper()}", ALL, f"range_hit_h8 score sizer on {s} scores",
+        out[f"rs_{tag}"] = (f"NNNC_RS_{tag.upper()}", ALL, ("065 Coinbase-gap score sizer, preregistration_cbgap.json" if s == "cbgap" else f"range_hit_h8 score sizer on {s} scores"),
                             lambda s=s: _table_body(s))
     for k, seed in SEEDS.items():
         out[f"rsp{k:02d}"] = (f"NNNC_RS_PL{k:02d}", ALL, f"placebo sizer: seeded (pair, day) hash below 0.5, seed {seed}",
