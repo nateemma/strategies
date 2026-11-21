@@ -117,3 +117,4 @@ research/flh/cache/
 research/fld/cache/
 research/flh/runs/*/folds/
 research/flh/runs/*/plan.json
+research/wfilter/results/*.feather
