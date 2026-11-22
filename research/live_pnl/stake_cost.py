@@ -42,6 +42,7 @@ def rows():
                     b, xb = walk_cost_bps(r["asks"], mid, s, "buy")
                     a, xa = walk_cost_bps(r["bids"], mid, s, "sell")
                     out[f"rt_{s}"] = b + a + 2 * FEE_BUS
+                    out[f"buy_{s}"], out[f"sell_{s}"] = b, a          # one-way walks (entry_cost.py)
                     out[f"x_{s}"] = bool(xb or xa)
                 yield out
 

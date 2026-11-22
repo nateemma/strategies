@@ -1,0 +1,15 @@
+{
+ "amends": "preregistration_capacity.json (its five arms, metric, verdict, liveness and gate are unchanged)",
+ "status": "REGISTERED 2026-11-22 on commit, BEFORE the gate opens, the cost model is fitted, or any capacity backtest exists. User 2026-11-22: 'yes, do both' (cost at entry moments + pre-register a depth-based stake cap; context: 'the $10k wallet is just an arbitrary number, it could be $50k').",
+ "evidence_before": "descriptive only: research/live_pnl/stake_cost.json (35,310 snapshots: displayed books absorb 1k-10k on most pairs at a few bp more than at 150; AVAX/DOT exhaust 20 levels near 10k) and entry_cost.json (33 entries: realised entry->exit round trip 3.5-7.8 bp above the pair's median snapshot, CI excludes 0).",
+ "added_arms": {
+  "cap_aro_ref_w50k": "cap_aro_ref on a 50,000 wallet with stake_amount 4,500 (config_wf.json scaled x5: same max_open_trades, same 1/10-candle cap)",
+  "cap_aro_b5_w50k": "cap_aro_b5 at the same 50k / 4,500 config",
+  "cap_aro_b10_w50k": "... b10",
+  "cap_aro_b20_w50k": "... b20",
+  "cap_aro_b40_w50k": "... b40"
+ },
+ "entry_premium": "restatement (restate.py) of EVERY capacity arm, at 10k and 50k, adds the entry-moment premium measured by entry_cost.py re-run on all recordings up to the gate date: the median realised entry->exit excess over the pair-median snapshot cost, per stake bucket (150 / 1k / 3k / 5k, nearest bucket), applied to every trade. Reported with and without it.",
+ "verdict_added": "each 50k arm vs cap_aro_ref_w50k by the same judge_one rule; and the scaling read: net P&L of each 50k arm / its 10k twin (1.0 = no scaling, 5.0 = full scaling), per half. No winner rule; the user picks a wallet and budget, or none.",
+ "liveness_added": "a 50k arm whose median stake equals its 10k twin's within 5% is reported as CAPACITY_BOUND (the cap, not the wallet, sets the stake), not as a defect."
+}
