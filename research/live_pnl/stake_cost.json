@@ -1,0 +1,462 @@
+{
+ "span": [
+  "2026-10-16T15:45:00+00:00",
+  "2026-11-22T18:30:00+00:00"
+ ],
+ "snapshots": 35310,
+ "stakes": [
+  150,
+  300,
+  500,
+  1000,
+  3000,
+  5000,
+  10000
+ ],
+ "kraken_rt_bp": {
+  "kraken_base": 84.0,
+  "kraken_tier": 56.0
+ },
+ "per_pair": {
+  "AAVE": {
+   "snapshots": 3531,
+   "median_book_usd_20_levels": {
+    "bid": 15774,
+    "ask": 14296
+   },
+   "150": {
+    "median_bp": 56.5,
+    "p90_bp": 79.6,
+    "beyond_20_levels_share": 0.0
+   },
+   "300": {
+    "median_bp": 56.9,
+    "p90_bp": 80.0,
+    "beyond_20_levels_share": 0.0
+   },
+   "500": {
+    "median_bp": 57.3,
+    "p90_bp": 80.5,
+    "beyond_20_levels_share": 0.0
+   },
+   "1000": {
+    "median_bp": 58.4,
+    "p90_bp": 82.6,
+    "beyond_20_levels_share": 0.0
+   },
+   "3000": {
+    "median_bp": 62.4,
+    "p90_bp": 115.3,
+    "beyond_20_levels_share": 0.005
+   },
+   "5000": {
+    "median_bp": 67.7,
+    "p90_bp": 433.1,
+    "beyond_20_levels_share": 0.05
+   },
+   "10000": {
+    "median_bp": 96.2,
+    "p90_bp": 830.6,
+    "beyond_20_levels_share": 0.266
+   },
+   "first_stake_where_kraken_base_is_cheaper": 10000,
+   "first_stake_where_kraken_tier_is_cheaper": 150
+  },
+  "AVAX": {
+   "snapshots": 3531,
+   "median_book_usd_20_levels": {
+    "bid": 15921,
+    "ask": 5462
+   },
+   "150": {
+    "median_bp": 33.6,
+    "p90_bp": 84.9,
+    "beyond_20_levels_share": 0.0
+   },
+   "300": {
+    "median_bp": 34.5,
+    "p90_bp": 86.8,
+    "beyond_20_levels_share": 0.0
+   },
+   "500": {
+    "median_bp": 35.4,
+    "p90_bp": 95.2,
+    "beyond_20_levels_share": 0.0
+   },
+   "1000": {
+    "median_bp": 37.6,
+    "p90_bp": 438.3,
+    "beyond_20_levels_share": 0.016
+   },
+   "3000": {
+    "median_bp": 43.8,
+    "p90_bp": 1147.5,
+    "beyond_20_levels_share": 0.322
+   },
+   "5000": {
+    "median_bp": 66.3,
+    "p90_bp": 1322.7,
+    "beyond_20_levels_share": 0.427
+   },
+   "10000": {
+    "median_bp": 339.5,
+    "p90_bp": 1466.0,
+    "beyond_20_levels_share": 0.648
+   },
+   "first_stake_where_kraken_base_is_cheaper": 10000,
+   "first_stake_where_kraken_tier_is_cheaper": 5000
+  },
+  "BCH": {
+   "snapshots": 3531,
+   "median_book_usd_20_levels": {
+    "bid": 26905,
+    "ask": 14521
+   },
+   "150": {
+    "median_bp": 38.0,
+    "p90_bp": 44.5,
+    "beyond_20_levels_share": 0.0
+   },
+   "300": {
+    "median_bp": 38.5,
+    "p90_bp": 45.8,
+    "beyond_20_levels_share": 0.0
+   },
+   "500": {
+    "median_bp": 39.6,
+    "p90_bp": 47.5,
+    "beyond_20_levels_share": 0.0
+   },
+   "1000": {
+    "median_bp": 41.0,
+    "p90_bp": 49.0,
+    "beyond_20_levels_share": 0.0
+   },
+   "3000": {
+    "median_bp": 44.9,
+    "p90_bp": 57.0,
+    "beyond_20_levels_share": 0.014
+   },
+   "5000": {
+    "median_bp": 49.3,
+    "p90_bp": 65.2,
+    "beyond_20_levels_share": 0.029
+   },
+   "10000": {
+    "median_bp": 64.3,
+    "p90_bp": 1311.4,
+    "beyond_20_levels_share": 0.205
+   },
+   "first_stake_where_kraken_base_is_cheaper": null,
+   "first_stake_where_kraken_tier_is_cheaper": 10000
+  },
+  "DOT": {
+   "snapshots": 3531,
+   "median_book_usd_20_levels": {
+    "bid": 12325,
+    "ask": 8368
+   },
+   "150": {
+    "median_bp": 55.5,
+    "p90_bp": 80.6,
+    "beyond_20_levels_share": 0.0
+   },
+   "300": {
+    "median_bp": 59.4,
+    "p90_bp": 84.8,
+    "beyond_20_levels_share": 0.0
+   },
+   "500": {
+    "median_bp": 62.1,
+    "p90_bp": 88.9,
+    "beyond_20_levels_share": 0.0
+   },
+   "1000": {
+    "median_bp": 71.3,
+    "p90_bp": 97.9,
+    "beyond_20_levels_share": 0.0
+   },
+   "3000": {
+    "median_bp": 97.8,
+    "p90_bp": 125.5,
+    "beyond_20_levels_share": 0.001
+   },
+   "5000": {
+    "median_bp": 118.5,
+    "p90_bp": 159.8,
+    "beyond_20_levels_share": 0.006
+   },
+   "10000": {
+    "median_bp": 450.3,
+    "p90_bp": 909.0,
+    "beyond_20_levels_share": 0.76
+   },
+   "first_stake_where_kraken_base_is_cheaper": 3000,
+   "first_stake_where_kraken_tier_is_cheaper": 300
+  },
+  "LINK": {
+   "snapshots": 3531,
+   "median_book_usd_20_levels": {
+    "bid": 29910,
+    "ask": 19275
+   },
+   "150": {
+    "median_bp": 25.4,
+    "p90_bp": 32.2,
+    "beyond_20_levels_share": 0.0
+   },
+   "300": {
+    "median_bp": 25.5,
+    "p90_bp": 32.7,
+    "beyond_20_levels_share": 0.0
+   },
+   "500": {
+    "median_bp": 25.6,
+    "p90_bp": 33.1,
+    "beyond_20_levels_share": 0.0
+   },
+   "1000": {
+    "median_bp": 25.7,
+    "p90_bp": 33.7,
+    "beyond_20_levels_share": 0.001
+   },
+   "3000": {
+    "median_bp": 28.1,
+    "p90_bp": 37.4,
+    "beyond_20_levels_share": 0.005
+   },
+   "5000": {
+    "median_bp": 30.7,
+    "p90_bp": 40.9,
+    "beyond_20_levels_share": 0.005
+   },
+   "10000": {
+    "median_bp": 37.7,
+    "p90_bp": 49.1,
+    "beyond_20_levels_share": 0.01
+   },
+   "first_stake_where_kraken_base_is_cheaper": null,
+   "first_stake_where_kraken_tier_is_cheaper": null
+  },
+  "LTC": {
+   "snapshots": 3531,
+   "median_book_usd_20_levels": {
+    "bid": 25018,
+    "ask": 15679
+   },
+   "150": {
+    "median_bp": 26.5,
+    "p90_bp": 30.8,
+    "beyond_20_levels_share": 0.0
+   },
+   "300": {
+    "median_bp": 26.7,
+    "p90_bp": 31.4,
+    "beyond_20_levels_share": 0.0
+   },
+   "500": {
+    "median_bp": 26.8,
+    "p90_bp": 31.7,
+    "beyond_20_levels_share": 0.0
+   },
+   "1000": {
+    "median_bp": 27.3,
+    "p90_bp": 32.7,
+    "beyond_20_levels_share": 0.0
+   },
+   "3000": {
+    "median_bp": 30.6,
+    "p90_bp": 37.2,
+    "beyond_20_levels_share": 0.012
+   },
+   "5000": {
+    "median_bp": 33.2,
+    "p90_bp": 43.4,
+    "beyond_20_levels_share": 0.037
+   },
+   "10000": {
+    "median_bp": 39.8,
+    "p90_bp": 158.0,
+    "beyond_20_levels_share": 0.117
+   },
+   "first_stake_where_kraken_base_is_cheaper": null,
+   "first_stake_where_kraken_tier_is_cheaper": null
+  },
+  "NEAR": {
+   "snapshots": 3531,
+   "median_book_usd_20_levels": {
+    "bid": 39381,
+    "ask": 31894
+   },
+   "150": {
+    "median_bp": 41.8,
+    "p90_bp": 71.3,
+    "beyond_20_levels_share": 0.0
+   },
+   "300": {
+    "median_bp": 42.1,
+    "p90_bp": 71.8,
+    "beyond_20_levels_share": 0.0
+   },
+   "500": {
+    "median_bp": 42.2,
+    "p90_bp": 72.8,
+    "beyond_20_levels_share": 0.0
+   },
+   "1000": {
+    "median_bp": 44.1,
+    "p90_bp": 75.3,
+    "beyond_20_levels_share": 0.0
+   },
+   "3000": {
+    "median_bp": 49.9,
+    "p90_bp": 81.0,
+    "beyond_20_levels_share": 0.002
+   },
+   "5000": {
+    "median_bp": 52.1,
+    "p90_bp": 87.0,
+    "beyond_20_levels_share": 0.003
+   },
+   "10000": {
+    "median_bp": 56.8,
+    "p90_bp": 110.6,
+    "beyond_20_levels_share": 0.033
+   },
+   "first_stake_where_kraken_base_is_cheaper": null,
+   "first_stake_where_kraken_tier_is_cheaper": 10000
+  },
+  "SOL": {
+   "snapshots": 3531,
+   "median_book_usd_20_levels": {
+    "bid": 255938,
+    "ask": 235529
+   },
+   "150": {
+    "median_bp": 22.6,
+    "p90_bp": 23.9,
+    "beyond_20_levels_share": 0.0
+   },
+   "300": {
+    "median_bp": 22.7,
+    "p90_bp": 24.1,
+    "beyond_20_levels_share": 0.0
+   },
+   "500": {
+    "median_bp": 22.8,
+    "p90_bp": 24.4,
+    "beyond_20_levels_share": 0.0
+   },
+   "1000": {
+    "median_bp": 23.0,
+    "p90_bp": 24.8,
+    "beyond_20_levels_share": 0.0
+   },
+   "3000": {
+    "median_bp": 23.6,
+    "p90_bp": 25.7,
+    "beyond_20_levels_share": 0.0
+   },
+   "5000": {
+    "median_bp": 24.3,
+    "p90_bp": 26.9,
+    "beyond_20_levels_share": 0.0
+   },
+   "10000": {
+    "median_bp": 26.4,
+    "p90_bp": 29.0,
+    "beyond_20_levels_share": 0.0
+   },
+   "first_stake_where_kraken_base_is_cheaper": null,
+   "first_stake_where_kraken_tier_is_cheaper": null
+  },
+  "XRP": {
+   "snapshots": 3531,
+   "median_book_usd_20_levels": {
+    "bid": 210546,
+    "ask": 213739
+   },
+   "150": {
+    "median_bp": 22.0,
+    "p90_bp": 23.3,
+    "beyond_20_levels_share": 0.0
+   },
+   "300": {
+    "median_bp": 22.1,
+    "p90_bp": 23.7,
+    "beyond_20_levels_share": 0.0
+   },
+   "500": {
+    "median_bp": 22.2,
+    "p90_bp": 23.8,
+    "beyond_20_levels_share": 0.0
+   },
+   "1000": {
+    "median_bp": 22.3,
+    "p90_bp": 24.0,
+    "beyond_20_levels_share": 0.0
+   },
+   "3000": {
+    "median_bp": 23.0,
+    "p90_bp": 24.6,
+    "beyond_20_levels_share": 0.0
+   },
+   "5000": {
+    "median_bp": 23.5,
+    "p90_bp": 25.5,
+    "beyond_20_levels_share": 0.0
+   },
+   "10000": {
+    "median_bp": 24.8,
+    "p90_bp": 27.3,
+    "beyond_20_levels_share": 0.0
+   },
+   "first_stake_where_kraken_base_is_cheaper": null,
+   "first_stake_where_kraken_tier_is_cheaper": null
+  },
+  "ZEC": {
+   "snapshots": 3531,
+   "median_book_usd_20_levels": {
+    "bid": 63387,
+    "ask": 63931
+   },
+   "150": {
+    "median_bp": 25.6,
+    "p90_bp": 28.4,
+    "beyond_20_levels_share": 0.0
+   },
+   "300": {
+    "median_bp": 25.9,
+    "p90_bp": 29.0,
+    "beyond_20_levels_share": 0.0
+   },
+   "500": {
+    "median_bp": 26.1,
+    "p90_bp": 29.4,
+    "beyond_20_levels_share": 0.0
+   },
+   "1000": {
+    "median_bp": 26.5,
+    "p90_bp": 30.2,
+    "beyond_20_levels_share": 0.0
+   },
+   "3000": {
+    "median_bp": 28.0,
+    "p90_bp": 32.6,
+    "beyond_20_levels_share": 0.0
+   },
+   "5000": {
+    "median_bp": 29.0,
+    "p90_bp": 34.0,
+    "beyond_20_levels_share": 0.0
+   },
+   "10000": {
+    "median_bp": 31.0,
+    "p90_bp": 36.2,
+    "beyond_20_levels_share": 0.0
+   },
+   "first_stake_where_kraken_base_is_cheaper": null,
+   "first_stake_where_kraken_tier_is_cheaper": null
+  }
+ }
+}
