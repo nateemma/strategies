@@ -356,7 +356,19 @@ def build_command(strategy: str, scratch: Path, tr: str, config: Path,
         "--cache", "none",
         "--export", "trades",
         "--breakdown", "month",
+        *_datadir_args(config),
     ]
+
+
+def _datadir_args(config: Path) -> list[str]:
+    """freqtrade IGNORES a "datadir" key in the config file (configuration.py: datadir comes only from --datadir,
+    else user_data/data/<exchange>), so a config that declares one gets it passed explicitly (072: the Kraken and
+    Coinbase price tests' datadir-only configs otherwise ran on binance.us candles). No key -> no flag (unchanged)."""
+    import re
+
+    p = config if Path(config).is_absolute() else ROOT / config
+    m = re.search(r'^\s*"datadir"\s*:\s*"([^"]+)"', p.read_text(), re.M)
+    return ["--datadir", m.group(1)] if m else []
 
 
 BT_RESULTS = ROOT / "user_data/backtest_results"

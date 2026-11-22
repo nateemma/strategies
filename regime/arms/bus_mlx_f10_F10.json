@@ -1,0 +1,185 @@
+{
+  "tag": "bus_mlx_f10",
+  "window": "F10",
+  "timerange": "20250619-20250917",
+  "strategy": "NNNC_MLX_BUS_f10",
+  "prediction_threshold": null,
+  "guards_requested": "on",
+  "entry_enable_guards_written": true,
+  "overrides": {},
+  "sell_overrides": {},
+  "trailing_overrides": {},
+  "exit_config_hash": "7f1bf9e3464727a1",
+  "volume_headroom_check": "BaseStrategy.confirm_trade_entry, unconditional outside plot/other runmode; custom_stake_amount caps rather than rejects. NOT measured by this script.",
+  "returncode": 0,
+  "framework_sha": "c956eee77a1185d6",
+  "framework_resolved": {
+    "attributes": {
+      "timeframe": "15m",
+      "startup_candle_count": 64,
+      "process_only_new_candles": true,
+      "can_short": false,
+      "minimal_roi": {
+        "0": 0.05
+      },
+      "use_exit_signal": null,
+      "exit_profit_only": true,
+      "ignore_roi_if_entry_signal": true,
+      "position_adjustment_enable": true,
+      "stoploss": -0.05,
+      "use_custom_stoploss": true,
+      "trailing_stop": false,
+      "trailing_stop_positive": 0.01,
+      "trailing_stop_positive_offset": 0.03,
+      "trailing_only_offset_is_reached": false,
+      "use_atr_adaptive_stoploss": true,
+      "atr_stoploss_multiplier": 4.0,
+      "atr_stoploss_floor": -0.06,
+      "atr_stoploss_cap": -0.04,
+      "use_volume_confirmation_stoploss": true,
+      "entry_bear_filter_enable": false,
+      "entry_bear_ema_period": 200,
+      "entry_bear_deadband": 0.02,
+      "entry_trend_filter_enable": false,
+      "entry_trend_ema_period": 100,
+      "MIN_QUOTE_VOLUME": 1000,
+      "QUOTE_VOLUME_HEADROOM_MULT": 10.0,
+      "HELD_PAIR_ADD_RESOLVED": {
+        "max_adds": 1,
+        "min_age_hours": 1.0,
+        "under_water_only": false,
+        "in_profit_only": true
+      }
+    },
+    "buy": {
+      "entry_adx_threshold": 38.0,
+      "entry_atr_pct": 0.006,
+      "entry_bb_width_threshold": 0.06,
+      "entry_close_norm_threshold": -0.1,
+      "entry_enable_guards": true,
+      "entry_guard_threshold": 0.3,
+      "entry_rvol_threshold": 2.0
+    },
+    "sell": {
+      "cexit_enable_profit_checks": true,
+      "cexit_max_days": 10,
+      "cexit_take_profit": 0.024,
+      "enable_exit_signal": true,
+      "exit_close_norm_threshold": -0.6,
+      "exit_guard_threshold": -0.1,
+      "exit_rvol_threshold": 2.0,
+      "stoploss_grace_hours": 24.0,
+      "stoploss_grace_level": -0.27
+    },
+    "run": {
+      "max_open_trades": 10,
+      "stake_amount": 900,
+      "dry_run_wallet": 10000,
+      "fee": null
+    }
+  },
+  "no_model": false,
+  "preset": null,
+  "exit_mode": null,
+  "trigger": null,
+  "label_method": null,
+  "coupled_resolution": null,
+  "entry_condition_counts": {
+    "signal": {
+      "pass": 11124,
+      "total": 87050
+    },
+    "volume": {
+      "pass": 52376,
+      "total": 87050
+    },
+    "rvol": {
+      "pass": 10618,
+      "total": 87050
+    },
+    "atr_pct": {
+      "pass": 6309,
+      "total": 87050
+    },
+    "guard": {
+      "pass": 54704,
+      "total": 87050
+    },
+    "close_norm": {
+      "pass": 38121,
+      "total": 87050
+    },
+    "adx": {
+      "pass": 17376,
+      "total": 87050
+    },
+    "bb_width": {
+      "pass": 5405,
+      "total": 87050
+    },
+    "all": {
+      "pass": 9,
+      "total": 87050
+    },
+    "hp_refused_no_signal": {
+      "pass": 362,
+      "total": 370
+    },
+    "hp_refused_not_in_profit": {
+      "pass": 1,
+      "total": 370
+    },
+    "hp_refused_too_young": {
+      "pass": 7,
+      "total": 370
+    }
+  },
+  "hp_counters": {
+    "refused_no_signal": 362,
+    "refused_not_in_profit": 1,
+    "refused_too_young": 7
+  },
+  "model_key": {
+    "class": "NNNC_MLX_BUS_f10",
+    "hash": "1ba6d08bd23e4171",
+    "prefix": "lstm_gbbpath_g0.02_h48",
+    "kind": "migrated",
+    "path": "/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_WF_f10/NNNC_WF_f10.keras"
+  },
+  "result_file": "backtest-result-2026-11-22_21-20-49.zip",
+  "n_trades": 7,
+  "n_pairs": 4,
+  "trades_hash": "45799e047cb30cb9",
+  "profit_pct": -1.037,
+  "win_rate": 71.4,
+  "duration_h_median": 12.0,
+  "duration_h_p25": 5.75,
+  "duration_h_p75": 21.0,
+  "trades_per_day": 0.1321,
+  "exit_reason_counts": {
+    "model_exit ": 2,
+    "take_profit": 1,
+    "trailing_stop_loss": 2,
+    "unclog_12h": 2
+  },
+  "family_trade_counts": {
+    "reversion": 7
+  },
+  "overlap_entries": {},
+  "untagged_trades": 0,
+  "family_exit_reason_counts": {
+    "reversion": {
+      "model_exit ": 2,
+      "take_profit": 1,
+      "trailing_stop_loss": 2,
+      "unclog_12h": 2
+    }
+  },
+  "wallet_profit_pct": -0.229,
+  "max_drawdown_pct": 0.652,
+  "profit_factor": 0.709,
+  "calmar": -7.465,
+  "sortino": -0.27,
+  "sqn": -0.321,
+  "expectancy_ratio": -0.0832
+}

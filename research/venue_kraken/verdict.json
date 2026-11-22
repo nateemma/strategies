@@ -1,0 +1,129 @@
+{
+ "reading": "EDGE_TRANSFERS",
+ "halves": {
+  "early": {
+   "trades": {
+    "arm": 245,
+    "control": 192
+   },
+   "control_net5": 2061.41,
+   "control_net_0.10": 2197.25,
+   "arm_gross_per_trade_bp": 162.63,
+   "control_gross_per_trade_bp": 176.78,
+   "stake_vs_control": 1.3088,
+   "entry_overlap_share": 0.1875,
+   "arm_net_binanceus_0.10": 3359.42,
+   "arm_pct_per_year_binanceus_0.10": 17.04,
+   "arm_net_kraken_tier_0.26": 2542.75,
+   "arm_pct_per_year_kraken_tier_0.26": 12.9,
+   "arm_net_kraken_base_0.40": 1907.55,
+   "arm_pct_per_year_kraken_base_0.40": 9.68,
+   "per_pair_arm_net_0.10": {
+    "AAVE/USDT": 562.68,
+    "AVAX/USDT": 358.17,
+    "BCH/USDT": 372.21,
+    "DOT/USDT": 388.25,
+    "LINK/USDT": 264.32,
+    "LTC/USDT": 156.49,
+    "NEAR/USDT": 662.27,
+    "SOL/USDT": 297.32,
+    "XRP/USDT": 192.76,
+    "ZEC/USDT": 104.96
+   },
+   "per_pair_control_net_0.10": {
+    "AAVE/USDT": 83.56,
+    "AVAX/USDT": 427.88,
+    "BCH/USDT": 153.69,
+    "DOT/USDT": 205.13,
+    "LINK/USDT": 415.72,
+    "LTC/USDT": 157.91,
+    "NEAR/USDT": 360.78,
+    "SOL/USDT": -81.26,
+    "XRP/USDT": 395.18,
+    "ZEC/USDT": 78.67
+   },
+   "control_pct_per_year_0.10": 11.15
+  },
+  "late": {
+   "trades": {
+    "arm": 283,
+    "control": 167
+   },
+   "control_net5": 1353.46,
+   "control_net_0.10": 1472.63,
+   "arm_gross_per_trade_bp": 81.07,
+   "control_gross_per_trade_bp": 151.33,
+   "stake_vs_control": 1.289,
+   "entry_overlap_share": 0.1856,
+   "arm_net_binanceus_0.10": 1702.0,
+   "arm_pct_per_year_binanceus_0.10": 9.87,
+   "arm_net_kraken_tier_0.26": 764.83,
+   "arm_pct_per_year_kraken_tier_0.26": 4.43,
+   "arm_net_kraken_base_0.40": 35.91,
+   "arm_pct_per_year_kraken_base_0.40": 0.21,
+   "per_pair_arm_net_0.10": {
+    "AAVE/USDT": 234.19,
+    "AVAX/USDT": 241.34,
+    "BCH/USDT": 158.43,
+    "DOT/USDT": 166.21,
+    "LINK/USDT": 16.61,
+    "LTC/USDT": 284.07,
+    "NEAR/USDT": 5.69,
+    "SOL/USDT": 237.34,
+    "XRP/USDT": 45.07,
+    "ZEC/USDT": 313.06
+   },
+   "per_pair_control_net_0.10": {
+    "AAVE/USDT": 81.24,
+    "AVAX/USDT": 87.52,
+    "BCH/USDT": 3.59,
+    "DOT/USDT": 107.02,
+    "LINK/USDT": 266.62,
+    "LTC/USDT": -206.96,
+    "NEAR/USDT": 13.78,
+    "SOL/USDT": 175.02,
+    "XRP/USDT": 607.29,
+    "ZEC/USDT": 337.52
+   },
+   "control_pct_per_year_0.10": 8.54
+  }
+ },
+ "parity_vs_stored_gpu": {
+  "stored_trades": {
+   "f00": 11,
+   "f01": 11,
+   "f02": 9,
+   "f03": 19,
+   "f04": 41,
+   "f05": 25,
+   "f06": 23,
+   "f07": 58,
+   "f08": 72,
+   "f09": 11,
+   "f10": 7,
+   "f11": 48,
+   "f12": 24,
+   "f13": 16,
+   "f14": 3
+  },
+  "control_trades": {
+   "f00": 11,
+   "f01": 11,
+   "f02": 9,
+   "f03": 19,
+   "f04": 41,
+   "f05": 25,
+   "f06": 20,
+   "f07": 56,
+   "f08": 66,
+   "f09": 9,
+   "f10": 7,
+   "f11": 44,
+   "f12": 22,
+   "f13": 16,
+   "f14": 3
+  },
+  "stored_net_0.10": 2532.35,
+  "control_net_0.10": 3669.88
+ }
+}

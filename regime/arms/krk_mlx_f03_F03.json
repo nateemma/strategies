@@ -1,0 +1,192 @@
+{
+  "tag": "krk_mlx_f03",
+  "window": "F03",
+  "timerange": "20230928-20231227",
+  "strategy": "NNNC_MLX_KRK_f03",
+  "prediction_threshold": null,
+  "guards_requested": "on",
+  "entry_enable_guards_written": true,
+  "overrides": {},
+  "sell_overrides": {},
+  "trailing_overrides": {},
+  "exit_config_hash": "7f1bf9e3464727a1",
+  "volume_headroom_check": "BaseStrategy.confirm_trade_entry, unconditional outside plot/other runmode; custom_stake_amount caps rather than rejects. NOT measured by this script.",
+  "returncode": 0,
+  "framework_sha": "c956eee77a1185d6",
+  "framework_resolved": {
+    "attributes": {
+      "timeframe": "15m",
+      "startup_candle_count": 64,
+      "process_only_new_candles": true,
+      "can_short": false,
+      "minimal_roi": {
+        "0": 0.05
+      },
+      "use_exit_signal": null,
+      "exit_profit_only": true,
+      "ignore_roi_if_entry_signal": true,
+      "position_adjustment_enable": true,
+      "stoploss": -0.05,
+      "use_custom_stoploss": true,
+      "trailing_stop": false,
+      "trailing_stop_positive": 0.01,
+      "trailing_stop_positive_offset": 0.03,
+      "trailing_only_offset_is_reached": false,
+      "use_atr_adaptive_stoploss": true,
+      "atr_stoploss_multiplier": 4.0,
+      "atr_stoploss_floor": -0.06,
+      "atr_stoploss_cap": -0.04,
+      "use_volume_confirmation_stoploss": true,
+      "entry_bear_filter_enable": false,
+      "entry_bear_ema_period": 200,
+      "entry_bear_deadband": 0.02,
+      "entry_trend_filter_enable": false,
+      "entry_trend_ema_period": 100,
+      "MIN_QUOTE_VOLUME": 1000,
+      "QUOTE_VOLUME_HEADROOM_MULT": 10.0,
+      "HELD_PAIR_ADD_RESOLVED": {
+        "max_adds": 1,
+        "min_age_hours": 1.0,
+        "under_water_only": false,
+        "in_profit_only": true
+      }
+    },
+    "buy": {
+      "entry_adx_threshold": 38.0,
+      "entry_atr_pct": 0.006,
+      "entry_bb_width_threshold": 0.06,
+      "entry_close_norm_threshold": -0.1,
+      "entry_enable_guards": true,
+      "entry_guard_threshold": 0.3,
+      "entry_rvol_threshold": 2.0
+    },
+    "sell": {
+      "cexit_enable_profit_checks": true,
+      "cexit_max_days": 10,
+      "cexit_take_profit": 0.024,
+      "enable_exit_signal": true,
+      "exit_close_norm_threshold": -0.6,
+      "exit_guard_threshold": -0.1,
+      "exit_rvol_threshold": 2.0,
+      "stoploss_grace_hours": 24.0,
+      "stoploss_grace_level": -0.27
+    },
+    "run": {
+      "max_open_trades": 10,
+      "stake_amount": 900,
+      "dry_run_wallet": 10000,
+      "fee": null
+    }
+  },
+  "no_model": false,
+  "preset": null,
+  "exit_mode": null,
+  "trigger": null,
+  "label_method": null,
+  "coupled_resolution": null,
+  "entry_condition_counts": {
+    "signal": {
+      "pass": 9756,
+      "total": 87050
+    },
+    "volume": {
+      "pass": 82080,
+      "total": 87050
+    },
+    "rvol": {
+      "pass": 9735,
+      "total": 87050
+    },
+    "atr_pct": {
+      "pass": 23713,
+      "total": 87050
+    },
+    "guard": {
+      "pass": 54606,
+      "total": 87050
+    },
+    "close_norm": {
+      "pass": 36909,
+      "total": 87050
+    },
+    "adx": {
+      "pass": 11648,
+      "total": 87050
+    },
+    "bb_width": {
+      "pass": 5947,
+      "total": 87050
+    },
+    "all": {
+      "pass": 35,
+      "total": 87050
+    },
+    "hp_refused_exit_due": {
+      "pass": 1,
+      "total": 944
+    },
+    "hp_refused_no_signal": {
+      "pass": 909,
+      "total": 944
+    },
+    "hp_refused_not_in_profit": {
+      "pass": 5,
+      "total": 944
+    },
+    "hp_refused_too_young": {
+      "pass": 29,
+      "total": 944
+    }
+  },
+  "hp_counters": {
+    "refused_exit_due": 1,
+    "refused_no_signal": 909,
+    "refused_not_in_profit": 5,
+    "refused_too_young": 29
+  },
+  "model_key": {
+    "class": "NNNC_MLX_KRK_f03",
+    "hash": "f10866dcf5d5b0b3",
+    "prefix": "lstm_gbbpath_g0.02_h48",
+    "kind": "migrated",
+    "path": "/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_WF_f03/NNNC_WF_f03.keras"
+  },
+  "result_file": "backtest-result-2026-11-22_21-28-54.zip",
+  "n_trades": 26,
+  "n_pairs": 8,
+  "trades_hash": "07d1c6fc2ca6a59f",
+  "profit_pct": 48.169,
+  "win_rate": 96.2,
+  "duration_h_median": 5.88,
+  "duration_h_p25": 1.88,
+  "duration_h_p75": 14.06,
+  "trades_per_day": 0.4262,
+  "exit_reason_counts": {
+    "force_exit": 1,
+    "model_exit ": 4,
+    "take_profit": 15,
+    "unclog_12h": 3,
+    "unclog_1d": 3
+  },
+  "family_trade_counts": {
+    "reversion": 26
+  },
+  "overlap_entries": {},
+  "untagged_trades": 0,
+  "family_exit_reason_counts": {
+    "reversion": {
+      "force_exit": 1,
+      "model_exit ": 4,
+      "take_profit": 15,
+      "unclog_12h": 3,
+      "unclog_1d": 3
+    }
+  },
+  "wallet_profit_pct": 4.339,
+  "max_drawdown_pct": 0.243,
+  "profit_factor": 18.097,
+  "calmar": 379.602,
+  "sortino": -100.0,
+  "sqn": 6.511,
+  "expectancy_ratio": 0.6576
+}

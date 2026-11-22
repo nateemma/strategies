@@ -1,0 +1,4 @@
+{
+ "disclosure": "First krk_mlx run (13:22-13:26) was VOID: freqtrade ignores a config-file 'datadir' (only --datadir is honoured), so the arm ran on binance.us candles and matched bus_mlx trade-for-trade (judge printed EDGE_TRANSFERS on identical books). Fixed in regime/run_arm.build_command (_datadir_args); void records deleted; krk_mlx re-run 13:27-13:32 with 'Using data directory: user_data/data/kraken_priced' verified in every fold log. bus_mlx (binance.us, no datadir) unaffected. The same latent bug was in 071's config_wf_b150w_cb.json (not yet run); the fix covers it.",
+ "parity": "bus_mlx (CPU, current code) vs stored GPU sw_mlx_ctl (2026-09 code): trades equal in 9/15 folds, fewer in f06/f07/f08/f09/f11/f12; net at 0.10% 3669.88 vs 2532.35. Device vs code drift not separable; arm-vs-control is same-code, same-device."
+}

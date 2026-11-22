@@ -21,6 +21,11 @@ import numpy as np
 import mlx.core as mx
 import mlx.nn as nn
 
+# Opt-in CPU device (072): FT_MLX_DEVICE=cpu runs MLX on the CPU so a backtest on frozen models can run beside a GPU job.
+# Unset (the default) changes nothing. Not a model-key input: weights and code are the same, only the device differs.
+if __import__("os").environ.get("FT_MLX_DEVICE") == "cpu":
+    mx.set_default_device(mx.cpu)
+
 sys.path.append(str(Path(__file__).parent))
 sys.path.append(str(Path(__file__).parent.parent))
 
