@@ -1,0 +1,22 @@
+{
+ "feature": "070 pair-universe screen: are there more profitable binance.us pairs for the width book than the current 10?",
+ "status": "REGISTERED 2026-11-22 on commit, BEFORE any return, trade or signal is computed on a pair outside the current 10. User 2026-11-22: 'yes, ok to download binance.us data for the screen' (after: are there more profitable pairs we could be using). Supersedes the TABLED gap-minus-cost idea (project_todo_pair_universe_gap): selection does NOT use the Coinbase gap (066: large gaps are stale binance.us prints on thin pairs).",
+ "book": "w_free_b150w (NNNC_W_FREE: model-free entries = gbb eligibility AND bb_width >= the fold's WIDTH_CUT, then BaseStrategy's volume / rvol / guard gates; the model class's exits; base 150, wallet 2500). The WIDTH_CUTS stay as they are (book parameters fitted on the current 10; disclosed: a different universe might want other cuts, not tested here).",
+ "candidates": "binance.us USDT spot pairs active on 2026-11-22 (202 listed; USDC, USD1, USDUC excluded as stablecoins = 199), 15m candles from 2021-01-01 downloaded 2026-11-22. SURVIVORSHIP disclosed: pairs delisted before 2026-11-22 cannot be downloaded, so every past universe is drawn from today's survivors; this biases the screen in favour of new pairs.",
+ "stage1_liquidity": {
+  "when": "at each fold's test start (f00..f14 of w_free_b150w), from the trailing 90 days only",
+  "eligible": "(a) at least 365 days of candles before the fold start; (b) zero-volume share of 15m bars <= 20% (the current 10's worst trailing share is reported beside it); (c) median daily quote volume >= 250k USDT",
+  "output": "per fold: eligible pairs and their trailing liquidity; the current 10's own eligibility is reported (not used to drop them)",
+  "cost": "CPU-only, candles only; no return statistic"
+ },
+ "stage2_edge": {
+  "when": "after the 058 m1 matrix (strategy signal tables need MLX inference); one heavy job at a time",
+  "signals": "the strategy's own pipeline (research/nnnc_framework/signals.py-style, strict model key, f-fold weights) over each eligible pair's trailing selection window and the fold's test window",
+  "replay": "the 042 rules sandbox (VERIFIED exits; one position per pair, max_open_trades, stakes, fees, the liquidity cap) -- first on the current 10, which must reproduce the recorded w_free_b150w within the sandbox's frozen tolerances, else the screen stops (INSTRUMENT_FAILED)",
+  "selection": "per fold, point-in-time: each eligible pair's isolated replay over the trailing 365 days before the fold start; score = trailing net5 sum (net of 2 x 5 bp); pairs with < 15 trailing trades are not ranked; the 10 highest are the fold's SELECTED universe",
+  "comparison": "sandbox replay of the SELECTED universe vs the CURRENT 10 on each fold's test window, same wallet and rules; placebo = 10 random universes of 10 drawn from the fold's eligible set (seeds 701..710)"
+ },
+ "rule": "the screen passes iff in BOTH halves (early f00..f07, late f08..f14): SELECTED net5 > CURRENT net5 AND SELECTED net5 > the random-universe mean. A pass earns ONE pre-registered freqtrade arm (w_free_b150w on the per-fold selected pairlist); a fail ends this screen. Nothing is adopted from the screen.",
+ "reported": "per fold: selected pairs, overlap with the current 10, trades, net5; per pair test net5; the cost caveat: no validated pair-agnostic cost model exists (053), and new pairs' real spreads are unmeasured -- a freqtrade arm would need the 036 depth recorder on its pairs before any adoption.",
+ "caches": "new run ids only; every existing record and cached table stays valid"
+}
