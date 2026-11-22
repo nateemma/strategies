@@ -16,14 +16,15 @@ import pandas as pd
 DATA = Path(__file__).resolve().parents[3] / "data"
 SRC = DATA / "external" / "kraken" / "ohlcvt15"
 OUT = DATA / "kraken_priced"
-PAIRS = ("ZEC", "XRP", "SOL", "LINK", "NEAR", "AAVE", "AVAX", "LTC", "BCH", "DOT")
+PAIRS = ("ZEC", "XRP", "SOL", "LINK", "NEAR", "AAVE", "AVAX", "LTC", "BCH", "DOT", "BTC", "ETH")
+KRAKEN_NAME = {"BTC": "XBT"}          # Kraken calls bitcoin XBT; BTC/ETH feed the cross-asset inputs (raw8_xa), not the whitelist
 
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     man = {}
     for s in PAIRS:
-        t = pd.read_csv(SRC / f"{s}USD_15.csv", header=None,
+        t = pd.read_csv(SRC / f"{KRAKEN_NAME.get(s, s)}USD_15.csv", header=None,
                         names=["ts", "open", "high", "low", "close", "volume", "trades"])
         t["date"] = pd.to_datetime(t.ts, unit="s", utc=True)
         t = t.drop_duplicates("date").set_index("date").sort_index()

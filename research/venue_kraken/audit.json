@@ -1,0 +1,332 @@
+{
+ "ZEC": {
+  "kraken": {
+   "bars": 129120,
+   "missing_or_filled_share": 0.1915,
+   "zero_volume_share": 0.1915,
+   "flat_bar_share": 0.3197,
+   "close_to_next_open_jump_bp_median": 8.1,
+   "close_to_next_open_jump_bp_p99": 99.7,
+   "median_daily_quote_volume_usd": 242429
+  },
+  "binanceus": {
+   "bars": 129056,
+   "missing_or_filled_share": 0.0005,
+   "zero_volume_share": 0.5159,
+   "flat_bar_share": 0.6903,
+   "close_to_next_open_jump_bp_median": 0.0,
+   "close_to_next_open_jump_bp_p99": 287.6,
+   "median_daily_quote_volume_usd": 5484
+  },
+  "close_deviation_bp": {
+   "median": 47.2,
+   "p99": 699.9,
+   "p99_both_traded": 430.4,
+   "p99_binanceus_zero_volume": 846.0
+  },
+  "kraken_manifest": {
+   "bars": 347904,
+   "filled": 83101,
+   "first": "2016-10-29 00:00:00+00:00",
+   "last": "2026-09-30 23:45:00+00:00",
+   "sha256": "c0d2dab23e2b518b087354c02d4d89c89a02d133e8be834969497db2d0dbb60a"
+  }
+ },
+ "XRP": {
+  "kraken": {
+   "bars": 129120,
+   "missing_or_filled_share": 0.0017,
+   "zero_volume_share": 0.0017,
+   "flat_bar_share": 0.0032,
+   "close_to_next_open_jump_bp_median": 1.73,
+   "close_to_next_open_jump_bp_p99": 21.3,
+   "median_daily_quote_volume_usd": 12794825
+  },
+  "binanceus": {
+   "bars": 110408,
+   "missing_or_filled_share": 0.1449,
+   "zero_volume_share": 0.0673,
+   "flat_bar_share": 0.166,
+   "close_to_next_open_jump_bp_median": 7.42,
+   "close_to_next_open_jump_bp_p99": 57.6,
+   "median_daily_quote_volume_usd": 393547
+  },
+  "close_deviation_bp": {
+   "median": 8.1,
+   "p99": 49.4,
+   "p99_both_traded": 47.4,
+   "p99_binanceus_zero_volume": 56.7
+  },
+  "kraken_manifest": {
+   "bars": 328545,
+   "filled": 2131,
+   "first": "2017-05-18 15:45:00+00:00",
+   "last": "2026-09-30 23:45:00+00:00",
+   "sha256": "babcf1869e61b871e0552ce2dca7010ab7b2c383686923711c629689643b2a55"
+  }
+ },
+ "SOL": {
+  "kraken": {
+   "bars": 129120,
+   "missing_or_filled_share": 0.0012,
+   "zero_volume_share": 0.0012,
+   "flat_bar_share": 0.0025,
+   "close_to_next_open_jump_bp_median": 1.45,
+   "close_to_next_open_jump_bp_p99": 21.1,
+   "median_daily_quote_volume_usd": 31993358
+  },
+  "binanceus": {
+   "bars": 129056,
+   "missing_or_filled_share": 0.0005,
+   "zero_volume_share": 0.0437,
+   "flat_bar_share": 0.1117,
+   "close_to_next_open_jump_bp_median": 8.02,
+   "close_to_next_open_jump_bp_p99": 55.9,
+   "median_daily_quote_volume_usd": 595183
+  },
+  "close_deviation_bp": {
+   "median": 9.1,
+   "p99": 66.8,
+   "p99_both_traded": 65.1,
+   "p99_binanceus_zero_volume": 64.4
+  },
+  "kraken_manifest": {
+   "bars": 185410,
+   "filled": 569,
+   "first": "2021-06-17 15:30:00+00:00",
+   "last": "2026-09-30 23:45:00+00:00",
+   "sha256": "77e8f82ea5c5fe3366bfa042727b3fdeb104fa52ff8360891a49b711ec8617b0"
+  }
+ },
+ "LINK": {
+  "kraken": {
+   "bars": 129120,
+   "missing_or_filled_share": 0.0077,
+   "zero_volume_share": 0.0077,
+   "flat_bar_share": 0.0205,
+   "close_to_next_open_jump_bp_median": 4.53,
+   "close_to_next_open_jump_bp_p99": 35.6,
+   "median_daily_quote_volume_usd": 2298374
+  },
+  "binanceus": {
+   "bars": 129056,
+   "missing_or_filled_share": 0.0005,
+   "zero_volume_share": 0.2475,
+   "flat_bar_share": 0.4218,
+   "close_to_next_open_jump_bp_median": 9.22,
+   "close_to_next_open_jump_bp_p99": 79.3,
+   "median_daily_quote_volume_usd": 58778
+  },
+  "close_deviation_bp": {
+   "median": 12.8,
+   "p99": 80.8,
+   "p99_both_traded": 69.2,
+   "p99_binanceus_zero_volume": 97.3
+  },
+  "kraken_manifest": {
+   "bars": 245992,
+   "filled": 10394,
+   "first": "2019-09-25 14:00:00+00:00",
+   "last": "2026-09-30 23:45:00+00:00",
+   "sha256": "61321f8bf5cb1ef1e3861056d0cd43615fd11ff67d1e368e8b7c8752ed38c259"
+  }
+ },
+ "NEAR": {
+  "kraken": {
+   "bars": 129120,
+   "missing_or_filled_share": 0.0736,
+   "zero_volume_share": 0.0736,
+   "flat_bar_share": 0.1614,
+   "close_to_next_open_jump_bp_median": 9.48,
+   "close_to_next_open_jump_bp_p99": 71.7,
+   "median_daily_quote_volume_usd": 939928
+  },
+  "binanceus": {
+   "bars": 129056,
+   "missing_or_filled_share": 0.0005,
+   "zero_volume_share": 0.5071,
+   "flat_bar_share": 0.6873,
+   "close_to_next_open_jump_bp_median": 0.0,
+   "close_to_next_open_jump_bp_p99": 185.9,
+   "median_daily_quote_volume_usd": 18938
+  },
+  "close_deviation_bp": {
+   "median": 26.5,
+   "p99": 204.0,
+   "p99_both_traded": 165.5,
+   "p99_binanceus_zero_volume": 218.4
+  },
+  "kraken_manifest": {
+   "bars": 150470,
+   "filled": 14279,
+   "first": "2022-06-16 14:30:00+00:00",
+   "last": "2026-09-30 23:45:00+00:00",
+   "sha256": "c7cef77dd20194c262446ea6c8e9cc5bef987a527f086552885107616c13ee93"
+  }
+ },
+ "AAVE": {
+  "kraken": {
+   "bars": 129120,
+   "missing_or_filled_share": 0.0727,
+   "zero_volume_share": 0.0727,
+   "flat_bar_share": 0.1356,
+   "close_to_next_open_jump_bp_median": 8.21,
+   "close_to_next_open_jump_bp_p99": 63.4,
+   "median_daily_quote_volume_usd": 757704
+  },
+  "binanceus": {
+   "bars": 129056,
+   "missing_or_filled_share": 0.0005,
+   "zero_volume_share": 0.6088,
+   "flat_bar_share": 0.7375,
+   "close_to_next_open_jump_bp_median": 0.0,
+   "close_to_next_open_jump_bp_p99": 175.4,
+   "median_daily_quote_volume_usd": 13392
+  },
+  "close_deviation_bp": {
+   "median": 33.4,
+   "p99": 262.3,
+   "p99_both_traded": 206.3,
+   "p99_binanceus_zero_volume": 283.3
+  },
+  "kraken_manifest": {
+   "bars": 203079,
+   "filled": 15151,
+   "first": "2020-12-15 14:15:00+00:00",
+   "last": "2026-09-30 23:45:00+00:00",
+   "sha256": "5881a6876199787ddc65811023e3490b73bd3b5d7d5a5ddc76002083dea256ea"
+  }
+ },
+ "AVAX": {
+  "kraken": {
+   "bars": 129120,
+   "missing_or_filled_share": 0.0162,
+   "zero_volume_share": 0.0162,
+   "flat_bar_share": 0.063,
+   "close_to_next_open_jump_bp_median": 7.11,
+   "close_to_next_open_jump_bp_p99": 44.3,
+   "median_daily_quote_volume_usd": 1702488
+  },
+  "binanceus": {
+   "bars": 129056,
+   "missing_or_filled_share": 0.0005,
+   "zero_volume_share": 0.2572,
+   "flat_bar_share": 0.4442,
+   "close_to_next_open_jump_bp_median": 9.33,
+   "close_to_next_open_jump_bp_p99": 89.9,
+   "median_daily_quote_volume_usd": 52013
+  },
+  "close_deviation_bp": {
+   "median": 12.9,
+   "p99": 95.1,
+   "p99_both_traded": 79.9,
+   "p99_binanceus_zero_volume": 112.7
+  },
+  "kraken_manifest": {
+   "bars": 167458,
+   "filled": 2915,
+   "first": "2021-12-21 15:30:00+00:00",
+   "last": "2026-09-30 23:45:00+00:00",
+   "sha256": "5ec9ab52492a9769da6bde8b30c254e7665e2ccdbb0879b3a268f0f5d9f7dbd6"
+  }
+ },
+ "LTC": {
+  "kraken": {
+   "bars": 129120,
+   "missing_or_filled_share": 0.0012,
+   "zero_volume_share": 0.0012,
+   "flat_bar_share": 0.0016,
+   "close_to_next_open_jump_bp_median": 2.46,
+   "close_to_next_open_jump_bp_p99": 24.2,
+   "median_daily_quote_volume_usd": 2278829
+  },
+  "binanceus": {
+   "bars": 129056,
+   "missing_or_filled_share": 0.0005,
+   "zero_volume_share": 0.2529,
+   "flat_bar_share": 0.4319,
+   "close_to_next_open_jump_bp_median": 8.33,
+   "close_to_next_open_jump_bp_p99": 111.0,
+   "median_daily_quote_volume_usd": 54871
+  },
+  "close_deviation_bp": {
+   "median": 11.9,
+   "p99": 114.7,
+   "p99_both_traded": 102.3,
+   "p99_binanceus_zero_volume": 136.1
+  },
+  "kraken_manifest": {
+   "bars": 453546,
+   "filled": 113393,
+   "first": "2013-10-24 13:30:00+00:00",
+   "last": "2026-09-30 23:45:00+00:00",
+   "sha256": "f4e9e49bba974490f9df3b1ae4567c113798209d9ea0125448f2840c39c4836f"
+  }
+ },
+ "BCH": {
+  "kraken": {
+   "bars": 129120,
+   "missing_or_filled_share": 0.0536,
+   "zero_volume_share": 0.0536,
+   "flat_bar_share": 0.1265,
+   "close_to_next_open_jump_bp_median": 7.31,
+   "close_to_next_open_jump_bp_p99": 54.6,
+   "median_daily_quote_volume_usd": 692160
+  },
+  "binanceus": {
+   "bars": 129056,
+   "missing_or_filled_share": 0.0005,
+   "zero_volume_share": 0.5488,
+   "flat_bar_share": 0.7417,
+   "close_to_next_open_jump_bp_median": 0.0,
+   "close_to_next_open_jump_bp_p99": 207.7,
+   "median_daily_quote_volume_usd": 15475
+  },
+  "close_deviation_bp": {
+   "median": 22.5,
+   "p99": 222.2,
+   "p99_both_traded": 218.0,
+   "p99_binanceus_zero_volume": 224.4
+  },
+  "kraken_manifest": {
+   "bars": 321344,
+   "filled": 14334,
+   "first": "2017-08-01 16:00:00+00:00",
+   "last": "2026-09-30 23:45:00+00:00",
+   "sha256": "b683456a5cb445b727b904e4727e5f67914b9dcbb5b432f252562ccc19f10e26"
+  }
+ },
+ "DOT": {
+  "kraken": {
+   "bars": 129120,
+   "missing_or_filled_share": 0.0042,
+   "zero_volume_share": 0.0042,
+   "flat_bar_share": 0.0114,
+   "close_to_next_open_jump_bp_median": 3.96,
+   "close_to_next_open_jump_bp_p99": 34.6,
+   "median_daily_quote_volume_usd": 1396689
+  },
+  "binanceus": {
+   "bars": 129056,
+   "missing_or_filled_share": 0.0005,
+   "zero_volume_share": 0.4384,
+   "flat_bar_share": 0.6392,
+   "close_to_next_open_jump_bp_median": 2.41,
+   "close_to_next_open_jump_bp_p99": 152.0,
+   "median_daily_quote_volume_usd": 22771
+  },
+  "close_deviation_bp": {
+   "median": 18.5,
+   "p99": 168.5,
+   "p99_both_traded": 138.5,
+   "p99_binanceus_zero_volume": 190.2
+  },
+  "kraken_manifest": {
+   "bars": 214492,
+   "filled": 917,
+   "first": "2020-08-18 17:00:00+00:00",
+   "last": "2026-09-30 23:45:00+00:00",
+   "sha256": "d0896366f0b3114a5feea11f9603eccd5bdd69d8c6a3c029dd880d9823bb4884"
+  }
+ }
+}
