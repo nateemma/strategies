@@ -39,7 +39,7 @@ PLANS = {"ARO": "wf_aro_b030", "GBR": "sw_gbr_ctl_b030", "GFM": "sw_gfm_ctl_b030
          "MLX": "sw_mlx_ctl_b030"}
 #: 032: candidate-only arms (research/candidate_training). Not in the default --models list.
 CO_PLANS = {"CO_ARO": "co_aro", "CO_GBR": "co_gbr",
-            "AROV": "cs_arov"}  # research/aro_volume: ARO retrained on volume > 0 rows
+            "AROV": "cs_arov", "LIN": "cs_lin"}  # research/aro_volume: ARO retrained on volume > 0 rows; 069 LIN: RIDGE
 #: research/xmodel_sizer: the GBR / MLX width-book sizers (their own p_buy on the test windows)
 CO_PLANS |= {"CS_GBR": "cs_gbr", "CS_MLX": "cs_mlx",
              "CS_TBA": "cs_tba", "CS_TBB": "cs_tbb", "CS_TBD": "cs_tbd"}  # research/tb_model
