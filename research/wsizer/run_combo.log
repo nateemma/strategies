@@ -1,0 +1,62 @@
+== rs_combo
+[18:56:11] f00: generating NNNC_RS_COMBO_f00
+[18:56:15] f00: model already present — skipping training
+[18:56:15] f00: model OK; evaluating 20230101-20230401
+[18:56:29] f00: evaluated  n_trades=15
+[18:56:29] f01: generating NNNC_RS_COMBO_f01
+[18:56:29] f01: model already present — skipping training
+[18:56:29] f01: model OK; evaluating 20230401-20230630
+[18:56:42] f01: evaluated  n_trades=37
+[18:56:42] f02: generating NNNC_RS_COMBO_f02
+[18:56:42] f02: model already present — skipping training
+[18:56:42] f02: model OK; evaluating 20230630-20230928
+[18:56:55] f02: evaluated  n_trades=17
+[18:56:55] f03: generating NNNC_RS_COMBO_f03
+[18:56:55] f03: model already present — skipping training
+[18:56:55] f03: model OK; evaluating 20230928-20231227
+[18:57:09] f03: evaluated  n_trades=75
+[18:57:09] f04: generating NNNC_RS_COMBO_f04
+[18:57:09] f04: model already present — skipping training
+[18:57:09] f04: model OK; evaluating 20231227-20240326
+[18:57:24] f04: evaluated  n_trades=122
+[18:57:24] f05: generating NNNC_RS_COMBO_f05
+[18:57:24] f05: model already present — skipping training
+[18:57:24] f05: model OK; evaluating 20240326-20240624
+[18:57:39] f05: evaluated  n_trades=72
+[18:57:39] f06: generating NNNC_RS_COMBO_f06
+[18:57:39] f06: model already present — skipping training
+[18:57:39] f06: model OK; evaluating 20240624-20240922
+[18:57:52] f06: evaluated  n_trades=41
+[18:57:52] f07: generating NNNC_RS_COMBO_f07
+[18:57:52] f07: model already present — skipping training
+[18:57:52] f07: model OK; evaluating 20240922-20241221
+[18:58:07] f07: evaluated  n_trades=125
+[18:58:07] f08: generating NNNC_RS_COMBO_f08
+[18:58:07] f08: model already present — skipping training
+[18:58:07] f08: model OK; evaluating 20241221-20250321
+[18:58:21] f08: evaluated  n_trades=92
+[18:58:21] f09: generating NNNC_RS_COMBO_f09
+[18:58:21] f09: model already present — skipping training
+[18:58:21] f09: model OK; evaluating 20250321-20250619
+[18:58:35] f09: evaluated  n_trades=32
+[18:58:35] f10: generating NNNC_RS_COMBO_f10
+[18:58:35] f10: model already present — skipping training
+[18:58:35] f10: model OK; evaluating 20250619-20250917
+[18:58:48] f10: evaluated  n_trades=5
+[18:58:48] f11: generating NNNC_RS_COMBO_f11
+[18:58:48] f11: model already present — skipping training
+[18:58:48] f11: model OK; evaluating 20250917-20251216
+[18:59:05] f11: evaluated  n_trades=263
+[18:59:05] f12: generating NNNC_RS_COMBO_f12
+[18:59:05] f12: model already present — skipping training
+[18:59:05] f12: model OK; evaluating 20251216-20260316
+[18:59:18] f12: evaluated  n_trades=23
+[18:59:18] f13: generating NNNC_RS_COMBO_f13
+[18:59:18] f13: model already present — skipping training
+[18:59:18] f13: model OK; evaluating 20260316-20260614
+[18:59:32] f13: evaluated  n_trades=43
+[18:59:32] f14: generating NNNC_RS_COMBO_f14
+[18:59:32] f14: model already present — skipping training
+[18:59:32] f14: model OK; evaluating 20260614-20260907
+[18:59:45] f14: evaluated  n_trades=20
+[18:59:45] DONE 15/15 folds in 3.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_rs_combo_seed1.json
