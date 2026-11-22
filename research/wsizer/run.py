@@ -16,7 +16,7 @@ import sys
 from research.model_check.core.busy import busy, committed_and_clean
 from research.wsizer.build import HERE, STRAT, runs
 
-ORDER = ("rs_neutral", "rs_xa", "rs_har", *[f"rsp{k:02d}" for k in range(1, 11)], "rs_harxa", "rs_cbgap")
+ORDER = ("rs_neutral", "rs_xa", "rs_har", *[f"rsp{k:02d}" for k in range(1, 11)], "rs_harxa", "rs_cbgap", "rs_combo")
 
 
 def main(argv=None) -> int:
@@ -25,7 +25,7 @@ def main(argv=None) -> int:
     ap.add_argument("--user-approved", action="store_true")
     a = ap.parse_args(argv)
     bad = []
-    for pr in ("preregistration.json", "preregistration_harxa.json", "preregistration_cbgap.json"):
+    for pr in ("preregistration.json", "preregistration_harxa.json", "preregistration_cbgap.json", "preregistration_combo.json"):
         if not committed_and_clean(HERE / pr):
             bad.append(f"{pr} is not committed and clean")
     if not a.user_approved:

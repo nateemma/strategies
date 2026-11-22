@@ -22,6 +22,7 @@ SRC_PLAN = "plan_w_free_b150w.json"
 ALL = tuple(f"f{i:02d}" for i in range(15))
 TABLE = {"xa": "raw8_xa", "har": "har", "harxa": "har_xa", "cbgap": "cbgap"}   # harxa / cbgap: preregistration_<tag>.json
 SEEDS = {k: 610 + k for k in range(1, 11)}
+MIXIN = {"rs_combo": ("_combo_sizer", "ComboSizerMixin")}   # 068 (preregistration_combo.json); default 061's
 
 
 def _thr(s: str) -> str:
@@ -43,6 +44,10 @@ def runs() -> dict:
     for tag, s in TABLE.items():
         out[f"rs_{tag}"] = (f"NNNC_RS_{tag.upper()}", ALL, ("065 Coinbase-gap score sizer, preregistration_cbgap.json" if s == "cbgap" else f"range_hit_h8 score sizer on {s} scores"),
                             lambda s=s: _table_body(s))
+    out["rs_combo"] = ("NNNC_RS_COMBO", ALL, "068 combined sizer: raw8_xa range-hit flag x Coinbase-gap flag, "
+                       "preregistration_combo.json",
+                       lambda: _table_body("raw8_xa") + '    SCORE2_TABLE = "research/wfilter/results/scores_cbgap.feather"\n'
+                       f"    SCORE2_THRESHOLDS = {_thr('cbgap')}\n")
     for k, seed in SEEDS.items():
         out[f"rsp{k:02d}"] = (f"NNNC_RS_PL{k:02d}", ALL, f"placebo sizer: seeded (pair, day) hash below 0.5, seed {seed}",
                               lambda seed=seed: f'    SCORE_SOURCE = "placebo"\n    SCORE_PLACEBO_SEED = {seed}\n')
@@ -71,11 +76,12 @@ def main() -> int:
     bj = json.loads((STRAT / "NNNC" / f"{BASE}.json").read_text())
     sp = json.loads((STRAT / "evaluation" / "folds" / SRC_PLAN).read_text())
     for rid, (cls, folds, doc, body) in runs().items():
+        mod, mix = MIXIN.get(rid, ("_score_sizer", "ScoreSizerMixin"))
         (STRAT / "NNNC" / f"{cls}.py").write_text(
             f'{HEAD}"""{doc} {DOC}."""\n\nimport sys\nfrom pathlib import Path\n\n'
             "sys.path.append(str(Path(__file__).parent))\n\n"
-            f"from _score_sizer import ScoreSizerMixin  # noqa: E402\nfrom {BASE} import {BASE}  # noqa: E402\n\n\n"
-            f"class {cls}(ScoreSizerMixin, {BASE}):\n{body()}")
+            f"from {mod} import {mix}  # noqa: E402\nfrom {BASE} import {BASE}  # noqa: E402\n\n\n"
+            f"class {cls}({mix}, {BASE}):\n{body()}")
         (STRAT / "NNNC" / f"{cls}.json").write_text(json.dumps(dict(bj, strategy_name=cls), indent=4) + "\n")
         p = {k: v for k, v in sp.items() if k not in ("folds", "note", "derived_from")}
         p.update(run_id=rid, base_strategy=cls, derived_from=SRC_PLAN,
