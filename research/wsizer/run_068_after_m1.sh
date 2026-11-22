@@ -14,7 +14,7 @@ die() { echo "*** $1 -- stopping $(date)"; exit 1; }
 echo "=== waiting for m1 and the 069 chain $(date)"
 quiet=0
 while true; do
-  if pgrep -f "research.flh" >/dev/null || pgrep -f "run_after_m1.sh" >/dev/null || pgrep -f "run_folds.py" >/dev/null; then quiet=0
+  if pgrep -f "research.flh" >/dev/null || pgrep -f "model_type/run_after_m1.sh" >/dev/null || pgrep -f "run_folds.py" >/dev/null; then quiet=0
   else
     quiet=$((quiet + 1))
     if [ $quiet -ge 3 ]; then
