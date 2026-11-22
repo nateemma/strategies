@@ -1,0 +1,16 @@
+{
+ "feature": "068 third window: the combined range-hit x Coinbase-gap sizer on the 2022 quarters",
+ "status": "REGISTERED 2026-11-22 on commit, BEFORE any 2022 range-hit / gap score, class or rs_combo_y22 backtest exists. User 2026-11-22: 'do 3' = the forward extension and the 2022 folds, both after m1 finishes.",
+ "window": "w_free_y22_b150w's four 2022 quarters f00..f03 (NNNC_W_FREE_Y22: one model and f14's width cut for all four; trained 2023-01-02..2026-09-07, AFTER the test era -- the bear2022 convention, disclosed: no lookahead inside a test window, but the scores are fitted on the later regime).",
+ "arm": "rs_combo_y22 = NNNC_RS_COMBO_Y22 = ComboSizerMixin on NNNC_W_FREE_Y22, 068's weights (wA x wB, x1.333 / x0.667 per flag, no score x1).",
+ "scores": {
+  "range_hit": "060's tree (research/wfilter/scores.py procedure, raw8_xa, range_hit_h8_all, purge 96, stride 4) fitted ONCE on the bars of 2023-01-02..2026-09-07 (the fold's training span), scoring every 2022 bar; table research/wfilter/results/scores_raw8_xa_y22.feather (new file; 060's tables untouched).",
+  "gap": "064's gap at the signal bar from the base Coinbase candles (2021 on); table scores_cbgap_y22.feather.",
+  "thresholds": "no earlier fold exists, so each flag's threshold = the median of its score at ALL w_free_b150w control signal bars f00..f14 (2023-01..2026-09, inside the range-hit model's training span, as 060's rule uses bars inside the training span)."
+ },
+ "control_placebos": "control = the recorded w_free_y22_b150w. Placebos = the ten 061 day-block flags (seeds 611..620) computed OFFLINE by re-weighting the control's 2022 trades (preregistration_combo_forward.json's re-weighting, cap-aware), not backtested. Check: the same offline re-weighting with the arm's own flags must reproduce the backtested rs_combo_y22 net5 within 10% of the control's |net5| (else the offline placebos are not comparable and the reading is INSTRUMENT_FAILED).",
+ "instrument": "068's audit (judge_combo.py) on the 2022 trades: entries >= 98% matched, capital within +-10%, no untagged, both flags match their tables >= 99%, no-score <= 1%, cap-aware weight applied >= 0.99, dose hh/ll >= 2.5.",
+ "rule": "061's rule on this one window: (a) net5 > w_free_y22_b150w AND (b) daily net5 minus the placebo-mean daily net5, 2000-draw calendar-day bootstrap (seed 1), 95% CI lower bound > 0. PASS / FAIL for 2022; reported beside 068's early / late halves, which are unchanged.",
+ "reported": "%/yr vs control, rank among the placebos, net5 per trade by cell, single-flag re-weights (A only, B only), per-quarter net5.",
+ "adoption": "none."
+}

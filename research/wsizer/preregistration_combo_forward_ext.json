@@ -1,0 +1,8 @@
+{
+ "feature": "068 forward, extended and re-read monthly (amends preregistration_combo_forward.json; its fwd1 reading stands)",
+ "status": "REGISTERED 2026-11-22 on commit, BEFORE any trade after 2026-11-10 is backtested or re-weighted. User 2026-11-22: 'do 3'.",
+ "windows": "fwdN, N = 2, 3, ...: each starts where the previous ends; its end = 00:00 UTC of the last day on which all ten pairs' binance.us 15m candles AND all eleven Coinbase products are present (computed at run time). Each is a new fold of w_free_b150w's f14 frozen (plan_fwdN_width_b150w.json, as plan_fwd_width_b150w.json; never trains). The first look (fwd2) runs after m1; later looks monthly, alongside the live-depth check.",
+ "reading": "CUMULATIVE over fwd1..fwdN with preregistration_combo_forward.json's procedure unchanged (f14 range-hit model; thresholds from f14's control bars; cap-aware offline re-weighting; ten placebos; CONSISTENT / INCONSISTENT / INCONCLUSIVE with the 90% paired day bootstrap). Interim looks are DESCRIPTIVE; the decisive look is the first one whose window reaches 2027-03-07 (six months forward). Disclosed: repeated looks; only the decisive look carries a reading.",
+ "data": "the Coinbase top-up (research/xvenue/fetch_coinbase.py --ext) is re-run before each look (downloads approved by the user). binance.us candles are NOT downloaded by this chain; the window ends where the local data ends.",
+ "reported": "per look: cumulative and new-window net5 for control, combo, A only, B only; placebo mean and rank; cell table; hh - ll per trade."
+}
