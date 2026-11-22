@@ -1945,6 +1945,7 @@ class _TransformerFamModel(nn.Module):
         pos: str,
         dropout: float,
         pool: str = "mean",
+        final_norm: bool = False,
     ):
         super().__init__()
         if pos not in ("learned", "none", "rope"):
@@ -1973,6 +1974,7 @@ class _TransformerFamModel(nn.Module):
                 )
                 for _ in range(layers)
             ]
+        self.final_norm = nn.LayerNorm(d_model) if final_norm else None   # opt-in: pre-LN stacks end with one
         self.out = nn.Linear(d_model, num_classes)
 
     def __call__(self, x: mx.array) -> mx.array:
@@ -1981,6 +1983,8 @@ class _TransformerFamModel(nn.Module):
             h = self.pos_emb(h)
         for block in self.blocks:
             h = block(h)
+        if self.final_norm is not None:
+            h = self.final_norm(h)
         h = global_avg_pool_1d(h) if self.pool == "mean" else h[:, -1, :]
         return mx.softmax(self.out(h), axis=-1)
 
@@ -1989,7 +1993,7 @@ class NNNClassifierMLX_Transformer_Fam(MLXClassifierNary):
     """TRANSFORMER_FAM registry type (research R7): pre-LN encoder, pooled over
     time, no conv front-end. `hp` keys: `d_model` (64), `heads` (4), `layers` (2),
     `ffn_mult` (2), `pos` ('learned' | 'none' | 'rope'), `dropout` (0.25), `pool`
-    ('mean' (default) | 'last')."""
+    ('mean' (default) | 'last'), `final_norm` (False: LayerNorm after the last block)."""
 
     is_trained = False
     clean_data_required = False
@@ -2003,6 +2007,7 @@ class NNNClassifierMLX_Transformer_Fam(MLXClassifierNary):
         pos = self.hp.get("pos", "learned")
         dropout = self.hp.get("dropout", 0.25)
         pool = self.hp.get("pool", "mean")
+        final_norm = bool(self.hp.get("final_norm", False))
         return _TransformerFamModel(
             seq_len,
             num_features,
@@ -2014,6 +2019,7 @@ class NNNClassifierMLX_Transformer_Fam(MLXClassifierNary):
             pos,
             dropout,
             pool,
+            final_norm,
         )
 
 

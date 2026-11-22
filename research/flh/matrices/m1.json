@@ -1,6 +1,6 @@
 {
  "name": "m1",
- "note": "058 first matrix (T029), committed BEFORE any harness result exists. Recipe harness-v1 = the variant adopted by the recipe diagnosis (research/flh/recipes/harness-v1.json, written by `diagnose`); if diagnosis adopts none, this matrix is not run and the user decides. Screen folds; promotion per preregistration.json. Amended 2026-11-19 (still before any harness result): + triple_barrier_atr and future_sharpe_nomask (future_sharpe's ADX mask removed, same day), to meet SC-005's >=4 labels; cells run label-major, so the first two labels finish first. Run order changed 2026-11-19 (before any harness result, cells unchanged): triple_barrier_atr moved ahead of ret_sign_h48 so mhv and TB finish first. Run order changed 2026-11-20 (8 cells complete, cells unchanged): \"order\": \"window_first\" runs every label at W16, then W64, then W256 (stable, label-major within a window), because long-window cells take 4-15 h and label-major put every label's readout weeks out. Run order changed 2026-11-22 (all 52 W16 cells complete, cells unchanged): \"priority_labels\": [\"ret_sign_h48\"] runs ret_sign_h48 at W64 then W256 before the other labels (window_first within each group), because it is the only label with late return AUC above linear at W16. User 2026-11-22: option 1.",
+ "note": "058 first matrix (T029), committed BEFORE any harness result exists. Recipe harness-v1 = the variant adopted by the recipe diagnosis (research/flh/recipes/harness-v1.json, written by `diagnose`); if diagnosis adopts none, this matrix is not run and the user decides. Screen folds; promotion per preregistration.json. Amended 2026-11-19 (still before any harness result): + triple_barrier_atr and future_sharpe_nomask (future_sharpe's ADX mask removed, same day), to meet SC-005's >=4 labels; cells run label-major, so the first two labels finish first. Run order changed 2026-11-19 (before any harness result, cells unchanged): triple_barrier_atr moved ahead of ret_sign_h48 so mhv and TB finish first. Run order changed 2026-11-20 (8 cells complete, cells unchanged): \"order\": \"window_first\" runs every label at W16, then W64, then W256 (stable, label-major within a window), because long-window cells take 4-15 h and label-major put every label's readout weeks out. Run order changed 2026-11-22 (all 52 W16 cells complete, cells unchanged): \"priority_labels\": [\"ret_sign_h48\"] runs ret_sign_h48 at W64 then W256 before the other labels (window_first within each group), because it is the only label with late return AUC above linear at W16. User 2026-11-22: option 1. Amended 2026-11-22 (52 W16 cells read; the 120 existing cells unchanged): + TRANSFORMER_FAM size v2, a corrected Transformer (rotary positions, last-bar pooling, final LayerNorm, FFN 4x, dropout 0.1; registry._SIZES), on ret_sign_h48 x raw8 at W64 and W256 only (2 cells, via exclude). User 2026-11-22: \"yes, add the corrected transformer cells\". Same card / promotion rule as every m1 cell; compared with the legacy Transformer and linear/tree on the same cells. Not blind: W16 results for all labels were read first.",
  "recipe": "harness-v1",
  "seeds": [
   1
@@ -73,9 +73,40 @@
    "sizes": [
     "m"
    ]
+  },
+  {
+   "name": "TRANSFORMER_FAM",
+   "sizes": [
+    "v2"
+   ]
   }
  ],
- "exclude": [],
+ "exclude": [
+  {
+   "arch": "TRANSFORMER_FAM",
+   "label": "multi_horizon_vote"
+  },
+  {
+   "arch": "TRANSFORMER_FAM",
+   "label": "triple_barrier_atr"
+  },
+  {
+   "arch": "TRANSFORMER_FAM",
+   "label": "future_sharpe_nomask"
+  },
+  {
+   "arch": "TRANSFORMER_FAM",
+   "inputs": "aro24"
+  },
+  {
+   "arch": "TRANSFORMER_FAM",
+   "inputs": "raw8_xa"
+  },
+  {
+   "arch": "TRANSFORMER_FAM",
+   "window": 16
+  }
+ ],
  "order": "window_first",
  "priority_labels": [
   "ret_sign_h48"

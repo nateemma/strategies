@@ -26,6 +26,10 @@ ARCHS: dict[str, ArchEntry] = {}
 
 # sizes as class-attribute overrides on a dynamic subclass; "m" = the class's own defaults (production)
 _LSTM_SIZES = {"m": {}, "l": {"v_width": 2}, "xl": {"v_width": 4}}
+# 058 m1 amendment 2026-11-22: "v2" = a corrected Transformer (rotary positions, last-bar pooling, final LayerNorm,
+# FFN 4x, dropout 0.1); "m" = the class defaults
+_SIZES = {"TRANSFORMER_FAM": {"m": {}, "v2": {"hp": {"d_model": 64, "heads": 4, "layers": 2, "ffn_mult": 4, "pos": "rope",
+                                                   "dropout": 0.1, "pool": "last", "final_norm": True}}}}
 _EXCLUDED = {"ROCKET": "018: 48-72 GB at seq 16", "Mamba": "018: memory", "Mamba2": "018: memory",
              "TSMamba": "018: memory"}
 
@@ -46,6 +50,7 @@ def _builtin_archs() -> None:
     for m in ClassifierTypeMLX:
         cls = m.value
         sizes = _LSTM_SIZES if isinstance(cls, type) and issubclass(cls, _LSTMVariantBase) else None
+        sizes = _SIZES.get(m.name, sizes)
         ARCHS.setdefault(m.name, ArchEntry(m.name, cls, sizes or {"m": {}}, _EXCLUDED.get(m.name)))
     _BUILTINS_LOADED = True
 
