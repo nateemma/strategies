@@ -1,0 +1,18 @@
+{
+ "feature": "068 forward: blind read of the combined range-hit x Coinbase-gap sizer on 2026-09-07..11-10",
+ "status": "REGISTERED 2026-11-22 on commit, BEFORE any forward score, flag or re-weighted P&L exists. User 2026-11-22: 'yes, do option 1 now'.",
+ "window": "fwd1 = 20260907-20261110: the existing 048 forward control record fwd_width_b150w (w_free_b150w's f14 frozen, base 150 / wallet 2500, 48 trades; evaluation/folds/plan_fwd_width_b150w.json). No backtest. 048 read this window's width-book P&L and its burst split; neither 068 flag has been computed or read on it (blind for 068).",
+ "scores": {
+  "range_hit": "060's procedure (research/wfilter/scores.py) for raw8_xa with f14's fold (train_start 2021-01-01, test_start 2026-06-14: the same training rows, purge, stride and tree seed) -> f14's model; it scores every forward bar. Check: the refit reproduces the stored f14 test-window scores (scores_raw8_xa.feather) to 1e-5.",
+  "gap": "064's gap (research/xvenue/screen_coinbase.pair_frame) at the signal bar, Coinbase 15m candles from the 066 top-up (<PID>_ext.feather) and USDT-USD the same way.",
+  "thresholds": "060 / 065's rule for the fold after f14: each flag's threshold = median of its score at f14's w_free_b150w control signal bars (the f14 range-hit model for flag A; the gap for flag B).",
+  "weights": "068's: wA x wB, hi x1.333 / lo x0.667 / no score x1 per flag at s = 0.5."
+ },
+ "reweighting": "each control trade's stake becomes min(w x 150, control stake) if the control stake < 148.5 (the liquidity cap bound it; 062 amendment 1), else w x control stake; profit_abs scales with stake (same entry, exit and rate); net5 = profit_abs - stake x 2 x 5 bp, as 061. Disclosed: offline re-weighting ignores the wallet / max-open-trades path a real backtest would follow (2500 wallet, stakes <= 267).",
+ "placebos": "the ten 061 day-block placebo flags rsp01..rsp10 (seeds 611..620, NNNC/_burst_sizer.placebo_u on (pair, signal day), hi iff u < 0.5, x1.333 / x0.667), re-weighted the same way.",
+ "reading": "CONSISTENT: arm net5 - control net5 > 0 AND arm net5 > the placebo mean. INCONSISTENT: arm - control < 0 with the 90% paired calendar-day bootstrap (2000 draws, seed 1) excluding 0. Otherwise INCONCLUSIVE.",
+ "mechanism": "reported: net5 per trade by cell (hh / hl / lh / ll) and hh minus ll vs in-sample (+5.0 early, +6.1 late); the single-flag re-weights (A only, B only); hi shares and mean stake vs control.",
+ "instrument": "refit reproduces stored f14 scores (max |diff| <= 1e-5); 48 control trades read; no-score share <= 5% per flag; otherwise INSTRUMENT_FAILED and no P&L read.",
+ "power": "about 48 trades / 12 per cell: P(CONSISTENT | in-sample effect) is modest; INCONCLUSIVE is the likely outcome and is not evidence against.",
+ "adoption": "none."
+}
