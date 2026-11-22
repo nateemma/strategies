@@ -1,0 +1,305 @@
+{
+ "w_free_b150w": {
+  "reading": "MIXED",
+  "halves": {
+   "early": {
+    "trades": {
+     "arm": 656,
+     "control": 504
+    },
+    "control_net5": 972.15,
+    "control_net_0.10": 1045.35,
+    "arm_gross_per_trade_bp": 113.99,
+    "control_gross_per_trade_bp": 162.89,
+    "stake_vs_control": 1.0275,
+    "entry_overlap_share": 0.6845,
+    "arm_net_binanceus_0.10": 917.94,
+    "arm_pct_per_year_binanceus_0.10": 18.63,
+    "arm_net_kraken_tier_0.26": 565.52,
+    "arm_pct_per_year_kraken_tier_0.26": 11.48,
+    "arm_net_kraken_base_0.40": 291.41,
+    "arm_pct_per_year_kraken_base_0.40": 5.91,
+    "per_pair_arm_net_0.10": {
+     "AAVE/USDT": 33.65,
+     "AVAX/USDT": 133.65,
+     "BCH/USDT": 51.76,
+     "DOT/USDT": 58.91,
+     "LINK/USDT": 47.68,
+     "LTC/USDT": 60.83,
+     "NEAR/USDT": 95.68,
+     "SOL/USDT": 210.94,
+     "XRP/USDT": 178.95,
+     "ZEC/USDT": 45.88
+    },
+    "per_pair_control_net_0.10": {
+     "AAVE/USDT": 36.33,
+     "AVAX/USDT": 115.2,
+     "BCH/USDT": 71.87,
+     "DOT/USDT": 77.91,
+     "LINK/USDT": 39.65,
+     "LTC/USDT": 44.35,
+     "NEAR/USDT": 151.05,
+     "SOL/USDT": 140.78,
+     "XRP/USDT": 177.0,
+     "ZEC/USDT": 191.21
+    },
+    "control_pct_per_year_0.10": 21.21
+   },
+   "late": {
+    "trades": {
+     "arm": 622,
+     "control": 478
+    },
+    "control_net5": 83.07,
+    "control_net_0.10": 151.93,
+    "arm_gross_per_trade_bp": 26.37,
+    "control_gross_per_trade_bp": 41.47,
+    "stake_vs_control": 1.0383,
+    "entry_overlap_share": 0.6172,
+    "arm_net_binanceus_0.10": 58.13,
+    "arm_pct_per_year_binanceus_0.10": 1.35,
+    "arm_net_kraken_tier_0.26": -276.78,
+    "arm_pct_per_year_kraken_tier_0.26": -6.42,
+    "arm_net_kraken_base_0.40": -537.26,
+    "arm_pct_per_year_kraken_base_0.40": -12.46,
+    "per_pair_arm_net_0.10": {
+     "AAVE/USDT": 33.41,
+     "AVAX/USDT": 14.87,
+     "BCH/USDT": 15.6,
+     "DOT/USDT": -103.97,
+     "LINK/USDT": -15.78,
+     "LTC/USDT": 4.63,
+     "NEAR/USDT": -108.3,
+     "SOL/USDT": -16.98,
+     "XRP/USDT": 84.83,
+     "ZEC/USDT": 149.82
+    },
+    "per_pair_control_net_0.10": {
+     "AAVE/USDT": 56.82,
+     "AVAX/USDT": -6.96,
+     "BCH/USDT": 40.05,
+     "DOT/USDT": -73.65,
+     "LINK/USDT": -8.68,
+     "LTC/USDT": 26.54,
+     "NEAR/USDT": -110.61,
+     "SOL/USDT": -1.34,
+     "XRP/USDT": 60.53,
+     "ZEC/USDT": 169.24
+    },
+    "control_pct_per_year_0.10": 3.52
+   }
+  },
+  "wallet": 2500,
+  "void": false,
+  "datadir_verified": true,
+  "bar": "BELOW_BAR",
+  "parity_vs_stored": {
+   "stored_trades": 982,
+   "control_trades": 982,
+   "stored_net_0.10": 1197.28,
+   "control_net_0.10": 1197.28
+  }
+ },
+ "cs_aro": {
+  "reading": "EDGE_TRANSFERS_AT_TIER",
+  "halves": {
+   "early": {
+    "trades": {
+     "arm": 539,
+     "control": 411
+    },
+    "control_net5": 3853.09,
+    "control_net_0.10": 4069.91,
+    "arm_gross_per_trade_bp": 133.32,
+    "control_gross_per_trade_bp": 171.73,
+    "stake_vs_control": 1.4951,
+    "entry_overlap_share": 0.708,
+    "arm_net_binanceus_0.10": 5718.52,
+    "arm_pct_per_year_binanceus_0.10": 29.01,
+    "arm_net_kraken_tier_0.26": 4188.04,
+    "arm_pct_per_year_kraken_tier_0.26": 21.25,
+    "arm_net_kraken_base_0.40": 2997.67,
+    "arm_pct_per_year_kraken_base_0.40": 15.21,
+    "per_pair_arm_net_0.10": {
+     "AAVE/USDT": 455.6,
+     "AVAX/USDT": 411.56,
+     "BCH/USDT": 182.93,
+     "DOT/USDT": 372.25,
+     "LINK/USDT": 389.7,
+     "LTC/USDT": 251.47,
+     "NEAR/USDT": 1148.33,
+     "SOL/USDT": 1082.72,
+     "XRP/USDT": 888.46,
+     "ZEC/USDT": 535.5
+    },
+    "per_pair_control_net_0.10": {
+     "AAVE/USDT": 265.78,
+     "AVAX/USDT": 401.42,
+     "BCH/USDT": 228.67,
+     "DOT/USDT": 287.58,
+     "LINK/USDT": 238.49,
+     "LTC/USDT": 52.98,
+     "NEAR/USDT": 588.31,
+     "SOL/USDT": 641.1,
+     "XRP/USDT": 1096.26,
+     "ZEC/USDT": 269.31
+    },
+    "control_pct_per_year_0.10": 20.65
+   },
+   "late": {
+    "trades": {
+     "arm": 686,
+     "control": 519
+    },
+    "control_net5": 1695.74,
+    "control_net_0.10": 1924.67,
+    "arm_gross_per_trade_bp": 46.8,
+    "control_gross_per_trade_bp": 46.05,
+    "stake_vs_control": 1.8583,
+    "entry_overlap_share": 0.6378,
+    "arm_net_binanceus_0.10": 2446.88,
+    "arm_pct_per_year_binanceus_0.10": 14.19,
+    "arm_net_kraken_tier_0.26": 422.51,
+    "arm_pct_per_year_kraken_tier_0.26": 2.45,
+    "arm_net_kraken_base_0.40": -1151.99,
+    "arm_pct_per_year_kraken_base_0.40": -6.68,
+    "per_pair_arm_net_0.10": {
+     "AAVE/USDT": 445.0,
+     "AVAX/USDT": 169.04,
+     "BCH/USDT": 160.28,
+     "DOT/USDT": -642.04,
+     "LINK/USDT": 330.87,
+     "LTC/USDT": -29.46,
+     "NEAR/USDT": -487.93,
+     "SOL/USDT": -94.69,
+     "XRP/USDT": 612.97,
+     "ZEC/USDT": 1982.85
+    },
+    "per_pair_control_net_0.10": {
+     "AAVE/USDT": 320.71,
+     "AVAX/USDT": -124.9,
+     "BCH/USDT": 125.87,
+     "DOT/USDT": -136.13,
+     "LINK/USDT": 98.99,
+     "LTC/USDT": 144.0,
+     "NEAR/USDT": 23.22,
+     "SOL/USDT": -116.72,
+     "XRP/USDT": 357.3,
+     "ZEC/USDT": 1232.32
+    },
+    "control_pct_per_year_0.10": 11.16
+   }
+  },
+  "wallet": 10000,
+  "void": false,
+  "datadir_verified": true,
+  "bar": "BELOW_BAR",
+  "parity_vs_stored": {
+   "stored_trades": 930,
+   "control_trades": 930,
+   "stored_net_0.10": 5994.58,
+   "control_net_0.10": 5994.58
+  }
+ },
+ "cs_aro_all3k": {
+  "reading": "MIXED",
+  "halves": {
+   "early": {
+    "trades": {
+     "arm": 415,
+     "control": 399
+    },
+    "control_net5": 7630.45,
+    "control_net_0.10": 8036.1,
+    "arm_gross_per_trade_bp": 119.34,
+    "control_gross_per_trade_bp": 164.96,
+    "stake_vs_control": 2.2387,
+    "entry_overlap_share": 0.5313,
+    "arm_net_binanceus_0.10": 11213.35,
+    "arm_pct_per_year_binanceus_0.10": 56.88,
+    "arm_net_kraken_tier_0.26": 7813.02,
+    "arm_pct_per_year_kraken_tier_0.26": 39.63,
+    "arm_net_kraken_base_0.40": 5168.31,
+    "arm_pct_per_year_kraken_base_0.40": 26.22,
+    "per_pair_arm_net_0.10": {
+     "AAVE/USDT": 635.83,
+     "AVAX/USDT": 325.31,
+     "BCH/USDT": -415.83,
+     "DOT/USDT": 816.18,
+     "LINK/USDT": 637.98,
+     "LTC/USDT": 192.45,
+     "NEAR/USDT": 2605.73,
+     "SOL/USDT": 2895.67,
+     "XRP/USDT": 2726.6,
+     "ZEC/USDT": 793.43
+    },
+    "per_pair_control_net_0.10": {
+     "AAVE/USDT": 217.67,
+     "AVAX/USDT": 717.7,
+     "BCH/USDT": 193.53,
+     "DOT/USDT": 497.29,
+     "LINK/USDT": 332.4,
+     "LTC/USDT": 157.92,
+     "NEAR/USDT": 923.03,
+     "SOL/USDT": 2211.55,
+     "XRP/USDT": 2431.77,
+     "ZEC/USDT": 353.25
+    },
+    "control_pct_per_year_0.10": 40.77
+   },
+   "late": {
+    "trades": {
+     "arm": 509,
+     "control": 512
+    },
+    "control_net5": 2993.42,
+    "control_net_0.10": 3381.41,
+    "arm_gross_per_trade_bp": 24.69,
+    "control_gross_per_trade_bp": 36.79,
+    "stake_vs_control": 3.099,
+    "entry_overlap_share": 0.4609,
+    "arm_net_binanceus_0.10": 405.17,
+    "arm_pct_per_year_binanceus_0.10": 2.35,
+    "arm_net_kraken_tier_0.26": -3898.09,
+    "arm_pct_per_year_kraken_tier_0.26": -22.6,
+    "arm_net_kraken_base_0.40": -7245.07,
+    "arm_pct_per_year_kraken_base_0.40": -42.0,
+    "per_pair_arm_net_0.10": {
+     "AAVE/USDT": -1017.17,
+     "AVAX/USDT": 53.09,
+     "BCH/USDT": 419.1,
+     "DOT/USDT": -356.11,
+     "LINK/USDT": 81.91,
+     "LTC/USDT": -489.64,
+     "NEAR/USDT": -1593.05,
+     "SOL/USDT": -566.89,
+     "XRP/USDT": -179.39,
+     "ZEC/USDT": 4053.33
+    },
+    "per_pair_control_net_0.10": {
+     "AAVE/USDT": -10.51,
+     "AVAX/USDT": -151.12,
+     "BCH/USDT": 125.82,
+     "DOT/USDT": -153.69,
+     "LINK/USDT": 210.87,
+     "LTC/USDT": 216.02,
+     "NEAR/USDT": -54.17,
+     "SOL/USDT": -245.24,
+     "XRP/USDT": 907.21,
+     "ZEC/USDT": 2536.22
+    },
+    "control_pct_per_year_0.10": 19.6
+   }
+  },
+  "wallet": 10000,
+  "void": false,
+  "datadir_verified": true,
+  "bar": "BELOW_BAR",
+  "parity_vs_stored": {
+   "stored_trades": 911,
+   "control_trades": 911,
+   "stored_net_0.10": 11417.52,
+   "control_net_0.10": 11417.52
+  }
+ }
+}
