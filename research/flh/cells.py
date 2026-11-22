@@ -99,4 +99,7 @@ def load_matrix(path: str | Path) -> Matrix:
                 cells.append(c)
     if m.get("order") == "window_first":         # run order only (hashes unchanged): short windows first, stable
         cells.sort(key=lambda c: c.window)
+    first = m.get("priority_labels", [])         # run order only: these labels' cells first (stable within)
+    if first:
+        cells.sort(key=lambda c: first.index(c.label) if c.label in first else len(first))
     return Matrix(m["name"], cells)
