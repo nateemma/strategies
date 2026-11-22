@@ -1,0 +1,89 @@
+{
+ "title": "069 model-type check, linear: cs_aro with ARO's LSTM_RAW replaced by the RIDGE linear classifier, as the width-book sizer, all 15 folds",
+ "date": "2026-11-22",
+ "label": "PROVISIONAL -- one era (2023-26), seed 1; cs_aro's halves are not blind (read), the linear weights and scores are unseen. Nothing is adopted.",
+ "user": "2026-11-22: 'yes, build linear and the tree table now' (after: does adding linear and tree classifiers make sense as a quick check where the model type is irrelevant)",
+ "arm": "cs_lin",
+ "arm_class": "NNNC_CS_LIN = NNNC_CS_ARO with classifier_type = ClassifierTypeMLX.RIDGE (018's baseline type: flatten the input window -> one Linear -> softmax, multinomial logistic regression; weight_decay 0 as for every NNNC model). Same inputs, window, label, focal loss, early stopping and params snapshot as ARO; new model key -> new weights, trained per fold by research.candidate_training.train --model LIN (seed 1). Entries (width book), AGREE_SHARE 0.5, STAKE_WEIGHTS, HELD_PAIR_ADD off: cs_aro's.",
+ "thresholds": "per fold, research/control_sizer/pick.py --plan plan_cs_lin.json (cs_aro's rule on the linear model's p_buy); verify every fold (tag mismatches 0, loaded == stored)",
+ "instrument": {
+  "per_half": "cs_aro's checks (as research/aro_volume): trade set == w_aro in all but <= 2 folds; 0 entry violations; 0 tag mismatches vs the linear model's own test-window table (research/nnnc_framework/signals LIN_fNN); thresholds loaded at 4 dp; capital vs w_aro within +-10%; no zero-trade fold; entries without a p_buy <= 1%",
+  "fail": "INCONCLUSIVE, no P&L read"
+ },
+ "comparators": {
+  "width": "w_aro",
+  "control": "wf_aro_g24",
+  "incumbent_sizer": "cs_aro"
+ },
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "small_margin_pp": 1.0,
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "decisions": [
+  "PASS (PROVISIONAL)",
+  "FAIL",
+  "INCONCLUSIVE"
+ ],
+ "pass": "judge_one(cs_lin, w_aro) PASS AND judge_one(cs_lin, wf_aro_g24) PASS -- cs_aro's own bar",
+ "secondary": "judge_one(cs_lin, cs_aro): THE QUESTION. Read pre-stated: paired verdict UNCHANGED (or INCONCLUSIVE_*) with |half gains| < 3 pp = model type immaterial for this book (the linear model is a cheaper stand-in for ARO in sizer/label/input experiments); WORSENED = ARO's LSTM adds P&L value; IMPROVED = the linear model is the better sizer.",
+ "small_margin_rule": "as cs_aro: a primary half gain < 1 pp makes a PASS INCONCLUSIVE",
+ "seen_before": [
+  "cs_aro 59.95 / w_aro 51.44 / wf_aro_g24 49.97 on all 15 folds, both halves; cs_aro forward window INCONSISTENT",
+  "cs_hgb (037 indicator-library HGB as the sizer): +7.2 pp vs the width book, -1.3 pp vs cs_aro (early -3.5, late +2.2)",
+  "057 card for cs_aro: the linear and tree baselines on ARO's own inputs tie ARO's return AUC; m1 W16 cells: every net ties linear/tree",
+  "no weights, scores or backtests of this arm"
+ ],
+ "question": "does a linear model on ARO's own inputs, window and label size the width book as well as ARO's LSTM?",
+ "reported": "per-fold training time (linear vs ARO) and test-window p_buy rank correlation with ARO (descriptive)"
+}

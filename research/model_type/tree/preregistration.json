@@ -1,0 +1,89 @@
+{
+ "title": "069 model-type check, tree: cs_aro with the agree score from a gradient-boosted tree fitted on ARO's own inputs and label, all 15 folds",
+ "date": "2026-11-22",
+ "label": "PROVISIONAL -- one era (2023-26), seed 1; cs_aro's halves are not blind (read), the linear weights and scores are unseen. Nothing is adopted.",
+ "user": "2026-11-22: 'yes, build linear and the tree table now' (after: does adding linear and tree classifiers make sense as a quick check where the model type is irrelevant)",
+ "arm": "cs_tree",
+ "arm_class": "NNNC_CS_TREE = NNNC_CS_HGB (cs_aro + score file; model key = cs_aro's, so ARO's weights run unchanged and only the sizer score differs) reading user_data/data/model_type_tree/HGB_fNN.parquet. The tree (research/model_type/tree/signals.py): HistGradientBoostingClassifier(max_iter 200, max_depth 3, learning_rate 0.05, random_state 1) = the 057 card's tree settings, on ARO's 24 inputs at the signal bar (last bar only, after ARO's main scaler; the cs_aro card's train.parquet) and ARO's own label (target__trading = label == BUY). Fitted on EVERY training row (the card's baseline uses every 48th bar; disclosed) from train_start to 48 bars before the pair's validation-tail start (the strategy's own 0.8 split on raw candles, as research/hgb_sizer); scored on every bar from the tail start to the fold's test end. A bar without a score is 0 (disagree).",
+ "thresholds": "per fold, research/model_type/tree/pick.py (research/hgb_sizer/pick.py's rule on plan_cs_tree.json: validation-tail width-book run starts, 0.5-share quantile of the tree score, 4 dp; tail_leak_pairs must be empty); verify every fold",
+ "instrument": {
+  "per_half": "research/hgb_sizer's checks: trade set == w_aro in all but <= 2 folds; 0 entry violations; 0 tag mismatches vs signals_fNN (ARO's test-window table with p_buy replaced by the tree score); thresholds loaded at 4 dp; capital within +-10%; no zero-trade fold; entries without a tree score <= 1%",
+  "fail": "INCONCLUSIVE, no P&L read"
+ },
+ "comparators": {
+  "width": "w_aro",
+  "control": "wf_aro_g24",
+  "incumbent_sizer": "cs_aro"
+ },
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "small_margin_pp": 1.0,
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "decisions": [
+  "PASS (PROVISIONAL)",
+  "FAIL",
+  "INCONCLUSIVE"
+ ],
+ "pass": "judge_one(cs_tree, w_aro) PASS AND judge_one(cs_tree, wf_aro_g24) PASS -- cs_aro's own bar",
+ "secondary": "judge_one(cs_tree, cs_aro): THE QUESTION, read as for cs_lin (UNCHANGED with |half gains| < 3 pp = model type immaterial; WORSENED = ARO adds value; IMPROVED = the tree sizes better). Also reported beside cs_hgb (same tree family, 037's inputs vs ARO's).",
+ "small_margin_rule": "as cs_aro: a primary half gain < 1 pp makes a PASS INCONCLUSIVE",
+ "seen_before": [
+  "cs_aro 59.95 / w_aro 51.44 / wf_aro_g24 49.97 on all 15 folds, both halves; cs_aro forward window INCONSISTENT",
+  "cs_hgb (037 indicator-library HGB as the sizer): +7.2 pp vs the width book, -1.3 pp vs cs_aro (early -3.5, late +2.2)",
+  "057 card for cs_aro: the linear and tree baselines on ARO's own inputs tie ARO's return AUC; m1 W16 cells: every net ties linear/tree",
+  "no weights, scores or backtests of this arm"
+ ],
+ "question": "does a tree on ARO's own last-bar inputs and label size the width book as well as ARO's LSTM on its full window?",
+ "reported": "test-window score rank correlation with ARO's p_buy; tree fit time per fold (descriptive)"
+}
