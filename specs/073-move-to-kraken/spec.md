@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-22
 
-**Status**: Draft
+**Status**: Draft (rev 2, 2026-11-22: CPU-first execution order)
 
 **Input**: User description: "Move to Kraken (073): a staged, evidence-gated migration of the NNNC research and trading stack from binance.us to Kraken spot (USD quotes), motivated by 072 ... Out of scope: real-money trading, account creation, API keys." (full text in the conversation of 2026-11-22; summarised in Context below)
 
@@ -26,6 +26,20 @@ operating points tuned at a 0.10% fee, the cross-venue gap, stale-print fixes, t
 binance.us and must be re-established, or retired, before Kraken is used for anything live. Findings about the
 information content of OHLCV prices (forecasts, oracles, label discovery) are expected to transfer and are re-checked only
 cheaply.
+
+## Execution order (user 2026-11-22: "run whatever we can before needing to retrain"; GPU work queued after the active tasks)
+
+Work is split by compute, not by story number:
+
+- **Phase A - CPU now** (beside the m1 GPU job): Story 1 (data foundation, incl. forward extension, audit, Kraken
+  candles for the wider candidate universe), Story 2 (frozen re-checks, done 2026-11-22, plus the per-tier / per-wallet
+  re-read), Story 4a (fee-aware re-tune of post-model operating points on the FROZEN models: prediction-threshold share,
+  take-profit band, maker-vs-taker entries), Story 5 items that need no retraining, Story 7a (local history store).
+- **Phase B - GPU, queued** strictly after every chain active on 2026-11-22 (m1 matrix, 069, 068, 071): Story 3
+  (Kraken-native fold models and books), Story 4b (re-tunes that need retraining: the gbb label threshold; re-confirm
+  Story 4a's picks on native models), Story 7b models for the dry-run bot.
+- **Phase C - time-gated**: Story 6 (cost model, opens after >= 4 weeks of Kraken depth, ~2026-12-20), Story 7c (dry-run
+  bot and live-vs-backtest agreement).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -74,6 +88,9 @@ binance.us control, plus the data-directory proof that it read Kraken data.
    **Then** it is declared VOID (instrument failure) and not read.
 3. **Given** the label-discovery screen, **When** run on Kraken candles, **Then** achievable skill per label is reported
    beside the binance.us result with confidence intervals.
+4. **Given** Kraken's volume-tiered fees, **When** a book is read, **Then** it is also read at the fee tier its own
+   30-day traded volume would reach, at the $10k and $50k wallets, for taker and for maker entries (fee schedule
+   recorded with its retrieval date).
 
 ---
 
@@ -96,13 +113,16 @@ purged training window; books re-run and compared with the frozen-model results 
 
 ---
 
-### User Story 4 - Fee-aware re-tune and order type (Priority: P2)
+### User Story 4 - Fee-aware re-tune and order type (Priority: P2; 4a CPU on frozen models, 4b after retraining)
 
 The researcher re-tunes the cost-sensitive operating points for Kraken's ~80 bp round trip (vs ~20 bp) and measures
 whether resting (maker) entries beat crossing (taker) entries once missed fills are counted.
 
 **Why this priority**: 072's late half is wiped out by fees alone; the cheapest lever is trading less and better and
 paying the maker fee.
+
+**4a (Phase A, CPU, frozen models)**: prediction-threshold share, take-profit band, maker-vs-taker entries. **4b (Phase B,
+GPU)**: the gbb label threshold (changes what the model is trained on) and re-confirmation of 4a's picks on native models.
 
 **Independent Test**: a pre-registered, one-parameter-space-at-a-time re-tune on the early half, confirmed on the late
 half; an order-type report with fill rate, missed-trade P&L and net per half.
@@ -147,7 +167,7 @@ results (including a 50k wallet) for Kraken.
 
 ---
 
-### User Story 7 - Live readiness (dry-run) (Priority: P4)
+### User Story 7 - Live readiness (dry-run) (Priority: P4; 7a history store CPU now, 7b models GPU, 7c dry-run after)
 
 The operator runs a Kraken dry-run bot with the chosen strategy, with enough startup history, and compares its
 behaviour with a backtest over the same period.
@@ -213,6 +233,13 @@ backtest of the same window within a pre-registered tolerance.
   always shown; no adoption without a passed pre-registered gate.
 - **FR-016**: Existing configuration files MUST NOT be edited; Kraken settings live in new copies.
 - **FR-017**: No pair-specific code or per-pair overrides; venue differences are handled structurally.
+- **FR-018**: Work MUST run in the Phase A/B/C order above: everything that needs no retraining runs first on CPU
+  beside the GPU job without slowing it materially; GPU work (training) MUST be queued to start only after every chain
+  active on 2026-11-22 (m1 matrix, 069, 068, 071) has finished, one heavy job at a time.
+- **FR-019**: Each book MUST also be read at the Kraken fee tier implied by its own 30-day traded volume, at $10k and
+  $50k wallets, for taker and maker entries; the fee schedule used MUST be recorded with its retrieval date.
+- **FR-020**: Phase A re-tunes on frozen models MUST be re-confirmed on Kraken-native models in Phase B before any
+  adoption.
 
 ### Key Entities
 
@@ -243,7 +270,11 @@ backtest of the same window within a pre-registered tolerance.
 ## Assumptions
 
 - Kraken spot with USD quotes; all 10 current pairs list on Kraken USD (USDT is available for only 7).
-- Fees: base taker 0.40%, maker 0.25%; volume-tier taker 0.26% shown as a sensitivity, not assumed.
+- Fees: base taker 0.40%, maker 0.25%, falling with 30-day volume (tier schedule to be confirmed from Kraken's published
+  fee page at plan time); the 0.26% column of 072/073 is a sensitivity, representative only of books trading ~$50-100k per
+  30 days.
+- 2026-11-22 Story 2 result: all three reference books BELOW_BAR on Kraken at 0.40%; the late half fails at 0.40% for all
+  three; cs_aro the most promising (beats binance.us on Kraken candles at equal fees in both halves).
 - Kraken public market data (archive, order books, trade history) needs no account or keys.
 - The walk-forward fold plan, eras and decision rules are the project's existing ones (15 folds, 2023-01 to 2026-09).
 - The GPU job (the m1 matrix) runs for 2-4 more weeks; GPU stages queue behind it.
