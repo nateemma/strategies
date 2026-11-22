@@ -1,0 +1,6 @@
+{
+ "amends": "preregistration_combo_y22.json (unchanged otherwise)",
+ "status": "REGISTERED 2026-11-22 on commit, after building the 2022 score tables and BEFORE any rs_combo_y22 backtest or any 2022 P&L by flag is read. Found from data coverage only: NEAR-USD has no Coinbase candles before 2022-09 (gap rows 35% of range-hit rows), XRP has no 2022 binance.us data (no trades).",
+ "change": "the instrument's no-score cap (<= 1%) for flag B counts only trades whose signal bar is on or after the pair's first Coinbase candle; trades before it (product not listed) are reported separately as b_unlisted_share and keep weight x1 on flag B, as the sizer's design gives every no-score bar. Flag A's cap is unchanged.",
+ "why": "a product that did not exist is not an instrument fault; refusing on it would make the 2022 window unreadable by construction."
+}
