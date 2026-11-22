@@ -1,0 +1,7 @@
+{
+ "amends": "preregistration.json stage1_liquidity (stage 2 and the rule unchanged)",
+ "status": "REGISTERED 2026-11-22 on commit, after stage 1 ran (liquidity only) and BEFORE any return, trade or signal on a non-current pair. User 2026-11-22: 'yes to both' (the recommended top-20 amendment).",
+ "finding": "stage 1 as registered (>= 250k USDT/day, <= 20% zero-volume bars) left 2-10 pairs per fold and excluded most of the current 10 (f14: only XRP); binance.us median pair ~64 USDT/day, 96% zero-volume bars (stage1.json, 478ded84).",
+ "change": "eligible at each fold start = the 20 pairs with the highest median daily quote volume over the trailing 90 days, among pairs with >= 365 days of candles before the fold start. The absolute floors are dropped (reported only). Stage 2 ranks these 20 by trailing-365-day isolated net5 and selects 10; the random-universe placebo draws 10 of the same 20.",
+ "why": "a fixed-size, point-in-time liquidity rank always yields enough candidates and adapts as the exchange thins; it uses no return information."
+}

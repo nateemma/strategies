@@ -22,6 +22,7 @@ MIN_HISTORY = pd.Timedelta(days=365)
 TRAIL = pd.Timedelta(days=90)
 MAX_ZERO = 0.20
 MIN_DAILY_QV = 250_000.0
+TOP_N = 20                      # amendment 1 (preregistration_amendment1.json)
 
 
 def stats(sym: str, starts: list[pd.Timestamp]) -> dict:
@@ -35,7 +36,7 @@ def stats(sym: str, starts: list[pd.Timestamp]) -> dict:
     for s in starts:
         w = t[(t.date >= s - TRAIL) & (t.date < s)]
         r = {"first_candle": str(first.date())}
-        if first > s - MIN_HISTORY or not len(w):
+        if first > s - MIN_HISTORY or not len(w):          # no liquidity stats: not rankable
             out[str(s)] = r | {"eligible": False, "why": "history < 365 days"}
             continue
         full = pd.date_range(s - TRAIL, s, freq="15min", inclusive="left")
@@ -58,9 +59,11 @@ def main() -> int:
     syms = sorted(p.split("/")[0] for p in json.loads(PAIRS_FILE.read_text()))
     per = {s: stats(s, starts) for s in syms}
     doc = {"rule": {"min_history_days": 365, "trail_days": 90, "max_zero_volume_share": MAX_ZERO,
-                    "min_median_daily_quote_volume": MIN_DAILY_QV}, "candidates": len(syms), "folds": {}}
+                    "min_median_daily_quote_volume": MIN_DAILY_QV, "amendment1_top_n": TOP_N}, "candidates": len(syms), "folds": {}}
     for f, s in zip(folds, map(str, starts)):
-        el = sorted(k for k in syms if per[k][s].get("eligible"))
+        # amendment 1: the TOP_N most-traded pairs with >= 365 days of history (absolute floors reported only)
+        hist = [k for k in syms if per[k][s].get("median_daily_quote_volume") is not None]
+        el = sorted(sorted(hist, key=lambda k: -per[k][s]["median_daily_quote_volume"])[:TOP_N])
         doc["folds"][f["fold_id"]] = {
             "test_start": s, "eligible_n": len(el), "eligible": el, "new_eligible": [k for k in el if k not in CURRENT],
             "current_10": {k: {kk: per[k][s].get(kk) for kk in ("eligible", "why", "zero_volume_share",
