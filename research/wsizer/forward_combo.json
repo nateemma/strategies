@@ -1,0 +1,71 @@
+{
+ "instrument": {
+  "trades": 48,
+  "refit_max_abs_diff": 2.8892545356207222e-08,
+  "no_score_a": 0.0,
+  "no_score_b": 0.0,
+  "thr_a": 0.2624541295822268,
+  "thr_b_bp": 2.84,
+  "thr_b_from": 20,
+  "pass": true
+ },
+ "reading": "CONSISTENT",
+ "net5": {
+  "control": 107.08,
+  "combo": 110.86,
+  "range_hit_only": 107.92,
+  "gap_only": 107.23
+ },
+ "combo_minus_control": 3.78,
+ "combo_minus_control_ci90": [
+  -16.93,
+  23.78
+ ],
+ "placebo_net5": [
+  107.81,
+  93.88,
+  110.42,
+  105.09,
+  101.61,
+  97.65,
+  117.73,
+  110.39,
+  97.33,
+  103.12
+ ],
+ "placebo_mean": 104.5,
+ "rank_among_placebos": 2,
+ "hi_share": {
+  "a": 0.375,
+  "b": 0.521
+ },
+ "mean_stake_vs_ctl": 0.9462,
+ "cells": {
+  "hh": {
+   "n": 11,
+   "ctl_net5_per_trade": 3.094
+  },
+  "hl": {
+   "n": 7,
+   "ctl_net5_per_trade": 2.931
+  },
+  "lh": {
+   "n": 14,
+   "ctl_net5_per_trade": 1.392
+  },
+  "ll": {
+   "n": 16,
+   "ctl_net5_per_trade": 2.065
+  }
+ },
+ "hh_minus_ll_per_trade": 1.029,
+ "in_sample_hh_minus_ll": {
+  "early": 5.02,
+  "late": 6.13
+ },
+ "days": 25,
+ "window": [
+  "2026-09-10 13:30:00+00:00",
+  "2026-11-05 16:00:00+00:00"
+ ]
+}
