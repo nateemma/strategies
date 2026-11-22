@@ -8,6 +8,9 @@ read it unchanged. SOL and XRP are also recorded by live1, as a parity check. Fa
 depth_missing with the error and never stop the loop.
 
     scripts/depth_recorder.sh start | stop | status        (ROOT = user_data/data/depth_recorder/universe1)
+
+073 (Kraken): `--venue kraken` records Kraken's public books for depth_recorder_pairs_kraken.json (USD quotes) to
+user_data/data/depth_recorder/kraken1, same format; `scripts/depth_recorder.sh start kraken`. Default venue unchanged.
 """
 from __future__ import annotations
 
@@ -20,9 +23,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STRAT = HERE.parents[1]
-ROOT = STRAT.parents[1] / "user_data" / "data" / "depth_recorder" / "universe1"
-PAIRS = HERE / "depth_recorder_pairs.json"
-RUN_ID = "universe1"
+VENUES = {   # venue -> (ccxt exchange id, run id / data dir name, pairs file)
+    "binanceus": ("binanceus", "universe1", HERE / "depth_recorder_pairs.json"),
+    "kraken": ("kraken", "kraken1", HERE / "depth_recorder_pairs_kraken.json"),
+}
+EXCHANGE, RUN_ID, PAIRS = VENUES["binanceus"]
+ROOT = STRAT.parents[1] / "user_data" / "data" / "depth_recorder" / RUN_ID
 LEVELS = 20
 OFFSET_S = 5
 _stop = False
@@ -47,8 +53,13 @@ def snapshot(ex, pair: str, t: datetime) -> dict:
     return rec
 
 
-def main() -> int:
+def main(argv=()) -> int:
     import ccxt
+
+    global EXCHANGE, RUN_ID, PAIRS, ROOT
+    if "--venue" in argv:
+        EXCHANGE, RUN_ID, PAIRS = VENUES[argv[list(argv).index("--venue") + 1]]
+        ROOT = ROOT.parent / RUN_ID
 
     sys.path.insert(0, str(STRAT))
     from utils.ExecutionRecorder import _DailyWriter
@@ -56,7 +67,7 @@ def main() -> int:
     signal.signal(signal.SIGTERM, _halt)
     signal.signal(signal.SIGINT, _halt)
     pairs = json.loads(PAIRS.read_text())
-    ex = ccxt.binanceus({"enableRateLimit": True, "timeout": 10000})
+    ex = getattr(ccxt, EXCHANGE)({"enableRateLimit": True, "timeout": 10000})
     w = _DailyWriter(ROOT)
     print(f"depth recorder {RUN_ID}: {len(pairs)} pairs -> {ROOT}", flush=True)
     while not _stop:
@@ -89,4 +100,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

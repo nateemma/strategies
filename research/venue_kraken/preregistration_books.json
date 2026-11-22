@@ -1,0 +1,15 @@
+{
+ "feature": "073 story 2 (specs/073-move-to-kraken, FR-005/006/007): the reference books on Kraken candles with frozen models, and the 059 label screen on Kraken data.",
+ "status": "REGISTERED 2026-11-22 on commit, BEFORE any of these Kraken backtests or screens is run. Non-blind context disclosed: 072 (NNNC_MLX on Kraken candles) is known; the Kraken candles' coverage and fill shares are known (072 preregistration); nothing else about these books on Kraken has been computed.",
+ "books": {
+  "w_free_b150w": {"base": "NNNC_W_FREE", "models": "NNNC_ARO_fNN", "config": "config_wf_b150w.json (Kraken twin: config_wf_b150w_krk.json, datadir only)", "wallet": 2500},
+  "cs_aro": {"base": "NNNC_CS_ARO", "models": "NNNC_CS_ARO_fNN", "config": "config_wf.json (twin: config_wf_krk.json)", "wallet": 10000},
+  "cs_aro_all3k": {"base": "NNNC_CS_ARO_ALL3K", "models": "NNNC_CS_ARO_ALL3K_fNN", "config": "config_wf.json (twin: config_wf_krk.json)", "wallet": 10000}
+ },
+ "arms": "per book: krk_<book> = <base>_KRK on the Kraken twin config; bus_<book> = <base>_BUS on the original config (the control, re-run now on the same code, params snapshot (the book's original plan snapshot), frozen models and CPU device as the arm). Fold windows copied from the book's own plan; model_source, never trains; FT_MLX_DEVICE=cpu; one book pair at a time, beside the m1 GPU job.",
+ "validity": "each krk fold log must show 'Using data directory: user_data/data/kraken_priced'; a krk arm identical to its control trade-for-trade is VOID (072 lesson).",
+ "costs": "backtests at 0.10% per side; Kraken costs offline per trade exactly as 071/072: + stake x 2 x (fee - 0.10%) + stake x 2 x 2 bp half-spread at 0.26% and 0.40%.",
+ "reading": "per book and half (early f00..f07, late f08..f14), %/yr on the book's wallet: the 072 labels (EDGE_TRANSFERS iff krk net at 0.40% > 0 both halves; EDGE_TRANSFERS_AT_TIER iff that fails but net at 0.26% > 0 both halves; BINANCE_US_SPECIFIC iff krk net at 0.10% <= 0 both halves; else MIXED). Separately, against the project bar (spec SC-006): WORTHWHILE_AT_BASE iff krk net at 0.40% > 10 %/yr in both halves; WORTHWHILE_AT_TIER iff > 10 %/yr at 0.26% in both halves. Reported beside: control net at 0.10%, trades, gross/trade bp, stake ratio, entry overlap, per-pair net, and bus vs the stored GPU record (parity, descriptive).",
+ "label_screen": "059 (research/fld) re-run with a venue option on Kraken candles (separate cache and results; explicit data directory, verified): same input sets as the 059 headline (aro24, raw8, raw8_xa, har, har_xa), same grid, controls, Holm rule, early verdict committed before late. Reading: per label x set, Kraken achievable AUC minus binance.us achievable AUC with CIs (descriptive), and the 059 feasibility verdict on Kraken data under 059's own rule. Nothing adopted.",
+ "adoption": "none. Feeds the 073 stage gates."
+}
