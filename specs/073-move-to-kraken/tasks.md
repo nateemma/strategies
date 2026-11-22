@@ -14,23 +14,23 @@ the harness validity checks (datadir line, VOID rule).
 
 ## Phase 1: Setup
 
-- [ ] T001 Record Kraken Pro's fee schedule (retrieved 2026-11-22) in research/venue_kraken/fees_20261122.json
-- [ ] T002 Write and commit the Phase A pre-registration research/venue_kraken/preregistration_phaseA.json (tier/wallet read, 4a re-tune spaces and rules, audit, findings register rules) BEFORE any Phase A result is computed
+- [X] T001 Record Kraken Pro's fee schedule (retrieved 2026-11-22) in research/venue_kraken/fees_20261122.json (a44d6ce7)
+- [X] T002 Write and commit the Phase A pre-registration research/venue_kraken/preregistration_phaseA.json (tier/wallet read, 4a re-tune spaces and rules, audit, findings register rules) BEFORE any Phase A result is computed (a44d6ce7)
 
 ## Phase 2: Foundational
 
 - [X] T003 Range-read archive members and convert to feathers: research/venue_kraken/remote_zip.py, research/venue_kraken/convert.py (072)
 - [X] T004 Pass a config-declared datadir to freqtrade in regime/run_arm.py (eae9228a)
 - [X] T005 Default-off CPU device switch FT_MLX_DEVICE=cpu in NNNC/NNNClassifierMLX.py (eae9228a)
-- [ ] T006 [P] Unit tests: research/venue_kraken/tests/test_tiers.py (tier lookup, trailing-30d notional) and utils/tests/test_maker_entry.py (offset price, default off)
+- [ ] T006 [P] Unit tests: research/venue_kraken/tests/test_tiers.py (tier lookup, trailing-30d notional) and utils/tests/test_maker_entry.py (offset price, default off) -- tiers tests done (2 pass); maker test with T016
 
 ## Phase 3 (Phase A): User Story 1 - Kraken data foundation (P1)
 
 **Independent test**: audit.json lists coverage, fill share, zero-volume share and stale-print comparison per pair; depth record complete.
 
 - [X] T007 [US1] Kraken depth recorder (--venue kraken, 29 pairs) in research/live_pnl/depth_recorder.py, scripts/depth_recorder.sh (3db5be0b)
-- [ ] T008 [US1] Forward extension from Kraken public trades with archive-overlap check in research/venue_kraken/forward.py
-- [ ] T009 [P] [US1] Stale-print / data audit Kraken vs binance.us in research/venue_kraken/audit.py -> research/venue_kraken/audit.json
+- [ ] T008 [US1] Forward extension from Kraken public trades with archive-overlap check in research/venue_kraken/forward.py -- fetch running since 2026-11-22 15:31
+- [X] T009 [P] [US1] Stale-print / data audit Kraken vs binance.us in research/venue_kraken/audit.py -> research/venue_kraken/audit.json (feaec7b6)
 - [ ] T010 [P] [US1] Kraken candles for the Kraken-listed subset of the 070 candidates (range-read) in research/venue_kraken/universe.py -> user_data/data/kraken_universe/
 
 ## Phase 4 (Phase A): User Story 2 - Frozen-model re-checks (P1)
@@ -38,24 +38,24 @@ the harness validity checks (datadir line, VOID rule).
 **Independent test**: every book has per-half %/yr at its own tier, both wallets, taker and maker; datadir ok, not VOID.
 
 - [X] T011 [US2] Reference books on Kraken candles + same-device controls: research/venue_kraken/books.py, run_books.sh (5e186b9b)
-- [ ] T012 [US2] Tier reader (trailing-30d notional -> tier; taker and maker fee) in research/venue_kraken/tiers.py
-- [ ] T013 [US2] $50k twins for cs_aro and cs_aro_all3k: config/config_wf_krk_50k.json, config/config_wf_50k.json, NNNC/*_K50.py / *_B50.py, plans in evaluation/folds/
-- [ ] T014 [US2] Run the $50k twins (research/venue_kraken/run_50k.sh) and read all books with tiers.py -> research/venue_kraken/verdict_tiers.json
-- [ ] T015 [US2] 059 screen on Kraken (research/venue_kraken/run_fld.sh, running since 2026-11-22 14:46) and the Kraken-vs-binance.us skill comparison research/venue_kraken/fld_compare.py
+- [X] T012 [US2] Tier reader (trailing-30d notional -> tier; taker and maker fee) in research/venue_kraken/tiers.py (feaec7b6)
+- [X] T013 [US2] $50k twins for cs_aro and cs_aro_all3k: config/config_wf_krk_50k.json, config/config_wf_50k.json, NNNC/*_K50.py / *_B50.py, plans in evaluation/folds/ (feaec7b6)
+- [ ] T014 [US2] Run the $50k twins (research/venue_kraken/run_50k.sh) and read all books with tiers.py -> research/venue_kraken/verdict_tiers.json -- running (run_50k.sh)
+- [ ] T015 [US2] 059 screen on Kraken (research/venue_kraken/run_fld.sh, running since 2026-11-22 14:46) and the Kraken-vs-binance.us skill comparison research/venue_kraken/fld_compare.py -- running (restarted after adding BTC/ETH for raw8_xa)
 
 ## Phase 5 (Phase A): User Story 4a - Fee-aware re-tune on frozen models (P2)
 
 **Independent test**: each space selected on early folds with the selection committed before the late read.
 
 - [ ] T016 [US4] utils/MakerEntryMixin.py (default-off custom_entry_price = close x (1 - k bp)) with THROUGH-rule offline re-check in research/venue_kraken/maker.py
-- [ ] T017 [US4] Space (a) threshold agree share {0.5,0.4,0.3,0.2} for cs_aro on Kraken: per-fold re-pick on training windows (research/venue_kraken/retune.py), runs via research/venue_kraken/run_retune.sh
+- [ ] T017 [US4] Space (a) threshold agree share {0.5,0.4,0.3,0.2} for cs_aro on Kraken: per-fold re-pick on training windows (research/venue_kraken/retune.py), runs via research/venue_kraken/run_retune.sh -- running (run_phaseA.sh: pick -> early -> committed selection -> late -> confirm)
 - [ ] T018 [US4] Space (b) TP floor {1%,1.5%,2%} after (a) is locked (same files)
 - [ ] T019 [US4] Space (c) maker k {0,5,10} bp after (b) is locked (same files, MakerEntryMixin)
 
 ## Phase 6 (Phase A): User Story 5 - Venue-specific findings (P3)
 
 - [ ] T020 [US5] Findings register research/venue_kraken/findings_register.json + research/venue_kraken/findings.py
-- [ ] T021 [P] [US5] Cross-venue gap IC with Kraken in place of binance.us, existing local candles only, in research/venue_kraken/gap.py
+- [ ] T021 [P] [US5] Cross-venue gap IC with Kraken in place of binance.us, existing local candles only, in research/venue_kraken/gap.py -- script written; runs at the end of run_phaseA.sh
 - [ ] T022 [P] [US5] rvol guard pass rate and liquidity-cap binding share, Kraken vs binance.us, in research/venue_kraken/guards.py
 - [ ] T023 [US5] 070 stage 1 liquidity screen on Kraken volume (uses T010) in research/venue_kraken/universe.py
 
@@ -65,12 +65,12 @@ the harness validity checks (datadir line, VOID rule).
 
 ## Phase 8 (Phase B, GPU, queued): Stories 3, 4b, 7b
 
-- [ ] T025 Phase B pre-registration research/venue_kraken/preregistration_phaseB.json (native models, label threshold, re-confirmation)
-- [ ] T026 [US3] Kraken-native twins *_KN with DATA_VENUE key attribute (NNNC/NNNC_ARO_KN.py, NNNC/NNNC_CS_ARO_KN.py) + training plans evaluation/folds/plan_kn_*.json
-- [ ] T027 GPU queue research/venue_kraken/run_phase_b.sh: waits until the m1 matrix and the 069 / 068 / 071 chains (and anything they launch) have exited, then trains T026 and re-runs the books; started detached
-- [ ] T028 [US4] Label-threshold re-tune (gbb MIN_BUY_GAIN 0.02 -> {0.03, 0.04}) native retrains, appended to run_phase_b.sh
-- [ ] T029 [US4] Re-confirm Phase A picks (T017-T019) on native models, appended to run_phase_b.sh
-- [ ] T030 [US7] Mainline Kraken model (/USD names) for the dry-run, appended to run_phase_b.sh
+- [X] T025 Phase B pre-registration research/venue_kraken/preregistration_phaseB.json (native models, label threshold, re-confirmation) (097a6433)
+- [X] T026 [US3] Kraken-native twins *_KN with DATA_VENUE key attribute (NNNC/NNNC_ARO_KN.py, NNNC/NNNC_CS_ARO_KN.py) + training plans evaluation/folds/plan_kn_*.json (097a6433, feaec7b6)
+- [X] T027 GPU queue research/venue_kraken/run_phase_b.sh: waits until the m1 matrix and the 069 / 068 / 071 chains (and anything they launch) have exited, then trains T026 and re-runs the books; started detached (feaec7b6; queued 2026-11-22 15:35, pid in run_phase_b.log)
+- [ ] T028 [US4] Label-threshold re-tune (gbb MIN_BUY_GAIN 0.02 -> {0.03, 0.04}) native retrains, appended to run_phase_b.sh -- in run_phase_b.sh
+- [ ] T029 [US4] Re-confirm Phase A picks (T017-T019) on native models, appended to run_phase_b.sh -- appended after Phase A confirmations
+- [ ] T030 [US7] Mainline Kraken model (/USD names) for the dry-run, appended to run_phase_b.sh -- appended after B2
 
 ## Phase 9 (Phase C, time-gated)
 
