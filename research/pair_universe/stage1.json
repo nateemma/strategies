@@ -3,29 +3,52 @@
   "min_history_days": 365,
   "trail_days": 90,
   "max_zero_volume_share": 0.2,
-  "min_median_daily_quote_volume": 250000.0
+  "min_median_daily_quote_volume": 250000.0,
+  "amendment1_top_n": 20
  },
  "candidates": 199,
  "folds": {
   "f00": {
    "test_start": "2023-01-01 00:00:00+00:00",
-   "eligible_n": 7,
+   "eligible_n": 20,
    "eligible": [
+    "AAVE",
     "ADA",
+    "ATOM",
+    "AVAX",
+    "BAND",
     "BNB",
     "BTC",
+    "CRV",
     "DOGE",
+    "DOT",
+    "ETC",
     "ETH",
+    "LTC",
+    "ONE",
     "SHIB",
-    "SOL"
+    "SOL",
+    "UNI",
+    "VET",
+    "VTHO",
+    "XLM"
    ],
    "new_eligible": [
     "ADA",
+    "ATOM",
+    "BAND",
     "BNB",
     "BTC",
+    "CRV",
     "DOGE",
+    "ETC",
     "ETH",
-    "SHIB"
+    "ONE",
+    "SHIB",
+    "UNI",
+    "VET",
+    "VTHO",
+    "XLM"
    ],
    "current_10": {
     "AAVE": {
@@ -93,26 +116,44 @@
   },
   "f01": {
    "test_start": "2023-04-01 00:00:00+00:00",
-   "eligible_n": 9,
+   "eligible_n": 20,
    "eligible": [
     "ADA",
+    "ALGO",
+    "APE",
+    "ATOM",
     "AVAX",
     "BNB",
     "BTC",
     "DOGE",
+    "DOT",
     "ETH",
     "GALA",
+    "LINK",
+    "LTC",
+    "NEAR",
+    "ONE",
     "SHIB",
-    "SOL"
+    "SOL",
+    "UNI",
+    "VET",
+    "VTHO"
    ],
    "new_eligible": [
     "ADA",
+    "ALGO",
+    "APE",
+    "ATOM",
     "BNB",
     "BTC",
     "DOGE",
     "ETH",
     "GALA",
-    "SHIB"
+    "ONE",
+    "SHIB",
+    "UNI",
+    "VET",
+    "VTHO"
    ],
    "current_10": {
     "AAVE": {
@@ -180,20 +221,44 @@
   },
   "f02": {
    "test_start": "2023-06-30 00:00:00+00:00",
-   "eligible_n": 5,
+   "eligible_n": 20,
    "eligible": [
     "ADA",
+    "ATOM",
+    "AVAX",
     "BNB",
     "BTC",
     "DOGE",
-    "ETH"
+    "DOT",
+    "ETC",
+    "ETH",
+    "FET",
+    "GALA",
+    "LINK",
+    "LTC",
+    "NEAR",
+    "ONE",
+    "OP",
+    "SHIB",
+    "SOL",
+    "VET",
+    "XLM"
    ],
    "new_eligible": [
     "ADA",
+    "ATOM",
     "BNB",
     "BTC",
     "DOGE",
-    "ETH"
+    "ETC",
+    "ETH",
+    "FET",
+    "GALA",
+    "ONE",
+    "OP",
+    "SHIB",
+    "VET",
+    "XLM"
    ],
    "current_10": {
     "AAVE": {
@@ -261,14 +326,43 @@
   },
   "f03": {
    "test_start": "2023-09-28 00:00:00+00:00",
-   "eligible_n": 2,
+   "eligible_n": 20,
    "eligible": [
+    "ADA",
+    "ATOM",
+    "AVAX",
+    "BCH",
+    "BNB",
     "BTC",
-    "ETH"
+    "DOGE",
+    "DOT",
+    "ETH",
+    "FET",
+    "GALA",
+    "GRT",
+    "LINK",
+    "LTC",
+    "ONE",
+    "SHIB",
+    "SOL",
+    "VET",
+    "XLM",
+    "XRP"
    ],
    "new_eligible": [
+    "ADA",
+    "ATOM",
+    "BNB",
     "BTC",
-    "ETH"
+    "DOGE",
+    "ETH",
+    "FET",
+    "GALA",
+    "GRT",
+    "ONE",
+    "SHIB",
+    "VET",
+    "XLM"
    ],
    "current_10": {
     "AAVE": {
@@ -336,17 +430,43 @@
   },
   "f04": {
    "test_start": "2023-12-27 00:00:00+00:00",
-   "eligible_n": 4,
+   "eligible_n": 20,
    "eligible": [
     "ADA",
+    "ALGO",
+    "ATOM",
+    "AVAX",
+    "BNB",
     "BTC",
+    "DOGE",
+    "DOT",
     "ETH",
-    "SOL"
+    "FET",
+    "GALA",
+    "LINK",
+    "LTC",
+    "NEAR",
+    "ONE",
+    "SHIB",
+    "SOL",
+    "VET",
+    "XLM",
+    "XRP"
    ],
    "new_eligible": [
     "ADA",
+    "ALGO",
+    "ATOM",
+    "BNB",
     "BTC",
-    "ETH"
+    "DOGE",
+    "ETH",
+    "FET",
+    "GALA",
+    "ONE",
+    "SHIB",
+    "VET",
+    "XLM"
    ],
    "current_10": {
     "AAVE": {
@@ -414,21 +534,43 @@
   },
   "f05": {
    "test_start": "2024-03-26 00:00:00+00:00",
-   "eligible_n": 7,
+   "eligible_n": 20,
    "eligible": [
     "ADA",
     "AVAX",
     "BNB",
     "BTC",
+    "DOGE",
+    "DOT",
     "ETH",
+    "FET",
+    "GALA",
+    "ICP",
     "LINK",
-    "SOL"
+    "LTC",
+    "NEAR",
+    "ONE",
+    "OP",
+    "SHIB",
+    "SOL",
+    "VET",
+    "VTHO",
+    "XRP"
    ],
    "new_eligible": [
     "ADA",
     "BNB",
     "BTC",
-    "ETH"
+    "DOGE",
+    "ETH",
+    "FET",
+    "GALA",
+    "ICP",
+    "ONE",
+    "OP",
+    "SHIB",
+    "VET",
+    "VTHO"
    ],
    "current_10": {
     "AAVE": {
@@ -496,23 +638,43 @@
   },
   "f06": {
    "test_start": "2024-06-24 00:00:00+00:00",
-   "eligible_n": 7,
+   "eligible_n": 20,
    "eligible": [
+    "ADA",
+    "AVAX",
     "BNB",
     "BTC",
     "DOGE",
+    "DOT",
     "ETH",
+    "FET",
     "FLOKI",
+    "GALA",
+    "ICP",
+    "LINK",
+    "LTC",
+    "NEAR",
+    "ONE",
     "SHIB",
-    "SOL"
+    "SOL",
+    "THETA",
+    "VET",
+    "XRP"
    ],
    "new_eligible": [
+    "ADA",
     "BNB",
     "BTC",
     "DOGE",
     "ETH",
+    "FET",
     "FLOKI",
-    "SHIB"
+    "GALA",
+    "ICP",
+    "ONE",
+    "SHIB",
+    "THETA",
+    "VET"
    ],
    "current_10": {
     "AAVE": {
@@ -580,17 +742,43 @@
   },
   "f07": {
    "test_start": "2024-09-22 00:00:00+00:00",
-   "eligible_n": 4,
+   "eligible_n": 20,
    "eligible": [
+    "ADA",
+    "AVAX",
+    "BNB",
     "BTC",
+    "DOGE",
+    "DOT",
     "ETH",
+    "FET",
     "FLOKI",
-    "SOL"
+    "HBAR",
+    "LINK",
+    "LTC",
+    "NEAR",
+    "ONE",
+    "SHIB",
+    "SOL",
+    "THETA",
+    "VET",
+    "XLM",
+    "XRP"
    ],
    "new_eligible": [
+    "ADA",
+    "BNB",
     "BTC",
+    "DOGE",
     "ETH",
-    "FLOKI"
+    "FET",
+    "FLOKI",
+    "HBAR",
+    "ONE",
+    "SHIB",
+    "THETA",
+    "VET",
+    "XLM"
    ],
    "current_10": {
     "AAVE": {
@@ -658,17 +846,27 @@
   },
   "f08": {
    "test_start": "2024-12-21 00:00:00+00:00",
-   "eligible_n": 10,
+   "eligible_n": 20,
    "eligible": [
     "ADA",
+    "AVAX",
     "BNB",
     "BTC",
     "DOGE",
+    "DOT",
     "ETH",
+    "FET",
     "FLOKI",
+    "GALA",
+    "HBAR",
+    "LINK",
+    "LTC",
+    "NEAR",
     "SHIB",
     "SOL",
     "SUI",
+    "THETA",
+    "VET",
     "XRP"
    ],
    "new_eligible": [
@@ -677,9 +875,14 @@
     "BTC",
     "DOGE",
     "ETH",
+    "FET",
     "FLOKI",
+    "GALA",
+    "HBAR",
     "SHIB",
-    "SUI"
+    "SUI",
+    "THETA",
+    "VET"
    ],
    "current_10": {
     "AAVE": {
@@ -747,22 +950,44 @@
   },
   "f09": {
    "test_start": "2025-03-21 00:00:00+00:00",
-   "eligible_n": 7,
+   "eligible_n": 20,
    "eligible": [
+    "AAVE",
     "ADA",
+    "AVAX",
+    "BNB",
     "BTC",
     "DOGE",
     "ETH",
+    "FLOKI",
+    "GALA",
     "HBAR",
+    "LINK",
+    "LTC",
+    "ONE",
+    "SHIB",
     "SOL",
+    "SUI",
+    "VET",
+    "VTHO",
+    "XLM",
     "XRP"
    ],
    "new_eligible": [
     "ADA",
+    "BNB",
     "BTC",
     "DOGE",
     "ETH",
-    "HBAR"
+    "FLOKI",
+    "GALA",
+    "HBAR",
+    "ONE",
+    "SHIB",
+    "SUI",
+    "VET",
+    "VTHO",
+    "XLM"
    ],
    "current_10": {
     "AAVE": {
@@ -830,16 +1055,44 @@
   },
   "f10": {
    "test_start": "2025-06-19 00:00:00+00:00",
-   "eligible_n": 4,
+   "eligible_n": 20,
    "eligible": [
+    "AAVE",
+    "ADA",
+    "AVAX",
+    "BNB",
     "BTC",
+    "DOGE",
     "ETH",
+    "FET",
+    "FLOKI",
+    "HBAR",
+    "LINK",
+    "LTC",
+    "ONE",
+    "SHIB",
     "SOL",
+    "SUI",
+    "THETA",
+    "VET",
+    "XLM",
     "XRP"
    ],
    "new_eligible": [
+    "ADA",
+    "BNB",
     "BTC",
-    "ETH"
+    "DOGE",
+    "ETH",
+    "FET",
+    "FLOKI",
+    "HBAR",
+    "ONE",
+    "SHIB",
+    "SUI",
+    "THETA",
+    "VET",
+    "XLM"
    ],
    "current_10": {
     "AAVE": {
@@ -907,18 +1160,43 @@
   },
   "f11": {
    "test_start": "2025-09-17 00:00:00+00:00",
-   "eligible_n": 5,
+   "eligible_n": 20,
    "eligible": [
+    "AAVE",
+    "ADA",
+    "AVAX",
+    "BNB",
     "BTC",
     "DOGE",
+    "DOT",
     "ETH",
+    "FET",
+    "FLOKI",
+    "HBAR",
+    "IOTA",
+    "LINK",
+    "LTC",
+    "SHIB",
     "SOL",
+    "SUI",
+    "VET",
+    "XLM",
     "XRP"
    ],
    "new_eligible": [
+    "ADA",
+    "BNB",
     "BTC",
     "DOGE",
-    "ETH"
+    "ETH",
+    "FET",
+    "FLOKI",
+    "HBAR",
+    "IOTA",
+    "SHIB",
+    "SUI",
+    "VET",
+    "XLM"
    ],
    "current_10": {
     "AAVE": {
@@ -986,20 +1264,44 @@
   },
   "f12": {
    "test_start": "2025-12-16 00:00:00+00:00",
-   "eligible_n": 6,
+   "eligible_n": 20,
    "eligible": [
+    "ADA",
+    "AVAX",
     "BNB",
     "BTC",
+    "DASH",
     "DOGE",
     "ETH",
+    "FET",
+    "FLOKI",
+    "HBAR",
+    "LINK",
+    "LTC",
+    "PEPE",
+    "SHIB",
     "SOL",
-    "XRP"
+    "SUI",
+    "VET",
+    "XLM",
+    "XRP",
+    "ZEC"
    ],
    "new_eligible": [
+    "ADA",
     "BNB",
     "BTC",
+    "DASH",
     "DOGE",
-    "ETH"
+    "ETH",
+    "FET",
+    "FLOKI",
+    "HBAR",
+    "PEPE",
+    "SHIB",
+    "SUI",
+    "VET",
+    "XLM"
    ],
    "current_10": {
     "AAVE": {
@@ -1067,16 +1369,43 @@
   },
   "f13": {
    "test_start": "2026-03-16 00:00:00+00:00",
-   "eligible_n": 4,
+   "eligible_n": 20,
    "eligible": [
+    "ADA",
+    "AVAX",
+    "BCH",
+    "BNB",
     "BTC",
+    "DOGE",
     "ETH",
+    "HBAR",
+    "LINK",
+    "LTC",
+    "ONE",
+    "PAXG",
+    "PENGU",
+    "PEPE",
+    "SHIB",
     "SOL",
-    "XRP"
+    "SUI",
+    "XLM",
+    "XRP",
+    "ZEC"
    ],
    "new_eligible": [
+    "ADA",
+    "BNB",
     "BTC",
-    "ETH"
+    "DOGE",
+    "ETH",
+    "HBAR",
+    "ONE",
+    "PAXG",
+    "PENGU",
+    "PEPE",
+    "SHIB",
+    "SUI",
+    "XLM"
    ],
    "current_10": {
     "AAVE": {
@@ -1144,15 +1473,43 @@
   },
   "f14": {
    "test_start": "2026-06-14 00:00:00+00:00",
-   "eligible_n": 3,
+   "eligible_n": 20,
    "eligible": [
+    "ADA",
+    "AVAX",
+    "BCH",
+    "BNB",
     "BTC",
+    "DASH",
+    "DOGE",
     "ETH",
-    "XRP"
+    "HBAR",
+    "HYPE",
+    "ICP",
+    "LINK",
+    "LTC",
+    "PENGU",
+    "SHIB",
+    "SOL",
+    "SUI",
+    "XLM",
+    "XRP",
+    "ZEC"
    ],
    "new_eligible": [
+    "ADA",
+    "BNB",
     "BTC",
-    "ETH"
+    "DASH",
+    "DOGE",
+    "ETH",
+    "HBAR",
+    "HYPE",
+    "ICP",
+    "PENGU",
+    "SHIB",
+    "SUI",
+    "XLM"
    ],
    "current_10": {
     "AAVE": {

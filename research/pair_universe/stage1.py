@@ -70,7 +70,7 @@ def main() -> int:
                                                                  "median_daily_quote_volume")} for k in CURRENT},
             "no_data": sorted(k for k in syms if per[k][s].get("status") == "no_data")}
         print(f"{f['fold_id']} {s[:10]}: eligible {len(el)} (new {len(doc['folds'][f['fold_id']]['new_eligible'])}), "
-              f"current eligible {sum(bool(per[k][s].get('eligible')) for k in CURRENT)}/10", flush=True)
+              f"current in top {TOP_N}: {sum(k in el for k in CURRENT)}/10 {sorted(k for k in CURRENT if k in el)}", flush=True)
     doc["per_pair"] = per
     (HERE / "stage1.json").write_text(json.dumps(doc, indent=1) + "\n")
     return 0
