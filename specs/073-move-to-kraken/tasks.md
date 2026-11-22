@@ -61,7 +61,7 @@ the harness validity checks (datadir line, VOID rule).
 
 ## Phase 7 (Phase A): User Story 7a - History store (P4)
 
-- [ ] T024 [US7] utils/HistoryStore.py (seed from feathers, append from Kraken OHLC with overlap check) + scripts/history_store.sh
+- [X] T024 [US7] utils/HistoryStore.py (seed from feathers, append from Kraken OHLC with overlap check) + scripts/history_store.sh -- store + tests built; seeding the live tail waits for T008 (archive ends 09-30, Kraken OHLC tail starts ~11-15)
 
 ## Phase 8 (Phase B, GPU, queued): Stories 3, 4b, 7b
 
