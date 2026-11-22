@@ -20,10 +20,11 @@ FWD = "fwd_width_b150w"
 W = {1.0: 4 / 3, 0.0: 2 / 3}
 
 
-def _trades() -> pd.DataFrame:
+def _trades(plans=(FWD,)) -> pd.DataFrame:
     from evaluation.pool import pool
 
-    t = pd.DataFrame(pool(json.loads((STRAT / "evaluation" / "folds" / f"plan_{FWD}.json").read_text()))["trades"])
+    t = pd.concat([pd.DataFrame(pool(json.loads((STRAT / "evaluation" / "folds" / f"plan_{r}.json").read_text()))["trades"])
+                   for r in plans], ignore_index=True)
     t["signal"] = pd.to_datetime(t.open_date, utc=True) - pd.Timedelta(minutes=15)
     t["day"] = pd.to_datetime(t.close_date, utc=True).dt.floor("D")
     return t.reset_index(drop=True)
@@ -95,11 +96,12 @@ def reweight(t: pd.DataFrame, w: np.ndarray) -> pd.Series:
     return pd.Series(t.profit_abs.astype(float).to_numpy() * new / cs - new * 2 * 5 / 1e4, index=t.index), new
 
 
-def main() -> int:
+def main(plans=(FWD,), out: Path = OUT, expected: int | None = 48) -> int:
+    """plans / out / expected: the monthly extension (forward_ext.py) reads fwd1..fwdN cumulatively"""
     from _burst_sizer import placebo_u
     from research.wfilter.scores import CONTROL, signal_bars
 
-    t = _trades()
+    t = _trades(plans)
     ctl_all = signal_bars(CONTROL)
     ctl14 = ctl_all[ctl_all.fold_id == "f14"][["pair", "signal"]]
     sa, thr_a, diff = range_hit(t, ctl14)
@@ -113,11 +115,11 @@ def main() -> int:
     inst = {"trades": int(len(t)), "refit_max_abs_diff": diff, "no_score_a": round(float(np.isnan(sa).mean()), 4),
             "no_score_b": round(float(np.isnan(sb).mean()), 4), "thr_a": thr_a, "thr_b_bp": round(thr_b * 1e4, 3),
             "thr_b_from": int(np.isfinite(gb14).sum())}
-    inst["pass"] = bool(diff <= 1e-5 and inst["no_score_a"] <= 0.05 and inst["no_score_b"] <= 0.05 and len(t) == 48)
+    inst["pass"] = bool(diff <= 1e-5 and inst["no_score_a"] <= 0.05 and inst["no_score_b"] <= 0.05 and (expected is None or len(t) == expected))
     doc = {"instrument": inst}
     if not inst["pass"]:
         doc["reading"] = "INSTRUMENT_FAILED"
-        OUT.write_text(json.dumps(doc, indent=1) + "\n")
+        out.write_text(json.dumps(doc, indent=1) + "\n")
         print(json.dumps(doc, indent=1))
         return 1
     ctl = pd.Series(t.profit_abs.astype(float).to_numpy() - t.stake_amount.astype(float).to_numpy() * 2 * 5 / 1e4)
@@ -159,7 +161,7 @@ def main() -> int:
                 "cells": per, "hh_minus_ll_per_trade": None if hh_ll is None else round(hh_ll, 3),
                 "in_sample_hh_minus_ll": {"early": 5.02, "late": 6.13}, "days": len(days),
                 "window": [str(t.signal.min()), str(t.signal.max())]})
-    OUT.write_text(json.dumps(doc, indent=1, default=str) + "\n")
+    out.write_text(json.dumps(doc, indent=1, default=str) + "\n")
     print(json.dumps(doc, indent=1, default=str))
     return 0
 
