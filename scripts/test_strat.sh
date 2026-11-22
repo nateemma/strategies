@@ -216,6 +216,10 @@ if [[ $force_retrain -ne 0 ]]; then
 fi
 
 cmd="freqtrade backtesting --cache none  --breakdown month --timerange=${timerange} -c ${config_file} --strategy-path ${group_dir} --strategy-list ${strategy}"
+# 073: freqtrade IGNORES a "datadir" key in the config file (only --datadir is honoured), so a config that declares one
+# gets it passed explicitly -- otherwise a Kraken-candle config trains on binance.us data. No key -> unchanged command.
+cfg_datadir=$(grep -E '^[[:space:]]*"datadir"[[:space:]]*:' "${config_file}" | head -1 | sed -E 's/.*"datadir"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/')
+[ -n "${cfg_datadir}" ] && cmd="${cmd} --datadir ${cfg_datadir}"
 #cmd="freqtrade backtesting --breakdown month --timerange=${timerange} -c ${config_file} --strategy-path ${group_dir} --strategy-list ${strategy}"
 echo ${cmd}
 eval ${cmd}

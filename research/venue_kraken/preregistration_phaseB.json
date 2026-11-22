@@ -1,0 +1,12 @@
+{
+ "feature": "073 Phase B (GPU; specs/073-move-to-kraken T025-T030): Kraken-native models.",
+ "status": "REGISTERED 2026-11-22 on commit, BEFORE any Kraken-native model is trained. Queued (research/venue_kraken/run_phase_b.sh) to start only after the m1 matrix and the 069 / 068 / 071 chains, and the 073 Phase A CPU chain, have all exited (user 2026-11-22: 'any GPU work needs to be queued after the currently active tasks'). Non-blind context: Story 2 and whatever Phase A has read by the time it starts (Phase A readings are committed as they complete).",
+ "B1_native": {"arm": "kn_cs_aro = NNNC_CS_ARO_KN (cs_aro + model-key attribute DATA_VENUE='kraken'): the cs_aro recipe trained per fold on Kraken candles (config_wf_krk.json; training passes --datadir, verified in each /tmp/wf_train_*.log), the plan_cs_aro fold windows and purge, seed 1. Agree thresholds re-picked per fold on the Kraken training tail at share 0.5 (research/control_sizer/pick rule) after training; the fold is then evaluated. kn_cs_aro_all3k = NNNC_CS_ARO_ALL3K_KN on the same native models (model_source) and thresholds.",
+                "reading": "per book and half at the A1 tier (taker and maker-if-filled), $10k wallet: native vs frozen (krk_cs_aro / krk_cs_aro_all3k) vs binance.us control. NATIVE_HELPS iff native net > frozen net in BOTH halves. The SC-006 bar (> 10 %/yr both halves at the tier) is read for each."},
+ "B2_label_threshold": {"arms": "kn_cs_aro_g03 / kn_cs_aro_g04: NNNC_CS_ARO_KN with MIN_BUY_GAIN_THRESHOLD (and MIN_SELL_LOSS_THRESHOLD) 0.02 -> 0.03 / 0.04 (the gbb label's move threshold), retrained, thresholds re-picked as B1.",
+                         "rule": "selected on early net at the tier (taker) among {0.02 (B1), 0.03, 0.04}; selection committed before the late read; CONFIRMED iff late net > 0 and > B1's late net."},
+ "B3_reconfirm": "if Phase A space a/b/c produced a CONFIRMED value, the same value on the B-selected native model; ADOPTABLE (for a later dry-run decision, not adopted here) iff it beats the native base in both halves.",
+ "B4_mainline": "after B1-B3: a mainline Kraken model (MAINLINE_FREE: key ignores the whitelist) trained on the full span for the dry-run bot's /USD pair names; engineering, no reading.",
+ "order": "B1 -> B2 -> B3 -> B4, sequential, one GPU job at a time.",
+ "adoption": "none; feeds the user's dry-run decision (spec Story 7)."
+}
