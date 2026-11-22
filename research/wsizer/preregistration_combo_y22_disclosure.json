@@ -1,0 +1,6 @@
+{
+ "about": "preregistration_combo_y22.json (+ amendment 1)",
+ "date": "2026-11-22",
+ "disclosure": "NON-BLIND READ before the backtest: a smoke test of judge_combo_y22.py (control trades tagged with the arm's flags, stakes unchanged) printed offline_minus_backtest_net5 = +22.65 USDT, i.e. the offline cap-aware re-weighting of the 2022 control trades by the combined flags minus the control's net5. No cell table, placebo, single-flag or CI was computed or read. The rule, thresholds and tables are unchanged (registered before); this is recorded so the 2022 reading is reported as partially unblinded on its headline sign.",
+ "also_seen": "data coverage only: 602 control trades in 2022, 12.1% before the pair's Coinbase listing (NEAR)."
+}

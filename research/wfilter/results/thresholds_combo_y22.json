@@ -1,0 +1,17 @@
+{
+ "raw8_xa": {
+  "20230102-20260907": 0.2319128419732982
+ },
+ "cbgap": {
+  "20230102-20260907": 0.00034099548410715386
+ },
+ "info": {
+  "raw8_xa_threshold_from": 982,
+  "raw8_xa_fit_last_bar": "2026-09-05 23:15:00+00:00",
+  "cbgap_threshold_from": 982,
+  "raw8_xa_y22_rows": 346163,
+  "raw8_xa_y22_sha256": "e664ca3e6c4335fa2e158caca362e8bf9672332346553364829d96cfe07563a5",
+  "cbgap_y22_rows": 289482,
+  "cbgap_y22_sha256": "f2254840b71d2fc0580d250a932d00fd02852422d67e1168f0391792eaf4ddcb"
+ }
+}

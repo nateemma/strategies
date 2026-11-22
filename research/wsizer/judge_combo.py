@@ -28,8 +28,8 @@ def _flags(t: pd.DataFrame) -> pd.DataFrame:
     return t.assign(fa=a, fb=b, cell=a.fillna("?").str[0] + b.fillna("?").str[0])
 
 
-def _want(t: pd.DataFrame, table: str) -> pd.Series:
-    plan_tr = {f["fold_id"]: f["train_timerange"] for f in json.loads((FOLDS / f"plan_{ARM}.json").read_text())["folds"]}
+def _want(t: pd.DataFrame, table: str, arm: str = ARM) -> pd.Series:
+    plan_tr = {f["fold_id"]: f["train_timerange"] for f in json.loads((FOLDS / f"plan_{arm}.json").read_text())["folds"]}
     tab = pd.read_feather(WF / f"scores_{table}.feather")
     tab["date"] = pd.to_datetime(tab["date"], utc=True)
     thr = json.loads((WF / f"thresholds_{table}.json").read_text())
@@ -40,8 +40,9 @@ def _want(t: pd.DataFrame, table: str) -> pd.Series:
     return pd.Series(np.where(np.isnan(s), "na", np.where(s >= th, "hi", "lo")), index=t.index)
 
 
-def audit(arms: dict) -> dict:
-    t, ctl = _flags(arms[ARM]), arms[CONTROL]
+def audit(arms: dict, arm: str = ARM, control: str = CONTROL, tables=("raw8_xa", "cbgap")) -> dict:
+    """arm / control / tables: 068's 2022 window (judge_combo_y22.py) reuses this audit"""
+    t, ctl = _flags(arms[arm]), arms[control]
     ck, k = set(zip(ctl.pair, ctl.open_date)), set(zip(t.pair, t.open_date))
     m = _matched(t, ctl)
     cs, s = m.ctl_stake.astype(float).to_numpy(), m.stake_amount.astype(float).to_numpy()
@@ -53,8 +54,8 @@ def audit(arms: dict) -> dict:
          "untagged": int((t.fa.isna() | t.fb.isna()).sum()),
          "cell_share": {c: round(float((t.cell == c).mean()), 4) for c in ("hh", "hl", "lh", "ll")},
          "na_share_either": round(float(((t.fa == "na") | (t.fb == "na")).mean()), 4),
-         "flag_a_matches_table": round(float((t.fa == _want(t, "raw8_xa")).mean()), 5),
-         "flag_b_matches_table": round(float((t.fb == _want(t, "cbgap")).mean()), 5),
+         "flag_a_matches_table": round(float((t.fa == _want(t, tables[0], arm)).mean()), 5),
+         "flag_b_matches_table": round(float((t.fb == _want(t, tables[1], arm)).mean()), 5),
          "weight_applied_share": round(float(((np.abs(s / exp - 1) <= 0.01) | clip).mean()), 5),
          "capped_hh": int(((m.cell == "hh") & (mult < 0.99 * 16 / 9)).sum()),
          "dose_hh_over_ll": round(float(mult[m.cell == "hh"].mean() / mult[m.cell == "ll"].mean()), 4),
