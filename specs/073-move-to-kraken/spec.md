@@ -262,8 +262,9 @@ backtest of the same window within a pre-registered tolerance.
   data-directory proof, within one working session of CPU time and without pausing the GPU job.
 - **SC-004**: Each stage's verdict is traceable to a pre-registration commit that predates its results.
 - **SC-005**: Every binance.us-specific finding listed in Story 5 has a status in the findings register.
-- **SC-006**: A move to Kraken is recommended only if a book clears >10 %/yr net at the Kraken base fee in BOTH halves
-  (the project's worthwhile-return bar), or at the tier fee with the user's explicit acceptance of the tier assumption.
+- **SC-006**: A move to Kraken is recommended only if a book clears >10 %/yr net in BOTH halves (the project's
+  worthwhile-return bar) at the fee tier its own 30-day traded volume reaches (restated 2026-11-22: Kraken's published base
+  tier is 0.80% taker, not the 0.40% assumed when this was first written).
 - **SC-007**: The Kraken dry-run bot starts with full warm-up history on 100% of restarts and its signals agree with a
   same-window backtest within the pre-registered tolerance.
 

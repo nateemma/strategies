@@ -1,0 +1,19 @@
+{
+ "source": "https://www.kraken.com/pro/fees (Kraken Pro spot, standard crypto pairs; not stablecoin/FX)",
+ "retrieved": "2026-11-22",
+ "note": "tiers by 30-day spot volume in USD; percent per side. Eligible discounted pairs: a further 0.02% off (not applied).",
+ "tiers": [
+  {"min_usd": 0, "maker": 0.40, "taker": 0.80},
+  {"min_usd": 2500, "maker": 0.30, "taker": 0.60},
+  {"min_usd": 10000, "maker": 0.22, "taker": 0.38},
+  {"min_usd": 25000, "maker": 0.20, "taker": 0.35},
+  {"min_usd": 50000, "maker": 0.15, "taker": 0.30},
+  {"min_usd": 100000, "maker": 0.12, "taker": 0.25},
+  {"min_usd": 250000, "maker": 0.10, "taker": 0.22},
+  {"min_usd": 500000, "maker": 0.08, "taker": 0.20},
+  {"min_usd": 1000000, "maker": 0.06, "taker": 0.18},
+  {"min_usd": 2500000, "maker": 0.04, "taker": 0.15},
+  {"min_usd": 5000000, "maker": 0.02, "taker": 0.12},
+  {"min_usd": 10000000, "maker": 0.00, "taker": 0.10}
+ ]
+}
