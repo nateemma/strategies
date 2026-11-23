@@ -31,7 +31,7 @@ the harness validity checks (datadir line, VOID rule).
 - [X] T007 [US1] Kraken depth recorder (--venue kraken, 29 pairs) in research/live_pnl/depth_recorder.py, scripts/depth_recorder.sh (3db5be0b)
 - [ ] T008 [US1] Forward extension from Kraken public trades with archive-overlap check in research/venue_kraken/forward.py -- fetch running since 2026-11-22 15:31
 - [X] T009 [P] [US1] Stale-print / data audit Kraken vs binance.us in research/venue_kraken/audit.py -> research/venue_kraken/audit.json (feaec7b6)
-- [ ] T010 [P] [US1] Kraken candles for the Kraken-listed subset of the 070 candidates (range-read) in research/venue_kraken/universe.py -> user_data/data/kraken_universe/
+- [X] T010 [P] [US1] Kraken candles for the Kraken-listed subset of the 070 candidates (range-read) in research/venue_kraken/universe.py -> user_data/data/kraken_universe/ (152 of 199 in the archive, 150 listed now; 1.23 GB range-read of 9.55 GB; data to 2026-09-30)
 
 ## Phase 4 (Phase A): User Story 2 - Frozen-model re-checks (P1)
 
@@ -57,7 +57,7 @@ the harness validity checks (datadir line, VOID rule).
 - [ ] T020 [US5] Findings register research/venue_kraken/findings_register.json + research/venue_kraken/findings.py
 - [ ] T021 [P] [US5] Cross-venue gap IC with Kraken in place of binance.us, existing local candles only, in research/venue_kraken/gap.py -- script written; runs at the end of run_phaseA.sh
 - [X] T022 [P] [US5] rvol guard pass rate and liquidity-cap binding share, Kraken vs binance.us, in research/venue_kraken/guards.py -> guards.json (cap binds on 63-74% of cs_aro entries on binance.us vs 12-14% on Kraken; volume>0 gate passes 61-68% vs 93-99% of bars; rvol>2 at entry 31-36% vs 12-17%; reference books run the rvol guard off)
-- [ ] T023 [US5] 070 stage 1 liquidity screen on Kraken volume (uses T010) in research/venue_kraken/universe.py
+- [X] T023 [US5] 070 stage 1 liquidity screen on Kraken volume (uses T010) in research/venue_kraken/universe.py -> universe_stage1.json (rule unchanged: 6-9 of the current 10 in each fold's top 20 vs 5-7 on binance.us; 12-16 of 20 shared; 20th pair 0.2-1.6M USD/day vs 7-63k; 50 pairs ever eligible, 20 never top-20 on binance.us)
 
 ## Phase 7 (Phase A): User Story 7a - History store (P4)
 
