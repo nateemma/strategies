@@ -1,0 +1,292 @@
+{
+ "rule": "073 T020 (preregistration_phaseA.json A6): the venue-findings register, Kraken vs binance.us.\nStatus (A6, unchanged): RE-ESTABLISHED iff the finding's ORIGINAL rule passes on Kraken data; CHANGED iff same sign but\nthe rule fails; RETIRED iff the mechanism is absent or the sign reverses; PENDING iff it needs Phase B/C (or an arm not\nyet run). Operationalisations this file adds, stated per row; NOT blind -- written after guards.json, audit.json and the tier verdict were read (disclosed): \"sign reverses\" = the effect has\nthe opposite sign in at least one half (so it is not \"same sign\"); a bar-level mechanism is \"absent\" iff it is at most\n1% on every whitelist pair (stale prints) / of entries in every half (liquidity cap).\nInputs: results_gap/screen.json (gap.py), audit.json, guards.json, verdict_tiers.json, universe_stage1.json, and the\nbinance.us originals in research/xvenue/results/screen.json and research/pair_universe/stage1.json.",
+ "rows": [
+  {
+   "id": "063_gap_screen",
+   "finding": "global-venue price gap leads the US venue's next 1-8 bars (063)",
+   "original_rule": "063 preregistration: T1 gap IC present in both eras AND T2 top-decile (fold-train cut) net of 30 bp round trip > 0 (Holm) in both eras -> PROMISING",
+   "binanceus_result": {
+    "T1_present_both": true,
+    "PROMISING": true,
+    "note": "066 later showed the binance.us gap is mostly stale prints on zero-volume bars"
+   },
+   "kraken_result": {
+    "T1_present_both": true,
+    "PROMISING": false,
+    "ic_gap_h1": {
+     "early": {
+      "ic": 0.2065,
+      "ci": [
+       0.1993,
+       0.214
+      ]
+     },
+     "late": {
+      "ic": 0.1631,
+      "ci": [
+       0.1562,
+       0.1695
+      ]
+     }
+    },
+    "top_decile_gross_bp": {
+     "early": {
+      "h1": 18.18,
+      "h2": 20.77,
+      "h4": 22.5,
+      "h8": 23.18
+     },
+     "late": {
+      "h1": 13.54,
+      "h2": 13.46,
+      "h4": 14.2,
+      "h8": 13.94
+     }
+    },
+    "top_decile_net_bp": {
+     "early": {
+      "h1": -11.82,
+      "h2": -9.23,
+      "h4": -7.5,
+      "h8": -6.82
+     },
+     "late": {
+      "h1": -16.46,
+      "h2": -16.54,
+      "h4": -15.8,
+      "h8": -16.06
+     }
+    }
+   },
+   "status": "CHANGED",
+   "why": "IC present both eras (CI excludes 0, same sign) but the top decile's gross (13-23 bp) is below the 30 bp round trip at every horizon"
+  },
+  {
+   "id": "065_068_gap_sizer",
+   "finding": "Coinbase gap as a x1.333/x0.667 sizer on w_free_b150w (065), combined with the range-hit flag (068)",
+   "original_rule": "061 sizer rule on a freqtrade arm (rank 1/11 vs placebos, -placebo CI > 0 in both halves)",
+   "binanceus_result": "065 FAIL early_b only (late CI > 0); 068 FAIL early_b only",
+   "kraken_result": null,
+   "status": "PENDING",
+   "why": "needs a Kraken sizer arm (frozen models, CPU) with a Kraken-vs-Coinbase gap table; the 063 screen on Kraken (row 063_gap_screen) finds the gap's top-decile gross below costs"
+  },
+  {
+   "id": "stale_prints",
+   "finding": "thin-pair zero-volume bars carry the previous close (stale prints); the signal-bar volume > 0 gate keeps the width book off them",
+   "original_rule": "feedback_stale_prints_thin_pairs / 066: mechanism = zero-volume carried-forward bars (absent iff <= 1% on every whitelist pair)",
+   "binanceus_result": {
+    "zero_volume_share": {
+     "ZEC": 0.5159,
+     "XRP": 0.0673,
+     "SOL": 0.0437,
+     "LINK": 0.2475,
+     "NEAR": 0.5071,
+     "AAVE": 0.6088,
+     "AVAX": 0.2572,
+     "LTC": 0.2529,
+     "BCH": 0.5488,
+     "DOT": 0.4384
+    },
+    "volume_gate_pass_share": {
+     "early": 0.6791,
+     "late": 0.6104
+    }
+   },
+   "kraken_result": {
+    "zero_volume_share": {
+     "ZEC": 0.1915,
+     "XRP": 0.0017,
+     "SOL": 0.0012,
+     "LINK": 0.0077,
+     "NEAR": 0.0736,
+     "AAVE": 0.0727,
+     "AVAX": 0.0162,
+     "LTC": 0.0012,
+     "BCH": 0.0536,
+     "DOT": 0.0042
+    },
+    "jump_bp_p99": {
+     "ZEC": {
+      "kraken": 99.7,
+      "binanceus": 287.6
+     },
+     "XRP": {
+      "kraken": 21.3,
+      "binanceus": 57.6
+     },
+     "SOL": {
+      "kraken": 21.1,
+      "binanceus": 55.9
+     },
+     "LINK": {
+      "kraken": 35.6,
+      "binanceus": 79.3
+     },
+     "NEAR": {
+      "kraken": 71.7,
+      "binanceus": 185.9
+     },
+     "AAVE": {
+      "kraken": 63.4,
+      "binanceus": 175.4
+     },
+     "AVAX": {
+      "kraken": 44.3,
+      "binanceus": 89.9
+     },
+     "LTC": {
+      "kraken": 24.2,
+      "binanceus": 111.0
+     },
+     "BCH": {
+      "kraken": 54.6,
+      "binanceus": 207.7
+     },
+     "DOT": {
+      "kraken": 34.6,
+      "binanceus": 152.0
+     }
+    },
+    "volume_gate_pass_share": {
+     "early": 0.933,
+     "late": 0.9861
+    }
+   },
+   "status": "CHANGED",
+   "why": "much smaller on Kraken but present (ZEC 19% zero-volume bars); keep the volume gate"
+  },
+  {
+   "id": "liquidity_cap",
+   "finding": "the 1/10-candle quote-volume cap binds on most entries (binds before book depth)",
+   "original_rule": "guards.py: share of entries whose first order cost >= 0.98 x qv/10 (absent iff <= 1% in every half of every book)",
+   "binanceus_result": {
+    "cs_aro": {
+     "early": 0.6277,
+     "late": 0.738
+    },
+    "cs_aro_all3k": {
+     "early": 0.8296,
+     "late": 0.8867
+    },
+    "w_free_b150w": {
+     "early": 0.1726,
+     "late": 0.2155
+    },
+    "cs_aro_50k": {
+     "early": 0.8954,
+     "late": 0.9114
+    },
+    "cs_aro_all3k_50k": {
+     "early": 0.9805,
+     "late": 0.9615
+    }
+   },
+   "kraken_result": {
+    "cs_aro": {
+     "early": 0.1354,
+     "late": 0.1166
+    },
+    "cs_aro_all3k": {
+     "early": 0.294,
+     "late": 0.2417
+    },
+    "w_free_b150w": {
+     "early": 0.0229,
+     "late": 0.0129
+    },
+    "cs_aro_50k": {
+     "early": 0.3544,
+     "late": 0.3416
+    },
+    "cs_aro_all3k_50k": {
+     "early": 0.5644,
+     "late": 0.5508
+    }
+   },
+   "status": "CHANGED",
+   "why": "binds far less on Kraken (cs_aro 12-14% vs 63-74%) but still on 1-56% of entries by book"
+  },
+  {
+   "id": "all3k_stake_to_cap",
+   "finding": "staking up to the fillable cap (cs_aro_all3k, limit 3000 x w) beats cs_aro",
+   "original_rule": "tb_model: cs_aro_all3k beats cs_aro in both halves (PASS, both seeds)",
+   "binanceus_result": "PASS 114.17 vs cs_aro 59.95 (seed 2 replicates); slippage unmodelled",
+   "kraken_result": {
+    "all3k_minus_cs_aro_pct_per_year_at_tier_taker": {
+     "early": 14.75,
+     "late": -23.33
+    },
+    "same_at_50k": {
+     "early": 18.79,
+     "late": -19.47
+    }
+   },
+   "status": "RETIRED",
+   "why": "beats cs_aro early but loses late at Kraken's tier fees (sign reverses late)"
+  },
+  {
+   "id": "rvol_guard",
+   "finding": "the rvol > 2 entry guard costs NNNC (-7.62 pp), so NNNC runs it off",
+   "original_rule": "feedback_families_tune_independently: entry_rvol_threshold 2.0 vs off on a backtest arm",
+   "binanceus_result": "rvol 2.0 -7.62 pp for NNNC -> off (-1)",
+   "kraken_result": {
+    "rvol_gt2_share_of_entries": {
+     "bus": {
+      "early": 0.3066,
+      "late": 0.3565
+     },
+     "krk": {
+      "early": 0.1744,
+      "late": 0.1195
+     }
+    }
+   },
+   "status": "PENDING",
+   "why": "needs an rvol-2.0 arm on krk_cs_aro; the guard would pass 12-17% of Kraken entries vs 31-36% on binance.us"
+  },
+  {
+   "id": "070_pair_universe",
+   "finding": "more profitable pairs than the current 10 for w_free (070)",
+   "original_rule": "070 preregistration: stage 1 top-20 liquidity, stage 2 per-fold top-10 by trailing net vs the current 10 and 10 random universes, both halves -> one freqtrade arm",
+   "binanceus_result": "stage 1 done (5-7 of the current 10 per fold); stage 2 not built",
+   "kraken_result": {
+    "current_in_top20": {
+     "f00": 7,
+     "f01": 6,
+     "f02": 7,
+     "f03": 7,
+     "f04": 8,
+     "f05": 8,
+     "f06": 8,
+     "f07": 9,
+     "f08": 8,
+     "f09": 8,
+     "f10": 7,
+     "f11": 7,
+     "f12": 8,
+     "f13": 8,
+     "f14": 7
+    },
+    "overlap_with_binanceus_top20": {
+     "f00": 13,
+     "f01": 14,
+     "f02": 12,
+     "f03": 15,
+     "f04": 15,
+     "f05": 14,
+     "f06": 14,
+     "f07": 13,
+     "f08": 14,
+     "f09": 12,
+     "f10": 13,
+     "f11": 13,
+     "f12": 14,
+     "f13": 16,
+     "f14": 13
+    }
+   },
+   "status": "PENDING",
+   "why": "stage 2 needs signal tables for new pairs (after m1; Kraken-native models in Phase B)"
+  }
+ ]
+}

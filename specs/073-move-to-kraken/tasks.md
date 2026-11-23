@@ -54,8 +54,8 @@ the harness validity checks (datadir line, VOID rule).
 
 ## Phase 6 (Phase A): User Story 5 - Venue-specific findings (P3)
 
-- [ ] T020 [US5] Findings register research/venue_kraken/findings_register.json + research/venue_kraken/findings.py
-- [ ] T021 [P] [US5] Cross-venue gap IC with Kraken in place of binance.us, existing local candles only, in research/venue_kraken/gap.py -- script written; runs at the end of run_phaseA.sh
+- [X] T020 [US5] Findings register research/venue_kraken/findings_register.json + research/venue_kraken/findings.py (063 gap screen CHANGED, stale prints CHANGED, liquidity cap CHANGED, all3k RETIRED, 065/068 gap sizer + rvol guard + 070 PENDING; "absent"/"sign reverses" operationalised after the inputs were read -- disclosed)
+- [X] T021 [P] [US5] Cross-venue gap IC with Kraken in place of binance.us, existing local candles only, in research/venue_kraken/gap.py -> results_gap/screen.json (ran at the end of run_phaseA.sh 2026-11-22: T1 present both eras, PROMISING false)
 - [X] T022 [P] [US5] rvol guard pass rate and liquidity-cap binding share, Kraken vs binance.us, in research/venue_kraken/guards.py -> guards.json (cap binds on 63-74% of cs_aro entries on binance.us vs 12-14% on Kraken; volume>0 gate passes 61-68% vs 93-99% of bars; rvol>2 at entry 31-36% vs 12-17%; reference books run the rvol guard off)
 - [X] T023 [US5] 070 stage 1 liquidity screen on Kraken volume (uses T010) in research/venue_kraken/universe.py -> universe_stage1.json (rule unchanged: 6-9 of the current 10 in each fold's top 20 vs 5-7 on binance.us; 12-16 of 20 shared; 20th pair 0.2-1.6M USD/day vs 7-63k; 50 pairs ever eligible, 20 never top-20 on binance.us)
 
