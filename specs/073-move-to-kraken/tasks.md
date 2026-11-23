@@ -22,7 +22,7 @@ the harness validity checks (datadir line, VOID rule).
 - [X] T003 Range-read archive members and convert to feathers: research/venue_kraken/remote_zip.py, research/venue_kraken/convert.py (072)
 - [X] T004 Pass a config-declared datadir to freqtrade in regime/run_arm.py (eae9228a)
 - [X] T005 Default-off CPU device switch FT_MLX_DEVICE=cpu in NNNC/NNNClassifierMLX.py (eae9228a)
-- [ ] T006 [P] Unit tests: research/venue_kraken/tests/test_tiers.py (tier lookup, trailing-30d notional) and utils/tests/test_maker_entry.py (offset price, default off) -- tiers tests done (2 pass); maker test with T016
+- [X] T006 [P] Unit tests: research/venue_kraken/tests/test_tiers.py (tier lookup, trailing-30d notional) and utils/tests/test_maker_entry.py (offset price, default off) -- 2 + 6 pass
 
 ## Phase 3 (Phase A): User Story 1 - Kraken data foundation (P1)
 
@@ -47,8 +47,8 @@ the harness validity checks (datadir line, VOID rule).
 
 **Independent test**: each space selected on early folds with the selection committed before the late read.
 
-- [ ] T016 [US4] utils/MakerEntryMixin.py (default-off custom_entry_price = close x (1 - k bp)) with THROUGH-rule offline re-check in research/venue_kraken/maker.py
-- [ ] T017 [US4] Space (a) threshold agree share {0.5,0.4,0.3,0.2} for cs_aro on Kraken: per-fold re-pick on training windows (research/venue_kraken/retune.py), runs via research/venue_kraken/run_retune.sh -- running (run_phaseA.sh: pick -> early -> committed selection -> late -> confirm)
+- [X] T016 [US4] utils/MakerEntryMixin.py (default-off custom_entry_price = signal close x (1 - k bp), new long entries only) with THROUGH-rule offline re-check in research/venue_kraken/maker.py (reads first-entry prices from the result zips; also reports the marketable share -- limit >= entry open -- as disclosure). Not yet exercised in a freqtrade backtest (that is T019)
+- [X] T017 [US4] Space (a) threshold agree share {0.5,0.4,0.3,0.2} for cs_aro on Kraken (retune.py, run_phaseA.sh, 2026-11-22): v50 selected early (15.38 vs 14.35 %/yr, d13167d8), late -1.51 vs current -3.31 but not > 0 -> NOT confirmed; current value carried into space (b)
 - [ ] T018 [US4] Space (b) TP floor {1%,1.5%,2%} after (a) is locked (same files)
 - [ ] T019 [US4] Space (c) maker k {0,5,10} bp after (b) is locked (same files, MakerEntryMixin)
 
