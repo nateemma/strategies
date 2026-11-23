@@ -1,0 +1,24 @@
+{
+ "space": "a_entry_veto",
+ "early": {
+  "rp50": {
+   "trades": 537,
+   "pct_per_year_taker": 14.27
+  },
+  "v50": {
+   "trades": 365,
+   "pct_per_year_taker": 15.38
+  },
+  "v30": {
+   "trades": 271,
+   "pct_per_year_taker": 13.4
+  },
+  "v20": {
+   "trades": 203,
+   "pct_per_year_taker": 12.14
+  }
+ },
+ "current_early_pct_per_year_taker": 14.35,
+ "selected": "v50",
+ "replaces_current": true
+}
