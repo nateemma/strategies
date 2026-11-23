@@ -26,33 +26,43 @@ OVERLAP = (pd.Timestamp("2026-09-01", tz="UTC"), pd.Timestamp("2026-10-01", tz="
 def fetch(sym: str) -> None:
     import ccxt
 
+    # Raw /0/public/Trades paged by its own `last` cursor (ns), as Kraken documents. ccxt's fetch_trades sends `since`
+    # in whole seconds, so a burst of >1000 trades inside one second can never be paged past (SOL stalled 2026-09-07).
     ex = ccxt.kraken({"enableRateLimit": True, "timeout": 30000})
+    ex.load_markets()
+    pair = ex.market(f"{sym}/USD")["id"]
     p = EXT / "trades" / f"{sym}USD.parquet"
     p.parent.mkdir(parents=True, exist_ok=True)
     have = pd.read_parquet(p) if p.exists() else pd.DataFrame(columns=["id", "ts", "price", "amount"])
-    since = int(have.ts.max()) if len(have) else int(START.timestamp() * 1000)
-    now = int(time.time() * 1000) - 15 * 60 * 1000
-    buf, calls = [], 0
-    while since < now:
+    since_ns = (int(have.ts.max()) if len(have) else int(START.timestamp() * 1000)) * 1_000_000
+    now_ns = (int(time.time() * 1000) - 15 * 60 * 1000) * 1_000_000
+    buf, calls, empties = [], 0, 0
+    while since_ns < now_ns:
         try:
-            tr = ex.fetch_trades(f"{sym}/USD", since=since, limit=1000)
+            res = ex.publicGetTrades({"pair": pair, "since": str(since_ns), "count": 1000})["result"]
         except Exception as e:                          # noqa: BLE001 -- transient network / rate limit
             print(sym, "retry", type(e).__name__, str(e)[:120], flush=True)
             time.sleep(10)
             continue
         calls += 1
-        if not tr:
-            break
-        buf += [(str(t.get("id")), int(t["timestamp"]), float(t["price"]), float(t["amount"])) for t in tr]
-        nxt = max(t["timestamp"] for t in tr)
-        if nxt <= since:                                 # >1000 trades in one ms: step past it
-            nxt = since + 1
-        since = nxt
-        if calls % 200 == 0 or since >= now:
+        tr = next((v for k, v in res.items() if k != "last"), [])
+        if not tr:                                       # nothing after the cursor yet: retry a few times, then stop
+            empties += 1
+            if empties >= 10:
+                print(sym, "stopping: 10 empty pages at", pd.Timestamp(since_ns, unit="ns", tz="UTC"), flush=True)
+                break
+            time.sleep(10)
+            continue
+        empties = 0
+        # row: [price, volume, time (s), side, type, misc, trade_id]; ts truncated to ms exactly as ccxt did
+        buf += [(str(t[6]), int(float(t[2]) * 1000), float(t[0]), float(t[1])) for t in tr]
+        nxt = int(res["last"])
+        since_ns = nxt if nxt > since_ns else since_ns + 1
+        if calls % 200 == 0 or since_ns >= now_ns:
             have = pd.concat([have, pd.DataFrame(buf, columns=have.columns)]).drop_duplicates(["id", "ts", "price", "amount"])
             have.to_parquet(p, index=False)
             buf = []
-            print(sym, pd.Timestamp(since, unit="ms", tz="UTC"), len(have), "trades", calls, "calls", flush=True)
+            print(sym, pd.Timestamp(since_ns, unit="ns", tz="UTC"), len(have), "trades", calls, "calls", flush=True)
     if buf:
         have = pd.concat([have, pd.DataFrame(buf, columns=have.columns)]).drop_duplicates(["id", "ts", "price", "amount"])
         have.to_parquet(p, index=False)
