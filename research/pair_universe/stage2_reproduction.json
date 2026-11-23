@@ -1,0 +1,326 @@
+{
+ "book": "w_free_b150w",
+ "status": "PASS",
+ "tolerances": {
+  "trade_match_min": 0.98,
+  "wallet_pp_max": 0.5,
+  "gain_abs_pp": 1.0,
+  "gain_rel": 0.25,
+  "sign_above_pp": 1.0
+ },
+ "gain_test_note": "a single book: each half's summed fold wallet % (replay vs freqtrade) is the 'gain', control = 0",
+ "level": {
+  "match": 0.9979654120040692,
+  "match_ok": true,
+  "wallet_diff_max": 0.16990877595414666,
+  "wallet_ok": true,
+  "wallet_diffs": {
+   "f00": 0.0009031712571072603,
+   "f01": 0.0005426425335679497,
+   "f02": 0.0010104961787451572,
+   "f03": -0.03213969785478543,
+   "f04": 0.005181067068791734,
+   "f05": 0.0008577811643026845,
+   "f06": 0.0024514167043694357,
+   "f07": 0.010301043803124799,
+   "f08": 0.003474816539839054,
+   "f09": 0.0016552433307976955,
+   "f10": -0.0007543784862250394,
+   "f11": 0.16990877595414666,
+   "f12": 0.0009727048694161411,
+   "f13": -0.002781184621479138,
+   "f14": -0.0004991685467854445
+  }
+ },
+ "halves": {
+  "early": {
+   "replay": 41.803107920855226,
+   "real": 41.814,
+   "error": 0.010892079144774414,
+   "limit": 10.4535,
+   "within": true,
+   "sign_ok": true,
+   "pass": true
+  },
+  "late": {
+   "replay": 6.24897680903971,
+   "real": 6.077,
+   "error": 0.1719768090397098,
+   "limit": 1.51925,
+   "within": true,
+   "sign_ok": true,
+   "pass": true
+  }
+ },
+ "model_keys": {
+  "f00": {
+   "book": "58c62d0df75807bd",
+   "table": "58c62d0df75807bd",
+   "same": true
+  },
+  "f01": {
+   "book": "6a39b68a75a1244b",
+   "table": "6a39b68a75a1244b",
+   "same": true
+  },
+  "f02": {
+   "book": "07dfa4e4bd438804",
+   "table": "07dfa4e4bd438804",
+   "same": true
+  },
+  "f03": {
+   "book": "afb96951699243c9",
+   "table": "afb96951699243c9",
+   "same": true
+  },
+  "f04": {
+   "book": "f7704cdccfacfe7c",
+   "table": "f7704cdccfacfe7c",
+   "same": true
+  },
+  "f05": {
+   "book": "41e97f94d0ffd9e6",
+   "table": "41e97f94d0ffd9e6",
+   "same": true
+  },
+  "f06": {
+   "book": "def3f30e8a0e20c3",
+   "table": "def3f30e8a0e20c3",
+   "same": true
+  },
+  "f07": {
+   "book": "6141fd7e4c05da74",
+   "table": "6141fd7e4c05da74",
+   "same": true
+  },
+  "f08": {
+   "book": "026005783ac07fb4",
+   "table": "026005783ac07fb4",
+   "same": true
+  },
+  "f09": {
+   "book": "d983ce48b4078736",
+   "table": "d983ce48b4078736",
+   "same": true
+  },
+  "f10": {
+   "book": "07f115521c882ea9",
+   "table": "07f115521c882ea9",
+   "same": true
+  },
+  "f11": {
+   "book": "09658ee1e4ae3f1a",
+   "table": "09658ee1e4ae3f1a",
+   "same": true
+  },
+  "f12": {
+   "book": "36f3dfa65becd92d",
+   "table": "36f3dfa65becd92d",
+   "same": true
+  },
+  "f13": {
+   "book": "e047bfb926e762ed",
+   "table": "e047bfb926e762ed",
+   "same": true
+  },
+  "f14": {
+   "book": "8a08f28dd178c6db",
+   "table": "8a08f28dd178c6db",
+   "same": true
+  }
+ },
+ "causes": {
+  "fills: stake differs": {
+   "n": 0,
+   "pp": 0.169
+  },
+  "pair re-sequencing: the pair was held in the replay": {
+   "n": 1,
+   "pp": 0.785
+  },
+  "other: entry only in the replay": {
+   "n": 1,
+   "pp": 0.59
+  }
+ },
+ "per_fold": {
+  "f00": {
+   "recorded": 15,
+   "replay": 15,
+   "union": 15,
+   "matched": 15,
+   "wallet_real": 2.388,
+   "wallet_replay": 2.388903171257107,
+   "causes": {}
+  },
+  "f01": {
+   "recorded": 37,
+   "replay": 37,
+   "union": 37,
+   "matched": 37,
+   "wallet_real": 3.673,
+   "wallet_replay": 3.673542642533568,
+   "causes": {}
+  },
+  "f02": {
+   "recorded": 17,
+   "replay": 17,
+   "union": 17,
+   "matched": 17,
+   "wallet_real": 2.43,
+   "wallet_replay": 2.4310104961787453,
+   "causes": {}
+  },
+  "f03": {
+   "recorded": 75,
+   "replay": 75,
+   "union": 75,
+   "matched": 75,
+   "wallet_real": 5.91,
+   "wallet_replay": 5.877860302145215,
+   "causes": {
+    "fills: stake differs": {
+     "n": 0,
+     "pp": 0.007468964808877566
+    }
+   }
+  },
+  "f04": {
+   "recorded": 122,
+   "replay": 122,
+   "union": 122,
+   "matched": 122,
+   "wallet_real": 9.831,
+   "wallet_replay": 9.836181067068791,
+   "causes": {
+    "fills: stake differs": {
+     "n": 0,
+     "pp": 0.027059221891417035
+    }
+   }
+  },
+  "f05": {
+   "recorded": 72,
+   "replay": 72,
+   "union": 72,
+   "matched": 72,
+   "wallet_real": 1.479,
+   "wallet_replay": 1.4798577811643028,
+   "causes": {
+    "fills: stake differs": {
+     "n": 0,
+     "pp": 0.013618183368393518
+    }
+   }
+  },
+  "f06": {
+   "recorded": 41,
+   "replay": 41,
+   "union": 41,
+   "matched": 41,
+   "wallet_real": 4.662,
+   "wallet_replay": 4.664451416704369,
+   "causes": {}
+  },
+  "f07": {
+   "recorded": 125,
+   "replay": 125,
+   "union": 125,
+   "matched": 125,
+   "wallet_real": 11.441,
+   "wallet_replay": 11.451301043803126,
+   "causes": {
+    "fills: stake differs": {
+     "n": 0,
+     "pp": 0.019641906727628177
+    }
+   }
+  },
+  "f08": {
+   "recorded": 92,
+   "replay": 92,
+   "union": 92,
+   "matched": 92,
+   "wallet_real": 6.874,
+   "wallet_replay": 6.877474816539839,
+   "causes": {
+    "fills: stake differs": {
+     "n": 0,
+     "pp": 0.015467400302169353
+    }
+   }
+  },
+  "f09": {
+   "recorded": 32,
+   "replay": 32,
+   "union": 32,
+   "matched": 32,
+   "wallet_real": 2.854,
+   "wallet_replay": 2.855655243330798,
+   "causes": {}
+  },
+  "f10": {
+   "recorded": 5,
+   "replay": 5,
+   "union": 5,
+   "matched": 5,
+   "wallet_real": -0.049,
+   "wallet_replay": -0.04975437848622504,
+   "causes": {}
+  },
+  "f11": {
+   "recorded": 263,
+   "replay": 263,
+   "union": 264,
+   "matched": 262,
+   "wallet_real": -3.082,
+   "wallet_replay": -2.912091224045853,
+   "causes": {
+    "pair re-sequencing: the pair was held in the replay": {
+     "n": 1,
+     "pp": 0.7846854517058139
+    },
+    "other: entry only in the replay": {
+     "n": 1,
+     "pp": 0.589516683386177
+    },
+    "fills: stake differs": {
+     "n": 0,
+     "pp": 0.06920157348554337
+    }
+   }
+  },
+  "f12": {
+   "recorded": 23,
+   "replay": 23,
+   "union": 23,
+   "matched": 23,
+   "wallet_real": 2.404,
+   "wallet_replay": 2.404972704869416,
+   "causes": {}
+  },
+  "f13": {
+   "recorded": 43,
+   "replay": 43,
+   "union": 43,
+   "matched": 43,
+   "wallet_real": -1.25,
+   "wallet_replay": -1.2527811846214791,
+   "causes": {
+    "fills: stake differs": {
+     "n": 0,
+     "pp": 0.016132095129085717
+    }
+   }
+  },
+  "f14": {
+   "recorded": 20,
+   "replay": 20,
+   "union": 20,
+   "matched": 20,
+   "wallet_real": -1.674,
+   "wallet_replay": -1.6744991685467854,
+   "causes": {}
+  }
+ }
+}
