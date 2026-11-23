@@ -1,0 +1,465 @@
+{
+ "rule": "073 T022 (research R7 c/d): volume-based entry guards and the liquidity cap, Kraken vs binance.us (descriptive).",
+ "books": {
+  "cs_aro": {
+   "bus": {
+    "early": {
+     "trades": 411,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0077,
+      "volume": 0.6791,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0063
+     },
+     "cap_binding_share": 0.6277,
+     "median_stake_over_cap": 1.0002,
+     "rvol_gt2_share_of_entries": 0.3066
+    },
+    "late": {
+     "trades": 519,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0148,
+      "volume": 0.6104,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0109
+     },
+     "cap_binding_share": 0.738,
+     "median_stake_over_cap": 1.0004,
+     "rvol_gt2_share_of_entries": 0.3565
+    }
+   },
+   "krk": {
+    "early": {
+     "trades": 539,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0066,
+      "volume": 0.933,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0066
+     },
+     "cap_binding_share": 0.1354,
+     "median_stake_over_cap": 0.0771,
+     "rvol_gt2_share_of_entries": 0.1744
+    },
+    "late": {
+     "trades": 686,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0116,
+      "volume": 0.9861,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0116
+     },
+     "cap_binding_share": 0.1166,
+     "median_stake_over_cap": 0.0843,
+     "rvol_gt2_share_of_entries": 0.1195
+    }
+   }
+  },
+  "cs_aro_all3k": {
+   "bus": {
+    "early": {
+     "trades": 399,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0077,
+      "volume": 0.6791,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0063
+     },
+     "cap_binding_share": 0.8296,
+     "median_stake_over_cap": 1.0007,
+     "rvol_gt2_share_of_entries": 0.2907
+    },
+    "late": {
+     "trades": 512,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0148,
+      "volume": 0.6104,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0109
+     },
+     "cap_binding_share": 0.8867,
+     "median_stake_over_cap": 1.0007,
+     "rvol_gt2_share_of_entries": 0.3418
+    }
+   },
+   "krk": {
+    "early": {
+     "trades": 415,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0066,
+      "volume": 0.933,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0066
+     },
+     "cap_binding_share": 0.294,
+     "median_stake_over_cap": 0.3024,
+     "rvol_gt2_share_of_entries": 0.1301
+    },
+    "late": {
+     "trades": 509,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0116,
+      "volume": 0.9861,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0116
+     },
+     "cap_binding_share": 0.2417,
+     "median_stake_over_cap": 0.2566,
+     "rvol_gt2_share_of_entries": 0.11
+    }
+   }
+  },
+  "w_free_b150w": {
+   "bus": {
+    "early": {
+     "trades": 504,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0096,
+      "volume": 0.6791,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0079
+     },
+     "cap_binding_share": 0.1726,
+     "median_stake_over_cap": 0.2832,
+     "rvol_gt2_share_of_entries": 0.3194
+    },
+    "late": {
+     "trades": 478,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0143,
+      "volume": 0.6104,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0104
+     },
+     "cap_binding_share": 0.2155,
+     "median_stake_over_cap": 0.4396,
+     "rvol_gt2_share_of_entries": 0.3828
+    }
+   },
+   "krk": {
+    "early": {
+     "trades": 656,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0083,
+      "volume": 0.933,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0083
+     },
+     "cap_binding_share": 0.0229,
+     "median_stake_over_cap": 0.0158,
+     "rvol_gt2_share_of_entries": 0.1616
+    },
+    "late": {
+     "trades": 622,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.011,
+      "volume": 0.9861,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.011
+     },
+     "cap_binding_share": 0.0129,
+     "median_stake_over_cap": 0.0133,
+     "rvol_gt2_share_of_entries": 0.1254
+    }
+   }
+  },
+  "cs_aro_50k": {
+   "bus": {
+    "early": {
+     "trades": 411,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0077,
+      "volume": 0.6791,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0063
+     },
+     "cap_binding_share": 0.8954,
+     "median_stake_over_cap": 1.0008,
+     "rvol_gt2_share_of_entries": 0.3041
+    },
+    "late": {
+     "trades": 519,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0148,
+      "volume": 0.6104,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0109
+     },
+     "cap_binding_share": 0.9114,
+     "median_stake_over_cap": 1.0007,
+     "rvol_gt2_share_of_entries": 0.3565
+    }
+   },
+   "krk": {
+    "early": {
+     "trades": 539,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0066,
+      "volume": 0.933,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0066
+     },
+     "cap_binding_share": 0.3544,
+     "median_stake_over_cap": 0.3939,
+     "rvol_gt2_share_of_entries": 0.1744
+    },
+    "late": {
+     "trades": 688,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0116,
+      "volume": 0.9861,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0116
+     },
+     "cap_binding_share": 0.3416,
+     "median_stake_over_cap": 0.4208,
+     "rvol_gt2_share_of_entries": 0.1206
+    }
+   }
+  },
+  "cs_aro_all3k_50k": {
+   "bus": {
+    "early": {
+     "trades": 411,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0077,
+      "volume": 0.6791,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0063
+     },
+     "cap_binding_share": 0.9805,
+     "median_stake_over_cap": 1.0009,
+     "rvol_gt2_share_of_entries": 0.3041
+    },
+    "late": {
+     "trades": 519,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0148,
+      "volume": 0.6104,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0109
+     },
+     "cap_binding_share": 0.9615,
+     "median_stake_over_cap": 1.0008,
+     "rvol_gt2_share_of_entries": 0.3565
+    }
+   },
+   "krk": {
+    "early": {
+     "trades": 466,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0066,
+      "volume": 0.933,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0066
+     },
+     "cap_binding_share": 0.5644,
+     "median_stake_over_cap": 1.0008,
+     "rvol_gt2_share_of_entries": 0.1438
+    },
+    "late": {
+     "trades": 561,
+     "no_signal_bar": 0,
+     "cond_pass_share": {
+      "signal": 0.0116,
+      "volume": 0.9861,
+      "rvol": 1.0,
+      "atr_pct": 1.0,
+      "guard": 1.0,
+      "close_norm": 1.0,
+      "adx": 1.0,
+      "bb_width": 1.0,
+      "all": 0.0116
+     },
+     "cap_binding_share": 0.5508,
+     "median_stake_over_cap": 1.0008,
+     "rvol_gt2_share_of_entries": 0.1087
+    }
+   }
+  }
+ },
+ "all_bars_2023_2026": {
+  "bus": {
+   "AAVE/USDT": {
+    "volume_gt0": 0.3911,
+    "rvol_gt2": 0.1187
+   },
+   "AVAX/USDT": {
+    "volume_gt0": 0.7427,
+    "rvol_gt2": 0.1299
+   },
+   "DOT/USDT": {
+    "volume_gt0": 0.5616,
+    "rvol_gt2": 0.1278
+   },
+   "LINK/USDT": {
+    "volume_gt0": 0.7526,
+    "rvol_gt2": 0.1282
+   },
+   "LTC/USDT": {
+    "volume_gt0": 0.7473,
+    "rvol_gt2": 0.1293
+   },
+   "NEAR/USDT": {
+    "volume_gt0": 0.4931,
+    "rvol_gt2": 0.1224
+   },
+   "SOL/USDT": {
+    "volume_gt0": 0.9563,
+    "rvol_gt2": 0.1223
+   },
+   "ZEC/USDT": {
+    "volume_gt0": 0.4845,
+    "rvol_gt2": 0.1235
+   }
+  },
+  "krk": {
+   "AAVE/USDT": {
+    "volume_gt0": 0.9274,
+    "rvol_gt2": 0.1244
+   },
+   "AVAX/USDT": {
+    "volume_gt0": 0.9838,
+    "rvol_gt2": 0.1183
+   },
+   "DOT/USDT": {
+    "volume_gt0": 0.9958,
+    "rvol_gt2": 0.1118
+   },
+   "LINK/USDT": {
+    "volume_gt0": 0.9923,
+    "rvol_gt2": 0.1108
+   },
+   "LTC/USDT": {
+    "volume_gt0": 0.9988,
+    "rvol_gt2": 0.1019
+   },
+   "NEAR/USDT": {
+    "volume_gt0": 0.9265,
+    "rvol_gt2": 0.1185
+   },
+   "SOL/USDT": {
+    "volume_gt0": 0.9988,
+    "rvol_gt2": 0.1009
+   },
+   "ZEC/USDT": {
+    "volume_gt0": 0.8086,
+    "rvol_gt2": 0.1207
+   }
+  }
+ }
+}

@@ -56,7 +56,7 @@ the harness validity checks (datadir line, VOID rule).
 
 - [ ] T020 [US5] Findings register research/venue_kraken/findings_register.json + research/venue_kraken/findings.py
 - [ ] T021 [P] [US5] Cross-venue gap IC with Kraken in place of binance.us, existing local candles only, in research/venue_kraken/gap.py -- script written; runs at the end of run_phaseA.sh
-- [ ] T022 [P] [US5] rvol guard pass rate and liquidity-cap binding share, Kraken vs binance.us, in research/venue_kraken/guards.py
+- [X] T022 [P] [US5] rvol guard pass rate and liquidity-cap binding share, Kraken vs binance.us, in research/venue_kraken/guards.py -> guards.json (cap binds on 63-74% of cs_aro entries on binance.us vs 12-14% on Kraken; volume>0 gate passes 61-68% vs 93-99% of bars; rvol>2 at entry 31-36% vs 12-17%; reference books run the rvol guard off)
 - [ ] T023 [US5] 070 stage 1 liquidity screen on Kraken volume (uses T010) in research/venue_kraken/universe.py
 
 ## Phase 7 (Phase A): User Story 7a - History store (P4)
