@@ -1,0 +1,62 @@
+{
+ "ZEC": {
+  "archive_bars": 2880,
+  "reproduced_share": 1.0,
+  "status": "ACCEPTED"
+ },
+ "XRP": {
+  "archive_bars": 2880,
+  "reproduced_share": 1.0,
+  "status": "ACCEPTED"
+ },
+ "SOL": {
+  "archive_bars": 2880,
+  "reproduced_share": 1.0,
+  "status": "ACCEPTED"
+ },
+ "LINK": {
+  "archive_bars": 2880,
+  "reproduced_share": 1.0,
+  "status": "ACCEPTED"
+ },
+ "NEAR": {
+  "archive_bars": 2880,
+  "reproduced_share": 1.0,
+  "status": "ACCEPTED"
+ },
+ "AAVE": {
+  "archive_bars": 2880,
+  "reproduced_share": 1.0,
+  "status": "ACCEPTED"
+ },
+ "AVAX": {
+  "archive_bars": 2880,
+  "reproduced_share": 1.0,
+  "status": "ACCEPTED"
+ },
+ "LTC": {
+  "archive_bars": 2880,
+  "reproduced_share": 1.0,
+  "status": "ACCEPTED"
+ },
+ "BCH": {
+  "archive_bars": 2866,
+  "reproduced_share": 1.0,
+  "status": "ACCEPTED"
+ },
+ "DOT": {
+  "archive_bars": 2880,
+  "reproduced_share": 1.0,
+  "status": "ACCEPTED"
+ },
+ "BTC": {
+  "archive_bars": 2880,
+  "reproduced_share": 1.0,
+  "status": "ACCEPTED"
+ },
+ "ETH": {
+  "archive_bars": 2880,
+  "reproduced_share": 1.0,
+  "status": "ACCEPTED"
+ }
+}
