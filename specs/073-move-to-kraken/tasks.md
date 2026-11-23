@@ -41,7 +41,7 @@ the harness validity checks (datadir line, VOID rule).
 - [X] T012 [US2] Tier reader (trailing-30d notional -> tier; taker and maker fee) in research/venue_kraken/tiers.py (feaec7b6)
 - [X] T013 [US2] $50k twins for cs_aro and cs_aro_all3k: config/config_wf_krk_50k.json, config/config_wf_50k.json, NNNC/*_K50.py / *_B50.py, plans in evaluation/folds/ (feaec7b6)
 - [ ] T014 [US2] Run the $50k twins (research/venue_kraken/run_50k.sh) and read all books with tiers.py -> research/venue_kraken/verdict_tiers.json -- running (run_50k.sh)
-- [ ] T015 [US2] 059 screen on Kraken (research/venue_kraken/run_fld.sh, running since 2026-11-22 14:46) and the Kraken-vs-binance.us skill comparison research/venue_kraken/fld_compare.py -- running (restarted after adding BTC/ETH for raw8_xa)
+- [X] T015 [US2] 059 screen on Kraken (run_fld.sh, done 2026-11-22 21:12: 13 early passes, 0 late confirmed) and the Kraken-vs-binance.us comparison research/venue_kraken/fld_compare.py -> fld_compare.json/.md (binance.us late-confirms raw8_xa/range_hit_h8, Kraken none; Kraken own AUC higher, late realised CIs span 0)
 
 ## Phase 5 (Phase A): User Story 4a - Fee-aware re-tune on frozen models (P2)
 
