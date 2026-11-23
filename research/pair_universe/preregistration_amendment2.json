@@ -1,0 +1,6 @@
+{
+ "amends": "preregistration.json stage2_edge selection (rule unchanged)",
+ "status": "REGISTERED 2026-11-23 on commit, BEFORE any table, trade or signal on a non-current pair (stage 2 code 35946c89; only the reproduction gate on the current 10 has run: PASS).",
+ "short_folds": "User 2026-11-23 'keep marking the folds short': if fewer than 10 eligible pairs have >= 15 trailing trades, SELECTED = all ranked pairs and the fold is flagged 'short' in the outputs; the fold is still compared (SELECTED vs CURRENT vs random universes) and counts toward its half.",
+ "other_choices": "The implementation choices in STAGE2.md (net5 = profit_abs - stake x 2 x 5 bp; trailing window [test start - 365 d, test start) with open trades closed at its end; isolation = single-pair whitelist, same wallet / stake / fees / liquidity cap; ties by pair name; random universes default_rng(seed 701..710).choice(sorted(eligible), 10)) are adopted as written."
+}

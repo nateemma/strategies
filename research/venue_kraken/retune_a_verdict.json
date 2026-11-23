@@ -22,11 +22,11 @@
  "selected": "v50",
  "replaces_current": true,
  "late_pct_per_year_taker": {
-  "rp50": -1.42,
-  "v50": -1.51,
-  "v30": 2.34,
-  "v20": -1.57
+  "rp50": -0.66,
+  "v50": -1.11,
+  "v30": 2.88,
+  "v20": -1.17
  },
- "current_late_pct_per_year_taker": -3.31,
+ "current_late_pct_per_year_taker": -2.55,
  "confirmed": false
 }

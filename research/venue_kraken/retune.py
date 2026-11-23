@@ -140,7 +140,10 @@ def confirm() -> int:
     from research.wfilter.judge import trades
 
     sel = json.loads((HERE / "retune_a_selection.json").read_text())
-    late = lambda t: round(100 * float(with_tiers(t[~t.fold_id.isin(EARLY)]).net_taker.sum()) / 10000 / YEARS["late"], 2)
+    # tiers from the WHOLE book's traded notional (A1: previous calendar month), then the late half: tiering the late
+    # half alone made its first month use its own volume (fixed 2026-11-23; space a's verdict unchanged)
+    late = lambda t: round(100 * float(with_tiers(t).pipe(lambda w: w[~w.fold_id.isin(EARLY)]).net_taker.sum())
+                           / 10000 / YEARS["late"], 2)
     rows = {a: late(trades(f"krk_csa_{a}")) for a in ARMS}
     ref = late(trades(SRC))
     best = sel["selected"]
