@@ -234,6 +234,8 @@ def build() -> int:
     ad = NNNCAdapter()
     for tag, src in ((ARM1, ARM1_SRC), (ARM2, ARM2_SRC)):
         a, s = _plan(tag), _plan(src)
+        ad.ensure_fold_classes(a)
+        ad.ensure_fold_classes(s)
         for fa, fs in zip(a["folds"], s["folds"], strict=True):
             ka, ks = ad.model_key(a, fa), ad.model_key(s, fs)
             if ka != ks:
