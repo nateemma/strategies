@@ -1,0 +1,22 @@
+{
+ "space": "b_take_profit",
+ "carried_from_a": "current (space a not confirmed)",
+ "values": {
+  "tp30": 0.03,
+  "tp40": 0.04
+ },
+ "current_value": 0.022,
+ "early_pct_per_year_taker": {
+  "tp30": 15.46,
+  "tp40": 15.15
+ },
+ "current_early_pct_per_year_taker": 14.35,
+ "selected": "tp30",
+ "replaces_current": true,
+ "late_pct_per_year_taker": {
+  "tp30": -1.9,
+  "tp40": -0.49
+ },
+ "current_late_pct_per_year_taker": -2.55,
+ "confirmed": false
+}
