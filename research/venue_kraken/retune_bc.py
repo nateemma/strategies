@@ -97,15 +97,35 @@ def plans_c() -> None:
         _plan(a, f"NNNC_CS_ARO_{a.upper()}", tp)
 
 
+def _decimals(x: float) -> int:
+    s = f"{x:.10f}".rstrip("0")
+    return len(s.split(".")[1]) if "." in s else 0
+
+
 def _audit_price(t: pd.DataFrame, k: float) -> float:
-    """share of entries whose first-order price is the signal-bar close x (1 - k bp) (instrument check)"""
-    ok = []
-    for p, od, r in zip(t.pair, pd.to_datetime(t.open_date, utc=True), t.entry_rate):
-        d = pd.read_feather(KRK / f"{p.replace('/', '_')}-15m.feather", columns=["date", "close"])
+    """share of entries whose first-order price is the signal-bar close x (1 - k bp) (instrument check), allowing
+    freqtrade's two backtest adjustments (optimize/backtesting.py, limit entries): price_to_precision (within one tick)
+    and min(rate, entry candle high) -- a clamped entry is above the open, i.e. MARKETABLE (amendment 1: taker, kept;
+    filled at the high = conservative). The tick is the exchange's price precision, inferred per pair as 10^-(most
+    decimals among the arm's entry prices that are neither the candle open nor high, i.e. rounded limits); the candle
+    data carries finer prices than the order book's tick, so it cannot be used.
+    (Widened 2026-11-23 after the 1e-4-relative check refused krk_mk5 at 0.85, before any space-c net was read.)"""
+    rows = []
+    for p, od, r in zip(t.pair, pd.to_datetime(t.open_date, utc=True), t.entry_rate.astype(float)):
+        d = pd.read_feather(KRK / f"{p.replace('/', '_')}-15m.feather", columns=["date", "open", "high", "close"])
         d["date"] = pd.to_datetime(d["date"], utc=True)
-        c = d.loc[d.date == od - pd.Timedelta(minutes=15), "close"]
-        ok.append(len(c) == 1 and np.isclose(float(r), float(c.iloc[0]) * (1 - k / 10_000), rtol=1e-4))
-    return float(np.mean(ok))
+        d = d.set_index("date")
+        sig = od - pd.Timedelta(minutes=15)
+        if sig not in d.index or od not in d.index:
+            rows.append((p, r, np.nan, np.nan, np.nan))
+            continue
+        rows.append((p, r, float(d.close[sig]) * (1 - k / 10_000), float(d.open[od]), float(d.high[od])))
+    x = pd.DataFrame(rows, columns=["pair", "r", "want", "open", "high"])
+    lim = x[~np.isclose(x.r, x.open, rtol=1e-12) & ~np.isclose(x.r, x.high, rtol=1e-12)]
+    tick = {p: 10.0 ** -max(_decimals(v) for v in g.r) for p, g in lim.groupby("pair")}
+    x["tick"] = x.pair.map(tick).fillna(0.0)
+    ok = ((x.r - x.want).abs() <= 1.01 * x.tick) | ((x.want > x.high) & np.isclose(x.r, x.high, rtol=1e-9))
+    return float(ok.mean())
 
 
 def select_c() -> int:

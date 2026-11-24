@@ -21,6 +21,7 @@ cd $R
 E=f00,f01,f02,f03,f04,f05,f06,f07; L=f08,f09,f10,f11,f12,f13,f14
 
 SP=b
+if [ ! -f research/venue_kraken/retune_b_verdict.json ]; then   # resumable: space b is done once its verdict exists
 for a in tp30 tp40; do echo "=== krk_$a early $(date)"; RF krk_$a $E; done
 DD tp30 tp40
 M select_b || die select_b
@@ -28,6 +29,7 @@ COMMIT research/venue_kraken/retune_b_selection.json
 for a in tp30 tp40; do echo "=== krk_$a late $(date)"; RF krk_$a $L; done
 DD tp30 tp40
 M confirm_b || die confirm_b
+fi
 
 SP=c
 M plans_c || die plans_c
