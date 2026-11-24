@@ -1,0 +1,57 @@
+{
+ "title": "073 B1-T: a Kraken-native tree on ARO's own inputs and label, as entry sort (arm 1) and as stake sizer (arm 2); CPU only",
+ "date": "2026-11-24",
+ "user": "2026-11-24: 'is there anything you can run on kraken to assess performance that is CPU-only? A strategy using a tree for instance?' -> 'yes, pre-register and build both arms'",
+ "label": "PROVISIONAL -- one era (2023-26), seed 1, 15 walk-forward folds on Kraken USD candles; nothing is adopted. Comparator books' Kraken results were read before this pre-registration (disclosed in seen_before); the tree's scores, cuts and backtests are unseen.",
+ "question": "does a model TRAINED on Kraken candles (a tree, CPU) give a Kraken book whose late half is positive and better than the frozen-model / model-free Kraken books? (the question 073 B1 asks of the MLX net)",
+ "tree": {
+  "model": "sklearn HistGradientBoostingClassifier(max_iter 200, max_depth 3, learning_rate 0.05, random_state 1) = 069 / the 057 card's tree",
+  "inputs": "ARO's 24 inputs at the signal bar (last bar only), after ARO's fixed main scaler (monotone per input; immaterial to a tree), computed on the Kraken candles by the model_check NNNC adapter on plan_krk_cs_aro (fold-context datadir overridden to user_data/data/kraken_priced; closes checked against the Kraken files)",
+  "label": "ARO's own: get_training_labels == BUY on the Kraken candles (horizon 48 bars)",
+  "fit_rows": "every bar with finite inputs and label from the fold's train_start to 48 bars before the pair's validation-tail start (the strategy's own 0.8 split of the pair's real Kraken candles in [train_start, test_start)); scored on every bar from the tail start to the fold's test end",
+  "per_fold": "one fit per fold, all 15 folds (walk-forward, anchored at 2021-01-01)"
+ },
+ "arm1": {
+  "tag": "krk_tb",
+  "class": "NNNC_TB_KRK",
+  "plan_from": "plan_krk_w_free_b150w (config_wf_b150w_krk: stake 150, wallet 2500)",
+  "entry": "gbb eligibility (guard_metric < 0.3 AND bb_width > 0.035) AND tree p_buy >= the fold's cut, then BaseStrategy's own volume / rvol / guard gates; exits, stop, stakes = NNNC_W_FREE_KRK's; a bar without a tree score does not enter",
+  "cut": "research/train_window/width_free.py's rule with the tree score in place of bb_width: the k-th largest score, k = ceil(S n), over the n candidate bars (width_twin._gates at NNNC_ARO's fold params) of the 90 days before the fold's test_start, all pairs pooled, on the Kraken validation-tail frames (bars the tree never fitted)",
+  "S": 0.07083922429255735,
+  "S_source": "preregistration_width_free.json arms.w_free.S (fixed 2026-10; never refit)",
+  "comparator": "krk_w_free_b150w (the same book with the bb_width sort; 072)"
+ },
+ "arm2": {
+  "tag": "krk_cs_tree",
+  "class": "NNNC_CS_TREE_KRK (= NNNC_CS_HGB reading user_data/data/kraken_tree)",
+  "plan_from": "plan_krk_cs_aro (config_wf_krk, wallet 10000)",
+  "sizer": "cs_aro's capital-neutral agree sizer with the tree p_buy as the score; entries, ARO weights (model key = cs_aro's), stakes and AGREE_SHARE 0.5 = krk_cs_aro's",
+  "threshold": "research/hgb_sizer/pick.py's rule on the fold's Kraken validation tail (width-book run starts, 0.5-share quantile of the tree score, 4 dp); tail_leak_pairs must be empty; verify every fold (tags == score > threshold)",
+  "comparator": "krk_cs_aro (072 / Phase A current value)"
+ },
+ "execution": "CPU only: FT_MLX_DEVICE=cpu for every step that loads ARO's net (frames, backtests); one fold per process; runs beside the GPU queue (as Phase A ran beside m1); never touches the live bots or depth recorders",
+ "instrument": {
+  "common": "every backtest fold log shows the Kraken datadir; no zero-trade fold; entries without a tree score <= 1%",
+  "max_entries_without_score": 0.01,
+  "arm1_min_entries_at_or_above_cut": 0.99,
+  "arm1": "share of entries whose signal bar's tree score >= the fold's cut >= 0.99; the class's cuts == tree_picks.json; model key == krk_w_free_b150w's on every fold",
+  "arm2_max_folds_trade_set_differs": 2,
+  "arm2_capital_tolerance": 0.1,
+  "arm2": "trade set == krk_cs_aro's in all but <= 2 folds; mean stake within +-10% of krk_cs_aro's; plan thresholds == tree_picks.json; model key == krk_cs_aro's on every fold",
+  "fail": "INCONCLUSIVE for that arm, no P&L read"
+ },
+ "metric": "net %/yr at Kraken taker fees with monthly volume tiers from the WHOLE book (research/venue_kraken/tiers.read_book, the Phase A metric), wallet 2500 (arm 1 and its comparator) / 10000 (arm 2 and its comparator); early = f00-f07, late = f08-f14",
+ "rule": {
+  "per_arm": "PASS (PROVISIONAL) iff arm early > comparator early AND arm late > comparator late AND arm late > 0; otherwise FAIL",
+  "worthwhile": "reported: arm > 10 %/yr in both halves (the user's bar)",
+  "no_selection": "the two arms are judged independently against their own comparator; no arm is picked between them, so both halves are read together after the instrument checks pass"
+ },
+ "reported": "per-fold fit rows / positive rate / fit time, achieved share and candidate counts per fold, arm 1 entry count vs comparator (descriptive)",
+ "seen_before": [
+  "krk_w_free_b150w on Kraken (072 verdict_books): early +11.48, late -6.42 %/yr at the 0.26 tier (BELOW_BAR)",
+  "krk_cs_aro (Phase A current value): early 14.35, late -2.55 %/yr taker with tiers",
+  "Kraken 059 label screen (T015): no Kraken late-confirmed label; aro24 range/vol labels pass early only",
+  "069 (binance.us cs_tree) has NOT run; m1: every net ties linear / tree on the same inputs",
+  "no Kraken tree scores, cuts or backtests of either arm"
+ ]
+}
