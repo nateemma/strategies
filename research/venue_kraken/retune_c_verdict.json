@@ -1,0 +1,54 @@
+{
+ "space": "c_maker_entry",
+ "take_profit_locked": 0.022,
+ "current": "krk_cs_aro (k = 0, taker)",
+ "values_bp": {
+  "mk5": 5,
+  "mk10": 10
+ },
+ "price_audit_share": {
+  "mk5": 1.0,
+  "mk10": 1.0
+ },
+ "early": {
+  "mk5": {
+   "trades_touch": 505,
+   "trades_kept": 496,
+   "kept_share": 0.9822,
+   "marketable_share": 0.4218,
+   "pct_per_year_through": 11.0,
+   "pct_per_year_all_maker_disclosure": 12.76
+  },
+  "mk10": {
+   "trades_touch": 499,
+   "trades_kept": 491,
+   "kept_share": 0.984,
+   "marketable_share": 0.3267,
+   "pct_per_year_through": 12.59,
+   "pct_per_year_all_maker_disclosure": 13.97
+  }
+ },
+ "current_early_pct_per_year_taker": 14.35,
+ "selected": "mk10",
+ "replaces_current": false,
+ "late": {
+  "mk5": {
+   "trades_touch": 662,
+   "trades_kept": 656,
+   "kept_share": 0.9909,
+   "marketable_share": 0.3776,
+   "pct_per_year_through": -2.1,
+   "pct_per_year_all_maker_disclosure": -0.36
+  },
+  "mk10": {
+   "trades_touch": 656,
+   "trades_kept": 647,
+   "kept_share": 0.9863,
+   "marketable_share": 0.2729,
+   "pct_per_year_through": -1.09,
+   "pct_per_year_all_maker_disclosure": 0.15
+  }
+ },
+ "current_late_pct_per_year_taker": -2.55,
+ "confirmed": false
+}

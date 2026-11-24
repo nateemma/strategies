@@ -49,8 +49,8 @@ the harness validity checks (datadir line, VOID rule).
 
 - [X] T016 [US4] utils/MakerEntryMixin.py (default-off custom_entry_price = signal close x (1 - k bp), new long entries only) with THROUGH-rule offline re-check in research/venue_kraken/maker.py (reads first-entry prices from the result zips; also reports the marketable share -- limit >= entry open -- as disclosure). Not yet exercised in a freqtrade backtest (that is T019)
 - [X] T017 [US4] Space (a) threshold agree share {0.5,0.4,0.3,0.2} for cs_aro on Kraken (retune.py, run_phaseA.sh, 2026-11-22): v50 selected early (15.38 vs 14.35 %/yr, d13167d8), late -1.51 vs current -3.31 but not > 0 -> NOT confirmed; current value carried into space (b)
-- [ ] T018 [US4] Space (b) cexit_take_profit {0.022 (current), 0.03, 0.04} per preregistration_phaseA.json b_take_profit (this line said {1%,1.5%,2%}; corrected 2026-11-23, the pre-registration governs) after (a) is locked: research/venue_kraken/retune_bc.py, run_phaseA_bc.sh -- running
-- [ ] T019 [US4] Space (c) maker k {0,5,10} bp after (b) is locked (retune_bc.py, run_phaseA_bc.sh, MakerEntryMixin) -- queued in run_phaseA_bc.sh
+- [X] T018 [US4] Space (b) cexit_take_profit {0.022 (current), 0.03, 0.04} per preregistration_phaseA.json b_take_profit (this line said {1%,1.5%,2%}; corrected 2026-11-23, the pre-registration governs): research/venue_kraken/retune_bc.py, run_phaseA_bc.sh (2026-11-23): tp30 selected early (15.46 vs tp40 15.15, current 14.35; 9479c9bc), late -1.90 vs current -2.55 but not > 0 -> NOT confirmed (tp40 late -0.49, not eligible); 0.022 carried into (c)
+- [X] T019 [US4] Space (c) maker k {0,5,10} bp after (b) is locked (retune_bc.py, run_phaseA_bc.sh, MakerEntryMixin; entry-price audit 1.00 both arms, e59bd1e3): early THROUGH net mk10 12.59 / mk5 11.00 vs current (k 0, taker) 14.35 -> does NOT replace (ea14db44); late disclosure mk10 -1.09 / mk5 -2.10 vs -2.55. THROUGH keeps 98-99% of touched entries; 27-42% marketable; 34-40 fewer early trades than k 0
 
 ## Phase 6 (Phase A): User Story 5 - Venue-specific findings (P3)
 
