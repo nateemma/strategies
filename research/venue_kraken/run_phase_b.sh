@@ -1,7 +1,8 @@
 #!/bin/zsh
 # 073 Phase B GPU queue (preregistration_phaseB.json). Starts ONLY after the m1 matrix, the 069 / 068 / 071 chains and
 # the 073 Phase A CPU chain have all exited and no run_folds is alive (3 consecutive idle checks, 10 min apart).
-# One GPU job at a time; never touches pids 2661 / 41849. B3 / B4 are added once Phase A's confirmations are known.
+# B1 moved up the queue (user 2026-11-24): queue/run_phase_b1_after_stage2.sh runs it after 070 stage 2; it is skipped
+# here once verdict_native.json exists. One GPU job at a time; never touches pids 2661 / 41849. B3 / B4 are added once Phase A's confirmations are known.
 #   nohup research/venue_kraken/run_phase_b.sh > research/venue_kraken/run_phase_b.log 2>&1 &
 R=/Users/philprice95/projects/freqtrade/user_data/strategies
 ROOT=/Users/philprice95/projects/freqtrade
@@ -11,6 +12,7 @@ unset FT_MLX_DEVICE
 die() { echo "*** $1 -- stopping $(date)"; exit 1; }
 busy() {
   pgrep -f "research.flh" >/dev/null || pgrep -f "model_type/run_after_m1.sh" >/dev/null \
+  || pgrep -f "pair_universe/run_stage2_after_m1.sh" >/dev/null || pgrep -f "queue/run_phase_b1_after_stage2.sh" >/dev/null \
   || pgrep -f "wsizer/run_068_after_m1.sh" >/dev/null || pgrep -f "venue_price/run_after_m1.sh" >/dev/null \
   || pgrep -f "venue_kraken/run_phaseA.sh" >/dev/null || pgrep -f "venue_kraken/run_50k.sh" >/dev/null \
   || pgrep -f "run_folds.py" >/dev/null
@@ -34,6 +36,7 @@ while true; do
   sleep 600
 done
 
+if [ -f $R/research/venue_kraken/verdict_native.json ]; then echo "=== B1 already done (queue/run_phase_b1_after_stage2.sh) $(date)"; else
 echo "=== B1 train native cs_aro on Kraken $(date)"
 RF kn_cs_aro || die "train kn_cs_aro"
 check_train NNNC_CS_ARO_KN
@@ -44,6 +47,7 @@ RF kn_cs_aro_all3k || die "eval kn_cs_aro_all3k"
 (cd $R && PYTHONPATH=.:evaluation $PY -m research.venue_kraken.native b1 2>&1 | grep -v Warn) || die b1
 commit "073 B1: native Kraken cs_aro / all3k readings" research/venue_kraken/verdict_native.json research/venue_kraken/native_thresholds_kn_cs_aro.json \
   evaluation/folds/plan_kn_cs_aro.json evaluation/folds/plan_kn_cs_aro_all3k.json
+fi
 
 E=f00,f01,f02,f03,f04,f05,f06,f07; L=f08,f09,f10,f11,f12,f13,f14
 for g in g03 g04; do
