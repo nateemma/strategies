@@ -1,0 +1,29 @@
+{
+ "krk_cs_tree": {
+  "datadir_verified": true,
+  "zero_trade_folds": [],
+  "trades": 1222,
+  "comparator_trades": 1225,
+  "entries_without_tree_score": 0.0,
+  "folds_trade_set_differs": [
+   "f04",
+   "f08",
+   "f11",
+   "f12",
+   "f14"
+  ],
+  "capital_vs_comparator": 0.9864,
+  "thresholds_match_picks": true,
+  "pass": false
+ },
+ "krk_tb": {
+  "datadir_verified": true,
+  "zero_trade_folds": [],
+  "trades": 1940,
+  "comparator_trades": 1278,
+  "entries_without_tree_score": 0.0,
+  "entries_at_or_above_cut": 1.0,
+  "cuts_match_picks": true,
+  "pass": true
+ }
+}

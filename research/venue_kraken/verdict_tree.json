@@ -1,0 +1,72 @@
+{
+ "krk_tb": {
+  "decision": "FAIL",
+  "comparator": "krk_w_free_b150w",
+  "arm": {
+   "early": {
+    "trades": 1065,
+    "tier_share": {
+     "0": 0.096,
+     "2500": 0.49,
+     "10000": 0.14,
+     "25000": 0.129,
+     "50000": 0.146
+    },
+    "pct_per_year_taker": 4.18,
+    "pct_per_year_maker": 12.22
+   },
+   "late": {
+    "trades": 875,
+    "tier_share": {
+     "0": 0.069,
+     "2500": 0.405,
+     "10000": 0.23,
+     "25000": 0.227,
+     "50000": 0.07
+    },
+    "pct_per_year_taker": -16.36,
+    "pct_per_year_maker": -9.38
+   },
+   "reading": {
+    "taker": "NO",
+    "maker": "NO"
+   }
+  },
+  "comparator_book": {
+   "early": {
+    "trades": 656,
+    "tier_share": {
+     "0": 0.163,
+     "2500": 0.369,
+     "10000": 0.468
+    },
+    "pct_per_year_taker": 0.77,
+    "pct_per_year_maker": 5.75
+   },
+   "late": {
+    "trades": 622,
+    "tier_share": {
+     "0": 0.093,
+     "2500": 0.458,
+     "10000": 0.108,
+     "25000": 0.341
+    },
+    "pct_per_year_taker": -17.19,
+    "pct_per_year_maker": -11.95
+   },
+   "reading": {
+    "taker": "NO",
+    "maker": "NO"
+   }
+  },
+  "gain_pp_per_year": {
+   "early": 3.41,
+   "late": 0.83
+  },
+  "worthwhile_both_halves": false
+ },
+ "krk_cs_tree": {
+  "decision": "INCONCLUSIVE",
+  "why": "instrument failed; no P&L read"
+ }
+}
