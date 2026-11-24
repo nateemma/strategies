@@ -52,6 +52,9 @@ def _builtin_archs() -> None:
         sizes = _LSTM_SIZES if isinstance(cls, type) and issubclass(cls, _LSTMVariantBase) else None
         sizes = _SIZES.get(m.name, sizes)
         ARCHS.setdefault(m.name, ArchEntry(m.name, cls, sizes or {"m": {}}, _EXCLUDED.get(m.name)))
+    from research.flh import carve        # 058 m1c: CARVE_FAM, L0_FAM (self-sizing Transformers)
+
+    carve.register()
     _BUILTINS_LOADED = True
 
 

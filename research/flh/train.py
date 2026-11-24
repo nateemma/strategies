@@ -118,6 +118,8 @@ def train_fold(model, fd, recipe, seed: int, out: Path) -> dict:
         return loss
 
     lg = nn.value_and_grad(model, fwd)
+    pre, post = getattr(model, "pre_update", None), getattr(model, "post_update", None)
+    min_ep = int(getattr(model, "min_epochs", 0))    # opt-in: no best-epoch tracking / early stop before this epoch
     opt = optim.Adam(learning_rate=recipe.lr)
     lr = recipe.lr
     mode_max = recipe.early_stop_metric != "val_loss"
@@ -137,6 +139,8 @@ def train_fold(model, fd, recipe, seed: int, out: Path) -> dict:
             Y = mx.array(eye[ytr[b]])
             loss, g = lg(model, X, Y)
             g, norm = optim.clip_grad_norm(g, recipe.grad_clip)
+            if pre is not None:     # opt-in (research/flh/carve.py): a model routing some gradients to its own step
+                g = pre(g)
             lv, nv = float(loss.item()), float(norm.item())
             if not (np.isfinite(lv) and np.isfinite(nv)):
                 nan_run += 1
@@ -146,12 +150,20 @@ def train_fold(model, fd, recipe, seed: int, out: Path) -> dict:
             nan_run = 0
             opt.update(model, g)
             mx.eval(model.parameters(), opt.state)
+            if post is not None:    # opt-in: the model's own step, given training progress in epochs
+                post(ep + (i + len(b)) / len(perm), lr)
             losses.append(lv)
         m = _metrics(yva, _probs(model, fd, "val"), alpha, gamma)
         m.update(epoch=ep + 1, train_loss=float(np.mean(losses)) if losses else float("nan"), lr=lr)
         curves.append(m)
         v = m[recipe.early_stop_metric]
         better = np.isfinite(v) and ((v > best) if mode_max else (v < best))
+        if ep + 1 < min_ep:
+            print(f"      ep {ep + 1:3d} loss {m['train_loss']:.4f} val_loss {m['val_loss']:.4f} "
+                  f"mcc {m['val_mcc']:+.4f} auc_buy {m['val_auc_buy']:.4f} lr {lr:.1e} (before min_epochs)", flush=True)
+            if nan_run >= 50:
+                break
+            continue
         if better:
             best, best_ep, since, plateau = v, ep + 1, 0, 0
             best_state = [(k, mx.array(a)) for k, a in tree_flatten(model.parameters())]
