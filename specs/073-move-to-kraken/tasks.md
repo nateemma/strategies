@@ -29,7 +29,7 @@ the harness validity checks (datadir line, VOID rule).
 **Independent test**: audit.json lists coverage, fill share, zero-volume share and stale-print comparison per pair; depth record complete.
 
 - [X] T007 [US1] Kraken depth recorder (--venue kraken, 29 pairs) in research/live_pnl/depth_recorder.py, scripts/depth_recorder.sh (3db5be0b)
-- [ ] T008 [US1] Forward extension from Kraken public trades with archive-overlap check in research/venue_kraken/forward.py -- fetch running since 2026-11-22 15:31
+- [X] T008 [US1] Forward extension from Kraken public trades with archive-overlap check in research/venue_kraken/forward.py -- fetched to 2026-11-23 (raw /Trades ns cursor, 76360f8b); forward_check.json all 12 ACCEPTED (18ed55d6)
 - [X] T009 [P] [US1] Stale-print / data audit Kraken vs binance.us in research/venue_kraken/audit.py -> research/venue_kraken/audit.json (feaec7b6)
 - [X] T010 [P] [US1] Kraken candles for the Kraken-listed subset of the 070 candidates (range-read) in research/venue_kraken/universe.py -> user_data/data/kraken_universe/ (152 of 199 in the archive, 150 listed now; 1.23 GB range-read of 9.55 GB; data to 2026-09-30)
 
@@ -40,7 +40,7 @@ the harness validity checks (datadir line, VOID rule).
 - [X] T011 [US2] Reference books on Kraken candles + same-device controls: research/venue_kraken/books.py, run_books.sh (5e186b9b)
 - [X] T012 [US2] Tier reader (trailing-30d notional -> tier; taker and maker fee) in research/venue_kraken/tiers.py (feaec7b6)
 - [X] T013 [US2] $50k twins for cs_aro and cs_aro_all3k: config/config_wf_krk_50k.json, config/config_wf_50k.json, NNNC/*_K50.py / *_B50.py, plans in evaluation/folds/ (feaec7b6)
-- [ ] T014 [US2] Run the $50k twins (research/venue_kraken/run_50k.sh) and read all books with tiers.py -> research/venue_kraken/verdict_tiers.json -- running (run_50k.sh)
+- [X] T014 [US2] Run the $50k twins (research/venue_kraken/run_50k.sh) and read all books with tiers.py -> research/venue_kraken/verdict_tiers.json -- done 2026-11-22 15:49 (cs_aro_all3k_50k NO/NO: late taker -15.96, maker -8.91 %/yr)
 - [X] T015 [US2] 059 screen on Kraken (run_fld.sh, done 2026-11-22 21:12: 13 early passes, 0 late confirmed) and the Kraken-vs-binance.us comparison research/venue_kraken/fld_compare.py -> fld_compare.json/.md (binance.us late-confirms raw8_xa/range_hit_h8, Kraken none; Kraken own AUC higher, late realised CIs span 0)
 
 ## Phase 5 (Phase A): User Story 4a - Fee-aware re-tune on frozen models (P2)
@@ -49,8 +49,8 @@ the harness validity checks (datadir line, VOID rule).
 
 - [X] T016 [US4] utils/MakerEntryMixin.py (default-off custom_entry_price = signal close x (1 - k bp), new long entries only) with THROUGH-rule offline re-check in research/venue_kraken/maker.py (reads first-entry prices from the result zips; also reports the marketable share -- limit >= entry open -- as disclosure). Not yet exercised in a freqtrade backtest (that is T019)
 - [X] T017 [US4] Space (a) threshold agree share {0.5,0.4,0.3,0.2} for cs_aro on Kraken (retune.py, run_phaseA.sh, 2026-11-22): v50 selected early (15.38 vs 14.35 %/yr, d13167d8), late -1.51 vs current -3.31 but not > 0 -> NOT confirmed; current value carried into space (b)
-- [ ] T018 [US4] Space (b) TP floor {1%,1.5%,2%} after (a) is locked (same files)
-- [ ] T019 [US4] Space (c) maker k {0,5,10} bp after (b) is locked (same files, MakerEntryMixin)
+- [ ] T018 [US4] Space (b) cexit_take_profit {0.022 (current), 0.03, 0.04} per preregistration_phaseA.json b_take_profit (this line said {1%,1.5%,2%}; corrected 2026-11-23, the pre-registration governs) after (a) is locked: research/venue_kraken/retune_bc.py, run_phaseA_bc.sh -- running
+- [ ] T019 [US4] Space (c) maker k {0,5,10} bp after (b) is locked (retune_bc.py, run_phaseA_bc.sh, MakerEntryMixin) -- queued in run_phaseA_bc.sh
 
 ## Phase 6 (Phase A): User Story 5 - Venue-specific findings (P3)
 
