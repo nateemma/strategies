@@ -53,5 +53,21 @@
   "Kraken 059 label screen (T015): no Kraken late-confirmed label; aro24 range/vol labels pass early only",
   "069 (binance.us cs_tree) has NOT run; m1: every net ties linear / tree on the same inputs",
   "no Kraken tree scores, cuts or backtests of either arm"
- ]
+ ],
+ "amendment_1": {
+  "date": "2026-11-24",
+  "written": "after tree_instrument.json (arm 2 failed: trade set differs in 5 folds, 17 arm-only / 20 comparator-only of 1225 trades; mean stake 0.9864 of comparator's); BEFORE any P&L of krk_cs_tree was read and before either run below",
+  "user_choice": "option 2 of the two offered: remove the suspected cause (free balance binding, which makes the entry set depend on stake sizes) by construction instead of changing the rule",
+  "runs": {
+   "krk_cs_tree_bw": "plan_krk_cs_tree with config_wf_krk_bw (dry_run_wallet 10000000, stake_amount 900 unchanged), arm tags suffixed _bw; same classes, thresholds and models",
+   "krk_cs_aro_bw": "plan_krk_cs_aro, same change"
+  },
+  "instrument": "the original arm-2 instrument rule UNCHANGED (<= 2 folds differ, mean stake +-10%, thresholds == picks, Kraken datadir, no zero-trade fold, <= 1% unscored) applied to krk_cs_tree_bw vs krk_cs_aro_bw",
+  "verdict": "if it passes: the original per-arm rule (arm early > comparator early AND arm late > comparator late AND arm late > 0) on krk_cs_tree_bw vs krk_cs_aro_bw, tiers.read_book taker net, normalised to wallet 10000 as before; peak deployed capital of both books reported (it can exceed 10000 now, equally for both)",
+  "if_still_differs": "INCONCLUSIVE stands; the cause is then not free balance, and the differing trades are diagnosed (no P&L) before anything else",
+  "disclosed": [
+   "the 10k-wallet krk_cs_aro P&L (early 14.35, late -2.55) is already known; krk_cs_aro_bw's is not",
+   "arm 1's verdict (FAIL) is read and unaffected; no krk_cs_tree P&L has been read in any run"
+  ]
+ }
 }

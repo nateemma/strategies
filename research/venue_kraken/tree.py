@@ -47,6 +47,7 @@ ARM2, ARM2_SRC, ARM2_CLS = "krk_cs_tree", "krk_cs_aro", "NNNC_CS_TREE_KRK"
 ARM1, ARM1_SRC, ARM1_CLS = "krk_tb", "krk_w_free_b150w", "NNNC_TB_KRK"
 WALLET = {ARM2: 10000, ARM2_SRC: 10000, ARM1: 2500, ARM1_SRC: 2500}
 EARLY = [f"f{i:02d}" for i in range(8)]
+BW, SUFFIX = False, ""                        # amendment 1 (--bw): the 10M-wallet arm-2 pair
 
 
 def _plan(tag: str) -> dict:
@@ -261,7 +262,7 @@ def check() -> int:
     pre = json.loads(PREREG.read_text())["instrument"]
     picks = json.loads(PICKS.read_text())
     out = {}
-    for tag, src in ((ARM2, ARM2_SRC), (ARM1, ARM1_SRC)):
+    for tag, src in ((ARM2, ARM2_SRC),) + (() if BW else ((ARM1, ARM1_SRC),)):
         a, c = _trades(tag), _trades(src)
         folds = sorted(c.fold_id.unique())
         r = {"datadir_verified": _datadir_ok(tag, folds),
@@ -279,7 +280,7 @@ def check() -> int:
             r["folds_trade_set_differs"] = diff
             r["capital_vs_comparator"] = round(float(a.stake_amount.astype(float).mean()
                                                      / c.stake_amount.astype(float).mean()), 4)
-            r["thresholds_match_picks"] = all(abs(float(_plan(ARM2)["thresholds"][f]) - picks[f]["arm2"]["threshold"])
+            r["thresholds_match_picks"] = all(abs(float(_plan(tag)["thresholds"][f]) - picks[f]["arm2"]["threshold"])
                                               < 1e-9 for f in folds)
             r["pass"] = bool(r["datadir_verified"] and not r["zero_trade_folds"]
                              and len(diff) <= pre["arm2_max_folds_trade_set_differs"]
@@ -297,30 +298,40 @@ def check() -> int:
                              and r["cuts_match_picks"])
         out[tag] = r
         print(tag, json.dumps(r))
-    (HERE / "tree_instrument.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / f"tree_instrument{SUFFIX}.json").write_text(json.dumps(out, indent=1) + "\n")
     return 0 if all(r["pass"] for r in out.values()) else 1
 
 
 # ---------------------------------------------------------------------------------------------------------- verdict
+def _peak_capital(t: pd.DataFrame) -> float:
+    """largest total stake open at once (entry +, exit -)"""
+    ev = pd.concat([pd.Series(t.stake_amount.astype(float).to_numpy(), index=pd.to_datetime(t.open_date, utc=True)),
+                    pd.Series(-t.stake_amount.astype(float).to_numpy(), index=pd.to_datetime(t.close_date, utc=True))])
+    return round(float(ev.sort_index(kind="stable").cumsum().max()), 0)
+
+
 def verdict() -> int:
     from research.venue_kraken.tiers import read_book
 
-    ins = json.loads((HERE / "tree_instrument.json").read_text())
+    ins = json.loads((HERE / f"tree_instrument{SUFFIX}.json").read_text())
     out = {}
-    for tag, src in ((ARM1, ARM1_SRC), (ARM2, ARM2_SRC)):
+    for tag, src in (() if BW else ((ARM1, ARM1_SRC),)) + ((ARM2, ARM2_SRC),):
         if not ins[tag]["pass"]:
             out[tag] = {"decision": "INCONCLUSIVE", "why": "instrument failed; no P&L read"}
             continue
         a, c = read_book(_trades(tag), WALLET[tag]), read_book(_trades(src), WALLET[src])
         k = "pct_per_year_taker"
         ok = a["early"][k] > c["early"][k] and a["late"][k] > c["late"][k] and a["late"][k] > 0
+        if BW:
+            for b, t in ((tag, _trades(tag)), (src, _trades(src))):
+                a.setdefault("peak_deployed_capital", {})[b] = _peak_capital(t)
         out[tag] = {"decision": "PASS (PROVISIONAL)" if ok else "FAIL", "comparator": src,
                     "arm": a, "comparator_book": c,
                     "gain_pp_per_year": {e: round(a[e][k] - c[e][k], 2) for e in ("early", "late")},
                     "worthwhile_both_halves": bool(a["early"][k] > 10 and a["late"][k] > 10)}
         print(tag, out[tag]["decision"], {e: a[e][k] for e in ("early", "late")}, "vs", src,
               {e: c[e][k] for e in ("early", "late")})
-    (HERE / "verdict_tree.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / f"verdict_tree{SUFFIX}.json").write_text(json.dumps(out, indent=1) + "\n")
     return 0
 
 
@@ -329,7 +340,12 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("step", choices=("table", "fit", "plans", "pick", "verify", "build", "check", "verdict"))
     ap.add_argument("--fold")
+    ap.add_argument("--bw", action="store_true", help="amendment 1: arm 2 only, the 10M-wallet pair (*_bw)")
     a = ap.parse_args(argv)
+    if a.bw:
+        global ARM2, ARM2_SRC, BW, SUFFIX
+        ARM2, ARM2_SRC, BW, SUFFIX = f"{ARM2}_bw", f"{ARM2_SRC}_bw", True, "_bw"
+        WALLET.update({ARM2: 10000, ARM2_SRC: 10000})   # normalised to the original 10000 (amendment 1)
     if a.step in ("fit", "pick", "verify"):
         if not a.fold:
             raise SystemExit(f"{a.step} takes --fold")
