@@ -1,0 +1,43 @@
+{
+ "title": "calib_sizer follow-on: the Kraken tree VETO as a backtest arm on krk_cs_aro_bw (two-level sizer kept), with random-veto placebos; CPU only",
+ "date": "2026-11-25",
+ "user": "2026-11-25: 'yes, pre-register and run the Kraken veto arm' (offered: tree veto under two-level sizing, funded wallet, placebo veto at the same share)",
+ "label": "PROVISIONAL -- one era (2023-26), seed 1, 15 walk-forward folds on Kraken USD candles; nothing is adopted",
+ "question": "does skipping krk_cs_aro_bw entries whose calibrated tree return is negative beat the book itself, in both halves, by more than vetoing the same share of entries at random?",
+ "arm": {
+  "tag": "krk_cs_veto_bw",
+  "class": "NNNC_CS_VETO_KRK (NNNC_CS_ARO_KRK + entry veto)",
+  "plan_from": "plan_krk_cs_aro_bw (config_wf_krk_bw: wallet 10,000,000, stake 900; ARO agree thresholds, models, params unchanged)",
+  "entry": "krk_cs_aro_bw's entry AND NOT (tree p_buy at the signal bar < VETO_CUTS[fold]); a bar without a tree score is not vetoed; stakes = the two-level agree sizer as booked (x1.333 / x0.667), fill cap unchanged",
+  "cut": "per fold k >= f01: sklearn IsotonicRegression(increasing, out_of_bounds clip) of r on the tree score over krk_cs_aro_bw's trades of folds < k (r = tiers.with_tiers net_taker / stake_amount; score = that trade's own fold's tree p_buy at its signal bar, user_data/data/kraken_tree) -- exactly replay.py's veto_tree fit; cut = the score where the fitted (linearly interpolated) curve crosses 0 from below; veto iff score < cut (== replay's m(s) < 0). If the curve is >= 0 everywhere: no veto; < 0 everywhere: veto everything. f00: no prior trades -> no veto",
+  "generated": "NNNC/NNNC_CS_VETO_KRK_CUTS.py from veto_cuts.json (research/calib_sizer/veto_arm.py cuts)"
+ },
+ "placebos": {
+  "tags": "krk_cs_vpl{1..5}_bw (classes NNNC_CS_VPL{1..5}_KRK)",
+  "rule": "same as the arm, but an entry bar is vetoed iff u(seed, pair, signal-bar date) < q_k, u = sha256 of 'seed|pair|ISO date' as a uniform on [0,1); q_k = share of krk_cs_aro_bw's fold-k trades the real cut vetoes (veto_cuts.json); f00 q = 0",
+  "n": 5
+ },
+ "comparator": "krk_cs_aro_bw (already run; P&L known: early 14.91, late 0.68 %/yr taker with tiers at wallet 10000)",
+ "metric": "net %/yr at Kraken taker fees with monthly volume tiers from the WHOLE book (research/venue_kraken/tiers.read_book), normalised to wallet 10000 for every book (= own-capital reading: capital the veto frees stays idle); early f00-f07, late f08-f14; peak deployed capital reported",
+ "instrument": {
+  "datadir": "every fold log of every book shows the Kraken datadir (books._datadir_ok)",
+  "cuts": "the class's VETO_CUTS == veto_cuts.json; the cut mask on krk_cs_aro_bw's trades == replay.py's veto_tree weights (agreement 1.0)",
+  "model_keys": "arm and placebo model keys == krk_cs_aro_bw's on every fold",
+  "f00": "arm and every placebo's f00 trade set == krk_cs_aro_bw's f00 (no veto there; 10M wallet)",
+  "arm_entries": "share of arm entries whose signal-bar tree score >= cut (or no score) >= 0.99",
+  "zero_trade_folds": "none, except folds whose cut vetoes everything (reported)",
+  "fail": "INCONCLUSIVE, no P&L read"
+ },
+ "rule": {
+  "pass": "PASS (PROVISIONAL) iff arm early > comparator early AND arm late > comparator late AND arm late > 0 AND (arm - comparator) > (placebo - comparator) for ALL 5 placebos in BOTH halves",
+  "otherwise": "FAIL",
+  "worthwhile": "reported: arm > 10 %/yr in both halves (the user's bar)"
+ },
+ "reported": "per-fold cut, q_k, trades vetoed vs comparator, arm-only entries (slots/pairs freed by the veto), per-half placebo distribution",
+ "seen_before": [
+  "krk_cs_aro_bw P&L (14.91 / 0.68) and krk_cs_tree_bw (16.41 / 1.27) at wallet 10000",
+  "offline replay (research/calib_sizer/replay.json): veto_tree +3.27 / +11.55 vs two_level at equal capital, placebos beaten >= 99.5%; at own capital +0.60 / +6.19 vs two_level; POST-HOC veto x two-level at own capital 17.16 / 9.19 vs two_level 15.63 / 0.69 (replay metric, not tiers) -- this arm is that post-hoc combination, chosen after seeing it",
+  "replay veto shares: 18% of trades early, 44% late",
+  "no backtest of any veto book"
+ ]
+}
