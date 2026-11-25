@@ -1,0 +1,9 @@
+{
+ "what": "Kraken all3k books vs big-wallet twins (stake unchanged), taker net %/yr with tiers (tiers.read_book), early f00-f07 / late f08-f14; 'at_peak' = normalised to peak deployed capital / 0.99 (the wallet that never binds; peak counts held-pair adds at final stake, slight overstatement). Descriptive, seed 1, not pre-registered.",
+ "krk_cs_aro":              {"trades": 1225, "peak": 10552,  "at_wallet": [14.35, -2.55],  "at_peak": [13.47, -2.39]},
+ "krk_cs_aro_bw":           {"trades": 1235, "peak": 11999,  "at_wallet_10k": [14.91, 0.68], "at_peak": [12.30, 0.56]},
+ "krk_cs_aro_all3k":        {"trades": 924,  "peak": 12871,  "at_wallet": [29.10, -25.88], "at_peak": [22.38, -19.91]},
+ "krk_cs_aro_all3k_bw":     {"trades": 1235, "peak": 39999,  "at_wallet_10k": [56.96, 18.87], "at_peak": [14.10, 4.67]},
+ "krk_cs_aro_all3k_50k":    {"trades": 1027, "peak": 63427,  "at_wallet": [35.17, -15.96], "at_peak": [27.45, -12.45]},
+ "krk_cs_aro_all3k_50k_bw": {"trades": 1235, "peak": 189999, "at_wallet_50k": [57.03, 30.61], "at_peak": [14.86, 7.97]}
+}
