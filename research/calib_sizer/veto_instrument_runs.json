@@ -1,0 +1,108 @@
+{
+ "cuts_match_json": true,
+ "agreement_with_replay": 1.0,
+ "books": {
+  "krk_cs_veto_bw": {
+   "datadir_verified": true,
+   "trades": 994,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "entries_not_vetoed": 1.0,
+   "pass": true
+  },
+  "krk_cs_vpr1_bw": {
+   "datadir_verified": true,
+   "trades": 892,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpr2_bw": {
+   "datadir_verified": true,
+   "trades": 856,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpr3_bw": {
+   "datadir_verified": true,
+   "trades": 849,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpr4_bw": {
+   "datadir_verified": true,
+   "trades": 854,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpr5_bw": {
+   "datadir_verified": true,
+   "trades": 862,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpr6_bw": {
+   "datadir_verified": true,
+   "trades": 843,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpr7_bw": {
+   "datadir_verified": true,
+   "trades": 863,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpr8_bw": {
+   "datadir_verified": true,
+   "trades": 884,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpr9_bw": {
+   "datadir_verified": true,
+   "trades": 914,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpr10_bw": {
+   "datadir_verified": true,
+   "trades": 883,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  }
+ },
+ "pass": false,
+ "share_match": {
+  "early": {
+   "arm_removed": 0.085,
+   "placebo_mean_removed": 0.1628,
+   "ratio": 1.915
+  },
+  "late": {
+   "arm_removed": 0.281,
+   "placebo_mean_removed": 0.399,
+   "ratio": 1.42
+  }
+ }
+}
