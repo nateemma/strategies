@@ -1,0 +1,94 @@
+{
+ "folds": {
+  "f00": {
+   "cut": null,
+   "share": 0.0,
+   "fit_trades": 0
+  },
+  "f01": {
+   "cut": 0.5510635660550209,
+   "share": 0.4444,
+   "fit_trades": 34,
+   "trades": 36
+  },
+  "f02": {
+   "cut": 0.5322960356818097,
+   "share": 0.0476,
+   "fit_trades": 70,
+   "trades": 21
+  },
+  "f03": {
+   "cut": 0.5323468190947026,
+   "share": 0.069,
+   "fit_trades": 91,
+   "trades": 29
+  },
+  "f04": {
+   "cut": 0.5335742025868006,
+   "share": 0.1775,
+   "fit_trades": 120,
+   "trades": 169
+  },
+  "f05": {
+   "cut": 0.541368582730526,
+   "share": 0.2099,
+   "fit_trades": 289,
+   "trades": 81
+  },
+  "f06": {
+   "cut": 0.5416193558022507,
+   "share": 0.3585,
+   "fit_trades": 370,
+   "trades": 53
+  },
+  "f07": {
+   "cut": 0.5416030438046493,
+   "share": 0.1102,
+   "fit_trades": 423,
+   "trades": 118
+  },
+  "f08": {
+   "cut": 0.5417907004193131,
+   "share": 0.2755,
+   "fit_trades": 541,
+   "trades": 196
+  },
+  "f09": {
+   "cut": 0.5769423551051388,
+   "share": 0.6351,
+   "fit_trades": 737,
+   "trades": 74
+  },
+  "f10": {
+   "cut": 0.576847844681106,
+   "share": 0.5,
+   "fit_trades": 811,
+   "trades": 4
+  },
+  "f11": {
+   "cut": 0.576893595606052,
+   "share": 0.5057,
+   "fit_trades": 815,
+   "trades": 263
+  },
+  "f12": {
+   "cut": 0.5709787940606493,
+   "share": 0.4468,
+   "fit_trades": 1078,
+   "trades": 47
+  },
+  "f13": {
+   "cut": 0.5709659907948826,
+   "share": 0.3409,
+   "fit_trades": 1125,
+   "trades": 44
+  },
+  "f14": {
+   "cut": 0.5709677957877767,
+   "share": 0.5455,
+   "fit_trades": 1169,
+   "trades": 66
+  }
+ },
+ "agreement_with_replay": 1.0
+}
