@@ -1,0 +1,56 @@
+{
+ "cuts_match_json": true,
+ "agreement_with_replay": 1.0,
+ "books": {
+  "krk_cs_veto_bw": {
+   "datadir_verified": true,
+   "trades": 994,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "entries_not_vetoed": 1.0,
+   "pass": true
+  },
+  "krk_cs_vpl1_bw": {
+   "datadir_verified": true,
+   "trades": 1171,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpl2_bw": {
+   "datadir_verified": true,
+   "trades": 1152,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpl3_bw": {
+   "datadir_verified": true,
+   "trades": 1161,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpl4_bw": {
+   "datadir_verified": true,
+   "trades": 1184,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpl5_bw": {
+   "datadir_verified": true,
+   "trades": 1169,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  }
+ },
+ "pass": true
+}

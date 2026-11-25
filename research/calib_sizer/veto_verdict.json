@@ -1,0 +1,446 @@
+{
+ "decision": "FAIL",
+ "pct_per_year_taker": {
+  "krk_cs_aro_bw": {
+   "early": 14.91,
+   "late": 0.68
+  },
+  "krk_cs_veto_bw": {
+   "early": 16.63,
+   "late": 3.04
+  },
+  "krk_cs_vpl1_bw": {
+   "early": 14.31,
+   "late": -6.23
+  },
+  "krk_cs_vpl2_bw": {
+   "early": 13.99,
+   "late": -9.02
+  },
+  "krk_cs_vpl3_bw": {
+   "early": 11.28,
+   "late": -1.89
+  },
+  "krk_cs_vpl4_bw": {
+   "early": 17.42,
+   "late": -5.13
+  },
+  "krk_cs_vpl5_bw": {
+   "early": 14.67,
+   "late": -4.31
+  }
+ },
+ "gain_vs_comparator": {
+  "krk_cs_veto_bw": {
+   "early": 1.72,
+   "late": 2.36
+  },
+  "krk_cs_vpl1_bw": {
+   "early": -0.6,
+   "late": -6.91
+  },
+  "krk_cs_vpl2_bw": {
+   "early": -0.92,
+   "late": -9.7
+  },
+  "krk_cs_vpl3_bw": {
+   "early": -3.63,
+   "late": -2.57
+  },
+  "krk_cs_vpl4_bw": {
+   "early": 2.51,
+   "late": -5.81
+  },
+  "krk_cs_vpl5_bw": {
+   "early": -0.24,
+   "late": -4.99
+  }
+ },
+ "arm_beats_all_placebos": {
+  "early": false,
+  "late": true
+ },
+ "worthwhile_both_halves": false,
+ "peak_deployed_capital": {
+  "krk_cs_aro_bw": 11999.0,
+  "krk_cs_veto_bw": 11999.0
+ },
+ "trades": {
+  "krk_cs_aro_bw": {
+   "early": 541,
+   "late": 694
+  },
+  "krk_cs_veto_bw": {
+   "early": 495,
+   "late": 499
+  },
+  "krk_cs_vpl1_bw": {
+   "early": 532,
+   "late": 639
+  },
+  "krk_cs_vpl2_bw": {
+   "early": 521,
+   "late": 631
+  },
+  "krk_cs_vpl3_bw": {
+   "early": 520,
+   "late": 641
+  },
+  "krk_cs_vpl4_bw": {
+   "early": 533,
+   "late": 651
+  },
+  "krk_cs_vpl5_bw": {
+   "early": 527,
+   "late": 642
+  }
+ },
+ "per_fold": {
+  "f00": {
+   "cut": null,
+   "q": 0.0,
+   "arm": 34,
+   "comparator": 34,
+   "comparator_only": 0,
+   "arm_only": 0
+  },
+  "f01": {
+   "cut": 0.5510635660550209,
+   "q": 0.4444,
+   "arm": 26,
+   "comparator": 36,
+   "comparator_only": 17,
+   "arm_only": 7
+  },
+  "f02": {
+   "cut": 0.5322960356818097,
+   "q": 0.0476,
+   "arm": 20,
+   "comparator": 21,
+   "comparator_only": 1,
+   "arm_only": 0
+  },
+  "f03": {
+   "cut": 0.5323468190947026,
+   "q": 0.069,
+   "arm": 29,
+   "comparator": 29,
+   "comparator_only": 2,
+   "arm_only": 2
+  },
+  "f04": {
+   "cut": 0.5335742025868006,
+   "q": 0.1775,
+   "arm": 147,
+   "comparator": 169,
+   "comparator_only": 30,
+   "arm_only": 8
+  },
+  "f05": {
+   "cut": 0.541368582730526,
+   "q": 0.2099,
+   "arm": 81,
+   "comparator": 81,
+   "comparator_only": 17,
+   "arm_only": 17
+  },
+  "f06": {
+   "cut": 0.5416193558022507,
+   "q": 0.3585,
+   "arm": 46,
+   "comparator": 53,
+   "comparator_only": 19,
+   "arm_only": 12
+  },
+  "f07": {
+   "cut": 0.5416030438046493,
+   "q": 0.1102,
+   "arm": 112,
+   "comparator": 118,
+   "comparator_only": 13,
+   "arm_only": 7
+  },
+  "f08": {
+   "cut": 0.5417907004193131,
+   "q": 0.2755,
+   "arm": 170,
+   "comparator": 196,
+   "comparator_only": 55,
+   "arm_only": 29
+  },
+  "f09": {
+   "cut": 0.5769423551051388,
+   "q": 0.6351,
+   "arm": 47,
+   "comparator": 74,
+   "comparator_only": 47,
+   "arm_only": 20
+  },
+  "f10": {
+   "cut": 0.576847844681106,
+   "q": 0.5,
+   "arm": 2,
+   "comparator": 4,
+   "comparator_only": 2,
+   "arm_only": 0
+  },
+  "f11": {
+   "cut": 0.576893595606052,
+   "q": 0.5057,
+   "arm": 177,
+   "comparator": 263,
+   "comparator_only": 141,
+   "arm_only": 55
+  },
+  "f12": {
+   "cut": 0.5709787940606493,
+   "q": 0.4468,
+   "arm": 34,
+   "comparator": 47,
+   "comparator_only": 21,
+   "arm_only": 8
+  },
+  "f13": {
+   "cut": 0.5709659907948826,
+   "q": 0.3409,
+   "arm": 32,
+   "comparator": 44,
+   "comparator_only": 15,
+   "arm_only": 3
+  },
+  "f14": {
+   "cut": 0.5709677957877767,
+   "q": 0.5455,
+   "arm": 37,
+   "comparator": 66,
+   "comparator_only": 36,
+   "arm_only": 7
+  }
+ },
+ "books": {
+  "krk_cs_aro_bw": {
+   "early": {
+    "trades": 541,
+    "tier_share": {
+     "0": 0.163,
+     "2500": 0.041,
+     "10000": 0.283,
+     "25000": 0.253,
+     "50000": 0.133,
+     "100000": 0.128
+    },
+    "pct_per_year_taker": 14.91,
+    "pct_per_year_maker": 19.13
+   },
+   "late": {
+    "trades": 694,
+    "tier_share": {
+     "0": 0.01,
+     "2500": 0.072,
+     "10000": 0.268,
+     "25000": 0.055,
+     "50000": 0.238,
+     "100000": 0.357
+    },
+    "pct_per_year_taker": 0.68,
+    "pct_per_year_maker": 6.0
+   },
+   "reading": {
+    "taker": "EDGE",
+    "maker": "EDGE"
+   }
+  },
+  "krk_cs_veto_bw": {
+   "early": {
+    "trades": 495,
+    "tier_share": {
+     "0": 0.164,
+     "2500": 0.121,
+     "10000": 0.196,
+     "25000": 0.244,
+     "50000": 0.135,
+     "100000": 0.139
+    },
+    "pct_per_year_taker": 16.63,
+    "pct_per_year_maker": 20.9
+   },
+   "late": {
+    "trades": 499,
+    "tier_share": {
+     "0": 0.024,
+     "2500": 0.042,
+     "10000": 0.303,
+     "25000": 0.034,
+     "50000": 0.267,
+     "100000": 0.331
+    },
+    "pct_per_year_taker": 3.04,
+    "pct_per_year_maker": 7.49
+   },
+   "reading": {
+    "taker": "EDGE",
+    "maker": "EDGE"
+   }
+  },
+  "krk_cs_vpl1_bw": {
+   "early": {
+    "trades": 532,
+    "tier_share": {
+     "0": 0.156,
+     "2500": 0.041,
+     "10000": 0.284,
+     "25000": 0.246,
+     "50000": 0.143,
+     "100000": 0.13
+    },
+    "pct_per_year_taker": 14.31,
+    "pct_per_year_maker": 18.45
+   },
+   "late": {
+    "trades": 639,
+    "tier_share": {
+     "0": 0.028,
+     "2500": 0.052,
+     "10000": 0.25,
+     "25000": 0.055,
+     "50000": 0.252,
+     "100000": 0.363
+    },
+    "pct_per_year_taker": -6.23,
+    "pct_per_year_maker": -1.34
+   },
+   "reading": {
+    "taker": "NO",
+    "maker": "NO"
+   }
+  },
+  "krk_cs_vpl2_bw": {
+   "early": {
+    "trades": 521,
+    "tier_share": {
+     "0": 0.161,
+     "2500": 0.042,
+     "10000": 0.278,
+     "25000": 0.25,
+     "50000": 0.132,
+     "100000": 0.136
+    },
+    "pct_per_year_taker": 13.99,
+    "pct_per_year_maker": 18.01
+   },
+   "late": {
+    "trades": 631,
+    "tier_share": {
+     "0": 0.027,
+     "2500": 0.051,
+     "10000": 0.277,
+     "25000": 0.033,
+     "50000": 0.247,
+     "100000": 0.365
+    },
+    "pct_per_year_taker": -9.02,
+    "pct_per_year_maker": -4.22
+   },
+   "reading": {
+    "taker": "NO",
+    "maker": "NO"
+   }
+  },
+  "krk_cs_vpl3_bw": {
+   "early": {
+    "trades": 520,
+    "tier_share": {
+     "0": 0.158,
+     "2500": 0.119,
+     "10000": 0.21,
+     "25000": 0.252,
+     "50000": 0.131,
+     "100000": 0.131
+    },
+    "pct_per_year_taker": 11.28,
+    "pct_per_year_maker": 15.52
+   },
+   "late": {
+    "trades": 641,
+    "tier_share": {
+     "0": 0.012,
+     "2500": 0.064,
+     "10000": 0.264,
+     "25000": 0.058,
+     "50000": 0.248,
+     "100000": 0.354
+    },
+    "pct_per_year_taker": -1.89,
+    "pct_per_year_maker": 2.94
+   },
+   "reading": {
+    "taker": "NO",
+    "maker": "EDGE"
+   }
+  },
+  "krk_cs_vpl4_bw": {
+   "early": {
+    "trades": 533,
+    "tier_share": {
+     "0": 0.167,
+     "2500": 0.039,
+     "10000": 0.281,
+     "25000": 0.238,
+     "50000": 0.141,
+     "100000": 0.133
+    },
+    "pct_per_year_taker": 17.42,
+    "pct_per_year_maker": 21.65
+   },
+   "late": {
+    "trades": 651,
+    "tier_share": {
+     "0": 0.031,
+     "2500": 0.041,
+     "10000": 0.257,
+     "25000": 0.057,
+     "50000": 0.247,
+     "100000": 0.367
+    },
+    "pct_per_year_taker": -5.13,
+    "pct_per_year_maker": -0.26
+   },
+   "reading": {
+    "taker": "NO",
+    "maker": "NO"
+   }
+  },
+  "krk_cs_vpl5_bw": {
+   "early": {
+    "trades": 527,
+    "tier_share": {
+     "0": 0.161,
+     "2500": 0.04,
+     "10000": 0.277,
+     "25000": 0.258,
+     "50000": 0.135,
+     "100000": 0.129
+    },
+    "pct_per_year_taker": 14.67,
+    "pct_per_year_maker": 18.78
+   },
+   "late": {
+    "trades": 642,
+    "tier_share": {
+     "0": 0.025,
+     "2500": 0.051,
+     "10000": 0.26,
+     "25000": 0.059,
+     "50000": 0.24,
+     "100000": 0.364
+    },
+    "pct_per_year_taker": -4.31,
+    "pct_per_year_maker": 0.6
+   },
+   "reading": {
+    "taker": "NO",
+    "maker": "EDGE"
+   }
+  }
+ }
+}
