@@ -1,0 +1,457 @@
+{
+ "bus": {
+  "trades": 930,
+  "cap_check": 1.0,
+  "capped_below_900": 0.706,
+  "missing_score_share": {
+   "aro": 0.0,
+   "hgb": 0.0,
+   "cmp": 0.0,
+   "atr": 0.0,
+   "bbw": 0.0
+  },
+  "flat": {
+   "early": 18.27,
+   "late": 9.04
+  },
+  "two_level": {
+   "early": 20.34,
+   "late": 11.32
+  },
+  "rules": {
+   "cal_aro": {
+    "pct_per_year": {
+     "early": 19.48,
+     "late": 11.94
+    },
+    "vs_two_level": {
+     "early": -0.86,
+     "late": 0.62
+    },
+    "vs_flat": {
+     "early": 1.21,
+     "late": 2.9
+    },
+    "mean_w": 1.091,
+    "placebo_share_ge": {
+     "early": 0.0,
+     "late": 0.0
+    },
+    "worth_a_backtest": false
+   },
+   "veto_aro": {
+    "pct_per_year": {
+     "early": 18.54,
+     "late": 9.01
+    },
+    "vs_two_level": {
+     "early": -1.8,
+     "late": -2.31
+    },
+    "vs_flat": {
+     "early": 0.27,
+     "late": -0.03
+    },
+    "mean_w": 0.987,
+    "placebo_share_ge": {
+     "early": 0.24,
+     "late": 0.665
+    },
+    "worth_a_backtest": false
+   },
+   "bound_aro": {
+    "pct_per_year": {
+     "early": 20.53,
+     "late": 12.33
+    },
+    "vs_two_level": {
+     "early": 0.19,
+     "late": 1.01
+    },
+    "vs_flat": {
+     "early": 2.26,
+     "late": 3.29
+    },
+    "mean_w": 0.989
+   },
+   "cal_hgb": {
+    "pct_per_year": {
+     "early": 19.47,
+     "late": 12.45
+    },
+    "vs_two_level": {
+     "early": -0.87,
+     "late": 1.13
+    },
+    "vs_flat": {
+     "early": 1.2,
+     "late": 3.41
+    },
+    "mean_w": 0.974,
+    "placebo_share_ge": {
+     "early": 0.005,
+     "late": 0.0
+    },
+    "worth_a_backtest": false
+   },
+   "veto_hgb": {
+    "pct_per_year": {
+     "early": 17.97,
+     "late": 8.82
+    },
+    "vs_two_level": {
+     "early": -2.37,
+     "late": -2.5
+    },
+    "vs_flat": {
+     "early": -0.3,
+     "late": -0.22
+    },
+    "mean_w": 0.984,
+    "placebo_share_ge": {
+     "early": 0.66,
+     "late": 0.675
+    },
+    "worth_a_backtest": false
+   },
+   "bound_hgb": {
+    "pct_per_year": {
+     "early": 19.66,
+     "late": 13.07
+    },
+    "vs_two_level": {
+     "early": -0.68,
+     "late": 1.75
+    },
+    "vs_flat": {
+     "early": 1.39,
+     "late": 4.03
+    },
+    "mean_w": 0.994
+   },
+   "cal_cmp": {
+    "pct_per_year": {
+     "early": 19.58,
+     "late": 11.96
+    },
+    "vs_two_level": {
+     "early": -0.76,
+     "late": 0.64
+    },
+    "vs_flat": {
+     "early": 1.31,
+     "late": 2.92
+    },
+    "mean_w": 0.961,
+    "placebo_share_ge": {
+     "early": 0.0,
+     "late": 0.0
+    },
+    "worth_a_backtest": false
+   },
+   "veto_cmp": {
+    "pct_per_year": {
+     "early": 18.27,
+     "late": 9.04
+    },
+    "vs_two_level": {
+     "early": -2.07,
+     "late": -2.28
+    },
+    "vs_flat": {
+     "early": 0.0,
+     "late": 0.0
+    },
+    "mean_w": 1.0,
+    "placebo_share_ge": {
+     "early": 1.0,
+     "late": 1.0
+    },
+    "worth_a_backtest": false
+   },
+   "bound_cmp": {
+    "pct_per_year": {
+     "early": 20.79,
+     "late": 13.44
+    },
+    "vs_two_level": {
+     "early": 0.45,
+     "late": 2.12
+    },
+    "vs_flat": {
+     "early": 2.52,
+     "late": 4.4
+    },
+    "mean_w": 0.989
+   },
+   "cal_atr": {
+    "pct_per_year": {
+     "early": 18.56,
+     "late": 10.32
+    },
+    "vs_two_level": {
+     "early": -1.78,
+     "late": -1.0
+    },
+    "vs_flat": {
+     "early": 0.29,
+     "late": 1.28
+    },
+    "mean_w": 0.978,
+    "placebo_share_ge": {
+     "early": 0.11,
+     "late": 0.07
+    },
+    "worth_a_backtest": false
+   },
+   "veto_atr": {
+    "pct_per_year": {
+     "early": 18.11,
+     "late": 11.0
+    },
+    "vs_two_level": {
+     "early": -2.23,
+     "late": -0.32
+    },
+    "vs_flat": {
+     "early": -0.16,
+     "late": 1.96
+    },
+    "mean_w": 0.898,
+    "placebo_share_ge": {
+     "early": 0.6,
+     "late": 0.105
+    },
+    "worth_a_backtest": false
+   },
+   "bound_atr": {
+    "pct_per_year": {
+     "early": 19.42,
+     "late": 12.7
+    },
+    "vs_two_level": {
+     "early": -0.92,
+     "late": 1.38
+    },
+    "vs_flat": {
+     "early": 1.15,
+     "late": 3.66
+    },
+    "mean_w": 0.997
+   },
+   "cal_bbw": {
+    "pct_per_year": {
+     "early": 18.49,
+     "late": 14.55
+    },
+    "vs_two_level": {
+     "early": -1.85,
+     "late": 3.23
+    },
+    "vs_flat": {
+     "early": 0.22,
+     "late": 5.51
+    },
+    "mean_w": 0.912,
+    "placebo_share_ge": {
+     "early": 0.095,
+     "late": 0.0
+    },
+    "worth_a_backtest": false
+   },
+   "veto_bbw": {
+    "pct_per_year": {
+     "early": 18.27,
+     "late": 16.89
+    },
+    "vs_two_level": {
+     "early": -2.07,
+     "late": 5.57
+    },
+    "vs_flat": {
+     "early": 0.0,
+     "late": 7.85
+    },
+    "mean_w": 0.869,
+    "placebo_share_ge": {
+     "early": 1.0,
+     "late": 0.0
+    },
+    "worth_a_backtest": false
+   },
+   "bound_bbw": {
+    "pct_per_year": {
+     "early": 20.35,
+     "late": 14.19
+    },
+    "vs_two_level": {
+     "early": 0.01,
+     "late": 2.87
+    },
+    "vs_flat": {
+     "early": 2.08,
+     "late": 5.15
+    },
+    "mean_w": 0.99
+   },
+   "cal_combo": {
+    "pct_per_year": {
+     "early": 18.85,
+     "late": 12.63
+    },
+    "vs_two_level": {
+     "early": -1.49,
+     "late": 1.31
+    },
+    "vs_flat": {
+     "early": 0.58,
+     "late": 3.59
+    },
+    "mean_w": 0.971,
+    "placebo_share_ge": {
+     "early": 0.01,
+     "late": 0.0
+    },
+    "worth_a_backtest": false
+   },
+   "veto_combo": {
+    "pct_per_year": {
+     "early": 18.17,
+     "late": 10.67
+    },
+    "vs_two_level": {
+     "early": -2.17,
+     "late": -0.65
+    },
+    "vs_flat": {
+     "early": -0.1,
+     "late": 1.63
+    },
+    "mean_w": 0.951,
+    "placebo_share_ge": {
+     "early": 0.925,
+     "late": 0.105
+    },
+    "worth_a_backtest": false
+   },
+   "bound_combo": {
+    "pct_per_year": {
+     "early": 20.84,
+     "late": 14.56
+    },
+    "vs_two_level": {
+     "early": 0.5,
+     "late": 3.24
+    },
+    "vs_flat": {
+     "early": 2.57,
+     "late": 5.52
+    },
+    "mean_w": 0.996
+   }
+  }
+ },
+ "krk": {
+  "trades": 1235,
+  "cap_check": 1.0,
+  "capped_below_900": 0.138,
+  "missing_score_share": {
+   "tree": 0.0
+  },
+  "flat": {
+   "early": 11.65,
+   "late": -5.13
+  },
+  "two_level": {
+   "early": 15.63,
+   "late": 0.69
+  },
+  "rules": {
+   "cal_tree": {
+    "pct_per_year": {
+     "early": 16.68,
+     "late": 3.53
+    },
+    "vs_two_level": {
+     "early": 1.05,
+     "late": 2.84
+    },
+    "vs_flat": {
+     "early": 5.03,
+     "late": 8.66
+    },
+    "mean_w": 0.989,
+    "placebo_share_ge": {
+     "early": 0.0,
+     "late": 0.0
+    },
+    "worth_a_backtest": true
+   },
+   "veto_tree": {
+    "pct_per_year": {
+     "early": 18.9,
+     "late": 12.24
+    },
+    "vs_two_level": {
+     "early": 3.27,
+     "late": 11.55
+    },
+    "vs_flat": {
+     "early": 7.25,
+     "late": 17.37
+    },
+    "mean_w": 0.671,
+    "placebo_share_ge": {
+     "early": 0.0,
+     "late": 0.005
+    },
+    "worth_a_backtest": true
+   },
+   "bound_tree": {
+    "pct_per_year": {
+     "early": 20.95,
+     "late": 7.56
+    },
+    "vs_two_level": {
+     "early": 5.32,
+     "late": 6.87
+    },
+    "vs_flat": {
+     "early": 9.3,
+     "late": 12.69
+    },
+    "mean_w": 0.999
+   }
+  }
+ },
+ "post_hoc_checks": {
+  "note": "not pre-registered; descriptive",
+  "krk_own_capital_pct_per_year": {
+   "flat": [
+    11.65,
+    -5.13
+   ],
+   "two_level": [
+    14.91,
+    0.68
+   ],
+   "veto_tree": [
+    15.51,
+    6.87
+   ],
+   "cal_tree": [
+    17.05,
+    3.41
+   ],
+   "veto_tree_x_two_level": [
+    17.16,
+    9.19
+   ]
+  },
+  "krk_veto_kept_share": {
+   "early": 0.82,
+   "late": 0.56
+  },
+  "reading": "veto_tree passes the pre-registered equal-capital rule, which scales surviving trades up; at its own capital (vetoed stake left idle) it is +0.60 early / +6.19 late vs two_level, i.e. the early half fails the 1 %/yr bar"
+ }
+}
