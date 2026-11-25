@@ -39,5 +39,22 @@
   "offline replay (research/calib_sizer/replay.json): veto_tree +3.27 / +11.55 vs two_level at equal capital, placebos beaten >= 99.5%; at own capital +0.60 / +6.19 vs two_level; POST-HOC veto x two-level at own capital 17.16 / 9.19 vs two_level 15.63 / 0.69 (replay metric, not tiers) -- this arm is that post-hoc combination, chosen after seeing it",
   "replay veto shares: 18% of trades early, 44% late",
   "no backtest of any veto book"
- ]
+ ],
+ "amendment_1": {
+  "date": "2026-11-25",
+  "written": "AFTER the arm's verdict (FAIL: arm +1.72/+2.36 vs comparator; per-bar placebo vpl4 +2.51 early beat it) -- the arm's P&L and all 5 per-bar placebos' P&L are known",
+  "user_choice": "'do 1': re-run the placebos fixed, 10 of them",
+  "why": "the per-bar placebo was not share-matched: a vetoed bar re-enters on the next bar of the same signal run, so placebos removed ~5-9% of trades vs the arm's 20% (060's lesson). The tree score is persistent along a run, so the real veto removes whole runs",
+  "placebos": {
+   "tags": "krk_cs_vpr{1..10}_bw (classes NNNC_CS_VPR{1..10}_KRK)",
+   "rule": "a signal RUN = maximal stretch of consecutive bars where krk_cs_aro_bw's own entry mask (before any veto) is true for a pair; the whole run is vetoed iff u = sha256('run|seed|pair|ISO date of the run's first bar') as a uniform on [0,1) < q_k (the same q_k as before: share of krk_cs_aro_bw's fold-k trades the real cut vetoes; f00 q = 0)"
+  },
+  "arm": "unchanged; not re-run (its backtest and instrument check stand)",
+  "instrument_added": "placebos: datadir, f00 == comparator, no zero-trade fold, as before; plus share-match: per half, the 10 placebos' mean removed-trade share (1 - trades / comparator trades) within [0.5, 1.5] x the arm's removed share; outside -> INCONCLUSIVE, no placebo P&L read",
+  "rule": "PASS (PROVISIONAL) iff the original arm-vs-comparator conditions (already met: +1.72 / +2.36, late 3.04 > 0) AND the arm's gain over the comparator > every one of the 10 run placebos' gains in BOTH halves; otherwise FAIL. The per-bar placebo verdict (FAIL) stays on record",
+  "disclosed": [
+   "arm and per-bar placebo P&L known (veto_verdict.json)",
+   "per-bar placebos: early gains -3.63..+2.51, late -9.70..-2.57"
+  ]
+ }
 }
