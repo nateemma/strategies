@@ -1,0 +1,37 @@
+{
+ "study": "calibrated / continuous sizing from probabilities we already have -- OFFLINE replay on existing trade logs, no backtests",
+ "date": "2026-11-24",
+ "question": "can sizing continuously on a calibrated score (or a calibrated combination of scores) add >= 1 %/yr over cs_aro's two-level agree sizer, in both halves?",
+ "books": {
+  "bus": "cs_aro (binance.us, wallet 10000, stake 900; free balance bound on 1 of 772 entry bars, research/wallet_bind) -- per-trade return r = profit_abs / stake_amount (backtest fees)",
+  "krk": "krk_cs_aro_bw (Kraken, 10M wallet, trade set == krk_cs_tree_bw) -- r = net_taker / stake from tiers.with_tiers on the actual book"
+ },
+ "scores_at_signal_bar": {
+  "bus": {"aro": "ARO p_buy (research/nnnc_framework/signals/ARO_fNN)", "hgb": "037 HGB p_buy (user_data/data/hgb_sizer)",
+          "cmp": "037 dip composite (user_data/data/cmp_sizer)", "atr": "atr_pct_roll (ARO table)", "bbw": "bb_width (ARO table)"},
+  "krk": {"tree": "B1-T Kraken tree p_buy (user_data/data/kraken_tree)"},
+  "note": "ARO's p_buy on Kraken bars is not stored; Kraken is replayed on the tree score only (no combination)"
+ },
+ "replay": "same trade set as the book; a trade's P&L = w * r * 900; every rule is judged at EQUAL CAPITAL to flat (P&L per staked dollar x flat book's staked dollars, per half); %/yr on wallet 10000, early f00-f07 (3 rounding: /1.971 yr), late f08-f14 (/1.725 yr)",
+ "causal_fit": "fold k is sized from a fit on the trades of folds < k only (anchored); f00 has no prior trades -> w = 1 for every rule in f00",
+ "rules": {
+  "flat": "w = 1",
+  "two_level": "cs_aro's own tags as booked (agree x1.333 / disagree x0.667) -- the comparator",
+  "cal_<score>": "isotonic regression of r on the score (increasing) over the prior trades -> m(s); w = clip(1 + (1/3) * (m - mean_m) / sd_m, 1/3, 5/3), mean/sd over the prior trades (the two-level sizer's spread at +-1 sd)",
+  "veto_<score>": "w = 0 where m(s) < 0, else 1",
+  "cal_combo": "bus only: ridge (alpha 1) of r on the 5 scores z-scored over the prior trades -> prediction; then the cal_ rule on that prediction",
+  "bound_<score>": "NOT causal, upper bound: cal_ with the isotonic fit on the SAME fold's trades",
+  "missing score": "w = 1"
+ },
+ "placebo": "for each causal rule: 200 within-fold permutations of the score across trades (fit unchanged); report the share of placebos whose gain over flat >= the real gain, per half",
+ "decision": {
+  "worth_a_backtest": "a causal rule beats two_level by >= 1.0 %/yr in BOTH halves AND its gain over flat beats >= 95% of its placebos in both halves",
+  "otherwise": "NOT_WORTH_IT for that rule; bounds are reported to show the ceiling, never used to pass"
+ },
+ "seen_before": [
+  "cs_aro vs width ~+0.7 %/yr; control sizer +8.5 pp/3.68 yr; HGB sizer vs cs_aro -1.3 pp; cs_cmp / cs_mix sizers (composite mix PASS for GBR/MLX); 43 post-model stake rules on cs_aro tried (two-level / threshold types)",
+  "krk_cs_aro_bw and krk_cs_tree_bw P&L read today (tree sizer +1.50 / +0.59 %/yr over cs_aro_bw)",
+  "no continuous / calibrated sizing of these books has been computed"
+ ],
+ "caveats": "replay holds the trade set fixed (no wallet / blocking feedback; sizes can only move capital, not entries); r includes the backtest's liquidity-capped stakes as booked"
+}
