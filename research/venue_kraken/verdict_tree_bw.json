@@ -1,0 +1,79 @@
+{
+ "krk_cs_tree_bw": {
+  "decision": "PASS (PROVISIONAL)",
+  "comparator": "krk_cs_aro_bw",
+  "arm": {
+   "early": {
+    "trades": 541,
+    "tier_share": {
+     "0": 0.163,
+     "2500": 0.041,
+     "10000": 0.161,
+     "25000": 0.375,
+     "50000": 0.133,
+     "100000": 0.128
+    },
+    "pct_per_year_taker": 16.41,
+    "pct_per_year_maker": 20.67
+   },
+   "late": {
+    "trades": 694,
+    "tier_share": {
+     "0": 0.027,
+     "2500": 0.055,
+     "10000": 0.268,
+     "25000": 0.055,
+     "50000": 0.238,
+     "100000": 0.357
+    },
+    "pct_per_year_taker": 1.27,
+    "pct_per_year_maker": 6.45
+   },
+   "reading": {
+    "taker": "EDGE",
+    "maker": "EDGE"
+   },
+   "peak_deployed_capital": {
+    "krk_cs_tree_bw": 11999.0,
+    "krk_cs_aro_bw": 11999.0
+   }
+  },
+  "comparator_book": {
+   "early": {
+    "trades": 541,
+    "tier_share": {
+     "0": 0.163,
+     "2500": 0.041,
+     "10000": 0.283,
+     "25000": 0.253,
+     "50000": 0.133,
+     "100000": 0.128
+    },
+    "pct_per_year_taker": 14.91,
+    "pct_per_year_maker": 19.13
+   },
+   "late": {
+    "trades": 694,
+    "tier_share": {
+     "0": 0.01,
+     "2500": 0.072,
+     "10000": 0.268,
+     "25000": 0.055,
+     "50000": 0.238,
+     "100000": 0.357
+    },
+    "pct_per_year_taker": 0.68,
+    "pct_per_year_maker": 6.0
+   },
+   "reading": {
+    "taker": "EDGE",
+    "maker": "EDGE"
+   }
+  },
+  "gain_pp_per_year": {
+   "early": 1.5,
+   "late": 0.59
+  },
+  "worthwhile_both_halves": false
+ }
+}

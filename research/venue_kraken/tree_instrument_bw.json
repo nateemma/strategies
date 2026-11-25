@@ -1,0 +1,13 @@
+{
+ "krk_cs_tree_bw": {
+  "datadir_verified": true,
+  "zero_trade_folds": [],
+  "trades": 1235,
+  "comparator_trades": 1235,
+  "entries_without_tree_score": 0.0,
+  "folds_trade_set_differs": [],
+  "capital_vs_comparator": 0.9848,
+  "thresholds_match_picks": true,
+  "pass": true
+ }
+}
