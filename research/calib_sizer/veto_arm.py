@@ -20,6 +20,7 @@ FOLDS = [f"f{i:02d}" for i in range(15)]
 EARLY = FOLDS[:8]
 COMP, ARM, ARM_CLS = "krk_cs_aro_bw", "krk_cs_veto_bw", "NNNC_CS_VETO_KRK"
 PLACEBOS = {f"krk_cs_vpl{k}_bw": f"NNNC_CS_VPL{k}_KRK" for k in range(1, 6)}
+RUNS, SUFFIX = False, ""                         # amendment 1 (--runs): the 10 run-level placebos
 WALLET = 10000.0
 CUTS_JSON = HERE / "veto_cuts.json"
 
@@ -74,7 +75,7 @@ def plans() -> int:
 
     src = json.loads((FOLDS_DIR / f"plan_{COMP}.json").read_text())
     ad = NNNCAdapter()
-    for tag, cls in {ARM: ARM_CLS, **PLACEBOS}.items():
+    for tag, cls in (PLACEBOS if RUNS else {ARM: ARM_CLS, **PLACEBOS}).items():
         p = copy.deepcopy(src)
         p.update(run_id=tag, base_strategy=cls, derived_from=COMP)
         for f in p["folds"]:
@@ -127,7 +128,18 @@ def check() -> int:
         out["books"][tag] = r
         print(tag, json.dumps(r))
     out["pass"] = bool(out["cuts_match_json"] and all(b["pass"] for b in out["books"].values()))
-    (HERE / "veto_instrument.json").write_text(json.dumps(out, indent=1) + "\n")
+    if RUNS:
+        rem = lambda t, e: 1 - (t.era == e).sum() / (c.era == e).sum()
+        a = _trades(ARM)
+        sm = {}
+        for e in ("early", "late"):
+            pm = float(np.mean([rem(_trades(p), e) for p in PLACEBOS]))
+            sm[e] = {"arm_removed": round(float(rem(a, e)), 4), "placebo_mean_removed": round(pm, 4),
+                     "ratio": round(pm / float(rem(a, e)), 3)}
+        out["share_match"] = sm
+        out["pass"] = bool(out["pass"] and all(0.5 <= v["ratio"] <= 1.5 for v in sm.values()))
+        print("share match", json.dumps(sm))
+    (HERE / f"veto_instrument{SUFFIX}.json").write_text(json.dumps(out, indent=1) + "\n")
     print("instrument", "PASS" if out["pass"] else "FAIL")
     return 0 if out["pass"] else 1
 
@@ -141,9 +153,9 @@ def _peak(t):
 def verdict() -> int:
     from research.venue_kraken.tiers import read_book
 
-    ins = json.loads((HERE / "veto_instrument.json").read_text())
+    ins = json.loads((HERE / f"veto_instrument{SUFFIX}.json").read_text())
     if not ins["pass"]:
-        (HERE / "veto_verdict.json").write_text(json.dumps({"decision": "INCONCLUSIVE"}, indent=1) + "\n")
+        (HERE / f"veto_verdict{SUFFIX}.json").write_text(json.dumps({"decision": "INCONCLUSIVE"}, indent=1) + "\n")
         print("INCONCLUSIVE: instrument failed; no P&L read")
         return 1
     k = "pct_per_year_taker"
@@ -165,7 +177,9 @@ def verdict() -> int:
            "peak_deployed_capital": {tag: _peak(_trades(tag)) for tag in (COMP, ARM)},
            "trades": {tag: {e: books[tag][e]["trades"] for e in ("early", "late")} for tag in books},
            "per_fold": per_fold, "books": books}
-    (HERE / "veto_verdict.json").write_text(json.dumps(out, indent=1) + "\n")
+    if RUNS:
+        out["placebo_gains_sorted"] = {e: sorted(gain[p][e] for p in PLACEBOS) for e in ("early", "late")}
+    (HERE / f"veto_verdict{SUFFIX}.json").write_text(json.dumps(out, indent=1) + "\n")
     print(out["decision"], json.dumps({k2: out[k2] for k2 in ("pct_per_year_taker", "gain_vs_comparator",
                                                               "arm_beats_all_placebos", "peak_deployed_capital", "trades")}))
     return 0
@@ -173,4 +187,7 @@ def verdict() -> int:
 
 if __name__ == "__main__":
     sys.path[:0] = [str(STRAT), str(STRAT / "evaluation"), str(STRAT / "NNNC")]
+    if "--runs" in sys.argv:
+        RUNS, SUFFIX = True, "_runs"
+        PLACEBOS = {f"krk_cs_vpr{k}_bw": f"NNNC_CS_VPR{k}_KRK" for k in range(1, 11)}
     raise SystemExit({"cuts": cuts, "plans": plans, "check": check, "verdict": verdict}[sys.argv[1]]())

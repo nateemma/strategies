@@ -19,9 +19,10 @@ from NNNC_CS_ARO_KRK import NNNC_CS_ARO_KRK  # noqa: E402
 
 
 class NNNC_CS_VETO_KRK(NNNC_CS_ARO_KRK):
-    MODEL_KEY_IGNORED = ("TREE_SIGNALS", "VETO_SEED")
+    MODEL_KEY_IGNORED = ("TREE_SIGNALS", "VETO_SEED", "VETO_RUNS")
     TREE_SIGNALS = Path(__file__).resolve().parents[2] / "data" / "kraken_tree"
     VETO_SEED = None
+    VETO_RUNS = False
     _tree_table = None
 
     def _fold_id(self) -> str:
@@ -52,6 +53,15 @@ class NNNC_CS_VETO_KRK(NNNC_CS_ARO_KRK):
             s = t.loc[self.curr_pair] if self.curr_pair in t.index.get_level_values(0) else pd.Series(dtype=float)
             p = dates.map(s).to_numpy(float)
             veto = ~np.isnan(p) & (p < cut)
+        elif self.VETO_RUNS:                     # amendment 1: veto whole signal runs (share-matched placebo)
+            q = VETO_SHARE[fid]
+            start = m & ~np.r_[False, m[:-1]]
+            veto = np.zeros(len(m), dtype=bool)
+            run_id = np.cumsum(start)
+            for i in np.flatnonzero(start):
+                h = hashlib.sha256(f"run|{self.VETO_SEED}|{self.curr_pair}|{dates.iloc[i].isoformat()}".encode()).digest()
+                if int.from_bytes(h[:8], "big") / 2.0 ** 64 < q:
+                    veto |= m & (run_id == run_id[i])
         else:
             q = VETO_SHARE[fid]
             veto = np.zeros(len(m), dtype=bool)
