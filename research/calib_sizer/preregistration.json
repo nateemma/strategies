@@ -7,9 +7,16 @@
   "krk": "krk_cs_aro_bw (Kraken, 10M wallet, trade set == krk_cs_tree_bw) -- r = net_taker / stake from tiers.with_tiers on the actual book"
  },
  "scores_at_signal_bar": {
-  "bus": {"aro": "ARO p_buy (research/nnnc_framework/signals/ARO_fNN)", "hgb": "037 HGB p_buy (user_data/data/hgb_sizer)",
-          "cmp": "037 dip composite (user_data/data/cmp_sizer)", "atr": "atr_pct_roll (ARO table)", "bbw": "bb_width (ARO table)"},
-  "krk": {"tree": "B1-T Kraken tree p_buy (user_data/data/kraken_tree)"},
+  "bus": {
+   "aro": "ARO p_buy (research/nnnc_framework/signals/ARO_fNN)",
+   "hgb": "037 HGB p_buy (user_data/data/hgb_sizer)",
+   "cmp": "037 dip composite (user_data/data/cmp_sizer)",
+   "atr": "atr_pct_roll (ARO table)",
+   "bbw": "bb_width (ARO table)"
+  },
+  "krk": {
+   "tree": "B1-T Kraken tree p_buy (user_data/data/kraken_tree)"
+  },
   "note": "ARO's p_buy on Kraken bars is not stored; Kraken is replayed on the tree score only (no combination)"
  },
  "replay": "same trade set as the book; a trade's P&L = w * r * 900; every rule is judged at EQUAL CAPITAL to flat (P&L per staked dollar x flat book's staked dollars, per half); %/yr on wallet 10000, early f00-f07 (3 rounding: /1.971 yr), late f08-f14 (/1.725 yr)",
@@ -33,5 +40,11 @@
   "krk_cs_aro_bw and krk_cs_tree_bw P&L read today (tree sizer +1.50 / +0.59 %/yr over cs_aro_bw)",
   "no continuous / calibrated sizing of these books has been computed"
  ],
- "caveats": "replay holds the trade set fixed (no wallet / blocking feedback; sizes can only move capital, not entries); r includes the backtest's liquidity-capped stakes as booked"
+ "caveats": "replay holds the trade set fixed (no wallet / blocking feedback; sizes can only move capital, not entries); r includes the backtest's liquidity-capped stakes as booked",
+ "amendment_1": {
+  "date": "2026-11-24",
+  "why": "instrument bug found on the FIRST run: rules sized w*900 with no liquidity fill cap, while the booked book (and freqtrade) caps every stake at the signal bar's quote volume / 10 (Framework BaseStrategy._fillable_stake); 71% of binance.us trades and 14% of Kraken trades are capped below 900, so flat / cal_ / veto_ gave full weight to thin-candle trades the real book shrinks, and two_level (booked stakes) looked +15.7 %/yr better than flat late",
+  "fix": "every rule's stake = min(w * 900, cap), cap = signal-bar volume*close / 10 (binance.us from the ARO table, Kraken from kraken_priced candles); two_level = nominal x1.333/x0.667 through the same cap, which reproduces 100% of booked stakes (cap_check); equal capital = scaled to flat's capped staked dollars per half",
+  "disclosed": "the first (invalid, uncapped) run's numbers were seen: no rule passed except veto_tree on Kraken; they are not used. Rules, scores, placebos and the decision rule are unchanged"
+ }
 }
