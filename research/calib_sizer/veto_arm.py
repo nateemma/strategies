@@ -20,7 +20,7 @@ FOLDS = [f"f{i:02d}" for i in range(15)]
 EARLY = FOLDS[:8]
 COMP, ARM, ARM_CLS = "krk_cs_aro_bw", "krk_cs_veto_bw", "NNNC_CS_VETO_KRK"
 PLACEBOS = {f"krk_cs_vpl{k}_bw": f"NNNC_CS_VPL{k}_KRK" for k in range(1, 6)}
-RUNS, SUFFIX = False, ""                         # amendment 1 (--runs): the 10 run-level placebos
+RUNS, RUNARM, SUFFIX = False, False, ""                         # amendment 1 (--runs): the 10 run-level placebos
 WALLET = 10000.0
 CUTS_JSON = HERE / "veto_cuts.json"
 
@@ -75,7 +75,8 @@ def plans() -> int:
 
     src = json.loads((FOLDS_DIR / f"plan_{COMP}.json").read_text())
     ad = NNNCAdapter()
-    for tag, cls in (PLACEBOS if RUNS else {ARM: ARM_CLS, **PLACEBOS}).items():
+    todo = {ARM: ARM_CLS} if RUNARM else PLACEBOS if RUNS else {ARM: ARM_CLS, **PLACEBOS}
+    for tag, cls in todo.items():
         p = copy.deepcopy(src)
         p.update(run_id=tag, base_strategy=cls, derived_from=COMP)
         for f in p["folds"]:
@@ -119,7 +120,7 @@ def check() -> int:
         score = np.full(len(a), np.nan)
         for fid, g in a.groupby("fold_id"):
             score[g.index] = _tree_scores(fid).reindex(pd.MultiIndex.from_arrays([g.pair, sig[g.index]])).to_numpy(float)
-        if tag == ARM:
+        if tag == ARM and not RUNARM:
             cut = np.array([np.nan if VETO_CUTS[f] is None else VETO_CUTS[f] for f in a.fold_id], dtype=float)
             ok = np.isnan(score) | np.isnan(cut) | (score >= cut)
             r["entries_not_vetoed"] = round(float(ok.mean()), 4)
@@ -189,5 +190,9 @@ if __name__ == "__main__":
     sys.path[:0] = [str(STRAT), str(STRAT / "evaluation"), str(STRAT / "NNNC")]
     if "--runs" in sys.argv:
         RUNS, SUFFIX = True, "_runs"
+        PLACEBOS = {f"krk_cs_vpr{k}_bw": f"NNNC_CS_VPR{k}_KRK" for k in range(1, 11)}
+    if "--runarm" in sys.argv:                   # amendment 2: run-level arm vs the run placebos
+        RUNS, RUNARM, SUFFIX = True, True, "_runarm"
+        ARM, ARM_CLS = "krk_cs_vetor_bw", "NNNC_CS_VETOR_KRK"
         PLACEBOS = {f"krk_cs_vpr{k}_bw": f"NNNC_CS_VPR{k}_KRK" for k in range(1, 11)}
     raise SystemExit({"cuts": cuts, "plans": plans, "check": check, "verdict": verdict}[sys.argv[1]]())

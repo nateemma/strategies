@@ -45,7 +45,18 @@ class NNNC_CS_VETO_KRK(NNNC_CS_ARO_KRK):
         fid = self._fold_id()
         m = np.asarray(mask, dtype=bool).copy()
         dates = pd.to_datetime(dataframe["date"], utc=True)
-        if self.VETO_SEED is None:
+        if self.VETO_SEED is None and self.VETO_RUNS:   # amendment 2: whole run vetoed on its first bar's score
+            cut = VETO_CUTS[fid]
+            if cut is None:
+                return mask
+            t = self._tree()
+            s = t.loc[self.curr_pair] if self.curr_pair in t.index.get_level_values(0) else pd.Series(dtype=float)
+            p = dates.map(s).to_numpy(float)
+            start = m & ~np.r_[False, m[:-1]]
+            run_id = np.cumsum(start)
+            bad = start & ~np.isnan(p) & (p < cut)
+            veto = m & np.isin(run_id, run_id[bad])
+        elif self.VETO_SEED is None:
             cut = VETO_CUTS[fid]
             if cut is None:
                 return mask
