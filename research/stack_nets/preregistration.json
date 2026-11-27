@@ -1,0 +1,31 @@
+{
+ "title": "stacking screen: do the m1 nets' per-label PROBABILITIES, combined by a learned combiner, rank forward returns better than a linear model on the raw inputs? and do probabilities beat argmax decisions as combiner inputs?",
+ "date": "2026-11-27",
+ "user": "2026-11-27: 'set up the stacking screen to run after the current studies' + 'instead of feeding softmax decisions, is there some way to deliver probabilities instead?'",
+ "label": "offline screen on existing m1 predictions, CPU, no training of nets; nothing adopted; a pass = grounds for a pre-registered sizer/veto backtest or an NNMT2 build",
+ "runs_after": "the GPU queue ends (no run_m1_rest.sh / run_m1c_after_stage2.sh / flh matrix process), so every m1 cell (incl. the paused ones) has predictions",
+ "heads": "every m1 cell (research/flh/runs/<hash>, matrix m1, mode harness, seed 1, screen folds) with pred.parquet for all 6 screen folds; each cell = one label x inputs x window x arch x size net; its test-span p_sell / p_hold / p_buy per bar (out of sample: each fold's net trained before its test span)",
+ "rows": "test spans of the screen folds f02, f04, f06, f08, f11, f14; bars with volume > 0 and a finite forward return; 10 pairs",
+ "target": "realised forward return log(close[t+48] / open[t+1]) (the 057 card's fwd_ret)",
+ "combiner_fit": "WALK-FORWARD over screen folds: fold k's combiner is fitted on the test rows of the screen folds before k (anchored); f02 has none -> excluded from scoring. Scored: early = f04, f06; late = f08, f11, f14 (flh default_eras)",
+ "arms": {
+  "P": "probabilities: sklearn LogisticRegression(C=0.1, max_iter 2000) of 1[fwd_ret > 0] on, per cell, log(p_buy/p_hold) and log(p_sell/p_hold) (probabilities clipped to [1e-6, 1]), standardised on the fit rows; score = predicted P(up)",
+  "D": "decisions: same combiner on per-cell one-hot argmax (buy, sell indicators; hold = both 0)",
+  "M": "no fit: mean over cells of (p_buy - p_sell)",
+  "L": "baseline: same combiner on the aro24 inputs at the current bar (the card's linear-on-inputs, fitted on the SAME rows as P)",
+  "S": "baseline: the single cell whose p_buy had the best return AUC on the combiner's fit rows (causal selection), its p_buy"
+ },
+ "metrics": "return AUC (score vs fwd_ret) per era with 2000-draw day-block bootstrap CI; paired differences on the same draws; top-decile net bp at cost 10 bp (deciles within fold), reported",
+ "rule": {
+  "stack_adds": "ADDS iff P - L > 0 with CI lower bound > 0 in BOTH eras AND P - S > 0 (point) in both eras; SUGGESTIVE iff P - L > 0 in both eras (point); else NO",
+  "probabilities_vs_decisions": "PROBABILITIES_BETTER iff P - D > 0 with CI lower bound > 0 in both eras; else NOT_SHOWN",
+  "reported": "M, S, D vs L; number of cells; per-era AUCs"
+ },
+ "seen_before": [
+  "058 stack_check (trees, inputs + OOF aux-label probabilities for TB): NO (b - a ~ 0 both eras)",
+  "m1 cards so far: every net ties linear / tree on the same inputs; ret_sign_h48 the only label above linear late at W16",
+  "calib_sizer replay: ridge combo of 5 scores on binance.us cs_aro -1.5 / +1.3 %/yr vs two-level",
+  "no stacked combination of m1 nets has been computed"
+ ],
+ "smoke": "2026-11-27, before the real run: build + run() on 2 cells to check the code end to end; output discarded unread (stdout to /dev/null, result files deleted)"
+}
