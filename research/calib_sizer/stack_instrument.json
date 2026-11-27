@@ -1,0 +1,105 @@
+{
+ "books": {
+  "krk_cs_vetor_all3k_bw": {
+   "datadir_verified": true,
+   "trades": 915,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpra1_bw": {
+   "datadir_verified": true,
+   "trades": 892,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpra2_bw": {
+   "datadir_verified": true,
+   "trades": 856,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpra3_bw": {
+   "datadir_verified": true,
+   "trades": 849,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpra4_bw": {
+   "datadir_verified": true,
+   "trades": 854,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpra5_bw": {
+   "datadir_verified": true,
+   "trades": 862,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpra6_bw": {
+   "datadir_verified": true,
+   "trades": 843,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpra7_bw": {
+   "datadir_verified": true,
+   "trades": 863,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpra8_bw": {
+   "datadir_verified": true,
+   "trades": 884,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpra9_bw": {
+   "datadir_verified": true,
+   "trades": 914,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  },
+  "krk_cs_vpra10_bw": {
+   "datadir_verified": true,
+   "trades": 883,
+   "comparator_trades": 1235,
+   "zero_trade_folds": [],
+   "f00_equal_comparator": true,
+   "pass": true
+  }
+ },
+ "share_match": {
+  "early": {
+   "stack_removed": 0.1312,
+   "placebo_mean_removed": 0.1628,
+   "ratio": 1.241
+  },
+  "late": {
+   "stack_removed": 0.3588,
+   "placebo_mean_removed": 0.399,
+   "ratio": 1.112
+  }
+ },
+ "pass": true
+}
