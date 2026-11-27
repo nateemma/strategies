@@ -85,7 +85,8 @@ class Matrix:
 
 def load_matrix(path: str | Path) -> Matrix:
     m = json.loads(Path(path).read_text())
-    ex = m.get("exclude", []) + m.get("paused", [])     # "paused": cells held back (run order only; hashes unchanged)
+    ex = m.get("exclude", []) + m.get("paused", []) + m.get("gated", [])
+    # "paused": held back (run order only); "gated": held back until a pre-registered check opens them. Hashes unchanged.
     cells = []
     for lab, inp, arc, seed in itertools.product(m["labels"], m["inputs"], m["archs"], m.get("seeds", [1])):
         for w in inp["windows"]:

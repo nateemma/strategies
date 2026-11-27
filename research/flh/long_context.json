@@ -1,0 +1,35 @@
+{
+ "id": "058-long-context-v1",
+ "registered": "2026-11-27, before any run of research/flh/long_context.py",
+ "user": "2026-11-27: 'are 256-bar models (and longer) even worth testing? 29 hours ... does not seem like a viable approach' -> 'yes, pre-register the cheap test and gate the W256 cells'",
+ "question": "do the last 256 (or 1024) 15m bars carry information about the forward return that the last 64 do not? Asked of the 057 card's own linear and tree baselines (CPU, minutes), before m1 spends ~3-4 GPU-weeks on 18 W256 cells.",
+ "why_this_answers_it": "a W256 net can only beat a W64 net by using information older than 64 bars. If fixed summaries of that older history (the card's own construction) give linear and tree models nothing, the W256 cells are not expected to either; if they do, long context carries information and the W256 cells are worth running (cheaper recipe: the user decides).",
+ "labels": ["multi_horizon_vote", "triple_barrier_atr", "future_sharpe_nomask", "ret_sign_h48"],
+ "judged_labels": ["multi_horizon_vote", "triple_barrier_atr", "future_sharpe_nomask"],
+ "reference_label": "ret_sign_h48 (its W256 cells are not gated; reported only)",
+ "inputs": "raw8 (the only m1 input set with W256 cells)",
+ "arms": {
+  "W16": "the card's baseline features for a W16 cell: research/model_check/adapters/flh.py add_summary(raw8 cols, 16)",
+  "W64": "add_summary(raw8, 64)",
+  "W256": "add_summary(raw8, 256)",
+  "W1024": "add_summary(raw8, 1024) (reported only: is longer than 256 worth asking?)"
+ },
+ "models": "the card's baselines unchanged: research/model_check/core/baselines._model('linear'|'tree', 'classification'), target = label == BUY, training rows = the card rule (baselines.training_rows): purged (date < test_start - 48 bars), every 48th bar per pair (phase fixed at the pair's first bar)",
+ "rows": "the SAME rows for every arm: training rows and test rows with every W1024 feature finite (so arms differ only in features); test rows = the fold's test span, label known (y >= 0), fwd_ret finite",
+ "folds": "m1 screen folds f02 f04 f06 f08 f11 f14; eras from research/flh/preregistration.json default_eras (early f02-f06, late f08-f14)",
+ "metric": "return AUC: p_buy vs fwd_ret = log(close[t+48] / open[t+1]), day-block bootstrap (research/model_check/core/stats.score_ci); paired differences on the same draws",
+ "rule": {
+  "per judged label": "d = return AUC(W256) - return AUC(W64), paired, for the linear and for the tree baseline",
+  "OPEN": "for the linear OR the tree: d > 0 in BOTH eras AND the 95% CI lower bound > 0 in at least one era",
+  "STAYS_GATED": "otherwise",
+  "consequence": "OPEN -> that label's W256 cells are removed from m1.json 'gated' only after the user picks how to run them (as is, ~29 h+/cell, or a cheaper pre-registered recipe: train_stride 4-8 / 1h-downsampled input / patience 10, each checked first on one existing W64 cell); STAYS_GATED -> they stay gated and are reported as not run, with this result; the user can override either way",
+  "reported, not judged": "W64 - W16 and W1024 - W256 per label and model; own-target AUC; ret_sign_h48 (reference)"
+ },
+ "instrument": "reported: (1) the W64 / W256 tree return AUCs next to the existing m1 cards' tree baselines for ret_sign_h48 raw8 (rows differ: the 1024-bar warm-up drops a few early rows, so close, not equal); (2) liveness: the W256 tree's predictions with calendar days permuted within each fold must give return AUC within 0.5 +/- 0.01 per era (fail -> INCONCLUSIVE, no gate change)",
+ "gate_mechanism": "m1.json 'gated' (new key, read by research/flh/cells.load_matrix like 'exclude'; hashes unchanged): the 18 W256 cells of the three judged labels. research/queue/run_m1_rest.sh (already waiting, not edited) removes only 'paused', so the gated cells stay out; m1's completeness checks count only non-excluded cells.",
+ "seen_before": [
+  "all 52 m1 W16 cells (every label), the ret_sign_h48 W64 cells (raw8, raw8_xa) and one ret_sign_h48 raw8 W256 LSTM_RAW m cell, with their card baselines: e.g. ret_sign_h48 raw8 tree return AUC W64 .517 / .509, W256 .511 / .521 (early / late)",
+  "no W64 or W256 result for the three judged labels"
+ ],
+ "nothing_adopted": true
+}
