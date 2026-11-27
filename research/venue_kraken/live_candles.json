@@ -1,10 +1,25 @@
 {
- "checked_at": "2026-11-27T15:17:34.763149+00:00",
+ "checked_at": "2026-11-27T15:44:11.667061+00:00",
  "pairs": {
   "ZEC": {
    "overlap": [
-    "2026-11-20 03:30:00+00:00",
+    "2026-11-20 03:45:00+00:00",
     "2026-11-27 14:30:00+00:00"
+   ],
+   "live_bars": 716,
+   "live_empty_bars": 0,
+   "compared": 716,
+   "missing_in_fwd": 0,
+   "ohlc_match": 1.0,
+   "ohlc_and_volume_match": 1.0,
+   "fwd_bars_not_in_live": 0,
+   "max_close_rel_diff": 0.0,
+   "status": "AGREE"
+  },
+  "XRP": {
+   "overlap": [
+    "2026-11-20 03:45:00+00:00",
+    "2026-11-27 14:45:00+00:00"
    ],
    "live_bars": 717,
    "live_empty_bars": 0,
@@ -16,10 +31,25 @@
    "max_close_rel_diff": 0.0,
    "status": "AGREE"
   },
-  "XRP": {
+  "SOL": {
    "overlap": [
-    "2026-11-20 03:30:00+00:00",
+    "2026-11-20 03:45:00+00:00",
     "2026-11-27 14:45:00+00:00"
+   ],
+   "live_bars": 717,
+   "live_empty_bars": 0,
+   "compared": 717,
+   "missing_in_fwd": 0,
+   "ohlc_match": 1.0,
+   "ohlc_and_volume_match": 1.0,
+   "fwd_bars_not_in_live": 0,
+   "max_close_rel_diff": 0.0,
+   "status": "AGREE"
+  },
+  "LINK": {
+   "overlap": [
+    "2026-11-20 03:45:00+00:00",
+    "2026-11-27 15:00:00+00:00"
    ],
    "live_bars": 718,
    "live_empty_bars": 0,
@@ -31,44 +61,14 @@
    "max_close_rel_diff": 0.0,
    "status": "AGREE"
   },
-  "SOL": {
-   "overlap": [
-    "2026-11-20 03:30:00+00:00",
-    "2026-11-23 13:30:00+00:00"
-   ],
-   "live_bars": 329,
-   "live_empty_bars": 0,
-   "compared": 329,
-   "missing_in_fwd": 0,
-   "ohlc_match": 1.0,
-   "ohlc_and_volume_match": 1.0,
-   "fwd_bars_not_in_live": 0,
-   "max_close_rel_diff": 0.0,
-   "status": "AGREE"
-  },
-  "LINK": {
-   "overlap": [
-    "2026-11-20 03:30:00+00:00",
-    "2026-11-23 01:45:00+00:00"
-   ],
-   "live_bars": 282,
-   "live_empty_bars": 0,
-   "compared": 282,
-   "missing_in_fwd": 0,
-   "ohlc_match": 1.0,
-   "ohlc_and_volume_match": 1.0,
-   "fwd_bars_not_in_live": 0,
-   "max_close_rel_diff": 0.0,
-   "status": "AGREE"
-  },
   "NEAR": {
    "overlap": [
-    "2026-11-20 03:30:00+00:00",
-    "2026-11-23 01:45:00+00:00"
+    "2026-11-20 03:45:00+00:00",
+    "2026-11-27 14:45:00+00:00"
    ],
-   "live_bars": 282,
+   "live_bars": 717,
    "live_empty_bars": 0,
-   "compared": 282,
+   "compared": 717,
    "missing_in_fwd": 0,
    "ohlc_match": 1.0,
    "ohlc_and_volume_match": 1.0,
@@ -78,12 +78,12 @@
   },
   "AAVE": {
    "overlap": [
-    "2026-11-20 03:30:00+00:00",
-    "2026-11-23 02:30:00+00:00"
+    "2026-11-20 03:45:00+00:00",
+    "2026-11-27 15:00:00+00:00"
    ],
-   "live_bars": 285,
+   "live_bars": 718,
    "live_empty_bars": 1,
-   "compared": 284,
+   "compared": 717,
    "missing_in_fwd": 0,
    "ohlc_match": 1.0,
    "ohlc_and_volume_match": 1.0,
@@ -93,12 +93,12 @@
   },
   "AVAX": {
    "overlap": [
-    "2026-11-20 03:30:00+00:00",
-    "2026-11-23 02:45:00+00:00"
+    "2026-11-20 03:45:00+00:00",
+    "2026-11-27 15:00:00+00:00"
    ],
-   "live_bars": 286,
+   "live_bars": 718,
    "live_empty_bars": 0,
-   "compared": 286,
+   "compared": 718,
    "missing_in_fwd": 0,
    "ohlc_match": 1.0,
    "ohlc_and_volume_match": 1.0,
@@ -108,12 +108,12 @@
   },
   "LTC": {
    "overlap": [
-    "2026-11-20 03:30:00+00:00",
-    "2026-11-23 02:45:00+00:00"
+    "2026-11-20 03:45:00+00:00",
+    "2026-11-27 15:00:00+00:00"
    ],
-   "live_bars": 286,
+   "live_bars": 718,
    "live_empty_bars": 0,
-   "compared": 286,
+   "compared": 718,
    "missing_in_fwd": 0,
    "ohlc_match": 1.0,
    "ohlc_and_volume_match": 1.0,
@@ -123,12 +123,12 @@
   },
   "BCH": {
    "overlap": [
-    "2026-11-20 03:30:00+00:00",
-    "2026-11-23 03:15:00+00:00"
+    "2026-11-20 03:45:00+00:00",
+    "2026-11-27 15:00:00+00:00"
    ],
-   "live_bars": 288,
-   "live_empty_bars": 0,
-   "compared": 288,
+   "live_bars": 718,
+   "live_empty_bars": 2,
+   "compared": 716,
    "missing_in_fwd": 0,
    "ohlc_match": 1.0,
    "ohlc_and_volume_match": 1.0,
@@ -138,12 +138,12 @@
   },
   "DOT": {
    "overlap": [
-    "2026-11-20 03:30:00+00:00",
-    "2026-11-23 03:30:00+00:00"
+    "2026-11-20 03:45:00+00:00",
+    "2026-11-27 14:45:00+00:00"
    ],
-   "live_bars": 289,
+   "live_bars": 717,
    "live_empty_bars": 0,
-   "compared": 289,
+   "compared": 717,
    "missing_in_fwd": 0,
    "ohlc_match": 1.0,
    "ohlc_and_volume_match": 1.0,
@@ -153,12 +153,12 @@
   },
   "BTC": {
    "overlap": [
-    "2026-11-20 03:30:00+00:00",
-    "2026-11-23 14:15:00+00:00"
+    "2026-11-20 03:45:00+00:00",
+    "2026-11-27 14:45:00+00:00"
    ],
-   "live_bars": 332,
+   "live_bars": 717,
    "live_empty_bars": 0,
-   "compared": 332,
+   "compared": 717,
    "missing_in_fwd": 0,
    "ohlc_match": 1.0,
    "ohlc_and_volume_match": 1.0,
@@ -168,12 +168,12 @@
   },
   "ETH": {
    "overlap": [
-    "2026-11-20 03:30:00+00:00",
-    "2026-11-23 17:45:00+00:00"
+    "2026-11-20 03:45:00+00:00",
+    "2026-11-27 15:15:00+00:00"
    ],
-   "live_bars": 346,
+   "live_bars": 719,
    "live_empty_bars": 0,
-   "compared": 346,
+   "compared": 719,
    "missing_in_fwd": 0,
    "ohlc_match": 1.0,
    "ohlc_and_volume_match": 1.0,
