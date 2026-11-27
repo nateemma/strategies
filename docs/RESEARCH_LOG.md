@@ -1,0 +1,93 @@
+# Research log
+
+One line per study, newest first. Each line gives the verdict and where the evidence lives. The evidence is the
+pre-registration, the verdict JSON, the scripts and the commit history in the linked folder. Spec folders
+(`specs/NNN-*`) hold the design documents where a study had one.
+
+Appended by the `record-result` skill (`.claude/skills/record-result`) after every verdict. Lines above 2026-11-27
+were back-filled from the working notes; check the linked verdict file before quoting a number.
+
+**Reading the verdicts**
+- **Halves:** walk-forward folds f00–f14 (2023–26) are split into *early* (f00–f07) and *late* (f08–f14). An
+  edge must show in both halves; "late PASS, early fails" is a FAIL.
+- **PROVISIONAL:** one training seed, or the late half was not blind. It still needs fresh data, i.e. a forward
+  fold.
+- **Tiers** (since 2026-11-27): KEPT_STRONG / KEPT / DROPPED. A return bar such as 10 %/yr is a goal, not a filter.
+- **Placebos:** random arms that remove or resize the same share of trades. An arm must beat them, not just the
+  comparator.
+- **Books:**
+  - `cs_aro` = the NNNC reference book: the ARO model as a stake sizer on the width book.
+  - `w_free` = the model-free Bollinger-width book; it is the bar every model change must beat.
+  - `all3k` = cs_aro with stake up to the fillable cap.
+
+## Open / waiting
+
+| Study | State | Where |
+|---|---|---|
+| Kraken candidate stack: all3k + run-level tree veto | Part A DROPPED (veto adds nothing on all3k late); **all3k alone stays the Kraken candidate**; part B forward fold f15 runs after the GPU queue | `research/calib_sizer/` (`preregistration_stack.json`, `stack_verdict.json`) |
+| Stacking screen of m1 nets (probabilities vs decisions vs linear) | QUEUED after the GPU queue | `research/stack_nets/` |
+| Kraken live readiness | Checklist written, NOT STARTED; live candles = backtest candles on 100% of compared bars | `research/venue_kraken/LIVE_READINESS.md`, `live_candles.json` |
+| 073 move to Kraken (072 price test, B1 tree sizer) | NNNC transfers; B1 tree sizer PASS (PROVISIONAL), late +1.27; big-wallet twins pending | `research/venue_kraken/`, `research/wallet_bind/`, `specs/073-move-to-kraken/` |
+| 071 venue price (Coinbase candles) | Queued after m1/069/068 | `research/venue_price/` |
+| 070 pair universe | Stage 2 sandbox on the GPU queue | `research/pair_universe/` |
+| 069 model-type check (ridge / tree in place of ARO's LSTM) | Built, queued | `research/model_type/` |
+| 058 forward-label harness, m1 matrix (120 cells) | RUNNING | `research/flh/`, `docs/FLH.md`, `specs/058-forward-label-harness/` |
+| 053 depth gate, forward reading | WAITING (~30 losers ≈ May 2027) | `research/depth_gate/` |
+| 036 realistic P&L (live dry-run depth recording) | Recording; the cost gate opens ≈ 2027-01 | `research/live_pnl/`, `specs/036-realistic-nnnc-pnl/` |
+
+## Closed
+
+| # | Study | Verdict | Where |
+|---|---|---|---|
+| — | Calibrated sizing; Kraken tree veto arm (2026-11-24..27) | binance.us: nothing. Kraken veto on the base book: +1.7 / +2.4 %/yr, FAIL vs placebos (early rank 2/11). Lessons: per-bar placebos re-enter on the next bar; placebos must remove at the arm's level | `research/calib_sizer/` |
+| 063–068 | Cross-venue (global→US price gap) | Standalone = stale-print artefact; gap SIZER FAIL on early by a hair (rank 1/11 both halves); best late +8.07 %/yr | `research/xvenue/`, `research/wsizer/` |
+| 062 | dir_mkt selector | FAIL, both arms ≈ 0 | `research/xsel/` |
+| 061 | Range-hit width sizer | FAIL on early only (early +0.86, CI spans 0; late +5.5 %/yr) | `research/wsizer/` |
+| 060 | Range-hit width filter | FAIL (late +4.4 %/yr, early −5.0); placebos not share-matched | `research/wfilter/` |
+| 059 | Label discovery | 2 volatility width filters late-confirmed; no direction label | `research/fld/`, `specs/059-label-discovery/` |
+| 058 T038 | NNNC class weighting | TIE, no arm | `research/flh/` |
+| 057 | Model check (cards for every model) | Most models MODEL_FAIL (a linear/tree model matches the net); q90 entry late PASS, early n.s.; shared-scaler finding immaterial | `research/model_check/`, `research/entry_q90/`, `docs/MODEL_CHECK.md`, `specs/057-model-check/` |
+| 055–056 | ZLEMA oracle; ZLEMA-target retrain; ATR / bb_width sizers and filters | Retrains FAIL; bb_width filter PASS both halves (CI spans 0); blind f15 fold deferred | `research/zlema_oracle/`, `research/zlema_target/`, `research/atr_sizer/`, `research/book_gates/` |
+| 054 | Depth sizer | PASS (non-blind): +12.15 pp vs w_free, +7.90 on cs_aro; no live data source | `research/depth_sizer/`, `research/sizer_adoption/` |
+| 053 | Depth gate | FAIL, sign reversed (losers had deeper books); reversed sizer HIST PASS | `research/depth_gate/` |
+| 052 | Bear fixes (profit lock, cascade cap) | FAIL: each trades 2022 against 2023–24 | `research/bear_fixes/`, `research/bear_anatomy/` |
+| 051 | Non-price regime gate (12 gates) | NO_CANDIDATE | `research/nonprice_gate/`, `specs/051-nonprice-regime-gate/` |
+| 050 | Koopman / DMD | NO_CANDIDATE (forecasts worse than AR(4)) | `research/koopman_dmd/`, `specs/050-koopman-dmd/` |
+| 049 | Non-linear noisy state-space filters | NO_CANDIDATE (earlier crossovers don't pay after costs) | `research/nonlinear_noisy/`, `specs/049-non-linear-noisy/` |
+| 048 | Burst sizer forward check | INCONCLUSIVE (−0.26 pp, CI spans 0) | `research/burst_forward/`, `specs/048-burst-sizer-forward/` |
+| 047 | Crossing-event value of information | NO_CANDIDATE | `research/crossing_voi/`, `specs/047-crossing-event-voi/` |
+| 046 | dymi burst sizer | PASS (PROVISIONAL) +11.99 pp, both halves; forward 048 inconclusive | `research/burst_sizer/`, `specs/046-dymi-burst-sizer/` |
+| 045 | Indicator value-of-information screen | Candidate: dymi_period < 14 (volatility burst) → 046 | `research/indicator_voi/`, `specs/045-indicator-voi-screen/` |
+| 044 | Width-expansion oracle | DONT_BUILD: no ceiling (even perfect knowledge loses to the width book) | `research/width_oracle/`, `specs/044-width-expansion-oracle/` |
+| 043 | Degraded-oracle sweep (Ichimoku leak) | DONT_BUILD: break-even accuracy 0.60–0.68 vs achievable ≤ 0.52 | `research/leak_oracle/`, `specs/043-degraded-oracle-sweep/` |
+| — | Cross-sectional rank-IC screen | 0/30; daily reversal real gross but loses to costs | `research/xsec_screen/`, `research/reversal_selector/` |
+| — | NNNC first uses (rate cap, GARCH, rolling poles) | Nothing passes; high-vol entries are cs_aro's best trades | `research/rules_sandbox/` |
+| 042 | Rules sandbox (freqtrade-free post-model screens) | BUILT; matches freqtrade on holdout | `research/rules_sandbox/`, `specs/042-rules-sandbox/` |
+| 041 | NNMT2 (per-head LSTMs, stacked signal head) | cs_nnmt2 sizer FAIL vs cs_aro; triple-barrier MCC 0.19 is the label ceiling | `research/nnmt2/`, `research/head_sizer/`, `specs/041-nnmt2-stacked-signal/` |
+| 040 | NNMT parity heads | g24 and tr_scale ADOPTED; auxiliary heads not useful | `research/nnmt/`, `specs/040-nnmt-parity-heads/` |
+| 039 | NNPredict | Standalone loses; gbb gate adopted; exc32 sizer improves w_aro, ties cs_aro | `research/nnpredict/`, `specs/039-nnpredict-improvement/` |
+| 038 | Close-price forecast (13 methods × N=1–96) | All FAIL vs a 30 bp round trip | `research/forecast/`, `specs/038-close-forecast-study/` |
+| 037 | Indicator screen | CLOSED; HGB on label:buy 0.625 late vs ARO 0.60 → HGB sizer (PASS vs width, not better than cs_aro) | `research/indicator_screen/`, `research/hgb_sizer/`, `specs/037-indicator-screen/` |
+| — | ATR-barrier model + add stack; all3k | tb arms FAIL; **cs_aro_all3k 114.17 = top binance.us book** (replicates on seed 2) | `research/tb_model/` |
+| — | Composite / mixed sizers | cs_mix ties cs_aro; composite PASS for GBR and MLX | `research/cmp_sizer/`, `research/mix_sizer/`, `research/xmodel_sizer/` |
+| — | Control sizer | PASS (PROVISIONAL) +8.5 pp; forward window −0.41 pp (inconsistent) | `research/control_sizer/` |
+| — | ARO volume>0 retrain | No better (n.s.) | `research/aro_volume/` |
+| 035 | New-input screen | No trained-in input beats the sizer bar | `research/new_inputs/`, `specs/035-new-input-screen/` |
+| 034 | Label-type screen (8 labels) | All FAIL at S1 | `research/label_screen/`, `specs/034-label-type-screen/` |
+| 033 | Width-relative label | All arms FAIL | `research/width_relative/`, `specs/033-width-relative-label/` |
+| 032 | Candidate-only training | FAIL at S2 (−10 to −15 pp early) | `research/candidate_training/`, `specs/032-candidate-only-training/` |
+| — | Model check: model ≈ band-width sort | A model-free width book matches all 4 NNNC books → width bar = w_free 57.37 | `research/model_calibration/` |
+| 031 | Held-pair add | In-profit add ON by default for NNNC | `research/held_pair/`, `research/posadj/`, `specs/031-held-pair-dca/` |
+| — | NNNC framework study; switches | Grace 24 h ADOPTED as NNNC default; switches not adopted | `research/nnnc_framework/`, `research/nnnc_switches/` |
+| — | SimpleTrigger 24 h grace | Not adopted (one-trade-per-pair blocking) | `research/st_grace/` |
+| 030 | Model naming by model key | DONE (byte-identical) | `specs/030-model-fingerprint-naming/` |
+| 029 | NNNC / SimpleTrigger merge | DONE (byte-identical 15/15) | `specs/029-nnnc-simpletrigger-merge/` |
+| 028 | Recovery-aware exits | C2 ATR take-profit ADOPTED (default-off switch `take_profit_atr_mult`) | `specs/028-recovery-aware-exits/` |
+| 027 | Target-aware exits | Stopped at gate; nothing passed pre-declared rules | `research/exit_coupling/`, `docs/EXIT_AND_BACKTEST_MECHANICS.md`, `specs/027-target-aware-exits/` |
+| 026 | Reversion regime gate | Not adopted (late worse than momentum alone); shared-wallet books best | `specs/026-reversion-regime-gate/` |
+| 025 | Family coexistence | Nothing adopted; gbb's late loss is entry-side | `specs/025-family-coexistence/` |
+| 024 | Trigger-family exits | BUILT (exact 15/15) | `specs/024-trigger-family-exits/` |
+| 023 | SimpleTrigger | BUILT; model z = +6.55 vs twin (PROVISIONAL) | `specs/023-simple-trigger-family/` |
+
+Studies before 023 (features 001–022, GANs, the classifier study) are in `specs/001-*`…`specs/022-*` and the docs
+folder (`GAN_SCORECARD.md`, `HYPERPARAMETER_STUDY.md`, `REBUILD_RESULTS_2026_09.md`).

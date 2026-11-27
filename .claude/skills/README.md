@@ -8,7 +8,7 @@ follows); there is no code in them — they point at the scripts and examples al
 |---|---|---|
 | `prereg-arm` | Pre-register and run a backtest arm (veto, sizer, filter, stack) against comparators and 10 random placebos, with an instrument check before any P&L is read and a tiered verdict | `/prereg-arm <what the arm changes, comparator, study folder>` |
 | `after-queue` | Start a job automatically after the running GPU/research queue finishes, then commit its outputs | `/after-queue <command, outputs, what to wait for>` |
-| `record-result` | Write a finished verdict into project memory (topic file + a short index line) and check the outputs are committed | `/record-result` |
+| `record-result` | Add a finished verdict to the shared research log (`docs/RESEARCH_LOG.md`) and to project memory, and check the outputs are committed | `/record-result` |
 
 Claude also picks a skill up on its own when a request matches its description (e.g. "pre-register and run…",
 "run it after the current studies").
