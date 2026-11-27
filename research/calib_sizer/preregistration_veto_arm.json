@@ -56,5 +56,25 @@
    "arm and per-bar placebo P&L known (veto_verdict.json)",
    "per-bar placebos: early gains -3.63..+2.51, late -9.70..-2.57"
   ]
+ },
+ "amendment_2": {
+  "date": "2026-11-27",
+  "written": "after amendment 1's share-match check failed (INCONCLUSIVE; no run-placebo P&L read -- still unread now); before the arm below is built or run",
+  "user_choice": "'do 1': a run-level version of the arm, judged against amendment 1's 10 run-level placebos unchanged",
+  "why": "trade keys showed the bar-level arm removes the same gross share as the run placebos (18%/46%) but re-enters later in a run when the tree score rises (adds 9.8%/17.6% vs 2%/6%); a run-level arm has the placebos' structure",
+  "arm": {
+   "tag": "krk_cs_vetor_bw",
+   "class": "NNNC_CS_VETOR_KRK",
+   "entry": "krk_cs_aro_bw's entry; a signal RUN (maximal stretch of consecutive bars where krk_cs_aro_bw's own entry mask is true for a pair, as amendment 1) is vetoed WHOLE iff the tree p_buy at the run's FIRST bar < VETO_CUTS[fold] (cuts unchanged; no score at the first bar -> not vetoed; f00 no veto)"
+  },
+  "placebos": "amendment 1's krk_cs_vpr{1..10}_bw, already run, not re-run; q_k unchanged",
+  "instrument": "arm: Kraken datadir, model keys == comparator's, f00 trade set == comparator's, no zero-trade fold; share match: per half, the 10 placebos' mean net removed-trade share within [0.5, 1.5] x the run arm's; fail -> INCONCLUSIVE, no P&L read",
+  "rule": "PASS (PROVISIONAL) iff run arm early > krk_cs_aro_bw early AND late > comparator late AND late > 0 AND (run arm - comparator) > (placebo - comparator) for ALL 10 run placebos in BOTH halves; otherwise FAIL. The bar-level arm's verdict (FAIL vs per-bar placebos) and amendment 1 (INCONCLUSIVE) stay on record",
+  "disclosed": [
+   "bar-level arm P&L known (16.63 / 3.04 vs 14.91 / 0.68)",
+   "per-bar placebo P&L known",
+   "run-placebo trade counts and removed/added shares known; their P&L NOT read",
+   "the cut was fitted on trades' signal-bar scores and is applied here to run-start scores (no refit)"
+  ]
  }
 }
