@@ -1,0 +1,32 @@
+{
+ "title": "Kraken candidate stack: all3k sizing (funded wallet) + run-level tree veto, tiered verdict (KEPT / DROPPED), then a forward confirmation",
+ "date": "2026-11-27",
+ "user": "2026-11-27: 'yes, pre-register and run the combined Kraken book' (after: keep sub-10% improvements as candidates, confirm the stack on fresh data)",
+ "label": "PROVISIONAL, seed 1; part A = 15 historical walk-forward folds (2023-26); part B = forward Kraken candles after 2026-09-07 (built after the GPU queue)",
+ "part_A": {
+  "stack": {"tag": "krk_cs_vetor_all3k_bw", "class": "NNNC_CS_VETOR_ALL3K_KRK = NNNC_CS_VETOR_KRK's run-level veto (cuts, run rule unchanged, amendment_2 of preregistration_veto_arm.json) on NNNC_CS_ARO_ALL3K_KRK's stake (min(3000 x sizer weight, fill cap, available))", "plan_from": "plan_krk_cs_aro_all3k_bw (config_wf_krk_bw: 10M wallet, stake 900; thresholds, models unchanged)"},
+  "placebos": "krk_cs_vpra{1..10}_bw: the same all3k book with amendment 1's run-level random veto (seeds 1..10, q_k unchanged)",
+  "comparators": {"C1": "krk_cs_aro_all3k_bw (sizing alone; already run)", "C0": "krk_cs_aro_bw (base; already run)"},
+  "metric": "tiers.read_book taker net %/yr, each book normalised to its OWN peak deployed capital / 0.99 (wallet_bind twins convention; peak = max concurrent stake, exits before entries at equal timestamps, recomputed for every book by the same function); early f00-f07, late f08-f14; at-10k-wallet figures reported too",
+  "instrument": "Kraken datadir for every fold of every book; model keys == krk_cs_aro_all3k_bw's; f00 trade set == C1's (no veto in f00); no zero-trade fold; share match: placebos' mean net removed-trade share within [0.5, 1.5] x the stack's, per half; fail -> INCONCLUSIVE, no P&L read",
+  "tiers": {
+   "KEPT": "stack > C1 AND stack > C0 in BOTH halves, AND the stack's gain over C1 beats >= 6 of the 10 placebos' gains in at least one half",
+   "KEPT_STRONG": "KEPT and the gain beats all 10 placebos in both halves",
+   "DROPPED": "otherwise (the veto is then dropped from the stack; all3k sizing alone stays the candidate)"
+  },
+  "reported": "per-half gains vs C1 and C0, placebo ranks, trades, peak capital, worthwhile (> 10 %/yr both halves) -- reported only, not a filter (feedback 2026-11-27)"
+ },
+ "part_B": {
+  "when": "after the GPU queue (needs ARO's NNNC_CS_ARO f15 model, trained with the same recipe on data to 2026-09-07; GPU, one trainer at a time)",
+  "window": "2026-09-07 .. the last forward Kraken bar on hand (2026-11-23; the archive to 2026-09-30, then research/venue_kraken/forward fwd15 bars, accepted 1.0 on the overlap); extending the fetch needs the user's permission",
+  "fold": "f15: train 2021-01-01..2026-09-07 (anchored, the plan's rule); tree f15 by tree.py's fit rule; ARO agree threshold by the plan's pick rule; veto cut f15 = isotonic on f00-f14 C0 trades (the same rule); q_15 for no placebo (none in B)",
+  "books": "stack, C1, C0 on f15 only, same configs",
+  "rule": "CONFIRMED iff stack > C1 > C0 ordering holds on the forward window for the stack vs C0 AND stack >= C1 (taker net, own-peak normalised); else NOT_CONFIRMED. Low power (~2.5 months): reported with a day-block bootstrap CI; NOT_CONFIRMED does not drop a KEPT candidate by itself, it is reported and the user decides",
+  "frozen": "every rule, cut and threshold rule above is fixed now; nothing from part A changes part B"
+ },
+ "seen_before": [
+  "C0 krk_cs_aro_bw at_peak 12.30 / 0.56; C1 krk_cs_aro_all3k_bw at_peak 14.10 / 4.67 (wallet_bind/twins.json); all3k_50k_bw 14.86 / 7.97 (not used: stake 4500)",
+  "run-level veto on C0: +1.77 / +2.51 at 10k wallet, rank 2/11 early, 1/11 late vs run placebos",
+  "no veto on all3k has been run; no f15 Kraken book exists"
+ ]
+}
