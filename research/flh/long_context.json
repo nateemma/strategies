@@ -4,8 +4,17 @@
  "user": "2026-11-27: 'are 256-bar models (and longer) even worth testing? 29 hours ... does not seem like a viable approach' -> 'yes, pre-register the cheap test and gate the W256 cells'",
  "question": "do the last 256 (or 1024) 15m bars carry information about the forward return that the last 64 do not? Asked of the 057 card's own linear and tree baselines (CPU, minutes), before m1 spends ~3-4 GPU-weeks on 18 W256 cells.",
  "why_this_answers_it": "a W256 net can only beat a W64 net by using information older than 64 bars. If fixed summaries of that older history (the card's own construction) give linear and tree models nothing, the W256 cells are not expected to either; if they do, long context carries information and the W256 cells are worth running (cheaper recipe: the user decides).",
- "labels": ["multi_horizon_vote", "triple_barrier_atr", "future_sharpe_nomask", "ret_sign_h48"],
- "judged_labels": ["multi_horizon_vote", "triple_barrier_atr", "future_sharpe_nomask"],
+ "labels": [
+  "multi_horizon_vote",
+  "triple_barrier_atr",
+  "future_sharpe_nomask",
+  "ret_sign_h48"
+ ],
+ "judged_labels": [
+  "multi_horizon_vote",
+  "triple_barrier_atr",
+  "future_sharpe_nomask"
+ ],
  "reference_label": "ret_sign_h48 (its W256 cells are not gated; reported only)",
  "inputs": "raw8 (the only m1 input set with W256 cells)",
  "arms": {
@@ -31,5 +40,10 @@
   "all 52 m1 W16 cells (every label), the ret_sign_h48 W64 cells (raw8, raw8_xa) and one ret_sign_h48 raw8 W256 LSTM_RAW m cell, with their card baselines: e.g. ret_sign_h48 raw8 tree return AUC W64 .517 / .509, W256 .511 / .521 (early / late)",
   "no W64 or W256 result for the three judged labels"
  ],
- "nothing_adopted": true
+ "nothing_adopted": true,
+ "result": {
+  "date": "2026-11-27",
+  "verdict": "INCONCLUSIVE (liveness tolerance mis-specified, see diagnosis/long_context.md post-run note); by the card's null rule: STAYS_GATED for all three judged labels",
+  "gate": "unchanged: the 18 W256 cells stay gated"
+ }
 }
