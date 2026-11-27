@@ -31,7 +31,7 @@ were back-filled from the working notes; check the linked verdict file before qu
 | 071 venue price (Coinbase candles) | Queued after m1/069/068 | `research/venue_price/` |
 | 070 pair universe | Stage 2 sandbox on the GPU queue | `research/pair_universe/` |
 | 069 model-type check (ridge / tree in place of ARO's LSTM) | Built, queued | `research/model_type/` |
-| 058 forward-label harness, m1 matrix (120 cells) | RUNNING | `research/flh/`, `docs/FLH.md`, `specs/058-forward-label-harness/` |
+| 058 forward-label harness, m1 matrix (122 cells; 18 W256 cells gated) | RUNNING; 66 done, all MODEL_FAIL; best ret_sign_h48 raw8_xa W64 LSTM (+0.011 / +0.014 return AUC over the baselines, CI spans 0) | `research/flh/`, `docs/FLH.md`, `specs/058-forward-label-harness/` |
 | 053 depth gate, forward reading | WAITING (~30 losers ≈ May 2027) | `research/depth_gate/` |
 | 036 realistic P&L (live dry-run depth recording) | Recording; the cost gate opens ≈ 2027-01 | `research/live_pnl/`, `specs/036-realistic-nnnc-pnl/` |
 
@@ -39,6 +39,7 @@ were back-filled from the working notes; check the linked verdict file before qu
 
 | # | Study | Verdict | Where |
 |---|---|---|---|
+| 058 | Long-context check (gates m1 W256 cells) | INCONCLUSIVE as registered (liveness tolerance too tight); by the card null rule STAYS_GATED: 256- vs 64-bar summaries give the card baselines no return AUC gain with CI > 0 in any era, label or model (early ≤ +0.0005); 64 vs 16 adds nothing either. Lesson: set a null tolerance from its own bootstrap SE, not a fixed number | `research/flh/long_context.json`, `research/flh/diagnosis/long_context.md` |
 | — | Calibrated sizing; Kraken tree veto arm (2026-11-24..27) | binance.us: nothing. Kraken veto on the base book: +1.7 / +2.4 %/yr, FAIL vs placebos (early rank 2/11). Lessons: per-bar placebos re-enter on the next bar; placebos must remove at the arm's level | `research/calib_sizer/` |
 | 063–068 | Cross-venue (global→US price gap) | Standalone = stale-print artefact; gap SIZER FAIL on early by a hair (rank 1/11 both halves); best late +8.07 %/yr | `research/xvenue/`, `research/wsizer/` |
 | 062 | dir_mkt selector | FAIL, both arms ≈ 0 | `research/xsel/` |
