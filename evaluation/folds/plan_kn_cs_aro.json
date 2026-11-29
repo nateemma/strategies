@@ -226,20 +226,112 @@
   ],
   "thresholds": {
     "f00": 0.7233,
-    "f01": 0.7271,
-    "f02": 0.744,
-    "f03": 0.7631,
+    "f01": 0.7268,
+    "f02": 0.714,
+    "f03": 0.7334,
     "f04": 0.7485,
-    "f05": 0.7699,
-    "f06": 0.7682,
-    "f07": 0.7677,
-    "f08": 0.7681,
-    "f09": 0.7687,
-    "f10": 0.7697,
-    "f11": 0.761,
-    "f12": 0.7646,
-    "f13": 0.7513,
-    "f14": 0.7477
+    "f05": 0.7596,
+    "f06": 0.7496,
+    "f07": 0.7655,
+    "f08": 0.7627,
+    "f09": 0.7671,
+    "f10": 0.7744,
+    "f11": 0.7709,
+    "f12": 0.7735,
+    "f13": 0.7642,
+    "f14": 0.7567
   },
-  "note": "073 Phase B (research/venue_kraken/preregistration_phaseB.json): NNNC_CS_ARO_KN on Kraken candles; thresholds placeholder (cs_aro's) until re-picked on the Kraken training tail after training"
+  "note": "073 Phase B (research/venue_kraken/preregistration_phaseB.json): NNNC_CS_ARO_KN on Kraken candles; thresholds placeholder (cs_aro's) until re-picked on the Kraken training tail after training",
+  "threshold_picks": {
+    "f00": {
+      "threshold": 0.7233,
+      "share": 0.5,
+      "achieved": 0.519,
+      "run_starts": 79
+    },
+    "f01": {
+      "threshold": 0.7268,
+      "share": 0.5,
+      "achieved": 0.5,
+      "run_starts": 66
+    },
+    "f02": {
+      "threshold": 0.714,
+      "share": 0.5,
+      "achieved": 0.5,
+      "run_starts": 18
+    },
+    "f03": {
+      "threshold": 0.7334,
+      "share": 0.5,
+      "achieved": 0.5,
+      "run_starts": 44
+    },
+    "f04": {
+      "threshold": 0.7485,
+      "share": 0.5,
+      "achieved": 0.4974,
+      "run_starts": 191
+    },
+    "f05": {
+      "threshold": 0.7596,
+      "share": 0.5,
+      "achieved": 0.5,
+      "run_starts": 150
+    },
+    "f06": {
+      "threshold": 0.7496,
+      "share": 0.5,
+      "achieved": 0.5027,
+      "run_starts": 187
+    },
+    "f07": {
+      "threshold": 0.7655,
+      "share": 0.5,
+      "achieved": 0.5,
+      "run_starts": 160
+    },
+    "f08": {
+      "threshold": 0.7627,
+      "share": 0.5,
+      "achieved": 0.4988,
+      "run_starts": 429
+    },
+    "f09": {
+      "threshold": 0.7671,
+      "share": 0.5,
+      "achieved": 0.502,
+      "run_starts": 490
+    },
+    "f10": {
+      "threshold": 0.7744,
+      "share": 0.5,
+      "achieved": 0.4985,
+      "run_starts": 333
+    },
+    "f11": {
+      "threshold": 0.7709,
+      "share": 0.5,
+      "achieved": 0.5016,
+      "run_starts": 642
+    },
+    "f12": {
+      "threshold": 0.7735,
+      "share": 0.5,
+      "achieved": 0.4986,
+      "run_starts": 351
+    },
+    "f13": {
+      "threshold": 0.7642,
+      "share": 0.5,
+      "achieved": 0.5,
+      "run_starts": 300
+    },
+    "f14": {
+      "threshold": 0.7567,
+      "share": 0.5,
+      "achieved": 0.5007,
+      "run_starts": 689
+    }
+  }
 }

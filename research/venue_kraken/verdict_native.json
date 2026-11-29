@@ -1,0 +1,54 @@
+{
+ "cs_aro": {
+  "native": {
+   "trades": 1231,
+   "early_taker": 13.95,
+   "early_maker": 18.57,
+   "late_taker": -2.97,
+   "late_maker": 2.16
+  },
+  "frozen": {
+   "trades": 1225,
+   "early_taker": 14.35,
+   "early_maker": 18.57,
+   "late_taker": -2.55,
+   "late_maker": 2.66
+  },
+  "binanceus_control_at_kraken_tiers": {
+   "trades": 930,
+   "early_taker": 12.37,
+   "early_maker": 14.68,
+   "late_taker": 1.7,
+   "late_maker": 4.5
+  },
+  "NATIVE_HELPS": false,
+  "bar_taker": false,
+  "bar_maker_if_filled": false
+ },
+ "cs_aro_all3k": {
+  "native": {
+   "trades": 935,
+   "early_taker": 29.9,
+   "early_maker": 38.86,
+   "late_taker": -23.89,
+   "late_maker": -14.39
+  },
+  "frozen": {
+   "trades": 924,
+   "early_taker": 29.1,
+   "early_maker": 37.78,
+   "late_taker": -25.88,
+   "late_maker": -16.19
+  },
+  "binanceus_control_at_kraken_tiers": {
+   "trades": 911,
+   "early_taker": 26.7,
+   "early_maker": 30.81,
+   "late_taker": 5.93,
+   "late_maker": 10.21
+  },
+  "NATIVE_HELPS": true,
+  "bar_taker": false,
+  "bar_maker_if_filled": false
+ }
+}
