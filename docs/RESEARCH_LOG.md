@@ -31,7 +31,7 @@ were back-filled from the working notes; check the linked verdict file before qu
 | 071 venue price (Coinbase candles) | Queued after m1/069/068 | `research/venue_price/` |
 | 070 pair universe | Stage 2 sandbox on the GPU queue | `research/pair_universe/` |
 | 069 model-type check (ridge / tree in place of ARO's LSTM) | Built, queued | `research/model_type/` |
-| 058 forward-label harness, m1 matrix (122 cells; 18 W256 cells gated) | RUNNING; 66 done, all MODEL_FAIL; best ret_sign_h48 raw8_xa W64 LSTM (+0.011 / +0.014 return AUC over the baselines, CI spans 0) | `research/flh/`, `docs/FLH.md`, `specs/058-forward-label-harness/` |
+| 058 forward-label harness, m1 matrix (122 cells; 18 W256 cells gated; 1 not run) | RUNNING; 71 done, all MODEL_FAIL; best ret_sign_h48 raw8_xa W64 LSTM (+0.011 / +0.014 return AUC over the baselines, CI spans 0); W256 ret_sign cells no better than W64; ret_sign raw8 W256 XLSTM not run (memory preflight 46 GB > 40 GB budget; excluded, not retried) | `research/flh/`, `docs/FLH.md`, `specs/058-forward-label-harness/` |
 | 053 depth gate, forward reading | WAITING (~30 losers ≈ May 2027) | `research/depth_gate/` |
 | 036 realistic P&L (live dry-run depth recording) | Recording; the cost gate opens ≈ 2027-01 | `research/live_pnl/`, `specs/036-realistic-nnnc-pnl/` |
 
