@@ -225,5 +225,114 @@
   }
  ],
  "namespacing_note": "renamed off the default NNNC_WF_* so this plan cannot inherit another strategy's models: run_folds namespaces by seed only and get_model_path keys off the class name.",
- "cs_note": "069 model-type check (research/model_type/lin): cs_aro with ARO's LSTM_RAW replaced by RIDGE (linear); entries, stakes and threshold rule as cs_aro; comparators cs_aro, w_aro, wf_aro_g24"
+ "cs_note": "069 model-type check (research/model_type/lin): cs_aro with ARO's LSTM_RAW replaced by RIDGE (linear); entries, stakes and threshold rule as cs_aro; comparators cs_aro, w_aro, wf_aro_g24",
+ "thresholds": {
+  "f00": 0.9041,
+  "f01": 0.914,
+  "f02": 0.9559,
+  "f03": 0.9619,
+  "f04": 0.8804,
+  "f05": 0.9535,
+  "f06": 0.9559,
+  "f07": 0.9735,
+  "f08": 0.9273,
+  "f09": 0.9442,
+  "f10": 0.97,
+  "f11": 0.9212,
+  "f12": 0.9659,
+  "f13": 0.964,
+  "f14": 0.9039
+ },
+ "threshold_picks": {
+  "f00": {
+   "target_share": 0.5,
+   "achieved_share": 0.4946,
+   "run_starts": 93,
+   "buy_argmax_share": 0.9032
+  },
+  "f01": {
+   "target_share": 0.5,
+   "achieved_share": 0.4948,
+   "run_starts": 97,
+   "buy_argmax_share": 0.9485
+  },
+  "f02": {
+   "target_share": 0.5,
+   "achieved_share": 0.5,
+   "run_starts": 66,
+   "buy_argmax_share": 0.9697
+  },
+  "f03": {
+   "target_share": 0.5,
+   "achieved_share": 0.5056,
+   "run_starts": 89,
+   "buy_argmax_share": 0.9551
+  },
+  "f04": {
+   "target_share": 0.5,
+   "achieved_share": 0.4979,
+   "run_starts": 237,
+   "buy_argmax_share": 0.8987
+  },
+  "f05": {
+   "target_share": 0.5,
+   "achieved_share": 0.4971,
+   "run_starts": 173,
+   "buy_argmax_share": 0.9769
+  },
+  "f06": {
+   "target_share": 0.5,
+   "achieved_share": 0.5,
+   "run_starts": 254,
+   "buy_argmax_share": 0.9764
+  },
+  "f07": {
+   "target_share": 0.5,
+   "achieved_share": 0.5018,
+   "run_starts": 273,
+   "buy_argmax_share": 0.956
+  },
+  "f08": {
+   "target_share": 0.5,
+   "achieved_share": 0.4993,
+   "run_starts": 695,
+   "buy_argmax_share": 0.9396
+  },
+  "f09": {
+   "target_share": 0.5,
+   "achieved_share": 0.4994,
+   "run_starts": 795,
+   "buy_argmax_share": 0.9623
+  },
+  "f10": {
+   "target_share": 0.5,
+   "achieved_share": 0.4991,
+   "run_starts": 531,
+   "buy_argmax_share": 0.9661
+  },
+  "f11": {
+   "target_share": 0.5,
+   "achieved_share": 0.5,
+   "run_starts": 972,
+   "buy_argmax_share": 0.9516
+  },
+  "f12": {
+   "target_share": 0.5,
+   "achieved_share": 0.4973,
+   "run_starts": 565,
+   "buy_argmax_share": 0.9805
+  },
+  "f13": {
+   "target_share": 0.5,
+   "achieved_share": 0.5,
+   "run_starts": 520,
+   "buy_argmax_share": 0.9788
+  },
+  "f14": {
+   "target_share": 0.5,
+   "achieved_share": 0.4996,
+   "run_starts": 1245,
+   "buy_argmax_share": 0.9655
+  }
+ }
 }
