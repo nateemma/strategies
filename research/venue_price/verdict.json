@@ -1,0 +1,89 @@
+{
+ "reading": "MIXED",
+ "halves": {
+  "early": {
+   "trades": {
+    "arm": 654,
+    "control": 504
+   },
+   "control_net5": 972.15,
+   "control_net_0.10": 1045.35,
+   "arm_gross_per_trade_bp": 128.11,
+   "control_gross_per_trade_bp": 162.89,
+   "stake_vs_control": 1.032,
+   "entry_overlap_share": 0.6885,
+   "arm_net_binanceus_0.10": 1060.57,
+   "arm_pct_per_year_binanceus_0.10": 21.52,
+   "arm_net_kraken_tier_0.26": 707.69,
+   "arm_pct_per_year_kraken_tier_0.26": 14.36,
+   "arm_net_kraken_base_0.40": 433.22,
+   "arm_pct_per_year_kraken_base_0.40": 8.79,
+   "per_pair_arm_net_0.10": {
+    "AAVE/USDT": 48.98,
+    "AVAX/USDT": 111.64,
+    "BCH/USDT": 49.62,
+    "DOT/USDT": 67.77,
+    "LINK/USDT": 34.57,
+    "LTC/USDT": 33.36,
+    "NEAR/USDT": 197.54,
+    "SOL/USDT": 214.06,
+    "XRP/USDT": 166.4,
+    "ZEC/USDT": 136.64
+   },
+   "per_pair_control_net_0.10": {
+    "AAVE/USDT": 36.33,
+    "AVAX/USDT": 115.2,
+    "BCH/USDT": 71.87,
+    "DOT/USDT": 77.91,
+    "LINK/USDT": 39.65,
+    "LTC/USDT": 44.35,
+    "NEAR/USDT": 151.05,
+    "SOL/USDT": 140.78,
+    "XRP/USDT": 177.0,
+    "ZEC/USDT": 191.21
+   }
+  },
+  "late": {
+   "trades": {
+    "arm": 633,
+    "control": 478
+   },
+   "control_net5": 83.07,
+   "control_net_0.10": 151.93,
+   "arm_gross_per_trade_bp": 15.76,
+   "control_gross_per_trade_bp": 41.47,
+   "stake_vs_control": 1.0401,
+   "entry_overlap_share": 0.6297,
+   "arm_net_binanceus_0.10": -41.55,
+   "arm_pct_per_year_binanceus_0.10": -0.96,
+   "arm_net_kraken_tier_0.26": -382.97,
+   "arm_pct_per_year_kraken_tier_0.26": -8.88,
+   "arm_net_kraken_base_0.40": -648.51,
+   "arm_pct_per_year_kraken_base_0.40": -15.04,
+   "per_pair_arm_net_0.10": {
+    "AAVE/USDT": -30.75,
+    "AVAX/USDT": -46.9,
+    "BCH/USDT": 30.8,
+    "DOT/USDT": -94.16,
+    "LINK/USDT": -43.87,
+    "LTC/USDT": 0.45,
+    "NEAR/USDT": -81.24,
+    "SOL/USDT": -10.49,
+    "XRP/USDT": 66.47,
+    "ZEC/USDT": 168.13
+   },
+   "per_pair_control_net_0.10": {
+    "AAVE/USDT": 56.82,
+    "AVAX/USDT": -6.96,
+    "BCH/USDT": 40.05,
+    "DOT/USDT": -73.65,
+    "LINK/USDT": -8.68,
+    "LTC/USDT": 26.54,
+    "NEAR/USDT": -110.61,
+    "SOL/USDT": -1.34,
+    "XRP/USDT": 60.53,
+    "ZEC/USDT": 169.24
+   }
+  }
+ }
+}
