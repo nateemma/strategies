@@ -146,3 +146,16 @@ def test_run_table_without_manifest_entry_is_refused(sandbox):
 def test_trail_window_is_365_days_before_test_start():
     s, e = S.trail_window("2023-01-01")
     assert str(s.date()) == "2022-01-01" and str(e.date()) == "2023-01-01"
+
+
+def test_with_bars_drops_pairs_with_no_candles_in_the_window(tmp_path):
+    import numpy as np
+
+    def bars(p, a, b):
+        np.savez(tmp_path / f"{p.replace('/', '_')}.npz", dates=np.arange(np.datetime64(a), np.datetime64(b), np.timedelta64(15, "m")))
+
+    bars("A/USDT", "2022-12-01", "2023-05-01")
+    bars("X/USDT", "2023-07-14", "2023-08-01")          # listed after the window (XRP/USDT on binance.us)
+    bars("B/USDT", "2023-03-31T23:45", "2023-04-02")     # one bar inside, at the window's last slot
+    got = S.with_bars(["A/USDT", "B/USDT", "X/USDT"], tmp_path, "2023-01-01", "2023-04-01")
+    assert got == ["A/USDT", "B/USDT"]

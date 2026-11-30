@@ -1,0 +1,8 @@
+{
+ "amends": "stage 2 signal-table check (tables_cmd); selection, comparison and verdict rules unchanged",
+ "status": "REGISTERED 2026-11-30, before any test table exists (only pu1/f00_trail.parquet is written; no select, compare or verdict has run).",
+ "finding": "2026-11-28 the chain stopped at 'REFUSED: f00 test: table holds 24 pairs, expected 25': XRP/USDT has no binance.us 15m candles from 2021-01-13 to 2023-07-14, so the f00 and f01 test windows cannot hold it. No other pair or window is affected (checked on the candle files for all 15 folds, trail and test).",
+ "change": "the table check expects the pairs with at least one 15m bar in the window (stage2.with_bars), not every pair named by pairs_for; dropped pairs are listed under 'no_bars' in stage2_tables.json.",
+ "unchanged": "CURRENT still replays the book's 10-pair whitelist: XRP stays in it untraded on f00/f01, exactly as in the recorded freqtrade book (reproduction PASS: f00 / f01 wallet diffs 0.0009 / 0.0005 pp). XRP is not in f00/f01's eligible 20, so SELECTED and the random universes are unaffected.",
+ "user": "2026-11-30: 'fix the 070 XRP table'"
+}

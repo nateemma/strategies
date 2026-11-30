@@ -279,6 +279,18 @@ def _build_bars(pairs: list, bars_dir: Path) -> None:
         print("bars", p, len(dates), flush=True)
 
 
+def with_bars(pairs: list, bars_dir: Path, start, end) -> list:
+    """The pairs with at least one 15m bar in [start, end). A pair with none (XRP/USDT: off binance.us 2021-01-13 ..
+    2023-07-14, so f00/f01) cannot appear in a signal table; the book's own run held it in the whitelist untraded."""
+    a, b = pd.Timestamp(start).tz_localize(None), pd.Timestamp(end).tz_localize(None)
+    out = []
+    for p in pairs:
+        d = np.load(bars_dir / f"{p.replace('/', '_')}.npz")["dates"]
+        if ((d >= np.datetime64(a)) & (d < np.datetime64(b))).any():
+            out.append(p)
+    return out
+
+
 def tables_cmd(run: str, fold: str | None, nxt: bool) -> int:
     from research.rules_sandbox import cache as C
     from research.rules_sandbox import manifest as M
@@ -314,12 +326,14 @@ def tables_cmd(run: str, fold: str | None, nxt: bool) -> int:
         t = pd.concat([_fold_table(cfg["class"], tr, pairs[i:i + CHUNK]) for i in range(0, len(pairs), CHUNK)], ignore_index=True)
         t["date"] = pd.to_datetime(t["date"], utc=True)
         got = sorted(t["pair"].unique())
-        if got != pairs:
-            raise Refused(f"{fold} {w}: table holds {got}, expected {pairs}: not written")
+        want = with_bars(pairs, run_dir(run) / "bars", s, e)   # amendment 3: pairs with no candles in the window
+        if got != want:
+            raise Refused(f"{fold} {w}: table holds {got}, expected {want}: not written")
         dest.parent.mkdir(parents=True, exist_ok=True)
         t.to_parquet(dest)
         man[f"{run}/{dest.name}"] = {"run": run, "fold": fold, "window": w, "timerange": tr, "class": cfg["class"],
-                                     "model_key": key, "pairs": pairs, "rows": int(len(t)), "content_hash": M.content_hash(t)}
+                                     "model_key": key, "pairs": want, "no_bars": sorted(set(pairs) - set(want)),
+                                     "rows": int(len(t)), "content_hash": M.content_hash(t)}
         TABLES_MANIFEST.write_text(json.dumps(dict(sorted(man.items())), indent=1) + "\n")
         print(run, fold, w, tr, len(pairs), "pairs", len(t), "rows", flush=True)
     return 3 if nxt and len(todo) > 1 else 0
