@@ -1,0 +1,40 @@
+{
+ "run_id": "fwd2_width_b150w",
+ "family": "NNNC",
+ "base_strategy": "NNNC_W_FREE",
+ "anchored": true,
+ "min_train_days": 730,
+ "test_days": 90,
+ "data_start": "2021-01-01",
+ "data_end": "2026-09-07",
+ "config": "user_data/strategies/config/config_wf_b150w.json",
+ "params_snapshot": "user_data/strategies/evaluation/folds/params_20261013-g24_NNNC_A_Raw_Open.json",
+ "params_sha": "10d203e2ad2ee9da",
+ "validated": true,
+ "validation_errors": [],
+ "namespacing_note": "renamed off the default NNNC_WF_* so this plan cannot inherit another strategy's models: run_folds namespaces by seed only and get_model_path keys off the class name.",
+ "width_note": "model-free width book (w_free); preregistration_width_free.json",
+ "derived_from": "plan_w_free.json",
+ "note": "046 amendment b150w: w_free on user_data/strategies/config/config_wf_b150w.json (research/burst_sizer/preregistration_b150w.json)",
+ "model_source": "plan_w_free_b150w.json",
+ "folds": [
+  {
+   "fold_id": "fwd2",
+   "train_start": "2021-01-01",
+   "train_end": "2026-06-13",
+   "test_start": "2026-11-10",
+   "test_end": "2026-11-30",
+   "train_timerange": "20210101-20260614",
+   "test_timerange": "20261110-20261130",
+   "test_days": 20,
+   "strategy_class": "NNNC_W_FREE_fwd2",
+   "model_dir": "user_data/strategies/saved_data/NNNC_ARO_f14",
+   "arm_tag": "fwd2_width_b150w_fwd2",
+   "status": "planned"
+  }
+ ],
+ "fwd_note": "068 forward extension (research/wsizer/preregistration_combo_forward_ext.json): w_free_b150w's f14 frozen on 20261110-20261130; never trains",
+ "thresholds": {
+  "fwd2": 0.7731902599334717
+ }
+}
