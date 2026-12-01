@@ -181,7 +181,7 @@ def run(model: str, fid: str) -> dict:
     card = STRAT / "research" / "model_check" / "runs" / spec["card"]
     ct = pd.read_parquet(card / "table.parquet", columns=["date", "pair", "fold_key", "era", "fwd_ret",
                                                            *[f"pred__{h}" for h in heads]])
-    ct = ct[ct["fold_key"] == f"{spec['fold_key']}/{fid}"].copy()
+    ct = ct[ct["fold_key"] == f"{spec['fold_key']}/{fid}"].reset_index(drop=True)  # _ns returns a 0..n index
     ct["date"] = _ns(ct["date"])
     test = ct.merge(test, on=["date", "pair"], how="left")
     rec["test_rows"] = int(len(test))
