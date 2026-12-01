@@ -1,0 +1,55 @@
+{
+ "id": "074-head-fusion-v1",
+ "title": "NNMT2 head fusion: does more than one probability per head (full LSTM summaries, attention over heads, attention across pairs) predict the 48-bar return sign better than the heads' probabilities?",
+ "registered": "2026-12-01, before any code of research/head_fusion/ has run and before any hidden-state or fusion result exists",
+ "user": "2026-12-01: 'could [attention] be adjusted to find probabilities (or directions) instead? ... is it feasible to have an LSTM for each task feed into a custom attention layer that predicts the label (probably ret_sign_h48)' -> 'yes, pre-register and run step 1 with the cross-pair arm'",
+ "label": "SCREEN (CPU, existing models only, nothing trained on GPU, nothing adopted); seed 1",
+ "question": "NNMT2's signal head sees each other head only through one probability (stop-gradient). Do the heads' full LSTM summaries carry return-sign information that those probabilities throw away, and does an attention layer over the heads (query = the signal head) or across pairs at the same bar use it better than a linear model on the probabilities?",
+ "why_this_answers_it": "step 2 (an attention combiner inside _NNMTHeadsLSTMModel, trained end to end on the GPU) can only beat today's stacking if the information is in the heads' states and a richer combiner can read it. Fitting combiners on frozen heads tests both cheaply; if none beats the probabilities, the narrow channel is not the bottleneck.",
+ "models": {
+  "primary": "mt2drs: NNMT2_LR_RI_TBA_BT_DIR_RS (plan_mt2drs, classes MT2DRS_fNN; signal head trained on the 48-bar return sign; 057 card research/model_check/runs/nnmt2__NNMT2_LR_RI_TBA_BT_DIR_RS__057_mt2drs)",
+  "replication": "mt2d: NNMT2_LR_RI_TBA_BT_DIR (plan_mt2d, MT2D_fNN; card .../nnmt2__NNMT2_LR_RI_TBA_BT_DIR__041_mt2d). Reported; labels a result REPLICATED if it holds here too",
+  "heads": "7: trading, vx8, vx16, vx48, vx96, vx192, signal. Each head: own LSTM (32 inputs -> nf) -> last step -> LayerNorm = its 'summary' z_h (dropout is identity at inference). Read by wrapping _NNMTHeadsLSTMModel.__call__ at inference; weights loaded, never trained (strict model keys via fold_table)."
+ },
+ "folds": "the card folds f02-f14 (13); eras as the cards (early f02-f07, late f08-f14: the card's judged_eras)",
+ "target": "y = 1[fwd_ret > 0], fwd_ret = log(close[t+48] / open[t+1]) (the card's fwd_ret and the m1 ret_sign_h48 label)",
+ "rows": {
+  "fit": "each fold's validation tail (research.head_sizer.signals.tails: per pair, the strategy's own split TRAIN_DATA_SPLIT .. test start), from the tail pass of head_sizer.signals.two_pass; dates < test_start - 48 bars (label purge), volume > 0, fwd_ret finite; every 4th 15m bar on a global clock (minutes since epoch / 15 mod 4 == 0) so the cross-pair arm keeps whole timestamps. The last 20% of fit dates (by date) is the early-stopping split for arms d / e only; a / b / c / f fit on all fit rows.",
+  "test": "the card table's rows for the fold (every row the card scores), features from the test-window pass (two_pass, as the backtest loads it)",
+  "disclosure": "the validation tail was the heads' early-stopping split: heads were not fitted on it, but it chose their epoch. Same for every arm."
+ },
+ "arms": {
+  "a": "COMPARATOR: logistic regression (research.model_check.core.baselines._model('linear','classification'): StandardScaler + LogisticRegression C=1) on the 7 head target-class probabilities (= the card's pred__ columns)",
+  "b": "the same logistic regression on the 7 summaries concatenated (7 x nf)",
+  "c": "the card tree (baselines._model('tree','classification'): HistGradientBoosting, depth 3, 200 iters, lr .05) on the 7 summaries",
+  "d": "attention over heads (MLX, CPU): tokens = the 7 summaries, each Linear(nf -> 32) shared + a learned head-type embedding (7 x 32; heads, not pairs); query = the signal head's token; one nn.MultiHeadAttention(32 dims, 4 heads); [attended, query] -> LayerNorm -> Linear(64 -> 2); softmax p(up)",
+  "e": "attention across pairs (MLX, CPU): per timestamp, tokens = the pairs present, each token = Linear(7 x nf -> 32) of that pair's concatenated summaries (no pair embedding: no pair-specific parameters); one self-attention layer (MultiHeadAttention 32 dims, 4 heads, key mask for absent pairs) + residual + LayerNorm -> Linear(32 -> 2) per token; p(up) per pair",
+  "f": "REFERENCE (reported): the same logistic regression on the strategy's 32 scaled inputs at the last bar (the card's linear-on-inputs, refitted on these fit rows)",
+  "training_d_e": "AdamW lr 1e-3, weight decay 1e-4, batch 512 rows (d) / 64 timestamps (e), up to 30 epochs, early stop patience 5 on the early-stopping split's cross-entropy (best epoch's weights kept), balanced class weights, mx.random.seed(1), numpy seed 1, FT device cpu"
+ },
+ "metric": "return AUC of p(up) vs fwd_ret on the test rows (research.model_check.core.stats.score_ci 'auc', day-block bootstrap, Days.of(date)); paired differences on the same draws (score_ci against=(a, 0)); per era, folds pooled within era",
+ "rule": {
+  "per judged arm X in b, c, d, e, on mt2drs": "dX = AUC(X) - AUC(a), paired",
+  "INFORMATION_THERE": "dX > 0 in BOTH eras AND the 95% CI lower bound > 0 in at least one era",
+  "NOT_THERE": "otherwise",
+  "REPLICATED": "reported label: the same arm also INFORMATION_THERE on mt2d",
+  "consequence": "any arm INFORMATION_THERE -> step 2 (build that combiner into NNMT2's signal head, trained end to end, judged on the 057 card and standalone backtest vs mt2drs) becomes eligible; the user picks whether and which. All NOT_THERE -> reported; the narrow channel is not what holds the signal head back on these heads. Either way nothing is adopted here."
+ },
+ "instrument": {
+  "checks (any fail -> INCONCLUSIVE, no AUC of any arm read)": [
+   "capture: on every card test row the captured head target-class probabilities equal the card's pred__ columns within 1e-5, and no card test row lacks a capture",
+   "the captured summaries reproduce the heads: each head's own decode layer applied to the captured z_h (plus its stopped inputs) gives its captured probabilities within 1e-5 on the test rows of f02",
+   "fwd_ret computed for test rows equals the card table's within 1e-9",
+   "purge: no fit row has date + 48 bars >= test_start",
+   "liveness: arms d and e's test predictions have sd > 1e-4 per fold (not collapsed); their day-permuted predictions (core.baselines.day_permute, rng seed 1) give a return-AUC CI containing 0.5 in both eras"
+  ]
+ },
+ "reported": "every arm's AUC per era with CI; every arm minus a; b-e and a minus f; the trained signal head's own p(up) (= the card model) on the same rows; per-fold AUCs; for d, the mean attention weight per head per era (which head the signal query reads); top-decile mean fwd_ret (bp) per arm per era",
+ "seen_before": [
+  "the 057 cards of both models: mt2drs signal return AUC .5220 / .5195 (early / late), card linear on inputs .5155 / .5282, tree .5205 / .5223; mt2d .515 / .522; per-head pred__ distributions and decile tables in those cards",
+  "mt2drs / mt2d / mt2dxa standalone backtests (all FAIL vs mt2d or n.s.); m1: 83 cells all MODEL_FAIL, ret_sign_h48 cells all tie linear",
+  "nothing about the heads' hidden states, and no combiner fitted on validation-tail head outputs, has been computed or seen"
+ ],
+ "nothing_adopted": true,
+ "errata": []
+}
