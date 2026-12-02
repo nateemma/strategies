@@ -1,0 +1,51 @@
+{
+ "title": "cs_aro 2022 stress test, seed 2 (replication of the seed-1 y22cs_aro run against the 2026-12-02 return goals)",
+ "date": "2026-12-02",
+ "user": [
+  "2026-12-02: \"yes, pre-register the cs_aro 2022 stress test\"",
+  "2026-12-02 (after being told seed 1 already exists): \"chained drawdown, and queue the seed 2 run\""
+ ],
+ "label": "DESCRIPTIVE, PROVISIONAL (2 seeds). Not walk-forward: the model is trained once on 2023-01-02..2026-09-07, AFTER the 2022 test era, then tested on the four 2022 quarters. A stress test, never an adoption verdict.",
+ "question": "Does cs_aro meet return goals 1 and 2 (memory user_return_benchmark.md, agreed 2026-12-02) on a second ARO seed, and does seed 1's result (2022 -11.70 %, chained DD 27.1 %) replicate?",
+ "goals": {
+  "goal_1_full_cycle": "(cs_aro walk-forward pp for the SAME seed + 2022 pp) / 4.68 >= 10 %/yr. Walk-forward pp: seed 1 59.95 (plan_cs_aro), seed 2 57.16 (cs_aro_fNN_s2 records, 38.79 / 18.37).",
+  "goal_2a_return": "2022 pp (sum of the four quarterly wallet %, 10k fresh wallet per quarter, as the harness) >= -15",
+  "goal_2b_drawdown": "CHAINED full-year max drawdown <= 25 %: every 2022 trade's profit_abs, ordered by close date, cumulated on one 10k wallet; drawdown = min(equity / running peak - 1). Closed-trade basis (open-trade marks are not in the trade logs) -- the same basis as seed 1's 27.1 %."
+ },
+ "arm": {
+  "tag": "y22cs_aro_r2 (records y22cs_aro_f0N_s2)",
+  "base_strategy": "NNNC_CS_ARO_Y22 (unchanged: width cut = f14's 0.0784, held-pair add off)",
+  "plan": "evaluation/folds/plan_y22cs_aro_r2.json, run with run_folds --seed 2",
+  "model": "Y22ARO seed 2: run_folds --plan plan_y22aro.json --seed 2 (GPU training, train 20230102-20260907; also yields ARO-standalone 2022 seed 2 records y22aro_f0N_s2, reported as context)",
+  "threshold": "ONE agree threshold at the 0.5 share, research.control_sizer.pick --plan plan_y22cs_aro_s2pick.json --fold f00 --seed 2 (pick window 2026-09-07..10-05, after training, as seed 1), copied to all four quarters"
+ },
+ "placebos": "none (descriptive stress test, no arm-vs-comparator claim)",
+ "comparators_context": {
+  "cs_aro_seed1": "y22cs_aro: 2022 -11.70 pp (Q1 +1.82, Q2 -10.91, Q3 -1.99, Q4 -0.62), chained DD 27.09 %",
+  "buy_and_hold_ew": "research/bear2022/summary.json quarters: -13.55, -63.36, +6.60, -28.36 (sum -98.67)",
+  "aro_standalone_seed1": "y22aro -7.6 pp"
+ },
+ "metric": "per-quarter wallet_profit_pct and max_drawdown_pct from regime/arms records; 2022 pp; chained DD from the freqtrade result zips; trade counts. Fees as the harness (config_wf.json); no slippage / cost model (same as the walk-forward figures).",
+ "instrument": [
+  "I1 training: four Y22ARO_f0N_s2 fold classes resolve to seed-2 models trained on 20230102-20260907; their model_key differs from seed 1's y22aro records (a seed-2 run that reuses seed-1 weights is void).",
+  "I2 sizer uses seed 2: every y22cs_aro_f0N_s2 record's model_key equals the y22aro_f0N_s2 records' key and differs from y22cs_aro_f0N (seed 1).",
+  "I3 threshold: pick --verify on plan_y22cs_aro_s2pick.json f00 --seed 2 passes; plan_y22cs_aro_r2 carries that value on all four folds.",
+  "I4 run: four records, returncode 0, no zero-trade quarter, data directory user_data/data/binanceus in every arm log, result zips present for the chained DD.",
+  "Any failure -> INCONCLUSIVE, no P&L read; diagnose from records/keys, then amend this file."
+ ],
+ "reported": [
+  "per quarter and 2022 total pp, seed 2 and seed 1 side by side; chained DD both seeds",
+  "goal 1 / 2a / 2b PASS or FAIL per seed; whether both seeds agree",
+  "ARO standalone seed 2 2022 pp (context)",
+  "trade counts per quarter"
+ ],
+ "rule": "Per goal: MET if both seeds meet it; NOT MET if neither; SPLIT otherwise (report both, no averaging into a pass). Descriptive -- changes nothing in the book on its own.",
+ "seen_before": [
+  "seed 1 y22cs_aro numbers above (measured 2026-11-07, commit 65050fac; chained DD computed 2026-12-02 from its result zips)",
+  "cs_aro seed-2 walk-forward 57.16 pp (38.79 / 18.37), summed 2026-12-02",
+  "y22aro seed 1 -7.6 pp; mt2b seed 2 2022 -45.5 (NNMT, different model)",
+  "No seed-2 2022 cs_aro or ARO number exists or has been seen."
+ ],
+ "execution": "GPU training -> queued LAST in the GPU queue (after m1, 074, 073 B2, 070 stage 2, m1c and the stacking screen) by research/queue/run_y22cs_aro_s2_after_queue.sh; one trainer at a time.",
+ "errata": []
+}

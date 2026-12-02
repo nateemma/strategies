@@ -1,0 +1,36 @@
+{
+ "run_id": "y22cs_aro_s2pick",
+ "family": "NNNC",
+ "base_strategy": "NNNC_CS_ARO_Y22",
+ "anchored": false,
+ "min_train_days": 730,
+ "test_days": 90,
+ "data_start": "2021-01-01",
+ "data_end": "2026-09-07",
+ "config": "user_data/strategies/config/config_wf.json",
+ "params_snapshot": "user_data/strategies/evaluation/folds/params_20261013-g24_NNNC_A_Raw_Open.json",
+ "params_sha": "10d203e2ad2ee9da",
+ "validated": true,
+ "validation_errors": [],
+ "namespacing_note": "renamed off the default NNNC_WF_* so this plan cannot inherit another strategy's models: run_folds namespaces by seed only and get_model_path keys off the class name.",
+ "note": "PICK ONLY, not a run: the 2022 fold with its test window moved after training so pick.py's leak guard passes; the validation tail depends on the training window only",
+ "folds": [
+  {
+   "fold_id": "f00",
+   "train_start": "2023-01-02",
+   "train_end": "2026-09-07",
+   "test_start": "2026-09-07",
+   "test_end": "2026-10-05",
+   "train_timerange": "20230102-20260907",
+   "test_timerange": "20260907-20261005",
+   "test_days": 90,
+   "strategy_class": "Y22CS_f00_s2",
+   "model_dir": "user_data/strategies/saved_data/Y22CS_f00_s2",
+   "arm_tag": "y22cs_aro_f00_s2",
+   "status": "planned"
+  }
+ ],
+ "model_source": "plan_y22aro.json",
+ "thresholds": {},
+ "s2_note": "seed-2 PICK ONLY (research/bear2022/preregistration_cs_aro_s2.json): pick --plan plan_y22cs_aro_s2pick.json --fold f00 --seed 2; classes pre-suffixed _s2; Y22ARO seed-2 weights come from run_folds --plan plan_y22aro.json --seed 2"
+}
