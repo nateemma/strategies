@@ -9,7 +9,10 @@
  "label": "DESCRIPTIVE INFORMATION SCREEN, not a gate test. Deribit's free history holds option trades only from 2024-11-21 (rolling ~2-year window), so 2022 / E0 and the early era cannot be tested and the 045/051 every-era rule cannot apply. Purpose: decide whether option flow is worth buying 2022 data for (e.g. Tardis.dev). Nothing is adopted from this screen.",
  "question": "Does Deribit BTC option flow (put/call volume, taker put buying, OTM put-call IV skew) separate the width book's winners from its losers in the window it covers?",
  "population": "045 width-book trades (research/indicator_voi/results/trades.feather), net5, signal bar t in [2024-12-01, 2026-09-08) (10 days after the first option trade, for the z90 warm-up)",
- "windows": {"A": "2024-12-01 .. 2025-10-05", "B": "2025-10-06 .. 2026-09-08 (B25 slow bear 2025-10-06..2026-07-01 and after)"},
+ "windows": {
+  "A": "2024-12-01 .. 2025-10-05",
+  "B": "2025-10-06 .. 2026-09-08 (B25 slow bear 2025-10-06..2026-07-01 and after)"
+ },
  "data": {
   "source": "history.deribit.com public/get_last_trades_by_currency_and_time, currency BTC, kind option; every trade 2024-11-21 .. 2026-09-07 to data/external/deribit_options/BTC/<day>.parquet (uncommitted). direction = taker side.",
   "causality": "a 15m grid row stamped t (open) uses only trades with timestamp < t + 15m; features over the trailing 24 h"
@@ -28,11 +31,20 @@
   "seed": 76
  },
  "verdict": "SIGNAL if any of the 6 tests (3 gates, 3 splits) passes and is not EXCLUDED; else NO_SIGNAL. Chance level ~ 3 x 0.05^2 + 3 x 0.01 = 0.04. SIGNAL = option flow is worth a paid 2022 test, pre-registered separately; NO_SIGNAL with ~550 trades does not rule out a weak effect (stated with the result).",
- "reported": ["per test: kept share, gain and null p95/p99 per window, PASS", "opposite sign of the gates (descriptive)", "B25 net of cut trades (descriptive)", "Spearman of each feature z90 with 075 dvol_z90 and BTC atr_pct_roll at the signal bars", "coverage; truncation test (20 cuts)", "trade counts per window"],
+ "reported": [
+  "per test: kept share, gain and null p95/p99 per window, PASS",
+  "opposite sign of the gates (descriptive)",
+  "B25 net of cut trades (descriptive)",
+  "Spearman of each feature z90 with 075 dvol_z90 and BTC atr_pct_roll at the signal bars",
+  "coverage; truncation test (20 cuts)",
+  "trade counts per window"
+ ],
  "seen_before": [
   "075 DVOL screen on the same trades: NO_CANDIDATE; descriptive hint that the book's 2022 trades after DVOL spikes did better (E0 +6.28, early +0.31, late -0.41)",
   "trade counts and book net per quarter from 2024Q4 (to size the windows): A 222 trades / +1653 USDT from 2024-12-01 is approximate (counted from 2024-10); B 328 / +323",
   "one day of raw trades (2024-11-21, 28,132 trades) inspected for format only; no feature computed"
  ],
- "errata": []
+ "errata": [
+  "2026-12-03, before the screen: smoke test of dataset.py on the first 11 downloaded days -- feature summary seen (pcr mean -0.32, put_buy +0.09, skew -0.47 vol pts, 961 rows) and a 5-cut truncation check passed. No trade statistic computed. Meaning of the pre-registration unchanged."
+ ]
 }
