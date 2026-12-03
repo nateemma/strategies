@@ -1,0 +1,50 @@
+{
+ "study": "075 DVOL (crypto implied-volatility) regime gate for the width book: a screen on 051's harness",
+ "registered": "2026-12-03, before any DVOL statistic was computed (the data had not been downloaded)",
+ "user": [
+  "2026-12-03: \"I was reading about VIX in relation to the stock market. Is there an equivalent concept for crypto?\"",
+  "2026-12-03: \"yes, set up the DVOL screen\""
+ ],
+ "label": "SCREEN on existing trades (045 width-book trade table), not an arm. A CANDIDATE gets its own pre-registered backtest; nothing is adopted here.",
+ "question": "Does option-implied volatility (Deribit BTC DVOL, 30-day) carry information about the width book's trade outcomes that price data and 051's non-price gates did not -- in particular, does it cut 2022 losses without cutting as much 2023-26 profit?",
+ "population": "045 width-book trade table (research/indicator_voi/results/trades.feather, 1583 trades), net5 per trade; eras E0=2022, early, late (045) -- the same population as 051",
+ "data": {
+  "dvol": "Deribit public API public/get_volatility_index_data, currency BTC, resolution 3600 (hourly OHLC of the DVOL index, % annualised), 2021-03-24 onward. Saved to data/external/deribit_dvol/ with sha256 in manifest_075.json (not committed, like 051's data).",
+  "realised": "binance.us BTC/USDT 1h candles already on disk (user_data/data/binanceus/BTC_USDT-1h.feather)",
+  "causality": "an hourly candle stamped h (open) is known at h + 1h; a 15m grid row stamped t (open) is known at t + 15m and takes the last candle with h + 1h <= t + 15m (051's _asof). Truncation test as 051 (20 cuts, every row up to each cut)."
+ },
+ "columns": {
+  "dvol": "BTC DVOL close",
+  "dvol7": "log(dvol / dvol 7 days earlier)",
+  "vrp": "dvol - rv30, rv30 = std of hourly BTC/USDT log returns over the last 30 days (>= 20 days of data) x sqrt(8760) x 100",
+  "transforms": "z90 (90 d mean / std, >= 10 d of data) and r365 (trailing 365 d percentile rank, >= 30 d), on the 15m grid, as 051"
+ },
+ "gates": {
+  "V1_dvol_high": {"column": "dvol_z90", "cut_when": "> 1", "hypothesis": "an implied-vol spike marks a stress regime in which long-only dip entries get run over"},
+  "V2_dvol_rising": {"column": "dvol7_z90", "cut_when": "> 1", "hypothesis": "vol expansion under way (options repricing upward fast)"},
+  "V3_vrp_high": {"column": "vrp_z90", "cut_when": "> 1", "hypothesis": "options price stress that realised prices have not shown yet"},
+  "V4_dvol_low": {"column": "dvol_r365", "cut_when": "< 0.2", "hypothesis": "Nagel 2012 analogue (051 M3): liquidity-provision / reversal returns are lower when implied vol is low"}
+ },
+ "rules": {
+  "stage3": "051 unchanged (045): gain = mean net of kept - mean net of era; PASS iff gain > max(0, p95 of 1000 circular shifts of the bits within the era) in EVERY era (E0, early, late); seed 51",
+  "coverage": "EXCLUDED if the bit is defined on < 95% of the trades of any era",
+  "baselines": "051's B1 (BTC atr_pct_roll < its 2021 median) and B2 (BTC close >= 0.9 x 30-day max), recomputed on the same trades",
+  "price_only_bar": "+8.2873 USDT/trade (051's bar: best 049/050 price-only market gate E0 gain)",
+  "b25_false_alarm": "FALSE_ALARM iff the net sum of CUT trades in B25 (2025-10-06 .. 2026-07-01) is > 0",
+  "single_episode": "SINGLE_EPISODE iff one 2022 month carries > 60% of the sum of the positive monthly losses avoided",
+  "candidate": "PASS and not EXCLUDED and not FALSE_ALARM and not SINGLE_EPISODE and E0 gain > max(baseline E0 gains, price_only_bar)",
+  "controls": "ctl_fwd MUST PASS and ctl_random MUST NOT PASS (051), else INSTRUMENT_FAILED and no gate rows",
+  "multiplicity": "4 gates; expected chance passes 4 x 0.05^3 (eras treated as independent)",
+  "sizer": "047 stage-1 on dvol, dvol7, vrp (bit = column_z90 > 0; side chosen on early; raw and decile-stratified gain > p99 in late and E0), as 051",
+  "opposite_sign": "reported descriptively only, never as a pass"
+ },
+ "redundancy": "reported for EVERY gate column (not only passes): Spearman at the trades' signal bars with BTC atr_pct_roll, BTC drawdown ratio and rv30; for a PASS also 051's E0 gain within BTC atr_pct_roll terciles. A pass whose gain vanishes within terciles is realised volatility in disguise.",
+ "reported": ["per gate: kept share, gain and p95 per era, PASS, flags, 2022 loss avoided, 2023-26 forgone, B25 forgone", "sizer view", "redundancy table", "coverage and truncation test"],
+ "seen_before": [
+  "051 (2026-11-10, same trades): NO_CANDIDATE; M3 VIX < 20 gain E0 +0.19 / early +2.81 / late +1.83 (fails E0 p95 1.68 and FA/SE); sizer vix side 0 fails",
+  "051 baselines on these trades: B1 BTC atr low E0 -1.78; B2 no drawdown E0 -5.15",
+  "No DVOL value or DVOL statistic has been seen; only the API's first timestamp (2021-03-24) and row format were checked."
+ ],
+ "skew_term_structure": "not tested: Deribit's free API gives the DVOL index history, not historical option chains, so 25-delta skew and term structure would need another data source",
+ "errata": []
+}
