@@ -1,0 +1,9504 @@
+{
+ "book": "w_free_b150w",
+ "run": "pu1",
+ "seeds": [
+  701,
+  702,
+  703,
+  704,
+  705,
+  706,
+  707,
+  708,
+  709,
+  710
+ ],
+ "folds": {
+  "f00": {
+   "selected_pairs": [
+    "AVAX/USDT",
+    "SOL/USDT",
+    "DOGE/USDT",
+    "ONE/USDT",
+    "ATOM/USDT",
+    "ETH/USDT",
+    "DOT/USDT",
+    "SHIB/USDT",
+    "ETC/USDT",
+    "CRV/USDT"
+   ],
+   "current": {
+    "trades": 15,
+    "net5": 57.5174,
+    "wallet_profit_pct": 2.388903171257107,
+    "per_pair": {
+     "AVAX/USDT": {
+      "trades": 1,
+      "net5": 3.3732
+     },
+     "DOT/USDT": {
+      "trades": 1,
+      "net5": 4.3513
+     },
+     "LTC/USDT": {
+      "trades": 2,
+      "net5": -2.1616
+     },
+     "NEAR/USDT": {
+      "trades": 4,
+      "net5": 13.7323
+     },
+     "SOL/USDT": {
+      "trades": 5,
+      "net5": 15.2915
+     },
+     "ZEC/USDT": {
+      "trades": 2,
+      "net5": 22.9308
+     }
+    }
+   },
+   "selected": {
+    "trades": 23,
+    "net5": 65.6811,
+    "wallet_profit_pct": 2.762144474834856,
+    "per_pair": {
+     "AVAX/USDT": {
+      "trades": 1,
+      "net5": 3.3732
+     },
+     "CRV/USDT": {
+      "trades": 6,
+      "net5": 14.5458
+     },
+     "DOGE/USDT": {
+      "trades": 3,
+      "net5": 5.0392
+     },
+     "DOT/USDT": {
+      "trades": 1,
+      "net5": 4.3513
+     },
+     "ONE/USDT": {
+      "trades": 4,
+      "net5": 11.962
+     },
+     "SHIB/USDT": {
+      "trades": 3,
+      "net5": 11.1182
+     },
+     "SOL/USDT": {
+      "trades": 5,
+      "net5": 15.2915
+     }
+    }
+   },
+   "current_trades_hash": "db59e46d44c7015b",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "AAVE/USDT",
+      "BAND/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "UNI/USDT",
+      "VET/USDT",
+      "VTHO/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 18,
+     "net5": 37.0678,
+     "wallet_profit_pct": 1.5869739991311498,
+     "per_pair": {
+      "BAND/USDT": {
+       "trades": 5,
+       "net5": -1.2698
+      },
+      "DOT/USDT": {
+       "trades": 1,
+       "net5": 4.3513
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -2.1616
+      },
+      "ONE/USDT": {
+       "trades": 4,
+       "net5": 11.962
+      },
+      "UNI/USDT": {
+       "trades": 1,
+       "net5": 0.1991
+      },
+      "VET/USDT": {
+       "trades": 1,
+       "net5": 3.4233
+      },
+      "VTHO/USDT": {
+       "trades": 4,
+       "net5": 20.5635
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "ADA/USDT",
+      "ATOM/USDT",
+      "BTC/USDT",
+      "DOT/USDT",
+      "ETC/USDT",
+      "ETH/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "VTHO/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 13,
+     "net5": 51.3244,
+     "wallet_profit_pct": 2.129029555702989,
+     "per_pair": {
+      "DOT/USDT": {
+       "trades": 1,
+       "net5": 4.3513
+      },
+      "SHIB/USDT": {
+       "trades": 3,
+       "net5": 11.1182
+      },
+      "SOL/USDT": {
+       "trades": 5,
+       "net5": 15.2915
+      },
+      "VTHO/USDT": {
+       "trades": 4,
+       "net5": 20.5635
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "AAVE/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "CRV/USDT",
+      "DOGE/USDT",
+      "ETC/USDT",
+      "ETH/USDT",
+      "ONE/USDT",
+      "UNI/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 14,
+     "net5": 31.7461,
+     "wallet_profit_pct": 1.3507447714562215,
+     "per_pair": {
+      "CRV/USDT": {
+       "trades": 6,
+       "net5": 14.5458
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 5.0392
+      },
+      "ONE/USDT": {
+       "trades": 4,
+       "net5": 11.962
+      },
+      "UNI/USDT": {
+       "trades": 1,
+       "net5": 0.1991
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "BAND/USDT",
+      "CRV/USDT",
+      "DOGE/USDT",
+      "ETC/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "VTHO/USDT"
+     ],
+     "trades": 28,
+     "net5": 63.1705,
+     "wallet_profit_pct": 2.6879791858051663,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 1,
+       "net5": 3.3732
+      },
+      "BAND/USDT": {
+       "trades": 5,
+       "net5": -1.2698
+      },
+      "CRV/USDT": {
+       "trades": 6,
+       "net5": 14.5458
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 5.0392
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -2.1616
+      },
+      "ONE/USDT": {
+       "trades": 4,
+       "net5": 11.962
+      },
+      "SHIB/USDT": {
+       "trades": 3,
+       "net5": 11.1182
+      },
+      "VTHO/USDT": {
+       "trades": 4,
+       "net5": 20.5635
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "AAVE/USDT",
+      "ADA/USDT",
+      "ATOM/USDT",
+      "BNB/USDT",
+      "DOGE/USDT",
+      "ETC/USDT",
+      "ETH/USDT",
+      "LTC/USDT",
+      "VET/USDT",
+      "VTHO/USDT"
+     ],
+     "trades": 10,
+     "net5": 26.8644,
+     "wallet_profit_pct": 1.1308374704860813,
+     "per_pair": {
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 5.0392
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -2.1616
+      },
+      "VET/USDT": {
+       "trades": 1,
+       "net5": 3.4233
+      },
+      "VTHO/USDT": {
+       "trades": 4,
+       "net5": 20.5635
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "AAVE/USDT",
+      "ATOM/USDT",
+      "AVAX/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ONE/USDT",
+      "SOL/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 14,
+     "net5": 40.0172,
+     "wallet_profit_pct": 1.6846865684840056,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 1,
+       "net5": 3.3732
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 5.0392
+      },
+      "DOT/USDT": {
+       "trades": 1,
+       "net5": 4.3513
+      },
+      "ONE/USDT": {
+       "trades": 4,
+       "net5": 11.962
+      },
+      "SOL/USDT": {
+       "trades": 5,
+       "net5": 15.2915
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "AAVE/USDT",
+      "AVAX/USDT",
+      "BTC/USDT",
+      "CRV/USDT",
+      "DOGE/USDT",
+      "ETC/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "VTHO/USDT"
+     ],
+     "trades": 23,
+     "net5": 73.3546,
+     "wallet_profit_pct": 3.067139715050853,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 1,
+       "net5": 3.3732
+      },
+      "CRV/USDT": {
+       "trades": 6,
+       "net5": 14.5458
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 5.0392
+      },
+      "SHIB/USDT": {
+       "trades": 3,
+       "net5": 11.1182
+      },
+      "SOL/USDT": {
+       "trades": 5,
+       "net5": 15.2915
+      },
+      "VET/USDT": {
+       "trades": 1,
+       "net5": 3.4233
+      },
+      "VTHO/USDT": {
+       "trades": 4,
+       "net5": 20.5635
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "ADA/USDT",
+      "BAND/USDT",
+      "BNB/USDT",
+      "DOT/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "UNI/USDT",
+      "VTHO/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 20,
+     "net5": 44.7627,
+     "wallet_profit_pct": 1.9067667796022179,
+     "per_pair": {
+      "BAND/USDT": {
+       "trades": 5,
+       "net5": -1.2698
+      },
+      "DOT/USDT": {
+       "trades": 1,
+       "net5": 4.3513
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -2.1616
+      },
+      "ONE/USDT": {
+       "trades": 4,
+       "net5": 11.962
+      },
+      "SHIB/USDT": {
+       "trades": 3,
+       "net5": 11.1182
+      },
+      "UNI/USDT": {
+       "trades": 1,
+       "net5": 0.1991
+      },
+      "VTHO/USDT": {
+       "trades": 4,
+       "net5": 20.5635
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "ATOM/USDT",
+      "CRV/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "UNI/USDT",
+      "VTHO/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 22,
+     "net5": 67.779,
+     "wallet_profit_pct": 2.838114963125672,
+     "per_pair": {
+      "CRV/USDT": {
+       "trades": 6,
+       "net5": 14.5458
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 5.0392
+      },
+      "DOT/USDT": {
+       "trades": 1,
+       "net5": 4.3513
+      },
+      "ONE/USDT": {
+       "trades": 4,
+       "net5": 11.962
+      },
+      "SHIB/USDT": {
+       "trades": 3,
+       "net5": 11.1182
+      },
+      "UNI/USDT": {
+       "trades": 1,
+       "net5": 0.1991
+      },
+      "VTHO/USDT": {
+       "trades": 4,
+       "net5": 20.5635
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "ADA/USDT",
+      "ATOM/USDT",
+      "BAND/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "CRV/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "UNI/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 15,
+     "net5": 18.5143,
+     "wallet_profit_pct": 0.8274731699439726,
+     "per_pair": {
+      "BAND/USDT": {
+       "trades": 5,
+       "net5": -1.2698
+      },
+      "CRV/USDT": {
+       "trades": 6,
+       "net5": 14.5458
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 5.0392
+      },
+      "UNI/USDT": {
+       "trades": 1,
+       "net5": 0.1991
+      }
+     }
+    }
+   }
+  },
+  "f01": {
+   "selected_pairs": [
+    "GALA/USDT",
+    "SOL/USDT",
+    "ONE/USDT",
+    "DOT/USDT",
+    "VET/USDT",
+    "ADA/USDT",
+    "LINK/USDT",
+    "SHIB/USDT",
+    "ATOM/USDT",
+    "AVAX/USDT"
+   ],
+   "current": {
+    "trades": 37,
+    "net5": 86.468,
+    "wallet_profit_pct": 3.673542642533568,
+    "per_pair": {
+     "AAVE/USDT": {
+      "trades": 2,
+      "net5": -14.4264
+     },
+     "AVAX/USDT": {
+      "trades": 5,
+      "net5": 16.241
+     },
+     "BCH/USDT": {
+      "trades": 4,
+      "net5": 0.7343
+     },
+     "DOT/USDT": {
+      "trades": 3,
+      "net5": 7.1263
+     },
+     "LINK/USDT": {
+      "trades": 4,
+      "net5": 6.8496
+     },
+     "LTC/USDT": {
+      "trades": 4,
+      "net5": 0.117
+     },
+     "NEAR/USDT": {
+      "trades": 5,
+      "net5": -5.0586
+     },
+     "SOL/USDT": {
+      "trades": 7,
+      "net5": 34.4098
+     },
+     "ZEC/USDT": {
+      "trades": 3,
+      "net5": 40.4751
+     }
+    }
+   },
+   "selected": {
+    "trades": 55,
+    "net5": 129.5225,
+    "wallet_profit_pct": 5.498753876607294,
+    "per_pair": {
+     "ADA/USDT": {
+      "trades": 6,
+      "net5": 21.6021
+     },
+     "ATOM/USDT": {
+      "trades": 4,
+      "net5": 8.7023
+     },
+     "AVAX/USDT": {
+      "trades": 5,
+      "net5": 16.241
+     },
+     "DOT/USDT": {
+      "trades": 3,
+      "net5": 7.1263
+     },
+     "GALA/USDT": {
+      "trades": 11,
+      "net5": 12.57
+     },
+     "LINK/USDT": {
+      "trades": 4,
+      "net5": 6.8496
+     },
+     "ONE/USDT": {
+      "trades": 7,
+      "net5": -2.2647
+     },
+     "SHIB/USDT": {
+      "trades": 2,
+      "net5": -7.5055
+     },
+     "SOL/USDT": {
+      "trades": 7,
+      "net5": 34.4098
+     },
+     "VET/USDT": {
+      "trades": 6,
+      "net5": 31.7916
+     }
+    }
+   },
+   "current_trades_hash": "87484802601358e6",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "ETH/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "SOL/USDT",
+      "UNI/USDT",
+      "VET/USDT",
+      "VTHO/USDT"
+     ],
+     "trades": 55,
+     "net5": 85.485,
+     "wallet_profit_pct": 3.744687848258801,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 6,
+       "net5": 21.6021
+      },
+      "AVAX/USDT": {
+       "trades": 5,
+       "net5": 16.241
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 8.2334
+      },
+      "LINK/USDT": {
+       "trades": 4,
+       "net5": 6.8496
+      },
+      "LTC/USDT": {
+       "trades": 4,
+       "net5": 0.117
+      },
+      "NEAR/USDT": {
+       "trades": 5,
+       "net5": -5.0586
+      },
+      "SOL/USDT": {
+       "trades": 7,
+       "net5": 34.4098
+      },
+      "UNI/USDT": {
+       "trades": 6,
+       "net5": -8.1006
+      },
+      "VET/USDT": {
+       "trades": 6,
+       "net5": 31.7916
+      },
+      "VTHO/USDT": {
+       "trades": 10,
+       "net5": -20.6003
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "ALGO/USDT",
+      "APE/USDT",
+      "BTC/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "VET/USDT",
+      "VTHO/USDT"
+     ],
+     "trades": 58,
+     "net5": 70.0932,
+     "wallet_profit_pct": 3.1407250429239664,
+     "per_pair": {
+      "ALGO/USDT": {
+       "trades": 7,
+       "net5": 20.8835
+      },
+      "APE/USDT": {
+       "trades": 7,
+       "net5": 10.9533
+      },
+      "BTC/USDT": {
+       "trades": 2,
+       "net5": 9.1824
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 8.2334
+      },
+      "GALA/USDT": {
+       "trades": 11,
+       "net5": 12.57
+      },
+      "LINK/USDT": {
+       "trades": 4,
+       "net5": 6.8496
+      },
+      "ONE/USDT": {
+       "trades": 7,
+       "net5": -2.2647
+      },
+      "SHIB/USDT": {
+       "trades": 2,
+       "net5": -7.5055
+      },
+      "VET/USDT": {
+       "trades": 6,
+       "net5": 31.7916
+      },
+      "VTHO/USDT": {
+       "trades": 10,
+       "net5": -20.6003
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "ADA/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "NEAR/USDT",
+      "SOL/USDT",
+      "VTHO/USDT"
+     ],
+     "trades": 61,
+     "net5": 88.6909,
+     "wallet_profit_pct": 3.909484212945555,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 6,
+       "net5": 21.6021
+      },
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 1.8725
+      },
+      "BTC/USDT": {
+       "trades": 2,
+       "net5": 9.1824
+      },
+      "DOGE/USDT": {
+       "trades": 11,
+       "net5": 20.7372
+      },
+      "DOT/USDT": {
+       "trades": 3,
+       "net5": 7.1263
+      },
+      "GALA/USDT": {
+       "trades": 11,
+       "net5": 12.57
+      },
+      "LINK/USDT": {
+       "trades": 4,
+       "net5": 6.8496
+      },
+      "NEAR/USDT": {
+       "trades": 5,
+       "net5": -5.0586
+      },
+      "SOL/USDT": {
+       "trades": 7,
+       "net5": 34.4098
+      },
+      "VTHO/USDT": {
+       "trades": 10,
+       "net5": -20.6003
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "ALGO/USDT",
+      "ATOM/USDT",
+      "AVAX/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "GALA/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "VET/USDT"
+     ],
+     "trades": 63,
+     "net5": 110.8456,
+     "wallet_profit_pct": 4.795510884338668,
+     "per_pair": {
+      "ALGO/USDT": {
+       "trades": 7,
+       "net5": 20.8835
+      },
+      "ATOM/USDT": {
+       "trades": 4,
+       "net5": 8.7023
+      },
+      "AVAX/USDT": {
+       "trades": 5,
+       "net5": 16.241
+      },
+      "DOGE/USDT": {
+       "trades": 11,
+       "net5": 20.7372
+      },
+      "DOT/USDT": {
+       "trades": 3,
+       "net5": 7.1263
+      },
+      "GALA/USDT": {
+       "trades": 11,
+       "net5": 12.57
+      },
+      "LTC/USDT": {
+       "trades": 4,
+       "net5": 0.117
+      },
+      "NEAR/USDT": {
+       "trades": 5,
+       "net5": -5.0586
+      },
+      "ONE/USDT": {
+       "trades": 7,
+       "net5": -2.2647
+      },
+      "VET/USDT": {
+       "trades": 6,
+       "net5": 31.7916
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "ADA/USDT",
+      "ALGO/USDT",
+      "APE/USDT",
+      "BNB/USDT",
+      "DOT/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "UNI/USDT",
+      "VET/USDT"
+     ],
+     "trades": 56,
+     "net5": 105.6654,
+     "wallet_profit_pct": 4.554666698430555,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 6,
+       "net5": 21.6021
+      },
+      "ALGO/USDT": {
+       "trades": 7,
+       "net5": 20.8835
+      },
+      "APE/USDT": {
+       "trades": 7,
+       "net5": 10.9533
+      },
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 1.8725
+      },
+      "DOT/USDT": {
+       "trades": 3,
+       "net5": 7.1263
+      },
+      "GALA/USDT": {
+       "trades": 11,
+       "net5": 12.57
+      },
+      "LINK/USDT": {
+       "trades": 4,
+       "net5": 6.8496
+      },
+      "LTC/USDT": {
+       "trades": 4,
+       "net5": 0.117
+      },
+      "UNI/USDT": {
+       "trades": 6,
+       "net5": -8.1006
+      },
+      "VET/USDT": {
+       "trades": 6,
+       "net5": 31.7916
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "ADA/USDT",
+      "APE/USDT",
+      "ATOM/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "NEAR/USDT",
+      "SHIB/USDT",
+      "VTHO/USDT"
+     ],
+     "trades": 43,
+     "net5": 34.5079,
+     "wallet_profit_pct": 1.6281635866054252,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 6,
+       "net5": 21.6021
+      },
+      "APE/USDT": {
+       "trades": 7,
+       "net5": 10.9533
+      },
+      "ATOM/USDT": {
+       "trades": 4,
+       "net5": 8.7023
+      },
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 1.8725
+      },
+      "BTC/USDT": {
+       "trades": 2,
+       "net5": 9.1824
+      },
+      "DOT/USDT": {
+       "trades": 3,
+       "net5": 7.1263
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 8.2334
+      },
+      "NEAR/USDT": {
+       "trades": 5,
+       "net5": -5.0586
+      },
+      "SHIB/USDT": {
+       "trades": 2,
+       "net5": -7.5055
+      },
+      "VTHO/USDT": {
+       "trades": 10,
+       "net5": -20.6003
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "ADA/USDT",
+      "ATOM/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "GALA/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "UNI/USDT",
+      "VET/USDT"
+     ],
+     "trades": 58,
+     "net5": 93.841,
+     "wallet_profit_pct": 4.091188213634656,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 6,
+       "net5": 21.6021
+      },
+      "ATOM/USDT": {
+       "trades": 4,
+       "net5": 8.7023
+      },
+      "BTC/USDT": {
+       "trades": 2,
+       "net5": 9.1824
+      },
+      "DOGE/USDT": {
+       "trades": 11,
+       "net5": 20.7372
+      },
+      "DOT/USDT": {
+       "trades": 3,
+       "net5": 7.1263
+      },
+      "GALA/USDT": {
+       "trades": 11,
+       "net5": 12.57
+      },
+      "ONE/USDT": {
+       "trades": 7,
+       "net5": -2.2647
+      },
+      "SHIB/USDT": {
+       "trades": 2,
+       "net5": -7.5055
+      },
+      "UNI/USDT": {
+       "trades": 6,
+       "net5": -8.1006
+      },
+      "VET/USDT": {
+       "trades": 6,
+       "net5": 31.7916
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "ALGO/USDT",
+      "AVAX/USDT",
+      "BNB/USDT",
+      "ETH/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "VTHO/USDT"
+     ],
+     "trades": 55,
+     "net5": 85.6252,
+     "wallet_profit_pct": 3.7433663705765357,
+     "per_pair": {
+      "ALGO/USDT": {
+       "trades": 7,
+       "net5": 20.8835
+      },
+      "AVAX/USDT": {
+       "trades": 5,
+       "net5": 16.241
+      },
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 1.8725
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 8.2334
+      },
+      "LTC/USDT": {
+       "trades": 4,
+       "net5": 0.117
+      },
+      "NEAR/USDT": {
+       "trades": 5,
+       "net5": -5.0586
+      },
+      "ONE/USDT": {
+       "trades": 7,
+       "net5": -2.2647
+      },
+      "SOL/USDT": {
+       "trades": 7,
+       "net5": 34.4098
+      },
+      "VET/USDT": {
+       "trades": 6,
+       "net5": 31.7916
+      },
+      "VTHO/USDT": {
+       "trades": 10,
+       "net5": -20.6003
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "APE/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "LINK/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "VTHO/USDT"
+     ],
+     "trades": 62,
+     "net5": 92.1775,
+     "wallet_profit_pct": 4.047795446257766,
+     "per_pair": {
+      "APE/USDT": {
+       "trades": 7,
+       "net5": 10.9533
+      },
+      "DOGE/USDT": {
+       "trades": 11,
+       "net5": 20.7372
+      },
+      "DOT/USDT": {
+       "trades": 3,
+       "net5": 7.1263
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 8.2334
+      },
+      "LINK/USDT": {
+       "trades": 4,
+       "net5": 6.8496
+      },
+      "NEAR/USDT": {
+       "trades": 5,
+       "net5": -5.0586
+      },
+      "ONE/USDT": {
+       "trades": 7,
+       "net5": -2.2647
+      },
+      "SOL/USDT": {
+       "trades": 7,
+       "net5": 34.4098
+      },
+      "VET/USDT": {
+       "trades": 6,
+       "net5": 31.7916
+      },
+      "VTHO/USDT": {
+       "trades": 10,
+       "net5": -20.6003
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "ALGO/USDT",
+      "APE/USDT",
+      "AVAX/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "LINK/USDT",
+      "SOL/USDT",
+      "VTHO/USDT"
+     ],
+     "trades": 58,
+     "net5": 107.6552,
+     "wallet_profit_pct": 4.6448264757374265,
+     "per_pair": {
+      "ALGO/USDT": {
+       "trades": 7,
+       "net5": 20.8835
+      },
+      "APE/USDT": {
+       "trades": 7,
+       "net5": 10.9533
+      },
+      "AVAX/USDT": {
+       "trades": 5,
+       "net5": 16.241
+      },
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 1.8725
+      },
+      "BTC/USDT": {
+       "trades": 2,
+       "net5": 9.1824
+      },
+      "DOGE/USDT": {
+       "trades": 11,
+       "net5": 20.7372
+      },
+      "DOT/USDT": {
+       "trades": 3,
+       "net5": 7.1263
+      },
+      "LINK/USDT": {
+       "trades": 4,
+       "net5": 6.8496
+      },
+      "SOL/USDT": {
+       "trades": 7,
+       "net5": 34.4098
+      },
+      "VTHO/USDT": {
+       "trades": 10,
+       "net5": -20.6003
+      }
+     }
+    }
+   }
+  },
+  "f02": {
+   "selected_pairs": [
+    "FET/USDT",
+    "GALA/USDT",
+    "DOGE/USDT",
+    "SOL/USDT",
+    "ETC/USDT",
+    "OP/USDT",
+    "ONE/USDT",
+    "NEAR/USDT",
+    "SHIB/USDT",
+    "AVAX/USDT"
+   ],
+   "current": {
+    "trades": 17,
+    "net5": 58.362,
+    "wallet_profit_pct": 2.4310104961787453,
+    "per_pair": {
+     "AAVE/USDT": {
+      "trades": 2,
+      "net5": 11.1714
+     },
+     "AVAX/USDT": {
+      "trades": 2,
+      "net5": 5.7747
+     },
+     "BCH/USDT": {
+      "trades": 4,
+      "net5": 8.873
+     },
+     "LTC/USDT": {
+      "trades": 4,
+      "net5": 6.6054
+     },
+     "SOL/USDT": {
+      "trades": 3,
+      "net5": 11.0171
+     },
+     "XRP/USDT": {
+      "trades": 1,
+      "net5": 1.0666
+     },
+     "ZEC/USDT": {
+      "trades": 1,
+      "net5": 13.8539
+     }
+    }
+   },
+   "selected": {
+    "trades": 24,
+    "net5": 66.3705,
+    "wallet_profit_pct": 2.793448227095183,
+    "per_pair": {
+     "AVAX/USDT": {
+      "trades": 2,
+      "net5": 5.7747
+     },
+     "DOGE/USDT": {
+      "trades": 2,
+      "net5": 8.3206
+     },
+     "ETC/USDT": {
+      "trades": 4,
+      "net5": 0.2693
+     },
+     "FET/USDT": {
+      "trades": 3,
+      "net5": 10.3946
+     },
+     "GALA/USDT": {
+      "trades": 3,
+      "net5": 10.3237
+     },
+     "ONE/USDT": {
+      "trades": 2,
+      "net5": 6.7144
+     },
+     "OP/USDT": {
+      "trades": 4,
+      "net5": 9.3581
+     },
+     "SHIB/USDT": {
+      "trades": 1,
+      "net5": 4.198
+     },
+     "SOL/USDT": {
+      "trades": 3,
+      "net5": 11.0171
+     }
+    }
+   },
+   "current_trades_hash": "62b839ecf8278881",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "ADA/USDT",
+      "BTC/USDT",
+      "FET/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 22,
+     "net5": 70.4288,
+     "wallet_profit_pct": 2.9447066003679927,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": 7.4446
+      },
+      "FET/USDT": {
+       "trades": 3,
+       "net5": 10.3946
+      },
+      "LTC/USDT": {
+       "trades": 4,
+       "net5": 6.6054
+      },
+      "SHIB/USDT": {
+       "trades": 1,
+       "net5": 4.198
+      },
+      "SOL/USDT": {
+       "trades": 3,
+       "net5": 11.0171
+      },
+      "VET/USDT": {
+       "trades": 2,
+       "net5": 5.1667
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": 25.6024
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "ATOM/USDT",
+      "AVAX/USDT",
+      "DOT/USDT",
+      "FET/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "ONE/USDT",
+      "OP/USDT",
+      "VET/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 24,
+     "net5": 77.8257,
+     "wallet_profit_pct": 3.249151104151366,
+     "per_pair": {
+      "ATOM/USDT": {
+       "trades": 1,
+       "net5": 4.491
+      },
+      "AVAX/USDT": {
+       "trades": 2,
+       "net5": 5.7747
+      },
+      "FET/USDT": {
+       "trades": 3,
+       "net5": 10.3946
+      },
+      "GALA/USDT": {
+       "trades": 3,
+       "net5": 10.3237
+      },
+      "ONE/USDT": {
+       "trades": 2,
+       "net5": 6.7144
+      },
+      "OP/USDT": {
+       "trades": 4,
+       "net5": 9.3581
+      },
+      "VET/USDT": {
+       "trades": 2,
+       "net5": 5.1667
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": 25.6024
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "ADA/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETC/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "NEAR/USDT",
+      "SHIB/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 19,
+     "net5": 56.1586,
+     "wallet_profit_pct": 2.3549729549146616,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": 7.4446
+      },
+      "DOGE/USDT": {
+       "trades": 2,
+       "net5": 8.3206
+      },
+      "ETC/USDT": {
+       "trades": 4,
+       "net5": 0.2693
+      },
+      "GALA/USDT": {
+       "trades": 3,
+       "net5": 10.3237
+      },
+      "SHIB/USDT": {
+       "trades": 1,
+       "net5": 4.198
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": 25.6024
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "ATOM/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "ETC/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "VET/USDT"
+     ],
+     "trades": 16,
+     "net5": 33.5705,
+     "wallet_profit_pct": 1.4358833364463064,
+     "per_pair": {
+      "ATOM/USDT": {
+       "trades": 1,
+       "net5": 4.491
+      },
+      "ETC/USDT": {
+       "trades": 4,
+       "net5": 0.2693
+      },
+      "GALA/USDT": {
+       "trades": 3,
+       "net5": 10.3237
+      },
+      "LTC/USDT": {
+       "trades": 4,
+       "net5": 6.6054
+      },
+      "ONE/USDT": {
+       "trades": 2,
+       "net5": 6.7144
+      },
+      "VET/USDT": {
+       "trades": 2,
+       "net5": 5.1667
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "ADA/USDT",
+      "ATOM/USDT",
+      "AVAX/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "SOL/USDT",
+      "VET/USDT"
+     ],
+     "trades": 19,
+     "net5": 59.1438,
+     "wallet_profit_pct": 2.4778241203247795,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": 7.4446
+      },
+      "ATOM/USDT": {
+       "trades": 1,
+       "net5": 4.491
+      },
+      "AVAX/USDT": {
+       "trades": 2,
+       "net5": 5.7747
+      },
+      "DOGE/USDT": {
+       "trades": 2,
+       "net5": 8.3206
+      },
+      "GALA/USDT": {
+       "trades": 3,
+       "net5": 10.3237
+      },
+      "LTC/USDT": {
+       "trades": 4,
+       "net5": 6.6054
+      },
+      "SOL/USDT": {
+       "trades": 3,
+       "net5": 11.0171
+      },
+      "VET/USDT": {
+       "trades": 2,
+       "net5": 5.1667
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "NEAR/USDT",
+      "OP/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 20,
+     "net5": 66.8951,
+     "wallet_profit_pct": 2.7894319451164042,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": 7.4446
+      },
+      "AVAX/USDT": {
+       "trades": 2,
+       "net5": 5.7747
+      },
+      "DOGE/USDT": {
+       "trades": 2,
+       "net5": 8.3206
+      },
+      "FET/USDT": {
+       "trades": 3,
+       "net5": 10.3946
+      },
+      "OP/USDT": {
+       "trades": 4,
+       "net5": 9.3581
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": 25.6024
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "ADA/USDT",
+      "BNB/USDT",
+      "DOT/USDT",
+      "ETC/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "ONE/USDT",
+      "OP/USDT",
+      "SOL/USDT",
+      "VET/USDT"
+     ],
+     "trades": 20,
+     "net5": 50.2939,
+     "wallet_profit_pct": 2.1288180079274293,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": 7.4446
+      },
+      "ETC/USDT": {
+       "trades": 4,
+       "net5": 0.2693
+      },
+      "GALA/USDT": {
+       "trades": 3,
+       "net5": 10.3237
+      },
+      "ONE/USDT": {
+       "trades": 2,
+       "net5": 6.7144
+      },
+      "OP/USDT": {
+       "trades": 4,
+       "net5": 9.3581
+      },
+      "SOL/USDT": {
+       "trades": 3,
+       "net5": 11.0171
+      },
+      "VET/USDT": {
+       "trades": 2,
+       "net5": 5.1667
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "ATOM/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "FET/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "VET/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 22,
+     "net5": 71.4932,
+     "wallet_profit_pct": 2.9857775892732255,
+     "per_pair": {
+      "ATOM/USDT": {
+       "trades": 1,
+       "net5": 4.491
+      },
+      "DOGE/USDT": {
+       "trades": 2,
+       "net5": 8.3206
+      },
+      "FET/USDT": {
+       "trades": 3,
+       "net5": 10.3946
+      },
+      "LTC/USDT": {
+       "trades": 4,
+       "net5": 6.6054
+      },
+      "ONE/USDT": {
+       "trades": 2,
+       "net5": 6.7144
+      },
+      "SHIB/USDT": {
+       "trades": 1,
+       "net5": 4.198
+      },
+      "VET/USDT": {
+       "trades": 2,
+       "net5": 5.1667
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": 25.6024
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "AVAX/USDT",
+      "ETC/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "LINK/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "VET/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 21,
+     "net5": 58.1201,
+     "wallet_profit_pct": 2.4414961520383978,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 2,
+       "net5": 5.7747
+      },
+      "ETC/USDT": {
+       "trades": 4,
+       "net5": 0.2693
+      },
+      "FET/USDT": {
+       "trades": 3,
+       "net5": 10.3946
+      },
+      "ONE/USDT": {
+       "trades": 2,
+       "net5": 6.7144
+      },
+      "SHIB/USDT": {
+       "trades": 1,
+       "net5": 4.198
+      },
+      "VET/USDT": {
+       "trades": 2,
+       "net5": 5.1667
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": 25.6024
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "ATOM/USDT",
+      "AVAX/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETC/USDT",
+      "ETH/USDT",
+      "LINK/USDT",
+      "SHIB/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 17,
+     "net5": 48.656,
+     "wallet_profit_pct": 2.040943095752011,
+     "per_pair": {
+      "ATOM/USDT": {
+       "trades": 1,
+       "net5": 4.491
+      },
+      "AVAX/USDT": {
+       "trades": 2,
+       "net5": 5.7747
+      },
+      "DOGE/USDT": {
+       "trades": 2,
+       "net5": 8.3206
+      },
+      "ETC/USDT": {
+       "trades": 4,
+       "net5": 0.2693
+      },
+      "SHIB/USDT": {
+       "trades": 1,
+       "net5": 4.198
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": 25.6024
+      }
+     }
+    }
+   }
+  },
+  "f03": {
+   "selected_pairs": [
+    "GALA/USDT",
+    "GRT/USDT",
+    "SOL/USDT",
+    "ADA/USDT",
+    "VET/USDT",
+    "BCH/USDT",
+    "ATOM/USDT",
+    "DOGE/USDT",
+    "FET/USDT",
+    "DOT/USDT"
+   ],
+   "current": {
+    "trades": 75,
+    "net5": 136.0337,
+    "wallet_profit_pct": 5.877860302145215,
+    "per_pair": {
+     "AAVE/USDT": {
+      "trades": 10,
+      "net5": -6.988
+     },
+     "AVAX/USDT": {
+      "trades": 17,
+      "net5": 46.0458
+     },
+     "BCH/USDT": {
+      "trades": 2,
+      "net5": 7.475
+     },
+     "DOT/USDT": {
+      "trades": 3,
+      "net5": 9.3413
+     },
+     "LINK/USDT": {
+      "trades": 6,
+      "net5": 15.8734
+     },
+     "LTC/USDT": {
+      "trades": 2,
+      "net5": -0.1981
+     },
+     "NEAR/USDT": {
+      "trades": 11,
+      "net5": 11.8168
+     },
+     "SOL/USDT": {
+      "trades": 18,
+      "net5": 44.1757
+     },
+     "XRP/USDT": {
+      "trades": 5,
+      "net5": 6.1545
+     },
+     "ZEC/USDT": {
+      "trades": 1,
+      "net5": 2.3374
+     }
+    }
+   },
+   "selected": {
+    "trades": 86,
+    "net5": 174.7088,
+    "wallet_profit_pct": 7.487559278149765,
+    "per_pair": {
+     "ADA/USDT": {
+      "trades": 6,
+      "net5": 19.6475
+     },
+     "ATOM/USDT": {
+      "trades": 6,
+      "net5": -11.0518
+     },
+     "BCH/USDT": {
+      "trades": 2,
+      "net5": 7.475
+     },
+     "DOGE/USDT": {
+      "trades": 3,
+      "net5": 1.5839
+     },
+     "DOT/USDT": {
+      "trades": 3,
+      "net5": 9.3413
+     },
+     "FET/USDT": {
+      "trades": 24,
+      "net5": 72.0011
+     },
+     "GALA/USDT": {
+      "trades": 15,
+      "net5": 14.6592
+     },
+     "GRT/USDT": {
+      "trades": 6,
+      "net5": 3.821
+     },
+     "SOL/USDT": {
+      "trades": 18,
+      "net5": 44.1757
+     },
+     "VET/USDT": {
+      "trades": 3,
+      "net5": 13.056
+     }
+    }
+   },
+   "current_trades_hash": "0ddfd50877b5efe9",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "ADA/USDT",
+      "BNB/USDT",
+      "FET/USDT",
+      "GRT/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 73,
+     "net5": 175.4354,
+     "wallet_profit_pct": 7.447405704619214,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 6,
+       "net5": 19.6475
+      },
+      "BNB/USDT": {
+       "trades": 1,
+       "net5": -6.5258
+      },
+      "FET/USDT": {
+       "trades": 24,
+       "net5": 72.0011
+      },
+      "GRT/USDT": {
+       "trades": 6,
+       "net5": 3.821
+      },
+      "LINK/USDT": {
+       "trades": 6,
+       "net5": 15.8734
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -0.1981
+      },
+      "SOL/USDT": {
+       "trades": 18,
+       "net5": 44.1757
+      },
+      "VET/USDT": {
+       "trades": 3,
+       "net5": 13.056
+      },
+      "XLM/USDT": {
+       "trades": 2,
+       "net5": 7.4303
+      },
+      "XRP/USDT": {
+       "trades": 5,
+       "net5": 6.1545
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "ATOM/USDT",
+      "AVAX/USDT",
+      "DOGE/USDT",
+      "FET/USDT",
+      "GALA/USDT",
+      "GRT/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 86,
+     "net5": 144.9071,
+     "wallet_profit_pct": 6.2974665455807335,
+     "per_pair": {
+      "ATOM/USDT": {
+       "trades": 6,
+       "net5": -11.0518
+      },
+      "AVAX/USDT": {
+       "trades": 17,
+       "net5": 46.0458
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 1.5839
+      },
+      "FET/USDT": {
+       "trades": 24,
+       "net5": 72.0011
+      },
+      "GALA/USDT": {
+       "trades": 15,
+       "net5": 14.6592
+      },
+      "GRT/USDT": {
+       "trades": 6,
+       "net5": 3.821
+      },
+      "ONE/USDT": {
+       "trades": 6,
+       "net5": 4.3956
+      },
+      "SHIB/USDT": {
+       "trades": 2,
+       "net5": -0.1325
+      },
+      "XLM/USDT": {
+       "trades": 2,
+       "net5": 7.4303
+      },
+      "XRP/USDT": {
+       "trades": 5,
+       "net5": 6.1545
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "ADA/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "GRT/USDT",
+      "LTC/USDT",
+      "SOL/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 59,
+     "net5": 95.7383,
+     "wallet_profit_pct": 4.172330786588225,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 6,
+       "net5": 19.6475
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 1.5839
+      },
+      "DOT/USDT": {
+       "trades": 3,
+       "net5": 9.3413
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": -3.4467
+      },
+      "GALA/USDT": {
+       "trades": 15,
+       "net5": 14.6592
+      },
+      "GRT/USDT": {
+       "trades": 6,
+       "net5": 3.821
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -0.1981
+      },
+      "SOL/USDT": {
+       "trades": 18,
+       "net5": 44.1757
+      },
+      "XRP/USDT": {
+       "trades": 5,
+       "net5": 6.1545
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "ATOM/USDT",
+      "BCH/USDT",
+      "BNB/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 44,
+     "net5": 37.9525,
+     "wallet_profit_pct": 1.7728851857283636,
+     "per_pair": {
+      "ATOM/USDT": {
+       "trades": 6,
+       "net5": -11.0518
+      },
+      "BCH/USDT": {
+       "trades": 2,
+       "net5": 7.475
+      },
+      "BNB/USDT": {
+       "trades": 1,
+       "net5": -6.5258
+      },
+      "DOT/USDT": {
+       "trades": 3,
+       "net5": 9.3413
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": -3.4467
+      },
+      "GALA/USDT": {
+       "trades": 15,
+       "net5": 14.6592
+      },
+      "LINK/USDT": {
+       "trades": 6,
+       "net5": 15.8734
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -0.1981
+      },
+      "ONE/USDT": {
+       "trades": 6,
+       "net5": 4.3956
+      },
+      "XLM/USDT": {
+       "trades": 2,
+       "net5": 7.4303
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "ADA/USDT",
+      "ATOM/USDT",
+      "AVAX/USDT",
+      "BTC/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "GRT/USDT",
+      "LINK/USDT",
+      "VET/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 62,
+     "net5": 106.0346,
+     "wallet_profit_pct": 4.6016182140275275,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 6,
+       "net5": 19.6475
+      },
+      "ATOM/USDT": {
+       "trades": 6,
+       "net5": -11.0518
+      },
+      "AVAX/USDT": {
+       "trades": 17,
+       "net5": 46.0458
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": -3.4467
+      },
+      "GALA/USDT": {
+       "trades": 15,
+       "net5": 14.6592
+      },
+      "GRT/USDT": {
+       "trades": 6,
+       "net5": 3.821
+      },
+      "LINK/USDT": {
+       "trades": 6,
+       "net5": 15.8734
+      },
+      "VET/USDT": {
+       "trades": 3,
+       "net5": 13.056
+      },
+      "XLM/USDT": {
+       "trades": 2,
+       "net5": 7.4303
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "BCH/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "LTC/USDT",
+      "SHIB/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 62,
+     "net5": 149.1304,
+     "wallet_profit_pct": 6.330570739933614,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 6,
+       "net5": 19.6475
+      },
+      "AVAX/USDT": {
+       "trades": 17,
+       "net5": 46.0458
+      },
+      "BCH/USDT": {
+       "trades": 2,
+       "net5": 7.475
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 1.5839
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": -3.4467
+      },
+      "FET/USDT": {
+       "trades": 24,
+       "net5": 72.0011
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -0.1981
+      },
+      "SHIB/USDT": {
+       "trades": 2,
+       "net5": -0.1325
+      },
+      "XRP/USDT": {
+       "trades": 5,
+       "net5": 6.1545
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "ADA/USDT",
+      "BCH/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "VET/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 43,
+     "net5": 74.0097,
+     "wallet_profit_pct": 3.20951064187656,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 6,
+       "net5": 19.6475
+      },
+      "BCH/USDT": {
+       "trades": 2,
+       "net5": 7.475
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 1.5839
+      },
+      "DOT/USDT": {
+       "trades": 3,
+       "net5": 9.3413
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": -3.4467
+      },
+      "GALA/USDT": {
+       "trades": 15,
+       "net5": 14.6592
+      },
+      "ONE/USDT": {
+       "trades": 6,
+       "net5": 4.3956
+      },
+      "SHIB/USDT": {
+       "trades": 2,
+       "net5": -0.1325
+      },
+      "VET/USDT": {
+       "trades": 3,
+       "net5": 13.056
+      },
+      "XLM/USDT": {
+       "trades": 2,
+       "net5": 7.4303
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "ATOM/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "FET/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "SOL/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 70,
+     "net5": 132.2549,
+     "wallet_profit_pct": 5.7042536562717645,
+     "per_pair": {
+      "ATOM/USDT": {
+       "trades": 6,
+       "net5": -11.0518
+      },
+      "BNB/USDT": {
+       "trades": 1,
+       "net5": -6.5258
+      },
+      "FET/USDT": {
+       "trades": 24,
+       "net5": 72.0011
+      },
+      "LINK/USDT": {
+       "trades": 6,
+       "net5": 15.8734
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -0.1981
+      },
+      "ONE/USDT": {
+       "trades": 6,
+       "net5": 4.3956
+      },
+      "SOL/USDT": {
+       "trades": 18,
+       "net5": 44.1757
+      },
+      "XLM/USDT": {
+       "trades": 2,
+       "net5": 7.4303
+      },
+      "XRP/USDT": {
+       "trades": 5,
+       "net5": 6.1545
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "AVAX/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "GRT/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "SOL/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 84,
+     "net5": 189.7205,
+     "wallet_profit_pct": 8.081370313259132,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 17,
+       "net5": 46.0458
+      },
+      "DOT/USDT": {
+       "trades": 3,
+       "net5": 9.3413
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": -3.4467
+      },
+      "FET/USDT": {
+       "trades": 24,
+       "net5": 72.0011
+      },
+      "GRT/USDT": {
+       "trades": 6,
+       "net5": 3.821
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -0.1981
+      },
+      "ONE/USDT": {
+       "trades": 6,
+       "net5": 4.3956
+      },
+      "SOL/USDT": {
+       "trades": 18,
+       "net5": 44.1757
+      },
+      "XLM/USDT": {
+       "trades": 2,
+       "net5": 7.4303
+      },
+      "XRP/USDT": {
+       "trades": 5,
+       "net5": 6.1545
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "ATOM/USDT",
+      "AVAX/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "GRT/USDT",
+      "SOL/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 60,
+     "net5": 90.0978,
+     "wallet_profit_pct": 3.952111081817663,
+     "per_pair": {
+      "ATOM/USDT": {
+       "trades": 6,
+       "net5": -11.0518
+      },
+      "AVAX/USDT": {
+       "trades": 17,
+       "net5": 46.0458
+      },
+      "BNB/USDT": {
+       "trades": 1,
+       "net5": -6.5258
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 1.5839
+      },
+      "DOT/USDT": {
+       "trades": 3,
+       "net5": 9.3413
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": -3.4467
+      },
+      "GRT/USDT": {
+       "trades": 6,
+       "net5": 3.821
+      },
+      "SOL/USDT": {
+       "trades": 18,
+       "net5": 44.1757
+      },
+      "XRP/USDT": {
+       "trades": 5,
+       "net5": 6.1545
+      }
+     }
+    }
+   }
+  },
+  "f04": {
+   "selected_pairs": [
+    "GALA/USDT",
+    "FET/USDT",
+    "VET/USDT",
+    "SOL/USDT",
+    "ADA/USDT",
+    "AVAX/USDT",
+    "DOGE/USDT",
+    "LINK/USDT",
+    "DOT/USDT",
+    "ONE/USDT"
+   ],
+   "current": {
+    "trades": 122,
+    "net5": 228.2402,
+    "wallet_profit_pct": 9.836181067068791,
+    "per_pair": {
+     "AAVE/USDT": {
+      "trades": 9,
+      "net5": 22.8756
+     },
+     "AVAX/USDT": {
+      "trades": 21,
+      "net5": 43.1542
+     },
+     "BCH/USDT": {
+      "trades": 10,
+      "net5": 5.013
+     },
+     "DOT/USDT": {
+      "trades": 8,
+      "net5": 10.8705
+     },
+     "LINK/USDT": {
+      "trades": 9,
+      "net5": 16.0823
+     },
+     "LTC/USDT": {
+      "trades": 3,
+      "net5": -2.8115
+     },
+     "NEAR/USDT": {
+      "trades": 30,
+      "net5": 73.7486
+     },
+     "SOL/USDT": {
+      "trades": 16,
+      "net5": 25.5739
+     },
+     "XRP/USDT": {
+      "trades": 8,
+      "net5": 18.0328
+     },
+     "ZEC/USDT": {
+      "trades": 8,
+      "net5": 15.7008
+     }
+    }
+   },
+   "selected": {
+    "trades": 187,
+    "net5": 376.1754,
+    "wallet_profit_pct": 16.15518348376923,
+    "per_pair": {
+     "ADA/USDT": {
+      "trades": 5,
+      "net5": 10.3347
+     },
+     "AVAX/USDT": {
+      "trades": 21,
+      "net5": 43.1542
+     },
+     "DOGE/USDT": {
+      "trades": 22,
+      "net5": 19.2949
+     },
+     "DOT/USDT": {
+      "trades": 8,
+      "net5": 10.8705
+     },
+     "FET/USDT": {
+      "trades": 41,
+      "net5": 143.7394
+     },
+     "GALA/USDT": {
+      "trades": 26,
+      "net5": 11.8353
+     },
+     "LINK/USDT": {
+      "trades": 9,
+      "net5": 16.0823
+     },
+     "ONE/USDT": {
+      "trades": 26,
+      "net5": 61.5482
+     },
+     "SOL/USDT": {
+      "trades": 16,
+      "net5": 25.5739
+     },
+     "VET/USDT": {
+      "trades": 13,
+      "net5": 33.742
+     }
+    }
+   },
+   "current_trades_hash": "ec2501a6d45822f5",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "ADA/USDT",
+      "BNB/USDT",
+      "FET/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 134,
+     "net5": 314.0723,
+     "wallet_profit_pct": 13.352279362014684,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 5,
+       "net5": 10.3347
+      },
+      "BNB/USDT": {
+       "trades": 5,
+       "net5": 7.0828
+      },
+      "FET/USDT": {
+       "trades": 41,
+       "net5": 143.7394
+      },
+      "LINK/USDT": {
+       "trades": 9,
+       "net5": 16.0823
+      },
+      "LTC/USDT": {
+       "trades": 3,
+       "net5": -2.8115
+      },
+      "NEAR/USDT": {
+       "trades": 30,
+       "net5": 73.7486
+      },
+      "SOL/USDT": {
+       "trades": 16,
+       "net5": 25.5739
+      },
+      "VET/USDT": {
+       "trades": 13,
+       "net5": 33.742
+      },
+      "XLM/USDT": {
+       "trades": 4,
+       "net5": -11.4528
+      },
+      "XRP/USDT": {
+       "trades": 8,
+       "net5": 18.0328
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "ALGO/USDT",
+      "ATOM/USDT",
+      "DOGE/USDT",
+      "FET/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 196,
+     "net5": 422.7076,
+     "wallet_profit_pct": 18.065106478916835,
+     "per_pair": {
+      "ALGO/USDT": {
+       "trades": 20,
+       "net5": 70.7339
+      },
+      "ATOM/USDT": {
+       "trades": 7,
+       "net5": 10.2783
+      },
+      "DOGE/USDT": {
+       "trades": 22,
+       "net5": 19.2949
+      },
+      "FET/USDT": {
+       "trades": 41,
+       "net5": 143.7394
+      },
+      "GALA/USDT": {
+       "trades": 26,
+       "net5": 11.8353
+      },
+      "LINK/USDT": {
+       "trades": 9,
+       "net5": 16.0823
+      },
+      "ONE/USDT": {
+       "trades": 26,
+       "net5": 61.5482
+      },
+      "SHIB/USDT": {
+       "trades": 33,
+       "net5": 82.6153
+      },
+      "XLM/USDT": {
+       "trades": 4,
+       "net5": -11.4528
+      },
+      "XRP/USDT": {
+       "trades": 8,
+       "net5": 18.0328
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "ADA/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "NEAR/USDT",
+      "SOL/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 130,
+     "net5": 200.4617,
+     "wallet_profit_pct": 8.783588971324466,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 5,
+       "net5": 10.3347
+      },
+      "BTC/USDT": {
+       "trades": 3,
+       "net5": 5.9065
+      },
+      "DOGE/USDT": {
+       "trades": 22,
+       "net5": 19.2949
+      },
+      "DOT/USDT": {
+       "trades": 8,
+       "net5": 10.8705
+      },
+      "ETH/USDT": {
+       "trades": 3,
+       "net5": 8.7822
+      },
+      "GALA/USDT": {
+       "trades": 26,
+       "net5": 11.8353
+      },
+      "LINK/USDT": {
+       "trades": 9,
+       "net5": 16.0823
+      },
+      "NEAR/USDT": {
+       "trades": 30,
+       "net5": 73.7486
+      },
+      "SOL/USDT": {
+       "trades": 16,
+       "net5": 25.5739
+      },
+      "XRP/USDT": {
+       "trades": 8,
+       "net5": 18.0328
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "ALGO/USDT",
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 146,
+     "net5": 273.4913,
+     "wallet_profit_pct": 11.791726166337572,
+     "per_pair": {
+      "ALGO/USDT": {
+       "trades": 20,
+       "net5": 70.7339
+      },
+      "AVAX/USDT": {
+       "trades": 21,
+       "net5": 43.1542
+      },
+      "BNB/USDT": {
+       "trades": 5,
+       "net5": 7.0828
+      },
+      "DOT/USDT": {
+       "trades": 8,
+       "net5": 10.8705
+      },
+      "ETH/USDT": {
+       "trades": 3,
+       "net5": 8.7822
+      },
+      "GALA/USDT": {
+       "trades": 26,
+       "net5": 11.8353
+      },
+      "LTC/USDT": {
+       "trades": 3,
+       "net5": -2.8115
+      },
+      "NEAR/USDT": {
+       "trades": 30,
+       "net5": 73.7486
+      },
+      "ONE/USDT": {
+       "trades": 26,
+       "net5": 61.5482
+      },
+      "XLM/USDT": {
+       "trades": 4,
+       "net5": -11.4528
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "ADA/USDT",
+      "ALGO/USDT",
+      "ATOM/USDT",
+      "BTC/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "VET/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 93,
+     "net5": 153.431,
+     "wallet_profit_pct": 6.681709671171509,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 5,
+       "net5": 10.3347
+      },
+      "ALGO/USDT": {
+       "trades": 20,
+       "net5": 70.7339
+      },
+      "ATOM/USDT": {
+       "trades": 7,
+       "net5": 10.2783
+      },
+      "BTC/USDT": {
+       "trades": 3,
+       "net5": 5.9065
+      },
+      "ETH/USDT": {
+       "trades": 3,
+       "net5": 8.7822
+      },
+      "GALA/USDT": {
+       "trades": 26,
+       "net5": 11.8353
+      },
+      "LINK/USDT": {
+       "trades": 9,
+       "net5": 16.0823
+      },
+      "LTC/USDT": {
+       "trades": 3,
+       "net5": -2.8115
+      },
+      "VET/USDT": {
+       "trades": 13,
+       "net5": 33.742
+      },
+      "XLM/USDT": {
+       "trades": 4,
+       "net5": -11.4528
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "ADA/USDT",
+      "ATOM/USDT",
+      "AVAX/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "NEAR/USDT",
+      "SHIB/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 173,
+     "net5": 415.8869,
+     "wallet_profit_pct": 17.658750123702788,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 5,
+       "net5": 10.3347
+      },
+      "ATOM/USDT": {
+       "trades": 7,
+       "net5": 10.2783
+      },
+      "AVAX/USDT": {
+       "trades": 21,
+       "net5": 43.1542
+      },
+      "BTC/USDT": {
+       "trades": 3,
+       "net5": 5.9065
+      },
+      "DOGE/USDT": {
+       "trades": 22,
+       "net5": 19.2949
+      },
+      "ETH/USDT": {
+       "trades": 3,
+       "net5": 8.7822
+      },
+      "FET/USDT": {
+       "trades": 41,
+       "net5": 143.7394
+      },
+      "NEAR/USDT": {
+       "trades": 30,
+       "net5": 73.7486
+      },
+      "SHIB/USDT": {
+       "trades": 33,
+       "net5": 82.6153
+      },
+      "XRP/USDT": {
+       "trades": 8,
+       "net5": 18.0328
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "VET/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 161,
+     "net5": 270.7244,
+     "wallet_profit_pct": 11.78287890330465,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 5,
+       "net5": 10.3347
+      },
+      "AVAX/USDT": {
+       "trades": 21,
+       "net5": 43.1542
+      },
+      "DOGE/USDT": {
+       "trades": 22,
+       "net5": 19.2949
+      },
+      "DOT/USDT": {
+       "trades": 8,
+       "net5": 10.8705
+      },
+      "ETH/USDT": {
+       "trades": 3,
+       "net5": 8.7822
+      },
+      "GALA/USDT": {
+       "trades": 26,
+       "net5": 11.8353
+      },
+      "ONE/USDT": {
+       "trades": 26,
+       "net5": 61.5482
+      },
+      "SHIB/USDT": {
+       "trades": 33,
+       "net5": 82.6153
+      },
+      "VET/USDT": {
+       "trades": 13,
+       "net5": 33.742
+      },
+      "XLM/USDT": {
+       "trades": 4,
+       "net5": -11.4528
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "ALGO/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "FET/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "SOL/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 156,
+     "net5": 392.1018,
+     "wallet_profit_pct": 16.59826714917086,
+     "per_pair": {
+      "ALGO/USDT": {
+       "trades": 20,
+       "net5": 70.7339
+      },
+      "BNB/USDT": {
+       "trades": 5,
+       "net5": 7.0828
+      },
+      "BTC/USDT": {
+       "trades": 3,
+       "net5": 5.9065
+      },
+      "FET/USDT": {
+       "trades": 41,
+       "net5": 143.7394
+      },
+      "LTC/USDT": {
+       "trades": 3,
+       "net5": -2.8115
+      },
+      "NEAR/USDT": {
+       "trades": 30,
+       "net5": 73.7486
+      },
+      "ONE/USDT": {
+       "trades": 26,
+       "net5": 61.5482
+      },
+      "SOL/USDT": {
+       "trades": 16,
+       "net5": 25.5739
+      },
+      "XLM/USDT": {
+       "trades": 4,
+       "net5": -11.4528
+      },
+      "XRP/USDT": {
+       "trades": 8,
+       "net5": 18.0328
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "ATOM/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "LINK/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "SOL/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 152,
+     "net5": 357.2033,
+     "wallet_profit_pct": 15.184636574607909,
+     "per_pair": {
+      "ATOM/USDT": {
+       "trades": 7,
+       "net5": 10.2783
+      },
+      "DOT/USDT": {
+       "trades": 8,
+       "net5": 10.8705
+      },
+      "ETH/USDT": {
+       "trades": 3,
+       "net5": 8.7822
+      },
+      "FET/USDT": {
+       "trades": 41,
+       "net5": 143.7394
+      },
+      "LINK/USDT": {
+       "trades": 9,
+       "net5": 16.0823
+      },
+      "NEAR/USDT": {
+       "trades": 30,
+       "net5": 73.7486
+      },
+      "ONE/USDT": {
+       "trades": 26,
+       "net5": 61.5482
+      },
+      "SOL/USDT": {
+       "trades": 16,
+       "net5": 25.5739
+      },
+      "XLM/USDT": {
+       "trades": 4,
+       "net5": -11.4528
+      },
+      "XRP/USDT": {
+       "trades": 8,
+       "net5": 18.0328
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "ALGO/USDT",
+      "ATOM/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "LINK/USDT",
+      "SOL/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 101,
+     "net5": 192.6381,
+     "wallet_profit_pct": 8.302677225057796,
+     "per_pair": {
+      "ALGO/USDT": {
+       "trades": 20,
+       "net5": 70.7339
+      },
+      "ATOM/USDT": {
+       "trades": 7,
+       "net5": 10.2783
+      },
+      "BNB/USDT": {
+       "trades": 5,
+       "net5": 7.0828
+      },
+      "BTC/USDT": {
+       "trades": 3,
+       "net5": 5.9065
+      },
+      "DOGE/USDT": {
+       "trades": 22,
+       "net5": 19.2949
+      },
+      "DOT/USDT": {
+       "trades": 8,
+       "net5": 10.8705
+      },
+      "ETH/USDT": {
+       "trades": 3,
+       "net5": 8.7822
+      },
+      "LINK/USDT": {
+       "trades": 9,
+       "net5": 16.0823
+      },
+      "SOL/USDT": {
+       "trades": 16,
+       "net5": 25.5739
+      },
+      "XRP/USDT": {
+       "trades": 8,
+       "net5": 18.0328
+      }
+     }
+    }
+   }
+  },
+  "f05": {
+   "selected_pairs": [
+    "FET/USDT",
+    "OP/USDT",
+    "AVAX/USDT",
+    "VET/USDT",
+    "SHIB/USDT",
+    "VTHO/USDT",
+    "NEAR/USDT",
+    "ONE/USDT",
+    "ADA/USDT",
+    "DOGE/USDT"
+   ],
+   "current": {
+    "trades": 72,
+    "net5": 26.4605,
+    "wallet_profit_pct": 1.4798577811643028,
+    "per_pair": {
+     "AAVE/USDT": {
+      "trades": 5,
+      "net5": -15.4126
+     },
+     "AVAX/USDT": {
+      "trades": 10,
+      "net5": -8.4815
+     },
+     "BCH/USDT": {
+      "trades": 8,
+      "net5": 10.4697
+     },
+     "DOT/USDT": {
+      "trades": 6,
+      "net5": 11.9849
+     },
+     "LINK/USDT": {
+      "trades": 5,
+      "net5": -8.166
+     },
+     "LTC/USDT": {
+      "trades": 6,
+      "net5": -2.4291
+     },
+     "NEAR/USDT": {
+      "trades": 16,
+      "net5": 13.8337
+     },
+     "SOL/USDT": {
+      "trades": 8,
+      "net5": -4.9922
+     },
+     "XRP/USDT": {
+      "trades": 4,
+      "net5": 12.9228
+     },
+     "ZEC/USDT": {
+      "trades": 4,
+      "net5": 16.7308
+     }
+    }
+   },
+   "selected": {
+    "trades": 132,
+    "net5": 108.3483,
+    "wallet_profit_pct": 5.102797203540992,
+    "per_pair": {
+     "ADA/USDT": {
+      "trades": 7,
+      "net5": -4.0101
+     },
+     "AVAX/USDT": {
+      "trades": 10,
+      "net5": -8.4815
+     },
+     "DOGE/USDT": {
+      "trades": 17,
+      "net5": 26.0006
+     },
+     "FET/USDT": {
+      "trades": 24,
+      "net5": 52.4211
+     },
+     "NEAR/USDT": {
+      "trades": 16,
+      "net5": 13.8337
+     },
+     "ONE/USDT": {
+      "trades": 14,
+      "net5": 21.4643
+     },
+     "OP/USDT": {
+      "trades": 8,
+      "net5": -19.594
+     },
+     "SHIB/USDT": {
+      "trades": 15,
+      "net5": 24.962
+     },
+     "VET/USDT": {
+      "trades": 10,
+      "net5": 2.8858
+     },
+     "VTHO/USDT": {
+      "trades": 11,
+      "net5": -1.1337
+     }
+    }
+   },
+   "current_trades_hash": "7ff40adfa34da709",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "ADA/USDT",
+      "DOGE/USDT",
+      "ICP/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "VTHO/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 105,
+     "net5": 63.8108,
+     "wallet_profit_pct": 3.1619953357173873,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 7,
+       "net5": -4.0101
+      },
+      "DOGE/USDT": {
+       "trades": 17,
+       "net5": 26.0006
+      },
+      "ICP/USDT": {
+       "trades": 12,
+       "net5": -0.7311
+      },
+      "LTC/USDT": {
+       "trades": 6,
+       "net5": -2.4291
+      },
+      "NEAR/USDT": {
+       "trades": 16,
+       "net5": 13.8337
+      },
+      "ONE/USDT": {
+       "trades": 14,
+       "net5": 21.4643
+      },
+      "SOL/USDT": {
+       "trades": 8,
+       "net5": -4.9922
+      },
+      "VET/USDT": {
+       "trades": 10,
+       "net5": 2.8858
+      },
+      "VTHO/USDT": {
+       "trades": 11,
+       "net5": -1.1337
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 12.9228
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "AVAX/USDT",
+      "BNB/USDT",
+      "ETH/USDT",
+      "ICP/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "OP/USDT",
+      "SHIB/USDT",
+      "VTHO/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 76,
+     "net5": 17.4316,
+     "wallet_profit_pct": 1.1401972876584376,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 10,
+       "net5": -8.4815
+      },
+      "BNB/USDT": {
+       "trades": 3,
+       "net5": 14.2063
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 5.8759
+      },
+      "ICP/USDT": {
+       "trades": 12,
+       "net5": -0.7311
+      },
+      "LINK/USDT": {
+       "trades": 5,
+       "net5": -8.166
+      },
+      "LTC/USDT": {
+       "trades": 6,
+       "net5": -2.4291
+      },
+      "OP/USDT": {
+       "trades": 8,
+       "net5": -19.594
+      },
+      "SHIB/USDT": {
+       "trades": 15,
+       "net5": 24.962
+      },
+      "VTHO/USDT": {
+       "trades": 11,
+       "net5": -1.1337
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 12.9228
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "ADA/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "SOL/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 94,
+     "net5": 75.3304,
+     "wallet_profit_pct": 3.562786323544077,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 7,
+       "net5": -4.0101
+      },
+      "DOT/USDT": {
+       "trades": 6,
+       "net5": 11.9849
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 5.8759
+      },
+      "FET/USDT": {
+       "trades": 24,
+       "net5": 52.4211
+      },
+      "GALA/USDT": {
+       "trades": 18,
+       "net5": -9.7411
+      },
+      "LINK/USDT": {
+       "trades": 5,
+       "net5": -8.166
+      },
+      "LTC/USDT": {
+       "trades": 6,
+       "net5": -2.4291
+      },
+      "ONE/USDT": {
+       "trades": 14,
+       "net5": 21.4643
+      },
+      "SOL/USDT": {
+       "trades": 8,
+       "net5": -4.9922
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 12.9228
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "AVAX/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "FET/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "OP/USDT",
+      "VTHO/USDT"
+     ],
+     "trades": 125,
+     "net5": 73.2671,
+     "wallet_profit_pct": 3.6563002279665384,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 10,
+       "net5": -8.4815
+      },
+      "BTC/USDT": {
+       "trades": 2,
+       "net5": 6.6637
+      },
+      "DOGE/USDT": {
+       "trades": 17,
+       "net5": 26.0006
+      },
+      "FET/USDT": {
+       "trades": 24,
+       "net5": 52.4211
+      },
+      "GALA/USDT": {
+       "trades": 18,
+       "net5": -9.7411
+      },
+      "LINK/USDT": {
+       "trades": 5,
+       "net5": -8.166
+      },
+      "NEAR/USDT": {
+       "trades": 16,
+       "net5": 13.8337
+      },
+      "ONE/USDT": {
+       "trades": 14,
+       "net5": 21.4643
+      },
+      "OP/USDT": {
+       "trades": 8,
+       "net5": -19.594
+      },
+      "VTHO/USDT": {
+       "trades": 11,
+       "net5": -1.1337
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DOT/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "VET/USDT",
+      "VTHO/USDT"
+     ],
+     "trades": 92,
+     "net5": 8.9491,
+     "wallet_profit_pct": 0.8952511985310961,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 7,
+       "net5": -4.0101
+      },
+      "AVAX/USDT": {
+       "trades": 10,
+       "net5": -8.4815
+      },
+      "BNB/USDT": {
+       "trades": 3,
+       "net5": 14.2063
+      },
+      "DOT/USDT": {
+       "trades": 6,
+       "net5": 11.9849
+      },
+      "GALA/USDT": {
+       "trades": 18,
+       "net5": -9.7411
+      },
+      "LINK/USDT": {
+       "trades": 5,
+       "net5": -8.166
+      },
+      "LTC/USDT": {
+       "trades": 6,
+       "net5": -2.4291
+      },
+      "NEAR/USDT": {
+       "trades": 16,
+       "net5": 13.8337
+      },
+      "VET/USDT": {
+       "trades": 10,
+       "net5": 2.8858
+      },
+      "VTHO/USDT": {
+       "trades": 11,
+       "net5": -1.1337
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "ADA/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "ICP/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 83,
+     "net5": 83.5974,
+     "wallet_profit_pct": 3.8259451264286066,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 7,
+       "net5": -4.0101
+      },
+      "BNB/USDT": {
+       "trades": 3,
+       "net5": 14.2063
+      },
+      "BTC/USDT": {
+       "trades": 2,
+       "net5": 6.6637
+      },
+      "DOT/USDT": {
+       "trades": 6,
+       "net5": 11.9849
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 5.8759
+      },
+      "GALA/USDT": {
+       "trades": 18,
+       "net5": -9.7411
+      },
+      "ICP/USDT": {
+       "trades": 12,
+       "net5": -0.7311
+      },
+      "ONE/USDT": {
+       "trades": 14,
+       "net5": 21.4643
+      },
+      "SHIB/USDT": {
+       "trades": 15,
+       "net5": 24.962
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 12.9228
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "ADA/USDT",
+      "BTC/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "OP/USDT",
+      "SHIB/USDT",
+      "VET/USDT",
+      "VTHO/USDT"
+     ],
+     "trades": 102,
+     "net5": 50.1636,
+     "wallet_profit_pct": 2.601419119733784,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 7,
+       "net5": -4.0101
+      },
+      "BTC/USDT": {
+       "trades": 2,
+       "net5": 6.6637
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 5.8759
+      },
+      "FET/USDT": {
+       "trades": 24,
+       "net5": 52.4211
+      },
+      "GALA/USDT": {
+       "trades": 18,
+       "net5": -9.7411
+      },
+      "LINK/USDT": {
+       "trades": 5,
+       "net5": -8.166
+      },
+      "OP/USDT": {
+       "trades": 8,
+       "net5": -19.594
+      },
+      "SHIB/USDT": {
+       "trades": 15,
+       "net5": 24.962
+      },
+      "VET/USDT": {
+       "trades": 10,
+       "net5": 2.8858
+      },
+      "VTHO/USDT": {
+       "trades": 11,
+       "net5": -1.1337
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "AVAX/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ICP/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "OP/USDT",
+      "SOL/USDT",
+      "VTHO/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 106,
+     "net5": 51.2737,
+     "wallet_profit_pct": 2.665248429988038,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 10,
+       "net5": -8.4815
+      },
+      "DOGE/USDT": {
+       "trades": 17,
+       "net5": 26.0006
+      },
+      "DOT/USDT": {
+       "trades": 6,
+       "net5": 11.9849
+      },
+      "ICP/USDT": {
+       "trades": 12,
+       "net5": -0.7311
+      },
+      "NEAR/USDT": {
+       "trades": 16,
+       "net5": 13.8337
+      },
+      "ONE/USDT": {
+       "trades": 14,
+       "net5": 21.4643
+      },
+      "OP/USDT": {
+       "trades": 8,
+       "net5": -19.594
+      },
+      "SOL/USDT": {
+       "trades": 8,
+       "net5": -4.9922
+      },
+      "VTHO/USDT": {
+       "trades": 11,
+       "net5": -1.1337
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 12.9228
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "BNB/USDT",
+      "FET/USDT",
+      "GALA/USDT",
+      "ICP/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "OP/USDT",
+      "SOL/USDT",
+      "VTHO/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 108,
+     "net5": 62.3931,
+     "wallet_profit_pct": 3.1186921370993193,
+     "per_pair": {
+      "BNB/USDT": {
+       "trades": 3,
+       "net5": 14.2063
+      },
+      "FET/USDT": {
+       "trades": 24,
+       "net5": 52.4211
+      },
+      "GALA/USDT": {
+       "trades": 18,
+       "net5": -9.7411
+      },
+      "ICP/USDT": {
+       "trades": 12,
+       "net5": -0.7311
+      },
+      "LTC/USDT": {
+       "trades": 6,
+       "net5": -2.4291
+      },
+      "ONE/USDT": {
+       "trades": 14,
+       "net5": 21.4643
+      },
+      "OP/USDT": {
+       "trades": 8,
+       "net5": -19.594
+      },
+      "SOL/USDT": {
+       "trades": 8,
+       "net5": -4.9922
+      },
+      "VTHO/USDT": {
+       "trades": 11,
+       "net5": -1.1337
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 12.9228
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "GALA/USDT",
+      "LTC/USDT",
+      "SOL/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 98,
+     "net5": 97.7675,
+     "wallet_profit_pct": 4.487308906888901,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 10,
+       "net5": -8.4815
+      },
+      "BNB/USDT": {
+       "trades": 3,
+       "net5": 14.2063
+      },
+      "DOGE/USDT": {
+       "trades": 17,
+       "net5": 26.0006
+      },
+      "DOT/USDT": {
+       "trades": 6,
+       "net5": 11.9849
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 5.8759
+      },
+      "FET/USDT": {
+       "trades": 24,
+       "net5": 52.4211
+      },
+      "GALA/USDT": {
+       "trades": 18,
+       "net5": -9.7411
+      },
+      "LTC/USDT": {
+       "trades": 6,
+       "net5": -2.4291
+      },
+      "SOL/USDT": {
+       "trades": 8,
+       "net5": -4.9922
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 12.9228
+      }
+     }
+    }
+   }
+  },
+  "f06": {
+   "selected_pairs": [
+    "FLOKI/USDT",
+    "FET/USDT",
+    "SHIB/USDT",
+    "ONE/USDT",
+    "NEAR/USDT",
+    "DOGE/USDT",
+    "VET/USDT",
+    "SOL/USDT",
+    "AVAX/USDT",
+    "THETA/USDT"
+   ],
+   "current": {
+    "trades": 41,
+    "net5": 110.7484,
+    "wallet_profit_pct": 4.664451416704369,
+    "per_pair": {
+     "AAVE/USDT": {
+      "trades": 4,
+      "net5": 7.9685
+     },
+     "AVAX/USDT": {
+      "trades": 4,
+      "net5": 13.7554
+     },
+     "BCH/USDT": {
+      "trades": 4,
+      "net5": 12.1989
+     },
+     "DOT/USDT": {
+      "trades": 2,
+      "net5": 4.012
+     },
+     "LINK/USDT": {
+      "trades": 3,
+      "net5": 6.9443
+     },
+     "LTC/USDT": {
+      "trades": 2,
+      "net5": 1.7238
+     },
+     "NEAR/USDT": {
+      "trades": 6,
+      "net5": 17.3808
+     },
+     "SOL/USDT": {
+      "trades": 5,
+      "net5": 7.5237
+     },
+     "XRP/USDT": {
+      "trades": 4,
+      "net5": 9.2845
+     },
+     "ZEC/USDT": {
+      "trades": 7,
+      "net5": 29.9566
+     }
+    }
+   },
+   "selected": {
+    "trades": 51,
+    "net5": 51.0897,
+    "wallet_profit_pct": 2.3370012002492193,
+    "per_pair": {
+     "AVAX/USDT": {
+      "trades": 4,
+      "net5": 13.7554
+     },
+     "DOGE/USDT": {
+      "trades": 3,
+      "net5": 12.1043
+     },
+     "FET/USDT": {
+      "trades": 9,
+      "net5": -11.1112
+     },
+     "FLOKI/USDT": {
+      "trades": 11,
+      "net5": -23.8633
+     },
+     "NEAR/USDT": {
+      "trades": 6,
+      "net5": 17.3808
+     },
+     "ONE/USDT": {
+      "trades": 3,
+      "net5": 8.5019
+     },
+     "SHIB/USDT": {
+      "trades": 4,
+      "net5": 8.1252
+     },
+     "SOL/USDT": {
+      "trades": 5,
+      "net5": 7.5237
+     },
+     "THETA/USDT": {
+      "trades": 3,
+      "net5": 7.4155
+     },
+     "VET/USDT": {
+      "trades": 3,
+      "net5": 11.2575
+     }
+    }
+   },
+   "current_trades_hash": "6cd6f9422711e7b7",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "ADA/USDT",
+      "DOGE/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "SOL/USDT",
+      "THETA/USDT",
+      "VET/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 36,
+     "net5": 93.532,
+     "wallet_profit_pct": 3.948042157025802,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": 1.9103
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 12.1043
+      },
+      "GALA/USDT": {
+       "trades": 5,
+       "net5": 17.9873
+      },
+      "LINK/USDT": {
+       "trades": 3,
+       "net5": 6.9443
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": 1.7238
+      },
+      "NEAR/USDT": {
+       "trades": 6,
+       "net5": 17.3808
+      },
+      "SOL/USDT": {
+       "trades": 5,
+       "net5": 7.5237
+      },
+      "THETA/USDT": {
+       "trades": 3,
+       "net5": 7.4155
+      },
+      "VET/USDT": {
+       "trades": 3,
+       "net5": 11.2575
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 9.2845
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "AVAX/USDT",
+      "BNB/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "ICP/USDT",
+      "LINK/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "VET/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 35,
+     "net5": 92.8,
+     "wallet_profit_pct": 3.912880942428613,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 4,
+       "net5": 13.7554
+      },
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 6.6197
+      },
+      "ETH/USDT": {
+       "trades": 3,
+       "net5": 7.341
+      },
+      "GALA/USDT": {
+       "trades": 5,
+       "net5": 17.9873
+      },
+      "ICP/USDT": {
+       "trades": 4,
+       "net5": 2.9833
+      },
+      "LINK/USDT": {
+       "trades": 3,
+       "net5": 6.9443
+      },
+      "ONE/USDT": {
+       "trades": 3,
+       "net5": 8.5019
+      },
+      "SHIB/USDT": {
+       "trades": 4,
+       "net5": 8.1252
+      },
+      "VET/USDT": {
+       "trades": 3,
+       "net5": 11.2575
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 9.2845
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "ADA/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "ICP/USDT",
+      "LINK/USDT",
+      "NEAR/USDT",
+      "SOL/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 49,
+     "net5": 22.4054,
+     "wallet_profit_pct": 1.1817431487538588,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": 1.9103
+      },
+      "DOT/USDT": {
+       "trades": 2,
+       "net5": 4.012
+      },
+      "ETH/USDT": {
+       "trades": 3,
+       "net5": 7.341
+      },
+      "FET/USDT": {
+       "trades": 9,
+       "net5": -11.1112
+      },
+      "FLOKI/USDT": {
+       "trades": 11,
+       "net5": -23.8633
+      },
+      "ICP/USDT": {
+       "trades": 4,
+       "net5": 2.9833
+      },
+      "LINK/USDT": {
+       "trades": 3,
+       "net5": 6.9443
+      },
+      "NEAR/USDT": {
+       "trades": 6,
+       "net5": 17.3808
+      },
+      "SOL/USDT": {
+       "trades": 5,
+       "net5": 7.5237
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 9.2845
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "AVAX/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "ICP/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "VET/USDT"
+     ],
+     "trades": 46,
+     "net5": 34.0534,
+     "wallet_profit_pct": 1.6246269374471667,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 4,
+       "net5": 13.7554
+      },
+      "BTC/USDT": {
+       "trades": 1,
+       "net5": 1.321
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 12.1043
+      },
+      "FET/USDT": {
+       "trades": 9,
+       "net5": -11.1112
+      },
+      "FLOKI/USDT": {
+       "trades": 11,
+       "net5": -23.8633
+      },
+      "ICP/USDT": {
+       "trades": 4,
+       "net5": 2.9833
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": 1.7238
+      },
+      "NEAR/USDT": {
+       "trades": 6,
+       "net5": 17.3808
+      },
+      "ONE/USDT": {
+       "trades": 3,
+       "net5": 8.5019
+      },
+      "VET/USDT": {
+       "trades": 3,
+       "net5": 11.2575
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DOT/USDT",
+      "FLOKI/USDT",
+      "ICP/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "THETA/USDT",
+      "VET/USDT"
+     ],
+     "trades": 36,
+     "net5": 32.7586,
+     "wallet_profit_pct": 1.5187829943220212,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": 1.9103
+      },
+      "AVAX/USDT": {
+       "trades": 4,
+       "net5": 13.7554
+      },
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 6.6197
+      },
+      "DOT/USDT": {
+       "trades": 2,
+       "net5": 4.012
+      },
+      "FLOKI/USDT": {
+       "trades": 11,
+       "net5": -23.8633
+      },
+      "ICP/USDT": {
+       "trades": 4,
+       "net5": 2.9833
+      },
+      "LINK/USDT": {
+       "trades": 3,
+       "net5": 6.9443
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": 1.7238
+      },
+      "THETA/USDT": {
+       "trades": 3,
+       "net5": 7.4155
+      },
+      "VET/USDT": {
+       "trades": 3,
+       "net5": 11.2575
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "ADA/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FLOKI/USDT",
+      "GALA/USDT",
+      "NEAR/USDT",
+      "SHIB/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 40,
+     "net5": 50.1185,
+     "wallet_profit_pct": 2.242150395446635,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": 1.9103
+      },
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 6.6197
+      },
+      "BTC/USDT": {
+       "trades": 1,
+       "net5": 1.321
+      },
+      "DOT/USDT": {
+       "trades": 2,
+       "net5": 4.012
+      },
+      "ETH/USDT": {
+       "trades": 3,
+       "net5": 7.341
+      },
+      "FLOKI/USDT": {
+       "trades": 11,
+       "net5": -23.8633
+      },
+      "GALA/USDT": {
+       "trades": 5,
+       "net5": 17.9873
+      },
+      "NEAR/USDT": {
+       "trades": 6,
+       "net5": 17.3808
+      },
+      "SHIB/USDT": {
+       "trades": 4,
+       "net5": 8.1252
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 9.2845
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "ADA/USDT",
+      "BTC/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "ICP/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "THETA/USDT",
+      "VET/USDT"
+     ],
+     "trades": 43,
+     "net5": 13.8811,
+     "wallet_profit_pct": 0.8036908881573666,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": 1.9103
+      },
+      "BTC/USDT": {
+       "trades": 1,
+       "net5": 1.321
+      },
+      "ETH/USDT": {
+       "trades": 3,
+       "net5": 7.341
+      },
+      "FET/USDT": {
+       "trades": 9,
+       "net5": -11.1112
+      },
+      "FLOKI/USDT": {
+       "trades": 11,
+       "net5": -23.8633
+      },
+      "ICP/USDT": {
+       "trades": 4,
+       "net5": 2.9833
+      },
+      "ONE/USDT": {
+       "trades": 3,
+       "net5": 8.5019
+      },
+      "SHIB/USDT": {
+       "trades": 4,
+       "net5": 8.1252
+      },
+      "THETA/USDT": {
+       "trades": 3,
+       "net5": 7.4155
+      },
+      "VET/USDT": {
+       "trades": 3,
+       "net5": 11.2575
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "AVAX/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "GALA/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 37,
+     "net5": 103.5311,
+     "wallet_profit_pct": 4.3535594287089285,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 4,
+       "net5": 13.7554
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 12.1043
+      },
+      "DOT/USDT": {
+       "trades": 2,
+       "net5": 4.012
+      },
+      "GALA/USDT": {
+       "trades": 5,
+       "net5": 17.9873
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": 1.7238
+      },
+      "NEAR/USDT": {
+       "trades": 6,
+       "net5": 17.3808
+      },
+      "ONE/USDT": {
+       "trades": 3,
+       "net5": 8.5019
+      },
+      "SOL/USDT": {
+       "trades": 5,
+       "net5": 7.5237
+      },
+      "VET/USDT": {
+       "trades": 3,
+       "net5": 11.2575
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 9.2845
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "BNB/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 51,
+     "net5": 50.5251,
+     "wallet_profit_pct": 2.3158798845499584,
+     "per_pair": {
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 6.6197
+      },
+      "FET/USDT": {
+       "trades": 9,
+       "net5": -11.1112
+      },
+      "FLOKI/USDT": {
+       "trades": 11,
+       "net5": -23.8633
+      },
+      "GALA/USDT": {
+       "trades": 5,
+       "net5": 17.9873
+      },
+      "LINK/USDT": {
+       "trades": 3,
+       "net5": 6.9443
+      },
+      "NEAR/USDT": {
+       "trades": 6,
+       "net5": 17.3808
+      },
+      "ONE/USDT": {
+       "trades": 3,
+       "net5": 8.5019
+      },
+      "SOL/USDT": {
+       "trades": 5,
+       "net5": 7.5237
+      },
+      "VET/USDT": {
+       "trades": 3,
+       "net5": 11.2575
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 9.2845
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "SOL/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 46,
+     "net5": 32.6103,
+     "wallet_profit_pct": 1.5689116706635748,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 4,
+       "net5": 13.7554
+      },
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 6.6197
+      },
+      "DOGE/USDT": {
+       "trades": 3,
+       "net5": 12.1043
+      },
+      "DOT/USDT": {
+       "trades": 2,
+       "net5": 4.012
+      },
+      "ETH/USDT": {
+       "trades": 3,
+       "net5": 7.341
+      },
+      "FET/USDT": {
+       "trades": 9,
+       "net5": -11.1112
+      },
+      "FLOKI/USDT": {
+       "trades": 11,
+       "net5": -23.8633
+      },
+      "LINK/USDT": {
+       "trades": 3,
+       "net5": 6.9443
+      },
+      "SOL/USDT": {
+       "trades": 5,
+       "net5": 7.5237
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 9.2845
+      }
+     }
+    }
+   }
+  },
+  "f07": {
+   "selected_pairs": [
+    "FET/USDT",
+    "FLOKI/USDT",
+    "SHIB/USDT",
+    "ONE/USDT",
+    "DOGE/USDT",
+    "VET/USDT",
+    "NEAR/USDT",
+    "THETA/USDT",
+    "AVAX/USDT",
+    "DOT/USDT"
+   ],
+   "current": {
+    "trades": 125,
+    "net5": 267.9928,
+    "wallet_profit_pct": 11.451301043803126,
+    "per_pair": {
+     "AAVE/USDT": {
+      "trades": 12,
+      "net5": 25.1448
+     },
+     "AVAX/USDT": {
+      "trades": 10,
+      "net5": -14.7371
+     },
+     "BCH/USDT": {
+      "trades": 12,
+      "net5": 20.8242
+     },
+     "DOT/USDT": {
+      "trades": 12,
+      "net5": 25.1826
+     },
+     "LINK/USDT": {
+      "trades": 12,
+      "net5": -3.6453
+     },
+     "LTC/USDT": {
+      "trades": 15,
+      "net5": 37.9571
+     },
+     "NEAR/USDT": {
+      "trades": 9,
+      "net5": 13.113
+     },
+     "SOL/USDT": {
+      "trades": 2,
+      "net5": -1.7959
+     },
+     "XRP/USDT": {
+      "trades": 33,
+      "net5": 121.416
+     },
+     "ZEC/USDT": {
+      "trades": 8,
+      "net5": 44.5334
+     }
+    }
+   },
+   "selected": {
+    "trades": 160,
+    "net5": 229.7123,
+    "wallet_profit_pct": 10.129710431021204,
+    "per_pair": {
+     "AVAX/USDT": {
+      "trades": 10,
+      "net5": -14.7371
+     },
+     "DOGE/USDT": {
+      "trades": 19,
+      "net5": 39.2807
+     },
+     "DOT/USDT": {
+      "trades": 12,
+      "net5": 25.1826
+     },
+     "FET/USDT": {
+      "trades": 16,
+      "net5": 25.2118
+     },
+     "FLOKI/USDT": {
+      "trades": 19,
+      "net5": 19.9583
+     },
+     "NEAR/USDT": {
+      "trades": 9,
+      "net5": 13.113
+     },
+     "ONE/USDT": {
+      "trades": 30,
+      "net5": 64.9444
+     },
+     "SHIB/USDT": {
+      "trades": 16,
+      "net5": -11.4627
+     },
+     "THETA/USDT": {
+      "trades": 9,
+      "net5": -4.5437
+     },
+     "VET/USDT": {
+      "trades": 20,
+      "net5": 72.7652
+     }
+    }
+   },
+   "current_trades_hash": "49fc6b5dd979e9b3",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "ADA/USDT",
+      "DOGE/USDT",
+      "HBAR/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "THETA/USDT",
+      "VET/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 224,
+     "net5": 535.6434,
+     "wallet_profit_pct": 22.752262941692127,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 16,
+       "net5": -15.4348
+      },
+      "DOGE/USDT": {
+       "trades": 19,
+       "net5": 39.2807
+      },
+      "HBAR/USDT": {
+       "trades": 40,
+       "net5": 127.4416
+      },
+      "LTC/USDT": {
+       "trades": 15,
+       "net5": 37.9571
+      },
+      "NEAR/USDT": {
+       "trades": 9,
+       "net5": 13.113
+      },
+      "ONE/USDT": {
+       "trades": 30,
+       "net5": 64.9444
+      },
+      "THETA/USDT": {
+       "trades": 9,
+       "net5": -4.5437
+      },
+      "VET/USDT": {
+       "trades": 20,
+       "net5": 72.7652
+      },
+      "XLM/USDT": {
+       "trades": 33,
+       "net5": 78.7039
+      },
+      "XRP/USDT": {
+       "trades": 33,
+       "net5": 121.416
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "AVAX/USDT",
+      "BNB/USDT",
+      "ETH/USDT",
+      "HBAR/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 165,
+     "net5": 350.1302,
+     "wallet_profit_pct": 14.98269577069539,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 10,
+       "net5": -14.7371
+      },
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 8.0268
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 8.2258
+      },
+      "HBAR/USDT": {
+       "trades": 40,
+       "net5": 127.4416
+      },
+      "LINK/USDT": {
+       "trades": 12,
+       "net5": -3.6453
+      },
+      "LTC/USDT": {
+       "trades": 15,
+       "net5": 37.9571
+      },
+      "SHIB/USDT": {
+       "trades": 16,
+       "net5": -11.4627
+      },
+      "SOL/USDT": {
+       "trades": 2,
+       "net5": -1.7959
+      },
+      "XLM/USDT": {
+       "trades": 33,
+       "net5": 78.7039
+      },
+      "XRP/USDT": {
+       "trades": 33,
+       "net5": 121.416
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "ADA/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "THETA/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 164,
+     "net5": 279.2722,
+     "wallet_profit_pct": 12.140012472448678,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 16,
+       "net5": -15.4348
+      },
+      "DOT/USDT": {
+       "trades": 12,
+       "net5": 25.1826
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 8.2258
+      },
+      "FET/USDT": {
+       "trades": 16,
+       "net5": 25.2118
+      },
+      "FLOKI/USDT": {
+       "trades": 19,
+       "net5": 19.9583
+      },
+      "LINK/USDT": {
+       "trades": 12,
+       "net5": -3.6453
+      },
+      "LTC/USDT": {
+       "trades": 15,
+       "net5": 37.9571
+      },
+      "ONE/USDT": {
+       "trades": 30,
+       "net5": 64.9444
+      },
+      "THETA/USDT": {
+       "trades": 9,
+       "net5": -4.5437
+      },
+      "XRP/USDT": {
+       "trades": 33,
+       "net5": 121.416
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "AVAX/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 164,
+     "net5": 211.3669,
+     "wallet_profit_pct": 9.420917994150935,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 10,
+       "net5": -14.7371
+      },
+      "DOGE/USDT": {
+       "trades": 19,
+       "net5": 39.2807
+      },
+      "FET/USDT": {
+       "trades": 16,
+       "net5": 25.2118
+      },
+      "FLOKI/USDT": {
+       "trades": 19,
+       "net5": 19.9583
+      },
+      "LINK/USDT": {
+       "trades": 12,
+       "net5": -3.6453
+      },
+      "NEAR/USDT": {
+       "trades": 9,
+       "net5": 13.113
+      },
+      "ONE/USDT": {
+       "trades": 30,
+       "net5": 64.9444
+      },
+      "SHIB/USDT": {
+       "trades": 16,
+       "net5": -11.4627
+      },
+      "XLM/USDT": {
+       "trades": 33,
+       "net5": 78.7039
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DOT/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "VET/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 148,
+     "net5": 221.8898,
+     "wallet_profit_pct": 9.745862661340169,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 16,
+       "net5": -15.4348
+      },
+      "AVAX/USDT": {
+       "trades": 10,
+       "net5": -14.7371
+      },
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 8.0268
+      },
+      "DOT/USDT": {
+       "trades": 12,
+       "net5": 25.1826
+      },
+      "FLOKI/USDT": {
+       "trades": 19,
+       "net5": 19.9583
+      },
+      "LINK/USDT": {
+       "trades": 12,
+       "net5": -3.6453
+      },
+      "LTC/USDT": {
+       "trades": 15,
+       "net5": 37.9571
+      },
+      "NEAR/USDT": {
+       "trades": 9,
+       "net5": 13.113
+      },
+      "VET/USDT": {
+       "trades": 20,
+       "net5": 72.7652
+      },
+      "XLM/USDT": {
+       "trades": 33,
+       "net5": 78.7039
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "ADA/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FLOKI/USDT",
+      "HBAR/USDT",
+      "ONE/USDT",
+      "SOL/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 156,
+     "net5": 357.9648,
+     "wallet_profit_pct": 15.241836874440454,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 16,
+       "net5": -15.4348
+      },
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 8.0268
+      },
+      "DOT/USDT": {
+       "trades": 12,
+       "net5": 25.1826
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 8.2258
+      },
+      "FLOKI/USDT": {
+       "trades": 19,
+       "net5": 19.9583
+      },
+      "HBAR/USDT": {
+       "trades": 40,
+       "net5": 127.4416
+      },
+      "ONE/USDT": {
+       "trades": 30,
+       "net5": 64.9444
+      },
+      "SOL/USDT": {
+       "trades": 2,
+       "net5": -1.7959
+      },
+      "XRP/USDT": {
+       "trades": 33,
+       "net5": 121.416
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "ADA/USDT",
+      "BTC/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 136,
+     "net5": 172.5263,
+     "wallet_profit_pct": 7.706423604445138,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 16,
+       "net5": -15.4348
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 8.2258
+      },
+      "FET/USDT": {
+       "trades": 16,
+       "net5": 25.2118
+      },
+      "FLOKI/USDT": {
+       "trades": 19,
+       "net5": 19.9583
+      },
+      "LINK/USDT": {
+       "trades": 12,
+       "net5": -3.6453
+      },
+      "SHIB/USDT": {
+       "trades": 16,
+       "net5": -11.4627
+      },
+      "SOL/USDT": {
+       "trades": 2,
+       "net5": -1.7959
+      },
+      "VET/USDT": {
+       "trades": 20,
+       "net5": 72.7652
+      },
+      "XLM/USDT": {
+       "trades": 33,
+       "net5": 78.7039
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "AVAX/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "HBAR/USDT",
+      "NEAR/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "THETA/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 211,
+     "net5": 439.3386,
+     "wallet_profit_pct": 18.821119391677765,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 10,
+       "net5": -14.7371
+      },
+      "DOGE/USDT": {
+       "trades": 19,
+       "net5": 39.2807
+      },
+      "DOT/USDT": {
+       "trades": 12,
+       "net5": 25.1826
+      },
+      "HBAR/USDT": {
+       "trades": 40,
+       "net5": 127.4416
+      },
+      "NEAR/USDT": {
+       "trades": 9,
+       "net5": 13.113
+      },
+      "ONE/USDT": {
+       "trades": 30,
+       "net5": 64.9444
+      },
+      "SHIB/USDT": {
+       "trades": 16,
+       "net5": -11.4627
+      },
+      "THETA/USDT": {
+       "trades": 9,
+       "net5": -4.5437
+      },
+      "XLM/USDT": {
+       "trades": 33,
+       "net5": 78.7039
+      },
+      "XRP/USDT": {
+       "trades": 33,
+       "net5": 121.416
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "BNB/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "HBAR/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "THETA/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 213,
+     "net5": 467.6534,
+     "wallet_profit_pct": 19.968159496295137,
+     "per_pair": {
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 8.0268
+      },
+      "FET/USDT": {
+       "trades": 16,
+       "net5": 25.2118
+      },
+      "FLOKI/USDT": {
+       "trades": 19,
+       "net5": 19.9583
+      },
+      "HBAR/USDT": {
+       "trades": 40,
+       "net5": 127.4416
+      },
+      "LTC/USDT": {
+       "trades": 15,
+       "net5": 37.9571
+      },
+      "ONE/USDT": {
+       "trades": 30,
+       "net5": 64.9444
+      },
+      "SHIB/USDT": {
+       "trades": 16,
+       "net5": -11.4627
+      },
+      "THETA/USDT": {
+       "trades": 9,
+       "net5": -4.5437
+      },
+      "XLM/USDT": {
+       "trades": 33,
+       "net5": 78.7039
+      },
+      "XRP/USDT": {
+       "trades": 33,
+       "net5": 121.416
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LTC/USDT",
+      "THETA/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 137,
+     "net5": 265.9783,
+     "wallet_profit_pct": 11.450786666446684,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 10,
+       "net5": -14.7371
+      },
+      "BNB/USDT": {
+       "trades": 2,
+       "net5": 8.0268
+      },
+      "DOGE/USDT": {
+       "trades": 19,
+       "net5": 39.2807
+      },
+      "DOT/USDT": {
+       "trades": 12,
+       "net5": 25.1826
+      },
+      "ETH/USDT": {
+       "trades": 2,
+       "net5": 8.2258
+      },
+      "FET/USDT": {
+       "trades": 16,
+       "net5": 25.2118
+      },
+      "FLOKI/USDT": {
+       "trades": 19,
+       "net5": 19.9583
+      },
+      "LTC/USDT": {
+       "trades": 15,
+       "net5": 37.9571
+      },
+      "THETA/USDT": {
+       "trades": 9,
+       "net5": -4.5437
+      },
+      "XRP/USDT": {
+       "trades": 33,
+       "net5": 121.416
+      }
+     }
+    }
+   }
+  },
+  "f08": {
+   "selected_pairs": [
+    "XRP/USDT",
+    "VET/USDT",
+    "FET/USDT",
+    "SHIB/USDT",
+    "FLOKI/USDT",
+    "DOGE/USDT",
+    "SUI/USDT",
+    "HBAR/USDT",
+    "NEAR/USDT",
+    "DOT/USDT"
+   ],
+   "current": {
+    "trades": 92,
+    "net5": 158.5144,
+    "wallet_profit_pct": 6.877474816539839,
+    "per_pair": {
+     "AAVE/USDT": {
+      "trades": 8,
+      "net5": 23.5488
+     },
+     "AVAX/USDT": {
+      "trades": 9,
+      "net5": 24.187
+     },
+     "BCH/USDT": {
+      "trades": 7,
+      "net5": 16.8222
+     },
+     "DOT/USDT": {
+      "trades": 8,
+      "net5": -35.4875
+     },
+     "LINK/USDT": {
+      "trades": 6,
+      "net5": 5.5267
+     },
+     "LTC/USDT": {
+      "trades": 8,
+      "net5": 13.8074
+     },
+     "NEAR/USDT": {
+      "trades": 10,
+      "net5": 14.4469
+     },
+     "SOL/USDT": {
+      "trades": 11,
+      "net5": 10.1844
+     },
+     "XRP/USDT": {
+      "trades": 21,
+      "net5": 40.3535
+     },
+     "ZEC/USDT": {
+      "trades": 4,
+      "net5": 45.125
+     }
+    }
+   },
+   "selected": {
+    "trades": 129,
+    "net5": -76.6832,
+    "wallet_profit_pct": -2.312473245727386,
+    "per_pair": {
+     "DOGE/USDT": {
+      "trades": 13,
+      "net5": 20.4367
+     },
+     "DOT/USDT": {
+      "trades": 8,
+      "net5": -35.4875
+     },
+     "FET/USDT": {
+      "trades": 7,
+      "net5": -50.1895
+     },
+     "FLOKI/USDT": {
+      "trades": 14,
+      "net5": -69.7777
+     },
+     "HBAR/USDT": {
+      "trades": 19,
+      "net5": -19.1127
+     },
+     "NEAR/USDT": {
+      "trades": 10,
+      "net5": 14.4469
+     },
+     "SHIB/USDT": {
+      "trades": 3,
+      "net5": 9.2271
+     },
+     "SUI/USDT": {
+      "trades": 16,
+      "net5": 13.4429
+     },
+     "VET/USDT": {
+      "trades": 18,
+      "net5": -0.0229
+     },
+     "XRP/USDT": {
+      "trades": 21,
+      "net5": 40.3535
+     }
+    }
+   },
+   "current_trades_hash": "31d6a678e2108dc0",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "ADA/USDT",
+      "DOGE/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "SUI/USDT",
+      "THETA/USDT",
+      "VET/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 128,
+     "net5": 26.8887,
+     "wallet_profit_pct": 1.8251734877196806,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 14,
+       "net5": -36.0957
+      },
+      "DOGE/USDT": {
+       "trades": 13,
+       "net5": 20.4367
+      },
+      "GALA/USDT": {
+       "trades": 12,
+       "net5": -10.5846
+      },
+      "LINK/USDT": {
+       "trades": 6,
+       "net5": 5.5267
+      },
+      "LTC/USDT": {
+       "trades": 8,
+       "net5": 13.8074
+      },
+      "NEAR/USDT": {
+       "trades": 10,
+       "net5": 14.4469
+      },
+      "SUI/USDT": {
+       "trades": 16,
+       "net5": 13.4429
+      },
+      "THETA/USDT": {
+       "trades": 10,
+       "net5": -34.4222
+      },
+      "VET/USDT": {
+       "trades": 18,
+       "net5": -0.0229
+      },
+      "XRP/USDT": {
+       "trades": 21,
+       "net5": 40.3535
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "AVAX/USDT",
+      "BNB/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "HBAR/USDT",
+      "LINK/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 108,
+     "net5": 85.8904,
+     "wallet_profit_pct": 4.071285392149033,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 9,
+       "net5": 24.187
+      },
+      "BNB/USDT": {
+       "trades": 3,
+       "net5": 5.0863
+      },
+      "ETH/USDT": {
+       "trades": 6,
+       "net5": 21.0456
+      },
+      "GALA/USDT": {
+       "trades": 12,
+       "net5": -10.5846
+      },
+      "HBAR/USDT": {
+       "trades": 19,
+       "net5": -19.1127
+      },
+      "LINK/USDT": {
+       "trades": 6,
+       "net5": 5.5267
+      },
+      "SHIB/USDT": {
+       "trades": 3,
+       "net5": 9.2271
+      },
+      "SOL/USDT": {
+       "trades": 11,
+       "net5": 10.1844
+      },
+      "VET/USDT": {
+       "trades": 18,
+       "net5": -0.0229
+      },
+      "XRP/USDT": {
+       "trades": 21,
+       "net5": 40.3535
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "ADA/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "HBAR/USDT",
+      "LINK/USDT",
+      "NEAR/USDT",
+      "SUI/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 121,
+     "net5": -115.8475,
+     "wallet_profit_pct": -3.9253850407182664,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 14,
+       "net5": -36.0957
+      },
+      "DOT/USDT": {
+       "trades": 8,
+       "net5": -35.4875
+      },
+      "ETH/USDT": {
+       "trades": 6,
+       "net5": 21.0456
+      },
+      "FET/USDT": {
+       "trades": 7,
+       "net5": -50.1895
+      },
+      "FLOKI/USDT": {
+       "trades": 14,
+       "net5": -69.7777
+      },
+      "HBAR/USDT": {
+       "trades": 19,
+       "net5": -19.1127
+      },
+      "LINK/USDT": {
+       "trades": 6,
+       "net5": 5.5267
+      },
+      "NEAR/USDT": {
+       "trades": 10,
+       "net5": 14.4469
+      },
+      "SUI/USDT": {
+       "trades": 16,
+       "net5": 13.4429
+      },
+      "XRP/USDT": {
+       "trades": 21,
+       "net5": 40.3535
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "AVAX/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "HBAR/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "SHIB/USDT",
+      "VET/USDT"
+     ],
+     "trades": 101,
+     "net5": -56.9978,
+     "wallet_profit_pct": -1.6939841210621693,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 9,
+       "net5": 24.187
+      },
+      "DOGE/USDT": {
+       "trades": 13,
+       "net5": 20.4367
+      },
+      "FET/USDT": {
+       "trades": 7,
+       "net5": -50.1895
+      },
+      "FLOKI/USDT": {
+       "trades": 14,
+       "net5": -69.7777
+      },
+      "HBAR/USDT": {
+       "trades": 19,
+       "net5": -19.1127
+      },
+      "LTC/USDT": {
+       "trades": 8,
+       "net5": 13.8074
+      },
+      "NEAR/USDT": {
+       "trades": 10,
+       "net5": 14.4469
+      },
+      "SHIB/USDT": {
+       "trades": 3,
+       "net5": 9.2271
+      },
+      "VET/USDT": {
+       "trades": 18,
+       "net5": -0.0229
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DOT/USDT",
+      "FLOKI/USDT",
+      "HBAR/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "THETA/USDT",
+      "VET/USDT"
+     ],
+     "trades": 109,
+     "net5": -146.3112,
+     "wallet_profit_pct": -5.217912968311962,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 14,
+       "net5": -36.0957
+      },
+      "AVAX/USDT": {
+       "trades": 9,
+       "net5": 24.187
+      },
+      "BNB/USDT": {
+       "trades": 3,
+       "net5": 5.0863
+      },
+      "DOT/USDT": {
+       "trades": 8,
+       "net5": -35.4875
+      },
+      "FLOKI/USDT": {
+       "trades": 14,
+       "net5": -69.7777
+      },
+      "HBAR/USDT": {
+       "trades": 19,
+       "net5": -19.1127
+      },
+      "LINK/USDT": {
+       "trades": 6,
+       "net5": 5.5267
+      },
+      "LTC/USDT": {
+       "trades": 8,
+       "net5": 13.8074
+      },
+      "THETA/USDT": {
+       "trades": 10,
+       "net5": -34.4222
+      },
+      "VET/USDT": {
+       "trades": 18,
+       "net5": -0.0229
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "ADA/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FLOKI/USDT",
+      "GALA/USDT",
+      "NEAR/USDT",
+      "SOL/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 99,
+     "net5": -60.8288,
+     "wallet_profit_pct": -1.8516174993521157,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 14,
+       "net5": -36.0957
+      },
+      "BNB/USDT": {
+       "trades": 3,
+       "net5": 5.0863
+      },
+      "DOT/USDT": {
+       "trades": 8,
+       "net5": -35.4875
+      },
+      "ETH/USDT": {
+       "trades": 6,
+       "net5": 21.0456
+      },
+      "FLOKI/USDT": {
+       "trades": 14,
+       "net5": -69.7777
+      },
+      "GALA/USDT": {
+       "trades": 12,
+       "net5": -10.5846
+      },
+      "NEAR/USDT": {
+       "trades": 10,
+       "net5": 14.4469
+      },
+      "SOL/USDT": {
+       "trades": 11,
+       "net5": 10.1844
+      },
+      "XRP/USDT": {
+       "trades": 21,
+       "net5": 40.3535
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "ADA/USDT",
+      "BTC/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "HBAR/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "THETA/USDT",
+      "VET/USDT"
+     ],
+     "trades": 102,
+     "net5": -169.1636,
+     "wallet_profit_pct": -6.166111477028614,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 14,
+       "net5": -36.0957
+      },
+      "ETH/USDT": {
+       "trades": 6,
+       "net5": 21.0456
+      },
+      "FET/USDT": {
+       "trades": 7,
+       "net5": -50.1895
+      },
+      "FLOKI/USDT": {
+       "trades": 14,
+       "net5": -69.7777
+      },
+      "HBAR/USDT": {
+       "trades": 19,
+       "net5": -19.1127
+      },
+      "SHIB/USDT": {
+       "trades": 3,
+       "net5": 9.2271
+      },
+      "SOL/USDT": {
+       "trades": 11,
+       "net5": 10.1844
+      },
+      "THETA/USDT": {
+       "trades": 10,
+       "net5": -34.4222
+      },
+      "VET/USDT": {
+       "trades": 18,
+       "net5": -0.0229
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "AVAX/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "GALA/USDT",
+      "LTC/USDT",
+      "NEAR/USDT",
+      "SHIB/USDT",
+      "SUI/USDT",
+      "VET/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 118,
+     "net5": 89.8064,
+     "wallet_profit_pct": 4.281946582679412,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 9,
+       "net5": 24.187
+      },
+      "DOGE/USDT": {
+       "trades": 13,
+       "net5": 20.4367
+      },
+      "DOT/USDT": {
+       "trades": 8,
+       "net5": -35.4875
+      },
+      "GALA/USDT": {
+       "trades": 12,
+       "net5": -10.5846
+      },
+      "LTC/USDT": {
+       "trades": 8,
+       "net5": 13.8074
+      },
+      "NEAR/USDT": {
+       "trades": 10,
+       "net5": 14.4469
+      },
+      "SHIB/USDT": {
+       "trades": 3,
+       "net5": 9.2271
+      },
+      "SUI/USDT": {
+       "trades": 16,
+       "net5": 13.4429
+      },
+      "VET/USDT": {
+       "trades": 18,
+       "net5": -0.0229
+      },
+      "XRP/USDT": {
+       "trades": 21,
+       "net5": 40.3535
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "BNB/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "NEAR/USDT",
+      "SHIB/USDT",
+      "SUI/USDT",
+      "VET/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 110,
+     "net5": -42.4913,
+     "wallet_profit_pct": -1.0598628273562016,
+     "per_pair": {
+      "BNB/USDT": {
+       "trades": 3,
+       "net5": 5.0863
+      },
+      "FET/USDT": {
+       "trades": 7,
+       "net5": -50.1895
+      },
+      "FLOKI/USDT": {
+       "trades": 14,
+       "net5": -69.7777
+      },
+      "GALA/USDT": {
+       "trades": 12,
+       "net5": -10.5846
+      },
+      "LINK/USDT": {
+       "trades": 6,
+       "net5": 5.5267
+      },
+      "NEAR/USDT": {
+       "trades": 10,
+       "net5": 14.4469
+      },
+      "SHIB/USDT": {
+       "trades": 3,
+       "net5": 9.2271
+      },
+      "SUI/USDT": {
+       "trades": 16,
+       "net5": 13.4429
+      },
+      "VET/USDT": {
+       "trades": 18,
+       "net5": -0.0229
+      },
+      "XRP/USDT": {
+       "trades": 21,
+       "net5": 40.3535
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "SUI/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 103,
+     "net5": -25.376,
+     "wallet_profit_pct": -0.41411396374749976,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 9,
+       "net5": 24.187
+      },
+      "BNB/USDT": {
+       "trades": 3,
+       "net5": 5.0863
+      },
+      "DOGE/USDT": {
+       "trades": 13,
+       "net5": 20.4367
+      },
+      "DOT/USDT": {
+       "trades": 8,
+       "net5": -35.4875
+      },
+      "ETH/USDT": {
+       "trades": 6,
+       "net5": 21.0456
+      },
+      "FET/USDT": {
+       "trades": 7,
+       "net5": -50.1895
+      },
+      "FLOKI/USDT": {
+       "trades": 14,
+       "net5": -69.7777
+      },
+      "LINK/USDT": {
+       "trades": 6,
+       "net5": 5.5267
+      },
+      "SUI/USDT": {
+       "trades": 16,
+       "net5": 13.4429
+      },
+      "XRP/USDT": {
+       "trades": 21,
+       "net5": 40.3535
+      }
+     }
+    }
+   }
+  },
+  "f09": {
+   "selected_pairs": [
+    "XRP/USDT",
+    "VET/USDT",
+    "DOGE/USDT",
+    "XLM/USDT",
+    "SUI/USDT",
+    "HBAR/USDT",
+    "ONE/USDT",
+    "SHIB/USDT",
+    "GALA/USDT",
+    "VTHO/USDT"
+   ],
+   "current": {
+    "trades": 32,
+    "net5": 66.8438,
+    "wallet_profit_pct": 2.855655243330798,
+    "per_pair": {
+     "AAVE/USDT": {
+      "trades": 3,
+      "net5": 0.1585
+     },
+     "AVAX/USDT": {
+      "trades": 7,
+      "net5": 6.985
+     },
+     "BCH/USDT": {
+      "trades": 2,
+      "net5": 5.9785
+     },
+     "DOT/USDT": {
+      "trades": 1,
+      "net5": 3.4003
+     },
+     "LINK/USDT": {
+      "trades": 3,
+      "net5": 7.1417
+     },
+     "LTC/USDT": {
+      "trades": 2,
+      "net5": -1.7375
+     },
+     "NEAR/USDT": {
+      "trades": 3,
+      "net5": -0.2822
+     },
+     "SOL/USDT": {
+      "trades": 4,
+      "net5": 2.7633
+     },
+     "XRP/USDT": {
+      "trades": 4,
+      "net5": 14.0412
+     },
+     "ZEC/USDT": {
+      "trades": 3,
+      "net5": 28.3951
+     }
+    }
+   },
+   "selected": {
+    "trades": 47,
+    "net5": 31.751,
+    "wallet_profit_pct": 1.5464035193800567,
+    "per_pair": {
+     "DOGE/USDT": {
+      "trades": 6,
+      "net5": -0.8785
+     },
+     "GALA/USDT": {
+      "trades": 7,
+      "net5": -6.3768
+     },
+     "HBAR/USDT": {
+      "trades": 7,
+      "net5": 16.0531
+     },
+     "ONE/USDT": {
+      "trades": 5,
+      "net5": -0.9058
+     },
+     "SUI/USDT": {
+      "trades": 7,
+      "net5": 8.2165
+     },
+     "VET/USDT": {
+      "trades": 4,
+      "net5": 0.0755
+     },
+     "VTHO/USDT": {
+      "trades": 6,
+      "net5": -2.2142
+     },
+     "XLM/USDT": {
+      "trades": 1,
+      "net5": 3.7401
+     },
+     "XRP/USDT": {
+      "trades": 4,
+      "net5": 14.0412
+     }
+    }
+   },
+   "current_trades_hash": "1c58201e717000f5",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "AAVE/USDT",
+      "BTC/USDT",
+      "HBAR/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "VET/USDT",
+      "VTHO/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 32,
+     "net5": 29.2108,
+     "wallet_profit_pct": 1.3543448297361438,
+     "per_pair": {
+      "AAVE/USDT": {
+       "trades": 3,
+       "net5": 0.1585
+      },
+      "HBAR/USDT": {
+       "trades": 7,
+       "net5": 16.0531
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -1.7375
+      },
+      "ONE/USDT": {
+       "trades": 5,
+       "net5": -0.9058
+      },
+      "VET/USDT": {
+       "trades": 4,
+       "net5": 0.0755
+      },
+      "VTHO/USDT": {
+       "trades": 6,
+       "net5": -2.2142
+      },
+      "XLM/USDT": {
+       "trades": 1,
+       "net5": 3.7401
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 14.0412
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "ETH/USDT",
+      "HBAR/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "SOL/USDT",
+      "SUI/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 49,
+     "net5": 70.1747,
+     "wallet_profit_pct": 3.093181707955749,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 7,
+       "net5": 5.0858
+      },
+      "AVAX/USDT": {
+       "trades": 7,
+       "net5": 6.985
+      },
+      "ETH/USDT": {
+       "trades": 7,
+       "net5": 7.8857
+      },
+      "HBAR/USDT": {
+       "trades": 7,
+       "net5": 16.0531
+      },
+      "LINK/USDT": {
+       "trades": 3,
+       "net5": 7.1417
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -1.7375
+      },
+      "SOL/USDT": {
+       "trades": 4,
+       "net5": 2.7633
+      },
+      "SUI/USDT": {
+       "trades": 7,
+       "net5": 8.2165
+      },
+      "XLM/USDT": {
+       "trades": 1,
+       "net5": 3.7401
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 14.0412
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "AAVE/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "FLOKI/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "SHIB/USDT",
+      "VET/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 47,
+     "net5": 38.6721,
+     "wallet_profit_pct": 1.8171061692867068,
+     "per_pair": {
+      "AAVE/USDT": {
+       "trades": 3,
+       "net5": 0.1585
+      },
+      "DOGE/USDT": {
+       "trades": 6,
+       "net5": -0.8785
+      },
+      "ETH/USDT": {
+       "trades": 7,
+       "net5": 7.8857
+      },
+      "FLOKI/USDT": {
+       "trades": 11,
+       "net5": 18.3624
+      },
+      "GALA/USDT": {
+       "trades": 7,
+       "net5": -6.3768
+      },
+      "LINK/USDT": {
+       "trades": 3,
+       "net5": 7.1417
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -1.7375
+      },
+      "VET/USDT": {
+       "trades": 4,
+       "net5": 0.0755
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 14.0412
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "ADA/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "FLOKI/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 38,
+     "net5": 29.8106,
+     "wallet_profit_pct": 1.4120845533089965,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 7,
+       "net5": 5.0858
+      },
+      "FLOKI/USDT": {
+       "trades": 11,
+       "net5": 18.3624
+      },
+      "GALA/USDT": {
+       "trades": 7,
+       "net5": -6.3768
+      },
+      "LINK/USDT": {
+       "trades": 3,
+       "net5": 7.1417
+      },
+      "ONE/USDT": {
+       "trades": 5,
+       "net5": -0.9058
+      },
+      "SOL/USDT": {
+       "trades": 4,
+       "net5": 2.7633
+      },
+      "XLM/USDT": {
+       "trades": 1,
+       "net5": 3.7401
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "AAVE/USDT",
+      "ADA/USDT",
+      "AVAX/USDT",
+      "DOGE/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "VTHO/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 47,
+     "net5": 10.9984,
+     "wallet_profit_pct": 0.7130394994316045,
+     "per_pair": {
+      "AAVE/USDT": {
+       "trades": 3,
+       "net5": 0.1585
+      },
+      "ADA/USDT": {
+       "trades": 7,
+       "net5": 5.0858
+      },
+      "AVAX/USDT": {
+       "trades": 7,
+       "net5": 6.985
+      },
+      "DOGE/USDT": {
+       "trades": 6,
+       "net5": -0.8785
+      },
+      "GALA/USDT": {
+       "trades": 7,
+       "net5": -6.3768
+      },
+      "LINK/USDT": {
+       "trades": 3,
+       "net5": 7.1417
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -1.7375
+      },
+      "ONE/USDT": {
+       "trades": 5,
+       "net5": -0.9058
+      },
+      "VTHO/USDT": {
+       "trades": 6,
+       "net5": -2.2142
+      },
+      "XLM/USDT": {
+       "trades": 1,
+       "net5": 3.7401
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "AAVE/USDT",
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "GALA/USDT",
+      "HBAR/USDT",
+      "SHIB/USDT",
+      "SUI/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 48,
+     "net5": 46.0847,
+     "wallet_profit_pct": 2.123962326421327,
+     "per_pair": {
+      "AAVE/USDT": {
+       "trades": 3,
+       "net5": 0.1585
+      },
+      "AVAX/USDT": {
+       "trades": 7,
+       "net5": 6.985
+      },
+      "DOGE/USDT": {
+       "trades": 6,
+       "net5": -0.8785
+      },
+      "ETH/USDT": {
+       "trades": 7,
+       "net5": 7.8857
+      },
+      "GALA/USDT": {
+       "trades": 7,
+       "net5": -6.3768
+      },
+      "HBAR/USDT": {
+       "trades": 7,
+       "net5": 16.0531
+      },
+      "SUI/USDT": {
+       "trades": 7,
+       "net5": 8.2165
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 14.0412
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "AAVE/USDT",
+      "BNB/USDT",
+      "ETH/USDT",
+      "FLOKI/USDT",
+      "GALA/USDT",
+      "LINK/USDT",
+      "SOL/USDT",
+      "SUI/USDT",
+      "VTHO/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 49,
+     "net5": 39.6771,
+     "wallet_profit_pct": 1.868923981529197,
+     "per_pair": {
+      "AAVE/USDT": {
+       "trades": 3,
+       "net5": 0.1585
+      },
+      "ETH/USDT": {
+       "trades": 7,
+       "net5": 7.8857
+      },
+      "FLOKI/USDT": {
+       "trades": 11,
+       "net5": 18.3624
+      },
+      "GALA/USDT": {
+       "trades": 7,
+       "net5": -6.3768
+      },
+      "LINK/USDT": {
+       "trades": 3,
+       "net5": 7.1417
+      },
+      "SOL/USDT": {
+       "trades": 4,
+       "net5": 2.7633
+      },
+      "SUI/USDT": {
+       "trades": 7,
+       "net5": 8.2165
+      },
+      "VTHO/USDT": {
+       "trades": 6,
+       "net5": -2.2142
+      },
+      "XLM/USDT": {
+       "trades": 1,
+       "net5": 3.7401
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "ADA/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "HBAR/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 38,
+     "net5": 39.9746,
+     "wallet_profit_pct": 1.8231856685125756,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 7,
+       "net5": 5.0858
+      },
+      "DOGE/USDT": {
+       "trades": 6,
+       "net5": -0.8785
+      },
+      "HBAR/USDT": {
+       "trades": 7,
+       "net5": 16.0531
+      },
+      "ONE/USDT": {
+       "trades": 5,
+       "net5": -0.9058
+      },
+      "SOL/USDT": {
+       "trades": 4,
+       "net5": 2.7633
+      },
+      "VET/USDT": {
+       "trades": 4,
+       "net5": 0.0755
+      },
+      "XLM/USDT": {
+       "trades": 1,
+       "net5": 3.7401
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 14.0412
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "AVAX/USDT",
+      "FLOKI/USDT",
+      "GALA/USDT",
+      "HBAR/USDT",
+      "LTC/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 47,
+     "net5": 53.9062,
+     "wallet_profit_pct": 2.426593952299425,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 7,
+       "net5": 6.985
+      },
+      "FLOKI/USDT": {
+       "trades": 11,
+       "net5": 18.3624
+      },
+      "GALA/USDT": {
+       "trades": 7,
+       "net5": -6.3768
+      },
+      "HBAR/USDT": {
+       "trades": 7,
+       "net5": 16.0531
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -1.7375
+      },
+      "SOL/USDT": {
+       "trades": 4,
+       "net5": 2.7633
+      },
+      "VET/USDT": {
+       "trades": 4,
+       "net5": 0.0755
+      },
+      "XLM/USDT": {
+       "trades": 1,
+       "net5": 3.7401
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 14.0412
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "FLOKI/USDT",
+      "GALA/USDT",
+      "LTC/USDT",
+      "VET/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 55,
+     "net5": 43.4428,
+     "wallet_profit_pct": 2.0552578447986236,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 7,
+       "net5": 5.0858
+      },
+      "AVAX/USDT": {
+       "trades": 7,
+       "net5": 6.985
+      },
+      "DOGE/USDT": {
+       "trades": 6,
+       "net5": -0.8785
+      },
+      "ETH/USDT": {
+       "trades": 7,
+       "net5": 7.8857
+      },
+      "FLOKI/USDT": {
+       "trades": 11,
+       "net5": 18.3624
+      },
+      "GALA/USDT": {
+       "trades": 7,
+       "net5": -6.3768
+      },
+      "LTC/USDT": {
+       "trades": 2,
+       "net5": -1.7375
+      },
+      "VET/USDT": {
+       "trades": 4,
+       "net5": 0.0755
+      },
+      "XRP/USDT": {
+       "trades": 4,
+       "net5": 14.0412
+      }
+     }
+    }
+   }
+  },
+  "f10": {
+   "selected_pairs": [
+    "XRP/USDT",
+    "HBAR/USDT",
+    "VET/USDT",
+    "SUI/USDT",
+    "XLM/USDT",
+    "ONE/USDT",
+    "LTC/USDT",
+    "AAVE/USDT",
+    "AVAX/USDT",
+    "SHIB/USDT"
+   ],
+   "current": {
+    "trades": 5,
+    "net5": -1.9048,
+    "wallet_profit_pct": -0.04975437848622504,
+    "per_pair": {
+     "DOT/USDT": {
+      "trades": 1,
+      "net5": 0.7564
+     },
+     "LINK/USDT": {
+      "trades": 2,
+      "net5": -10.1727
+     },
+     "XRP/USDT": {
+      "trades": 1,
+      "net5": 3.1765
+     },
+     "ZEC/USDT": {
+      "trades": 1,
+      "net5": 4.335
+     }
+    }
+   },
+   "selected": {
+    "trades": 15,
+    "net5": 22.6516,
+    "wallet_profit_pct": 0.995948500305451,
+    "per_pair": {
+     "HBAR/USDT": {
+      "trades": 3,
+      "net5": 4.4972
+     },
+     "ONE/USDT": {
+      "trades": 3,
+      "net5": 2.8438
+     },
+     "SUI/USDT": {
+      "trades": 1,
+      "net5": 3.3731
+     },
+     "XLM/USDT": {
+      "trades": 7,
+      "net5": 8.7611
+     },
+     "XRP/USDT": {
+      "trades": 1,
+      "net5": 3.1765
+     }
+    }
+   },
+   "current_trades_hash": "e309981a81a96951",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "AAVE/USDT",
+      "BTC/USDT",
+      "HBAR/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "THETA/USDT",
+      "VET/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 14,
+     "net5": 19.2785,
+     "wallet_profit_pct": 0.8550264046334678,
+     "per_pair": {
+      "HBAR/USDT": {
+       "trades": 3,
+       "net5": 4.4972
+      },
+      "ONE/USDT": {
+       "trades": 3,
+       "net5": 2.8438
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": 8.7611
+      },
+      "XRP/USDT": {
+       "trades": 1,
+       "net5": 3.1765
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "ETH/USDT",
+      "HBAR/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "SOL/USDT",
+      "SUI/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 18,
+     "net5": 16.6897,
+     "wallet_profit_pct": 0.7739135929263117,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 3,
+       "net5": 3.5789
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": 3.4757
+      },
+      "HBAR/USDT": {
+       "trades": 3,
+       "net5": 4.4972
+      },
+      "LINK/USDT": {
+       "trades": 2,
+       "net5": -10.1727
+      },
+      "SUI/USDT": {
+       "trades": 1,
+       "net5": 3.3731
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": 8.7611
+      },
+      "XRP/USDT": {
+       "trades": 1,
+       "net5": 3.1765
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "AAVE/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "SHIB/USDT",
+      "THETA/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 20,
+     "net5": 30.3953,
+     "wallet_profit_pct": 1.3332515759610353,
+     "per_pair": {
+      "DOGE/USDT": {
+       "trades": 6,
+       "net5": 18.6117
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": 3.4757
+      },
+      "FLOKI/USDT": {
+       "trades": 10,
+       "net5": 15.3041
+      },
+      "LINK/USDT": {
+       "trades": 2,
+       "net5": -10.1727
+      },
+      "XRP/USDT": {
+       "trades": 1,
+       "net5": 3.1765
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "ADA/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 25,
+     "net5": 20.3153,
+     "wallet_profit_pct": 0.9609366138955069,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 3,
+       "net5": 3.5789
+      },
+      "FLOKI/USDT": {
+       "trades": 10,
+       "net5": 15.3041
+      },
+      "LINK/USDT": {
+       "trades": 2,
+       "net5": -10.1727
+      },
+      "ONE/USDT": {
+       "trades": 3,
+       "net5": 2.8438
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": 8.7611
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "AAVE/USDT",
+      "ADA/USDT",
+      "AVAX/USDT",
+      "DOGE/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "VET/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 31,
+     "net5": 38.927,
+     "wallet_profit_pct": 1.7404040288792115,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 3,
+       "net5": 3.5789
+      },
+      "DOGE/USDT": {
+       "trades": 6,
+       "net5": 18.6117
+      },
+      "FLOKI/USDT": {
+       "trades": 10,
+       "net5": 15.3041
+      },
+      "LINK/USDT": {
+       "trades": 2,
+       "net5": -10.1727
+      },
+      "ONE/USDT": {
+       "trades": 3,
+       "net5": 2.8438
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": 8.7611
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "AAVE/USDT",
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "FLOKI/USDT",
+      "HBAR/USDT",
+      "SHIB/USDT",
+      "SUI/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 22,
+     "net5": 48.4382,
+     "wallet_profit_pct": 2.0685275781246877,
+     "per_pair": {
+      "DOGE/USDT": {
+       "trades": 6,
+       "net5": 18.6117
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": 3.4757
+      },
+      "FLOKI/USDT": {
+       "trades": 10,
+       "net5": 15.3041
+      },
+      "HBAR/USDT": {
+       "trades": 3,
+       "net5": 4.4972
+      },
+      "SUI/USDT": {
+       "trades": 1,
+       "net5": 3.3731
+      },
+      "XRP/USDT": {
+       "trades": 1,
+       "net5": 3.1765
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "AAVE/USDT",
+      "BNB/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "SOL/USDT",
+      "SUI/USDT",
+      "VET/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 21,
+     "net5": 20.7413,
+     "wallet_profit_pct": 0.9539755845301605,
+     "per_pair": {
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": 3.4757
+      },
+      "FLOKI/USDT": {
+       "trades": 10,
+       "net5": 15.3041
+      },
+      "LINK/USDT": {
+       "trades": 2,
+       "net5": -10.1727
+      },
+      "SUI/USDT": {
+       "trades": 1,
+       "net5": 3.3731
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": 8.7611
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "ADA/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "HBAR/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "THETA/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 23,
+     "net5": 41.4692,
+     "wallet_profit_pct": 1.7956512482813387,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 3,
+       "net5": 3.5789
+      },
+      "DOGE/USDT": {
+       "trades": 6,
+       "net5": 18.6117
+      },
+      "HBAR/USDT": {
+       "trades": 3,
+       "net5": 4.4972
+      },
+      "ONE/USDT": {
+       "trades": 3,
+       "net5": 2.8438
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": 8.7611
+      },
+      "XRP/USDT": {
+       "trades": 1,
+       "net5": 3.1765
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "AVAX/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "HBAR/USDT",
+      "LTC/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "THETA/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 21,
+     "net5": 31.7388,
+     "wallet_profit_pct": 1.3954375691598795,
+     "per_pair": {
+      "FLOKI/USDT": {
+       "trades": 10,
+       "net5": 15.3041
+      },
+      "HBAR/USDT": {
+       "trades": 3,
+       "net5": 4.4972
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": 8.7611
+      },
+      "XRP/USDT": {
+       "trades": 1,
+       "net5": 3.1765
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LTC/USDT",
+      "THETA/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 21,
+     "net5": 44.1469,
+     "wallet_profit_pct": 1.8908756442953447,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 3,
+       "net5": 3.5789
+      },
+      "DOGE/USDT": {
+       "trades": 6,
+       "net5": 18.6117
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": 3.4757
+      },
+      "FLOKI/USDT": {
+       "trades": 10,
+       "net5": 15.3041
+      },
+      "XRP/USDT": {
+       "trades": 1,
+       "net5": 3.1765
+      }
+     }
+    }
+   }
+  },
+  "f11": {
+   "selected_pairs": [
+    "XRP/USDT",
+    "HBAR/USDT",
+    "VET/USDT",
+    "SUI/USDT",
+    "XLM/USDT",
+    "IOTA/USDT",
+    "AAVE/USDT",
+    "DOGE/USDT",
+    "LINK/USDT",
+    "AVAX/USDT"
+   ],
+   "current": {
+    "trades": 263,
+    "net5": -110.7448,
+    "wallet_profit_pct": -2.912091224045853,
+    "per_pair": {
+     "AAVE/USDT": {
+      "trades": 18,
+      "net5": 37.2732
+     },
+     "AVAX/USDT": {
+      "trades": 19,
+      "net5": -46.6054
+     },
+     "BCH/USDT": {
+      "trades": 9,
+      "net5": 19.0125
+     },
+     "DOT/USDT": {
+      "trades": 16,
+      "net5": -45.0548
+     },
+     "LINK/USDT": {
+      "trades": 20,
+      "net5": -11.9562
+     },
+     "LTC/USDT": {
+      "trades": 17,
+      "net5": 2.7372
+     },
+     "NEAR/USDT": {
+      "trades": 19,
+      "net5": -91.3306
+     },
+     "SOL/USDT": {
+      "trades": 18,
+      "net5": -26.7237
+     },
+     "XRP/USDT": {
+      "trades": 12,
+      "net5": -6.7106
+     },
+     "ZEC/USDT": {
+      "trades": 115,
+      "net5": 58.6136
+     }
+    }
+   },
+   "selected": {
+    "trades": 174,
+    "net5": -145.1146,
+    "wallet_profit_pct": -4.815112228898583,
+    "per_pair": {
+     "AAVE/USDT": {
+      "trades": 18,
+      "net5": 37.2732
+     },
+     "AVAX/USDT": {
+      "trades": 19,
+      "net5": -46.6054
+     },
+     "DOGE/USDT": {
+      "trades": 21,
+      "net5": -26.5525
+     },
+     "HBAR/USDT": {
+      "trades": 16,
+      "net5": -85.8945
+     },
+     "IOTA/USDT": {
+      "trades": 15,
+      "net5": 30.332
+     },
+     "LINK/USDT": {
+      "trades": 20,
+      "net5": -11.9562
+     },
+     "SUI/USDT": {
+      "trades": 24,
+      "net5": -58.841
+     },
+     "VET/USDT": {
+      "trades": 15,
+      "net5": 7.1712
+     },
+     "XLM/USDT": {
+      "trades": 14,
+      "net5": 16.669
+     },
+     "XRP/USDT": {
+      "trades": 12,
+      "net5": -6.7106
+     }
+    }
+   },
+   "current_trades_hash": "901aa3ecab3c70a0",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "AAVE/USDT",
+      "BTC/USDT",
+      "FLOKI/USDT",
+      "IOTA/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "SUI/USDT",
+      "VET/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 162,
+     "net5": 92.6834,
+     "wallet_profit_pct": 4.632101586664541,
+     "per_pair": {
+      "AAVE/USDT": {
+       "trades": 18,
+       "net5": 37.2732
+      },
+      "BTC/USDT": {
+       "trades": 3,
+       "net5": -10.0409
+      },
+      "FLOKI/USDT": {
+       "trades": 24,
+       "net5": 86.0494
+      },
+      "IOTA/USDT": {
+       "trades": 15,
+       "net5": 30.332
+      },
+      "LINK/USDT": {
+       "trades": 20,
+       "net5": -11.9562
+      },
+      "LTC/USDT": {
+       "trades": 17,
+       "net5": 2.7372
+      },
+      "SUI/USDT": {
+       "trades": 24,
+       "net5": -58.841
+      },
+      "VET/USDT": {
+       "trades": 15,
+       "net5": 7.1712
+      },
+      "XLM/USDT": {
+       "trades": 14,
+       "net5": 16.669
+      },
+      "XRP/USDT": {
+       "trades": 12,
+       "net5": -6.7106
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "DOT/USDT",
+      "FLOKI/USDT",
+      "HBAR/USDT",
+      "IOTA/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 162,
+     "net5": -113.8866,
+     "wallet_profit_pct": -3.63384505981767,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 19,
+       "net5": -35.1683
+      },
+      "AVAX/USDT": {
+       "trades": 19,
+       "net5": -46.6054
+      },
+      "DOT/USDT": {
+       "trades": 16,
+       "net5": -45.0548
+      },
+      "FLOKI/USDT": {
+       "trades": 24,
+       "net5": 86.0494
+      },
+      "HBAR/USDT": {
+       "trades": 16,
+       "net5": -85.8945
+      },
+      "IOTA/USDT": {
+       "trades": 15,
+       "net5": 30.332
+      },
+      "SHIB/USDT": {
+       "trades": 9,
+       "net5": -0.7799
+      },
+      "SOL/USDT": {
+       "trades": 18,
+       "net5": -26.7237
+      },
+      "XLM/USDT": {
+       "trades": 14,
+       "net5": 16.669
+      },
+      "XRP/USDT": {
+       "trades": 12,
+       "net5": -6.7106
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "AAVE/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "HBAR/USDT",
+      "IOTA/USDT",
+      "LTC/USDT",
+      "SUI/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 186,
+     "net5": -124.0231,
+     "wallet_profit_pct": -3.8971225608350055,
+     "per_pair": {
+      "AAVE/USDT": {
+       "trades": 18,
+       "net5": 37.2732
+      },
+      "DOGE/USDT": {
+       "trades": 21,
+       "net5": -26.5525
+      },
+      "DOT/USDT": {
+       "trades": 16,
+       "net5": -45.0548
+      },
+      "ETH/USDT": {
+       "trades": 13,
+       "net5": -13.6369
+      },
+      "FET/USDT": {
+       "trades": 34,
+       "net5": 42.3246
+      },
+      "HBAR/USDT": {
+       "trades": 16,
+       "net5": -85.8945
+      },
+      "IOTA/USDT": {
+       "trades": 15,
+       "net5": 30.332
+      },
+      "LTC/USDT": {
+       "trades": 17,
+       "net5": 2.7372
+      },
+      "SUI/USDT": {
+       "trades": 24,
+       "net5": -58.841
+      },
+      "XRP/USDT": {
+       "trades": 12,
+       "net5": -6.7106
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "ADA/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "HBAR/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "SHIB/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 161,
+     "net5": -55.2714,
+     "wallet_profit_pct": -1.284079183448617,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 19,
+       "net5": -35.1683
+      },
+      "BNB/USDT": {
+       "trades": 16,
+       "net5": 40.4745
+      },
+      "BTC/USDT": {
+       "trades": 3,
+       "net5": -10.0409
+      },
+      "ETH/USDT": {
+       "trades": 13,
+       "net5": -13.6369
+      },
+      "FET/USDT": {
+       "trades": 34,
+       "net5": 42.3246
+      },
+      "HBAR/USDT": {
+       "trades": 16,
+       "net5": -85.8945
+      },
+      "LINK/USDT": {
+       "trades": 20,
+       "net5": -11.9562
+      },
+      "LTC/USDT": {
+       "trades": 17,
+       "net5": 2.7372
+      },
+      "SHIB/USDT": {
+       "trades": 9,
+       "net5": -0.7799
+      },
+      "XLM/USDT": {
+       "trades": 14,
+       "net5": 16.669
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "AAVE/USDT",
+      "ADA/USDT",
+      "AVAX/USDT",
+      "DOGE/USDT",
+      "FET/USDT",
+      "HBAR/USDT",
+      "IOTA/USDT",
+      "LINK/USDT",
+      "VET/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 191,
+     "net5": -72.4067,
+     "wallet_profit_pct": -1.8098723046182899,
+     "per_pair": {
+      "AAVE/USDT": {
+       "trades": 18,
+       "net5": 37.2732
+      },
+      "ADA/USDT": {
+       "trades": 19,
+       "net5": -35.1683
+      },
+      "AVAX/USDT": {
+       "trades": 19,
+       "net5": -46.6054
+      },
+      "DOGE/USDT": {
+       "trades": 21,
+       "net5": -26.5525
+      },
+      "FET/USDT": {
+       "trades": 34,
+       "net5": 42.3246
+      },
+      "HBAR/USDT": {
+       "trades": 16,
+       "net5": -85.8945
+      },
+      "IOTA/USDT": {
+       "trades": 15,
+       "net5": 30.332
+      },
+      "LINK/USDT": {
+       "trades": 20,
+       "net5": -11.9562
+      },
+      "VET/USDT": {
+       "trades": 15,
+       "net5": 7.1712
+      },
+      "XLM/USDT": {
+       "trades": 14,
+       "net5": 16.669
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "AAVE/USDT",
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LTC/USDT",
+      "SOL/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 195,
+     "net5": 57.2121,
+     "wallet_profit_pct": 3.416432661841463,
+     "per_pair": {
+      "AAVE/USDT": {
+       "trades": 18,
+       "net5": 37.2732
+      },
+      "AVAX/USDT": {
+       "trades": 19,
+       "net5": -46.6054
+      },
+      "BNB/USDT": {
+       "trades": 16,
+       "net5": 40.4745
+      },
+      "DOGE/USDT": {
+       "trades": 21,
+       "net5": -26.5525
+      },
+      "DOT/USDT": {
+       "trades": 16,
+       "net5": -45.0548
+      },
+      "FET/USDT": {
+       "trades": 34,
+       "net5": 42.3246
+      },
+      "FLOKI/USDT": {
+       "trades": 24,
+       "net5": 86.0494
+      },
+      "LTC/USDT": {
+       "trades": 17,
+       "net5": 2.7372
+      },
+      "SOL/USDT": {
+       "trades": 18,
+       "net5": -26.7237
+      },
+      "XRP/USDT": {
+       "trades": 12,
+       "net5": -6.7106
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "AAVE/USDT",
+      "BNB/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "HBAR/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "XLM/USDT"
+     ],
+     "trades": 169,
+     "net5": -28.1771,
+     "wallet_profit_pct": -0.16190835295748962,
+     "per_pair": {
+      "AAVE/USDT": {
+       "trades": 18,
+       "net5": 37.2732
+      },
+      "BNB/USDT": {
+       "trades": 16,
+       "net5": 40.4745
+      },
+      "DOT/USDT": {
+       "trades": 16,
+       "net5": -45.0548
+      },
+      "ETH/USDT": {
+       "trades": 13,
+       "net5": -13.6369
+      },
+      "FET/USDT": {
+       "trades": 34,
+       "net5": 42.3246
+      },
+      "HBAR/USDT": {
+       "trades": 16,
+       "net5": -85.8945
+      },
+      "SHIB/USDT": {
+       "trades": 9,
+       "net5": -0.7799
+      },
+      "SOL/USDT": {
+       "trades": 18,
+       "net5": -26.7237
+      },
+      "VET/USDT": {
+       "trades": 15,
+       "net5": 7.1712
+      },
+      "XLM/USDT": {
+       "trades": 14,
+       "net5": 16.669
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "ADA/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "SHIB/USDT",
+      "SUI/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 163,
+     "net5": -44.5937,
+     "wallet_profit_pct": -0.8420304754259551,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 19,
+       "net5": -35.1683
+      },
+      "BTC/USDT": {
+       "trades": 3,
+       "net5": -10.0409
+      },
+      "DOGE/USDT": {
+       "trades": 21,
+       "net5": -26.5525
+      },
+      "FLOKI/USDT": {
+       "trades": 24,
+       "net5": 86.0494
+      },
+      "LINK/USDT": {
+       "trades": 20,
+       "net5": -11.9562
+      },
+      "LTC/USDT": {
+       "trades": 17,
+       "net5": 2.7372
+      },
+      "SHIB/USDT": {
+       "trades": 9,
+       "net5": -0.7799
+      },
+      "SUI/USDT": {
+       "trades": 24,
+       "net5": -58.841
+      },
+      "XLM/USDT": {
+       "trades": 14,
+       "net5": 16.669
+      },
+      "XRP/USDT": {
+       "trades": 12,
+       "net5": -6.7106
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "AVAX/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "IOTA/USDT",
+      "LTC/USDT",
+      "SHIB/USDT",
+      "SUI/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 181,
+     "net5": 51.5385,
+     "wallet_profit_pct": 3.0885661495011516,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 19,
+       "net5": -46.6054
+      },
+      "ETH/USDT": {
+       "trades": 13,
+       "net5": -13.6369
+      },
+      "FET/USDT": {
+       "trades": 34,
+       "net5": 42.3246
+      },
+      "FLOKI/USDT": {
+       "trades": 24,
+       "net5": 86.0494
+      },
+      "IOTA/USDT": {
+       "trades": 15,
+       "net5": 30.332
+      },
+      "LTC/USDT": {
+       "trades": 17,
+       "net5": 2.7372
+      },
+      "SHIB/USDT": {
+       "trades": 9,
+       "net5": -0.7799
+      },
+      "SUI/USDT": {
+       "trades": 24,
+       "net5": -58.841
+      },
+      "XLM/USDT": {
+       "trades": 14,
+       "net5": 16.669
+      },
+      "XRP/USDT": {
+       "trades": 12,
+       "net5": -6.7106
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "DOT/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "IOTA/USDT",
+      "SUI/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 176,
+     "net5": -169.9537,
+     "wallet_profit_pct": -5.79036947546081,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 19,
+       "net5": -35.1683
+      },
+      "AVAX/USDT": {
+       "trades": 19,
+       "net5": -46.6054
+      },
+      "BTC/USDT": {
+       "trades": 3,
+       "net5": -10.0409
+      },
+      "DOGE/USDT": {
+       "trades": 21,
+       "net5": -26.5525
+      },
+      "DOT/USDT": {
+       "trades": 16,
+       "net5": -45.0548
+      },
+      "ETH/USDT": {
+       "trades": 13,
+       "net5": -13.6369
+      },
+      "FET/USDT": {
+       "trades": 34,
+       "net5": 42.3246
+      },
+      "IOTA/USDT": {
+       "trades": 15,
+       "net5": 30.332
+      },
+      "SUI/USDT": {
+       "trades": 24,
+       "net5": -58.841
+      },
+      "XRP/USDT": {
+       "trades": 12,
+       "net5": -6.7106
+      }
+     }
+    }
+   }
+  },
+  "f12": {
+   "selected_pairs": [
+    "DASH/USDT",
+    "ZEC/USDT",
+    "XLM/USDT",
+    "ADA/USDT",
+    "VET/USDT",
+    "FLOKI/USDT",
+    "SUI/USDT",
+    "XRP/USDT",
+    "PEPE/USDT",
+    "FET/USDT"
+   ],
+   "current": {
+    "trades": 23,
+    "net5": 56.9727,
+    "wallet_profit_pct": 2.404972704869416,
+    "per_pair": {
+     "AAVE/USDT": {
+      "trades": 5,
+      "net5": 4.9288
+     },
+     "AVAX/USDT": {
+      "trades": 1,
+      "net5": 0.8948
+     },
+     "BCH/USDT": {
+      "trades": 1,
+      "net5": -6.6838
+     },
+     "DOT/USDT": {
+      "trades": 2,
+      "net5": 9.3894
+     },
+     "LINK/USDT": {
+      "trades": 1,
+      "net5": 0.7134
+     },
+     "LTC/USDT": {
+      "trades": 1,
+      "net5": 0.4289
+     },
+     "NEAR/USDT": {
+      "trades": 2,
+      "net5": 13.6635
+     },
+     "SOL/USDT": {
+      "trades": 3,
+      "net5": 6.3321
+     },
+     "XRP/USDT": {
+      "trades": 1,
+      "net5": 5.1311
+     },
+     "ZEC/USDT": {
+      "trades": 6,
+      "net5": 22.1746
+     }
+    }
+   },
+   "selected": {
+    "trades": 33,
+    "net5": 113.5791,
+    "wallet_profit_pct": 4.733786511642282,
+    "per_pair": {
+     "ADA/USDT": {
+      "trades": 1,
+      "net5": 3.223
+     },
+     "DASH/USDT": {
+      "trades": 13,
+      "net5": 62.7469
+     },
+     "FET/USDT": {
+      "trades": 3,
+      "net5": 12.4683
+     },
+     "FLOKI/USDT": {
+      "trades": 3,
+      "net5": 6.0191
+     },
+     "PEPE/USDT": {
+      "trades": 2,
+      "net5": 3.8878
+     },
+     "SUI/USDT": {
+      "trades": 3,
+      "net5": 4.1713
+     },
+     "VET/USDT": {
+      "trades": 1,
+      "net5": -6.2429
+     },
+     "XRP/USDT": {
+      "trades": 1,
+      "net5": 5.1311
+     },
+     "ZEC/USDT": {
+      "trades": 6,
+      "net5": 22.1746
+     }
+    }
+   },
+   "current_trades_hash": "f247ae585b3e5772",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "ADA/USDT",
+      "DASH/USDT",
+      "HBAR/USDT",
+      "LTC/USDT",
+      "PEPE/USDT",
+      "SHIB/USDT",
+      "VET/USDT",
+      "XLM/USDT",
+      "XRP/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 26,
+     "net5": 93.5791,
+     "wallet_profit_pct": 3.889653938837076,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 1,
+       "net5": 3.223
+      },
+      "DASH/USDT": {
+       "trades": 13,
+       "net5": 62.7469
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 0.4289
+      },
+      "PEPE/USDT": {
+       "trades": 2,
+       "net5": 3.8878
+      },
+      "SHIB/USDT": {
+       "trades": 1,
+       "net5": 2.2298
+      },
+      "VET/USDT": {
+       "trades": 1,
+       "net5": -6.2429
+      },
+      "XRP/USDT": {
+       "trades": 1,
+       "net5": 5.1311
+      },
+      "ZEC/USDT": {
+       "trades": 6,
+       "net5": 22.1746
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "AVAX/USDT",
+      "BNB/USDT",
+      "ETH/USDT",
+      "HBAR/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "SOL/USDT",
+      "SUI/USDT",
+      "XRP/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 17,
+     "net5": 43.283,
+     "wallet_profit_pct": 1.8261826693074685,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 1,
+       "net5": 0.8948
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": 3.4369
+      },
+      "LINK/USDT": {
+       "trades": 1,
+       "net5": 0.7134
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 0.4289
+      },
+      "SOL/USDT": {
+       "trades": 3,
+       "net5": 6.3321
+      },
+      "SUI/USDT": {
+       "trades": 3,
+       "net5": 4.1713
+      },
+      "XRP/USDT": {
+       "trades": 1,
+       "net5": 5.1311
+      },
+      "ZEC/USDT": {
+       "trades": 6,
+       "net5": 22.1746
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "ADA/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "SHIB/USDT",
+      "VET/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 19,
+     "net5": 45.7147,
+     "wallet_profit_pct": 1.933639593146821,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 1,
+       "net5": 3.223
+      },
+      "DOGE/USDT": {
+       "trades": 1,
+       "net5": 1.2636
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": 3.4369
+      },
+      "FET/USDT": {
+       "trades": 3,
+       "net5": 12.4683
+      },
+      "FLOKI/USDT": {
+       "trades": 3,
+       "net5": 6.0191
+      },
+      "LINK/USDT": {
+       "trades": 1,
+       "net5": 0.7134
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 0.4289
+      },
+      "SHIB/USDT": {
+       "trades": 1,
+       "net5": 2.2298
+      },
+      "VET/USDT": {
+       "trades": 1,
+       "net5": -6.2429
+      },
+      "ZEC/USDT": {
+       "trades": 6,
+       "net5": 22.1746
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "AVAX/USDT",
+      "BTC/USDT",
+      "DASH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "PEPE/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 28,
+     "net5": 100.4234,
+     "wallet_profit_pct": 4.177044650292984,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 1,
+       "net5": 0.8948
+      },
+      "DASH/USDT": {
+       "trades": 13,
+       "net5": 62.7469
+      },
+      "FET/USDT": {
+       "trades": 3,
+       "net5": 12.4683
+      },
+      "FLOKI/USDT": {
+       "trades": 3,
+       "net5": 6.0191
+      },
+      "LINK/USDT": {
+       "trades": 1,
+       "net5": 0.7134
+      },
+      "PEPE/USDT": {
+       "trades": 2,
+       "net5": 3.8878
+      },
+      "SHIB/USDT": {
+       "trades": 1,
+       "net5": 2.2298
+      },
+      "SOL/USDT": {
+       "trades": 3,
+       "net5": 6.3321
+      },
+      "XRP/USDT": {
+       "trades": 1,
+       "net5": 5.1311
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DOGE/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "PEPE/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 11,
+     "net5": 21.5617,
+     "wallet_profit_pct": 0.923243961380653,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 1,
+       "net5": 3.223
+      },
+      "AVAX/USDT": {
+       "trades": 1,
+       "net5": 0.8948
+      },
+      "DOGE/USDT": {
+       "trades": 1,
+       "net5": 1.2636
+      },
+      "FLOKI/USDT": {
+       "trades": 3,
+       "net5": 6.0191
+      },
+      "LINK/USDT": {
+       "trades": 1,
+       "net5": 0.7134
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 0.4289
+      },
+      "PEPE/USDT": {
+       "trades": 2,
+       "net5": 3.8878
+      },
+      "XRP/USDT": {
+       "trades": 1,
+       "net5": 5.1311
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "ADA/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "FLOKI/USDT",
+      "HBAR/USDT",
+      "SHIB/USDT",
+      "SUI/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 16,
+     "net5": 42.5183,
+     "wallet_profit_pct": 1.791508195965605,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 1,
+       "net5": 3.223
+      },
+      "DOGE/USDT": {
+       "trades": 1,
+       "net5": 1.2636
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": 3.4369
+      },
+      "FLOKI/USDT": {
+       "trades": 3,
+       "net5": 6.0191
+      },
+      "SHIB/USDT": {
+       "trades": 1,
+       "net5": 2.2298
+      },
+      "SUI/USDT": {
+       "trades": 3,
+       "net5": 4.1713
+      },
+      "ZEC/USDT": {
+       "trades": 6,
+       "net5": 22.1746
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "ADA/USDT",
+      "BTC/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LINK/USDT",
+      "SOL/USDT",
+      "SUI/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 16,
+     "net5": 41.4952,
+     "wallet_profit_pct": 1.754104018470381,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 1,
+       "net5": 3.223
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": 3.4369
+      },
+      "FET/USDT": {
+       "trades": 3,
+       "net5": 12.4683
+      },
+      "FLOKI/USDT": {
+       "trades": 3,
+       "net5": 6.0191
+      },
+      "LINK/USDT": {
+       "trades": 1,
+       "net5": 0.7134
+      },
+      "SOL/USDT": {
+       "trades": 3,
+       "net5": 6.3321
+      },
+      "SUI/USDT": {
+       "trades": 3,
+       "net5": 4.1713
+      },
+      "XRP/USDT": {
+       "trades": 1,
+       "net5": 5.1311
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "AVAX/USDT",
+      "DASH/USDT",
+      "DOGE/USDT",
+      "HBAR/USDT",
+      "PEPE/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "XRP/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 29,
+     "net5": 98.4178,
+     "wallet_profit_pct": 4.101115917855909,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 1,
+       "net5": 0.8948
+      },
+      "DASH/USDT": {
+       "trades": 13,
+       "net5": 62.7469
+      },
+      "DOGE/USDT": {
+       "trades": 1,
+       "net5": 1.2636
+      },
+      "PEPE/USDT": {
+       "trades": 2,
+       "net5": 3.8878
+      },
+      "SHIB/USDT": {
+       "trades": 1,
+       "net5": 2.2298
+      },
+      "SOL/USDT": {
+       "trades": 3,
+       "net5": 6.3321
+      },
+      "VET/USDT": {
+       "trades": 1,
+       "net5": -6.2429
+      },
+      "XRP/USDT": {
+       "trades": 1,
+       "net5": 5.1311
+      },
+      "ZEC/USDT": {
+       "trades": 6,
+       "net5": 22.1746
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "BNB/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "HBAR/USDT",
+      "LTC/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "VET/USDT",
+      "XRP/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 19,
+     "net5": 48.541,
+     "wallet_profit_pct": 2.0466889778519213,
+     "per_pair": {
+      "FET/USDT": {
+       "trades": 3,
+       "net5": 12.4683
+      },
+      "FLOKI/USDT": {
+       "trades": 3,
+       "net5": 6.0191
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 0.4289
+      },
+      "SHIB/USDT": {
+       "trades": 1,
+       "net5": 2.2298
+      },
+      "SOL/USDT": {
+       "trades": 3,
+       "net5": 6.3321
+      },
+      "VET/USDT": {
+       "trades": 1,
+       "net5": -6.2429
+      },
+      "XRP/USDT": {
+       "trades": 1,
+       "net5": 5.1311
+      },
+      "ZEC/USDT": {
+       "trades": 6,
+       "net5": 22.1746
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "AVAX/USDT",
+      "BNB/USDT",
+      "DASH/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "FET/USDT",
+      "FLOKI/USDT",
+      "LTC/USDT",
+      "VET/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 30,
+     "net5": 103.1902,
+     "wallet_profit_pct": 4.297715823858122,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 1,
+       "net5": 0.8948
+      },
+      "DASH/USDT": {
+       "trades": 13,
+       "net5": 62.7469
+      },
+      "DOGE/USDT": {
+       "trades": 1,
+       "net5": 1.2636
+      },
+      "ETH/USDT": {
+       "trades": 1,
+       "net5": 3.4369
+      },
+      "FET/USDT": {
+       "trades": 3,
+       "net5": 12.4683
+      },
+      "FLOKI/USDT": {
+       "trades": 3,
+       "net5": 6.0191
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 0.4289
+      },
+      "VET/USDT": {
+       "trades": 1,
+       "net5": -6.2429
+      },
+      "ZEC/USDT": {
+       "trades": 6,
+       "net5": 22.1746
+      }
+     }
+    }
+   }
+  },
+  "f13": {
+   "selected_pairs": [
+    "ZEC/USDT",
+    "PENGU/USDT",
+    "ONE/USDT",
+    "PEPE/USDT",
+    "ADA/USDT",
+    "XLM/USDT",
+    "XRP/USDT",
+    "DOGE/USDT",
+    "HBAR/USDT",
+    "AVAX/USDT"
+   ],
+   "current": {
+    "trades": 43,
+    "net5": -37.5693,
+    "wallet_profit_pct": -1.2527811846214791,
+    "per_pair": {
+     "AAVE/USDT": {
+      "trades": 2,
+      "net5": -17.121
+     },
+     "AVAX/USDT": {
+      "trades": 1,
+      "net5": 5.0449
+     },
+     "BCH/USDT": {
+      "trades": 5,
+      "net5": 0.7962
+     },
+     "LTC/USDT": {
+      "trades": 1,
+      "net5": 4.0093
+     },
+     "NEAR/USDT": {
+      "trades": 11,
+      "net5": -20.313
+     },
+     "ZEC/USDT": {
+      "trades": 23,
+      "net5": -9.9857
+     }
+    }
+   },
+   "selected": {
+    "trades": 42,
+    "net5": -46.1721,
+    "wallet_profit_pct": -1.6076318935670095,
+    "per_pair": {
+     "ADA/USDT": {
+      "trades": 2,
+      "net5": -7.1493
+     },
+     "AVAX/USDT": {
+      "trades": 1,
+      "net5": 5.0449
+     },
+     "HBAR/USDT": {
+      "trades": 1,
+      "net5": -11.1286
+     },
+     "ONE/USDT": {
+      "trades": 4,
+      "net5": -2.9753
+     },
+     "PENGU/USDT": {
+      "trades": 4,
+      "net5": 10.9487
+     },
+     "XLM/USDT": {
+      "trades": 7,
+      "net5": -30.9267
+     },
+     "ZEC/USDT": {
+      "trades": 23,
+      "net5": -9.9857
+     }
+    }
+   },
+   "current_trades_hash": "0911d58f849b65e9",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "ADA/USDT",
+      "BTC/USDT",
+      "LTC/USDT",
+      "PAXG/USDT",
+      "PENGU/USDT",
+      "PEPE/USDT",
+      "SUI/USDT",
+      "XLM/USDT",
+      "XRP/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 39,
+     "net5": -34.612,
+     "wallet_profit_pct": -1.1601908666786958,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": -7.1493
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 4.0093
+      },
+      "PENGU/USDT": {
+       "trades": 4,
+       "net5": 10.9487
+      },
+      "SUI/USDT": {
+       "trades": 2,
+       "net5": -1.5082
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": -30.9267
+      },
+      "ZEC/USDT": {
+       "trades": 23,
+       "net5": -9.9857
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "AVAX/USDT",
+      "BCH/USDT",
+      "ETH/USDT",
+      "LTC/USDT",
+      "ONE/USDT",
+      "PAXG/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "XRP/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 34,
+     "net5": -3.1106,
+     "wallet_profit_pct": 0.07283363182500166,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 1,
+       "net5": 5.0449
+      },
+      "BCH/USDT": {
+       "trades": 5,
+       "net5": 0.7962
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 4.0093
+      },
+      "ONE/USDT": {
+       "trades": 4,
+       "net5": -2.9753
+      },
+      "ZEC/USDT": {
+       "trades": 23,
+       "net5": -9.9857
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "ADA/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "HBAR/USDT",
+      "LINK/USDT",
+      "ONE/USDT",
+      "PAXG/USDT",
+      "PEPE/USDT",
+      "SUI/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 32,
+     "net5": -32.7472,
+     "wallet_profit_pct": -1.1240582661561282,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": -7.1493
+      },
+      "HBAR/USDT": {
+       "trades": 1,
+       "net5": -11.1286
+      },
+      "ONE/USDT": {
+       "trades": 4,
+       "net5": -2.9753
+      },
+      "SUI/USDT": {
+       "trades": 2,
+       "net5": -1.5082
+      },
+      "ZEC/USDT": {
+       "trades": 23,
+       "net5": -9.9857
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "AVAX/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "HBAR/USDT",
+      "LINK/USDT",
+      "ONE/USDT",
+      "PENGU/USDT",
+      "PEPE/USDT",
+      "SHIB/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 10,
+     "net5": 1.8897,
+     "wallet_profit_pct": 0.129768915571792,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 1,
+       "net5": 5.0449
+      },
+      "HBAR/USDT": {
+       "trades": 1,
+       "net5": -11.1286
+      },
+      "ONE/USDT": {
+       "trades": 4,
+       "net5": -2.9753
+      },
+      "PENGU/USDT": {
+       "trades": 4,
+       "net5": 10.9487
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "BCH/USDT",
+      "DOGE/USDT",
+      "LINK/USDT",
+      "ONE/USDT",
+      "PAXG/USDT",
+      "PENGU/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 23,
+     "net5": -24.2615,
+     "wallet_profit_pct": -0.8426522141977884,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": -7.1493
+      },
+      "AVAX/USDT": {
+       "trades": 1,
+       "net5": 5.0449
+      },
+      "BCH/USDT": {
+       "trades": 5,
+       "net5": 0.7962
+      },
+      "ONE/USDT": {
+       "trades": 4,
+       "net5": -2.9753
+      },
+      "PENGU/USDT": {
+       "trades": 4,
+       "net5": 10.9487
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": -30.9267
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "ADA/USDT",
+      "BCH/USDT",
+      "BNB/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "PEPE/USDT",
+      "SOL/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 31,
+     "net5": -12.3296,
+     "wallet_profit_pct": -0.3108624153704449,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": -7.1493
+      },
+      "BCH/USDT": {
+       "trades": 5,
+       "net5": 0.7962
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 4.0093
+      },
+      "ZEC/USDT": {
+       "trades": 23,
+       "net5": -9.9857
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "ADA/USDT",
+      "BNB/USDT",
+      "ETH/USDT",
+      "HBAR/USDT",
+      "LINK/USDT",
+      "ONE/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 14,
+     "net5": -52.1799,
+     "wallet_profit_pct": -2.0100843911656017,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 2,
+       "net5": -7.1493
+      },
+      "HBAR/USDT": {
+       "trades": 1,
+       "net5": -11.1286
+      },
+      "ONE/USDT": {
+       "trades": 4,
+       "net5": -2.9753
+      },
+      "XLM/USDT": {
+       "trades": 7,
+       "net5": -30.9267
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "AVAX/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "LTC/USDT",
+      "PENGU/USDT",
+      "PEPE/USDT",
+      "SHIB/USDT",
+      "SUI/USDT",
+      "XRP/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 31,
+     "net5": 8.5089,
+     "wallet_profit_pct": 0.520470482343719,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 1,
+       "net5": 5.0449
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 4.0093
+      },
+      "PENGU/USDT": {
+       "trades": 4,
+       "net5": 10.9487
+      },
+      "SUI/USDT": {
+       "trades": 2,
+       "net5": -1.5082
+      },
+      "ZEC/USDT": {
+       "trades": 23,
+       "net5": -9.9857
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "BCH/USDT",
+      "HBAR/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "PAXG/USDT",
+      "PEPE/USDT",
+      "SHIB/USDT",
+      "SUI/USDT",
+      "XRP/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 32,
+     "net5": -17.8171,
+     "wallet_profit_pct": -0.5243637351501932,
+     "per_pair": {
+      "BCH/USDT": {
+       "trades": 5,
+       "net5": 0.7962
+      },
+      "HBAR/USDT": {
+       "trades": 1,
+       "net5": -11.1286
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 4.0093
+      },
+      "SUI/USDT": {
+       "trades": 2,
+       "net5": -1.5082
+      },
+      "ZEC/USDT": {
+       "trades": 23,
+       "net5": -9.9857
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "AVAX/USDT",
+      "BCH/USDT",
+      "BTC/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "HBAR/USDT",
+      "LINK/USDT",
+      "PAXG/USDT",
+      "SUI/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 32,
+     "net5": -16.7815,
+     "wallet_profit_pct": -0.4829156467793725,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 1,
+       "net5": 5.0449
+      },
+      "BCH/USDT": {
+       "trades": 5,
+       "net5": 0.7962
+      },
+      "HBAR/USDT": {
+       "trades": 1,
+       "net5": -11.1286
+      },
+      "SUI/USDT": {
+       "trades": 2,
+       "net5": -1.5082
+      },
+      "ZEC/USDT": {
+       "trades": 23,
+       "net5": -9.9857
+      }
+     }
+    }
+   }
+  },
+  "f14": {
+   "selected_pairs": [
+    "PENGU/USDT",
+    "DASH/USDT",
+    "ZEC/USDT",
+    "HYPE/USDT",
+    "BCH/USDT",
+    "ADA/USDT",
+    "ICP/USDT",
+    "XLM/USDT",
+    "DOGE/USDT",
+    "AVAX/USDT"
+   ],
+   "current": {
+    "trades": 20,
+    "net5": -44.7909,
+    "wallet_profit_pct": -1.6744991685467854,
+    "per_pair": {
+     "AAVE/USDT": {
+      "trades": 1,
+      "net5": 2.8952
+     },
+     "AVAX/USDT": {
+      "trades": 3,
+      "net5": -3.0928
+     },
+     "BCH/USDT": {
+      "trades": 1,
+      "net5": -0.0252
+     },
+     "DOT/USDT": {
+      "trades": 1,
+      "net5": -10.7737
+     },
+     "LINK/USDT": {
+      "trades": 1,
+      "net5": -4.6151
+     },
+     "LTC/USDT": {
+      "trades": 1,
+      "net5": 2.9655
+     },
+     "NEAR/USDT": {
+      "trades": 4,
+      "net5": -33.7127
+     },
+     "SOL/USDT": {
+      "trades": 1,
+      "net5": 0.6978
+     },
+     "XRP/USDT": {
+      "trades": 3,
+      "net5": -1.7782
+     },
+     "ZEC/USDT": {
+      "trades": 4,
+      "net5": 2.6482
+     }
+    }
+   },
+   "selected": {
+    "trades": 41,
+    "net5": 62.222,
+    "wallet_profit_pct": 2.7254928720008245,
+    "per_pair": {
+     "ADA/USDT": {
+      "trades": 3,
+      "net5": 1.5702
+     },
+     "AVAX/USDT": {
+      "trades": 3,
+      "net5": -3.0928
+     },
+     "BCH/USDT": {
+      "trades": 1,
+      "net5": -0.0252
+     },
+     "DASH/USDT": {
+      "trades": 12,
+      "net5": 42.8168
+     },
+     "DOGE/USDT": {
+      "trades": 4,
+      "net5": 15.116
+     },
+     "HYPE/USDT": {
+      "trades": 2,
+      "net5": 6.1994
+     },
+     "ICP/USDT": {
+      "trades": 1,
+      "net5": 3.5394
+     },
+     "PENGU/USDT": {
+      "trades": 5,
+      "net5": 6.3896
+     },
+     "XLM/USDT": {
+      "trades": 6,
+      "net5": -12.9397
+     },
+     "ZEC/USDT": {
+      "trades": 4,
+      "net5": 2.6482
+     }
+    }
+   },
+   "current_trades_hash": "1409c7600b90e819",
+   "current_wallet_vs_reproduction_pp": 0.0,
+   "random": {
+    "701": {
+     "pairs": [
+      "ADA/USDT",
+      "BTC/USDT",
+      "HYPE/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "PENGU/USDT",
+      "SUI/USDT",
+      "XLM/USDT",
+      "XRP/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 27,
+     "net5": -8.4852,
+     "wallet_profit_pct": -0.18503126170943887,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 3,
+       "net5": 1.5702
+      },
+      "HYPE/USDT": {
+       "trades": 2,
+       "net5": 6.1994
+      },
+      "LINK/USDT": {
+       "trades": 1,
+       "net5": -4.6151
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 2.9655
+      },
+      "PENGU/USDT": {
+       "trades": 5,
+       "net5": 6.3896
+      },
+      "SUI/USDT": {
+       "trades": 2,
+       "net5": -8.9253
+      },
+      "XLM/USDT": {
+       "trades": 6,
+       "net5": -12.9397
+      },
+      "XRP/USDT": {
+       "trades": 3,
+       "net5": -1.7782
+      },
+      "ZEC/USDT": {
+       "trades": 4,
+       "net5": 2.6482
+      }
+     }
+    },
+    "702": {
+     "pairs": [
+      "AVAX/USDT",
+      "BCH/USDT",
+      "DOGE/USDT",
+      "HYPE/USDT",
+      "ICP/USDT",
+      "LINK/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "XRP/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 20,
+     "net5": 18.6895,
+     "wallet_profit_pct": 0.8647214319174433,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 3,
+       "net5": -3.0928
+      },
+      "BCH/USDT": {
+       "trades": 1,
+       "net5": -0.0252
+      },
+      "DOGE/USDT": {
+       "trades": 4,
+       "net5": 15.116
+      },
+      "HYPE/USDT": {
+       "trades": 2,
+       "net5": 6.1994
+      },
+      "ICP/USDT": {
+       "trades": 1,
+       "net5": 3.5394
+      },
+      "LINK/USDT": {
+       "trades": 1,
+       "net5": -4.6151
+      },
+      "SOL/USDT": {
+       "trades": 1,
+       "net5": 0.6978
+      },
+      "XRP/USDT": {
+       "trades": 3,
+       "net5": -1.7782
+      },
+      "ZEC/USDT": {
+       "trades": 4,
+       "net5": 2.6482
+      }
+     }
+    },
+    "703": {
+     "pairs": [
+      "ADA/USDT",
+      "DASH/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "HBAR/USDT",
+      "ICP/USDT",
+      "LINK/USDT",
+      "PENGU/USDT",
+      "SUI/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 33,
+     "net5": 53.2811,
+     "wallet_profit_pct": 2.31908401408928,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 3,
+       "net5": 1.5702
+      },
+      "DASH/USDT": {
+       "trades": 12,
+       "net5": 42.8168
+      },
+      "DOGE/USDT": {
+       "trades": 4,
+       "net5": 15.116
+      },
+      "HBAR/USDT": {
+       "trades": 1,
+       "net5": -5.2587
+      },
+      "ICP/USDT": {
+       "trades": 1,
+       "net5": 3.5394
+      },
+      "LINK/USDT": {
+       "trades": 1,
+       "net5": -4.6151
+      },
+      "PENGU/USDT": {
+       "trades": 5,
+       "net5": 6.3896
+      },
+      "SUI/USDT": {
+       "trades": 2,
+       "net5": -8.9253
+      },
+      "ZEC/USDT": {
+       "trades": 4,
+       "net5": 2.6482
+      }
+     }
+    },
+    "704": {
+     "pairs": [
+      "AVAX/USDT",
+      "BNB/USDT",
+      "BTC/USDT",
+      "ETH/USDT",
+      "HBAR/USDT",
+      "ICP/USDT",
+      "LTC/USDT",
+      "PENGU/USDT",
+      "SHIB/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 14,
+     "net5": 2.7648,
+     "wallet_profit_pct": 0.19139879227038942,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 3,
+       "net5": -3.0928
+      },
+      "HBAR/USDT": {
+       "trades": 1,
+       "net5": -5.2587
+      },
+      "ICP/USDT": {
+       "trades": 1,
+       "net5": 3.5394
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 2.9655
+      },
+      "PENGU/USDT": {
+       "trades": 5,
+       "net5": 6.3896
+      },
+      "XRP/USDT": {
+       "trades": 3,
+       "net5": -1.7782
+      }
+     }
+    },
+    "705": {
+     "pairs": [
+      "ADA/USDT",
+      "AVAX/USDT",
+      "BCH/USDT",
+      "DASH/USDT",
+      "HBAR/USDT",
+      "ICP/USDT",
+      "LINK/USDT",
+      "LTC/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 32,
+     "net5": 23.1823,
+     "wallet_profit_pct": 1.1123245820982994,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 3,
+       "net5": 1.5702
+      },
+      "AVAX/USDT": {
+       "trades": 3,
+       "net5": -3.0928
+      },
+      "BCH/USDT": {
+       "trades": 1,
+       "net5": -0.0252
+      },
+      "DASH/USDT": {
+       "trades": 12,
+       "net5": 42.8168
+      },
+      "HBAR/USDT": {
+       "trades": 1,
+       "net5": -5.2587
+      },
+      "ICP/USDT": {
+       "trades": 1,
+       "net5": 3.5394
+      },
+      "LINK/USDT": {
+       "trades": 1,
+       "net5": -4.6151
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 2.9655
+      },
+      "XLM/USDT": {
+       "trades": 6,
+       "net5": -12.9397
+      },
+      "XRP/USDT": {
+       "trades": 3,
+       "net5": -1.7782
+      }
+     }
+    },
+    "706": {
+     "pairs": [
+      "ADA/USDT",
+      "BCH/USDT",
+      "BNB/USDT",
+      "DASH/USDT",
+      "DOGE/USDT",
+      "HBAR/USDT",
+      "HYPE/USDT",
+      "PENGU/USDT",
+      "SOL/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 33,
+     "net5": 70.1541,
+     "wallet_profit_pct": 2.9947785182845887,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 3,
+       "net5": 1.5702
+      },
+      "BCH/USDT": {
+       "trades": 1,
+       "net5": -0.0252
+      },
+      "DASH/USDT": {
+       "trades": 12,
+       "net5": 42.8168
+      },
+      "DOGE/USDT": {
+       "trades": 4,
+       "net5": 15.116
+      },
+      "HBAR/USDT": {
+       "trades": 1,
+       "net5": -5.2587
+      },
+      "HYPE/USDT": {
+       "trades": 2,
+       "net5": 6.1994
+      },
+      "PENGU/USDT": {
+       "trades": 5,
+       "net5": 6.3896
+      },
+      "SOL/USDT": {
+       "trades": 1,
+       "net5": 0.6978
+      },
+      "ZEC/USDT": {
+       "trades": 4,
+       "net5": 2.6482
+      }
+     }
+    },
+    "707": {
+     "pairs": [
+      "ADA/USDT",
+      "BNB/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "HBAR/USDT",
+      "ICP/USDT",
+      "SHIB/USDT",
+      "SOL/USDT",
+      "XLM/USDT",
+      "XRP/USDT"
+     ],
+     "trades": 19,
+     "net5": 0.9467,
+     "wallet_profit_pct": 0.15029744387081598,
+     "per_pair": {
+      "ADA/USDT": {
+       "trades": 3,
+       "net5": 1.5702
+      },
+      "DOGE/USDT": {
+       "trades": 4,
+       "net5": 15.116
+      },
+      "HBAR/USDT": {
+       "trades": 1,
+       "net5": -5.2587
+      },
+      "ICP/USDT": {
+       "trades": 1,
+       "net5": 3.5394
+      },
+      "SOL/USDT": {
+       "trades": 1,
+       "net5": 0.6978
+      },
+      "XLM/USDT": {
+       "trades": 6,
+       "net5": -12.9397
+      },
+      "XRP/USDT": {
+       "trades": 3,
+       "net5": -1.7782
+      }
+     }
+    },
+    "708": {
+     "pairs": [
+      "AVAX/USDT",
+      "BTC/USDT",
+      "DASH/USDT",
+      "HYPE/USDT",
+      "LTC/USDT",
+      "PENGU/USDT",
+      "SHIB/USDT",
+      "SUI/USDT",
+      "XRP/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 32,
+     "net5": 47.2233,
+     "wallet_profit_pct": 2.0731184627884787,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 3,
+       "net5": -3.0928
+      },
+      "DASH/USDT": {
+       "trades": 12,
+       "net5": 42.8168
+      },
+      "HYPE/USDT": {
+       "trades": 2,
+       "net5": 6.1994
+      },
+      "LTC/USDT": {
+       "trades": 1,
+       "net5": 2.9655
+      },
+      "PENGU/USDT": {
+       "trades": 5,
+       "net5": 6.3896
+      },
+      "SUI/USDT": {
+       "trades": 2,
+       "net5": -8.9253
+      },
+      "XRP/USDT": {
+       "trades": 3,
+       "net5": -1.7782
+      },
+      "ZEC/USDT": {
+       "trades": 4,
+       "net5": 2.6482
+      }
+     }
+    },
+    "709": {
+     "pairs": [
+      "BCH/USDT",
+      "ETH/USDT",
+      "HBAR/USDT",
+      "HYPE/USDT",
+      "LINK/USDT",
+      "PENGU/USDT",
+      "SHIB/USDT",
+      "SUI/USDT",
+      "XRP/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 19,
+     "net5": -5.3652,
+     "wallet_profit_pct": -0.10665967389717576,
+     "per_pair": {
+      "BCH/USDT": {
+       "trades": 1,
+       "net5": -0.0252
+      },
+      "HBAR/USDT": {
+       "trades": 1,
+       "net5": -5.2587
+      },
+      "HYPE/USDT": {
+       "trades": 2,
+       "net5": 6.1994
+      },
+      "LINK/USDT": {
+       "trades": 1,
+       "net5": -4.6151
+      },
+      "PENGU/USDT": {
+       "trades": 5,
+       "net5": 6.3896
+      },
+      "SUI/USDT": {
+       "trades": 2,
+       "net5": -8.9253
+      },
+      "XRP/USDT": {
+       "trades": 3,
+       "net5": -1.7782
+      },
+      "ZEC/USDT": {
+       "trades": 4,
+       "net5": 2.6482
+      }
+     }
+    },
+    "710": {
+     "pairs": [
+      "AVAX/USDT",
+      "BCH/USDT",
+      "BTC/USDT",
+      "DASH/USDT",
+      "DOGE/USDT",
+      "ETH/USDT",
+      "HBAR/USDT",
+      "LINK/USDT",
+      "SUI/USDT",
+      "ZEC/USDT"
+     ],
+     "trades": 28,
+     "net5": 38.664,
+     "wallet_profit_pct": 1.7091637366510943,
+     "per_pair": {
+      "AVAX/USDT": {
+       "trades": 3,
+       "net5": -3.0928
+      },
+      "BCH/USDT": {
+       "trades": 1,
+       "net5": -0.0252
+      },
+      "DASH/USDT": {
+       "trades": 12,
+       "net5": 42.8168
+      },
+      "DOGE/USDT": {
+       "trades": 4,
+       "net5": 15.116
+      },
+      "HBAR/USDT": {
+       "trades": 1,
+       "net5": -5.2587
+      },
+      "LINK/USDT": {
+       "trades": 1,
+       "net5": -4.6151
+      },
+      "SUI/USDT": {
+       "trades": 2,
+       "net5": -8.9253
+      },
+      "ZEC/USDT": {
+       "trades": 4,
+       "net5": 2.6482
+      }
+     }
+    }
+   }
+  }
+ }
+}

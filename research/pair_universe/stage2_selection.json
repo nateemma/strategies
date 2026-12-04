@@ -1,0 +1,1704 @@
+{
+ "book": "w_free_b150w",
+ "run": "pu1",
+ "rule": {
+  "trail_days": 365,
+  "min_trades": 15,
+  "top_k": 10,
+  "slippage_bp_per_side": 5.0,
+  "ties": "pair name"
+ },
+ "folds": {
+  "f00": {
+   "window": [
+    "2022-01-01 00:00:00+00:00",
+    "2023-01-01 00:00:00+00:00"
+   ],
+   "scores": {
+    "AAVE/USDT": {
+     "trades": 32,
+     "net5": -42.1382
+    },
+    "ADA/USDT": {
+     "trades": 14,
+     "net5": -29.0503
+    },
+    "ATOM/USDT": {
+     "trades": 27,
+     "net5": 19.8417
+    },
+    "AVAX/USDT": {
+     "trades": 36,
+     "net5": 86.8518
+    },
+    "BAND/USDT": {
+     "trades": 41,
+     "net5": -29.54
+    },
+    "BNB/USDT": {
+     "trades": 6,
+     "net5": -57.6302
+    },
+    "BTC/USDT": {
+     "trades": 2,
+     "net5": 7.8525
+    },
+    "CRV/USDT": {
+     "trades": 35,
+     "net5": -9.3086
+    },
+    "DOGE/USDT": {
+     "trades": 29,
+     "net5": 55.3278
+    },
+    "DOT/USDT": {
+     "trades": 17,
+     "net5": 7.1417
+    },
+    "ETC/USDT": {
+     "trades": 24,
+     "net5": -4.2448
+    },
+    "ETH/USDT": {
+     "trades": 15,
+     "net5": 13.5713
+    },
+    "LTC/USDT": {
+     "trades": 14,
+     "net5": -13.5632
+    },
+    "ONE/USDT": {
+     "trades": 42,
+     "net5": 52.6224
+    },
+    "SHIB/USDT": {
+     "trades": 24,
+     "net5": 6.3784
+    },
+    "SOL/USDT": {
+     "trades": 51,
+     "net5": 61.7975
+    },
+    "UNI/USDT": {
+     "trades": 21,
+     "net5": -35.3671
+    },
+    "VET/USDT": {
+     "trades": 17,
+     "net5": -25.9502
+    },
+    "VTHO/USDT": {
+     "trades": 30,
+     "net5": -32.7399
+    },
+    "XLM/USDT": {
+     "trades": 7,
+     "net5": -3.5965
+    }
+   },
+   "selected": [
+    "AVAX/USDT",
+    "SOL/USDT",
+    "DOGE/USDT",
+    "ONE/USDT",
+    "ATOM/USDT",
+    "ETH/USDT",
+    "DOT/USDT",
+    "SHIB/USDT",
+    "ETC/USDT",
+    "CRV/USDT"
+   ],
+   "unranked": [
+    "ADA/USDT",
+    "BNB/USDT",
+    "BTC/USDT",
+    "LTC/USDT",
+    "XLM/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "AVAX/USDT",
+    "DOT/USDT",
+    "SOL/USDT"
+   ]
+  },
+  "f01": {
+   "window": [
+    "2022-04-01 00:00:00+00:00",
+    "2023-04-01 00:00:00+00:00"
+   ],
+   "scores": {
+    "ADA/USDT": {
+     "trades": 33,
+     "net5": 16.4402
+    },
+    "ALGO/USDT": {
+     "trades": 36,
+     "net5": -24.0271
+    },
+    "APE/USDT": {
+     "trades": 103,
+     "net5": -53.3094
+    },
+    "ATOM/USDT": {
+     "trades": 49,
+     "net5": -6.5449
+    },
+    "AVAX/USDT": {
+     "trades": 66,
+     "net5": -12.9356
+    },
+    "BNB/USDT": {
+     "trades": 21,
+     "net5": -22.9337
+    },
+    "BTC/USDT": {
+     "trades": 14,
+     "net5": -9.5757
+    },
+    "DOGE/USDT": {
+     "trades": 57,
+     "net5": -40.4993
+    },
+    "DOT/USDT": {
+     "trades": 37,
+     "net5": 24.3121
+    },
+    "ETH/USDT": {
+     "trades": 25,
+     "net5": -32.3756
+    },
+    "GALA/USDT": {
+     "trades": 94,
+     "net5": 98.659
+    },
+    "LINK/USDT": {
+     "trades": 50,
+     "net5": 5.7864
+    },
+    "LTC/USDT": {
+     "trades": 35,
+     "net5": -29.9276
+    },
+    "NEAR/USDT": {
+     "trades": 64,
+     "net5": -42.8788
+    },
+    "ONE/USDT": {
+     "trades": 69,
+     "net5": 40.5376
+    },
+    "SHIB/USDT": {
+     "trades": 46,
+     "net5": -1.7846
+    },
+    "SOL/USDT": {
+     "trades": 91,
+     "net5": 85.899
+    },
+    "UNI/USDT": {
+     "trades": 42,
+     "net5": -20.5494
+    },
+    "VET/USDT": {
+     "trades": 40,
+     "net5": 19.3839
+    },
+    "VTHO/USDT": {
+     "trades": 69,
+     "net5": -26.5395
+    }
+   },
+   "selected": [
+    "GALA/USDT",
+    "SOL/USDT",
+    "ONE/USDT",
+    "DOT/USDT",
+    "VET/USDT",
+    "ADA/USDT",
+    "LINK/USDT",
+    "SHIB/USDT",
+    "ATOM/USDT",
+    "AVAX/USDT"
+   ],
+   "unranked": [
+    "BTC/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "AVAX/USDT",
+    "DOT/USDT",
+    "LINK/USDT",
+    "SOL/USDT"
+   ]
+  },
+  "f02": {
+   "window": [
+    "2022-06-30 00:00:00+00:00",
+    "2023-06-30 00:00:00+00:00"
+   ],
+   "scores": {
+    "ADA/USDT": {
+     "trades": 7,
+     "net5": 8.964
+    },
+    "ATOM/USDT": {
+     "trades": 10,
+     "net5": -14.1772
+    },
+    "AVAX/USDT": {
+     "trades": 15,
+     "net5": -17.1588
+    },
+    "BNB/USDT": {
+     "trades": 6,
+     "net5": -19.4285
+    },
+    "BTC/USDT": {
+     "trades": 3,
+     "net5": 1.4085
+    },
+    "DOGE/USDT": {
+     "trades": 30,
+     "net5": 78.9973
+    },
+    "DOT/USDT": {
+     "trades": 12,
+     "net5": 31.5532
+    },
+    "ETC/USDT": {
+     "trades": 21,
+     "net5": 41.646
+    },
+    "ETH/USDT": {
+     "trades": 5,
+     "net5": -15.4964
+    },
+    "FET/USDT": {
+     "trades": 48,
+     "net5": 95.5763
+    },
+    "GALA/USDT": {
+     "trades": 39,
+     "net5": 88.8212
+    },
+    "LINK/USDT": {
+     "trades": 13,
+     "net5": 6.653
+    },
+    "LTC/USDT": {
+     "trades": 8,
+     "net5": -17.4429
+    },
+    "NEAR/USDT": {
+     "trades": 21,
+     "net5": 18.8363
+    },
+    "ONE/USDT": {
+     "trades": 22,
+     "net5": 22.5501
+    },
+    "OP/USDT": {
+     "trades": 47,
+     "net5": 33.2449
+    },
+    "SHIB/USDT": {
+     "trades": 16,
+     "net5": 7.6125
+    },
+    "SOL/USDT": {
+     "trades": 41,
+     "net5": 67.5157
+    },
+    "VET/USDT": {
+     "trades": 14,
+     "net5": 28.3937
+    },
+    "XLM/USDT": {
+     "trades": 6,
+     "net5": -11.937
+    }
+   },
+   "selected": [
+    "FET/USDT",
+    "GALA/USDT",
+    "DOGE/USDT",
+    "SOL/USDT",
+    "ETC/USDT",
+    "OP/USDT",
+    "ONE/USDT",
+    "NEAR/USDT",
+    "SHIB/USDT",
+    "AVAX/USDT"
+   ],
+   "unranked": [
+    "ADA/USDT",
+    "ATOM/USDT",
+    "BNB/USDT",
+    "BTC/USDT",
+    "DOT/USDT",
+    "ETH/USDT",
+    "LINK/USDT",
+    "LTC/USDT",
+    "VET/USDT",
+    "XLM/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "AVAX/USDT",
+    "NEAR/USDT",
+    "SOL/USDT"
+   ]
+  },
+  "f03": {
+   "window": [
+    "2022-09-28 00:00:00+00:00",
+    "2023-09-28 00:00:00+00:00"
+   ],
+   "scores": {
+    "ADA/USDT": {
+     "trades": 27,
+     "net5": 45.9905
+    },
+    "ATOM/USDT": {
+     "trades": 22,
+     "net5": 38.5981
+    },
+    "AVAX/USDT": {
+     "trades": 31,
+     "net5": 19.0548
+    },
+    "BCH/USDT": {
+     "trades": 21,
+     "net5": 40.4799
+    },
+    "BNB/USDT": {
+     "trades": 13,
+     "net5": 6.3524
+    },
+    "BTC/USDT": {
+     "trades": 6,
+     "net5": -0.8406
+    },
+    "DOGE/USDT": {
+     "trades": 57,
+     "net5": 35.1755
+    },
+    "DOT/USDT": {
+     "trades": 18,
+     "net5": 20.9023
+    },
+    "ETH/USDT": {
+     "trades": 15,
+     "net5": 5.2241
+    },
+    "FET/USDT": {
+     "trades": 81,
+     "net5": 26.143
+    },
+    "GALA/USDT": {
+     "trades": 71,
+     "net5": 92.6952
+    },
+    "GRT/USDT": {
+     "trades": 40,
+     "net5": 46.8362
+    },
+    "LINK/USDT": {
+     "trades": 28,
+     "net5": 14.7342
+    },
+    "LTC/USDT": {
+     "trades": 23,
+     "net5": 3.6621
+    },
+    "ONE/USDT": {
+     "trades": 41,
+     "net5": 15.7398
+    },
+    "SHIB/USDT": {
+     "trades": 28,
+     "net5": 11.331
+    },
+    "SOL/USDT": {
+     "trades": 62,
+     "net5": 46.6501
+    },
+    "VET/USDT": {
+     "trades": 25,
+     "net5": 43.6045
+    },
+    "XLM/USDT": {
+     "trades": 23,
+     "net5": 13.4605
+    },
+    "XRP/USDT": {
+     "trades": 2,
+     "net5": 0.3374
+    }
+   },
+   "selected": [
+    "GALA/USDT",
+    "GRT/USDT",
+    "SOL/USDT",
+    "ADA/USDT",
+    "VET/USDT",
+    "BCH/USDT",
+    "ATOM/USDT",
+    "DOGE/USDT",
+    "FET/USDT",
+    "DOT/USDT"
+   ],
+   "unranked": [
+    "BNB/USDT",
+    "BTC/USDT",
+    "XRP/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "BCH/USDT",
+    "DOT/USDT",
+    "SOL/USDT"
+   ]
+  },
+  "f04": {
+   "window": [
+    "2022-12-27 00:00:00+00:00",
+    "2023-12-27 00:00:00+00:00"
+   ],
+   "scores": {
+    "ADA/USDT": {
+     "trades": 28,
+     "net5": 77.6295
+    },
+    "ALGO/USDT": {
+     "trades": 24,
+     "net5": 28.6866
+    },
+    "ATOM/USDT": {
+     "trades": 20,
+     "net5": 27.3539
+    },
+    "AVAX/USDT": {
+     "trades": 39,
+     "net5": 65.455
+    },
+    "BNB/USDT": {
+     "trades": 6,
+     "net5": -2.6066
+    },
+    "BTC/USDT": {
+     "trades": 4,
+     "net5": 10.8742
+    },
+    "DOGE/USDT": {
+     "trades": 29,
+     "net5": 43.3592
+    },
+    "DOT/USDT": {
+     "trades": 16,
+     "net5": 31.8026
+    },
+    "ETH/USDT": {
+     "trades": 7,
+     "net5": 3.4611
+    },
+    "FET/USDT": {
+     "trades": 96,
+     "net5": 106.7074
+    },
+    "GALA/USDT": {
+     "trades": 74,
+     "net5": 108.0651
+    },
+    "LINK/USDT": {
+     "trades": 20,
+     "net5": 38.4966
+    },
+    "LTC/USDT": {
+     "trades": 17,
+     "net5": 17.7705
+    },
+    "NEAR/USDT": {
+     "trades": 36,
+     "net5": 28.0729
+    },
+    "ONE/USDT": {
+     "trades": 42,
+     "net5": 30.8147
+    },
+    "SHIB/USDT": {
+     "trades": 23,
+     "net5": 12.6605
+    },
+    "SOL/USDT": {
+     "trades": 51,
+     "net5": 78.1557
+    },
+    "VET/USDT": {
+     "trades": 23,
+     "net5": 80.1288
+    },
+    "XLM/USDT": {
+     "trades": 19,
+     "net5": 29.9153
+    },
+    "XRP/USDT": {
+     "trades": 8,
+     "net5": 4.9779
+    }
+   },
+   "selected": [
+    "GALA/USDT",
+    "FET/USDT",
+    "VET/USDT",
+    "SOL/USDT",
+    "ADA/USDT",
+    "AVAX/USDT",
+    "DOGE/USDT",
+    "LINK/USDT",
+    "DOT/USDT",
+    "ONE/USDT"
+   ],
+   "unranked": [
+    "BNB/USDT",
+    "BTC/USDT",
+    "ETH/USDT",
+    "XRP/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "AVAX/USDT",
+    "DOT/USDT",
+    "LINK/USDT",
+    "SOL/USDT"
+   ]
+  },
+  "f05": {
+   "window": [
+    "2023-03-27 00:00:00+00:00",
+    "2024-03-26 00:00:00+00:00"
+   ],
+   "scores": {
+    "ADA/USDT": {
+     "trades": 19,
+     "net5": 53.7916
+    },
+    "AVAX/USDT": {
+     "trades": 39,
+     "net5": 94.9503
+    },
+    "BNB/USDT": {
+     "trades": 10,
+     "net5": 7.1977
+    },
+    "BTC/USDT": {
+     "trades": 5,
+     "net5": 17.053
+    },
+    "DOGE/USDT": {
+     "trades": 37,
+     "net5": 52.6433
+    },
+    "DOT/USDT": {
+     "trades": 16,
+     "net5": 27.9373
+    },
+    "ETH/USDT": {
+     "trades": 7,
+     "net5": 17.3568
+    },
+    "FET/USDT": {
+     "trades": 77,
+     "net5": 236.9292
+    },
+    "GALA/USDT": {
+     "trades": 54,
+     "net5": 33.2965
+    },
+    "ICP/USDT": {
+     "trades": 33,
+     "net5": -28.8896
+    },
+    "LINK/USDT": {
+     "trades": 16,
+     "net5": 36.5483
+    },
+    "LTC/USDT": {
+     "trades": 14,
+     "net5": 14.2028
+    },
+    "NEAR/USDT": {
+     "trades": 44,
+     "net5": 75.3376
+    },
+    "ONE/USDT": {
+     "trades": 47,
+     "net5": 61.081
+    },
+    "OP/USDT": {
+     "trades": 44,
+     "net5": 104.085
+    },
+    "SHIB/USDT": {
+     "trades": 43,
+     "net5": 80.7956
+    },
+    "SOL/USDT": {
+     "trades": 45,
+     "net5": 31.7652
+    },
+    "VET/USDT": {
+     "trades": 21,
+     "net5": 82.0887
+    },
+    "VTHO/USDT": {
+     "trades": 48,
+     "net5": 79.2801
+    },
+    "XRP/USDT": {
+     "trades": 14,
+     "net5": 22.179
+    }
+   },
+   "selected": [
+    "FET/USDT",
+    "OP/USDT",
+    "AVAX/USDT",
+    "VET/USDT",
+    "SHIB/USDT",
+    "VTHO/USDT",
+    "NEAR/USDT",
+    "ONE/USDT",
+    "ADA/USDT",
+    "DOGE/USDT"
+   ],
+   "unranked": [
+    "BNB/USDT",
+    "BTC/USDT",
+    "ETH/USDT",
+    "LTC/USDT",
+    "XRP/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "AVAX/USDT",
+    "NEAR/USDT"
+   ]
+  },
+  "f06": {
+   "window": [
+    "2023-06-25 00:00:00+00:00",
+    "2024-06-24 00:00:00+00:00"
+   ],
+   "scores": {
+    "ADA/USDT": {
+     "trades": 15,
+     "net5": 31.6838
+    },
+    "AVAX/USDT": {
+     "trades": 30,
+     "net5": 50.9696
+    },
+    "BNB/USDT": {
+     "trades": 6,
+     "net5": 18.2582
+    },
+    "BTC/USDT": {
+     "trades": 5,
+     "net5": 12.1545
+    },
+    "DOGE/USDT": {
+     "trades": 37,
+     "net5": 78.1683
+    },
+    "DOT/USDT": {
+     "trades": 13,
+     "net5": 42.2859
+    },
+    "ETH/USDT": {
+     "trades": 6,
+     "net5": 15.0299
+    },
+    "FET/USDT": {
+     "trades": 66,
+     "net5": 189.8865
+    },
+    "FLOKI/USDT": {
+     "trades": 95,
+     "net5": 229.5717
+    },
+    "GALA/USDT": {
+     "trades": 40,
+     "net5": 32.1223
+    },
+    "ICP/USDT": {
+     "trades": 31,
+     "net5": -45.8739
+    },
+    "LINK/USDT": {
+     "trades": 16,
+     "net5": 22.9279
+    },
+    "LTC/USDT": {
+     "trades": 13,
+     "net5": 20.7778
+    },
+    "NEAR/USDT": {
+     "trades": 34,
+     "net5": 78.9667
+    },
+    "ONE/USDT": {
+     "trades": 39,
+     "net5": 87.3012
+    },
+    "SHIB/USDT": {
+     "trades": 49,
+     "net5": 134.55
+    },
+    "SOL/USDT": {
+     "trades": 28,
+     "net5": 59.6262
+    },
+    "THETA/USDT": {
+     "trades": 42,
+     "net5": 37.5083
+    },
+    "VET/USDT": {
+     "trades": 21,
+     "net5": 59.8626
+    },
+    "XRP/USDT": {
+     "trades": 13,
+     "net5": 23.944
+    }
+   },
+   "selected": [
+    "FLOKI/USDT",
+    "FET/USDT",
+    "SHIB/USDT",
+    "ONE/USDT",
+    "NEAR/USDT",
+    "DOGE/USDT",
+    "VET/USDT",
+    "SOL/USDT",
+    "AVAX/USDT",
+    "THETA/USDT"
+   ],
+   "unranked": [
+    "BNB/USDT",
+    "BTC/USDT",
+    "DOT/USDT",
+    "ETH/USDT",
+    "LTC/USDT",
+    "XRP/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "AVAX/USDT",
+    "NEAR/USDT",
+    "SOL/USDT"
+   ]
+  },
+  "f07": {
+   "window": [
+    "2023-09-23 00:00:00+00:00",
+    "2024-09-22 00:00:00+00:00"
+   ],
+   "scores": {
+    "ADA/USDT": {
+     "trades": 14,
+     "net5": 24.6597
+    },
+    "AVAX/USDT": {
+     "trades": 34,
+     "net5": 46.7449
+    },
+    "BNB/USDT": {
+     "trades": 9,
+     "net5": 28.8893
+    },
+    "BTC/USDT": {
+     "trades": 6,
+     "net5": 16.4475
+    },
+    "DOGE/USDT": {
+     "trades": 41,
+     "net5": 89.9551
+    },
+    "DOT/USDT": {
+     "trades": 15,
+     "net5": 46.3743
+    },
+    "ETH/USDT": {
+     "trades": 8,
+     "net5": 21.3415
+    },
+    "FET/USDT": {
+     "trades": 81,
+     "net5": 206.5634
+    },
+    "FLOKI/USDT": {
+     "trades": 107,
+     "net5": 176.3651
+    },
+    "HBAR/USDT": {
+     "trades": 24,
+     "net5": 8.6509
+    },
+    "LINK/USDT": {
+     "trades": 18,
+     "net5": 26.2468
+    },
+    "LTC/USDT": {
+     "trades": 10,
+     "net5": -0.4841
+    },
+    "NEAR/USDT": {
+     "trades": 44,
+     "net5": 73.9849
+    },
+    "ONE/USDT": {
+     "trades": 44,
+     "net5": 107.316
+    },
+    "SHIB/USDT": {
+     "trades": 55,
+     "net5": 136.4572
+    },
+    "SOL/USDT": {
+     "trades": 34,
+     "net5": 31.2518
+    },
+    "THETA/USDT": {
+     "trades": 44,
+     "net5": 66.4723
+    },
+    "VET/USDT": {
+     "trades": 23,
+     "net5": 76.4969
+    },
+    "XLM/USDT": {
+     "trades": 13,
+     "net5": 9.5537
+    },
+    "XRP/USDT": {
+     "trades": 19,
+     "net5": 35.6709
+    }
+   },
+   "selected": [
+    "FET/USDT",
+    "FLOKI/USDT",
+    "SHIB/USDT",
+    "ONE/USDT",
+    "DOGE/USDT",
+    "VET/USDT",
+    "NEAR/USDT",
+    "THETA/USDT",
+    "AVAX/USDT",
+    "DOT/USDT"
+   ],
+   "unranked": [
+    "ADA/USDT",
+    "BNB/USDT",
+    "BTC/USDT",
+    "ETH/USDT",
+    "LTC/USDT",
+    "XLM/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "AVAX/USDT",
+    "DOT/USDT",
+    "NEAR/USDT"
+   ]
+  },
+  "f08": {
+   "window": [
+    "2023-12-22 00:00:00+00:00",
+    "2024-12-21 00:00:00+00:00"
+   ],
+   "scores": {
+    "ADA/USDT": {
+     "trades": 27,
+     "net5": -0.6716
+    },
+    "AVAX/USDT": {
+     "trades": 36,
+     "net5": 41.7469
+    },
+    "BNB/USDT": {
+     "trades": 9,
+     "net5": 36.7754
+    },
+    "BTC/USDT": {
+     "trades": 6,
+     "net5": 13.9506
+    },
+    "DOGE/USDT": {
+     "trades": 57,
+     "net5": 125.5658
+    },
+    "DOT/USDT": {
+     "trades": 26,
+     "net5": 68.881
+    },
+    "ETH/USDT": {
+     "trades": 10,
+     "net5": 28.5692
+    },
+    "FET/USDT": {
+     "trades": 71,
+     "net5": 131.2056
+    },
+    "FLOKI/USDT": {
+     "trades": 104,
+     "net5": 126.9381
+    },
+    "GALA/USDT": {
+     "trades": 52,
+     "net5": 67.2874
+    },
+    "HBAR/USDT": {
+     "trades": 56,
+     "net5": 99.1054
+    },
+    "LINK/USDT": {
+     "trades": 27,
+     "net5": 17.8716
+    },
+    "LTC/USDT": {
+     "trades": 23,
+     "net5": 35.8001
+    },
+    "NEAR/USDT": {
+     "trades": 46,
+     "net5": 80.7432
+    },
+    "SHIB/USDT": {
+     "trades": 70,
+     "net5": 131.1634
+    },
+    "SOL/USDT": {
+     "trades": 26,
+     "net5": -5.4987
+    },
+    "SUI/USDT": {
+     "trades": 53,
+     "net5": 109.0576
+    },
+    "THETA/USDT": {
+     "trades": 48,
+     "net5": 42.2776
+    },
+    "VET/USDT": {
+     "trades": 40,
+     "net5": 132.5626
+    },
+    "XRP/USDT": {
+     "trades": 49,
+     "net5": 157.9742
+    }
+   },
+   "selected": [
+    "XRP/USDT",
+    "VET/USDT",
+    "FET/USDT",
+    "SHIB/USDT",
+    "FLOKI/USDT",
+    "DOGE/USDT",
+    "SUI/USDT",
+    "HBAR/USDT",
+    "NEAR/USDT",
+    "DOT/USDT"
+   ],
+   "unranked": [
+    "BNB/USDT",
+    "BTC/USDT",
+    "ETH/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "DOT/USDT",
+    "NEAR/USDT",
+    "XRP/USDT"
+   ]
+  },
+  "f09": {
+   "window": [
+    "2024-03-21 00:00:00+00:00",
+    "2025-03-21 00:00:00+00:00"
+   ],
+   "scores": {
+    "AAVE/USDT": {
+     "trades": 34,
+     "net5": 13.306
+    },
+    "ADA/USDT": {
+     "trades": 44,
+     "net5": -39.9461
+    },
+    "AVAX/USDT": {
+     "trades": 37,
+     "net5": 13.7278
+    },
+    "BNB/USDT": {
+     "trades": 10,
+     "net5": 36.323
+    },
+    "BTC/USDT": {
+     "trades": 3,
+     "net5": 7.3535
+    },
+    "DOGE/USDT": {
+     "trades": 53,
+     "net5": 101.8126
+    },
+    "ETH/USDT": {
+     "trades": 15,
+     "net5": 31.8685
+    },
+    "FLOKI/USDT": {
+     "trades": 81,
+     "net5": -2.294
+    },
+    "GALA/USDT": {
+     "trades": 52,
+     "net5": 56.1267
+    },
+    "HBAR/USDT": {
+     "trades": 79,
+     "net5": 96.9813
+    },
+    "LINK/USDT": {
+     "trades": 31,
+     "net5": 1.5646
+    },
+    "LTC/USDT": {
+     "trades": 31,
+     "net5": 29.0603
+    },
+    "ONE/USDT": {
+     "trades": 68,
+     "net5": 68.584
+    },
+    "SHIB/USDT": {
+     "trades": 43,
+     "net5": 56.9739
+    },
+    "SOL/USDT": {
+     "trades": 28,
+     "net5": 15.9444
+    },
+    "SUI/USDT": {
+     "trades": 58,
+     "net5": 97.8293
+    },
+    "VET/USDT": {
+     "trades": 55,
+     "net5": 136.4395
+    },
+    "VTHO/USDT": {
+     "trades": 66,
+     "net5": 40.8938
+    },
+    "XLM/USDT": {
+     "trades": 57,
+     "net5": 98.6383
+    },
+    "XRP/USDT": {
+     "trades": 64,
+     "net5": 186.9112
+    }
+   },
+   "selected": [
+    "XRP/USDT",
+    "VET/USDT",
+    "DOGE/USDT",
+    "XLM/USDT",
+    "SUI/USDT",
+    "HBAR/USDT",
+    "ONE/USDT",
+    "SHIB/USDT",
+    "GALA/USDT",
+    "VTHO/USDT"
+   ],
+   "unranked": [
+    "BNB/USDT",
+    "BTC/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "XRP/USDT"
+   ]
+  },
+  "f10": {
+   "window": [
+    "2024-06-19 00:00:00+00:00",
+    "2025-06-19 00:00:00+00:00"
+   ],
+   "scores": {
+    "AAVE/USDT": {
+     "trades": 42,
+     "net5": 39.4145
+    },
+    "ADA/USDT": {
+     "trades": 55,
+     "net5": 8.1114
+    },
+    "AVAX/USDT": {
+     "trades": 40,
+     "net5": 34.0062
+    },
+    "BNB/USDT": {
+     "trades": 8,
+     "net5": 25.6913
+    },
+    "BTC/USDT": {
+     "trades": 1,
+     "net5": 0.6898
+    },
+    "DOGE/USDT": {
+     "trades": 47,
+     "net5": 11.1542
+    },
+    "ETH/USDT": {
+     "trades": 23,
+     "net5": 9.44
+    },
+    "FET/USDT": {
+     "trades": 51,
+     "net5": -36.1212
+    },
+    "FLOKI/USDT": {
+     "trades": 76,
+     "net5": -56.6902
+    },
+    "HBAR/USDT": {
+     "trades": 88,
+     "net5": 174.0371
+    },
+    "LINK/USDT": {
+     "trades": 40,
+     "net5": 3.4352
+    },
+    "LTC/USDT": {
+     "trades": 35,
+     "net5": 45.3454
+    },
+    "ONE/USDT": {
+     "trades": 67,
+     "net5": 83.1789
+    },
+    "SHIB/USDT": {
+     "trades": 33,
+     "net5": 25.4942
+    },
+    "SOL/USDT": {
+     "trades": 31,
+     "net5": 15.5876
+    },
+    "SUI/USDT": {
+     "trades": 70,
+     "net5": 120.1243
+    },
+    "THETA/USDT": {
+     "trades": 42,
+     "net5": -26.8869
+    },
+    "VET/USDT": {
+     "trades": 55,
+     "net5": 136.2241
+    },
+    "XLM/USDT": {
+     "trades": 57,
+     "net5": 105.4292
+    },
+    "XRP/USDT": {
+     "trades": 69,
+     "net5": 212.8356
+    }
+   },
+   "selected": [
+    "XRP/USDT",
+    "HBAR/USDT",
+    "VET/USDT",
+    "SUI/USDT",
+    "XLM/USDT",
+    "ONE/USDT",
+    "LTC/USDT",
+    "AAVE/USDT",
+    "AVAX/USDT",
+    "SHIB/USDT"
+   ],
+   "unranked": [
+    "BNB/USDT",
+    "BTC/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "AAVE/USDT",
+    "AVAX/USDT",
+    "LTC/USDT",
+    "XRP/USDT"
+   ]
+  },
+  "f11": {
+   "window": [
+    "2024-09-17 00:00:00+00:00",
+    "2025-09-17 00:00:00+00:00"
+   ],
+   "scores": {
+    "AAVE/USDT": {
+     "trades": 86,
+     "net5": 31.5968
+    },
+    "ADA/USDT": {
+     "trades": 86,
+     "net5": -30.9157
+    },
+    "AVAX/USDT": {
+     "trades": 72,
+     "net5": 25.4504
+    },
+    "BNB/USDT": {
+     "trades": 14,
+     "net5": 10.9895
+    },
+    "BTC/USDT": {
+     "trades": 6,
+     "net5": 13.7251
+    },
+    "DOGE/USDT": {
+     "trades": 89,
+     "net5": 26.0989
+    },
+    "DOT/USDT": {
+     "trades": 52,
+     "net5": -1.5353
+    },
+    "ETH/USDT": {
+     "trades": 33,
+     "net5": -28.6355
+    },
+    "FET/USDT": {
+     "trades": 98,
+     "net5": 14.6052
+    },
+    "FLOKI/USDT": {
+     "trades": 113,
+     "net5": -42.668
+    },
+    "HBAR/USDT": {
+     "trades": 135,
+     "net5": 160.3978
+    },
+    "IOTA/USDT": {
+     "trades": 87,
+     "net5": 32.0709
+    },
+    "LINK/USDT": {
+     "trades": 84,
+     "net5": 25.886
+    },
+    "LTC/USDT": {
+     "trades": 64,
+     "net5": 23.8038
+    },
+    "SHIB/USDT": {
+     "trades": 57,
+     "net5": -73.8153
+    },
+    "SOL/USDT": {
+     "trades": 53,
+     "net5": -3.4292
+    },
+    "SUI/USDT": {
+     "trades": 132,
+     "net5": 78.8321
+    },
+    "VET/USDT": {
+     "trades": 94,
+     "net5": 119.342
+    },
+    "XLM/USDT": {
+     "trades": 102,
+     "net5": 65.3771
+    },
+    "XRP/USDT": {
+     "trades": 98,
+     "net5": 193.9771
+    }
+   },
+   "selected": [
+    "XRP/USDT",
+    "HBAR/USDT",
+    "VET/USDT",
+    "SUI/USDT",
+    "XLM/USDT",
+    "IOTA/USDT",
+    "AAVE/USDT",
+    "DOGE/USDT",
+    "LINK/USDT",
+    "AVAX/USDT"
+   ],
+   "unranked": [
+    "BNB/USDT",
+    "BTC/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "AAVE/USDT",
+    "AVAX/USDT",
+    "LINK/USDT",
+    "XRP/USDT"
+   ]
+  },
+  "f12": {
+   "window": [
+    "2024-12-16 00:00:00+00:00",
+    "2025-12-16 00:00:00+00:00"
+   ],
+   "scores": {
+    "ADA/USDT": {
+     "trades": 18,
+     "net5": 43.3487
+    },
+    "AVAX/USDT": {
+     "trades": 12,
+     "net5": 17.4137
+    },
+    "BNB/USDT": {
+     "trades": 6,
+     "net5": 21.8695
+    },
+    "BTC/USDT": {
+     "trades": 0,
+     "net5": 0.0
+    },
+    "DASH/USDT": {
+     "trades": 49,
+     "net5": 206.1398
+    },
+    "DOGE/USDT": {
+     "trades": 14,
+     "net5": 24.5576
+    },
+    "ETH/USDT": {
+     "trades": 5,
+     "net5": 5.4778
+    },
+    "FET/USDT": {
+     "trades": 23,
+     "net5": -1.6846
+    },
+    "FLOKI/USDT": {
+     "trades": 25,
+     "net5": 32.4336
+    },
+    "HBAR/USDT": {
+     "trades": 20,
+     "net5": -3.2244
+    },
+    "LINK/USDT": {
+     "trades": 16,
+     "net5": -10.3054
+    },
+    "LTC/USDT": {
+     "trades": 11,
+     "net5": 43.4199
+    },
+    "PEPE/USDT": {
+     "trades": 23,
+     "net5": 1.3963
+    },
+    "SHIB/USDT": {
+     "trades": 8,
+     "net5": 39.5884
+    },
+    "SOL/USDT": {
+     "trades": 11,
+     "net5": -1.4482
+    },
+    "SUI/USDT": {
+     "trades": 28,
+     "net5": 23.4412
+    },
+    "VET/USDT": {
+     "trades": 18,
+     "net5": 36.1321
+    },
+    "XLM/USDT": {
+     "trades": 18,
+     "net5": 53.3307
+    },
+    "XRP/USDT": {
+     "trades": 18,
+     "net5": 22.4961
+    },
+    "ZEC/USDT": {
+     "trades": 65,
+     "net5": 163.8562
+    }
+   },
+   "selected": [
+    "DASH/USDT",
+    "ZEC/USDT",
+    "XLM/USDT",
+    "ADA/USDT",
+    "VET/USDT",
+    "FLOKI/USDT",
+    "SUI/USDT",
+    "XRP/USDT",
+    "PEPE/USDT",
+    "FET/USDT"
+   ],
+   "unranked": [
+    "AVAX/USDT",
+    "BNB/USDT",
+    "BTC/USDT",
+    "DOGE/USDT",
+    "ETH/USDT",
+    "LTC/USDT",
+    "SHIB/USDT",
+    "SOL/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "XRP/USDT",
+    "ZEC/USDT"
+   ]
+  },
+  "f13": {
+   "window": [
+    "2025-03-16 00:00:00+00:00",
+    "2026-03-16 00:00:00+00:00"
+   ],
+   "scores": {
+    "ADA/USDT": {
+     "trades": 21,
+     "net5": 42.6762
+    },
+    "AVAX/USDT": {
+     "trades": 20,
+     "net5": 6.3097
+    },
+    "BCH/USDT": {
+     "trades": 11,
+     "net5": 29.0139
+    },
+    "BNB/USDT": {
+     "trades": 6,
+     "net5": 9.4446
+    },
+    "BTC/USDT": {
+     "trades": 0,
+     "net5": 0.0
+    },
+    "DOGE/USDT": {
+     "trades": 27,
+     "net5": 15.276
+    },
+    "ETH/USDT": {
+     "trades": 22,
+     "net5": -0.2131
+    },
+    "HBAR/USDT": {
+     "trades": 18,
+     "net5": 13.8349
+    },
+    "LINK/USDT": {
+     "trades": 20,
+     "net5": -32.0329
+    },
+    "LTC/USDT": {
+     "trades": 14,
+     "net5": -3.7265
+    },
+    "ONE/USDT": {
+     "trades": 30,
+     "net5": 111.7185
+    },
+    "PAXG/USDT": {
+     "trades": 4,
+     "net5": 13.858
+    },
+    "PENGU/USDT": {
+     "trades": 71,
+     "net5": 131.4083
+    },
+    "PEPE/USDT": {
+     "trades": 25,
+     "net5": 73.723
+    },
+    "SHIB/USDT": {
+     "trades": 9,
+     "net5": -10.3102
+    },
+    "SOL/USDT": {
+     "trades": 19,
+     "net5": -11.2281
+    },
+    "SUI/USDT": {
+     "trades": 28,
+     "net5": 3.5045
+    },
+    "XLM/USDT": {
+     "trades": 19,
+     "net5": 34.3167
+    },
+    "XRP/USDT": {
+     "trades": 15,
+     "net5": 21.7715
+    },
+    "ZEC/USDT": {
+     "trades": 98,
+     "net5": 157.9845
+    }
+   },
+   "selected": [
+    "ZEC/USDT",
+    "PENGU/USDT",
+    "ONE/USDT",
+    "PEPE/USDT",
+    "ADA/USDT",
+    "XLM/USDT",
+    "XRP/USDT",
+    "DOGE/USDT",
+    "HBAR/USDT",
+    "AVAX/USDT"
+   ],
+   "unranked": [
+    "BCH/USDT",
+    "BNB/USDT",
+    "BTC/USDT",
+    "LTC/USDT",
+    "PAXG/USDT",
+    "SHIB/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "AVAX/USDT",
+    "XRP/USDT",
+    "ZEC/USDT"
+   ]
+  },
+  "f14": {
+   "window": [
+    "2025-06-14 00:00:00+00:00",
+    "2026-06-14 00:00:00+00:00"
+   ],
+   "scores": {
+    "ADA/USDT": {
+     "trades": 16,
+     "net5": 26.1162
+    },
+    "AVAX/USDT": {
+     "trades": 17,
+     "net5": 3.3671
+    },
+    "BCH/USDT": {
+     "trades": 15,
+     "net5": 29.193
+    },
+    "BNB/USDT": {
+     "trades": 7,
+     "net5": 7.3969
+    },
+    "BTC/USDT": {
+     "trades": 0,
+     "net5": 0.0
+    },
+    "DASH/USDT": {
+     "trades": 84,
+     "net5": 144.0035
+    },
+    "DOGE/USDT": {
+     "trades": 21,
+     "net5": 4.3825
+    },
+    "ETH/USDT": {
+     "trades": 14,
+     "net5": -15.4539
+    },
+    "HBAR/USDT": {
+     "trades": 13,
+     "net5": -2.3399
+    },
+    "HYPE/USDT": {
+     "trades": 56,
+     "net5": 81.0011
+    },
+    "ICP/USDT": {
+     "trades": 44,
+     "net5": 18.8162
+    },
+    "LINK/USDT": {
+     "trades": 14,
+     "net5": -44.2568
+    },
+    "LTC/USDT": {
+     "trades": 13,
+     "net5": 1.5095
+    },
+    "PENGU/USDT": {
+     "trades": 61,
+     "net5": 158.2343
+    },
+    "SHIB/USDT": {
+     "trades": 7,
+     "net5": -5.8851
+    },
+    "SOL/USDT": {
+     "trades": 15,
+     "net5": -11.2931
+    },
+    "SUI/USDT": {
+     "trades": 21,
+     "net5": -12.4532
+    },
+    "XLM/USDT": {
+     "trades": 27,
+     "net5": 4.5747
+    },
+    "XRP/USDT": {
+     "trades": 11,
+     "net5": 15.7883
+    },
+    "ZEC/USDT": {
+     "trades": 120,
+     "net5": 123.0194
+    }
+   },
+   "selected": [
+    "PENGU/USDT",
+    "DASH/USDT",
+    "ZEC/USDT",
+    "HYPE/USDT",
+    "BCH/USDT",
+    "ADA/USDT",
+    "ICP/USDT",
+    "XLM/USDT",
+    "DOGE/USDT",
+    "AVAX/USDT"
+   ],
+   "unranked": [
+    "BNB/USDT",
+    "BTC/USDT",
+    "ETH/USDT",
+    "HBAR/USDT",
+    "LINK/USDT",
+    "LTC/USDT",
+    "SHIB/USDT",
+    "XRP/USDT"
+   ],
+   "short": false,
+   "overlap_with_current": [
+    "AVAX/USDT",
+    "BCH/USDT",
+    "ZEC/USDT"
+   ]
+  }
+ }
+}
