@@ -1,0 +1,122 @@
+{
+ "f00": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.711,
+   "share": 0.5,
+   "achieved": 0.5063,
+   "run_starts": 79
+  }
+ },
+ "f01": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.7112,
+   "share": 0.5,
+   "achieved": 0.5,
+   "run_starts": 66
+  }
+ },
+ "f02": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.7013,
+   "share": 0.5,
+   "achieved": 0.5,
+   "run_starts": 18
+  }
+ },
+ "f03": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.7189,
+   "share": 0.5,
+   "achieved": 0.5,
+   "run_starts": 44
+  }
+ },
+ "f04": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.7374,
+   "share": 0.5,
+   "achieved": 0.5026,
+   "run_starts": 191
+  }
+ },
+ "f05": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.7501,
+   "share": 0.5,
+   "achieved": 0.5,
+   "run_starts": 150
+  }
+ },
+ "f06": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.736,
+   "share": 0.5,
+   "achieved": 0.5027,
+   "run_starts": 187
+  }
+ },
+ "f07": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.7365,
+   "share": 0.5,
+   "achieved": 0.5,
+   "run_starts": 160
+  }
+ },
+ "f08": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.7552,
+   "share": 0.5,
+   "achieved": 0.5012,
+   "run_starts": 429
+  }
+ },
+ "f09": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.7619,
+   "share": 0.5,
+   "achieved": 0.502,
+   "run_starts": 490
+  }
+ },
+ "f10": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.7681,
+   "share": 0.5,
+   "achieved": 0.4985,
+   "run_starts": 333
+  }
+ },
+ "f11": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.7585,
+   "share": 0.5,
+   "achieved": 0.5,
+   "run_starts": 642
+  }
+ },
+ "f12": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.7665,
+   "share": 0.5,
+   "achieved": 0.5014,
+   "run_starts": 351
+  }
+ },
+ "f13": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.7655,
+   "share": 0.5,
+   "achieved": 0.5,
+   "run_starts": 300
+  }
+ },
+ "f14": {
+  "kn_cs_aro_g03": {
+   "threshold": 0.7444,
+   "share": 0.5,
+   "achieved": 0.4993,
+   "run_starts": 689
+  }
+ }
+}
