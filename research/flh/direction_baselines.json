@@ -1,0 +1,33 @@
+{
+ "study": "058 m1 follow-up: linear / tree baselines for the triple-barrier direction readout",
+ "registered": "2026-12-04, before any baseline was fitted or scored on direction",
+ "user": [
+  "2026-11-19: add a TB direction readout (buy vs sell, hold rows dropped) to the m1 report",
+  "2026-12-04: \"add linear/tree for item 2 and pre-register\""
+ ],
+ "label": "DESCRIPTIVE follow-up on finished m1 cells (CPU only, no retraining of nets). Nothing is adopted; a pass earns only a separately pre-registered proposal (e.g. a direction-conditioned arm).",
+ "question": "Is the nets' buy-vs-sell skill on triple_barrier_atr (AUC 0.53-0.55, research/flh/matrices/m1_tb_direction.md) more than simple models get from the same inputs and window?",
+ "population": "the 24 m1 triple_barrier_atr cells and their scored rows exactly as in research/flh/direction_readout.py (screen folds f02 f04 f06 early, f08 f11 f14 late; label row filter rf; label in {sell, hold, buy})",
+ "baselines": {
+  "inputs": "the 057 card's flh summary columns for the cell's (inputs, window): each base input column at lags 0, 1, 2, 4, ... W/2 plus rolling mean / std over W (research/model_check/adapters/flh.py add_summary). One fit per distinct (inputs, window) and fold, shared by the cells with that combination.",
+  "linear": "StandardScaler + LogisticRegression(C=1, max_iter=1000), multinomial over {sell, hold, buy}",
+  "tree": "HistGradientBoostingClassifier(max_iter=200, max_depth=3, learning_rate=0.05, random_state=1), over {sell, hold, buy}",
+  "training_rows": "as the 057 card (research/model_check/core/baselines.training_rows): rows of the fold's training span before test_start - horizon bars (purge), label known (rf, y in {0,1,2}), every horizon-th bar per pair. Fold spans from evaluation/folds/plan_cs_tba.json (as the harness).",
+  "score": "direction = AUC of p_buy - p_sell on buy vs sell test rows (hold dropped); move = AUC of 1 - p_hold, buy/sell vs hold"
+ },
+ "comparison": "per cell and era: diff = net direction AUC - max(linear, tree) direction AUC (best baseline chosen per era on the test rows -- favours the baselines); 95% CI from 1000 paired day-block bootstrap draws (seed 58), same draws for net and baselines",
+ "instrument": "liveness: both baselines' move AUC > 0.55 (point) in both eras for every (inputs, window) -- the nets get 0.62-0.67 and a working fit must see forward volatility. Any failure -> INSTRUMENT_FAILED, no direction comparison read.",
+ "verdict": {
+  "BEYOND_BASELINES": "at least one cell has diff CI lower bound > 0 in BOTH eras",
+  "MATCHED": "no cell does, but at least one baseline's direction AUC CI lower bound > 0.5 in both eras (direction skill exists and simple models have it too)",
+  "NONE": "otherwise",
+  "multiplicity": "24 cells, highly correlated (same rows, similar inputs); no correction -- the count of passing cells is reported next to the verdict"
+ },
+ "reported": ["per (inputs, window): linear and tree direction and move AUC with CI per era", "per cell: net direction AUC, best baseline, diff with CI per era", "count of cells with diff CI > 0 in both eras", "training row counts per fold"],
+ "seen_before": [
+  "the net side in full: research/flh/matrices/m1_tb_direction.md (18/24 cells direction CI > 0.5 both eras; best raw8_xa W64 LSTM l/m ~0.545/0.548; move 0.62-0.67)",
+  "m1 card: no cell beats the tree on return AUC with CI > 0 in both eras (m1_table.md); triple_barrier_atr: 0 cells beat the tree even by point estimate",
+  "no baseline direction AUC has been computed or seen"
+ ],
+ "errata": []
+}
