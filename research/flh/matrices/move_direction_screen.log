@@ -1,0 +1,286 @@
+/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+  import freqtrade.vendor.qtpylib.indicators as qtpylib
+2026-12-04 09:43:53,965 - freqtrade.loggers - INFO - Enabling colorized output.
+2026-12-04 09:43:53,966 - freqtrade.loggers - INFO - Logfile configured
+2026-12-04 09:43:53,966 - freqtrade.loggers - INFO - Verbosity set to 0
+2026-12-04 09:43:53,966 - freqtrade.configuration.configuration - INFO - Using additional Strategy lookup path: /Users/philprice95/projects/freqtrade/user_data/strategies/NNNC
+2026-12-04 09:43:53,967 - freqtrade.configuration.configuration - INFO - Using max_open_trades: 10 ...
+2026-12-04 09:43:53,967 - freqtrade.configuration.configuration - INFO - Using user-data directory: /Users/philprice95/projects/freqtrade/user_data ...
+2026-12-04 09:43:53,967 - freqtrade.configuration.configuration - INFO - Using data directory: /Users/philprice95/projects/freqtrade/user_data/data/binanceus ...
+2026-12-04 09:43:53,967 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2026-12-04 09:43:53,977 - freqtrade.exchange.check_exchange - INFO - Exchange "binanceus" is officially supported by the Freqtrade development team.
+2026-12-04 09:43:53,977 - freqtrade.configuration.configuration - INFO - Using pairlist from configuration.
+2026-12-04 09:43:54,276 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy NNNC_A_Raw_Open from '/Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_A_Raw_Open.py'...
+2026-12-04 09:43:54,276 - freqtrade.strategy.hyper - INFO - Loading parameters from file /Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_A_Raw_Open.json
+2026-12-04 09:43:54,277 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 15m.
+2026-12-04 09:43:54,277 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'order_types' with value from the configuration: {'entry': 'limit', 'exit': 'market', 'emergency_exit': 
+'market', 'force_exit': 'market', 'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 
+'stoploss_on_exchange_limit_ratio': 0.99}.
+2026-12-04 09:43:54,278 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: USDT.
+2026-12-04 09:43:54,278 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: 900.
+2026-12-04 09:43:54,278 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'unfilledtimeout' with value from the configuration: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 
+'unit': 'minutes'}.
+2026-12-04 09:43:54,278 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: 10.
+2026-12-04 09:43:54,278 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {'0': 0.05}
+2026-12-04 09:43:54,278 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 15m
+2026-12-04 09:43:54,278 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.05
+2026-12-04 09:43:54,279 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2026-12-04 09:43:54,279 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive: 0.01
+2026-12-04 09:43:54,279 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.03
+2026-12-04 09:43:54,279 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2026-12-04 09:43:54,279 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: True
+2026-12-04 09:43:54,279 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2026-12-04 09:43:54,279 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'limit', 'exit': 'market', 'emergency_exit': 'market', 'force_exit': 'market', 
+'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 'stoploss_on_exchange_limit_ratio': 0.99}
+2026-12-04 09:43:54,279 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2026-12-04 09:43:54,279 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: USDT
+2026-12-04 09:43:54,280 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: 900
+2026-12-04 09:43:54,280 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 64
+2026-12-04 09:43:54,280 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using unfilledtimeout: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 'unit': 'minutes'}
+2026-12-04 09:43:54,280 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: True
+2026-12-04 09:43:54,280 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: True
+2026-12-04 09:43:54,280 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: True
+2026-12-04 09:43:54,280 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2026-12-04 09:43:54,280 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2026-12-04 09:43:54,280 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2026-12-04 09:43:54,281 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: True
+2026-12-04 09:43:54,281 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: 1
+2026-12-04 09:43:54,281 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 10
+2026-12-04 09:43:54,288 - freqtrade.configuration.load_config - INFO - Using config: /Users/philprice95/projects/freqtrade/user_data/strategies/config/config_wf.json ...
+2026-12-04 09:43:54,288 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__JWT_SECRET_KEY'
+2026-12-04 09:43:54,289 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'JWT_SECRET_KEY']
+2026-12-04 09:43:54,289 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__PASSWORD'
+2026-12-04 09:43:54,289 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'PASSWORD']
+2026-12-04 09:43:54,289 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__USERNAME'
+2026-12-04 09:43:54,289 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'USERNAME']
+2026-12-04 09:43:54,290 - freqtrade.loggers - INFO - Enabling colorized output.
+2026-12-04 09:43:54,290 - freqtrade.loggers - INFO - Logfile configured
+2026-12-04 09:43:54,291 - freqtrade.loggers - INFO - Verbosity set to 0
+2026-12-04 09:43:54,291 - freqtrade.configuration.configuration - INFO - Using additional Strategy lookup path: /Users/philprice95/projects/freqtrade/user_data/strategies/NNNC
+2026-12-04 09:43:54,291 - freqtrade.configuration.configuration - INFO - Using max_open_trades: 10 ...
+2026-12-04 09:43:54,291 - freqtrade.configuration.configuration - INFO - Using user-data directory: /Users/philprice95/projects/freqtrade/user_data ...
+2026-12-04 09:43:54,291 - freqtrade.configuration.configuration - INFO - Using data directory: /Users/philprice95/projects/freqtrade/user_data/data/binanceus ...
+2026-12-04 09:43:54,291 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2026-12-04 09:43:54,300 - freqtrade.exchange.check_exchange - INFO - Exchange "binanceus" is officially supported by the Freqtrade development team.
+2026-12-04 09:43:54,301 - freqtrade.configuration.configuration - INFO - Using pairlist from configuration.
+2026-12-04 09:43:55,039 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy NNNC_ForwardMAE_Raw from 
+'/Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_ForwardMAE_Raw.py'...
+2026-12-04 09:43:55,040 - freqtrade.strategy.hyper - INFO - Loading parameters from file /Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_ForwardMAE_Raw.json
+2026-12-04 09:43:55,041 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 15m.
+2026-12-04 09:43:55,041 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'order_types' with value from the configuration: {'entry': 'limit', 'exit': 'market', 'emergency_exit': 
+'market', 'force_exit': 'market', 'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 
+'stoploss_on_exchange_limit_ratio': 0.99}.
+2026-12-04 09:43:55,041 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: USDT.
+2026-12-04 09:43:55,041 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: 900.
+2026-12-04 09:43:55,042 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'unfilledtimeout' with value from the configuration: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 
+'unit': 'minutes'}.
+2026-12-04 09:43:55,042 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: 10.
+2026-12-04 09:43:55,042 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {'0': 0.05}
+2026-12-04 09:43:55,042 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 15m
+2026-12-04 09:43:55,042 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.05
+2026-12-04 09:43:55,042 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2026-12-04 09:43:55,042 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive: 0.01
+2026-12-04 09:43:55,042 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.03
+2026-12-04 09:43:55,043 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2026-12-04 09:43:55,043 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: True
+2026-12-04 09:43:55,043 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2026-12-04 09:43:55,043 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'limit', 'exit': 'market', 'emergency_exit': 'market', 'force_exit': 'market', 
+'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 'stoploss_on_exchange_limit_ratio': 0.99}
+2026-12-04 09:43:55,043 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2026-12-04 09:43:55,043 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: USDT
+2026-12-04 09:43:55,043 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: 900
+2026-12-04 09:43:55,043 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 64
+2026-12-04 09:43:55,043 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using unfilledtimeout: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 'unit': 'minutes'}
+2026-12-04 09:43:55,043 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: True
+2026-12-04 09:43:55,044 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: True
+2026-12-04 09:43:55,044 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: True
+2026-12-04 09:43:55,044 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2026-12-04 09:43:55,044 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2026-12-04 09:43:55,044 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2026-12-04 09:43:55,044 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: True
+2026-12-04 09:43:55,044 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: 1
+2026-12-04 09:43:55,044 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 10
+2026-12-04 09:43:55,055 - freqtrade.configuration.load_config - INFO - Using config: /Users/philprice95/projects/freqtrade/user_data/strategies/config/config_wf.json ...
+2026-12-04 09:43:55,056 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__JWT_SECRET_KEY'
+2026-12-04 09:43:55,056 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'JWT_SECRET_KEY']
+2026-12-04 09:43:55,056 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__PASSWORD'
+2026-12-04 09:43:55,056 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'PASSWORD']
+2026-12-04 09:43:55,056 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__USERNAME'
+2026-12-04 09:43:55,056 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'USERNAME']
+2026-12-04 09:43:55,058 - freqtrade.loggers - INFO - Enabling colorized output.
+2026-12-04 09:43:55,058 - freqtrade.loggers - INFO - Logfile configured
+2026-12-04 09:43:55,058 - freqtrade.loggers - INFO - Verbosity set to 0
+2026-12-04 09:43:55,058 - freqtrade.configuration.configuration - INFO - Using additional Strategy lookup path: /Users/philprice95/projects/freqtrade/user_data/strategies/NNNC
+2026-12-04 09:43:55,058 - freqtrade.configuration.configuration - INFO - Using max_open_trades: 10 ...
+2026-12-04 09:43:55,058 - freqtrade.configuration.configuration - INFO - Using user-data directory: /Users/philprice95/projects/freqtrade/user_data ...
+2026-12-04 09:43:55,058 - freqtrade.configuration.configuration - INFO - Using data directory: /Users/philprice95/projects/freqtrade/user_data/data/binanceus ...
+2026-12-04 09:43:55,058 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2026-12-04 09:43:55,067 - freqtrade.exchange.check_exchange - INFO - Exchange "binanceus" is officially supported by the Freqtrade development team.
+2026-12-04 09:43:55,067 - freqtrade.configuration.configuration - INFO - Using pairlist from configuration.
+2026-12-04 09:43:55,447 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy NNNC_LB_MHV from '/Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_LB_MHV.py'...
+2026-12-04 09:43:55,448 - freqtrade.strategy.hyper - INFO - Found no parameter file.
+2026-12-04 09:43:55,448 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 15m.
+2026-12-04 09:43:55,448 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'order_types' with value from the configuration: {'entry': 'limit', 'exit': 'market', 'emergency_exit': 
+'market', 'force_exit': 'market', 'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 
+'stoploss_on_exchange_limit_ratio': 0.99}.
+2026-12-04 09:43:55,448 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: USDT.
+2026-12-04 09:43:55,449 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: 900.
+2026-12-04 09:43:55,449 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'unfilledtimeout' with value from the configuration: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 
+'unit': 'minutes'}.
+2026-12-04 09:43:55,449 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: 10.
+2026-12-04 09:43:55,449 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {'0': 0.05}
+2026-12-04 09:43:55,449 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 15m
+2026-12-04 09:43:55,449 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.05
+2026-12-04 09:43:55,449 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2026-12-04 09:43:55,449 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive: 0.01
+2026-12-04 09:43:55,449 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.03
+2026-12-04 09:43:55,450 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2026-12-04 09:43:55,450 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: True
+2026-12-04 09:43:55,450 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2026-12-04 09:43:55,450 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'limit', 'exit': 'market', 'emergency_exit': 'market', 'force_exit': 'market', 
+'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 'stoploss_on_exchange_limit_ratio': 0.99}
+2026-12-04 09:43:55,450 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2026-12-04 09:43:55,450 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: USDT
+2026-12-04 09:43:55,450 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: 900
+2026-12-04 09:43:55,450 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 64
+2026-12-04 09:43:55,450 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using unfilledtimeout: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 'unit': 'minutes'}
+2026-12-04 09:43:55,451 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: True
+2026-12-04 09:43:55,451 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: True
+2026-12-04 09:43:55,451 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: True
+2026-12-04 09:43:55,451 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2026-12-04 09:43:55,451 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2026-12-04 09:43:55,451 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2026-12-04 09:43:55,451 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: True
+2026-12-04 09:43:55,451 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: 1
+2026-12-04 09:43:55,451 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 10
+2026-12-04 09:43:55,458 - freqtrade.configuration.load_config - INFO - Using config: /Users/philprice95/projects/freqtrade/user_data/strategies/config/config_wf.json ...
+2026-12-04 09:43:55,458 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__JWT_SECRET_KEY'
+2026-12-04 09:43:55,458 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'JWT_SECRET_KEY']
+2026-12-04 09:43:55,458 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__PASSWORD'
+2026-12-04 09:43:55,458 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'PASSWORD']
+2026-12-04 09:43:55,458 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__USERNAME'
+2026-12-04 09:43:55,458 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'USERNAME']
+2026-12-04 09:43:55,459 - freqtrade.loggers - INFO - Enabling colorized output.
+2026-12-04 09:43:55,460 - freqtrade.loggers - INFO - Logfile configured
+2026-12-04 09:43:55,460 - freqtrade.loggers - INFO - Verbosity set to 0
+2026-12-04 09:43:55,460 - freqtrade.configuration.configuration - INFO - Using additional Strategy lookup path: /Users/philprice95/projects/freqtrade/user_data/strategies/NNNC
+2026-12-04 09:43:55,460 - freqtrade.configuration.configuration - INFO - Using max_open_trades: 10 ...
+2026-12-04 09:43:55,460 - freqtrade.configuration.configuration - INFO - Using user-data directory: /Users/philprice95/projects/freqtrade/user_data ...
+2026-12-04 09:43:55,460 - freqtrade.configuration.configuration - INFO - Using data directory: /Users/philprice95/projects/freqtrade/user_data/data/binanceus ...
+2026-12-04 09:43:55,460 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2026-12-04 09:43:55,468 - freqtrade.exchange.check_exchange - INFO - Exchange "binanceus" is officially supported by the Freqtrade development team.
+2026-12-04 09:43:55,468 - freqtrade.configuration.configuration - INFO - Using pairlist from configuration.
+2026-12-04 09:43:55,589 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy NNNC_CS_TBA from '/Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_CS_TBA.py'...
+2026-12-04 09:43:55,589 - freqtrade.strategy.hyper - INFO - Loading parameters from file /Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_CS_TBA.json
+2026-12-04 09:43:55,590 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 15m.
+2026-12-04 09:43:55,590 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'order_types' with value from the configuration: {'entry': 'limit', 'exit': 'market', 'emergency_exit': 
+'market', 'force_exit': 'market', 'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 
+'stoploss_on_exchange_limit_ratio': 0.99}.
+2026-12-04 09:43:55,590 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: USDT.
+2026-12-04 09:43:55,591 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: 900.
+2026-12-04 09:43:55,591 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'unfilledtimeout' with value from the configuration: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 
+'unit': 'minutes'}.
+2026-12-04 09:43:55,591 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: 10.
+2026-12-04 09:43:55,591 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {'0': 0.05}
+2026-12-04 09:43:55,591 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 15m
+2026-12-04 09:43:55,591 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.05
+2026-12-04 09:43:55,591 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2026-12-04 09:43:55,591 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive: 0.01
+2026-12-04 09:43:55,591 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.03
+2026-12-04 09:43:55,592 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2026-12-04 09:43:55,592 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: True
+2026-12-04 09:43:55,592 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2026-12-04 09:43:55,592 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'limit', 'exit': 'market', 'emergency_exit': 'market', 'force_exit': 'market', 
+'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 'stoploss_on_exchange_limit_ratio': 0.99}
+2026-12-04 09:43:55,592 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2026-12-04 09:43:55,592 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: USDT
+2026-12-04 09:43:55,592 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: 900
+2026-12-04 09:43:55,592 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 64
+2026-12-04 09:43:55,592 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using unfilledtimeout: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 'unit': 'minutes'}
+2026-12-04 09:43:55,593 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: True
+2026-12-04 09:43:55,593 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: True
+2026-12-04 09:43:55,593 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: True
+2026-12-04 09:43:55,593 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2026-12-04 09:43:55,593 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2026-12-04 09:43:55,593 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2026-12-04 09:43:55,593 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: False
+2026-12-04 09:43:55,593 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1
+2026-12-04 09:43:55,593 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 10
+2026-12-04 09:43:55,600 - freqtrade.configuration.load_config - INFO - Using config: /Users/philprice95/projects/freqtrade/user_data/strategies/config/config_wf.json ...
+2026-12-04 09:43:55,600 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__JWT_SECRET_KEY'
+2026-12-04 09:43:55,600 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'JWT_SECRET_KEY']
+2026-12-04 09:43:55,600 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__PASSWORD'
+2026-12-04 09:43:55,600 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'PASSWORD']
+2026-12-04 09:43:55,601 - freqtrade.configuration.environment_vars - INFO - Loading variable 'FREQTRADE__API_SERVER__USERNAME'
+2026-12-04 09:43:55,601 - freqtrade.configuration.environment_vars - INFO - Key parts: ['API_SERVER', 'USERNAME']
+2026-12-04 09:43:55,602 - freqtrade.loggers - INFO - Enabling colorized output.
+2026-12-04 09:43:55,602 - freqtrade.loggers - INFO - Logfile configured
+2026-12-04 09:43:55,602 - freqtrade.loggers - INFO - Verbosity set to 0
+2026-12-04 09:43:55,602 - freqtrade.configuration.configuration - INFO - Using additional Strategy lookup path: /Users/philprice95/projects/freqtrade/user_data/strategies/NNNC
+2026-12-04 09:43:55,602 - freqtrade.configuration.configuration - INFO - Using max_open_trades: 10 ...
+2026-12-04 09:43:55,602 - freqtrade.configuration.configuration - INFO - Using user-data directory: /Users/philprice95/projects/freqtrade/user_data ...
+2026-12-04 09:43:55,603 - freqtrade.configuration.configuration - INFO - Using data directory: /Users/philprice95/projects/freqtrade/user_data/data/binanceus ...
+2026-12-04 09:43:55,603 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2026-12-04 09:43:55,611 - freqtrade.exchange.check_exchange - INFO - Exchange "binanceus" is officially supported by the Freqtrade development team.
+2026-12-04 09:43:55,611 - freqtrade.configuration.configuration - INFO - Using pairlist from configuration.
+2026-12-04 09:43:55,789 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy NNNC_LB_FSH from '/Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_LB_FSH.py'...
+2026-12-04 09:43:55,789 - freqtrade.strategy.hyper - INFO - Found no parameter file.
+2026-12-04 09:43:55,790 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 15m.
+2026-12-04 09:43:55,790 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'order_types' with value from the configuration: {'entry': 'limit', 'exit': 'market', 'emergency_exit': 
+'market', 'force_exit': 'market', 'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 
+'stoploss_on_exchange_limit_ratio': 0.99}.
+2026-12-04 09:43:55,790 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: USDT.
+2026-12-04 09:43:55,790 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: 900.
+2026-12-04 09:43:55,790 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'unfilledtimeout' with value from the configuration: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 
+'unit': 'minutes'}.
+2026-12-04 09:43:55,790 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: 10.
+2026-12-04 09:43:55,790 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {'0': 0.05}
+2026-12-04 09:43:55,790 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 15m
+2026-12-04 09:43:55,791 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.05
+2026-12-04 09:43:55,791 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2026-12-04 09:43:55,791 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive: 0.01
+2026-12-04 09:43:55,791 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.03
+2026-12-04 09:43:55,791 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2026-12-04 09:43:55,791 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: True
+2026-12-04 09:43:55,791 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2026-12-04 09:43:55,791 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'limit', 'exit': 'market', 'emergency_exit': 'market', 'force_exit': 'market', 
+'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 'stoploss_on_exchange_limit_ratio': 0.99}
+2026-12-04 09:43:55,791 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2026-12-04 09:43:55,791 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: USDT
+2026-12-04 09:43:55,792 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: 900
+2026-12-04 09:43:55,792 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 64
+2026-12-04 09:43:55,792 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using unfilledtimeout: {'entry': 10, 'exit': 10, 'exit_timeout_count': 0, 'unit': 'minutes'}
+2026-12-04 09:43:55,792 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: True
+2026-12-04 09:43:55,792 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: True
+2026-12-04 09:43:55,792 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: True
+2026-12-04 09:43:55,792 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2026-12-04 09:43:55,792 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2026-12-04 09:43:55,792 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2026-12-04 09:43:55,792 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: True
+2026-12-04 09:43:55,793 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: 1
+2026-12-04 09:43:55,793 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 10
+076c514ec542 raw8 64 LSTM_RAW l {'S_move': {'early': (0.5048, 11.35), 'late': (0.5054, 4.3)}, 'S_width': {'early': (0.5595, 98.01), 'late': (0.5215, 86.17)}}
+18025ffb79ed raw8 64 MLP m {'S_move': {'early': (0.493, 17.56), 'late': (0.4984, -7.74)}, 'S_width': {'early': (0.4876, 7.18), 'late': (0.5167, 74.05)}}
+2781aade2e3a raw8 16 LSTM_RAW m {'S_move': {'early': (0.5017, 11.0), 'late': (0.517, 8.56)}, 'S_width': {'early': (0.5574, 86.37), 'late': (0.5186, 76.51)}}
+379797973fed aro24 16 MLP m {'S_move': {'early': (0.5062, 9.16), 'late': (0.5103, -5.92)}, 'S_width': {'early': (0.5066, 34.51), 'late': (0.5261, 105.8)}}
+3d89dc881b85 aro24 16 XLSTM m {'S_move': {'early': (0.516, 8.22), 'late': (0.5138, 1.19)}, 'S_width': {'early': (0.4983, 23.95), 'late': (0.5277, 97.77)}}
+3e42932bce64 raw8 16 LSTM_RAW l {'S_move': {'early': (0.5013, 12.91), 'late': (0.5123, 9.92)}, 'S_width': {'early': (0.5419, 56.8), 'late': (0.5158, 73.58)}}
+6422b6b6ff87 raw8_xa 64 LSTM_RAW l {'S_move': {'early': (0.531, 24.66), 'late': (0.5322, 14.07)}, 'S_width': {'early': (0.5256, 45.61), 'late': (0.5159, 71.47)}}
+6aff1481f6f6 aro24 16 TCN_FAM m {'S_move': {'early': (0.5101, 6.27), 'late': (0.4809, -25.07)}, 'S_width': {'early': (0.4867, -8.66), 'late': (0.5186, 99.81)}}
+740b83ee13e4 raw8 64 LSTM_RAW m {'S_move': {'early': (0.5039, 10.96), 'late': (0.5139, 10.8)}, 'S_width': {'early': (0.5632, 103.12), 'late': (0.5257, 94.86)}}
+76fc2f71d802 aro24 16 LSTM_RAW l {'S_move': {'early': (0.513, 13.34), 'late': (0.5124, 3.58)}, 'S_width': {'early': (0.5005, 3.3), 'late': (0.5286, 111.44)}}
+77da2d18391f raw8 64 Transformer m {'S_move': {'early': (0.4764, -8.57), 'late': (0.4917, 0.25)}, 'S_width': {'early': (0.5232, 57.72), 'late': (0.5188, 86.62)}}
+8102c2365efa raw8 16 MLP m {'S_move': {'early': (0.5048, 19.72), 'late': (0.5106, 5.5)}, 'S_width': {'early': (0.5255, 33.08), 'late': (0.5093, 64.8)}}
+820e5873d857 raw8 16 TCN_FAM m {'S_move': {'early': (0.4842, 3.72), 'late': (0.4919, -9.62)}, 'S_width': {'early': (0.493, -3.19), 'late': (0.4926, 23.32)}}
+8b396083f49a raw8 64 TCN_FAM m {'S_move': {'early': (0.4953, 7.99), 'late': (0.4771, -11.85)}, 'S_width': {'early': (0.5006, 35.81), 'late': (0.5096, 114.26)}}
+8de9647cf5ef raw8 16 Transformer m {'S_move': {'early': (0.5091, 6.47), 'late': (0.5059, -0.91)}, 'S_width': {'early': (0.5299, 42.22), 'late': (0.5061, 53.45)}}
+8fb7dcd03e5d raw8_xa 64 LSTM_RAW m {'S_move': {'early': (0.5284, 28.34), 'late': (0.5199, 8.99)}, 'S_width': {'early': (0.5296, 61.03), 'late': (0.5111, 50.7)}}
+90cb6726c662 aro24 16 Transformer m {'S_move': {'early': (0.502, -4.9), 'late': (0.5114, -4.65)}, 'S_width': {'early': (0.4812, -16.49), 'late': (0.5294, 113.95)}}
+92cd0b09b420 raw8_xa 64 MLP m {'S_move': {'early': (0.495, 11.72), 'late': (0.5173, 0.45)}, 'S_width': {'early': (0.4923, -3.85), 'late': (0.53, 113.31)}}
+957721f5ed46 raw8_xa 64 XLSTM m {'S_move': {'early': (0.5287, 26.06), 'late': (0.5244, 20.42)}, 'S_width': {'early': (0.519, 27.84), 'late': (0.5136, 45.96)}}
+d15afaa75172 aro24 16 LSTM_RAW m {'S_move': {'early': (0.5073, 16.54), 'late': (0.5204, 6.47)}, 'S_width': {'early': (0.5002, 14.25), 'late': (0.5229, 107.21)}}
+e4ac90b10e71 raw8 64 XLSTM m {'S_move': {'early': (0.5103, 16.16), 'late': (0.5132, 9.56)}, 'S_width': {'early': (0.5196, 24.33), 'late': (0.5142, 73.25)}}
+ef9935fa1364 raw8 16 XLSTM m {'S_move': {'early': (0.5068, 17.64), 'late': (0.5127, 5.3)}, 'S_width': {'early': (0.5218, 14.6), 'late': (0.5087, 50.19)}}
+f1e9b7e31081 raw8_xa 64 Transformer m {'S_move': {'early': (0.5395, 26.85), 'late': (0.4777, -33.14)}, 'S_width': {'early': (0.5272, 87.63), 'late': (0.5198, 102.29)}}
+fa9a51a42a2d raw8_xa 64 TCN_FAM m {'S_move': {'early': (0.5033, 2.61), 'late': (0.5137, -1.31)}, 'S_width': {'early': (0.5442, 109.96), 'late': (0.5059, 56.76)}}
+FAIL
