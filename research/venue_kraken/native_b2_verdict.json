@@ -1,0 +1,16 @@
+{
+ "space": "B2 label threshold",
+ "early_pct_per_year_taker": {
+  "0.02": 13.95,
+  "0.03": 13.98,
+  "0.04": 13.9
+ },
+ "selected": "0.03",
+ "replaces_current": true,
+ "late_pct_per_year_taker": {
+  "0.02": -3.74,
+  "0.03": 0.11,
+  "0.04": -1.29
+ },
+ "confirmed": true
+}
