@@ -1,0 +1,51 @@
+{
+ "model": "mt2drs",
+ "fold": "f04",
+ "class": "MT2DRS_f04",
+ "test_start": "2023-12-27 00:00:00+00:00",
+ "test_end": "2024-03-26 00:00:00+00:00",
+ "tail_starts": {
+  "AAVE/USDT": "2023-07-01 02:30:00+00:00",
+  "AVAX/USDT": "2023-07-26 07:15:00+00:00",
+  "BCH/USDT": "2023-05-23 00:00:00+00:00",
+  "DOT/USDT": "2023-07-29 02:30:00+00:00",
+  "LINK/USDT": "2023-08-06 14:30:00+00:00",
+  "LTC/USDT": "2023-05-23 00:00:00+00:00",
+  "NEAR/USDT": "2023-08-07 19:15:00+00:00",
+  "SOL/USDT": "2023-05-23 00:00:00+00:00",
+  "XRP/USDT": "2023-05-23 00:00:00+00:00",
+  "ZEC/USDT": "2023-08-06 09:45:00+00:00"
+ },
+ "replay_max_diff_tail": 0.0,
+ "replay_max_diff_test": 0.0,
+ "test_rows": 86400,
+ "test_rows_missing_capture": 0,
+ "card_pred_max_diff": 2.980232238769531e-07,
+ "fwd_ret_max_diff": 0.0,
+ "fwd_ret_missing": 0,
+ "purge_violations": 0,
+ "fit_rows": 27930,
+ "fit_rows_per_pair": {
+  "AAVE/USDT": 1991,
+  "AVAX/USDT": 2733,
+  "BCH/USDT": 2774,
+  "DOT/USDT": 2163,
+  "LINK/USDT": 2854,
+  "LTC/USDT": 4010,
+  "NEAR/USDT": 1679,
+  "SOL/USDT": 4892,
+  "XRP/USDT": 3352,
+  "ZEC/USDT": 1482
+ },
+ "heads": [
+  "trading",
+  "vx8",
+  "vx16",
+  "vx48",
+  "vx96",
+  "vx192",
+  "signal"
+ ],
+ "nf": 32,
+ "pass": true
+}
