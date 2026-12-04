@@ -1,0 +1,49 @@
+{
+ "study": "058 follow-up: move / direction split of m1 triple-barrier predictions -- does p(up | move) add to a volatility sort?",
+ "status": "REGISTERED (approved by the user 2026-12-04: \"research/flh/move_direction_screen.json is approved\")",
+ "registered": "2026-12-04, before any p_up_move statistic within a stratum or any return statistic of it was computed",
+ "user": [
+  "2026-12-04: \"another half-formed idea: should the models (maybe just NNMT2) produce probabilities for volatility (i.e. a move is happening) and direction (or maybe p_buy and p_sell)?\"",
+  "2026-12-04: \"yes, draft it once the baselines are in\""
+ ],
+ "label": "SCREEN on finished m1 cells' stored predictions (CPU, no training). Gates the build of separate move / direction heads (NNMT2, GPU): PASS earns that build its own pre-registration; nothing is adopted here.",
+ "question": "Among bars a volatility sort already selects (high p(move), or high Bollinger width as the width book does), does the nets' direction probability p(up | move) rank the forward return -- in both eras?",
+ "definitions": {
+  "p_move": "1 - p_hold",
+  "p_up_move": "p_buy / (p_buy + p_sell)",
+  "fwd_ret": "close-to-close return over the label horizon (48 bars), the 057 card's fwd_ret; net = fwd_ret - 10 bp (card cost_bp)",
+  "bb_width": "Bollinger(20, 2) width / middle band from close, causal (bar t uses closes <= t)"
+ },
+ "population": "rows of each m1 triple_barrier_atr cell's screen folds (f02 f04 f06 early; f08 f11 f14 late), 10 pairs, label row filter rf -- the same rows as research/flh/direction_readout.py",
+ "cells": {
+  "primary": "raw8_xa W64 LSTM_RAW/m (hash 8fb7dcd03e5d) -- the only cell beating the best baseline in both eras. CHOSEN AFTER SEEING the direction readout and baselines (disclosed); the screen asks a different question (return ranking within volatility strata), not the AUC already seen.",
+  "robustness": "mean p_up_move of the raw8_xa W64 cells with net-minus-best-baseline direction diff > 0 in both eras by point estimate: LSTM_RAW/l (6422b6b6ff87), LSTM_RAW/m (8fb7dcd03e5d), XLSTM/m (957721f5ed46); reported, not judged",
+  "all_cells": "every one of the 24 cells, descriptive table"
+ },
+ "strata": {
+  "S_move": "bars whose p_move is in the top 20 % of their fold (per fold, cross-pair)",
+  "S_width": "bars whose bb_width is in the top 20 % of their fold (the width book's axis)"
+ },
+ "tests": {
+  "T1_rank": "within each stratum and era: AUC of p_up_move for fwd_ret > 0; 95 % CI from 1000 day-block bootstrap draws (seed 59)",
+  "T2_economic": "within each stratum and era: mean net (bp) of the top tercile of p_up_move minus the bottom tercile (terciles per fold); same bootstrap",
+  "controls": "ctl_fwd: score = fwd_ret itself must PASS T1 and T2 in both strata; ctl_random: score = uniform(seed 5900) must NOT pass. Else INSTRUMENT_FAILED, no cell read."
+ },
+ "rule": "PASS iff for the primary cell, in BOTH eras and in BOTH strata, T1 CI lower bound > 0.5 AND T2 CI lower bound > 0. PARTIAL iff it holds in both eras for exactly one stratum (reported as which). FAIL otherwise.",
+ "descriptive": [
+  "trade-level: 045 width-book trades on the screen folds (early 180, late 375, all on the 10 m1 pairs): gain of keeping trades with p_up_move > 0.5 at the signal bar (mean net5 kept - mean net5 all), with the 051 circular-shift p95 per era -- reported, not judged (underpowered)",
+  "Spearman of p_up_move with p_move and with bb_width at the strata bars (is direction independent of volatility?)",
+  "same tables for the robustness ensemble and all 24 cells"
+ ],
+ "on_pass": "pre-register NNMT2 with separate heads: move head (barrier hit vs hold) and direction head (up vs down, trained on move rows only, own loss weight), judged against the current NNMT2 / width bar (w_free 57.37) in the walk-forward harness; GPU, queued after cs_aro seed 2",
+ "seen_before": [
+  "direction readout (18607d0f): 18/24 cells direction AUC CI > 0.5 both eras; move AUC 0.62-0.67",
+  "direction baselines (9dc82303): BEYOND_BASELINES 1/24 (raw8_xa W64 LSTM_RAW/m +0.018 [0.001, 0.035] / +0.022 [0.005, 0.039]); baselines' direction AUC 0.52-0.53 with CI > 0.5",
+  "m1 card: TB return AUC (p_buy alone) 0.48-0.49 early / 0.50-0.51 late; 0/24 cells above chance on return",
+  "width-book trade counts per screen fold (sizing only): f02 17, f04 122, f06 41, f08 92, f11 263, f14 20",
+  "no p_up_move statistic within any stratum, and no return statistic of p_up_move, has been computed"
+ ],
+ "errata": [
+  "2026-12-04, at registration (after approval, before any computation): the draft robustness line named four cells (incl. raw8 W64 LSTM_RAW/l) under a criterion that more cells meet; restricted to the raw8_xa W64 cells meeting it, as listed. Primary cell and rule unchanged."
+ ]
+}
