@@ -17,7 +17,7 @@ busy() {
   || pgrep -f "venue_kraken/run_phaseA.sh" >/dev/null || pgrep -f "venue_kraken/run_50k.sh" >/dev/null \
   || pgrep -f "run_folds.py" >/dev/null
 }
-RF() { (cd $ROOT && PYTHONPATH=user_data/strategies $PY user_data/strategies/evaluation/run_folds.py --plan user_data/strategies/evaluation/folds/plan_$1.json ${2:+--folds $2} 2>&1 | grep -E "DONE|failed|zero_trade|training on|\*\*\*"); }
+RF() { (cd $ROOT && PYTHONPATH=user_data/strategies $PY user_data/strategies/evaluation/run_folds.py --plan user_data/strategies/evaluation/folds/plan_$1.json ${2:+--folds} ${2:+$2} 2>&1 | grep -E "DONE|failed|zero_trade|training on|\*\*\*"); }
 reset_eval() { rm -f $R/regime/arms/$1_f*_F*.json $R/evaluation/folds/results_$1_seed1.json; }
 check_train() { for f in /tmp/wf_train_$1_f*.log; do grep -q "Using data directory: user_data/data/kraken_priced" $f || die "training of $f did not read Kraken data"; done; }
 PICK() { (cd $R && PYTHONPATH=.:evaluation $PY -c "
