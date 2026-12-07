@@ -31,6 +31,16 @@
   }
  ],
  "model_source": "plan_y22aro.json",
- "thresholds": {},
- "s2_note": "seed-2 PICK ONLY (research/bear2022/preregistration_cs_aro_s2.json): pick --plan plan_y22cs_aro_s2pick.json --fold f00 --seed 2; classes pre-suffixed _s2; Y22ARO seed-2 weights come from run_folds --plan plan_y22aro.json --seed 2"
+ "thresholds": {
+  "f00": 0.7692
+ },
+ "s2_note": "seed-2 PICK ONLY (research/bear2022/preregistration_cs_aro_s2.json): pick --plan plan_y22cs_aro_s2pick.json --fold f00 --seed 2; classes pre-suffixed _s2; Y22ARO seed-2 weights come from run_folds --plan plan_y22aro.json --seed 2",
+ "threshold_picks": {
+  "f00": {
+   "target_share": 0.5,
+   "achieved_share": 0.4993,
+   "run_starts": 741,
+   "buy_argmax_share": 0.9973
+  }
+ }
 }

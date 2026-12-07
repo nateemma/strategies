@@ -73,6 +73,41 @@
   }
  ],
  "model_source": "plan_y22aro.json",
- "thresholds": {},
- "s2_note": "seed-2 run plan (research/bear2022/preregistration_cs_aro_s2.json): run with run_folds --seed 2 (classes / tags get _s2); thresholds = the single seed-2 pick from plan_y22cs_aro_s2pick.json copied to all four quarters before the run (as seed 1)"
+ "thresholds": {
+  "f00": 0.7692,
+  "f01": 0.7692,
+  "f02": 0.7692,
+  "f03": 0.7692
+ },
+ "s2_note": "seed-2 run plan (research/bear2022/preregistration_cs_aro_s2.json): run with run_folds --seed 2 (classes / tags get _s2); thresholds = the single seed-2 pick from plan_y22cs_aro_s2pick.json copied to all four quarters before the run (as seed 1)",
+ "threshold_picks": {
+  "f00": {
+   "target_share": 0.5,
+   "achieved_share": 0.4993,
+   "run_starts": 741,
+   "buy_argmax_share": 0.9973,
+   "source": "research/control_sizer/pick.py on plan_y22cs_aro_s2pick.json --seed 2 (one model for all four quarters)"
+  },
+  "f01": {
+   "target_share": 0.5,
+   "achieved_share": 0.4993,
+   "run_starts": 741,
+   "buy_argmax_share": 0.9973,
+   "source": "research/control_sizer/pick.py on plan_y22cs_aro_s2pick.json --seed 2 (one model for all four quarters)"
+  },
+  "f02": {
+   "target_share": 0.5,
+   "achieved_share": 0.4993,
+   "run_starts": 741,
+   "buy_argmax_share": 0.9973,
+   "source": "research/control_sizer/pick.py on plan_y22cs_aro_s2pick.json --seed 2 (one model for all four quarters)"
+  },
+  "f03": {
+   "target_share": 0.5,
+   "achieved_share": 0.4993,
+   "run_starts": 741,
+   "buy_argmax_share": 0.9973,
+   "source": "research/control_sizer/pick.py on plan_y22cs_aro_s2pick.json --seed 2 (one model for all four quarters)"
+  }
+ }
 }

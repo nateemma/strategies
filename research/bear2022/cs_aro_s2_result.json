@@ -1,0 +1,64 @@
+{
+ "preregistration": "research/bear2022/preregistration_cs_aro_s2.json",
+ "seeds": {
+  "1": {
+   "quarters_pp": {
+    "f00": 1.82,
+    "f01": -10.91,
+    "f02": -1.99,
+    "f03": -0.62
+   },
+   "quarter_dd_pct": {
+    "f00": 11.299,
+    "f01": 19.434,
+    "f02": 5.484,
+    "f03": 14.08
+   },
+   "trades": {
+    "f00": 237,
+    "f01": 376,
+    "f02": 150,
+    "f03": 117
+   },
+   "y2022_pp": -11.7,
+   "chained_dd_pct": -27.09,
+   "full_cycle_pct_yr": 10.31,
+   "goal_1": true,
+   "goal_2a": true,
+   "goal_2b": false,
+   "aro_standalone_2022_pp": -7.62
+  },
+  "2": {
+   "quarters_pp": {
+    "f00": -0.4,
+    "f01": -10.5,
+    "f02": -1.7,
+    "f03": 0.9
+   },
+   "quarter_dd_pct": {
+    "f00": 13.804,
+    "f01": 18.673,
+    "f02": 5.469,
+    "f03": 12.839
+   },
+   "trades": {
+    "f00": 237,
+    "f01": 376,
+    "f02": 150,
+    "f03": 117
+   },
+   "y2022_pp": -11.7,
+   "chained_dd_pct": -25.7,
+   "full_cycle_pct_yr": 9.71,
+   "goal_1": false,
+   "goal_2a": true,
+   "goal_2b": false,
+   "aro_standalone_2022_pp": -9.15
+  }
+ },
+ "verdict": {
+  "goal_1": "SPLIT",
+  "goal_2a": "MET",
+  "goal_2b": "NOT MET"
+ }
+}
