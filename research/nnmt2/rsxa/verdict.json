@@ -1,0 +1,296 @@
+{
+ "preregistration": "research/nnmt2/rsxa/preregistration.json",
+ "primary": {
+  "card": "research/model_check/runs/nnmt2__NNMT2_LR_RI_TBA_BT_DIR_RSXA__058_mt2drsxa/card.md",
+  "verdict_signal": "MODEL_FAIL"
+ },
+ "secondary": {
+  "arm": "mt2drsxa",
+  "control": "mt2d",
+  "verdict": "FAIL",
+  "failed": [
+   "early gain",
+   "late gain"
+  ],
+  "arm_trades": 4967,
+  "ctl_trades": 4858,
+  "arm_pp": 30.204,
+  "ctl_pp": 46.052,
+  "early_gain_pp": -8.213999999999999,
+  "late_gain_pp": -7.634000000000001,
+  "folds_changed": 15,
+  "paired": {
+   "verdict": "UNCHANGED",
+   "delta_pp": -15.845206875995173,
+   "ci_pp_yr": [
+    -12.119894790975389,
+    3.5944015101947593
+   ],
+   "p": 0.2884
+  },
+  "risk": {
+   "days": 1345,
+   "arm": {
+    "sharpe": 0.6465753196077172,
+    "maxdd": 25.00564561579966,
+    "daily_sd": 0.6635436330723614
+   },
+   "ctl": {
+    "sharpe": 1.0170602115139393,
+    "maxdd": 21.633216538051883,
+    "daily_sd": 0.6431702966433099
+   },
+   "sharpe_delta": -0.37048489190622214,
+   "sharpe_ci": [
+    -0.8911111957031419,
+    0.11287794457111396
+   ],
+   "sharpe_p": 0.155,
+   "verdict_sharpe": "UNCHANGED",
+   "maxdd_delta": 3.3724290777477783,
+   "maxdd_ci": [
+    -5.2172813836465535,
+    14.841607509630572
+   ],
+   "maxdd_p": 0.551,
+   "verdict_maxdd": "UNCHANGED"
+  },
+  "halves": {
+   "early": {
+    "verdict": "UNCHANGED",
+    "p": 0.4664,
+    "risk": [
+     "UNCHANGED",
+     "UNCHANGED"
+    ]
+   },
+   "late": {
+    "verdict": "INCONCLUSIVE_ARM_LOSES",
+    "p": 0.4307,
+    "risk": [
+     "UNCHANGED",
+     "UNCHANGED"
+    ]
+   }
+  },
+  "exits_arm": {
+   "metric_overbought": 84,
+   "roi": 534,
+   "take_profit": 1841,
+   "trailing_stop_loss": 1178,
+   "unclog_12h": 1063,
+   "unclog_1d": 140,
+   "force_exit": 29,
+   "stop_loss": 98
+  },
+  "exits_ctl": {
+   "metric_overbought": 83,
+   "roi": 533,
+   "stop_loss": 104,
+   "take_profit": 1816,
+   "trailing_stop_loss": 1136,
+   "unclog_12h": 1023,
+   "unclog_1d": 136,
+   "force_exit": 27
+  }
+ },
+ "descriptive": {
+  "vs_mt2drs": {
+   "arm": "mt2drsxa",
+   "control": "mt2drs",
+   "verdict": "FAIL",
+   "failed": [
+    "early gain",
+    "late gain"
+   ],
+   "arm_trades": 4967,
+   "ctl_trades": 5179,
+   "arm_pp": 30.204,
+   "ctl_pp": 47.527,
+   "early_gain_pp": -5.736000000000004,
+   "late_gain_pp": -11.587,
+   "folds_changed": 15,
+   "paired": {
+    "verdict": "UNCHANGED",
+    "delta_pp": -17.322490639936607,
+    "ci_pp_yr": [
+     -14.965685765990678,
+     5.639120795974399
+    ],
+    "p": 0.3785
+   },
+   "risk": {
+    "days": 1345,
+    "arm": {
+     "sharpe": 0.6465753196077172,
+     "maxdd": 25.00564561579966,
+     "daily_sd": 0.6635436330723614
+    },
+    "ctl": {
+     "sharpe": 0.9628000858789371,
+     "maxdd": 26.745789626552863,
+     "daily_sd": 0.7011782387146699
+    },
+    "sharpe_delta": -0.31622476627121987,
+    "sharpe_ci": [
+     -0.8445671228935532,
+     0.2292719502008152
+    ],
+    "sharpe_p": 0.267,
+    "verdict_sharpe": "UNCHANGED",
+    "maxdd_delta": -1.7401440107532018,
+    "maxdd_ci": [
+     -7.438897815756732,
+     16.357815631574812
+    ],
+    "maxdd_p": 0.675,
+    "verdict_maxdd": "UNCHANGED"
+   },
+   "halves": {
+    "early": {
+     "verdict": "UNCHANGED",
+     "p": 0.6303,
+     "risk": [
+      "UNCHANGED",
+      "UNCHANGED"
+     ]
+    },
+    "late": {
+     "verdict": "INCONCLUSIVE_ARM_LOSES",
+     "p": 0.4498,
+     "risk": [
+      "UNCHANGED",
+      "UNCHANGED"
+     ]
+    }
+   },
+   "exits_arm": {
+    "metric_overbought": 84,
+    "roi": 534,
+    "take_profit": 1841,
+    "trailing_stop_loss": 1178,
+    "unclog_12h": 1063,
+    "unclog_1d": 140,
+    "force_exit": 29,
+    "stop_loss": 98
+   },
+   "exits_ctl": {
+    "roi": 469,
+    "take_profit": 2002,
+    "trailing_stop_loss": 1193,
+    "unclog_12h": 1138,
+    "unclog_1d": 125,
+    "force_exit": 27,
+    "metric_overbought": 130,
+    "stop_loss": 95
+   }
+  },
+  "vs_mt2dxa": {
+   "arm": "mt2drsxa",
+   "control": "mt2dxa",
+   "verdict": "FAIL",
+   "failed": [
+    "early gain"
+   ],
+   "arm_trades": 4967,
+   "ctl_trades": 4846,
+   "arm_pp": 30.204,
+   "ctl_pp": 31.785,
+   "early_gain_pp": -5.905999999999999,
+   "late_gain_pp": 4.324999999999999,
+   "folds_changed": 15,
+   "paired": {
+    "verdict": "UNCHANGED",
+    "delta_pp": -1.5816877376153522,
+    "ci_pp_yr": [
+     -10.29962762666437,
+     9.439122379441859
+    ],
+    "p": 0.9115
+   },
+   "risk": {
+    "days": 1345,
+    "arm": {
+     "sharpe": 0.6465753196077172,
+     "maxdd": 25.00564561579966,
+     "daily_sd": 0.6635436330723614
+    },
+    "ctl": {
+     "sharpe": 0.6444077860107928,
+     "maxdd": 33.1721326099419,
+     "daily_sd": 0.7006249267689526
+    },
+    "sharpe_delta": 0.0021675335969243426,
+    "sharpe_ci": [
+     -0.6495360018944244,
+     0.585740805018344
+    ],
+    "sharpe_p": 0.965,
+    "verdict_sharpe": "UNCHANGED",
+    "maxdd_delta": -8.166486994142236,
+    "maxdd_ci": [
+     -16.048536225248785,
+     10.214597352959414
+    ],
+    "maxdd_p": 0.771,
+    "verdict_maxdd": "UNCHANGED"
+   },
+   "halves": {
+    "early": {
+     "verdict": "UNCHANGED",
+     "p": 0.6473,
+     "risk": [
+      "UNCHANGED",
+      "UNCHANGED"
+     ]
+    },
+    "late": {
+     "verdict": "INCONCLUSIVE_ARM_LOSES",
+     "p": 0.7336,
+     "risk": [
+      "UNCHANGED",
+      "UNCHANGED"
+     ]
+    }
+   },
+   "exits_arm": {
+    "metric_overbought": 84,
+    "roi": 534,
+    "take_profit": 1841,
+    "trailing_stop_loss": 1178,
+    "unclog_12h": 1063,
+    "unclog_1d": 140,
+    "force_exit": 29,
+    "stop_loss": 98
+   },
+   "exits_ctl": {
+    "metric_overbought": 64,
+    "roi": 532,
+    "stop_loss": 96,
+    "take_profit": 1791,
+    "trailing_stop_loss": 1141,
+    "unclog_12h": 1054,
+    "unclog_1d": 139,
+    "force_exit": 29
+   }
+  },
+  "cards": {
+   "mt2drsxa": {
+    "verdict": "MODEL_FAIL",
+    "skill_table": "(auc, 95% CI)\n\n| scorer | early | late |\n|---|---|---|\n| model | +0.5244 [+0.4962, +0.5539] | +0.5284 [+0.5043, +0.5532] |\n| persistence | +0.4858 [+0.4603, +0.5123] | +0.4813 [+0.4544, +0.5071] |\n| linear | +0.5192 [+0.4953, +0.5447] | +0.5384 [+0.5160, +0.5613] |\n| tree | +0.5169 [+0.4934, +0.5411] | +0.5293 [+0.5065, +0.5520] |\n| null | +0.5068 [+0.4787, +0.5346] | +0.5057 [+0.4803, +0.5306] |\n| positive_control | +0.6827 [+0.6759, +0.6895] | +0.6824 [+0.6764, +0.6887] |\n| model_minus_persistence | +0.0386 [-0.0088, +0.0846] | +0.0470 [+0.0076, +0.0891] |\n| model_minus_linear | +0.0052 [-0.0107, +0.0215] | -0.0101 [-0.0243, +0.0041] |\n| model_minus_tree | +0.0075 [-0.0090, +0.0257] | -0.0009 [-0.0184, +0.0153] |"
+   },
+   "mt2drs": {
+    "verdict": "MODEL_FAIL",
+    "skill_table": "(auc, 95% CI)\n\n| scorer | early | late |\n|---|---|---|\n| model | +0.5220 [+0.4968, +0.5465] | +0.5195 [+0.4991, +0.5393] |\n| persistence | +0.4858 [+0.4603, +0.5123] | +0.4813 [+0.4544, +0.5071] |\n| linear | +0.5155 [+0.4921, +0.5387] | +0.5282 [+0.5057, +0.5504] |\n| tree | +0.5205 [+0.4998, +0.5410] | +0.5223 [+0.5050, +0.5399] |\n| null | +0.5044 [+0.4798, +0.5299] | +0.5031 [+0.4819, +0.5233] |\n| positive_control | +0.6827 [+0.6759, +0.6895] | +0.6824 [+0.6764, +0.6887] |\n| model_minus_persistence | +0.0363 [-0.0110, +0.0818] | +0.0382 [-0.0037, +0.0822] |\n| model_minus_linear | +0.0065 [-0.0059, +0.0202] | -0.0087 [-0.0209, +0.0047] |\n| model_minus_tree | +0.0015 [-0.0114, +0.0144] | -0.0028 [-0.0148, +0.0105] |"
+   },
+   "mt2dxa": {
+    "verdict": "MODEL_FAIL",
+    "skill_table": "(auc, 95% CI)\n\n| scorer | early | late |\n|---|---|---|\n| model | +0.5164 [+0.5018, +0.5323] | +0.5277 [+0.5139, +0.5420] |\n| persistence | +0.4858 [+0.4603, +0.5123] | +0.4813 [+0.4544, +0.5071] |\n| linear | +0.5221 [+0.5105, +0.5348] | +0.5285 [+0.5173, +0.5402] |\n| tree | +0.5250 [+0.5111, +0.5398] | +0.5266 [+0.5162, +0.5373] |\n| null | +0.5043 [+0.4894, +0.5203] | +0.5022 [+0.4890, +0.5155] |\n| positive_control | +0.5976 [+0.5911, +0.6043] | +0.5919 [+0.5866, +0.5974] |\n| model_minus_persistence | +0.0307 [+0.0017, +0.0583] | +0.0464 [+0.0170, +0.0772] |\n| model_minus_linear | -0.0057 [-0.0168, +0.0068] | -0.0008 [-0.0110, +0.0098] |\n| model_minus_tree | -0.0086 [-0.0195, +0.0024] | +0.0011 [-0.0089, +0.0111] |"
+   },
+   "mt2d": {
+    "verdict": "MODEL_FAIL",
+    "skill_table": "(auc, 95% CI)\n\n| scorer | early | late |\n|---|---|---|\n| model | +0.5146 [+0.5000, +0.5294] | +0.5224 [+0.5094, +0.5345] |\n| persistence | +0.4858 [+0.4603, +0.5123] | +0.4813 [+0.4544, +0.5071] |\n| linear | +0.5189 [+0.5064, +0.5322] | +0.5227 [+0.5108, +0.5338] |\n| tree | +0.5212 [+0.5090, +0.5340] | +0.5227 [+0.5115, +0.5328] |\n| null | +0.5046 [+0.4914, +0.5182] | +0.5018 [+0.4895, +0.5145] |\n| positive_control | +0.5976 [+0.5911, +0.6043] | +0.5919 [+0.5866, +0.5974] |\n| model_minus_persistence | +0.0289 [-0.0042, +0.0613] | +0.0411 [+0.0090, +0.0758] |\n| model_minus_linear | -0.0043 [-0.0131, +0.0047] | -0.0003 [-0.0097, +0.0089] |\n| model_minus_tree | -0.0066 [-0.0146, +0.0011] | -0.0003 [-0.0078, +0.0070] |"
+   }
+  }
+ }
+}
