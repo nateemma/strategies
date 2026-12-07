@@ -1,0 +1,538 @@
+{
+ "CARVE_FAM/loop4": {
+  "hash": "00580cfbac24",
+  "folds": {
+   "f02": {
+    "kind": "carve",
+    "gates": [
+     0.2706,
+     0.4975,
+     0.2968,
+     0.4251,
+     0.3246,
+     0.4471,
+     0.2958,
+     0.4508,
+     0.3359,
+     0.394,
+     0.4364,
+     0.4098,
+     0.3447,
+     0.3044,
+     0.8665,
+     0.3012
+    ],
+    "alive": 16,
+    "of": 16,
+    "alive_attn": 8,
+    "alive_ffn": 8
+   },
+   "f04": {
+    "kind": "carve",
+    "gates": [
+     0.3313,
+     0.4385,
+     0.242,
+     0.3957,
+     0.3491,
+     0.425,
+     0.3327,
+     0.4143,
+     0.3929,
+     0.3881,
+     0.4398,
+     0.4273,
+     0.3912,
+     0.249,
+     0.7617,
+     0.2973
+    ],
+    "alive": 16,
+    "of": 16,
+    "alive_attn": 8,
+    "alive_ffn": 8
+   },
+   "f06": {
+    "kind": "carve",
+    "gates": [
+     0.3404,
+     0.5791,
+     0.3092,
+     0.371,
+     0.3217,
+     0.5381,
+     0.3615,
+     0.4239,
+     0.3643,
+     0.437,
+     0.4702,
+     0.4407,
+     0.4107,
+     0.2416,
+     0.9287,
+     0.276
+    ],
+    "alive": 16,
+    "of": 16,
+    "alive_attn": 8,
+    "alive_ffn": 8
+   },
+   "f08": {
+    "kind": "carve",
+    "gates": [
+     0.3522,
+     0.575,
+     0.3584,
+     0.3911,
+     0.3433,
+     0.5787,
+     0.3643,
+     0.4374,
+     0.3739,
+     0.5372,
+     0.4478,
+     0.5751,
+     0.4625,
+     0.3615,
+     1.1709,
+     0.1316
+    ],
+    "alive": 16,
+    "of": 16,
+    "alive_attn": 8,
+    "alive_ffn": 8
+   },
+   "f11": {
+    "kind": "carve",
+    "gates": [
+     0.345,
+     0.3219,
+     0.2166,
+     0.0951,
+     0.3071,
+     0.3283,
+     0.3123,
+     0.0927,
+     0.2894,
+     0.29,
+     0.3695,
+     0.2068,
+     0.2757,
+     0.1706,
+     0.3289,
+     0.2415
+    ],
+    "alive": 16,
+    "of": 16,
+    "alive_attn": 8,
+    "alive_ffn": 8
+   },
+   "f14": {
+    "kind": "carve",
+    "gates": [
+     0.3228,
+     0.3764,
+     0.2351,
+     0.1357,
+     0.3392,
+     0.3598,
+     0.2936,
+     0.0919,
+     0.3055,
+     0.322,
+     0.3733,
+     0.1824,
+     0.2769,
+     0.143,
+     0.4026,
+     0.2644
+    ],
+    "alive": 16,
+    "of": 16,
+    "alive_attn": 8,
+    "alive_ffn": 8
+   }
+  }
+ },
+ "CARVE_FAM/loop4c": {
+  "hash": "305e93bad17c",
+  "folds": {
+   "f02": {
+    "kind": "carve",
+    "gates": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3139,
+     0.0
+    ],
+    "alive": 1,
+    "of": 16,
+    "alive_attn": 1,
+    "alive_ffn": 0
+   },
+   "f04": {
+    "kind": "carve",
+    "gates": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4752,
+     0.0
+    ],
+    "alive": 1,
+    "of": 16,
+    "alive_attn": 1,
+    "alive_ffn": 0
+   },
+   "f06": {
+    "kind": "carve",
+    "gates": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.488,
+     0.0
+    ],
+    "alive": 1,
+    "of": 16,
+    "alive_attn": 1,
+    "alive_ffn": 0
+   },
+   "f08": {
+    "kind": "carve",
+    "gates": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2217,
+     0.0
+    ],
+    "alive": 1,
+    "of": 16,
+    "alive_attn": 1,
+    "alive_ffn": 0
+   },
+   "f11": {
+    "kind": "carve",
+    "gates": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.169,
+     0.0
+    ],
+    "alive": 1,
+    "of": 16,
+    "alive_attn": 1,
+    "alive_ffn": 0
+   },
+   "f14": {
+    "kind": "carve",
+    "gates": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.26,
+     0.0
+    ],
+    "alive": 1,
+    "of": 16,
+    "alive_attn": 1,
+    "alive_ffn": 0
+   }
+  }
+ },
+ "L0_FAM/l0w": {
+  "hash": "a11d412635ed",
+  "folds": {
+   "f02": {
+    "kind": "l0",
+    "heads_open_per_layer": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "ffn_width_open_per_layer": [
+     512,
+     512,
+     512,
+     512
+    ],
+    "heads_of": 8,
+    "ffn_width_of": 512,
+    "partial_gates": 0
+   },
+   "f04": {
+    "kind": "l0",
+    "heads_open_per_layer": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "ffn_width_open_per_layer": [
+     512,
+     512,
+     512,
+     512
+    ],
+    "heads_of": 8,
+    "ffn_width_of": 512,
+    "partial_gates": 5
+   },
+   "f06": {
+    "kind": "l0",
+    "heads_open_per_layer": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "ffn_width_open_per_layer": [
+     512,
+     512,
+     512,
+     352
+    ],
+    "heads_of": 8,
+    "ffn_width_of": 512,
+    "partial_gates": 0
+   },
+   "f08": {
+    "kind": "l0",
+    "heads_open_per_layer": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "ffn_width_open_per_layer": [
+     512,
+     512,
+     480,
+     384
+    ],
+    "heads_of": 8,
+    "ffn_width_of": 512,
+    "partial_gates": 1
+   },
+   "f11": {
+    "kind": "l0",
+    "heads_open_per_layer": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "ffn_width_open_per_layer": [
+     512,
+     512,
+     448,
+     480
+    ],
+    "heads_of": 8,
+    "ffn_width_of": 512,
+    "partial_gates": 18
+   },
+   "f14": {
+    "kind": "l0",
+    "heads_open_per_layer": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "ffn_width_open_per_layer": [
+     512,
+     512,
+     416,
+     288
+    ],
+    "heads_of": 8,
+    "ffn_width_of": 512,
+    "partial_gates": 0
+   }
+  }
+ },
+ "L0_FAM/l0s": {
+  "hash": "38be11522b81",
+  "folds": {
+   "f02": {
+    "kind": "l0",
+    "heads_open_per_layer": [
+     8,
+     8,
+     8,
+     5
+    ],
+    "ffn_width_open_per_layer": [
+     448,
+     64,
+     96,
+     32
+    ],
+    "heads_of": 8,
+    "ffn_width_of": 512,
+    "partial_gates": 0
+   },
+   "f04": {
+    "kind": "l0",
+    "heads_open_per_layer": [
+     8,
+     7,
+     5,
+     5
+    ],
+    "ffn_width_open_per_layer": [
+     128,
+     0,
+     0,
+     0
+    ],
+    "heads_of": 8,
+    "ffn_width_of": 512,
+    "partial_gates": 0
+   },
+   "f06": {
+    "kind": "l0",
+    "heads_open_per_layer": [
+     7,
+     6,
+     4,
+     1
+    ],
+    "ffn_width_open_per_layer": [
+     32,
+     0,
+     0,
+     0
+    ],
+    "heads_of": 8,
+    "ffn_width_of": 512,
+    "partial_gates": 2
+   },
+   "f08": {
+    "kind": "l0",
+    "heads_open_per_layer": [
+     5,
+     4,
+     3,
+     0
+    ],
+    "ffn_width_open_per_layer": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "heads_of": 8,
+    "ffn_width_of": 512,
+    "partial_gates": 1
+   },
+   "f11": {
+    "kind": "l0",
+    "heads_open_per_layer": [
+     5,
+     3,
+     1,
+     1
+    ],
+    "ffn_width_open_per_layer": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "heads_of": 8,
+    "ffn_width_of": 512,
+    "partial_gates": 0
+   },
+   "f14": {
+    "kind": "l0",
+    "heads_open_per_layer": [
+     4,
+     2,
+     1,
+     0
+    ],
+    "ffn_width_open_per_layer": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "heads_of": 8,
+    "ffn_width_of": 512,
+    "partial_gates": 0
+   }
+  }
+ }
+}
