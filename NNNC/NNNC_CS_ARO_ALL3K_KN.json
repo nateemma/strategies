@@ -1,5 +1,5 @@
 {
-    "strategy_name": "NNNC_CS_ARO",
+    "strategy_name": "NNNC_CS_ARO_ALL3K_KN",
     "params": {
         "roi": {
             "0": 0.05
