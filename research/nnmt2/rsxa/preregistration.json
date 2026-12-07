@@ -1,0 +1,99 @@
+{
+ "folds": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "early": [
+  "f00",
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07"
+ ],
+ "late": [
+  "f08",
+  "f09",
+  "f10",
+  "f11",
+  "f12",
+  "f13",
+  "f14"
+ ],
+ "rule": {
+  "paired_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "INCONCLUSIVE_UNDERPOWERED": "pass",
+   "INCONCLUSIVE_ARM_LOSES": "pass",
+   "INCONCLUSIVE_ABSORBED": "inconclusive",
+   "UNRESOLVABLE": "inconclusive"
+  },
+  "risk_map": {
+   "IMPROVED": "pass",
+   "UNCHANGED": "pass",
+   "WORSENED": "fail",
+   "UNRESOLVABLE": "inconclusive"
+  }
+ },
+ "min_control_trades": 200,
+ "small_margin_pp": 1.0,
+ "decisions": [
+  "PASS (PROVISIONAL)",
+  "FAIL",
+  "INCONCLUSIVE"
+ ],
+ "date": "2026-12-07",
+ "title": "058 follow-up (user choice 2026-12-07): mt2d with its direction-only signal head trained on the 48-bar return sign AND reading the 26 cross-asset inputs (mt2drsxa)",
+ "user": "2026-12-07: \"can you queue a test of NMT2 using the 'best' look forward label set\"; chose 'ret_sign + cross-asset' and 'Card + standalone' (judged like mt2dxa / mt2drs)",
+ "label": "PROVISIONAL -- one era (2023-26), seed 1. Committed before any mt2drsxa weight, prediction, card or backtest exists. Not blind: chosen on the 058 m1 lead and after reading the mt2d, mt2drs and mt2dxa cards and backtests. Nothing is adopted; adoption is the user's call.",
+ "why": "m1's best return-AUC cell was ret_sign_h48 x raw8_xa (cross-asset) W64 LSTM_RAW/m (0.542/0.536 in the m1c note; MODEL_FAIL: the linear baseline on the same inputs is close). On NNMT2 the two halves were each tried alone in November and each tied the linear baseline (mt2drs: return label, own inputs; mt2dxa: barrier label, cross-asset inputs). The combination has never run on NNMT2.",
+ "model": {
+  "class": "NNMT2_LR_RI_TBA_BT_DIR_RSXA (mainline shape key lstmheads_gbbpath_g0.02_h48__3548c496b669495f; mt2d c5263c0057c75495, mt2drs c31178dcd4596a7a, mt2dxa 4c06bd2112326b2c)",
+  "plan": "evaluation/folds/plan_mt2drsxa.json (run_id 058_mt2drsxa; trains, seed 1, mt2d's windows, config_wf.json = binance.us)",
+  "label": "signal = NNMT2_LR_RI_TBA_BT_DIR_RS.signal_labels (up = log(close[t+48]/open[t+1]) > 0; last 48 bars / exact zeros masked)",
+  "inputs": "NNMT2_LR_RI_TBA_BT_DIR_XA's: signal head = mt2d's 32 columns + 26 XA_COLUMNS; every other head drop_tail 26 (mt2d's 32)",
+  "everything_else": "mt2d's (stacked vx + trading inputs behind the stop-gradient, threshold, guards, exits); the whole network retrains"
+ },
+ "verified_before_training": [
+  "MRO: RSXA -> XAssetInputMixin -> DIR_RS -> DIR; HEAD_SPECS == mt2dxa's; signal_labels is mt2drs's; model_inputs from XAssetInputMixin",
+  "mainline shape key differs from mt2d, mt2drs, mt2dxa",
+  "no MT2DRSXA_* weights exist"
+ ],
+ "primary": {
+  "what": "the 057 model card of mt2drsxa (research.model_check all --adapter nnmt2 --plan evaluation/folds/plan_mt2drsxa.json; eras per research/model_check/preregistration.json amendment 10), signal head",
+  "pass": "signal head MODEL_PASS on the card's fixed bar (return AUC CI above chance in both eras; beats persistence AND the linear baseline in both eras -- the linear baseline gets the same 58 inputs; null at chance; positive control live)",
+  "descriptive": "mt2drsxa minus mt2drs and minus mt2dxa signal-head return AUC per era (same bars), vs tree, top-decile net; none of these decide"
+ },
+ "secondary": {
+  "what": "mt2drsxa standalone vs mt2d: research.nnnc_switches.judge.judge_one(pr, 'mt2drsxa', 'mt2d'), rule above -> research/nnmt2/rsxa/verdict_secondary.json",
+  "reading": "mt2d's entries come from the trading head, not the signal head, so this mostly reads how far the retrain moves the entries (mt2dxa moved them by about +-14 pp); a sizer / veto on p(up) is a separate follow-up only if the user asks",
+  "descriptive": "judge_one vs mt2drs and vs mt2dxa, reported"
+ },
+ "second_seed": "any PASS is PROVISIONAL until repeated on seed 2",
+ "queue": "GPU training: runs after the 073 B4 mainline job (research/queue/run_mt2drsxa_after_queue.sh)",
+ "seen_before": [
+  "mt2d card (signal ties linear/tree) and standalone records (46.05 pp)",
+  "mt2drs card MODEL_FAIL (.522/.519, CI touches .5; ties linear) and standalone 47.53 vs mt2d (FAIL early -2.48, late +3.95)",
+  "mt2dxa card MODEL_FAIL (.516/.528, linear on 58 inputs ties) and standalone 31.8 vs 46.1 (FAIL)",
+  "058 m1 / m1c / stacking results (all MODEL_FAIL; ret_sign x raw8_xa the nearest miss)",
+  "058 move/direction screen FAIL; TB direction beyond baselines on 1/24 cells (raw8_xa W64 LSTM m)"
+ ],
+ "errata": []
+}
