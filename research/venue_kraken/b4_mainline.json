@@ -283,6 +283,6 @@
   "tail_start": "2025-07-19 00:00:00+00:00",
   "tail_end": "2026-09-07 00:00:00+00:00",
   "rule": "retune.pick_for (B1/B2), validation tail of the training window",
-  "applied": "not applied to NNNC_CS_ARO_KN_G03.json (dry-run decision)"
+  "applied": "applied 2026-12-07 (user approved): NNNC_CS_ARO_KN_G03.json prediction_threshold 0.7573; width cut = f14's (class WIDTH_CUTS[None])"
  }
 }
