@@ -225,22 +225,114 @@
     }
   ],
   "thresholds": {
-    "f00": 0.711,
-    "f01": 0.7112,
-    "f02": 0.7013,
-    "f03": 0.7189,
-    "f04": 0.7374,
-    "f05": 0.7501,
-    "f06": 0.736,
-    "f07": 0.7365,
-    "f08": 0.7552,
-    "f09": 0.7619,
-    "f10": 0.7681,
-    "f11": 0.7585,
-    "f12": 0.7665,
-    "f13": 0.7655,
-    "f14": 0.7444
+    "f00": 0.6994,
+    "f01": 0.6999,
+    "f02": 0.6721,
+    "f03": 0.694,
+    "f04": 0.7278,
+    "f05": 0.7448,
+    "f06": 0.7285,
+    "f07": 0.7466,
+    "f08": 0.7453,
+    "f09": 0.7573,
+    "f10": 0.7641,
+    "f11": 0.7611,
+    "f12": 0.7669,
+    "f13": 0.7538,
+    "f14": 0.7426
   },
   "note": "073 g03 confirmation: seed-2 RUN plan; thresholds re-picked on the seed-2 models (pick2) before the run; --seed 2",
-  "derived_from": "kn_cs_aro_g03"
+  "derived_from": "kn_cs_aro_g03",
+  "threshold_picks": {
+    "f00": {
+      "threshold": 0.6994,
+      "share": 0.5,
+      "achieved": 0.5063,
+      "run_starts": 79
+    },
+    "f01": {
+      "threshold": 0.6999,
+      "share": 0.5,
+      "achieved": 0.5,
+      "run_starts": 66
+    },
+    "f02": {
+      "threshold": 0.6721,
+      "share": 0.5,
+      "achieved": 0.5,
+      "run_starts": 18
+    },
+    "f03": {
+      "threshold": 0.694,
+      "share": 0.5,
+      "achieved": 0.5,
+      "run_starts": 44
+    },
+    "f04": {
+      "threshold": 0.7278,
+      "share": 0.5,
+      "achieved": 0.5026,
+      "run_starts": 191
+    },
+    "f05": {
+      "threshold": 0.7448,
+      "share": 0.5,
+      "achieved": 0.5,
+      "run_starts": 150
+    },
+    "f06": {
+      "threshold": 0.7285,
+      "share": 0.5,
+      "achieved": 0.5027,
+      "run_starts": 187
+    },
+    "f07": {
+      "threshold": 0.7466,
+      "share": 0.5,
+      "achieved": 0.5,
+      "run_starts": 160
+    },
+    "f08": {
+      "threshold": 0.7453,
+      "share": 0.5,
+      "achieved": 0.5012,
+      "run_starts": 429
+    },
+    "f09": {
+      "threshold": 0.7573,
+      "share": 0.5,
+      "achieved": 0.5,
+      "run_starts": 490
+    },
+    "f10": {
+      "threshold": 0.7641,
+      "share": 0.5,
+      "achieved": 0.4985,
+      "run_starts": 333
+    },
+    "f11": {
+      "threshold": 0.7611,
+      "share": 0.5,
+      "achieved": 0.5,
+      "run_starts": 642
+    },
+    "f12": {
+      "threshold": 0.7669,
+      "share": 0.5,
+      "achieved": 0.5014,
+      "run_starts": 351
+    },
+    "f13": {
+      "threshold": 0.7538,
+      "share": 0.5,
+      "achieved": 0.5,
+      "run_starts": 300
+    },
+    "f14": {
+      "threshold": 0.7426,
+      "share": 0.5,
+      "achieved": 0.5007,
+      "run_starts": 689
+    }
+  }
 }

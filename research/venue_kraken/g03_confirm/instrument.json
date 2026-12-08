@@ -1,0 +1,293 @@
+{
+ "books": {
+  "g02_s1": {
+   "trades": 1231,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "log_note": "seed-1 B1/B2 run; logs gone, datadir verified then",
+   "pass": true
+  },
+  "g03_s1": {
+   "trades": 1229,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "log_note": "seed-1 B1/B2 run; logs gone, datadir verified then",
+   "pass": true
+  },
+  "g02_s2": {
+   "trades": 1228,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "pass": true
+  },
+  "g03_s2": {
+   "trades": 1232,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "pass": true
+  },
+  "pl01_s1": {
+   "trades": 1228,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.984
+   },
+   "pass": true
+  },
+  "pl01_s2": {
+   "trades": 1229,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.9797
+   },
+   "pass": true
+  },
+  "pl02_s1": {
+   "trades": 1235,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.9869
+   },
+   "pass": true
+  },
+  "pl02_s2": {
+   "trades": 1235,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.9942
+   },
+   "pass": true
+  },
+  "pl03_s1": {
+   "trades": 1231,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.9753
+   },
+   "pass": true
+  },
+  "pl03_s2": {
+   "trades": 1232,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.9841
+   },
+   "pass": true
+  },
+  "pl04_s1": {
+   "trades": 1230,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.9884
+   },
+   "pass": true
+  },
+  "pl04_s2": {
+   "trades": 1232,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.9913
+   },
+   "pass": true
+  },
+  "pl05_s1": {
+   "trades": 1235,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.9869
+   },
+   "pass": true
+  },
+  "pl05_s2": {
+   "trades": 1235,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.9942
+   },
+   "pass": true
+  },
+  "pl06_s1": {
+   "trades": 1235,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.9869
+   },
+   "pass": true
+  },
+  "pl06_s2": {
+   "trades": 1235,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.9942
+   },
+   "pass": true
+  },
+  "pl07_s1": {
+   "trades": 1229,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.9738
+   },
+   "pass": true
+  },
+  "pl07_s2": {
+   "trades": 1234,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.9899
+   },
+   "pass": true
+  },
+  "pl08_s1": {
+   "trades": 1228,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 0.9982,
+    "late": 0.9767
+   },
+   "pass": true
+  },
+  "pl08_s2": {
+   "trades": 1232,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 1.0,
+    "late": 0.9913
+   },
+   "pass": true
+  },
+  "pl09_s1": {
+   "trades": 1232,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 0.9963,
+    "late": 0.9884
+   },
+   "pass": true
+  },
+  "pl09_s2": {
+   "trades": 1232,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 0.9963,
+    "late": 0.9942
+   },
+   "pass": true
+  },
+  "pl10_s1": {
+   "trades": 1232,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 0.9963,
+    "late": 0.9811
+   },
+   "pass": true
+  },
+  "pl10_s2": {
+   "trades": 1233,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "entry_overlap": {
+    "early": 0.9963,
+    "late": 0.9899
+   },
+   "pass": true
+  }
+ },
+ "share_match": {
+  "s1_early": {
+   "arm_agree": 0.488,
+   "placebo_mean_agree": 0.4796,
+   "ratio": 0.983
+  },
+  "s1_late": {
+   "arm_agree": 0.4375,
+   "placebo_mean_agree": 0.4339,
+   "ratio": 0.992
+  },
+  "s2_early": {
+   "arm_agree": 0.4566,
+   "placebo_mean_agree": 0.4531,
+   "ratio": 0.992
+  },
+  "s2_late": {
+   "arm_agree": 0.4067,
+   "placebo_mean_agree": 0.4032,
+   "ratio": 0.992
+  }
+ },
+ "seed2_pick_achieved": {
+  "kn_cs_aro_r2": {
+   "f00": 0.5063,
+   "f01": 0.5,
+   "f02": 0.5,
+   "f03": 0.5,
+   "f04": 0.4974,
+   "f05": 0.5,
+   "f06": 0.5027,
+   "f07": 0.5,
+   "f08": 0.4988,
+   "f09": 0.5,
+   "f10": 0.4985,
+   "f11": 0.4984,
+   "f12": 0.4986,
+   "f13": 0.5,
+   "f14": 0.5022
+  },
+  "kn_cs_aro_g03r2": {
+   "f00": 0.5063,
+   "f01": 0.5,
+   "f02": 0.5,
+   "f03": 0.5,
+   "f04": 0.5026,
+   "f05": 0.5,
+   "f06": 0.5027,
+   "f07": 0.5,
+   "f08": 0.5012,
+   "f09": 0.5,
+   "f10": 0.4985,
+   "f11": 0.5,
+   "f12": 0.5014,
+   "f13": 0.5,
+   "f14": 0.5007
+  }
+ },
+ "seed2_keys_equal_seed1": {
+  "g02": [],
+  "g03": []
+ },
+ "pass": true
+}
