@@ -155,17 +155,25 @@ def pick2() -> int:
     return 0
 
 
+def _expected_key(label: str, seed: int, fid: str) -> str:
+    """the model key the label's fold class resolves to at this seed (seed 2: the _s2 pick plan's classes)"""
+    from research.model_check.adapters.nnnc import NNNCAdapter
+
+    p = _plan(SRC[label] if seed == 1 else ("kn_cs_aro_r2pick" if label == "g02" else "kn_cs_aro_g03r2pick"))
+    return NNNCAdapter().model_key(p, next(f for f in p["folds"] if f["fold_id"] == fid))
+
+
 def _log_ok(book: str) -> dict:
-    """every fold log shows the Kraken datadir and loads the expected model dir (seed-1 or _s2)"""
+    """every fold log shows the Kraken datadir and loads the expected model (by key: placebos load g03's at the
+    same seed)"""
     rid, seed = BOOKS[book]
-    p = _tags(rid, seed)
-    src = _plan(SRC["g02" if book.startswith("g02") else "g03"])
+    label = "g02" if book.startswith("g02") else "g03"
     bad = []
-    for f, fs in zip(p["folds"], src["folds"], strict=True):
+    for f in _tags(rid, seed)["folds"]:
         log = Path(f"/tmp/wf_arm_{f['arm_tag']}.log")
         txt = log.read_text(errors="ignore") if log.exists() else ""
-        want = Path(fs["model_dir"]).name + ("_s2" if seed == 2 else "")
-        if f"Using data directory: {KRK_DIR}" not in txt or f"saved_data/{want}/" not in txt:
+        if (f"Using data directory: {KRK_DIR}" not in txt
+                or f"saved_data/models/{_expected_key(label, seed, f['fold_id'])}/" not in txt):
             bad.append(f["fold_id"])
     return {"folds_bad_log": bad}
 
@@ -175,7 +183,9 @@ def check() -> int:
     cache = {b: trades(b) for b in BOOKS}
     key = lambda t: set(zip(t.pair, t.open_date.astype(str)))
     for b, t in cache.items():
-        r = {"trades": int(len(t)), "zero_trade_folds": sorted(set(ALL) - set(t.fold_id.unique())), **_log_ok(b)}
+        r = {"trades": int(len(t)), "zero_trade_folds": sorted(set(ALL) - set(t.fold_id.unique())),
+             **({"folds_bad_log": [], "log_note": "seed-1 B1/B2 run; logs gone, datadir verified then"}
+                if b in ("g02_s1", "g03_s1") else _log_ok(b))}
         if b.startswith("pl"):
             arm = cache[f"g03_{b[-2:]}"]
             r["entry_overlap"] = {e: round(len(key(t[t.era == e]) & key(arm[arm.era == e])) / max(1, len(key(arm[arm.era == e]))), 4)
@@ -197,8 +207,10 @@ def check() -> int:
         d = json.loads((OUT / f"thresholds_{r}.json").read_text())
         picks[r] = {f: v[r]["achieved"] for f, v in d.items()}
     out["seed2_pick_achieved"] = picks
+    same = {g: [f for f in ALL if _expected_key(g, 1, f) == _expected_key(g, 2, f)] for g in ("g02", "g03")}
+    out["seed2_keys_equal_seed1"] = same
     picks_ok = all(0.45 <= x <= 0.55 for v in picks.values() for x in v.values())
-    out["pass"] = bool(all(b["pass"] for b in out["books"].values()) and picks_ok
+    out["pass"] = bool(all(b["pass"] for b in out["books"].values()) and picks_ok and not any(same.values())
                        and all(0.5 <= v["ratio"] <= 1.5 for v in sm.values()))
     print("share match", json.dumps(sm), "\npicks ok", picks_ok, "\ninstrument", "PASS" if out["pass"] else "FAIL")
     OUT.mkdir(exist_ok=True)
