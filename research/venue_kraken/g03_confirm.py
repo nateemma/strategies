@@ -250,7 +250,14 @@ def verdict() -> int:
     return 0
 
 
+def models2() -> int:
+    """refuse unless every g03 seed-2 model exists (a seed-2 placebo would otherwise train its own)"""
+    miss = [f for f in ALL if not (STRAT / "saved_data" / "models" / _expected_key("g03", 2, f)).is_dir()]
+    print("g03 seed-2 models missing:", miss)
+    return 1 if miss else 0
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    fn = {"plans": plans, "pick2": pick2, "check": check, "verdict": verdict}.get(cmd)
+    fn = {"plans": plans, "pick2": pick2, "check": check, "verdict": verdict, "models2": models2}.get(cmd)
     raise SystemExit(fn() if fn else share(int(sys.argv[2])))
