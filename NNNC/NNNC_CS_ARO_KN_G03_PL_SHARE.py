@@ -1,0 +1,16 @@
+"""Realised agree share of NNNC_CS_ARO_KN_G03 trades per fold, by model seed (research/venue_kraken/g03_confirm.py share; GENERATED)."""
+AGREE_SHARE_REALISED = {1: {'f00': 0.4118,
+     'f01': 0.1667,
+     'f02': 0.9048,
+     'f03': 0.8621,
+     'f04': 0.4556,
+     'f05': 0.1605,
+     'f06': 0.4151,
+     'f07': 0.7458,
+     'f08': 0.441,
+     'f09': 0.2297,
+     'f10': 0.75,
+     'f11': 0.4672,
+     'f12': 0.2979,
+     'f13': 0.6136,
+     'f14': 0.5077}}

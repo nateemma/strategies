@@ -1,0 +1,45 @@
+{
+ "title": "073 g03 confirmation: seed 2 of the Kraken-native label-threshold choice (0.03 vs 0.02) + random-sizing placebos",
+ "date": "2026-12-08",
+ "user": "2026-12-08, choosing from the open-items list: \"yes: 1, 3, 6\"; item 6 was 'Firm up the Kraken result: g03 is one seed with no placebos and its late half is roughly break-even. A second seed plus placebos would show whether 0.03 really beats 0.02. A maker-fee readout for g03 is also missing.'",
+ "label": "PROVISIONAL until a fresh-data look (the 073 B2 selection used the early folds of seed 1)",
+ "question": "On Kraken candles and Kraken fee tiers, does the 0.03 gbb label threshold (g03, the dry-run bot's model) beat 0.02 (g02) on a second training seed, and does g03's model sizing beat random sizing of the same entries?",
+ "arm": {"tag": "kn_cs_aro_g03r2 (seed 2)", "class": "NNNC_CS_ARO_KN_G03 fold classes, MODEL_SEED 2", "plan_from": "evaluation/folds/plan_kn_cs_aro_g03.json"},
+ "comparators": {
+  "g02_seed2": "kn_cs_aro_r2 (NNNC_CS_ARO_KN, label 0.02), seed 2",
+  "placebos": "10 per seed on g03's book: same entries and model; agree/disagree tag replaced by sha256('agree|seed|pair|ISO date') as a uniform < g03's realised agree share in that fold (per trade-entry bar; the sizer acts on entry bars, nothing is removed, so the unit matches). NNNC/NNNC_CS_ARO_KN_G03_PL.py, seeds 1-10; share table NNNC/NNNC_CS_ARO_KN_G03_PL_SHARE.py (seed 1 written before this pre-registration from kn_cs_aro_g03's committed trades; seed 2 written from the seed-2 arm's trades before the seed-2 placebos run)"
+ },
+ "procedure": [
+  "run_folds --seed 2 on plan_kn_cs_aro_r2tr and plan_kn_cs_aro_g03r2tr: trains the 15 seed-2 models per label (GPU; the throwaway evaluation uses seed-1 thresholds and is never read)",
+  "pick2: agree threshold per fold on the seed-2 models, share 0.5 on the Kraken training tail (retune.pick_for, as B1/B2) -> plan_kn_cs_aro_r2 / plan_kn_cs_aro_g03r2",
+  "run_folds --seed 2 on the r2 plans (existing models only)",
+  "placebos: seed 1 on the g03 seed-1 models now (CPU); seed 2 after `share 2`, on the g03 seed-2 models (run_folds --seed 2, model dirs get _s2)",
+  "check, then verdict"
+ ],
+ "metric": "taker %/yr at a fixed 10,000 USD wallet with Kraken fee tiers (research/venue_kraken/tiers.with_tiers, the B1/B2 basis); early = f00-f07, late = f08-f14. Stake rules are identical across books (placebos are share-matched), so no own-peak normalisation.",
+ "instrument": [
+  "every book: 15/15 folds evaluated, no zero-trade fold, every fold log shows the Kraken datadir (user_data/data/kraken_priced) and loads the expected model dir (seed-1 dir, or the _s2 dir for seed 2) -- a placebo that trained its own model fails",
+  "placebo entries: (pair, open_date) overlap with g03's trades of the same seed >= 0.90 per half (sizing changes capital use, so a few entries may differ)",
+  "share match: placebo mean realised agree share / g03's within 0.5-1.5 per seed and half",
+  "seed-2 threshold picks achieved share within 0.45-0.55 on every fold",
+  "any failure -> INCONCLUSIVE, no P&L read; diagnose from trade keys / logs, then amend"
+ ],
+ "rule": {
+  "R1_replicates": "seed-2 g03 taker %/yr > seed-2 g02 in BOTH halves",
+  "R2_placebo": "on EACH seed, g03 beats >= 6 of its 10 placebos (taker %/yr) in at least one half",
+  "tiers": {"KEPT_STRONG": "R1 and g03 beats all 10 placebos in both halves on both seeds",
+            "KEPT": "R1 and R2",
+            "DROPPED": "otherwise: the 0.03 choice is not confirmed over 0.02 (says nothing about the dry-run's parity purpose; the bot keeps running)"}
+ },
+ "reported": ["maker %/yr for every book", "seed means of g02 and g03", "g03 - g02 per seed and half", "sorted placebo figures", "binance.us cs_aro control at Kraken tiers", "worthwhile (> 10 %/yr both halves) -- reported, not a filter"],
+ "seen_before": {
+  "seed1_taker_pct_per_year": {"g02 (kn_cs_aro)": {"early": 13.95, "late": -2.97}, "g03": {"early": 13.98, "late": 0.70}, "g04": {"early": 13.90, "late": -0.54}},
+  "seed1_maker_pct_per_year (read 2026-12-08, before this file)": {"g02": {"early": 18.57, "late": 2.16}, "g03": {"early": 18.55, "late": 5.87}},
+  "binanceus_cs_aro_at_kraken_tiers": {"early_taker": 12.37, "late_taker": 1.70, "early_maker": 14.68, "late_maker": 4.50},
+  "g03_seed1_realised_agree_share": "early 0.488, late 0.438; per fold 0.17-0.90",
+  "seed2_and_placebos": "none seen"
+ },
+ "notes": ["The B2 selection of 0.03 used seed-1 early folds; seed 2 re-reads the same dates with new weights, so this checks training-seed robustness, not fresh data.",
+           "Runs after nothing: no other GPU job is queued. Never touches the bots or recorders (incl. the Kraken dry-run bot, port 8082)."],
+ "errata": []
+}
