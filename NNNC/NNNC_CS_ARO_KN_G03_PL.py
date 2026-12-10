@@ -18,8 +18,9 @@ from NNNC_CS_ARO_KN_G03 import NNNC_CS_ARO_KN_G03  # noqa: E402
 
 
 class NNNC_CS_ARO_KN_G03_PL(NNNC_CS_ARO_KN_G03):
-    MODEL_KEY_IGNORED = ("AGREE_SEED",)
+    MODEL_KEY_IGNORED = ("AGREE_SEED", "SHARE_MODULE")
     AGREE_SEED = None
+    SHARE_MODULE = "NNNC_CS_ARO_KN_G03_PL_SHARE"  # the arm whose realised share the draw matches
 
     def _fold_id(self) -> str:
         m = re.search(r"_(f\d{2})(?:_|$)", type(self).__name__)
@@ -31,9 +32,10 @@ class NNNC_CS_ARO_KN_G03_PL(NNNC_CS_ARO_KN_G03):
         mask = super().get_entry_conditions(dataframe)  # width book + model agree tags
         if self.AGREE_SEED is None:
             raise ValueError(f"{type(self).__name__}: AGREE_SEED not set")
-        from NNNC_CS_ARO_KN_G03_PL_SHARE import AGREE_SHARE_REALISED
+        import importlib
 
-        q = AGREE_SHARE_REALISED[int(getattr(self, "MODEL_SEED", 1))][self._fold_id()]
+        shares = importlib.import_module(self.SHARE_MODULE).AGREE_SHARE_REALISED
+        q = shares[int(getattr(self, "MODEL_SEED", 1))][self._fold_id()]
         m = np.asarray(mask, dtype=bool)
         dates = pd.to_datetime(dataframe["date"], utc=True)
         tags = self._st_tags.copy()

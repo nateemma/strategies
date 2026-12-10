@@ -1,0 +1,64 @@
+{
+ "title": "073 g03 + Kraken tree: combined (rank-averaged) agree score as the sizer on g03's book, vs g03 alone and the tree alone, 10 random placebos per seed",
+ "date": "2026-12-10",
+ "user": "2026-12-09/10, stepping through the open items: chose 'Tree sizer on g03' for the Kraken late-half weakness, then for how to combine: 'Average of ranks (Recommended)' -- rank each score within the fold's validation tail, average the two ranks, threshold so 50% of entries get the large stake as g03 does now.",
+ "label": "PROVISIONAL (both seeds re-read the walk-forward dates f00-f14; the blind check is the f15 fold the user approved for after this verdict)",
+ "question": "On Kraken candles and fee tiers, does sizing g03's width-book entries by the average of g03's p_buy rank and the Kraken-native tree's rank beat sizing by g03 alone and by the tree alone, on both g03 training seeds, and beat random sizing of the same entries?",
+ "arm": {
+  "tags": "kn_g03t (seed 1), kn_g03t2 (seed 2, run_folds --seed 2)",
+  "class": "NNNC/NNNC_CS_ARO_KN_G03T.py = MixSizerMixin (NNNC/_mix_sizer.py, as research/xmodel_sizer) on NNNC_CS_ARO_KN_G03; composite table = user_data/data/kraken_tree/HGB_fNN.parquet (073 B1-T tree, fitted per fold on Kraken candles, ARO's 24 inputs and NNNC_CS_ARO's training label, horizon 48)",
+  "score": "0.5 x (percentile of g03's p_buy + percentile of the tree's p_buy), both percentiles against the fold's Kraken validation-tail width-book run starts of the same model seed (user_data/data/kraken_g03tree_s<seed>/MIX_fNN.json); a bar missing either score reads 0 (disagree)",
+  "threshold": "per fold and seed, share 0.5 of those run starts (research/width_relative/pick.threshold_for_share), as g03",
+  "plan_from": "evaluation/folds/plan_kn_cs_aro_g03.json (seed 1), plan_kn_cs_aro_g03r2.json (seed 2)"
+ },
+ "comparators": {
+  "g03": "kn_cs_aro_g03 (seed 1), kn_cs_aro_g03r2 (seed 2): already run and read (073 g03 confirmation, ef57ec7b)",
+  "tree_only": "kn_g03to: NNNC_CS_ARO_KN_G03TO, g03's book with the tree's p_buy alone as the agree score, threshold share 0.5 on the same tail run starts. Its stakes do not depend on g03's weights, so it is one book for both seeds. (Not krk_cs_tree: that book is the frozen binance.us cs_aro lineage's plan and class, not g03's.)",
+  "placebos": "10 per seed: NNNC_CS_ARO_KN_G03T_PL01..10 = NNNC_CS_ARO_KN_G03_PL's sha256('agree|seed|pair|ISO date') draw per entry bar, against the ARM's realised agree share per fold and seed (NNNC/NNNC_CS_ARO_KN_G03T_PL_SHARE.py, written by `share S` from the arm's trades before that seed's placebos run). NNNC_CS_ARO_KN_G03_PL gained a SHARE_MODULE attribute (default = its own table, model key and behaviour unchanged)."
+ },
+ "procedure": [
+  "knots S fNN for both seeds, all 15 folds (CPU, one fold per process, g03's existing models only, FT_MODEL_EVAL_STRICT=1); apply -> thresholds into kn_g03t / kn_g03t2 / kn_g03to",
+  "keys: refuse unless every arm / tree-only / placebo class resolves to g03's model key at its seed and every g03 model exists (run 2026-12-10 before this file: none differ, none missing)",
+  "run_folds: kn_g03t (seed 1), kn_g03t2 (--seed 2), kn_g03to (seed 1); share 1, share 2; placebos seed 1 and --seed 2 (CPU, FT_MODEL_EVAL_STRICT=1 so a missing model fails instead of training)",
+  "check, then verdict"
+ ],
+ "metric": "taker %/yr at a fixed 10,000 USD wallet with Kraken fee tiers (research/venue_kraken/tiers.with_tiers via g03_confirm.pct), early = f00-f07, late = f08-f14. Stake rules are identical across books (all 0.5-share, placebos share-matched), so no own-peak normalisation.",
+ "instrument": [
+  "every new book: 15/15 folds, no zero-trade fold, every fold log shows the Kraken datadir and loads g03's model key at its seed",
+  "entries: (pair, open_date) overlap with g03's trades of the same seed >= 0.90 per half (only stakes differ; capital use can shift a few entries)",
+  "arm and tree-only realised agree share within 0.30-0.70 per half; tree score present at the signal bar for >= 99% of their trades",
+  "share match: placebo mean realised agree share / the arm's within 0.5-1.5 per seed and half",
+  "threshold picks achieved share within 0.45-0.55 on every fold (arm both seeds, tree-only)",
+  "any failure -> INCONCLUSIVE, no P&L read; diagnose from trade keys / logs, then amend"
+ ],
+ "rule": {
+  "comparators": "on EACH seed the arm's taker %/yr beats g03 (same seed) AND the tree-only book in BOTH halves",
+  "placebo": "on EACH seed the arm beats >= 6 of its 10 placebos in at least one half",
+  "tiers": {
+   "KEPT_STRONG": "comparators and placebo rules, and the arm beats all 10 placebos in both halves on both seeds",
+   "KEPT": "comparators and placebo rules",
+   "DROPPED": "otherwise: the combined score is not confirmed over g03 alone (g03 stays the Kraken candidate and the dry-run model)"
+  }
+ },
+ "reported": [
+  "maker %/yr for every book",
+  "gains vs g03 and vs tree-only per seed and half; seed means",
+  "sorted placebo figures",
+  "per-fold rank correlation of g03's and the tree's scores on the tail run starts",
+  "worthwhile (> 10 %/yr both halves) -- reported, not a filter"
+ ],
+ "seen_before": {
+  "g03_taker_pct_per_year": {"s1": {"early": 13.98, "late": 0.7}, "s2": {"early": 13.39, "late": -0.93}},
+  "g03_maker_pct_per_year": {"s1": {"early": 18.55, "late": 5.87}, "s2": {"early": 17.93, "late": 4.19}},
+  "g03_placebos_taker": "g03 beat all 10 g03-share placebos in both halves on both seeds (best late -3.46 s1, -3.24 s2)",
+  "tree_as_sizer_on_the_frozen_krk_cs_aro_book (B1-T amendment 1, wallet 10M, own-peak normalised)": {"early": 16.41, "late": 1.27, "comparator_krk_cs_aro_bw": {"early": 14.91, "late": 0.68}},
+  "smoke_test_2026-12-10": "knots seed 1 f00 only (written over by the real run): 79 tail run starts, none missing, arm threshold 0.4747 (achieved 0.4937), tree-only 0.6165, rank correlation g03 vs tree 0.71. No backtest of any new book has been run.",
+  "new_books": "none seen"
+ },
+ "notes": [
+  "Entries come from the width book; the model only sets the stake. So 'tree replacing g03's score' is the tree-only comparator, and the question here is whether the two scores together beat either alone.",
+  "CPU only, existing models: may run beside other CPU work; no GPU job is queued. Never touches the bots or recorders (incl. the Kraken dry-run bot, port 8082).",
+  "If KEPT: the live path needs the tree fitted and scored inside the strategy (LIVE_READINESS.md section 2) before the dry-run bot could use it; the f15 blind fold comes next either way."
+ ],
+ "errata": []
+}
