@@ -1,6 +1,15 @@
 # Kraken: work needed before a live (or dry-run) strategy test
 
-Written 2026-11-27. Nothing here is started. Order is roughly the order to do it in.
+Written 2026-11-27. Order is roughly the order to do it in.
+
+**Status 2026-12-10** (model: g03 = NNNC_CS_ARO_KN_G03, KEPT_STRONG on two seeds + placebos):
+- 1 done (all agree).
+- 2 not started: only needed if a tree score is used (the g03 + tree combined sizer is being tested, preregistration_g03_tree.json).
+- 3 partly: the dry-run bot produced predictions on all 719 startup candles; the per-input look-back audit is not written down.
+- 4 done for g03 (B4 mainline, trained to 2026-09-07; agree threshold 0.7573, width cut = f14's); no retraining cadence yet.
+- 5 done for the dry-run (config/config_kraken_dryrun.json, port 8082); real wallet size still open.
+- 6 running since 2026-12-07 (scripts/kraken_dryrun.sh); the trade-by-trade backtest comparison is due after a few weeks.
+- 7 not started (user's decision).
 
 ## 1. Live candles = backtest candles
 - `research/venue_kraken/live_candles.py` compares Kraken's OHLC endpoint (what freqtrade reads live) with our
