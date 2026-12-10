@@ -225,22 +225,84 @@
     }
   ],
   "thresholds": {
-    "f00": 0.711,
-    "f01": 0.7112,
-    "f02": 0.7013,
-    "f03": 0.7189,
-    "f04": 0.7374,
-    "f05": 0.7501,
-    "f06": 0.736,
-    "f07": 0.7365,
-    "f08": 0.7552,
-    "f09": 0.7619,
-    "f10": 0.7681,
-    "f11": 0.7585,
-    "f12": 0.7665,
-    "f13": 0.7655,
-    "f14": 0.7444
+    "f00": 0.6165,
+    "f01": 0.5909,
+    "f02": 0.5957,
+    "f03": 0.5811,
+    "f04": 0.5832,
+    "f05": 0.6214,
+    "f06": 0.6031,
+    "f07": 0.6134,
+    "f08": 0.5986,
+    "f09": 0.591,
+    "f10": 0.6017,
+    "f11": 0.585,
+    "f12": 0.5949,
+    "f13": 0.5882,
+    "f14": 0.5755
   },
   "note": "073 g03 + tree: tree-only comparator; thresholds from knots",
-  "derived_from": "kn_cs_aro_g03"
+  "derived_from": "kn_cs_aro_g03",
+  "threshold_picks": {
+    "f00": {
+      "threshold": 0.6165,
+      "achieved": 0.4937
+    },
+    "f01": {
+      "threshold": 0.5909,
+      "achieved": 0.5
+    },
+    "f02": {
+      "threshold": 0.5957,
+      "achieved": 0.5
+    },
+    "f03": {
+      "threshold": 0.5811,
+      "achieved": 0.5
+    },
+    "f04": {
+      "threshold": 0.5832,
+      "achieved": 0.5026
+    },
+    "f05": {
+      "threshold": 0.6214,
+      "achieved": 0.5
+    },
+    "f06": {
+      "threshold": 0.6031,
+      "achieved": 0.4973
+    },
+    "f07": {
+      "threshold": 0.6134,
+      "achieved": 0.5
+    },
+    "f08": {
+      "threshold": 0.5986,
+      "achieved": 0.5012
+    },
+    "f09": {
+      "threshold": 0.591,
+      "achieved": 0.498
+    },
+    "f10": {
+      "threshold": 0.6017,
+      "achieved": 0.5015
+    },
+    "f11": {
+      "threshold": 0.585,
+      "achieved": 0.5
+    },
+    "f12": {
+      "threshold": 0.5949,
+      "achieved": 0.5043
+    },
+    "f13": {
+      "threshold": 0.5882,
+      "achieved": 0.5
+    },
+    "f14": {
+      "threshold": 0.5755,
+      "achieved": 0.5007
+    }
+  }
 }

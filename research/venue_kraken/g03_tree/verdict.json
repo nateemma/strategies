@@ -1,0 +1,296 @@
+{
+ "tier": "DROPPED",
+ "beats_comparators_both_halves": {
+  "s1": {
+   "vs_g03": false,
+   "vs_tree_only": false
+  },
+  "s2": {
+   "vs_g03": false,
+   "vs_tree_only": false
+  }
+ },
+ "placebo_rule_both_seeds": true,
+ "gain_vs_g03_taker": {
+  "s1": {
+   "early": -0.84,
+   "late": -2.42
+  },
+  "s2": {
+   "early": -0.4,
+   "late": -0.04
+  }
+ },
+ "gain_vs_tree_only_taker": {
+  "s1": {
+   "early": -2.68,
+   "late": 1.56
+  },
+  "s2": {
+   "early": -2.83,
+   "late": 2.31
+  }
+ },
+ "seed_mean_taker": {
+  "arm": {
+   "early": 13.07,
+   "late": -1.34
+  },
+  "g03": {
+   "early": 13.69,
+   "late": -0.12
+  }
+ },
+ "placebo_ranks": {
+  "s1_early": {
+   "beats": 7,
+   "of": 10,
+   "arm": 13.14,
+   "placebos_sorted": [
+    9.65,
+    10.35,
+    10.49,
+    11.14,
+    11.19,
+    11.47,
+    11.77,
+    13.19,
+    13.27,
+    13.39
+   ]
+  },
+  "s1_late": {
+   "beats": 10,
+   "of": 10,
+   "arm": -1.72,
+   "placebos_sorted": [
+    -12.51,
+    -10.33,
+    -9.23,
+    -8.96,
+    -7.44,
+    -6.63,
+    -6.31,
+    -6.25,
+    -5.16,
+    -4.24
+   ]
+  },
+  "s2_early": {
+   "beats": 10,
+   "of": 10,
+   "arm": 12.99,
+   "placebos_sorted": [
+    9.14,
+    9.63,
+    10.7,
+    10.89,
+    11.13,
+    11.46,
+    11.58,
+    12.45,
+    12.81,
+    12.9
+   ]
+  },
+  "s2_late": {
+   "beats": 10,
+   "of": 10,
+   "arm": -0.97,
+   "placebos_sorted": [
+    -12.99,
+    -10.65,
+    -8.5,
+    -8.3,
+    -6.13,
+    -5.79,
+    -5.07,
+    -5.0,
+    -4.28,
+    -3.31
+   ]
+  }
+ },
+ "books_pct_per_year": {
+  "arm_s1": {
+   "trades": 1226,
+   "early_taker": 13.14,
+   "early_maker": 17.68,
+   "late_taker": -1.72,
+   "late_maker": 3.38
+  },
+  "arm_s2": {
+   "trades": 1228,
+   "early_taker": 12.99,
+   "early_maker": 17.41,
+   "late_taker": -0.97,
+   "late_maker": 4.1
+  },
+  "tree_only": {
+   "trades": 1222,
+   "early_taker": 15.82,
+   "early_maker": 20.07,
+   "late_taker": -3.28,
+   "late_maker": 1.79
+  },
+  "g03_s1": {
+   "trades": 1229,
+   "early_taker": 13.98,
+   "early_maker": 18.55,
+   "late_taker": 0.7,
+   "late_maker": 5.87
+  },
+  "g03_s2": {
+   "trades": 1232,
+   "early_taker": 13.39,
+   "early_maker": 17.93,
+   "late_taker": -0.93,
+   "late_maker": 4.19
+  },
+  "pl01_s1": {
+   "trades": 1228,
+   "early_taker": 10.49,
+   "early_maker": 14.78,
+   "late_taker": -12.51,
+   "late_maker": -7.52
+  },
+  "pl01_s2": {
+   "trades": 1228,
+   "early_taker": 10.7,
+   "early_maker": 14.89,
+   "late_taker": -12.99,
+   "late_maker": -8.06
+  },
+  "pl02_s1": {
+   "trades": 1235,
+   "early_taker": 11.77,
+   "early_maker": 15.98,
+   "late_taker": -6.31,
+   "late_maker": -1.35
+  },
+  "pl02_s2": {
+   "trades": 1235,
+   "early_taker": 10.89,
+   "early_maker": 14.93,
+   "late_taker": -6.13,
+   "late_maker": -1.26
+  },
+  "pl03_s1": {
+   "trades": 1226,
+   "early_taker": 13.39,
+   "early_maker": 17.69,
+   "late_taker": -7.44,
+   "late_maker": -2.33
+  },
+  "pl03_s2": {
+   "trades": 1232,
+   "early_taker": 12.9,
+   "early_maker": 17.11,
+   "late_taker": -5.0,
+   "late_maker": 0.13
+  },
+  "pl04_s1": {
+   "trades": 1230,
+   "early_taker": 11.14,
+   "early_maker": 15.45,
+   "late_taker": -6.63,
+   "late_maker": -1.57
+  },
+  "pl04_s2": {
+   "trades": 1232,
+   "early_taker": 11.58,
+   "early_maker": 15.77,
+   "late_taker": -5.07,
+   "late_maker": -0.03
+  },
+  "pl05_s1": {
+   "trades": 1233,
+   "early_taker": 13.19,
+   "early_maker": 17.53,
+   "late_taker": -6.25,
+   "late_maker": -1.13
+  },
+  "pl05_s2": {
+   "trades": 1235,
+   "early_taker": 12.81,
+   "early_maker": 17.0,
+   "late_taker": -3.31,
+   "late_maker": 1.75
+  },
+  "pl06_s1": {
+   "trades": 1235,
+   "early_taker": 11.19,
+   "early_maker": 15.48,
+   "late_taker": -5.16,
+   "late_maker": -0.17
+  },
+  "pl06_s2": {
+   "trades": 1235,
+   "early_taker": 11.46,
+   "early_maker": 15.67,
+   "late_taker": -5.79,
+   "late_maker": -0.85
+  },
+  "pl07_s1": {
+   "trades": 1229,
+   "early_taker": 11.47,
+   "early_maker": 15.81,
+   "late_taker": -4.24,
+   "late_maker": 0.66
+  },
+  "pl07_s2": {
+   "trades": 1231,
+   "early_taker": 11.13,
+   "early_maker": 15.28,
+   "late_taker": -4.28,
+   "late_maker": 0.57
+  },
+  "pl08_s1": {
+   "trades": 1228,
+   "early_taker": 13.27,
+   "early_maker": 17.58,
+   "late_taker": -10.33,
+   "late_maker": -5.26
+  },
+  "pl08_s2": {
+   "trades": 1233,
+   "early_taker": 12.45,
+   "early_maker": 16.64,
+   "late_taker": -8.5,
+   "late_maker": -3.52
+  },
+  "pl09_s1": {
+   "trades": 1235,
+   "early_taker": 10.35,
+   "early_maker": 14.59,
+   "late_taker": -8.96,
+   "late_maker": -3.83
+  },
+  "pl09_s2": {
+   "trades": 1234,
+   "early_taker": 9.14,
+   "early_maker": 13.22,
+   "late_taker": -8.3,
+   "late_maker": -3.24
+  },
+  "pl10_s1": {
+   "trades": 1230,
+   "early_taker": 9.65,
+   "early_maker": 13.98,
+   "late_taker": -9.23,
+   "late_maker": -4.09
+  },
+  "pl10_s2": {
+   "trades": 1233,
+   "early_taker": 9.63,
+   "early_maker": 13.82,
+   "late_taker": -10.65,
+   "late_maker": -5.53
+  }
+ },
+ "worthwhile_gt10_both_halves_taker": {
+  "arm_s1": false,
+  "arm_s2": false
+ },
+ "basis": "fixed wallet 10000 USD, Kraken fee tiers (tiers.with_tiers), early f00-f07 / late f08-f14"
+}

@@ -1,0 +1,12 @@
+{
+ "fold": "f05",
+ "seed": 2,
+ "run_starts": 150,
+ "model_missing": 0,
+ "tree_missing": 0,
+ "arm": {
+  "threshold": 0.4933,
+  "achieved": 0.5067
+ },
+ "rank_corr_model_tree": 0.6485
+}
