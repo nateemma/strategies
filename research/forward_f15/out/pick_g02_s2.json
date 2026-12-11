@@ -1,0 +1,7 @@
+{
+ "target_share": 0.5,
+ "achieved_share": 0.5012,
+ "run_starts": 403,
+ "buy_argmax_share": 0.9975,
+ "threshold": 0.7618
+}

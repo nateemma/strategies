@@ -1,0 +1,205 @@
+{
+ "candidates": {
+  "g03": {
+   "verdict": "FAIL",
+   "beats_g02_seed_mean": false,
+   "placebo_rule": false,
+   "g03_taker_seed_mean": -24.07,
+   "g02_taker_seed_mean": -20.24
+  },
+  "cs_aro": {
+   "verdict": "FAIL",
+   "cs_aro_pp_seed_mean": 2.34,
+   "w_free_pp": 2.57
+  },
+  "all3k": {
+   "verdict": "PASS",
+   "all3k_pp_seed_mean": 9.99,
+   "cs_aro_pp_seed_mean": 2.34
+  }
+ },
+ "placebo_ranks": {
+  "s1": {
+   "beats": 0,
+   "arm": -24.08,
+   "placebos_sorted": [
+    -23.01,
+    -19.43,
+    -19.02,
+    -17.43,
+    -13.2,
+    -11.97,
+    -10.96,
+    -10.47,
+    -8.52,
+    -3.97
+   ]
+  },
+  "s2": {
+   "beats": 0,
+   "arm": -24.06,
+   "placebos_sorted": [
+    -22.6,
+    -18.85,
+    -18.42,
+    -15.85,
+    -13.66,
+    -13.2,
+    -11.97,
+    -10.75,
+    -7.83,
+    -6.01
+   ]
+  }
+ },
+ "kraken_pct_per_year": {
+  "g03_s1": {
+   "taker": -24.08,
+   "maker": -18.81
+  },
+  "g03_s2": {
+   "taker": -24.06,
+   "maker": -18.72
+  },
+  "g02_s1": {
+   "taker": -21.17,
+   "maker": -15.74
+  },
+  "g02_s2": {
+   "taker": -19.31,
+   "maker": -13.82
+  },
+  "pl01_s1": {
+   "taker": -8.52,
+   "maker": -3.17
+  },
+  "pl01_s2": {
+   "taker": -7.83,
+   "maker": -2.38
+  },
+  "pl02_s1": {
+   "taker": -13.2,
+   "maker": -7.57
+  },
+  "pl02_s2": {
+   "taker": -13.2,
+   "maker": -7.57
+  },
+  "pl03_s1": {
+   "taker": -19.02,
+   "maker": -13.76
+  },
+  "pl03_s2": {
+   "taker": -18.42,
+   "maker": -13.08
+  },
+  "pl04_s1": {
+   "taker": -11.97,
+   "maker": -6.59
+  },
+  "pl04_s2": {
+   "taker": -11.97,
+   "maker": -6.59
+  },
+  "pl05_s1": {
+   "taker": -10.96,
+   "maker": -5.83
+  },
+  "pl05_s2": {
+   "taker": -10.75,
+   "maker": -5.55
+  },
+  "pl06_s1": {
+   "taker": -17.43,
+   "maker": -11.99
+  },
+  "pl06_s2": {
+   "taker": -15.85,
+   "maker": -10.3
+  },
+  "pl07_s1": {
+   "taker": -10.47,
+   "maker": -5.5
+  },
+  "pl07_s2": {
+   "taker": -13.66,
+   "maker": -8.61
+  },
+  "pl08_s1": {
+   "taker": -19.43,
+   "maker": -14.11
+  },
+  "pl08_s2": {
+   "taker": -18.85,
+   "maker": -13.49
+  },
+  "pl09_s1": {
+   "taker": -23.01,
+   "maker": -17.86
+  },
+  "pl09_s2": {
+   "taker": -22.6,
+   "maker": -17.37
+  },
+  "pl10_s1": {
+   "taker": -3.97,
+   "maker": 1.15
+  },
+  "pl10_s2": {
+   "taker": -6.01,
+   "maker": -0.79
+  }
+ },
+ "binanceus": {
+  "cs_aro_s1": {
+   "pp": 2.16,
+   "pct_per_year": 8.77,
+   "trades": 88
+  },
+  "cs_aro_s2": {
+   "pp": 2.53,
+   "pct_per_year": 10.27,
+   "trades": 88
+  },
+  "all3k_s1": {
+   "pp": 11.31,
+   "pct_per_year": 45.91,
+   "trades": 86
+  },
+  "all3k_s2": {
+   "pp": 8.67,
+   "pct_per_year": 35.17,
+   "trades": 85
+  },
+  "w_free": {
+   "pp": 2.57,
+   "pct_per_year": 10.44,
+   "trades": 120
+  }
+ },
+ "binanceus_cs_aro_at_kraken_tiers_pct_per_year": {
+  "s1": {
+   "taker": -4.19,
+   "maker": -0.63
+  },
+  "s2": {
+   "taker": -2.06,
+   "maker": 1.37
+  }
+ },
+ "daily_difference_bootstrap_95ci_total_usd (descriptive)": {
+  "g03_minus_g02_usd_taker": [
+   -224.64,
+   68.35
+  ],
+  "cs_aro_minus_w_free_usd": [
+   -384.13,
+   363.5
+  ],
+  "all3k_minus_cs_aro_usd": [
+   -20.38,
+   1441.34
+  ]
+ },
+ "basis": "Kraken: taker %/yr at a fixed 10,000 USD wallet with Kraken fee tiers from the fold's own volume; binance.us: the harness's fold return_pct (pp) and pp / (90/365.25) as %/yr; one 90-day fold"
+}

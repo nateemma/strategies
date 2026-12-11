@@ -32,5 +32,17 @@
   }
  ],
  "validated": true,
- "validation_errors": []
+ "validation_errors": [],
+ "thresholds": {
+  "f15": 0.7569
+ },
+ "threshold_picks": {
+  "f15": {
+   "target_share": 0.5,
+   "achieved_share": 0.4993,
+   "run_starts": 685,
+   "buy_argmax_share": 0.9942,
+   "threshold": 0.7569
+  }
+ }
 }
