@@ -1,0 +1,130 @@
+{
+ "books": {
+  "cs_aro_s1": {
+   "key": "lstmraw_gbbpath_g0.02_h48__8bbb9b9d4cec43f0",
+   "expected": "lstmraw_gbbpath_g0.02_h48__8bbb9b9d4cec43f0"
+  },
+  "cs_aro_s2": {
+   "key": "lstmraw_gbbpath_g0.02_h48__547a73cf95641a6b",
+   "expected": "lstmraw_gbbpath_g0.02_h48__547a73cf95641a6b"
+  },
+  "g03_s1": {
+   "key": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12",
+   "expected": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12"
+  },
+  "g03_s2": {
+   "key": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6",
+   "expected": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6"
+  },
+  "g02_s1": {
+   "key": "lstmraw_gbbpath_g0.02_h48__c5947df0c2cf3fe6",
+   "expected": "lstmraw_gbbpath_g0.02_h48__c5947df0c2cf3fe6"
+  },
+  "g02_s2": {
+   "key": "lstmraw_gbbpath_g0.02_h48__0b8905de0d4368a0",
+   "expected": "lstmraw_gbbpath_g0.02_h48__0b8905de0d4368a0"
+  },
+  "all3k_s1": {
+   "key": "lstmraw_gbbpath_g0.02_h48__8bbb9b9d4cec43f0",
+   "expected": "lstmraw_gbbpath_g0.02_h48__8bbb9b9d4cec43f0"
+  },
+  "all3k_s2": {
+   "key": "lstmraw_gbbpath_g0.02_h48__547a73cf95641a6b",
+   "expected": "lstmraw_gbbpath_g0.02_h48__547a73cf95641a6b"
+  },
+  "w_free": {
+   "key": "lstmraw_gbbpath_g0.02_h48__8bbb9b9d4cec43f0",
+   "expected": "lstmraw_gbbpath_g0.02_h48__8bbb9b9d4cec43f0"
+  },
+  "pl01_s1": {
+   "key": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12",
+   "expected": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12"
+  },
+  "pl01_s2": {
+   "key": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6",
+   "expected": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6"
+  },
+  "pl02_s1": {
+   "key": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12",
+   "expected": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12"
+  },
+  "pl02_s2": {
+   "key": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6",
+   "expected": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6"
+  },
+  "pl03_s1": {
+   "key": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12",
+   "expected": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12"
+  },
+  "pl03_s2": {
+   "key": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6",
+   "expected": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6"
+  },
+  "pl04_s1": {
+   "key": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12",
+   "expected": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12"
+  },
+  "pl04_s2": {
+   "key": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6",
+   "expected": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6"
+  },
+  "pl05_s1": {
+   "key": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12",
+   "expected": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12"
+  },
+  "pl05_s2": {
+   "key": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6",
+   "expected": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6"
+  },
+  "pl06_s1": {
+   "key": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12",
+   "expected": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12"
+  },
+  "pl06_s2": {
+   "key": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6",
+   "expected": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6"
+  },
+  "pl07_s1": {
+   "key": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12",
+   "expected": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12"
+  },
+  "pl07_s2": {
+   "key": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6",
+   "expected": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6"
+  },
+  "pl08_s1": {
+   "key": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12",
+   "expected": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12"
+  },
+  "pl08_s2": {
+   "key": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6",
+   "expected": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6"
+  },
+  "pl09_s1": {
+   "key": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12",
+   "expected": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12"
+  },
+  "pl09_s2": {
+   "key": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6",
+   "expected": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6"
+  },
+  "pl10_s1": {
+   "key": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12",
+   "expected": "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12"
+  },
+  "pl10_s2": {
+   "key": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6",
+   "expected": "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6"
+  }
+ },
+ "bad": [],
+ "seed2_equals_seed1": [],
+ "missing": [
+  "lstmraw_gbbpath_g0.02_h48__0b8905de0d4368a0",
+  "lstmraw_gbbpath_g0.02_h48__547a73cf95641a6b",
+  "lstmraw_gbbpath_g0.02_h48__8bbb9b9d4cec43f0",
+  "lstmraw_gbbpath_g0.02_h48__c5947df0c2cf3fe6",
+  "lstmraw_gbbpath_g0.03_h48__3e1745b1ad91d0a6",
+  "lstmraw_gbbpath_g0.03_h48__f3a88936a5e68c12"
+ ]
+}

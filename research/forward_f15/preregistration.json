@@ -1,0 +1,68 @@
+{
+ "title": "f15 blind fold: the kept candidates on 2026-09-07 .. 2026-12-06 (Kraken g03; binance.us cs_aro and all3k), seeds 1 and 2",
+ "date": "2026-12-11",
+ "user": "2026-12-09/10: f15 'Yes, after the tree arm (Recommended)' -- the blind check of the kept candidates together; 2026-12-11: 'go ahead with f15, that list is fine' (list: Kraken g03; binance.us cs_aro (the reference) and all3k).",
+ "label": "BLIND FOLD, one-shot: no arm, cut, threshold rule or comparison is changed after any f15 result of these books is read. A failed instrument check may be fixed and re-run only through a committed amendment stating what was seen.",
+ "fold": "f15: train 2021-01-01 .. 2026-09-06 (train_timerange 20210101-20260907, the books' own unpurged pattern: f14 = 20210101-20260614 / test 20260614-20260907), test_timerange 20260907-20261206 (90 days), anchored, same params snapshot, features, labels and harness as each book's f00-f14 plan. Seeds 1 and 2 (MODEL_SEED; seed 2 via run_folds --seed 2).",
+ "data": {
+  "binance.us": "user_data/data/binanceus as for f00-f14 (whitelist pairs updated to 2026-12-11 by the existing refresh)",
+  "kraken": "user_data/data/kraken_f15 (research/forward_f15/f15.py data): the official archive bars to 2026-09-30 byte-for-byte + the trade-built forward bars (research/venue_kraken/forward.py, ACCEPTED: 100% of 2026-09 archive bars reproduced) from 2026-10-01 to 2026-12-06 23:45, empty intervals filled at the previous close with zero volume as the archive converter does (2-33 bars per pair, out/data_manifest.json). Config config/config_wf_krk_f15.json = config_wf_krk.json with only datadir changed."
+ },
+ "books": {
+  "g03 (Kraken)": "NNNC_CS_ARO_KN_G03_F15 (= NNNC_CS_ARO_KN_G03 + the f15 width cut), plans f15_g03_1 / f15_g03_2",
+  "g02 (Kraken comparator)": "NNNC_CS_ARO_KN_F15, plans f15_g02_1 / f15_g02_2",
+  "g03 placebos": "10 per seed, NNNC_CS_ARO_KN_G03_F15_PL01..10: NNNC_CS_ARO_KN_G03_PL's sha256('agree|seed|pair|ISO date') draw per entry bar against g03's realised f15 agree share of that seed (NNNC_CS_ARO_KN_G03_F15_PL_SHARE.py, written by `share S` from g03's f15 trades before that seed's placebos run)",
+  "cs_aro (binance.us)": "NNNC_CS_ARO_F15, plans f15_cs_aro_1 / f15_cs_aro_2",
+  "w_free (cs_aro's comparator)": "NNNC_W_FREE_F15 (model-free width book; its stake does not use the model), plan f15_w_free, seed 1 only",
+  "all3k (binance.us)": "NNNC_CS_ARO_ALL3K_F15, plans f15_all3k_1 / f15_all3k_2; thresholds = cs_aro's f15 picks (as all3k copies cs_aro's)"
+ },
+ "per_fold_inputs": {
+  "model_books_width_cut": "0.09443291685409393 = f14's matched cut (research/model_calibration/width_twin.json ARO f14): the causal map gives fold i fold i-1's matched cut, exactly as NNNC_LS_CONTROL_SZ.WIDTH_CUTS for f00-f14",
+  "w_free_cut": "0.0846835797965541: w_free's rule (k-th largest bb_width, k = ceil(S n), S = 0.07084) over the 5232 candidate bars of 2026-06-09 .. 2026-09-06 (ARO_f13 + ARO_f14 signal tables, f14's gate params)",
+  "agree_thresholds": "per label and seed: research/control_sizer/pick.py's rule (share 0.5 of the width-book run starts in the f15 model's validation tail); Kraken labels on kraken_f15 (the tail ends before 2026-09-07, so its bars are archive bars); all3k copies cs_aro's; w_free keeps w_free's f14 threshold (unused by its stake)"
+ },
+ "procedure": [
+  "GPU, one at a time: run_folds on f15_cs_aro_tr, f15_g03_tr, f15_g02_tr, seeds 1 and 2 -- trains the 6 f15 models (the throwaway evaluation uses f14's threshold and is never read)",
+  "keys: every book resolves to its label's f15 model at its seed (all3k / w_free = cs_aro's; placebos = g03's), seed-2 keys differ from seed-1, all 6 models exist (pre-training run 2026-12-11: mapping correct, 6 missing as expected)",
+  "CPU, FT_MODEL_EVAL_STRICT=1: pick (6), the 9 candidate / comparator runs, share 1 / 2, 20 placebo runs",
+  "check, then verdict"
+ ],
+ "metric": {
+  "kraken": "taker %/yr at a fixed 10,000 USD wallet with Kraken fee tiers (research/venue_kraken/tiers.with_tiers; the first month is tiered on its own volume), = 100 x net / 10000 / (90/365.25)",
+  "binance.us": "the harness's fold return_pct (pp), the basis of every binance.us cs_aro / all3k verdict; also pp / (90/365.25) as %/yr"
+ },
+ "instrument": [
+  "every book: f15 evaluated, > 0 trades, every trade opens inside the test window, the fold log shows the expected data directory (kraken_f15 / binanceus) and loads the expected model key",
+  "keys check passed after training (above)",
+  "threshold picks achieved share within 0.45-0.55 (cs_aro, g03, g02, both seeds)",
+  "placebos: (pair, open_date) overlap with g03's trades of the same seed >= 0.90; mean realised agree share / g03's within 0.5-1.5 per seed",
+  "kraken_f15 last bar >= 2026-12-06",
+  "any failure -> INCONCLUSIVE, no P&L read"
+ ],
+ "rule": {
+  "g03": "PASS iff (a) g03's seed-mean taker %/yr > g02's seed-mean AND (b) on each seed g03 beats >= 6 of its 10 placebos (taker %/yr); else FAIL",
+  "cs_aro": "PASS iff cs_aro's seed-mean pp > w_free's pp; else FAIL",
+  "all3k": "PASS iff all3k's seed-mean pp > cs_aro's seed-mean pp; else FAIL",
+  "power": "one 90-day fold (~1/16 of the history). A FAIL means the claimed effect does not show on this fold, not that it reversed; the descriptive daily-difference bootstrap CI says how far from significance it is.",
+  "meaning": "PASS = the candidate's in-sample claim holds on unseen data. Adoption (live, dry-run changes) stays a separate decision."
+ },
+ "reported": [
+  "every book's taker and maker (Kraken) / pp and %/yr (binance.us), trades",
+  "placebo ranks and sorted placebo figures",
+  "binance.us cs_aro trades at Kraken fee tiers (the venue control)",
+  "daily P&L difference, 2000-draw calendar-day bootstrap 95% CI (seed 1) of each candidate minus its comparator (seed means) -- descriptive",
+  "whether each candidate's own f15 return is positive"
+ ],
+ "seen_before": {
+  "same_dates_other_strategies": "056p (2026-11-16) ran an NNPredict tgt_raw16 ATR-sizer fold on 2026-09-07 .. 2026-11-16 (bb_width filter + stacked: direction held, not significant). Different family and books; no result of these books on these dates.",
+  "live_bots": "the binance.us dry-run bot (port 8081, NNNC_LIVE control ARO book with its own model trained to 2026-10-16; not the width book) has run since 2026-10-16 and its daily parity / drift / gate reports were read; the Kraken dry-run bot (g03 mainline) runs since 2026-12-07 with no entries yet.",
+  "data_reads": "Kraken forward bars were checked against the archive for 2026-09 only (data agreement, no P&L); the Kraken tree table and the B4 mainline training include bars to 2026-09-30 / 2026-09-07 (training inputs of other studies, no P&L of these books after 2026-09-07); the 053 depth-gate live-depth readings cover the period (order-book depth, not these books).",
+  "f15_numbers_of_these_books": "none"
+ },
+ "notes": [
+  "The Kraken dry-run bot uses f14's table cut 0.0784 (f13's matched cut). The causal cut for a model trained through 2026-09-07 is 0.0944 (used here). Noted for the user; the bot is not changed by this study.",
+  "Fold classes generated by run_folds (*_f15, *_f15_s2) are not committed, as for every fold plan.",
+  "Never touches the bots or recorders (binance.us 8081, Kraken 8082, the depth recorders)."
+ ],
+ "errata": []
+}

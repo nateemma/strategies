@@ -1,0 +1,36 @@
+{
+ "run_id": "f15_all3k_2",
+ "family": "NNNC",
+ "base_strategy": "NNNC_CS_ARO_ALL3K_F15",
+ "anchored": true,
+ "min_train_days": 730,
+ "test_days": 90,
+ "data_start": "2021-01-01",
+ "data_end": "2026-12-06",
+ "config": "user_data/strategies/config/config_wf.json",
+ "params_snapshot": "user_data/strategies/evaluation/folds/params_20261013-g24_NNNC_A_Raw_Open.json",
+ "params_sha": "10d203e2ad2ee9da",
+ "namespacing_note": "renamed off the default NNNC_WF_* so this plan cannot inherit another strategy's models: run_folds namespaces by seed only and get_model_path keys off the class name.",
+ "cs_note": "control-sizer study (research/control_sizer/): the control ARO weights as a width-book sizer, thresholds at the 0.5 agree share picked per fold by research/control_sizer/pick.py; comparators w_aro and wf_aro_g24",
+ "all_note": "research/tb_model/preregistration_all.json: cs_aro staking min(3000 x weight, fillable cap, available wallet); thresholds = cs_aro's, copied unchanged",
+ "derived_from": "cs_aro_all3k",
+ "note": "f15 blind fold (research/forward_f15/preregistration.json): all3k seed 2; threshold from pick; run with --seed 2",
+ "folds": [
+  {
+   "fold_id": "f15",
+   "train_start": "2021-01-01",
+   "train_end": "2026-09-06",
+   "test_start": "2026-09-07",
+   "test_end": "2026-12-06",
+   "train_timerange": "20210101-20260907",
+   "test_timerange": "20260907-20261206",
+   "test_days": 90,
+   "strategy_class": "NNNC_CS_ARO_ALL3K_F15_f15",
+   "model_dir": "user_data/strategies/saved_data/NNNC_CS_ARO_ALL3K_F15_f15",
+   "arm_tag": "f15_all3k_2_f15",
+   "status": "planned"
+  }
+ ],
+ "validated": true,
+ "validation_errors": []
+}
