@@ -1,0 +1,607 @@
+{
+ "label": "DESCRIPTIVE, post-hoc; no verdict changes. f15 = 2026-09-07 .. 12-06, Kraken taker at a $10k wallet.",
+ "books": {
+  "g03_s1": {
+   "trades": 107,
+   "gross_usd": -145.7,
+   "fees_and_spread_usd": 447.5,
+   "net_taker_usd": -593.2,
+   "net_taker_pct_yr": -24.08,
+   "equal_stake_net_usd": -401.6,
+   "equal_stake_pct_yr": -16.3,
+   "sizing_effect_usd": -191.7,
+   "agree_disagree": {
+    "agree": {
+     "n": 43,
+     "mean_ret_pct": -0.806,
+     "win_rate": 0.605,
+     "mean_stake": 1135.3,
+     "net_taker_usd": -637.1
+    },
+    "disagree": {
+     "n": 64,
+     "mean_ret_pct": 0.631,
+     "win_rate": 0.812,
+     "mean_stake": 587.6,
+     "net_taker_usd": 43.9
+    },
+    "agree_minus_disagree_ret_pct": -1.437
+   }
+  },
+  "g03_s2": {
+   "trades": 107,
+   "gross_usd": -138.0,
+   "fees_and_spread_usd": 455.0,
+   "net_taker_usd": -592.9,
+   "net_taker_pct_yr": -24.06,
+   "equal_stake_net_usd": -408.2,
+   "equal_stake_pct_yr": -16.57,
+   "sizing_effect_usd": -184.8,
+   "agree_disagree": {
+    "agree": {
+     "n": 45,
+     "mean_ret_pct": -0.764,
+     "win_rate": 0.6,
+     "mean_stake": 1143.1,
+     "net_taker_usd": -641.7
+    },
+    "disagree": {
+     "n": 62,
+     "mean_ret_pct": 0.647,
+     "win_rate": 0.823,
+     "mean_stake": 587.2,
+     "net_taker_usd": 48.8
+    },
+    "agree_minus_disagree_ret_pct": -1.411
+   }
+  },
+  "g02_s1": {
+   "trades": 107,
+   "gross_usd": -61.4,
+   "fees_and_spread_usd": 460.1,
+   "net_taker_usd": -521.5,
+   "net_taker_pct_yr": -21.17,
+   "equal_stake_net_usd": -392.5,
+   "equal_stake_pct_yr": -15.93,
+   "sizing_effect_usd": -129.0,
+   "agree_disagree": {
+    "agree": {
+     "n": 47,
+     "mean_ret_pct": -0.432,
+     "win_rate": 0.638,
+     "mean_stake": 1156.5,
+     "net_taker_usd": -527.4
+    },
+    "disagree": {
+     "n": 60,
+     "mean_ret_pct": 0.478,
+     "win_rate": 0.8,
+     "mean_stake": 579.9,
+     "net_taker_usd": 5.9
+    },
+    "agree_minus_disagree_ret_pct": -0.91
+   }
+  },
+  "g02_s2": {
+   "trades": 107,
+   "gross_usd": -11.0,
+   "fees_and_spread_usd": 464.8,
+   "net_taker_usd": -475.8,
+   "net_taker_pct_yr": -19.31,
+   "equal_stake_net_usd": -396.8,
+   "equal_stake_pct_yr": -16.11,
+   "sizing_effect_usd": -79.0,
+   "agree_disagree": {
+    "agree": {
+     "n": 49,
+     "mean_ret_pct": -0.239,
+     "win_rate": 0.653,
+     "mean_stake": 1145.6,
+     "net_taker_usd": -414.0
+    },
+    "disagree": {
+     "n": 58,
+     "mean_ret_pct": 0.346,
+     "win_rate": 0.793,
+     "mean_stake": 586.3,
+     "net_taker_usd": -61.8
+    },
+    "agree_minus_disagree_ret_pct": -0.585
+   }
+  }
+ },
+ "placebo_s1_sizing_effect_usd": [
+  -173.9,
+  -72.5,
+  -67.1,
+  -42.4,
+  104.0,
+  115.7,
+  121.2,
+  139.5,
+  199.0,
+  265.9
+ ],
+ "history_seed1": {
+  "g03": {
+   "early": {
+    "agree": {
+     "n": 264,
+     "mean_ret_pct": 1.604,
+     "win_rate": 0.871,
+     "mean_stake": 1079.5
+    },
+    "disagree": {
+     "n": 277,
+     "mean_ret_pct": 0.716,
+     "win_rate": 0.794,
+     "mean_stake": 559.9
+    },
+    "agree_minus_disagree_ret_pct": 0.888
+   },
+   "late": {
+    "agree": {
+     "n": 301,
+     "mean_ret_pct": 0.908,
+     "win_rate": 0.814,
+     "mean_stake": 1113.6
+    },
+    "disagree": {
+     "n": 387,
+     "mean_ret_pct": -0.168,
+     "win_rate": 0.749,
+     "mean_stake": 573.0
+    },
+    "agree_minus_disagree_ret_pct": 1.076
+   },
+   "per_fold_agree_minus_disagree_ret_pct": {
+    "f00": 1.67,
+    "f01": 0.78,
+    "f02": 1.34,
+    "f03": 3.72,
+    "f04": -0.12,
+    "f05": -0.04,
+    "f06": 0.22,
+    "f07": 3.94,
+    "f08": 0.72,
+    "f09": 0.16,
+    "f10": -2.64,
+    "f11": 2.46,
+    "f12": 0.94,
+    "f13": 0.74,
+    "f14": -0.26
+   }
+  },
+  "g02": {
+   "early": {
+    "agree": {
+     "n": 278,
+     "mean_ret_pct": 1.535,
+     "win_rate": 0.856,
+     "mean_stake": 1063.0
+    },
+    "disagree": {
+     "n": 263,
+     "mean_ret_pct": 0.742,
+     "win_rate": 0.806,
+     "mean_stake": 565.9
+    },
+    "agree_minus_disagree_ret_pct": 0.793
+   },
+   "late": {
+    "agree": {
+     "n": 294,
+     "mean_ret_pct": 0.52,
+     "win_rate": 0.786,
+     "mean_stake": 1118.8
+    },
+    "disagree": {
+     "n": 396,
+     "mean_ret_pct": 0.157,
+     "win_rate": 0.773,
+     "mean_stake": 569.1
+    },
+    "agree_minus_disagree_ret_pct": 0.363
+   },
+   "per_fold_agree_minus_disagree_ret_pct": {
+    "f00": 1.67,
+    "f01": -0.07,
+    "f02": 1.34,
+    "f03": 16.02,
+    "f04": -0.34,
+    "f05": 0.23,
+    "f06": 0.3,
+    "f07": 3.3,
+    "f08": -0.52,
+    "f09": 0.33,
+    "f10": -0.06,
+    "f11": 1.09,
+    "f12": 1.65,
+    "f13": 1.54,
+    "f14": -0.66
+   }
+  }
+ },
+ "g03_s1_by_month": [
+  {
+   "key": "2026-09",
+   "n": 22,
+   "n_agree": 14,
+   "net_taker_usd": 170.3,
+   "equal_stake_usd": 116.1,
+   "agree_ret_pct": 1.36,
+   "disagree_ret_pct": 0.9
+  },
+  {
+   "key": "2026-10",
+   "n": 28,
+   "n_agree": 5,
+   "net_taker_usd": 38.1,
+   "equal_stake_usd": 110.5,
+   "agree_ret_pct": -0.93,
+   "disagree_ret_pct": 1.45
+  },
+  {
+   "key": "2026-11",
+   "n": 34,
+   "n_agree": 13,
+   "net_taker_usd": -725.6,
+   "equal_stake_usd": -552.4,
+   "agree_ret_pct": -4.55,
+   "disagree_ret_pct": 0.44
+  },
+  {
+   "key": "2026-12",
+   "n": 23,
+   "n_agree": 11,
+   "net_taker_usd": -76.0,
+   "equal_stake_usd": -75.7,
+   "agree_ret_pct": 0.92,
+   "disagree_ret_pct": -0.78
+  }
+ ],
+ "g03_s1_by_week": [
+  {
+   "key": "2026-09-07/2026-09-13",
+   "n": 5,
+   "n_agree": 3,
+   "net_taker_usd": -111.7,
+   "equal_stake_usd": -104.0,
+   "agree_ret_pct": -2.21,
+   "disagree_ret_pct": -1.77
+  },
+  {
+   "key": "2026-09-14/2026-09-20",
+   "n": 6,
+   "n_agree": 3,
+   "net_taker_usd": 100.5,
+   "equal_stake_usd": 86.0,
+   "agree_ret_pct": 2.57,
+   "disagree_ret_pct": 2.05
+  },
+  {
+   "key": "2026-09-21/2026-09-27",
+   "n": 6,
+   "n_agree": 5,
+   "net_taker_usd": 82.1,
+   "equal_stake_usd": 57.7,
+   "agree_ret_pct": 1.85,
+   "disagree_ret_pct": 1.13
+  },
+  {
+   "key": "2026-09-28/2026-10-04",
+   "n": 8,
+   "n_agree": 3,
+   "net_taker_usd": 82.5,
+   "equal_stake_usd": 53.8,
+   "agree_ret_pct": 2.9,
+   "disagree_ret_pct": 0.45
+  },
+  {
+   "key": "2026-10-05/2026-10-11",
+   "n": 10,
+   "n_agree": 1,
+   "net_taker_usd": -0.1,
+   "equal_stake_usd": 41.3,
+   "agree_ret_pct": -4.59,
+   "disagree_ret_pct": 1.68
+  },
+  {
+   "key": "2026-10-12/2026-10-18",
+   "n": 5,
+   "n_agree": 0,
+   "net_taker_usd": 35.3,
+   "equal_stake_usd": 47.6,
+   "agree_ret_pct": null,
+   "disagree_ret_pct": 1.72
+  },
+  {
+   "key": "2026-10-19/2026-10-25",
+   "n": 2,
+   "n_agree": 2,
+   "net_taker_usd": 43.2,
+   "equal_stake_usd": 29.1,
+   "agree_ret_pct": 2.34,
+   "disagree_ret_pct": null
+  },
+  {
+   "key": "2026-10-26/2026-11-01",
+   "n": 8,
+   "n_agree": 2,
+   "net_taker_usd": -23.5,
+   "equal_stake_usd": 15.2,
+   "agree_ret_pct": -2.36,
+   "disagree_ret_pct": 1.82
+  },
+  {
+   "key": "2026-11-02/2026-11-08",
+   "n": 6,
+   "n_agree": 0,
+   "net_taker_usd": -0.1,
+   "equal_stake_usd": -0.1,
+   "agree_ret_pct": null,
+   "disagree_ret_pct": 0.54
+  },
+  {
+   "key": "2026-11-09/2026-11-15",
+   "n": 9,
+   "n_agree": 4,
+   "net_taker_usd": -112.8,
+   "equal_stake_usd": -66.5,
+   "agree_ret_pct": -2.1,
+   "disagree_ret_pct": 1.01
+  },
+  {
+   "key": "2026-11-16/2026-11-22",
+   "n": 10,
+   "n_agree": 2,
+   "net_taker_usd": 27.6,
+   "equal_stake_usd": 36.5,
+   "agree_ret_pct": 1.71,
+   "disagree_ret_pct": 0.81
+  },
+  {
+   "key": "2026-11-23/2026-11-29",
+   "n": 9,
+   "n_agree": 7,
+   "net_taker_usd": -640.4,
+   "equal_stake_usd": -522.3,
+   "agree_ret_pct": -7.74,
+   "disagree_ret_pct": -2.8
+  },
+  {
+   "key": "2026-11-30/2026-12-06",
+   "n": 23,
+   "n_agree": 11,
+   "net_taker_usd": -76.0,
+   "equal_stake_usd": -75.7,
+   "agree_ret_pct": 0.92,
+   "disagree_ret_pct": -0.78
+  }
+ ],
+ "g03_s1_by_pair": [
+  {
+   "key": "ZEC/USDT",
+   "n": 22,
+   "n_agree": 11,
+   "net_taker_usd": -290.2,
+   "equal_stake_usd": -129.6,
+   "agree_ret_pct": -2.41,
+   "disagree_ret_pct": 2.0
+  },
+  {
+   "key": "NEAR/USDT",
+   "n": 25,
+   "n_agree": 11,
+   "net_taker_usd": -187.7,
+   "equal_stake_usd": -253.9,
+   "agree_ret_pct": 0.54,
+   "disagree_ret_pct": -1.73
+  },
+  {
+   "key": "SOL/USDT",
+   "n": 4,
+   "n_agree": 2,
+   "net_taker_usd": -106.8,
+   "equal_stake_usd": -73.7,
+   "agree_ret_pct": -3.85,
+   "disagree_ret_pct": 0.27
+  },
+  {
+   "key": "AAVE/USDT",
+   "n": 6,
+   "n_agree": 1,
+   "net_taker_usd": -61.3,
+   "equal_stake_usd": -36.8,
+   "agree_ret_pct": -7.42,
+   "disagree_ret_pct": 1.2
+  },
+  {
+   "key": "BCH/USDT",
+   "n": 6,
+   "n_agree": 1,
+   "net_taker_usd": -32.8,
+   "equal_stake_usd": -55.4,
+   "agree_ret_pct": -4.82,
+   "disagree_ret_pct": 0.2
+  },
+  {
+   "key": "AVAX/USDT",
+   "n": 13,
+   "n_agree": 5,
+   "net_taker_usd": -25.5,
+   "equal_stake_usd": 14.0,
+   "agree_ret_pct": -0.68,
+   "disagree_ret_pct": 1.49
+  },
+  {
+   "key": "LTC/USDT",
+   "n": 4,
+   "n_agree": 1,
+   "net_taker_usd": -13.3,
+   "equal_stake_usd": -24.8,
+   "agree_ret_pct": 1.39,
+   "disagree_ret_pct": -0.8
+  },
+  {
+   "key": "XRP/USDT",
+   "n": 6,
+   "n_agree": 3,
+   "net_taker_usd": -3.4,
+   "equal_stake_usd": 19.8,
+   "agree_ret_pct": -0.5,
+   "disagree_ret_pct": 2.33
+  },
+  {
+   "key": "DOT/USDT",
+   "n": 12,
+   "n_agree": 4,
+   "net_taker_usd": -0.1,
+   "equal_stake_usd": 23.5,
+   "agree_ret_pct": 0.09,
+   "disagree_ret_pct": 1.09
+  },
+  {
+   "key": "LINK/USDT",
+   "n": 9,
+   "n_agree": 4,
+   "net_taker_usd": 128.0,
+   "equal_stake_usd": 115.3,
+   "agree_ret_pct": 2.25,
+   "disagree_ret_pct": 1.96
+  }
+ ],
+ "g03_s1_by_exit": [
+  {
+   "key": "force_exit",
+   "n": 5,
+   "n_agree": 4,
+   "net_taker_usd": -157.2,
+   "equal_stake_usd": -116.5,
+   "agree_ret_pct": -2.5,
+   "disagree_ret_pct": -2.2
+  },
+  {
+   "key": "roi",
+   "n": 2,
+   "n_agree": 1,
+   "net_taker_usd": 35.6,
+   "equal_stake_usd": 73.0,
+   "agree_ret_pct": 5.0,
+   "disagree_ret_pct": 5.0
+  },
+  {
+   "key": "take_profit",
+   "n": 56,
+   "n_agree": 21,
+   "net_taker_usd": 978.6,
+   "equal_stake_usd": 982.1,
+   "agree_ret_pct": 2.64,
+   "disagree_ret_pct": 2.72
+  },
+  {
+   "key": "trailing_stop_loss",
+   "n": 24,
+   "n_agree": 13,
+   "net_taker_usd": -1500.7,
+   "equal_stake_usd": -1394.4,
+   "agree_ret_pct": -6.83,
+   "disagree_ret_pct": -6.45
+  },
+  {
+   "key": "unclog_12h",
+   "n": 19,
+   "n_agree": 4,
+   "net_taker_usd": 53.2,
+   "equal_stake_usd": 57.9,
+   "agree_ret_pct": 0.94,
+   "disagree_ret_pct": 0.9
+  },
+  {
+   "key": "unclog_1d",
+   "n": 1,
+   "n_agree": 0,
+   "net_taker_usd": -2.6,
+   "equal_stake_usd": -3.5,
+   "agree_ret_pct": null,
+   "disagree_ret_pct": 0.1
+  }
+ ],
+ "g03_s1_concentration": {
+  "losing_trades": 30,
+  "loss_usd": -1660.6,
+  "worst5_usd": -573.6,
+  "worst5": [
+   {
+    "pair": "ZEC/USDT",
+    "open_date": "2026-11-23 16:45:00+00:00",
+    "exit_reason": "trailing_stop_loss",
+    "agree": "True",
+    "stake_amount": "1199.95332",
+    "profit_ratio": "-0.14438335444955105",
+    "net_taker": "-179.906286738"
+   },
+   {
+    "pair": "SOL/USDT",
+    "open_date": "2026-11-23 16:30:00+00:00",
+    "exit_reason": "trailing_stop_loss",
+    "agree": "True",
+    "stake_amount": "1199.92752",
+    "profit_ratio": "-0.08370576791629424",
+    "net_taker": "-107.02090396800001"
+   },
+   {
+    "pair": "ZEC/USDT",
+    "open_date": "2026-10-29 18:15:00+00:00",
+    "exit_reason": "trailing_stop_loss",
+    "agree": "True",
+    "stake_amount": "1199.70853",
+    "profit_ratio": "-0.07775900021662414",
+    "net_taker": "-99.859850042"
+   },
+   {
+    "pair": "NEAR/USDT",
+    "open_date": "2026-12-04 00:15:00+00:00",
+    "exit_reason": "trailing_stop_loss",
+    "agree": "False",
+    "stake_amount": "599.84343",
+    "profit_ratio": "-0.15832371247486823",
+    "net_taker": "-97.703719272"
+   },
+   {
+    "pair": "NEAR/USDT",
+    "open_date": "2026-09-11 16:30:00+00:00",
+    "exit_reason": "trailing_stop_loss",
+    "agree": "True",
+    "stake_amount": "1199.76736",
+    "profit_ratio": "-0.06876683416101859",
+    "net_taker": "-89.06545102400001"
+   }
+  ]
+ },
+ "same_entries_g03_g02": false,
+ "market": {
+  "pairs": 12,
+  "window_ret_pct": -34.31,
+  "by_pair_ret_pct": {
+   "AAVE_USDT": -37.5,
+   "AVAX_USDT": -28.4,
+   "BCH_USDT": -30.9,
+   "BTC_USDT": -42.2,
+   "DOT_USDT": -47.2,
+   "ETH_USDT": -43.1,
+   "LINK_USDT": -43.1,
+   "LTC_USDT": -36.9,
+   "NEAR_USDT": 19.2,
+   "SOL_USDT": -42.6,
+   "XRP_USDT": -46.0,
+   "ZEC_USDT": -33.0
+  },
+  "by_month_ret_pct": {
+   "2026-09": 24.2,
+   "2026-10": -15.88,
+   "2026-11": -25.7,
+   "2026-12": -14.71
+  }
+ }
+}
