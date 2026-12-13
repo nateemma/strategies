@@ -1,7 +1,7 @@
 """f15 Kraken loss diagnostic (descriptive, post-hoc; user 2026-12-13 "yes, start with the f15 loss diagnostic").
 
 Reads only trades already produced by the f15 blind fold (9d4cb7c6) and the committed f00-f14 g03 / g02 runs.
-No new backtests, no change to any verdict. Writes research/forward_f15/diagnosis/{diagnosis.json,diagnosis.md}.
+No new backtests, no change to any verdict. Writes research/forward_f15/diagnosis/diagnosis.json.
 
 Questions:
   1. entries vs sizing: what would the same entries have made at one equal stake?
