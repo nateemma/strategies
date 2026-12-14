@@ -1,0 +1,51 @@
+{
+ "title": "Kraken g03 agree-stake downgrade: concurrency cap, market-falling rule, and both (seeds 1 and 2, 10 placebos per arm and seed)",
+ "date": "2026-12-13",
+ "user": "2026-12-13: after the f15 loss diagnostic -- 'all 3 of those make sense to me, are they mutually exclusive?'; on 'pre-register arms 1 and 2 plus their combination as one study now ... Shall I write the pre-registration?': 'yes'. (Fix 3, maker entries with a fill model, is a separate later study.)",
+ "label": "PROVISIONAL (walk-forward f00-f14, two seeds). The rules were designed after reading the f15 diagnostic; f15 is NOT used here. A kept arm goes to the next fresh blind fold (f16) with the other kept candidates.",
+ "question": "Does downgrading g03's full (agree) stake to the disagree stake (a) when another full stake was opened in the last hour, (b) when the market is falling sharply, or (c) under either, beat g03 in both halves and beat random downgrades of the same share?",
+ "arms": {
+  "cap (C)": "NNNC_CS_ARO_KN_G03_DGC = DowngradeMixin (NNNC/_dg_sizer.py, DG_RULE 'cap') + NNNC_CS_ARO_KN_G03: an agree entry gets the disagree stake if another FULL agree stake was opened, any other pair, less than 1 hour before it (same candle included; the first one processed keeps its full stake).",
+  "market (M)": "NNNC_CS_ARO_KN_G03_DGM (DG_RULE 'market'): an agree entry gets the disagree stake if the median of the 10 whitelist pairs' 24-hour returns (raw close at the signal candle / close 24 h earlier, last candles at or before each; >= 6 pairs with a value, else no downgrade) is <= -8 %.",
+  "both (B)": "NNNC_CS_ARO_KN_G03_DGB (DG_RULE 'both'): downgrade if either rule fires.",
+  "common": "Entries, agree/disagree tags, thresholds, width cuts and models are g03's (plans copied from kn_cs_aro_g03 / kn_cs_aro_g03r2, model key checked equal on every fold and seed). Only the stake of agree entries changes. Live-feasible: 24 h = 96 bars < Kraken's 720-bar history. Every agree decision is logged to research/kraken_dg/sidecar/<fold class>.jsonl."
+ },
+ "parameters_and_how_chosen": "One value each, fixed here, no sweep on P&L. Chosen from how often each rule would fire on g03 seed-1 f00-f14 agree trades (trade times and prices only, no P&L): cap window 1 h downgrades ~31 % (4 h 46 %, 12 h 57 %, 24 h 67 %); market median 24 h return <= -8 % fires on ~27 % (early 32 %, late 23 %; -5 % 40 %, -10 % 21 %). Both picked to act on a minority (~25-30 %) of agree trades. The earlier binance.us breadth guard (share of pairs falling > 0.5) was on at 72-92 % of entries, which is why a sharper market measure is used.",
+ "placebos": "Per arm and seed, 10 classes NNNC_CS_ARO_KN_G03_DG<A>_PL01..10: an agree entry gets the disagree stake iff sha256('dg|seed|pair|ISO signal date') as a uniform < the arm's realised downgrade share of agree trades in that fold (NNNC_CS_ARO_KN_G03_DG<A>_PL_SHARE.py, written by `share A S` from the arm's trades + sidecar before that arm's placebos run). Same unit as the arm (one agree entry's stake), same entries.",
+ "comparators": "g03 at the same seed (kn_cs_aro_g03 seed 1, kn_cs_aro_g03r2 seed 2: the KEPT_STRONG g03 runs); arm B also vs arms C and M at the same seed.",
+ "metric": "taker %/yr at a fixed 10,000 USD wallet with Kraken fee tiers (research/venue_kraken/tiers.with_tiers, g03_confirm.pct), early f00-f07 / late f08-f14; maker reported. Fixed-wallet basis is used because downgrades lower exposure; the share-matched placebos lower it by the same amount, so the placebo rank is the control for exposure.",
+ "instrument": [
+  "every arm / placebo book: all 15 folds evaluated with trades, fold logs show the Kraken datadir and g03's model key at that seed",
+  "entry overlap with g03 at the same seed >= 0.90 per half",
+  "every agree trade has a logged decision; downgraded agree trades' median stake / disagree median stake within 0.8-1.25",
+  "cap rule (C, B) re-derived from the book's own trades: zero mismatches; market rule (M, B) recomputed from the data files at the signal candle: max abs difference <= 1e-6, missing <= 1 %",
+  "arm downgrade share per half within 0.05-0.80; placebo mean downgrade share / arm's within 0.5-1.5 per arm, seed and half",
+  "keys check (all classes resolve to g03's model at their seed; all g03 models present) passed before the runs",
+  "any failure -> INCONCLUSIVE, no P&L read"
+ ],
+ "rule": {
+  "KEPT": "on BOTH seeds the arm beats every comparator (g03; for B also C and M) in BOTH halves, AND on each seed beats >= 6 of its 10 placebos in at least one half",
+  "KEPT_STRONG": "KEPT and beats all 10 placebos in both halves on both seeds",
+  "DROPPED": "otherwise",
+  "reported_not_filters": "worthwhile (> 10 %/yr both halves, taker); seed means; gains vs g03 per seed and half; sorted placebo figures",
+  "meaning": "KEPT arms are candidates for the f16 blind fold together; adoption (dry-run bot) stays a separate decision."
+ },
+ "procedure": [
+  "plans + keys (done before this file was committed: keys none differing, no model missing)",
+  "CPU, FT_MLX_DEVICE=cpu, FT_MODEL_EVAL_STRICT=1: arms C, M, B seeds 1 and 2 (6 runs)",
+  "share C/M/B for seeds 1 and 2, then 60 placebo runs",
+  "check, then verdict, then commit"
+ ],
+ "seen_before": {
+  "f15": "the f15 loss diagnostic (research/forward_f15/diagnosis, b5b15b54): agree trades lost, one week (2026-11-23..29) with simultaneous full stakes and a falling market caused most of the loss. This motivated both rules. f15 is not part of this test.",
+  "history_pnl": "g03's f00-f14 results (KEPT_STRONG; early 13.98 / late +0.70 taker seed 1, 13.39 / -0.93 seed 2) and, from the diagnostic, g03 seed-1 agree-minus-disagree mean return per fold (inverted in f04, f05, f10 -2.64, f14). No per-rule P&L on these folds has been computed.",
+  "rule_frequencies": "the firing frequencies above (no P&L).",
+  "binance_us_breadth": "rules-sandbox rounds 7-10 on binance.us cs_aro (breadth guard +0.6 to +1.4 per half, on at 72-92 % of entries; de-risk x0.5 FAIL late).",
+  "smoke_test": "arm B, seed 1, fold f14, run twice from a throwaway plan (arm tags kn_dgsmoke / kn_dgsmoke2) to check the decision log, the stakes (full 1200, downgraded 600 = disagree 600) and the rule re-derivation; P&L not read. It found that other pairs' analysed frames lag a candle in backtests, so the market rule reads raw candles (dp.get_pair_dataframe); and a checker bug (same-candle entries). Both fixed before this file."
+ },
+ "notes": [
+  "Never touches the bots or recorders (binance.us 8081, Kraken 8082, the depth recorders). CPU only; no training.",
+  "Fold classes generated by run_folds are not committed."
+ ],
+ "errata": []
+}
