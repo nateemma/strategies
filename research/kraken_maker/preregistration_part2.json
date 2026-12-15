@@ -1,0 +1,50 @@
+{
+ "title": "Kraken maker execution, Part 2: post-only entries (E1 cancel / E2 taker fallback), resting take-profit sells (X), and E2+X, on g03 f00-f14 (seeds 1 and 2; 10 E1 placebos per seed)",
+ "date": "2026-12-15",
+ "user": "2026-12-15: on the scoped study -- 'I agree with the recommendations' (exit arm X yes, fallback arm E2 yes, backtests on 15-min candles first, 1-minute data only if an arm is kept); after Part 1 -- 'yes' to the post-only amendment and then Part 2.",
+ "label": "PROVISIONAL (walk-forward f00-f14, two seeds). Execution only: signals, stakes, thresholds and models are g03's. A kept arm goes to the f16 blind fold with the other kept candidates; adoption (dry-run bot, real post-only orders) is a separate decision.",
+ "question": "Does executing g03 with maker orders -- post-only entries, a resting take-profit sell, or both -- beat g03's all-taker execution in both halves on both seeds, after Kraken fees at the tier each book's volume reaches?",
+ "arms": {
+  "E1": "NNNC_CS_ARO_KN_G03_MKE1 = MakerMixin (NNNC/_mk_exec.py, MK_ENTRY) + g03: entry limit at P = min(signal-bar close, entry-bar open rounded down to the tick minus one tick) (Part 1 amendment 1, research/kraken_maker/out/calibration_amendment1.json: fills 91.7 % on f15 prints, candle rule agreed 100 %). Rests for the entry bar; at the next bar adjust_order_price cancels it if unfilled (the trade is not taken).",
+  "E2": "NNNC_CS_ARO_KN_G03_MKE2: as E1, but an unfilled order is re-priced at the next bar to that bar's open (a taker fill). The re-priced order goes through the strategy's existing volume check again; if that rejects it, the trade is not taken (reported).",
+  "X": "NNNC_CS_ARO_KN_G03_MKX: g03 entries; the take-profit is a resting limit sell, done with freqtrade's ROI ({\"0\": 0.022}, params snapshot evaluation/folds/params_kn_mk_tp22.json = g03's with roi changed): it fills intra-bar when the bar's high reaches the target (target includes the backtest's own 0.10 % fees: ~+2.4 % on price). The existing take_profit exit at the bar close stays; ROI reaches it first.",
+  "E2X": "NNNC_CS_ARO_KN_G03_MKE2X: E2 + X.",
+  "common": "All new books run with config_wf_krk_mk.json = config_wf_krk.json with unfilledtimeout entry 20 min (the config value overrides a strategy attribute; 20 > one bar so the strategy, not the timeout, decides at the next bar). g03's taker-price entries fill at the open in their own bar either way. Plans copied from kn_cs_aro_g03 / kn_cs_aro_g03r2 (thresholds per seed); model keys checked equal to g03's on every fold and seed (keys: none differing, no model missing). Every priced entry, confirmed order, cancel and fallback is logged to research/kraken_maker/sidecar/<fold class>.jsonl."
+ },
+ "fill_rule": "freqtrade's backtest fills a limit order when the bar's range contains its price (touch). Part 1 fixed c = 1 bp through for entries and 2 bp for take-profits (ties broken toward the larger c), but on f15 prints touch (c = 0) agreed exactly as well (entries 100 %, take-profits 100 %). So the backtests use touch, and the instrument reports the share of maker fills that were touch-only (not 1 bp / 2 bp through), with a sanity limit of 15 %.",
+ "placebos": "E1 only (the arm that removes trades): 10 classes NNNC_CS_ARO_KN_G03_MKE1_PL01..10, g03 taker-price entries skipped (confirm_trade_entry False) iff sha256('mk|seed|pair|ISO signal date') as a uniform < E1's realised cancel share in that fold and seed (cancels / confirmed orders, from E1's sidecar; NNNC_CS_ARO_KN_G03_MKPL_SHARE.py written by `share S` after E1 runs). Placebo books are charged as E1 is (maker entry fee, no entry half-spread), so E1 vs placebos isolates WHICH entries are missed (E1 misses the ones that run away) from the fee saving. E2, X and E2X remove no trades by design and have no placebos.",
+ "comparators": "g03 at the same seed (kn_cs_aro_g03 seed 1, kn_cs_aro_g03r2 seed 2), all-taker; E2X also vs E2 and vs X at the same seed.",
+ "metric": "%/yr at a fixed 10,000 USD wallet, Kraken Pro fee tiers (research/venue_kraken/fees_20261122.json) by the book's traded notional over the previous month (tiers.with_tiers). Per trade: net = profit_abs - stake x (f_entry + f_exit - 2 x 0.10 %) - stake x 2 bp x (number of taker legs). Maker legs: entries filled in their own bar (E1, E2, E2X; and E1 placebos, charged as E1) and ROI exits (X, E2X) pay the maker fee and no half-spread (the price is the order's own); taker legs pay the taker fee and 2 bp. g03 is all-taker (= its existing taker readout). early f00-f07 / late f08-f14. The all-taker readout of each arm is reported too.",
+ "instrument": [
+  "every book: 15 folds with trades; arm fold logs show the Kraken datadir and g03's model key at that seed",
+  "entry overlap with g03 per half: >= 0.85 for E2, X, E2X; >= 0.5 for E1 and its placebos",
+  "E1/E2/E2X: every priced entry below the bar open; no first-bar fill above the bar's low; touch-only first-bar fills <= 15 %",
+  "E1: no cancelled order traded, every E1 trade filled in its own bar; E2/E2X: every fallback trade filled at the next bar's open, fallbacks rejected by the volume check <= 15 % of fallbacks",
+  "X/E2X: no ROI exit above the bar's high; touch-only ROI exits <= 15 %",
+  "E1 placebo mean skip share / E1 cancel share within 0.5-1.5 per seed and half",
+  "any failure -> INCONCLUSIVE, no P&L read"
+ ],
+ "rule": {
+  "E1": "KEPT: beats g03 in BOTH halves on BOTH seeds AND on each seed beats >= 6 of its 10 placebos in at least one half. KEPT_STRONG: KEPT and beats all 10 placebos in both halves on both seeds. DROPPED otherwise.",
+  "E2, X": "KEPT: beats g03 in BOTH halves on BOTH seeds; DROPPED otherwise (no placebo tier: they remove no trades).",
+  "E2X": "KEPT: beats g03, E2 and X in BOTH halves on BOTH seeds; DROPPED otherwise.",
+  "reported_not_filters": "worthwhile (> 10 %/yr both halves); seed means; gains vs g03 per seed and half; all-taker readouts; E1 sorted placebo figures; unfilled and fallback shares; ROI exit counts.",
+  "meaning": "KEPT arms join the f16 blind fold; if one is kept, a 1-minute-data check of the fill timing is the follow-up (needs a download, user's permission)."
+ },
+ "procedure": [
+  "plans + keys (done before this file was committed: none differing, no model missing)",
+  "runner research/kraken_maker/run_mk.sh waits until the downgrade study's runner (run_dg.sh) has finished, then: keys; E1, E2, X, E2X for seeds 1 and 2 (8 runs, CPU, FT_MODEL_EVAL_STRICT=1); share 1, share 2; 20 E1 placebo runs; check; verdict; commit"
+ ],
+ "seen_before": {
+  "part1": "Part 1 calibration (38506bc4) and amendment 1 (81b686b9): f15 fill shares; k=0 limit marketable 56 %; post-only k0 W15 fills 91.7 %; 56/56 take_profit exits would fill as resting sells and 13 of 51 other f15 trades touched the +2.2 % target before exiting otherwise (some at the trailing stop) -- the reason X can change outcomes, not only fees.",
+  "phase_A": "073 Phase A space c (2026-11-23, cs_aro frozen models, limit at close - 5 / 10 bp): mk10 THROUGH early 12.59 vs taker 14.35, 34-40 fewer early trades.",
+  "g03": "g03's f00-f14 results (KEPT_STRONG; taker early 13.98 / late +0.70 seed 1, 13.39 / -0.93 seed 2; maker-if-filled readout early 18.55 / late 5.87 seed 1) and f15 (FAIL, taker -24.1; fees + spread $448 of the seed-1 loss).",
+  "smoke_test": "arm E2X, seed 1, fold f14, from a throwaway plan (kn_mksmoke / kn_mksmoke2), to check the mechanics: config timeout 20 min and roi 0.022 in effect; 64 orders, 53 filled post-only in their own bar, 11 fell back (1 rejected by the volume check), 63 trades; every price under the open; no fill above the bar's low; 25 ROI exits at ~+2.4 %, none above the bar's high, 2 touch-only. It found and fixed two checker bugs (fill timestamps compared in us vs ms; posted entries counted though the volume check rejected them -> confirmed orders are now logged). P&L not read; smoke files deleted."
+ },
+ "notes": [
+  "Never touches the bots or recorders. CPU only, existing g03 models, no training, no downloads.",
+  "Offline limits: the 15-min candle cannot say WHEN inside the bar the take-profit filled versus a stop in the same bar (freqtrade checks the stop first, conservative); a 1-minute check is the follow-up if an arm is kept.",
+  "Fold classes generated by run_folds are not committed."
+ ],
+ "errata": []
+}
