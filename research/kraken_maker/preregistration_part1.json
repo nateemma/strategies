@@ -1,0 +1,50 @@
+{
+ "title": "Kraken maker orders, Part 1: fill calibration from trade prints (f15 entries and take-profit exits; no P&L)",
+ "date": "2026-12-15",
+ "user": "2026-12-15: on the scoped maker study (Part 1 fill calibration from Kraken prints; Part 2 arms E1 maker entry, E2 maker entry with taker fallback, X maker take-profit exits; offline re-scoring first, 1-minute data only if an arm is kept): 'I agree with the recommendations'.",
+ "label": "CALIBRATION, descriptive. No P&L is computed or read. Its output fixes the candle fill rule that Part 2 (a separate pre-registration, written after this) uses on f00-f14.",
+ "question": "When g03 / g02 entered on f15, would a resting limit buy have filled, judged from Kraken's own trade prints? Does the cheap candle rule (bar low through the limit by c bp) agree with the prints, and which c agrees best? The same for a resting take-profit limit sell.",
+ "units": {
+  "entries": "unique (pair, open_date) over the f15 books g03_s1, g03_s2, g02_s1, g02_s2 (research/forward_f15 f15.trades); own size = the largest stake among those books.",
+  "tp_exits": "unique (pair, open_date, close_date) over g03_s1, g03_s2; own size = largest stake x 1.022.",
+  "not_used": "the weeks after f15 (no backtest entries exist there); the dry-run bot's trades (not touched)."
+ },
+ "order_model": {
+  "entry": "posted at open_date (the entry bar's open) at L = signal-bar close x (1 - k bp), rounded DOWN to the pair's tick; rests W minutes. k in {0, 5, 10}, W in {10, 15, 30, 60}.",
+  "marketable": "L >= entry-bar open: the order crosses the book on arrival and is a TAKER fill (as Phase A amendment 1). Excluded from the agreement figures, reported as a share.",
+  "tp_exit": "limit sell at T = entry-bar open x 1.022 (cexit_take_profit), rounded UP to the tick, resting from open_date to close_date + 15 min. Approximation: the backtest's entry fill price is near the entry-bar open."
+ },
+ "print_truth": {
+  "primary_Qmed": "a resting buy at L fills at the first print strictly below L, or once the USD volume printed AT L since posting reaches Q + own size (Q = queue ahead). The sell side mirrors this (strictly above T; at-T volume >= Q_ask + size).",
+  "bounds": "strict = only prints strictly through count (Q infinite); touch = any print at or through the price fills (Q = 0).",
+  "Q": "median best-level USD size from the Kraken depth snapshots (research/live_pnl depth_recorder, run kraken1, every 15 min since 2026-11-22). The snapshots cover BTC, ETH, SOL and XRP only; for the other 8 pairs Q = r x the pair's median 15-min USD print volume, r = median over the 4 covered pairs of (their Q / their median 15-min USD print volume), same dates. Bid side for entries, ask side for exits.",
+  "tick": "10^round(log10(smallest positive gap between distinct print prices)) over the pair's last 200,000 prints.",
+  "data": "user_data/data/external/kraken/trades/<SYM>USD.parquet (id, ts ms, price, amount; no aggressor side, not needed: a print strictly through a resting price exhausts it under price-time priority)."
+ },
+ "candle_rule": "fill iff the lowest low of the bars covering the window (1 bar for W <= 15, 2 for 30, 4 for 60; user_data/data/kraken_f15) is <= L x (1 - c bp), c in {0, 1, 2, 5, 10}. TP: highest high of the bars open_date..close_date >= T x (1 + c bp). Phase A used c = 1 over the entry bar.",
+ "outputs": [
+  "per (k, W): marketable share; fill share of resting entries under strict / Qmed / touch; median minutes to a Qmed fill",
+  "per (k, W, c): agreement of the candle rule with Qmed, false fills (candle yes, prints no), false misses; the same against strict and touch",
+  "TP: fill share by exit group (take_profit exits, all others) under the three print rules; candle agreement per c",
+  "Q per pair and r"
+ ],
+ "calibration_rule": {
+  "c_star": "for each (k, W): the c with the highest agreement with Qmed on resting entries; ties -> the larger c (fewer fills). TP: the same over all TP units.",
+  "fixed_for_part2": "Part 2's E1 / E2 use k = 0 (the aim is the fee, not price improvement; k = 0 fills most) and W = 15 (one bar, the backtest's own unit; freqtrade's 10-min timeout already cancels after the entry bar), with c_star(0, 15). X uses c_star_TP. Part 2 states these values before any f00-f14 run.",
+  "phase_A_check": "agreement of Phase A's rule (c = 1, W = 15) at k = 0, 5, 10 is reported: it says whether the November maker readout (k10 early 12.59 vs taker 14.35) was measured with a sound rule."
+ },
+ "instrument": [
+  "every entry unit has a signal bar and an entry bar in kraken_f15, and >= 1 print within 1 h either side of open_date (missing <= 1 %)",
+  "bars vs prints: the entry bar's low rebuilt from prints within 5 bp of the kraken_f15 low for >= 99 % of entry units; the TP window's highest high likewise for >= 99 % of TP units",
+  "depth: >= 500 snapshots for each of BTC, ETH, SOL, XRP; r finite and > 0",
+  "any failure -> INCONCLUSIVE; the calibration is not used by Part 2"
+ ],
+ "seen_before": {
+  "phase_A": "073 Phase A space c (2026-11-23): mk10 THROUGH early 12.59 vs taker 14.35, 34-40 fewer early trades, runaway misses suspected and never checked; mk5 also run. Fill shares from that run were seen.",
+  "f15": "the f15 verdict and loss diagnostic (P&L of these trades, exit-reason counts: 56 of g03 s1's 107 trades exited at take_profit). No fill figure from prints has been computed.",
+  "fees": "Kraken tiers research/venue_kraken/fees_20261122.json; f15 g03 s1 fees and spread $448 on gross -$146."
+ },
+ "procedure": ["commit this file", "python -m research.kraken_maker.fills check", "python -m research.kraken_maker.fills calibrate (refuses unless check passed)", "commit out/"],
+ "notes": ["CPU, pandas only, minutes. Runs beside the downgrade study (CPU backtests); no freqtrade, no training, never touches the bots or recorders (reads the recorder's closed daily files only)."],
+ "errata": []
+}
