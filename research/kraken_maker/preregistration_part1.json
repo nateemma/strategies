@@ -55,5 +55,14 @@
  ],
  "errata": [
   "2026-12-15, before any output: queues() computed bar volume only for the entry pairs, so the 4 depth pairs (BTC, ETH not traded) raised KeyError; volume is now computed for entry pairs plus BTC/ETH/SOL/XRP. Meaning unchanged."
- ]
+ ],
+ "amendment_1": {
+  "date": "2026-12-15",
+  "user": "2026-12-15: after Part 1 showed the k = 0 limit crosses the book on 56 % of entries (taker fee), on 'add the post-only amendment, then write Part 2': 'yes'.",
+  "why": "Part 1's k = 0 entry is marketable on 56 % of entries, so E1/E2 as fixed would still pay taker on most of them. A post-only order never crosses.",
+  "variant": "post-only: P = min(L_k, entry-bar open rounded down to the tick minus one tick), k in {0, 5, 10}, W in {10, 15, 30, 60}; never marketable, always maker. Approximation: the best bid at posting is not known before 2026-11-22 (and only for 4 pairs), so the order is assumed to rest when priced one tick under the open; a real post-only order is rejected if it would cross, which this does not model.",
+  "outputs": "per (k, W): fill share under strict / Qmed / touch, median minutes to fill, candle-rule agreement per c and c_star (same rules as Part 1). No P&L.",
+  "part2_choice": "Part 2's E1/E2 entry = post-only k = 0, W = 15 at its c_star IF its Qmed fill share >= 0.80; otherwise the Part 1 entry (limit at the signal close, k = 0, W = 15, c_star 1, marketable entries pay taker). Fixed here before the variant is computed.",
+  "seen_before": "Part 1's calibration (38506bc4): fill shares above, take-profit units (56/56 take_profit exits fill; 13 of 51 other trades touched the target)."
+ }
 }

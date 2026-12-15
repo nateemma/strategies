@@ -238,5 +238,45 @@ def calibrate() -> int:
     return 0
 
 
+def amend1() -> int:
+    """amendment 1: post-only entries, P = min(L_k, open rounded down to the tick - 1 tick); never marketable"""
+    inst = json.loads((OUT / "instrument_part1.json").read_text())
+    if not inst["pass"]:
+        print("instrument failed -- INCONCLUSIVE")
+        return 1
+    Q = json.loads((OUT / "queues.json").read_text())["Q"]
+    ent, _ = units()
+    rows = []
+    for u in ent.itertuples():
+        s = _sym(u.pair)
+        b, tk, (t, p, a) = bars(s), tick(s), prints(s)
+        sig, op = b.close[u.open_date - M15], b.open[u.open_date]
+        for k in KS:
+            P = min(math.floor(sig * (1 - k / 1e4) / tk) * tk, math.floor(op / tk) * tk - tk)
+            for w in WS:
+                nb = max(1, math.ceil(w / 15))
+                low = b.low.loc[u.open_date:u.open_date + (nb - 1) * M15].min()
+                f = _fill(t, p, a, _ms(u.open_date), _ms(u.open_date) + w * 60_000, P, Q[s]["bid"] + u.size, True)
+                rows.append({"pair": u.pair, "open_date": u.open_date, "k": k, "W": w, "P": P,
+                             "below_open_bp": round(1e4 * (1 - P / op), 2), **f,
+                             **{f"c{c}": bool(low <= P * (1 - c / 1e4)) for c in CS}})
+    e = pd.DataFrame(rows)
+    res = {"label": "AMENDMENT 1, post-only entries, no P&L", "entries": {}}
+    for (k, w), g in e.groupby(["k", "W"]):
+        ag = {tr: _agree(g, tr) for tr in ("qmed", "strict", "touch")}
+        res["entries"][f"k{k}_W{w}"] = {
+            "units": int(len(g)), "below_open_bp_median": round(float(g.below_open_bp.median()), 2),
+            "fill_share": {tr: round(float(g[tr].mean()), 4) for tr in ("strict", "qmed", "touch")},
+            "qmed_minutes_median": None if not g.qmed.any() else round(float(g.qmed_min.dropna().median()), 2),
+            "candle_vs": ag, "c_star": _c_star(ag["qmed"])}
+    po = res["entries"]["k0_W15"]
+    res["part2_entry"] = ({"type": "post_only", "k": 0, "W": 15, "c": po["c_star"]} if po["fill_share"]["qmed"] >= 0.80 else
+                          {"type": "limit_at_signal_close", "k": 0, "W": 15, "c": 1})
+    (OUT / "calibration_amendment1.json").write_text(json.dumps(res, indent=1) + "\n")
+    e.to_csv(OUT / "entry_units_postonly.csv.gz", index=False)
+    print(json.dumps(res, indent=1))
+    return 0
+
+
 if __name__ == "__main__":
-    raise SystemExit({"check": check, "calibrate": calibrate}[sys.argv[1]]())
+    raise SystemExit({"check": check, "calibrate": calibrate, "amend1": amend1}[sys.argv[1]]())
