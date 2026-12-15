@@ -44,7 +44,16 @@
   "f15": "the f15 verdict and loss diagnostic (P&L of these trades, exit-reason counts: 56 of g03 s1's 107 trades exited at take_profit). No fill figure from prints has been computed.",
   "fees": "Kraken tiers research/venue_kraken/fees_20261122.json; f15 g03 s1 fees and spread $448 on gross -$146."
  },
- "procedure": ["commit this file", "python -m research.kraken_maker.fills check", "python -m research.kraken_maker.fills calibrate (refuses unless check passed)", "commit out/"],
- "notes": ["CPU, pandas only, minutes. Runs beside the downgrade study (CPU backtests); no freqtrade, no training, never touches the bots or recorders (reads the recorder's closed daily files only)."],
- "errata": []
+ "procedure": [
+  "commit this file",
+  "python -m research.kraken_maker.fills check",
+  "python -m research.kraken_maker.fills calibrate (refuses unless check passed)",
+  "commit out/"
+ ],
+ "notes": [
+  "CPU, pandas only, minutes. Runs beside the downgrade study (CPU backtests); no freqtrade, no training, never touches the bots or recorders (reads the recorder's closed daily files only)."
+ ],
+ "errata": [
+  "2026-12-15, before any output: queues() computed bar volume only for the entry pairs, so the 4 depth pairs (BTC, ETH not traded) raised KeyError; volume is now computed for entry pairs plus BTC/ETH/SOL/XRP. Meaning unchanged."
+ ]
 }

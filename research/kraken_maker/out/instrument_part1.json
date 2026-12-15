@@ -1,0 +1,41 @@
+{
+ "entries": 108,
+ "tp_units": 107,
+ "missing_bars": 0,
+ "no_print_share": 0.0,
+ "entry_low_within_5bp": 1.0,
+ "entry_low_diff_bp_median": 0.0,
+ "tp_high_within_5bp": 1.0,
+ "tp_high_diff_bp_median": 0.0,
+ "depth_snapshots": {
+  "BTC": 2113,
+  "ETH": 2114,
+  "SOL": 2114,
+  "XRP": 2114
+ },
+ "r": {
+  "bid": 0.005991063723463964,
+  "ask": 0.008618900997093625
+ },
+ "ticks": {
+  "AAVE": 0.01,
+  "AVAX": 0.001,
+  "BCH": 0.01,
+  "DOT": 0.0001,
+  "LINK": 1e-05,
+  "LTC": 0.01,
+  "NEAR": 0.0001,
+  "SOL": 0.01,
+  "XRP": 1e-05,
+  "ZEC": 0.01
+ },
+ "checks": {
+  "bars": true,
+  "prints": 1.0,
+  "entry_low": true,
+  "tp_high": true,
+  "depth": true,
+  "r": true
+ },
+ "pass": true
+}

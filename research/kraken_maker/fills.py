@@ -95,7 +95,7 @@ def queues() -> dict:
                     snaps[s]["bid"].append(r["bids"][0][0] * r["bids"][0][1])
                     snaps[s]["ask"].append(r["asks"][0][0] * r["asks"][0][1])
     syms = sorted({_sym(p) for p in units()[0].pair})
-    vol = {s: _bar_usd(s) for s in syms}
+    vol = {s: _bar_usd(s) for s in sorted(set(syms) | set(DEPTH_SYMS))}
     meas = {s: {side: float(np.median(v)) for side, v in d.items()} | {"n": len(d["bid"])} for s, d in snaps.items()}
     r = {side: float(np.median([meas[s][side] / vol[s] for s in DEPTH_SYMS])) for side in ("bid", "ask")}
     q = {s: ({"bid": meas[s]["bid"], "ask": meas[s]["ask"], "from": "snapshots"} if s in meas else
