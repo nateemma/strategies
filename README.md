@@ -1,5 +1,16 @@
 # Phil's Custom freqtrade Crypto Trading Strategies (Version 2)
 
+## Disclaimer
+
+These strategies are for educational purposes only.
+
+Do not risk money which you are afraid to lose. USE THE SOFTWARE AT YOUR OWN RISK. THE AUTHORS AND ALL AFFILIATES ASSUME NO RESPONSIBILITY FOR YOUR TRADING RESULTS.
+
+Always start by backtesting, then dry-run for at least a week before going live. A strategy that looks great in backtesting often performs very differently with real, live data — market conditions, slippage, and timing cannot be fully reproduced from historical data.
+
+Do not backtest only in bull markets (e.g., 2020). Include periods of poor performance (e.g., May, Nov, Dec 2021).
+
+
 > [!IMPORTANT]
 > **My studies have led me to conclude that no strategy (that uses signal prediction) is likely to be particularly profitable on US crypto exchanges.** There are two structural reasons:
 > 1. **Not enough depth in the order books** — most of the volatility (and therefore the tradeable signal) is concentrated in altcoins with thin volume, so realistic fills erode any edge you find in a backtest.
@@ -14,7 +25,7 @@ All strategies share a common framework for entry/exit processing, custom exits,
 
 Many of the strategies use Neural Networks (Machine Learning), which requires training the underlying models on lots of data. Even then, I had to implement Generative Adversarial Network (GAN) models to artificially enhance the data because there are simply not enough buy/sell signals to train the stategy models. Even then, many GAN variants do not result in realised improvements. Look in the GANs directory for more info.
 
-I have done a lot of satistical studies on indicators, coins, timeframes, order books, filling problems etc. Those findings are summarised [here](us_spot_market_study.md). The quick summary is that it is unlikely that I can do any better through improved algorithms/models because there just isn't any more information to extract from the data. However, there are approaches using leverage (shorting) that might work, but I can't run those in the USA.
+I have done a lot of satistical studies on indicators, coins, timeframes, order books, filling problems etc. Those findings are summarised [here](us_spot_market_study.md). The quick summary is that it is unlikely that I can do any better through improved algorithms/models because there just isn't any more information to extract from the data. However, there are approaches using leverage (shorting) that might work, but I can't run those in the USA (more info in the study).
 
 Note that, like the rest of the software world, I have been playing with agent-assisted coding, so some of the code might look a little strange. I added a file [AGENT_GUIDE.md](AGENT_GUIDE.md) that should be useful for agents (or humans) looking at the code.
 
@@ -64,15 +75,6 @@ zsh user_data/strategies/scripts/check_bias.sh -n 30 NNNC NNNCStrategy
 
 More info below...
 
-## Disclaimer
-
-These strategies are for educational purposes only.
-
-Do not risk money which you are afraid to lose. USE THE SOFTWARE AT YOUR OWN RISK. THE AUTHORS AND ALL AFFILIATES ASSUME NO RESPONSIBILITY FOR YOUR TRADING RESULTS.
-
-Always start by backtesting, then dry-run for at least a week before going live. A strategy that looks great in backtesting often performs very differently with real, live data — market conditions, slippage, and timing cannot be fully reproduced from historical data.
-
-Do not backtest only in bull markets (e.g., 2020). Include periods of poor performance (e.g., May, Nov, Dec 2021).
 
 ## Directories
 ```
