@@ -189,7 +189,10 @@ def check() -> int:
             r["runs_touched"] = int(d.runs_touched.sum()) if len(d) else 0
             r["removed_trade_share"] = {e: round(max(0.0, 1 - (t.era == e).sum() / (ref.era == e).sum()), 4) for e in H}
             r["traded_at_flagged_signal"] = int(sig.isin(fl[a]).sum())
-            ok &= r["removed_signal_bars"] > 0 and r["traded_at_flagged_signal"] == 0 and min(r["entry_overlap_vs_g03"].values()) >= 0.5
+            rsig = (ref.open_date.dt.floor("15min") - pd.Timedelta(minutes=15)).dt.strftime("%Y-%m-%dT%H:%M")
+            unfl = ref[~rsig.isin(fl[a]).to_numpy()]                    # amendment 1: unflagged g03 entries are kept
+            r["unflagged_g03_kept"] = {e: round(len(key(unfl[unfl.era == e]) & key(t[t.era == e])) / max(1, len(key(unfl[unfl.era == e]))), 4) for e in H}
+            ok &= r["removed_signal_bars"] > 0 and r["traded_at_flagged_signal"] == 0 and min(r["unflagged_g03_kept"].values()) >= 0.95
         elif a == "B":
             sl = t[(t.exit_reason == "stop_loss") & ((t.close_date - t.open_date) < pd.Timedelta(hours=24))]
             ret = (sl.close_rate / sl.open_rate - 1)
