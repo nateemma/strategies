@@ -142,7 +142,8 @@ def check() -> int:
         a, s = b.split("_")[0], b[-2:]
         r = {"trades": int(len(t)), "zero_trade_folds": sorted(set(ALL) - set(t.fold_id.unique())),
              "folds_bad_log": mk._log_ok(b), "folds_no_1m_in_log": _log_1m(b),
-             "exits_in_entry_bar": int(t.exit_in_entry_bar.sum())}
+             "exits_in_entry_bar": int(t.exit_in_entry_bar.sum()),
+             "entries_off_15m_grid": int((t.open_date.dt.minute % 15 != 0).sum())}   # amendment 1: mid-bar entries
         ref = ref15[f"{a}_{s}"]
         r["entry_overlap_vs_15m_same_book"] = {e: round(len(key(t[t.era == e]) & key(ref[ref.era == e]))
                                                         / max(1, len(key(ref[ref.era == e]))), 4) for e in H}
@@ -151,6 +152,16 @@ def check() -> int:
         if a == "E2":
             d = mk.sidecar(b)
             e = mk._entry_check(b, t, d, bars)
+            # amendment 1: with detail candles freqtrade also opens a pending signal at the minute a slot frees up, so
+            # some orders start mid-bar. The 15m-bar tests (fill vs the bar's low, touch-only share) are re-done on the
+            # orders that start on the 15m grid; mid-bar orders are tested against the 1m lows of their own 15-minute
+            # resting window (reached_not_filled_in_bar / filled_in_bar_not_reached below cover every order).
+            on = lambda x: x.dt.minute % 15 == 0
+            e_on = mk._entry_check(b, t[on(t.open_date)], d[on(d.time)], bars)
+            for kk in ("first_bar_fill_above_low", "first_bar_touch_not_1bp", "first_bar_touch_not_1bp_share"):
+                e[f"{kk}_all_orders_reported"] = e[kk]
+                e[kk] = e_on[kk]
+            e["orders_off_15m_grid"] = int((~on(mk._orders(d).time)).sum())
             fb = d[d.event == "fallback"].copy()
             fb["at"] = pd.to_datetime(fb["at"], utc=True)
             # replace mk's 15m-open test: the backtester re-prices at the 1m open of the first minute of the next bar
