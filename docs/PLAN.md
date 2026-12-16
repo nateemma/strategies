@@ -5,7 +5,7 @@ _Updated 16 Dec 2026. Generated from [plan-page.html](plan-page.html) by `script
 Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.
 
 > [!NOTE]
-> DRAFT PLAN, 16 Dec. The history, status and candidates are from the research log. The plan itself is a proposal until the owner settles three questions: (1) the end state: live trading with real money on Kraken, at what size and by when? (2) which track is the main line and which are side bets? (3) what result would stop or switch a track?
+> DRAFT PLAN, 16 Dec. The history, status and candidates are from the research log. The plan itself is a proposal until the owner settles three questions: (1) the end state (the cash floor, spec 077, is now the minimum): live trading with real money on Kraken, at what size and by when? (2) which track is the main line and which are side bets? (3) what result would stop or switch a track?
 
 ## Main line: a book worth running
 
@@ -21,14 +21,14 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 | ◆ B | **Gate:** Owner: real money? | | |
 | LIVE | Live on Kraken, small stake | not started | Proposed end state (to be confirmed). |
 
-## Return goals (for a deployable book)
+## Goals for a book (since 16 Dec 2026)
 
 | Goal | State | Notes |
 |---|---|---|
-| Full cycle >= 10 %/yr | **in progress** | Averaged over 2022 plus 2023-26. binance.us cs_aro: about 10.3 %/yr before live costs. Kraken, simulated minute by minute: g03 early 11.3, late -1.6; with maker entries (E2) 13.3 / +0.1. |
-| 2022 bear: >= -15 %, drawdown <= 25 % | **in progress** | cs_aro 2022: -11.7 % (met), chained drawdown 27.1 % (misses by about 2 points). Fixing it needs new information, not more tuning. |
-| Slow bear >= 0 % | met | The Oct 2025 - Jul 2026 slide (BTC -54 %): the book made a small profit. |
-| Better in both halves | met | The filter for keeping any change: it must beat its comparator in early (f00-f07) AND late (f08-f14). |
+| FLOOR: beat cash by 3 points, each half | **in progress** | Must. Excess over the 3-month T-bill rate of the same days >= 3 points a year in each half, net of all costs at the most realistic simulation, and on the blind folds. Floor = 8.03 %/yr early, 6.90 late. Kraken books pass early and miss late; binance.us books pass, before live US costs. |
+| RISK: 2022 loss <= 15 %, drawdown <= 25 % | **in progress** | Must. cs_aro 2022: -11.7 % (met), chained drawdown 27.1 % (misses by about 2 points). Fixing it needs new information, not more tuning. |
+| AIM: 10 %/yr or more | **in progress** | Reported, not required. Replaced as the pass/fail bar on 16 Dec 2026 (spec 077). |
+| CONSISTENCY: better in both halves | met | The rule for keeping any change: it beats its comparator in early (f00-f07) AND late (f08-f14). The floor judges whole books, not changes. |
 
 ## Needs the owner
 
@@ -65,9 +65,9 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 | Candidate | Venue | Last verdict | Next check |
 |---|---|---|---|
-| all3k (cs_aro, stake up to the fillable cap) | binance.us | Top binance.us book (114 pp over f00-f14, both seeds); f15 PASS 9.99 pp vs cs_aro 2.34 | Cost gate restatement; f16 |
-| g03 (Kraken model, label threshold 0.03) | Kraken | KEPT_STRONG f00-f14 (early 13.7 / late -0.1 %/yr taker); f15 FAIL | Dry-run comparison; f16 |
-| E2 maker entries on g03 | Kraken | KEPT on 15m and at 1m: +2.04 / +1.96 (seed 1), +1.94 / +1.53 (seed 2) %/yr over g03, both simulated minute by minute | f16 |
+| all3k (cs_aro, stake up to the fillable cap) | binance.us | Top binance.us book (114 pp over f00-f14, both seeds); f15 PASS 9.99 pp vs cs_aro 2.34. binance.us floor MET (provisional): excess +34.9 / +16.6 | Cost gate restatement; f16 |
+| g03 (Kraken model, label threshold 0.03) | Kraken | KEPT_STRONG f00-f14 (early 13.7 / late -0.1 %/yr taker); f15 FAIL. Kraken floor NOT MET: excess +6.2 / -5.5 (1-minute) | Dry-run comparison; f16 |
+| E2 maker entries on g03 | Kraken | KEPT on 15m and at 1m: +2.04 / +1.96 (seed 1), +1.94 / +1.53 (seed 2) %/yr over g03, both simulated minute by minute. Kraken floor NOT MET: excess +8.2 / -3.8 (1-minute) | f16 |
 | 057 q90 entry | binance.us | Late PASS, early not significant | f16 (pre-registered) |
 | 056 volatility-regime cascade | binance.us | Pre-registered for f16 | f16 |
 | 054 depth sizer | binance.us | PASS, not blind (+12 pp vs w_free) | Needs a live depth source |
@@ -76,7 +76,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 | Track | State | Notes |
 |---|---|---|
-| Kraken book | **in progress** | Main line (proposed). g03 dry-run, maker execution, live readiness. |
+| Kraken book | **in progress** | Main line (proposed). Passes the cash floor early, misses it late (E2 late +0.1 %/yr vs a 6.9 floor): the late half is the gap to close. g03 dry-run, maker execution, live readiness. |
 | binance.us NNNC | open | Suspended until the cost gate opens (~8 Jan). all3k is the best book there; US depth is the limit. |
 | Bear-market robustness | open | 2022 drawdown misses by ~2 points. Price-only fixes (profit lock, cascade cap, regime gates, DVOL, option flow) all failed; needs new information. |
 | Better models | open | 058 forward-label harness: 103 + 5 cells, all MODEL_FAIL; on these inputs the model is close to a band-width sort. New inputs, not new architectures. |
@@ -93,6 +93,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 ## Recent results
 
+- **16 Dec:** Goals restated (spec 077): a book must beat cash (3-month T-bill) by 3 points a year in each half. Cash was 5.0 % early and 3.9 % late. Kraken g03 and E2 pass early, miss late; binance.us all3k, cs_aro and w_free pass before live US costs.
 - **16 Dec:** E2 1-minute check KEPT: every bar simulated minute by minute on Kraken's 1-minute candles. Minute-level simulation costs every book 0.6-5.2 %/yr, but E2 still beats g03 in both halves on both seeds (+2.0 / +1.7 %/yr).
 - **16 Dec:** Kraken dry-run width cut set to the causal 0.0944 (was 0.0784, one fold early).
 - **15 Dec:** Maker execution: E2 (post-only entry, taker fallback) KEPT; E1, X, E2X DROPPED. Stake downgrades C, M, B DROPPED.
@@ -102,7 +103,6 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 - **8 Dec:** g03 confirmed on seed 2 with placebos: KEPT_STRONG.
 - **7 Dec:** Kraken dry-run bot started (g03, 10 slots).
 - **3-6 Dec:** 058 forward-label harness: 103 m1 cells and 5 m1c Transformers all MODEL_FAIL; stacking adds nothing.
-- **2 Dec:** Return goals set by regime; cs_aro 2022 stress test: -11.7 %, drawdown 27.1 %.
 
 ---
 

@@ -29,7 +29,7 @@ def main(argv) -> int:
         L.append(f"| {p['id']} | {cell(p['name'])} | {st[p['state']]} | {cell(p.get('note', ''))} |")
         for g in p.get("gatesAfter") or []:
             L.append(f"| ◆ {g['id']} | **Gate:** {cell(g['label'])} | | |")
-    L += ["", "## Return goals (for a deployable book)", "", "| Goal | State | Notes |", "|---|---|---|"]
+    L += ["", "## Goals for a book (since 16 Dec 2026)", "", "| Goal | State | Notes |", "|---|---|---|"]
     L += [f"| {cell(g['name'])} | {pill[g['state']]} | {cell(g['note'])} |" for g in d["goals"]]
     for title, key in (("Needs the owner", "needsYou"), ("Claude does next", "claude")):
         L += ["", f"## {title}"]

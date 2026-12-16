@@ -15,7 +15,11 @@ In `user_data/strategies`: `git status --short <study>` — the verdict/instrume
 `docs/RESEARCH_LOG.md` is the record other people read; memory is your working notes.
 - New study: add a row at the top of "Closed" (or "Open / waiting" while it runs): `| <#> | <study> | <verdict> | <folders> |`.
 - Study changes state: move or edit its existing row; don't add a second one.
-- Verdict cell: the verdict word or tier, both halves in %/yr (or pp) with their basis, the placebo rank, what stays the candidate. Add a lesson only if it's a trap someone else would fall into. Plain words; no pids, no personal or account details.
+- Verdict cell: the verdict word or tier, both halves in %/yr (or pp) with their basis, the placebo rank, what stays the candidate.
+- **Cash floor (spec 077, every verdict of a book):** cash %/yr of the same days, the excess (book - cash) per half and
+  FLOOR MET / NOT MET (excess >= 3 points in EACH half). Take it from the verdict's `cash_floor` block or compute it with
+  `research.cash_hurdle.cash.add_floor({'early': x, 'late': y}, basis=...)` (blind fold: `periods={'f16': (start, end)}`).
+  The floor judges books, not changes: report it next to the tier, never instead of it. Add a lesson only if it's a trap someone else would fall into. Plain words; no pids, no personal or account details.
 - Where cell: the study folder (pre-registration + verdict JSON), plus `specs/NNN-*` or `docs/*.md` if any; check each path exists.
 - Commit it with the outputs (path-limited), or on its own: `git commit -m "research log: <study> <verdict>" -- docs/RESEARCH_LOG.md`.
 
@@ -48,4 +52,4 @@ If the result taught something portable (an instrument trap, a placebo design fl
 The repo is public: plain words, no pids, account or personal details, the same rules as the research log.
 
 ## 7. Report
-Tell the user the result in plain terms (both halves, tier, what's next) and the commit hash.
+Tell the user the result in plain terms (both halves, tier, the cash floor per half, what's next) and the commit hash.
