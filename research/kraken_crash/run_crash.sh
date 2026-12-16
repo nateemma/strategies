@@ -2,8 +2,8 @@
 # 079 Kraken crash-entry guard (research/kraken_crash/preregistration.json): A1, A2, B x seeds 1+2; share; 40 placebos;
 # check (no P&L read on failure); verdict; commit. CPU only, g03's models. Never touches the bots.
 #   nohup zsh research/kraken_crash/run_crash.sh >> research/kraken_crash/run_crash.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=${0:A:h:h:h}    # user_data/strategies (script lives in research/kraken_crash/)
+ROOT=${R:h:h}
 PY=$ROOT/.venv/bin/python
 set -a; . $HOME/.freqtrade_env; set +a
 export FT_MLX_DEVICE=cpu FT_MODEL_EVAL_STRICT=1

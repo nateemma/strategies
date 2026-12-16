@@ -1,57 +1,57 @@
 === keys Wed Dec 16 10:11:27 PST 2026
 model keys differing from g03's: none
 === arms Wed Dec 16 10:11:34 PST 2026
-[10:14:57] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_seed1.json
-[10:18:28] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_2_seed2.json
-[10:21:58] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_seed1.json
-[10:25:33] DONE 15/15 folds in 3.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_2_seed2.json
-[10:29:08] DONE 15/15 folds in 3.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cgb_seed1.json
-[10:32:50] DONE 15/15 folds in 3.7 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cgb_2_seed2.json
+[10:14:57] DONE 15/15 folds in 3.4 min -> evaluation/folds/results_kn_cga1_seed1.json
+[10:18:28] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga1_2_seed2.json
+[10:21:58] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga2_seed1.json
+[10:25:33] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_cga2_2_seed2.json
+[10:29:08] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_cgb_seed1.json
+[10:32:50] DONE 15/15 folds in 3.7 min -> evaluation/folds/results_kn_cgb_2_seed2.json
 A1 removed-trade share seed 1 {'f00': 0.6765, 'f01': 0.8611, 'f02': 0.7143, 'f03': 0.5862, 'f04': 0.4852, 'f05': 0.679, 'f06': 0.5472, 'f07': 0.5508, 'f08': 0.5026, 'f09': 0.4459, 'f10': 0.0, 'f11': 0.332, 'f12': 0.5532, 'f13': 0.1136, 'f14': 0.0308}
 A2 removed-trade share seed 1 {'f00': 0.5, 'f01': 0.4444, 'f02': 0.7143, 'f03': 0.3793, 'f04': 0.3136, 'f05': 0.4444, 'f06': 0.3774, 'f07': 0.2458, 'f08': 0.3282, 'f09': 0.1892, 'f10': 0.0, 'f11': 0.278, 'f12': 0.383, 'f13': 0.0227, 'f14': 0.1692}
 A1 removed-trade share seed 2 {'f00': 0.6765, 'f01': 0.8611, 'f02': 0.7143, 'f03': 0.5862, 'f04': 0.4852, 'f05': 0.679, 'f06': 0.5472, 'f07': 0.5508, 'f08': 0.5, 'f09': 0.4459, 'f10': 0.0, 'f11': 0.3422, 'f12': 0.5435, 'f13': 0.1136, 'f14': 0.0303}
 A2 removed-trade share seed 2 {'f00': 0.5, 'f01': 0.4444, 'f02': 0.7143, 'f03': 0.3793, 'f04': 0.3136, 'f05': 0.4444, 'f06': 0.3774, 'f07': 0.2458, 'f08': 0.3247, 'f09': 0.1892, 'f10': 0.0, 'f11': 0.289, 'f12': 0.3696, 'f13': 0.0227, 'f14': 0.1818}
 === placebos Wed Dec 16 10:32:52 PST 2026
-[10:36:26] DONE 15/15 folds in 3.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl01_seed1.json
-[10:39:54] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl01_2_seed2.json
-[10:43:24] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl02_seed1.json
-[10:46:52] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl02_2_seed2.json
-[10:50:19] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl03_seed1.json
-[10:53:44] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl03_2_seed2.json
-[10:57:09] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl04_seed1.json
-[11:00:40] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl04_2_seed2.json
-[11:04:11] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl05_seed1.json
-[11:07:45] DONE 15/15 folds in 3.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl05_2_seed2.json
-[11:11:17] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl06_seed1.json
-[11:14:50] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl06_2_seed2.json
-[11:18:33] DONE 15/15 folds in 3.7 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl07_seed1.json
-[11:22:17] DONE 15/15 folds in 3.7 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl07_2_seed2.json
-[11:25:46] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl08_seed1.json
-[11:29:19] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl08_2_seed2.json
-[11:32:49] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl09_seed1.json
-[11:36:23] DONE 15/15 folds in 3.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl09_2_seed2.json
-[11:39:51] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl10_seed1.json
-[11:43:19] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga1_pl10_2_seed2.json
-[11:46:49] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl01_seed1.json
-[11:50:21] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl01_2_seed2.json
-[11:53:57] DONE 15/15 folds in 3.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl02_seed1.json
-[11:57:31] DONE 15/15 folds in 3.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl02_2_seed2.json
-[12:01:17] DONE 15/15 folds in 3.7 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl03_seed1.json
-[12:05:03] DONE 15/15 folds in 3.8 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl03_2_seed2.json
-[12:08:40] DONE 15/15 folds in 3.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl04_seed1.json
-[12:12:09] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl04_2_seed2.json
-[12:15:38] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl05_seed1.json
-[12:19:05] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl05_2_seed2.json
-[12:22:31] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl06_seed1.json
-[12:25:58] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl06_2_seed2.json
-[12:29:24] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl07_seed1.json
-[12:32:51] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl07_2_seed2.json
-[12:36:17] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl08_seed1.json
-[12:39:43] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl08_2_seed2.json
-[12:43:09] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl09_seed1.json
-[12:46:35] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl09_2_seed2.json
-[12:50:03] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl10_seed1.json
-[12:53:31] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_cga2_pl10_2_seed2.json
+[10:36:26] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_cga1_pl01_seed1.json
+[10:39:54] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga1_pl01_2_seed2.json
+[10:43:24] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga1_pl02_seed1.json
+[10:46:52] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga1_pl02_2_seed2.json
+[10:50:19] DONE 15/15 folds in 3.4 min -> evaluation/folds/results_kn_cga1_pl03_seed1.json
+[10:53:44] DONE 15/15 folds in 3.4 min -> evaluation/folds/results_kn_cga1_pl03_2_seed2.json
+[10:57:09] DONE 15/15 folds in 3.4 min -> evaluation/folds/results_kn_cga1_pl04_seed1.json
+[11:00:40] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga1_pl04_2_seed2.json
+[11:04:11] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga1_pl05_seed1.json
+[11:07:45] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_cga1_pl05_2_seed2.json
+[11:11:17] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga1_pl06_seed1.json
+[11:14:50] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga1_pl06_2_seed2.json
+[11:18:33] DONE 15/15 folds in 3.7 min -> evaluation/folds/results_kn_cga1_pl07_seed1.json
+[11:22:17] DONE 15/15 folds in 3.7 min -> evaluation/folds/results_kn_cga1_pl07_2_seed2.json
+[11:25:46] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga1_pl08_seed1.json
+[11:29:19] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga1_pl08_2_seed2.json
+[11:32:49] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga1_pl09_seed1.json
+[11:36:23] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_cga1_pl09_2_seed2.json
+[11:39:51] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga1_pl10_seed1.json
+[11:43:19] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga1_pl10_2_seed2.json
+[11:46:49] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga2_pl01_seed1.json
+[11:50:21] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga2_pl01_2_seed2.json
+[11:53:57] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_cga2_pl02_seed1.json
+[11:57:31] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_cga2_pl02_2_seed2.json
+[12:01:17] DONE 15/15 folds in 3.7 min -> evaluation/folds/results_kn_cga2_pl03_seed1.json
+[12:05:03] DONE 15/15 folds in 3.8 min -> evaluation/folds/results_kn_cga2_pl03_2_seed2.json
+[12:08:40] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_cga2_pl04_seed1.json
+[12:12:09] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga2_pl04_2_seed2.json
+[12:15:38] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga2_pl05_seed1.json
+[12:19:05] DONE 15/15 folds in 3.4 min -> evaluation/folds/results_kn_cga2_pl05_2_seed2.json
+[12:22:31] DONE 15/15 folds in 3.4 min -> evaluation/folds/results_kn_cga2_pl06_seed1.json
+[12:25:58] DONE 15/15 folds in 3.4 min -> evaluation/folds/results_kn_cga2_pl06_2_seed2.json
+[12:29:24] DONE 15/15 folds in 3.4 min -> evaluation/folds/results_kn_cga2_pl07_seed1.json
+[12:32:51] DONE 15/15 folds in 3.4 min -> evaluation/folds/results_kn_cga2_pl07_2_seed2.json
+[12:36:17] DONE 15/15 folds in 3.4 min -> evaluation/folds/results_kn_cga2_pl08_seed1.json
+[12:39:43] DONE 15/15 folds in 3.4 min -> evaluation/folds/results_kn_cga2_pl08_2_seed2.json
+[12:43:09] DONE 15/15 folds in 3.4 min -> evaluation/folds/results_kn_cga2_pl09_seed1.json
+[12:46:35] DONE 15/15 folds in 3.4 min -> evaluation/folds/results_kn_cga2_pl09_2_seed2.json
+[12:50:03] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cga2_pl10_seed1.json
+[12:53:31] DONE 15/15 folds in 3.4 min -> evaluation/folds/results_kn_cga2_pl10_2_seed2.json
 === check Wed Dec 16 12:53:31 PST 2026
 A1_s1 {"trades": 662, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.3808, "late": 0.5436}, "removed_signal_bars": 7326, "runs_touched": 725, "removed_trade_share": {"early": 0.586, "late": 0.3634}, "traded_at_flagged_signal": 0, "pass": false}
 A1_s2 {"trades": 663, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.3808, "late": 0.5412}, "removed_signal_bars": 7326, "runs_touched": 725, "removed_trade_share": {"early": 0.586, "late": 0.3647}, "traded_at_flagged_signal": 0, "pass": false}
