@@ -196,8 +196,8 @@ def pct(book: str, t: pd.DataFrame) -> dict:
 
 def _orders(d: pd.DataFrame) -> pd.DataFrame:
     """posted entries that became orders (a post and a confirmed order for the same pair and bar)"""
-    post = d[d.event == "post"].drop_duplicates(["fold_id", "pair", "time"], keep="last")
-    od = d[d.event == "order"][["fold_id", "pair", "time"]].drop_duplicates()
+    post = d[d.event == "post"].drop_duplicates(["fold_id", "pair", "time"], keep="last").drop(columns="rate", errors="ignore")
+    od = d[d.event == "order"][["fold_id", "pair", "time", "rate"]].drop_duplicates(["fold_id", "pair", "time"], keep="first")
     return post.merge(od, on=["fold_id", "pair", "time"])
 
 
@@ -248,12 +248,15 @@ def _entry_check(book: str, t: pd.DataFrame, d: pd.DataFrame, bars: dict) -> dic
     a = book.split("_")[0]
     post = _orders(d)
     k = post.merge(t, left_on=["fold_id", "pair", "time"], right_on=["fold_id", "pair", "open_date"], how="left")
-    r = {"posted": int(len(post)), "post_not_below_open": int((post.price >= post.open).sum())}
+    r = {"posted": int(len(post)), "post_not_below_open": int((post.price >= post.open).sum()),
+         "order_rate_not_below_open": int((post.rate >= post.open * (1 - 1e-12)).sum())}   # amendment 1: the rounded order rate
     filled = k[k.open_date.notna()]
     lows = np.array([bars[p].low.get(o, np.nan) for p, o in zip(filled.pair, filled.open_date)])
     first = filled.entry_first_bar.astype(bool).to_numpy()
-    r["first_bar_fill_above_low"] = int((first & ~(lows <= filled.price.to_numpy() * (1 + 1e-9))).sum())
-    r["first_bar_touch_not_1bp"] = int((first & ~(lows <= filled.price.to_numpy() * (1 - 1e-4))).sum())
+    px = filled.rate.to_numpy()
+    r["first_bar_fill_above_low"] = int((first & ~(lows <= px * (1 + 1e-9))).sum())
+    r["first_bar_fill_off_order_rate"] = int((first & (np.abs(filled.open_rate.to_numpy() / px - 1) > 1e-9)).sum())
+    r["first_bar_touch_not_1bp"] = int((first & ~(lows <= px * (1 - 1e-4))).sum())
     r["first_bar_touch_not_1bp_share"] = round(r["first_bar_touch_not_1bp"] / max(1, int(first.sum())), 4)
     ev = "cancel" if a == "E1" else "fallback"
     other = d[d.event == ev]
@@ -267,6 +270,13 @@ def _entry_check(book: str, t: pd.DataFrame, d: pd.DataFrame, bars: dict) -> dic
         fb = other.merge(t, left_on=["fold_id", "pair", "time"], right_on=["fold_id", "pair", "open_date"], how="left")
         r["fallback_without_trade"] = int(fb.open_date.isna().sum())     # the volume check rejected the re-priced order
         r["fallback_without_trade_share"] = round(r["fallback_without_trade"] / max(1, len(fb)), 4)
+        # amendment 1: every untraded fallback must be a volume-check rejection: the entry bar's quote volume (the last
+        # closed candle at the fallback) < max(MIN_QUOTE_VOLUME, QUOTE_VOLUME_HEADROOM_MULT x stake); every traded one >=
+        qv = np.array([bars[p].volume.get(o, np.nan) * bars[p].close.get(o, np.nan) for p, o in zip(fb.pair, fb.time)])
+        req = np.maximum(1000.0, 10.0 * fb.stake.astype(float).to_numpy())
+        traded = fb.open_date.notna().to_numpy()
+        r["fallback_untraded_unexplained"] = int((~traded & ~(qv < req * (1 + 1e-6))).sum())
+        r["fallback_traded_below_volume"] = int((traded & (qv < req * (1 - 1e-3))).sum())
         fb = fb[fb.open_date.notna()]
         nxt = np.array([bars[p].open.get(o + pd.Timedelta(minutes=15), np.nan) for p, o in zip(fb.pair, fb.time)])
         r["fallback_rate_off_next_open"] = int((np.abs(fb.open_rate.to_numpy() / nxt - 1) > 1e-6).sum())
@@ -295,7 +305,9 @@ def check() -> int:
                 ok &= (r["post_not_below_open"] == 0 and r["first_bar_fill_above_low"] == 0
                        and r["first_bar_touch_not_1bp_share"] <= 0.15
                        and r.get("cancelled_but_traded", 0) == 0 and r.get("filled_trades_not_first_bar", 0) == 0
-                       and r.get("fallback_without_trade_share", 0) <= 0.15 and r.get("fallback_rate_off_next_open", 0) == 0
+                       and r["order_rate_not_below_open"] == 0 and r["first_bar_fill_off_order_rate"] == 0
+                       and r.get("fallback_untraded_unexplained", 0) == 0 and r.get("fallback_traded_below_volume", 0) == 0
+                       and r.get("fallback_rate_off_next_open", 0) == 0
                        and min(r["entry_overlap_vs_g03"].values()) >= (0.5 if a == "E1" else 0.85))
             else:
                 ok &= min(r["entry_overlap_vs_g03"].values()) >= (0.5 if a.startswith("E1PL") else 0.85)

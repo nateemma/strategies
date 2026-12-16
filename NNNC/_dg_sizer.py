@@ -3,7 +3,9 @@
 """Agree-stake DOWNGRADE rules on a width-sizer book (research/kraken_dg/preregistration.json).
 
 Entries and agree/disagree tags are the book's own. An ':agree' entry gets the DISAGREE stake instead when:
-  "cap"     another FULL (agree) stake was opened, any pair, less than DG_CAP_HOURS before this entry;
+  "cap"     another FULL (agree) stake was opened, any OTHER pair, less than DG_CAP_HOURS before this entry; a full
+            stake counts once its entry is confirmed (confirm_trade_entry passed), not when the stake is chosen
+            (amendment 1: an entry the volume check rejected was counted, and blocked its own pair's retry);
   "market"  the median whitelist pair's return over DG_MKT_HOURS, at the signal candle, is <= DG_MKT_TH
             (needs >= DG_MIN_PAIRS pairs with a value; otherwise no downgrade);
   "both"    either of the two;
@@ -35,7 +37,8 @@ class DowngradeMixin:
     DG_SHARE_MODULE = None
     MODEL_KEY_IGNORED = ("DG_RULE", "DG_CAP_HOURS", "DG_MKT_HOURS", "DG_MKT_TH", "DG_MIN_PAIRS", "DG_SEED",
                          "DG_SHARE_MODULE")
-    MODEL_KEY_METHODS_IGNORED = ("_dg_fold", "_dg_market", "_dg_cap", "_dg_placebo", "_dg_log", "_dg_decide")
+    MODEL_KEY_METHODS_IGNORED = ("_dg_fold", "_dg_market", "_dg_cap", "_dg_placebo", "_dg_log", "_dg_decide",
+                                 "confirm_trade_entry")
 
     def _dg_fold(self) -> str:
         m = re.search(r"_(f\d{2})(?:_|$)", type(self).__name__)
@@ -61,9 +64,9 @@ class DowngradeMixin:
                 rets.append(c[i] / c[j] - 1.0)
         return float(np.median(rets)) if len(rets) >= self.DG_MIN_PAIRS else float("nan")
 
-    def _dg_cap(self, current_time) -> bool:
+    def _dg_cap(self, pair, current_time) -> bool:
         full = self.__dict__.setdefault("_dg_full", [])
-        return any(current_time - t < timedelta(hours=self.DG_CAP_HOURS) for t in full)
+        return any(p != pair and current_time - t < timedelta(hours=self.DG_CAP_HOURS) for p, t in full)
 
     def _dg_placebo(self, pair, signal) -> bool:
         import importlib
@@ -86,14 +89,13 @@ class DowngradeMixin:
         if self.DG_RULE == "placebo":
             dg = self._dg_placebo(pair, signal)
         elif self.DG_RULE in ("cap", "market", "both"):
-            cap = self._dg_cap(current_time) if self.DG_RULE in ("cap", "both") else False
+            cap = self._dg_cap(pair, current_time) if self.DG_RULE in ("cap", "both") else False
             mkt = self._dg_market(signal) if self.DG_RULE in ("market", "both") else float("nan")
             rec.update(cap=cap, market_ret=None if not np.isfinite(mkt) else round(mkt, 6))
             dg = bool(cap or (np.isfinite(mkt) and mkt <= self.DG_MKT_TH))
         else:
             raise ValueError(f"{type(self).__name__}: DG_RULE {self.DG_RULE!r}")
-        if not dg:
-            self.__dict__.setdefault("_dg_full", []).append(current_time)
+        self.__dict__.setdefault("_dg_pending", {})[pair] = (current_time, not dg)
         rec["downgraded"] = bool(dg)
         self._dg_log(rec)
         return dg
@@ -105,3 +107,11 @@ class DowngradeMixin:
             entry_tag = str(entry_tag).rsplit(":", 1)[0] + ":disagree"
         return super().custom_stake_amount(pair, current_time, current_rate, proposed_stake, min_stake,
                                            max_stake, leverage, entry_tag, side, **kwargs)
+
+    def confirm_trade_entry(self, pair, order_type, amount, rate, time_in_force, current_time, entry_tag, side, **kwargs):
+        ok = super().confirm_trade_entry(pair, order_type, amount, rate, time_in_force, current_time, entry_tag, side,
+                                         **kwargs)
+        pend = self.__dict__.setdefault("_dg_pending", {}).pop(pair, None)
+        if ok and pend is not None and pend[0] == current_time and pend[1]:
+            self.__dict__.setdefault("_dg_full", []).append((pair, current_time))
+        return ok

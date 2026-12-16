@@ -46,9 +46,21 @@ class MakerMixin:
         with f.open(mode) as fh:
             fh.write(json.dumps(rec) + "\n")
 
-    def _mk_tick(self, pair: str) -> float:
+    def _mk_tick(self, pair: str, current_time=None) -> float:
+        """the price grid the order is rounded to: in backtests freqtrade's historic precision (monthly max decimals of
+        the candles, backtesting.get_pair_precision), else the exchange's tick (amendment 1: AVAX's market tick 0.001
+        vs its 0.01 candles rounded 'open - tick' back up to the open)"""
         from ccxt import TICK_SIZE
 
+        if current_time is not None and self.dp.runmode.value == "backtest":
+            from freqtrade.data.btanalysis.historic_precision import get_tick_size_over_time
+
+            cache = self.__dict__.setdefault("_mk_hist_tick", {})
+            if pair not in cache:
+                cache[pair] = get_tick_size_over_time(self.dp.get_pair_dataframe(pair, self.timeframe).copy())
+            v = cache[pair].asof(current_time)
+            if v == v:
+                return float(v)
         ex = self.dp._exchange
         prec = float(self.dp.market(pair)["precision"]["price"])
         return prec if ex.precision_mode_price == TICK_SIZE else 10.0 ** -prec
@@ -68,7 +80,7 @@ class MakerMixin:
     def custom_entry_price(self, pair, trade, current_time, proposed_rate, entry_tag, side, **kwargs):
         if not self.MK_ENTRY or trade is not None or not self._mk_bt():
             return proposed_rate
-        tk = self._mk_tick(pair)
+        tk = self._mk_tick(pair, current_time)
         sc = self._mk_signal_close(pair, current_time)
         p = math.floor(proposed_rate / tk + 1e-9) * tk - tk
         if math.isfinite(sc):
@@ -83,7 +95,8 @@ class MakerMixin:
             return current_order_rate
         ev = "fallback" if self.MK_FALLBACK else "cancel"
         self._mk_log({"event": ev, "pair": pair, "time": trade.open_date_utc.isoformat(),
-                      "at": current_time.isoformat(), "price": current_order_rate, "new": proposed_rate})
+                      "at": current_time.isoformat(), "price": current_order_rate, "new": proposed_rate,
+                      "stake": float(order.safe_remaining * current_order_rate)})
         return proposed_rate if self.MK_FALLBACK else None
 
     def confirm_trade_entry(self, pair, order_type, amount, rate, time_in_force, current_time, entry_tag, side, **kwargs):
