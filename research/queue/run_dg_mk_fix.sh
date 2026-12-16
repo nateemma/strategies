@@ -25,7 +25,7 @@ retire() {  # move the superseded arm records of these runs aside, so run_folds 
   local dst=$R/regime/arms/_superseded_20261215; mkdir -p $dst
   for r in "$@"; do
     for t in $($PY -c "import json,sys;print(' '.join(f['arm_tag'] for f in json.load(open(sys.argv[1]))['folds']))" $R/evaluation/folds/plan_$r.json); do
-      mv $R/regime/arms/${t}_F[0-9][0-9].json $dst/ 2>/dev/null
+      mv $R/regime/arms/${t}_F[0-9][0-9].json $R/regime/arms/${t}_s2_F[0-9][0-9].json $dst/ 2>/dev/null
     done
   done
 }
