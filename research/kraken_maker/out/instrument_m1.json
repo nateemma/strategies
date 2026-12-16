@@ -1,0 +1,224 @@
+{
+ "books": {
+  "g03_1m_s1": {
+   "trades": 1294,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "folds_no_1m_in_log": [],
+   "exits_in_entry_bar": 1,
+   "entries_off_15m_grid": 6,
+   "entry_overlap_vs_15m_same_book": {
+    "early": 0.9261,
+    "late": 0.939
+   },
+   "pass": true
+  },
+  "g03_1m_s2": {
+   "trades": 1292,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "folds_no_1m_in_log": [],
+   "exits_in_entry_bar": 1,
+   "entries_off_15m_grid": 7,
+   "entry_overlap_vs_15m_same_book": {
+    "early": 0.9242,
+    "late": 0.9392
+   },
+   "pass": true
+  },
+  "E2_1m_s1": {
+   "trades": 1267,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "folds_no_1m_in_log": [],
+   "exits_in_entry_bar": 1,
+   "entries_off_15m_grid": 4,
+   "entry_overlap_vs_15m_same_book": {
+    "early": 0.9205,
+    "late": 0.9288
+   },
+   "posted": 1333,
+   "post_not_below_open": 0,
+   "order_rate_not_below_open": 0,
+   "first_bar_fill_above_low": 0,
+   "first_bar_fill_off_order_rate": 0,
+   "first_bar_touch_not_1bp": 36,
+   "first_bar_touch_not_1bp_share": 0.0328,
+   "fallbacks": 233,
+   "unfilled_share": 0.1748,
+   "fallback_without_trade": 66,
+   "fallback_without_trade_share": 0.2833,
+   "fallback_untraded_unexplained": 0,
+   "fallback_traded_below_volume": 0,
+   "first_bar_fill_above_low_all_orders_reported": 4,
+   "first_bar_touch_not_1bp_all_orders_reported": 40,
+   "first_bar_touch_not_1bp_share_all_orders_reported": 0.0364,
+   "orders_off_15m_grid": 4,
+   "fallback_rate_off_next_open_1m": 0,
+   "fallback_rate_off_next_open_15m_reported": 24,
+   "fallback_not_at_bar_end": 0,
+   "reached_not_filled_in_bar": 0,
+   "filled_in_bar_not_reached": 0,
+   "gap_fills": 231,
+   "gap_fill_share_of_maker_fills": 0.21,
+   "gap_fill_off_order_price": 0,
+   "maker_fill_minute_quartiles": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "fallback_trades_fill_not_at_15": 0,
+   "maker_fills_after_minute_0": 490,
+   "pass": true
+  },
+  "E2_1m_s2": {
+   "trades": 1262,
+   "zero_trade_folds": [],
+   "folds_bad_log": [],
+   "folds_no_1m_in_log": [],
+   "exits_in_entry_bar": 1,
+   "entries_off_15m_grid": 6,
+   "entry_overlap_vs_15m_same_book": {
+    "early": 0.9225,
+    "late": 0.9245
+   },
+   "posted": 1331,
+   "post_not_below_open": 0,
+   "order_rate_not_below_open": 0,
+   "first_bar_fill_above_low": 0,
+   "first_bar_fill_off_order_rate": 0,
+   "first_bar_touch_not_1bp": 37,
+   "first_bar_touch_not_1bp_share": 0.0338,
+   "fallbacks": 232,
+   "unfilled_share": 0.1743,
+   "fallback_without_trade": 69,
+   "fallback_without_trade_share": 0.2974,
+   "fallback_untraded_unexplained": 0,
+   "fallback_traded_below_volume": 0,
+   "first_bar_fill_above_low_all_orders_reported": 5,
+   "first_bar_touch_not_1bp_all_orders_reported": 42,
+   "first_bar_touch_not_1bp_share_all_orders_reported": 0.0382,
+   "orders_off_15m_grid": 6,
+   "fallback_rate_off_next_open_1m": 0,
+   "fallback_rate_off_next_open_15m_reported": 24,
+   "fallback_not_at_bar_end": 0,
+   "reached_not_filled_in_bar": 0,
+   "filled_in_bar_not_reached": 0,
+   "gap_fills": 232,
+   "gap_fill_share_of_maker_fills": 0.2111,
+   "gap_fill_off_order_price": 0,
+   "maker_fill_minute_quartiles": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "fallback_trades_fill_not_at_15": 0,
+   "maker_fills_after_minute_0": 492,
+   "pass": true
+  }
+ },
+ "data_1m": {
+  "ZEC": {
+   "last": "2026-09-30 23:59:00+00:00",
+   "agree": {
+    "open": 1.0,
+    "high": 1.0,
+    "low": 1.0,
+    "close": 1.0,
+    "volume_rel_1pct": 1.0
+   }
+  },
+  "XRP": {
+   "last": "2026-09-30 23:59:00+00:00",
+   "agree": {
+    "open": 1.0,
+    "high": 1.0,
+    "low": 1.0,
+    "close": 1.0,
+    "volume_rel_1pct": 1.0
+   }
+  },
+  "SOL": {
+   "last": "2026-09-30 23:59:00+00:00",
+   "agree": {
+    "open": 1.0,
+    "high": 1.0,
+    "low": 1.0,
+    "close": 1.0,
+    "volume_rel_1pct": 1.0
+   }
+  },
+  "LINK": {
+   "last": "2026-09-30 23:59:00+00:00",
+   "agree": {
+    "open": 1.0,
+    "high": 1.0,
+    "low": 1.0,
+    "close": 1.0,
+    "volume_rel_1pct": 1.0
+   }
+  },
+  "NEAR": {
+   "last": "2026-09-30 23:59:00+00:00",
+   "agree": {
+    "open": 1.0,
+    "high": 1.0,
+    "low": 1.0,
+    "close": 1.0,
+    "volume_rel_1pct": 1.0
+   }
+  },
+  "AAVE": {
+   "last": "2026-09-30 23:57:00+00:00",
+   "agree": {
+    "open": 1.0,
+    "high": 1.0,
+    "low": 1.0,
+    "close": 1.0,
+    "volume_rel_1pct": 1.0
+   }
+  },
+  "AVAX": {
+   "last": "2026-09-30 23:59:00+00:00",
+   "agree": {
+    "open": 1.0,
+    "high": 1.0,
+    "low": 1.0,
+    "close": 1.0,
+    "volume_rel_1pct": 1.0
+   }
+  },
+  "LTC": {
+   "last": "2026-09-30 23:59:00+00:00",
+   "agree": {
+    "open": 1.0,
+    "high": 1.0,
+    "low": 1.0,
+    "close": 1.0,
+    "volume_rel_1pct": 1.0
+   }
+  },
+  "BCH": {
+   "last": "2026-09-30 23:59:00+00:00",
+   "agree": {
+    "open": 1.0,
+    "high": 1.0,
+    "low": 1.0,
+    "close": 1.0,
+    "volume_rel_1pct": 1.0
+   }
+  },
+  "DOT": {
+   "last": "2026-09-30 23:59:00+00:00",
+   "agree": {
+    "open": 1.0,
+    "high": 1.0,
+    "low": 1.0,
+    "close": 1.0,
+    "volume_rel_1pct": 1.0
+   }
+  }
+ },
+ "data_1m_ok": true,
+ "pass": true
+}

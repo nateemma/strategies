@@ -1,0 +1,120 @@
+{
+ "basis": "%/yr at a fixed 10,000 USD wallet, Kraken fee tiers by the book's volume; E2 entries filled before their bar closed pay the maker fee and no half-spread, other legs taker fee + 2 bp; g03 all taker. early f00-f07 / late f08-f14; all books simulated with 1m detail",
+ "books_pct_per_year_1m": {
+  "g03_1m_s1": {
+   "trades": 1294,
+   "early": 11.58,
+   "early_all_taker": 11.58,
+   "late": 0.14,
+   "late_all_taker": 0.14
+  },
+  "g03_1m_s2": {
+   "trades": 1292,
+   "early": 10.96,
+   "early_all_taker": 10.96,
+   "late": -3.41,
+   "late_all_taker": -3.41
+  },
+  "E2_1m_s1": {
+   "trades": 1267,
+   "early": 13.62,
+   "early_all_taker": 9.32,
+   "late": 2.1,
+   "late_all_taker": -3.15
+  },
+  "E2_1m_s2": {
+   "trades": 1262,
+   "early": 12.9,
+   "early_all_taker": 8.68,
+   "late": -1.88,
+   "late_all_taker": -7.04
+  }
+ },
+ "books_pct_per_year_15m": {
+  "g03_s1": {
+   "trades": 1229,
+   "early": 13.98,
+   "early_all_taker": 13.98,
+   "late": 0.7,
+   "late_all_taker": 0.7
+  },
+  "g03_s2": {
+   "trades": 1232,
+   "early": 13.39,
+   "early_all_taker": 13.39,
+   "late": -0.93,
+   "late_all_taker": -0.93
+  },
+  "E2_s1": {
+   "trades": 1204,
+   "early": 15.13,
+   "early_all_taker": 11.04,
+   "late": 5.62,
+   "late_all_taker": 0.51
+  },
+  "E2_s2": {
+   "trades": 1205,
+   "early": 14.18,
+   "early_all_taker": 10.18,
+   "late": 3.34,
+   "late_all_taker": -1.68
+  }
+ },
+ "E2_beats_g03_both_halves_1m": {
+  "s1": true,
+  "s2": true
+ },
+ "gain_vs_g03_1m": {
+  "s1": {
+   "early": 2.04,
+   "late": 1.96
+  },
+  "s2": {
+   "early": 1.94,
+   "late": 1.53
+  }
+ },
+ "gain_vs_g03_15m": {
+  "s1": {
+   "early": 1.15,
+   "late": 4.92
+  },
+  "s2": {
+   "early": 0.79,
+   "late": 4.27
+  }
+ },
+ "change_15m_to_1m": {
+  "g03_1m_s1": {
+   "early": -2.4,
+   "late": -0.56
+  },
+  "g03_1m_s2": {
+   "early": -2.43,
+   "late": -2.48
+  },
+  "E2_1m_s1": {
+   "early": -1.51,
+   "late": -3.52
+  },
+  "E2_1m_s2": {
+   "early": -1.28,
+   "late": -5.22
+  }
+ },
+ "seed_mean_1m": {
+  "g03": {
+   "early": 11.27,
+   "late": -1.64
+  },
+  "E2": {
+   "early": 13.26,
+   "late": 0.11
+  }
+ },
+ "worthwhile_gt10_both_halves": {
+  "s1": false,
+  "s2": false
+ },
+ "tier": "KEPT"
+}
