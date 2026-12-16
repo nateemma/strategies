@@ -1,0 +1,47 @@
+{
+ "title": "079 Kraken crash-entry guard: two crash definitions fixed in advance (A1 breadth, A2 BTC), with the grace backstop -0.27 -> -0.15 (B) as a comparison arm, on g03 f00-f14 (seeds 1 and 2; 10 run-level placebos per A arm and seed)",
+ "date": "2026-12-16",
+ "user": "2026-12-16: 'start with A, testing a couple of crash definitions fixed in advance, with B as a comparison arm' (after the 078 breakdown).",
+ "label": "PROVISIONAL (walk-forward f00-f14, two seeds). Entries (A) or the grace backstop (B) only; signals, stakes, thresholds and models are g03's. A kept arm then gets a 2022 check and a 1-minute run stacked with E2, and joins the f16 blind fold; adoption is a separate decision.",
+ "question": "Does refusing new entries during market-wide crashes (A1, A2), or tightening the 24-hour grace backstop (B), beat g03 in both halves on both seeds after Kraken fees; and do the A arms beat random removal of the same share of trades?",
+ "why": "078 breakdown (descriptive, 3a1b4ff8): the late half is lost to 13 grace-backstop stop-outs at -27 % (2-3 Feb 2025, 10 Oct 2025, ZEC Jun 2026), -16 to -18 %/yr; the 10 Oct entries were bought while the market fell.",
+ "arms": {
+  "A1": "NNNC_CS_ARO_KN_G03_CGA1 = CrashGuardMixin (NNNC/_crash_guard.py) + g03, CG_DEF A1: a signal bar is removed when >= 5 of the 10 traded pairs (ZEC XRP SOL LINK NEAR AAVE AVAX LTC BCH DOT) have a 4-hour return (close / close 16 bars earlier - 1) <= -5 % at that bar or at any of the 7 bars before it (2-hour cool-off). Flags: research/kraken_crash/flags_A1.json from Kraken 15m closes at or before each bar (crash.py flags). A signal run that continues after the flag clears can enter.",
+  "A2": "NNNC_CS_ARO_KN_G03_CGA2: as A1, flag = BTC 4-hour return <= -3 % (same 2-hour cool-off). flags_A2.json.",
+  "B": "NNNC_CS_ARO_KN_G03_CGB = g03 with the params snapshot's stoploss_grace_level -0.27 -> -0.15 (the framework's default level; evaluation/folds/params_kn_cg_grace15.json); grace hours 24 unchanged; no entries removed.",
+  "common": "Plans copied from kn_cs_aro_g03 (seed 1) / kn_cs_aro_g03r2 (seed 2), thresholds per seed; config config_wf_krk.json (15-minute candles, Kraken data); model keys equal to g03's on every fold and seed (keys: none differing). The guard acts on the entry signal (as NNNC_CS_VETO_KRK), so a removed bar never becomes an order attempt."
+ },
+ "flags_seen": "Share of flagged bars (computed before registering; not P&L): A1 2022 4.2 %, 2023 1.2 %, 2024 2.4 %, 2025 2.3 %, 2026 0.7 %; A2 2022 5.3 %, 2023 1.3 %, 2024 2.6 %, 2025 2.1 %, 2026 1.5 %.",
+ "placebos": "A1 and A2 each: 10 classes NNNC_CS_ARO_KN_G03_CG<A>_PL01..10 removing whole signal runs iff sha256('cg|def|seed|pair|ISO run start') as a uniform < the arm's realised removed-trade share in that fold and model seed, q = max(0, 1 - arm trades / g03 trades) (NNNC_CS_ARO_KN_G03_CG_SHARE.py, written by `share S` after the arms run). Same unit of removal as the arm's effect (runs, not bars). B removes nothing and has no placebos.",
+ "comparators": "g03 at the same seed (kn_cs_aro_g03 seed 1, kn_cs_aro_g03r2 seed 2), all taker; A1, A2 also reported against B.",
+ "metric": "%/yr at a fixed 10,000 USD wallet, Kraken Pro fee tiers by the book's traded notional (research/venue_kraken/tiers.py via research/kraken_maker/mk.py pct), all taker legs (+2 bp each); early f00-f07 / late f08-f14. The 077 cash floor is reported per arm, seed and seed mean (excess over the 3-month T-bill rate of the same days >= 3 points in each half).",
+ "instrument": [
+  "every book: 15 folds with trades; arm fold logs show the Kraken datadir and g03's model key at that seed",
+  "A1/A2: some signal bars removed; no trade entered at a flagged signal bar; entry overlap with g03 >= 0.5 per half",
+  "B: at least one stop-out inside the 24-hour grace; their returns reported (fills at -0.15 unless the bar gapped through); entry overlap >= 0.85",
+  "placebos: some runs removed; entry overlap >= 0.3; mean removed-trade share / the arm's within 0.5-1.5 per seed and half (halves where the arm removes < 2 % are exempt)",
+  "any failure -> INCONCLUSIVE, no P&L read"
+ ],
+ "rule": {
+  "A1, A2": "KEPT: beats g03 in BOTH halves on BOTH seeds AND on each seed beats >= 6 of its 10 placebos in at least one half. KEPT_STRONG: KEPT and beats all 10 placebos in both halves on both seeds. DROPPED otherwise.",
+  "B": "KEPT: beats g03 in BOTH halves on BOTH seeds; DROPPED otherwise.",
+  "reported_not_filters": "gains vs g03 per seed and half; seed means; A vs B; cash floor (077) per arm; removed-trade shares; grace stop-outs per arm and half; sorted placebo figures.",
+  "meaning": "A kept arm: a 2022 check of the same rule (Kraken 2022 candles; a stress-test run needs a model trained on 2023-26, to be scoped then), a 1-minute run stacked with E2, then f16. Both A arms kept: the one with the larger seed-mean gain in the worse half goes forward; reported together."
+ },
+ "procedure": [
+  "flags, plans, keys (done before this file was committed: keys none differing)",
+  "runner research/kraken_crash/run_crash.sh: A1, A2, B x seeds 1, 2 (6 runs, CPU, FT_MODEL_EVAL_STRICT=1); share 1, share 2; 40 placebo runs; check; verdict; commit"
+ ],
+ "seen_before": {
+  "078": "the breakdown above: the crash dates and that 9 of the 13 stop-outs were disagree-tagged; disagree trades about 0 net apart from them; narrowest band-width quintile about -10 %/yr late.",
+  "g03": "f00-f14 taker early / late 13.98 / +0.70 (seed 1), 13.39 / -0.93 (seed 2); f15 FAIL.",
+  "downgrade_077": "073 downgrade study (DROPPED): M (median pair 24 h return <= -8 % -> agree stake downgraded, not skipped) lost in every half; C (cap on full stakes within 1 h) likewise. A differs: a 4-hour window, the trade is not taken, and the trigger is breadth / BTC, not the median.",
+  "smoke": "throwaway plans, seed 1, fold f11 (contains 10 Oct 2025), mechanics only: A1 removed 1,174 signal bars touching 117 of 285 runs, 259 -> 173 trades (removed share 0.33), no trade at a flagged signal, grace stop-outs 8 -> 4; a placebo at q = 0.3 removed 91 of 285 runs (trade share 0.26); B: 26 grace stop-outs, all at -0.15. A first smoke with the guard in confirm_trade_entry showed a blocked attempt retries every bar (909 'blocks' vs 173 orders) and a per-attempt placebo would not be share-matched: the guard and placebos were moved to the entry signal before registering. P&L not read; smoke files deleted."
+ },
+ "notes": [
+  "Never touches the bots or recorders. CPU only, existing g03 models, no training, no downloads.",
+  "Only two crash days fall in the late half: a fix that only fits them would overfit; hence the fixed definitions, the placebos, the early half, and the 2022 follow-up.",
+  "Fold classes generated by run_folds are not committed."
+ ],
+ "errata": []
+}
