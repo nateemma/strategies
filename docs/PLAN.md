@@ -1,0 +1,109 @@
+# Strategies Research Plan
+
+_Updated 16 Dec 2026. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
+
+Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.
+
+> [!NOTE]
+> DRAFT PLAN, 16 Dec. The history, status and candidates are from the research log. The plan itself is a proposal until the owner settles three questions: (1) the end state: live trading with real money on Kraken, at what size and by when? (2) which track is the main line and which are side bets? (3) what result would stop or switch a track?
+
+## Main line: a book worth running
+
+| | Step | State | Notes |
+|---|---|---|---|
+| 072 | Kraken price test | done | The NNNC book transfers to Kraken candles (Nov). |
+| 073 | Move the model to Kraken | done | g03 (label threshold 0.03) KEPT_STRONG on two seeds and 10 placebos: early 13.7 %/yr, late about break-even after taker fees (8 Dec). |
+| f15 | First blind fold | done | Sep-Dec 2026: all3k PASS on binance.us; Kraken g03 FAIL (-24 %/yr taker, in a market down 34 %). |
+| DRY | Kraken dry-run bot | **current** | g03 running since 7 Dec; width cut set to the causal 0.0944 on 16 Dec. Trade-by-trade comparison with the backtest due after a few weeks. |
+| MK | Maker execution (E2) | done | Post-only entries with a taker fallback. KEPT on 15-minute candles, and again on 16 Dec simulated minute by minute: +2.0 / +1.7 %/yr over g03 (seed means; 15m had +1.0 / +4.6). |
+| ◆ A | **Gate:** f16 blind fold (data ~Mar 2027) | | |
+| LR | Live readiness | not started | Checklist: inputs computed live, warm-up within 720 candles, retraining cadence, wallet size. |
+| ◆ B | **Gate:** Owner: real money? | | |
+| LIVE | Live on Kraken, small stake | not started | Proposed end state (to be confirmed). |
+
+## Return goals (for a deployable book)
+
+| Goal | State | Notes |
+|---|---|---|
+| Full cycle >= 10 %/yr | **in progress** | Averaged over 2022 plus 2023-26. binance.us cs_aro: about 10.3 %/yr before live costs. Kraken, simulated minute by minute: g03 early 11.3, late -1.6; with maker entries (E2) 13.3 / +0.1. |
+| 2022 bear: >= -15 %, drawdown <= 25 % | **in progress** | cs_aro 2022: -11.7 % (met), chained drawdown 27.1 % (misses by about 2 points). Fixing it needs new information, not more tuning. |
+| Slow bear >= 0 % | met | The Oct 2025 - Jul 2026 slide (BTC -54 %): the book made a small profit. |
+| Better in both halves | met | The filter for keeping any change: it must beat its comparator in early (f00-f07) AND late (f08-f14). |
+
+## Needs the owner
+
+**Settle the plan**
+
+- Answer the three questions in the draft box: end state, main line, stop or switch rules. _(This page)_
+- Turn on link sharing for this page if watchers should see the full version (docs/PLAN.md on GitHub shows the same content). _(README link)_
+
+**Decisions coming up**
+
+- Cost gate: when the live-depth recording is long enough (about 8 Jan), fit the cost model and restate all3k at realistic costs. _(036 / 053)_
+- Data download for the f16 blind fold once Kraken data covers about 6 Mar 2027 (binance.us 057/056 f16 arms need data to 25 Jan). _(f16)_
+- Kraken real wallet size and whether to go live. _(Live readiness item 7)_
+
+## Claude does next
+
+**Doing next**
+
+- Keep this page in step with the research log after every verdict. _(record-result skill)_
+- Restate the f16 candidate list with E2 at its 1-minute figures; pre-register f16 when the data date is near. _(f16)_
+
+**When it arrives**
+
+- Cost gate data: fit the cost model; restate all3k and cs_aro at live costs. _(≈ 8 Jan)_
+- Dry-run trades: compare the bot's trades with a backtest of the same days. _(Live readiness item 6)_
+- f16 data: blind fold of every kept candidate together (pre-registered rules). _(≈ Mar 2027)_
+
+**Watch**
+
+- Monthly live-depth check (cron, mid-month). _(053)_
+- 053 depth-gate forward reading: about 30 losing trades needed. _(≈ May 2027)_
+
+## Candidates waiting on fresh data
+
+| Candidate | Venue | Last verdict | Next check |
+|---|---|---|---|
+| all3k (cs_aro, stake up to the fillable cap) | binance.us | Top binance.us book (114 pp over f00-f14, both seeds); f15 PASS 9.99 pp vs cs_aro 2.34 | Cost gate restatement; f16 |
+| g03 (Kraken model, label threshold 0.03) | Kraken | KEPT_STRONG f00-f14 (early 13.7 / late -0.1 %/yr taker); f15 FAIL | Dry-run comparison; f16 |
+| E2 maker entries on g03 | Kraken | KEPT on 15m and at 1m: +2.04 / +1.96 (seed 1), +1.94 / +1.53 (seed 2) %/yr over g03, both simulated minute by minute | f16 |
+| 057 q90 entry | binance.us | Late PASS, early not significant | f16 (pre-registered) |
+| 056 volatility-regime cascade | binance.us | Pre-registered for f16 | f16 |
+| 054 depth sizer | binance.us | PASS, not blind (+12 pp vs w_free) | Needs a live depth source |
+
+## Tracks
+
+| Track | State | Notes |
+|---|---|---|
+| Kraken book | **in progress** | Main line (proposed). g03 dry-run, maker execution, live readiness. |
+| binance.us NNNC | open | Suspended until the cost gate opens (~8 Jan). all3k is the best book there; US depth is the limit. |
+| Bear-market robustness | open | 2022 drawdown misses by ~2 points. Price-only fixes (profit lock, cascade cap, regime gates, DVOL, option flow) all failed; needs new information. |
+| Better models | open | 058 forward-label harness: 103 + 5 cells, all MODEL_FAIL; on these inputs the model is close to a band-width sort. New inputs, not new architectures. |
+| Live data recording | **in progress** | binance.us dry-run bot records order-book depth since 16 Oct; feeds the cost gate and the 053 forward reading. |
+
+## How we got here
+
+- **2021 - 2023 · Version 1:** A broad collection of freqtrade strategies (indicators, patterns, early ML).
+- **Apr - Aug 2026 · Version 2 framework:** A common entry/exit framework; neural models on Apple Silicon (MLX); GANs to enlarge thin signal data (they did not improve P&L).
+- **Sep 2026 · Walk-forward discipline:** 15-fold walk-forward harness, early/late halves, placebos; SimpleTrigger merged into NNNC; 24-hour stop grace adopted.
+- **Oct 2026 · The width book:** The model check found the model behaves like a sort on Bollinger band width: a model-free width book became the bar to beat. cs_aro and all3k emerged as the reference books; live depth recording started.
+- **Nov 2026 · Searching for new information:** Oracles, value-of-information screens, sizers, cross-venue, regime gates (043-076). Most failed; the conclusion was that US spot depth is the binding limit, which led to the Kraken price test.
+- **Dec 2026 · Kraken:** g03 KEPT_STRONG; dry-run bot; first blind fold (f15); forward-label harness closed; stake downgrades dropped; maker execution E2 kept.
+
+## Recent results
+
+- **16 Dec:** E2 1-minute check KEPT: every bar simulated minute by minute on Kraken's 1-minute candles. Minute-level simulation costs every book 0.6-5.2 %/yr, but E2 still beats g03 in both halves on both seeds (+2.0 / +1.7 %/yr).
+- **16 Dec:** Kraken dry-run width cut set to the causal 0.0944 (was 0.0784, one fold early).
+- **15 Dec:** Maker execution: E2 (post-only entry, taker fallback) KEPT; E1, X, E2X DROPPED. Stake downgrades C, M, B DROPPED.
+- **13 Dec:** f15 loss diagnostic: one week (23-29 Nov) of simultaneous entries hitting trailing stops made most of g03's loss; fees and spread $448.
+- **11 Dec:** f15 blind fold: all3k PASS; cs_aro ties w_free; Kraken g03 FAIL.
+- **10 Dec:** g03 + tree combined sizer DROPPED (tree better early, g03 better late).
+- **8 Dec:** g03 confirmed on seed 2 with placebos: KEPT_STRONG.
+- **7 Dec:** Kraken dry-run bot started (g03, 10 slots).
+- **3-6 Dec:** 058 forward-label harness: 103 m1 cells and 5 m1c Transformers all MODEL_FAIL; stacking adds nothing.
+- **2 Dec:** Return goals set by regime; cs_aro 2022 stress test: -11.7 %, drawdown 27.1 %.
+
+---
+
+Rebuilt by Claude Code from docs/RESEARCH_LOG.md and the study folders after each verdict. Source: docs/plan-page.html (data block); docs/PLAN.md is generated from it. Figures are backtests at a 10,000 USD test wallet unless stated. Full record: [RESEARCH_LOG.md](RESEARCH_LOG.md).

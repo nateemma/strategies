@@ -1,0 +1,515 @@
+<title>Strategies Research Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Same layout family as the owner's other plan pages: a main-line strip with gates as diamonds, the goals, what needs
+   the owner, what Claude does next, the candidates, the tracks, the history. State is always a word as well as a
+   colour: blue = done / met, orange = current / in progress / yours, grey dashed = not started / open
+   (Paul Tol-safe; no red/green meaning). Data lives in the JSON block below; docs/PLAN.md is generated from it
+   (scripts/plan_md.py). Rebuilt by Claude Code after each verdict. */
+:root {
+  --bg: #f3f5f7; --panel: #ffffff; --ink: #17202a; --mute: #545f6b; --line: #d6dce3;
+  --done: #1d5ca8; --cur: #a85008; --next: #5d6670; --on-fill: #ffffff;
+  --soft-done: #e3ecf7; --soft-cur: #fbeadb;
+  --display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Sans 3", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161c; --panel: #19202a; --ink: #e7ecf1; --mute: #9ba7b3; --line: #2b3540;
+  --done: #74aaf0; --cur: #f0a24f; --next: #8a949e; --on-fill: #11161c;
+  --soft-done: #1c2c40; --soft-cur: #3a2a1a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11161c; --panel: #19202a; --ink: #e7ecf1; --mute: #9ba7b3; --line: #2b3540;
+  --done: #74aaf0; --cur: #f0a24f; --next: #8a949e; --on-fill: #11161c;
+  --soft-done: #1c2c40; --soft-cur: #3a2a1a; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 36px }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0 }
+h1 { font-size: clamp(30px, 5vw, 42px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.05 }
+h2 { font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; color: var(--mute) }
+h3 { font-size: 19px; font-weight: 600 }
+.mono { font-family: var(--mono); font-size: 0.82em; font-variant-numeric: tabular-nums }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; border-bottom: 1px solid var(--line); padding-bottom: 18px }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--mute) }
+.lede { font-size: 18px; max-width: 68ch; margin: 8px 0 0 }
+.draft { background: var(--soft-cur); border: 1.5px dashed var(--cur); border-radius: 6px; padding: 12px 14px; font-size: 15px; max-width: 90ch }
+.draft b { color: var(--cur) }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--mute); align-items: center }
+.key { display: inline-flex; align-items: center; gap: 6px }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block }
+.sw.done { background: var(--done) } .sw.current { background: var(--cur) } .sw.next { border: 1.5px dashed var(--next) }
+.dia { width: 10px; height: 10px; transform: rotate(45deg); border: 2px solid var(--ink); display: inline-block; margin: 0 2px }
+.road { display: flex; align-items: stretch; overflow-x: auto; padding: 4px 2px 10px }
+.blk { flex: 1 1 0; min-width: 130px; border-radius: 6px; padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 6px; border: 1.5px dashed var(--next) }
+.blk.done { background: var(--done); border: 1.5px solid var(--done); color: var(--on-fill) }
+.blk.current { background: var(--soft-cur); border: 2px solid var(--cur) }
+.blk .id { font-family: var(--mono); font-size: 13px; display: flex; justify-content: space-between; gap: 6px }
+.blk .st { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--body); font-weight: 600 }
+.blk.current .st { color: var(--cur) } .blk.next .st { color: var(--next) }
+.blk .nm { font-family: var(--display); font-weight: 600; font-size: 16px; line-height: 1.15 }
+.blk .nt { font-size: 13px; line-height: 1.35 }
+.blk.next .nt { color: var(--mute) }
+.gap { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 0 7px; min-width: 14px }
+.gate { display: flex; flex-direction: column; align-items: center; gap: 4px }
+.gate .d { width: 22px; height: 22px; transform: rotate(45deg); border: 2px solid var(--ink); background: var(--bg); display: flex; align-items: center; justify-content: center }
+.gate .d b { transform: rotate(-45deg); font-family: var(--display); font-size: 13px }
+.gate .gl { font-size: 10.5px; color: var(--mute); max-width: 84px; text-align: center; line-height: 1.2 }
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px }
+.check { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0 }
+.check .row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline }
+.pill { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; padding: 1px 7px; border-radius: 99px; white-space: nowrap; border: 1.5px solid var(--next); color: var(--next) }
+.pill.met { background: var(--done); border-color: var(--done); color: var(--on-fill) }
+.pill.progress { border-color: var(--cur); color: var(--cur) }
+.check p { margin: 0; font-size: 14px; color: var(--mute) }
+.cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px }
+.items { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none }
+.item { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--cur); border-radius: 6px; padding: 10px 12px; display: grid; gap: 2px; min-width: 0 }
+.item.claude { border-left-color: var(--done) }
+.item.later { border-left-style: dashed; border-left-color: var(--next) }
+.item .tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--mute) }
+.item .rel { font-size: 13px; color: var(--mute) }
+.group { display: flex; flex-direction: column; gap: 8px }
+.group + .group { margin-top: 10px }
+.tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 14px }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--mute); font-weight: 600 }
+tr:last-child td { border-bottom: 0 }
+.eras { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px }
+.era .when { font-family: var(--mono); font-size: 12.5px; color: var(--mute) }
+.recent { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14.5px }
+.recent .mono { color: var(--mute); padding-top: 2px }
+a { color: var(--done) }
+footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line); padding-top: 14px }
+@media (max-width: 760px) {
+  .cols { grid-template-columns: minmax(0, 1fr) }
+  .road { flex-direction: column; overflow: visible }
+  .blk { min-width: 0 }
+  .gap { flex-direction: row; justify-content: flex-start; padding: 6px 0 6px 18px; min-height: 12px }
+  .gate { flex-direction: row; gap: 8px } .gate .gl { max-width: none; text-align: left }
+}
+</style>
+<div class="wrap">
+  <header>
+    <div><h1>Strategies Research Plan</h1><p class="lede" id="lede"></p></div>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div class="draft" id="draft"></div>
+
+  <section aria-labelledby="h-road">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <h2 id="h-road">Main line: a book worth running</h2>
+      <div class="legend"><span class="key"><span class="sw done"></span>done</span><span class="key"><span class="sw current"></span>current</span><span class="key"><span class="sw next"></span>not started</span><span class="key"><span class="dia"></span>gate</span></div>
+    </div>
+    <div class="road" id="road"></div>
+  </section>
+
+  <section aria-labelledby="h-goals">
+    <h2 id="h-goals">Return goals (for a deployable book)</h2>
+    <div class="checks" id="goals"></div>
+  </section>
+
+  <div class="cols">
+    <section aria-labelledby="h-you"><h2 id="h-you">Needs the owner</h2><div id="you"></div></section>
+    <section aria-labelledby="h-claude"><h2 id="h-claude">Claude does next</h2><div id="claude"></div></section>
+  </div>
+
+  <section aria-labelledby="h-cand">
+    <h2 id="h-cand">Candidates waiting on fresh data</h2>
+    <div class="tablewrap"><table><thead><tr><th>Candidate</th><th>Venue</th><th>Last verdict</th><th>Next check</th></tr></thead><tbody id="cands"></tbody></table></div>
+  </section>
+
+  <section aria-labelledby="h-tracks"><h2 id="h-tracks">Tracks</h2><div class="checks" id="tracks"></div></section>
+
+  <section aria-labelledby="h-eras"><h2 id="h-eras">How we got here</h2><div class="eras" id="eras"></div></section>
+
+  <section aria-labelledby="h-recent"><h2 id="h-recent">Recent results</h2><ul class="recent" id="recent"></ul></section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script id="plan-data" type="application/json">{
+ "asOf": "16 Dec 2026",
+ "commit": "15a85597",
+ "lede": "Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.",
+ "draft": "DRAFT PLAN, 16 Dec. The history, status and candidates are from the research log. The plan itself is a proposal until the owner settles three questions: (1) the end state: live trading with real money on Kraken, at what size and by when? (2) which track is the main line and which are side bets? (3) what result would stop or switch a track?",
+ "phases": [
+  {
+   "id": "072",
+   "name": "Kraken price test",
+   "state": "done",
+   "note": "The NNNC book transfers to Kraken candles (Nov)."
+  },
+  {
+   "id": "073",
+   "name": "Move the model to Kraken",
+   "state": "done",
+   "note": "g03 (label threshold 0.03) KEPT_STRONG on two seeds and 10 placebos: early 13.7 %/yr, late about break-even after taker fees (8 Dec)."
+  },
+  {
+   "id": "f15",
+   "name": "First blind fold",
+   "state": "done",
+   "note": "Sep-Dec 2026: all3k PASS on binance.us; Kraken g03 FAIL (-24 %/yr taker, in a market down 34 %).",
+   "gatesAfter": []
+  },
+  {
+   "id": "DRY",
+   "name": "Kraken dry-run bot",
+   "state": "current",
+   "note": "g03 running since 7 Dec; width cut set to the causal 0.0944 on 16 Dec. Trade-by-trade comparison with the backtest due after a few weeks."
+  },
+  {
+   "id": "MK",
+   "name": "Maker execution (E2)",
+   "state": "done",
+   "note": "Post-only entries with a taker fallback. KEPT on 15-minute candles, and again on 16 Dec simulated minute by minute: +2.0 / +1.7 %/yr over g03 (seed means; 15m had +1.0 / +4.6).",
+   "gatesAfter": [
+    {
+     "id": "A",
+     "label": "f16 blind fold (data ~Mar 2027)"
+    }
+   ]
+  },
+  {
+   "id": "LR",
+   "name": "Live readiness",
+   "state": "next",
+   "note": "Checklist: inputs computed live, warm-up within 720 candles, retraining cadence, wallet size.",
+   "gatesAfter": [
+    {
+     "id": "B",
+     "label": "Owner: real money?"
+    }
+   ]
+  },
+  {
+   "id": "LIVE",
+   "name": "Live on Kraken, small stake",
+   "state": "next",
+   "note": "Proposed end state (to be confirmed)."
+  }
+ ],
+ "goals": [
+  {
+   "name": "Full cycle >= 10 %/yr",
+   "state": "progress",
+   "note": "Averaged over 2022 plus 2023-26. binance.us cs_aro: about 10.3 %/yr before live costs. Kraken, simulated minute by minute: g03 early 11.3, late -1.6; with maker entries (E2) 13.3 / +0.1."
+  },
+  {
+   "name": "2022 bear: >= -15 %, drawdown <= 25 %",
+   "state": "progress",
+   "note": "cs_aro 2022: -11.7 % (met), chained drawdown 27.1 % (misses by about 2 points). Fixing it needs new information, not more tuning."
+  },
+  {
+   "name": "Slow bear >= 0 %",
+   "state": "met",
+   "note": "The Oct 2025 - Jul 2026 slide (BTC -54 %): the book made a small profit."
+  },
+  {
+   "name": "Better in both halves",
+   "state": "met",
+   "note": "The filter for keeping any change: it must beat its comparator in early (f00-f07) AND late (f08-f14)."
+  }
+ ],
+ "needsYou": [
+  {
+   "title": "Settle the plan",
+   "items": [
+    {
+     "tag": "Owner",
+     "text": "Answer the three questions in the draft box: end state, main line, stop or switch rules.",
+     "rel": "This page"
+    },
+    {
+     "tag": "Owner",
+     "text": "Turn on link sharing for this page if watchers should see the full version (docs/PLAN.md on GitHub shows the same content).",
+     "rel": "README link"
+    }
+   ]
+  },
+  {
+   "title": "Decisions coming up",
+   "items": [
+    {
+     "tag": "Owner",
+     "text": "Cost gate: when the live-depth recording is long enough (about 8 Jan), fit the cost model and restate all3k at realistic costs.",
+     "rel": "036 / 053"
+    },
+    {
+     "tag": "Owner",
+     "text": "Data download for the f16 blind fold once Kraken data covers about 6 Mar 2027 (binance.us 057/056 f16 arms need data to 25 Jan).",
+     "rel": "f16"
+    },
+    {
+     "tag": "Later",
+     "text": "Kraken real wallet size and whether to go live.",
+     "rel": "Live readiness item 7",
+     "later": true
+    }
+   ]
+  }
+ ],
+ "claude": [
+  {
+   "title": "Doing next",
+   "items": [
+    {
+     "text": "Keep this page in step with the research log after every verdict.",
+     "rel": "record-result skill"
+    },
+    {
+     "text": "Restate the f16 candidate list with E2 at its 1-minute figures; pre-register f16 when the data date is near.",
+     "rel": "f16"
+    }
+   ]
+  },
+  {
+   "title": "When it arrives",
+   "items": [
+    {
+     "text": "Cost gate data: fit the cost model; restate all3k and cs_aro at live costs.",
+     "rel": "≈ 8 Jan"
+    },
+    {
+     "text": "Dry-run trades: compare the bot's trades with a backtest of the same days.",
+     "rel": "Live readiness item 6"
+    },
+    {
+     "text": "f16 data: blind fold of every kept candidate together (pre-registered rules).",
+     "rel": "≈ Mar 2027"
+    }
+   ]
+  },
+  {
+   "title": "Watch",
+   "items": [
+    {
+     "text": "Monthly live-depth check (cron, mid-month).",
+     "rel": "053",
+     "later": true
+    },
+    {
+     "text": "053 depth-gate forward reading: about 30 losing trades needed.",
+     "rel": "≈ May 2027",
+     "later": true
+    }
+   ]
+  }
+ ],
+ "candidates": [
+  {
+   "name": "all3k (cs_aro, stake up to the fillable cap)",
+   "venue": "binance.us",
+   "verdict": "Top binance.us book (114 pp over f00-f14, both seeds); f15 PASS 9.99 pp vs cs_aro 2.34",
+   "next": "Cost gate restatement; f16"
+  },
+  {
+   "name": "g03 (Kraken model, label threshold 0.03)",
+   "venue": "Kraken",
+   "verdict": "KEPT_STRONG f00-f14 (early 13.7 / late -0.1 %/yr taker); f15 FAIL",
+   "next": "Dry-run comparison; f16"
+  },
+  {
+   "name": "E2 maker entries on g03",
+   "venue": "Kraken",
+   "verdict": "KEPT on 15m and at 1m: +2.04 / +1.96 (seed 1), +1.94 / +1.53 (seed 2) %/yr over g03, both simulated minute by minute",
+   "next": "f16"
+  },
+  {
+   "name": "057 q90 entry",
+   "venue": "binance.us",
+   "verdict": "Late PASS, early not significant",
+   "next": "f16 (pre-registered)"
+  },
+  {
+   "name": "056 volatility-regime cascade",
+   "venue": "binance.us",
+   "verdict": "Pre-registered for f16",
+   "next": "f16"
+  },
+  {
+   "name": "054 depth sizer",
+   "venue": "binance.us",
+   "verdict": "PASS, not blind (+12 pp vs w_free)",
+   "next": "Needs a live depth source"
+  }
+ ],
+ "tracks": [
+  {
+   "name": "Kraken book",
+   "state": "progress",
+   "note": "Main line (proposed). g03 dry-run, maker execution, live readiness."
+  },
+  {
+   "name": "binance.us NNNC",
+   "state": "open",
+   "note": "Suspended until the cost gate opens (~8 Jan). all3k is the best book there; US depth is the limit."
+  },
+  {
+   "name": "Bear-market robustness",
+   "state": "open",
+   "note": "2022 drawdown misses by ~2 points. Price-only fixes (profit lock, cascade cap, regime gates, DVOL, option flow) all failed; needs new information."
+  },
+  {
+   "name": "Better models",
+   "state": "open",
+   "note": "058 forward-label harness: 103 + 5 cells, all MODEL_FAIL; on these inputs the model is close to a band-width sort. New inputs, not new architectures."
+  },
+  {
+   "name": "Live data recording",
+   "state": "progress",
+   "note": "binance.us dry-run bot records order-book depth since 16 Oct; feeds the cost gate and the 053 forward reading."
+  }
+ ],
+ "eras": [
+  {
+   "when": "2021 - 2023",
+   "name": "Version 1",
+   "text": "A broad collection of freqtrade strategies (indicators, patterns, early ML)."
+  },
+  {
+   "when": "Apr - Aug 2026",
+   "name": "Version 2 framework",
+   "text": "A common entry/exit framework; neural models on Apple Silicon (MLX); GANs to enlarge thin signal data (they did not improve P&L)."
+  },
+  {
+   "name": "Walk-forward discipline",
+   "when": "Sep 2026",
+   "text": "15-fold walk-forward harness, early/late halves, placebos; SimpleTrigger merged into NNNC; 24-hour stop grace adopted."
+  },
+  {
+   "name": "The width book",
+   "when": "Oct 2026",
+   "text": "The model check found the model behaves like a sort on Bollinger band width: a model-free width book became the bar to beat. cs_aro and all3k emerged as the reference books; live depth recording started."
+  },
+  {
+   "name": "Searching for new information",
+   "when": "Nov 2026",
+   "text": "Oracles, value-of-information screens, sizers, cross-venue, regime gates (043-076). Most failed; the conclusion was that US spot depth is the binding limit, which led to the Kraken price test."
+  },
+  {
+   "name": "Kraken",
+   "when": "Dec 2026",
+   "text": "g03 KEPT_STRONG; dry-run bot; first blind fold (f15); forward-label harness closed; stake downgrades dropped; maker execution E2 kept."
+  }
+ ],
+ "recent": [
+  {
+   "date": "16 Dec",
+   "text": "E2 1-minute check KEPT: every bar simulated minute by minute on Kraken's 1-minute candles. Minute-level simulation costs every book 0.6-5.2 %/yr, but E2 still beats g03 in both halves on both seeds (+2.0 / +1.7 %/yr)."
+  },
+  {
+   "date": "16 Dec",
+   "text": "Kraken dry-run width cut set to the causal 0.0944 (was 0.0784, one fold early)."
+  },
+  {
+   "date": "15 Dec",
+   "text": "Maker execution: E2 (post-only entry, taker fallback) KEPT; E1, X, E2X DROPPED. Stake downgrades C, M, B DROPPED."
+  },
+  {
+   "date": "13 Dec",
+   "text": "f15 loss diagnostic: one week (23-29 Nov) of simultaneous entries hitting trailing stops made most of g03's loss; fees and spread $448."
+  },
+  {
+   "date": "11 Dec",
+   "text": "f15 blind fold: all3k PASS; cs_aro ties w_free; Kraken g03 FAIL."
+  },
+  {
+   "date": "10 Dec",
+   "text": "g03 + tree combined sizer DROPPED (tree better early, g03 better late)."
+  },
+  {
+   "date": "8 Dec",
+   "text": "g03 confirmed on seed 2 with placebos: KEPT_STRONG."
+  },
+  {
+   "date": "7 Dec",
+   "text": "Kraken dry-run bot started (g03, 10 slots)."
+  },
+  {
+   "date": "3-6 Dec",
+   "text": "058 forward-label harness: 103 m1 cells and 5 m1c Transformers all MODEL_FAIL; stacking adds nothing."
+  },
+  {
+   "date": "2 Dec",
+   "text": "Return goals set by regime; cs_aro 2022 stress test: -11.7 %, drawdown 27.1 %."
+  }
+ ],
+ "footer": "Rebuilt by Claude Code from docs/RESEARCH_LOG.md and the study folders after each verdict. Source: docs/plan-page.html (data block); docs/PLAN.md is generated from it. Figures are backtests at a 10,000 USD test wallet unless stated."
+}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById("plan-data").textContent);
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function $(id) { return document.getElementById(id); }
+  var STATE = { done: "done", current: "current", next: "not started" };
+  var PILL = { met: "met", progress: "in progress", open: "open" };
+  $("lede").textContent = D.lede;
+  var dr = $("draft"); dr.appendChild(el("b", null, "Draft. ")); dr.appendChild(document.createTextNode(D.draft.replace(/^DRAFT PLAN, [^.]*\. /, "")));
+  [["Updated", D.asOf], ["commit", D.commit]].forEach(function (m) {
+    var s = el("span"); s.appendChild(document.createTextNode(m[0] + " ")); s.appendChild(el("span", "mono", m[1])); $("meta").appendChild(s);
+  });
+  function gap(gates) {
+    var g = el("div", "gap");
+    (gates || []).forEach(function (x) {
+      var w = el("div", "gate"); var d = el("div", "d"); d.appendChild(el("b", null, x.id)); w.appendChild(d);
+      w.appendChild(el("div", "gl", x.label)); w.title = "Gate " + x.id + ": " + x.label; g.appendChild(w);
+    });
+    return g;
+  }
+  D.phases.forEach(function (p, i) {
+    if (i > 0 && !D.phases[i - 1].gatesAfter) $("road").appendChild(gap([]));
+    var b = el("div", "blk " + p.state);
+    var id = el("div", "id"); id.appendChild(el("span", null, p.id)); id.appendChild(el("span", "st", STATE[p.state])); b.appendChild(id);
+    b.appendChild(el("div", "nm", p.name));
+    if (p.note) b.appendChild(el("div", "nt", p.note));
+    $("road").appendChild(b);
+    if (p.gatesAfter) $("road").appendChild(gap(p.gatesAfter));
+  });
+  function cards(target, list) {
+    list.forEach(function (g) {
+      var c = el("div", "check"); var r = el("div", "row");
+      r.appendChild(el("h3", null, g.name)); r.appendChild(el("span", "pill " + g.state, PILL[g.state]));
+      c.appendChild(r); c.appendChild(el("p", null, g.note)); target.appendChild(c);
+    });
+  }
+  cards($("goals"), D.goals);
+  cards($("tracks"), D.tracks);
+  function items(target, groups, cls) {
+    groups.forEach(function (gr) {
+      var w = el("div", "group"); w.appendChild(el("h3", null, gr.title));
+      var ul = el("ul", "items");
+      gr.items.forEach(function (it) {
+        var li = el("li", "item " + (cls || "") + (it.later ? " later" : ""));
+        if (it.tag) li.appendChild(el("div", "tag", it.tag));
+        li.appendChild(el("div", null, it.text));
+        if (it.rel) li.appendChild(el("div", "rel", it.rel));
+        ul.appendChild(li);
+      });
+      w.appendChild(ul); target.appendChild(w);
+    });
+  }
+  items($("you"), D.needsYou, "");
+  items($("claude"), D.claude, "claude");
+  D.candidates.forEach(function (c) {
+    var tr = el("tr");
+    [c.name, c.venue, c.verdict, c.next].forEach(function (x) { tr.appendChild(el("td", null, x)); });
+    $("cands").appendChild(tr);
+  });
+  D.eras.forEach(function (e) {
+    var c = el("div", "check era"); c.appendChild(el("div", "when", e.when)); c.appendChild(el("h3", null, e.name)); c.appendChild(el("p", null, e.text)); $("eras").appendChild(c);
+  });
+  D.recent.forEach(function (r) { var li = el("li"); li.style.display = "contents"; li.appendChild(el("span", "mono", r.date)); li.appendChild(el("span", null, r.text)); $("recent").appendChild(li); });
+  var f = $("foot"); f.appendChild(document.createTextNode(D.footer + " Full record: "));
+  var a = el("a", null, "research log"); a.href = "https://github.com/nateemma/strategies/blob/master/docs/RESEARCH_LOG.md"; f.appendChild(a); f.appendChild(document.createTextNode("."));
+})();
+</script>

@@ -37,5 +37,15 @@ Keep the frontmatter (`name`, `description`, `metadata.type`); update `descripti
 ## 5. Lessons
 If the result taught something portable (an instrument trap, a placebo design flaw), save it as a feedback memory or add it to the relevant one, linking `[[...]]`. Cross-project principles go in a global lessons file (e.g. `~/.claude/quant-research-lessons.md`) only if the user agrees.
 
-## 6. Report
+## 6. Plan page (public)
+`docs/plan-page.html` is the project's high-level plan; its JSON data block is the single source, and `docs/PLAN.md`
+(linked from the README, rendered on GitHub) is generated from it. After a verdict or status change:
+- edit the data block: `asOf`, the `phases` / `candidates` / `tracks` / `goals` entries the result touches, `needsYou` /
+  `claude` items done or added, one new `recent` line at the top (keep about 10; older history lives in the research
+  log and the `eras`);
+- `python3 scripts/plan_md.py`, then commit both files: `git commit -m "plan: <study> <verdict>" -- docs/plan-page.html docs/PLAN.md`;
+- republish the artifact from `docs/plan-page.html` (the same artifact URL as in `scripts/plan_md.py` PAGE_URL).
+The repo is public: plain words, no pids, account or personal details, the same rules as the research log.
+
+## 7. Report
 Tell the user the result in plain terms (both halves, tier, what's next) and the commit hash.
