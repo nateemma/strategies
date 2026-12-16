@@ -1,0 +1,1922 @@
+{
+ "g03_s1": {
+  "early": {
+   "totals_pct_yr": {
+    "gross": 34.17,
+    "cost": 20.2,
+    "net": 13.98
+   },
+   "all": {
+    "n": 541,
+    "gross_bp": 153.1,
+    "cost_bp": 90.5,
+    "net_bp": 62.6,
+    "net_usd": 2755.0,
+    "net_pct_yr": 13.98
+   },
+   "exit_reason": {
+    "roi": {
+     "n": 11,
+     "gross_bp": 520.5,
+     "cost_bp": 111.2,
+     "net_bp": 409.3,
+     "net_usd": 388.0,
+     "net_pct_yr": 1.97
+    },
+    "stop_loss": {
+     "n": 1,
+     "gross_bp": -2697.3,
+     "cost_bp": 54.0,
+     "net_bp": -2751.3,
+     "net_usd": -165.0,
+     "net_pct_yr": -0.84
+    },
+    "take_profit": {
+     "n": 324,
+     "gross_bp": 333.7,
+     "cost_bp": 89.2,
+     "net_bp": 244.5,
+     "net_usd": 6738.0,
+     "net_pct_yr": 34.18
+    },
+    "trailing_stop_loss": {
+     "n": 90,
+     "gross_bp": -554.6,
+     "cost_bp": 89.5,
+     "net_bp": -644.1,
+     "net_usd": -4311.0,
+     "net_pct_yr": -21.87
+    },
+    "unclog_12h": {
+     "n": 102,
+     "gross_bp": 112.6,
+     "cost_bp": 93.7,
+     "net_bp": 18.9,
+     "net_usd": 149.0,
+     "net_pct_yr": 0.76
+    },
+    "unclog_1d": {
+     "n": 13,
+     "gross_bp": 38.4,
+     "cost_bp": 88.9,
+     "net_bp": -50.5,
+     "net_usd": -43.0,
+     "net_pct_yr": -0.22
+    }
+   },
+   "agree": {
+    "agree": {
+     "n": 264,
+     "gross_bp": 183.3,
+     "cost_bp": 89.0,
+     "net_bp": 94.2,
+     "net_usd": 2685.0,
+     "net_pct_yr": 13.62
+    },
+    "disagree": {
+     "n": 277,
+     "gross_bp": 97.6,
+     "cost_bp": 93.1,
+     "net_bp": 4.5,
+     "net_usd": 70.0,
+     "net_pct_yr": 0.36
+    }
+   },
+   "dust": {
+    "dust": {
+     "n": 218,
+     "gross_bp": 90.9,
+     "cost_bp": 94.0,
+     "net_bp": -3.1,
+     "net_usd": -49.0,
+     "net_pct_yr": -0.25
+    },
+    "other": {
+     "n": 29,
+     "gross_bp": 168.6,
+     "cost_bp": 87.0,
+     "net_bp": 81.6,
+     "net_usd": 192.0,
+     "net_pct_yr": 0.97
+    },
+    "shared": {
+     "n": 294,
+     "gross_bp": 189.1,
+     "cost_bp": 88.6,
+     "net_bp": 100.4,
+     "net_usd": 2612.0,
+     "net_pct_yr": 13.25
+    }
+   },
+   "wq": {
+    "q1": {
+     "n": 41,
+     "gross_bp": 68.6,
+     "cost_bp": 71.7,
+     "net_bp": -3.0,
+     "net_usd": -9.0,
+     "net_pct_yr": -0.05
+    },
+    "q2": {
+     "n": 57,
+     "gross_bp": 70.8,
+     "cost_bp": 72.0,
+     "net_bp": -1.3,
+     "net_usd": -6.0,
+     "net_pct_yr": -0.03
+    },
+    "q3": {
+     "n": 97,
+     "gross_bp": 96.6,
+     "cost_bp": 76.5,
+     "net_bp": 20.1,
+     "net_usd": 148.0,
+     "net_pct_yr": 0.75
+    },
+    "q4": {
+     "n": 182,
+     "gross_bp": 176.7,
+     "cost_bp": 91.7,
+     "net_bp": 85.0,
+     "net_usd": 1267.0,
+     "net_pct_yr": 6.43
+    },
+    "q5": {
+     "n": 164,
+     "gross_bp": 202.7,
+     "cost_bp": 106.5,
+     "net_bp": 96.2,
+     "net_usd": 1356.0,
+     "net_pct_yr": 6.88
+    }
+   },
+   "pair": {
+    "AAVE/USDT": {
+     "n": 56,
+     "gross_bp": 121.8,
+     "cost_bp": 92.1,
+     "net_bp": 29.7,
+     "net_usd": 122.0,
+     "net_pct_yr": 0.62
+    },
+    "AVAX/USDT": {
+     "n": 63,
+     "gross_bp": 82.8,
+     "cost_bp": 94.8,
+     "net_bp": -12.0,
+     "net_usd": -62.0,
+     "net_pct_yr": -0.32
+    },
+    "BCH/USDT": {
+     "n": 45,
+     "gross_bp": 81.2,
+     "cost_bp": 96.3,
+     "net_bp": -15.1,
+     "net_usd": -56.0,
+     "net_pct_yr": -0.29
+    },
+    "DOT/USDT": {
+     "n": 37,
+     "gross_bp": 169.1,
+     "cost_bp": 82.2,
+     "net_bp": 86.9,
+     "net_usd": 267.0,
+     "net_pct_yr": 1.35
+    },
+    "LINK/USDT": {
+     "n": 44,
+     "gross_bp": 135.7,
+     "cost_bp": 83.1,
+     "net_bp": 52.6,
+     "net_usd": 201.0,
+     "net_pct_yr": 1.02
+    },
+    "LTC/USDT": {
+     "n": 30,
+     "gross_bp": 107.3,
+     "cost_bp": 95.7,
+     "net_bp": 11.6,
+     "net_usd": 29.0,
+     "net_pct_yr": 0.15
+    },
+    "NEAR/USDT": {
+     "n": 85,
+     "gross_bp": 183.0,
+     "cost_bp": 84.6,
+     "net_bp": 98.4,
+     "net_usd": 735.0,
+     "net_pct_yr": 3.73
+    },
+    "SOL/USDT": {
+     "n": 63,
+     "gross_bp": 211.9,
+     "cost_bp": 90.3,
+     "net_bp": 121.6,
+     "net_usd": 642.0,
+     "net_pct_yr": 3.26
+    },
+    "XRP/USDT": {
+     "n": 52,
+     "gross_bp": 218.0,
+     "cost_bp": 94.4,
+     "net_bp": 123.6,
+     "net_usd": 645.0,
+     "net_pct_yr": 3.27
+    },
+    "ZEC/USDT": {
+     "n": 66,
+     "gross_bp": 158.0,
+     "cost_bp": 94.2,
+     "net_bp": 63.8,
+     "net_usd": 232.0,
+     "net_pct_yr": 1.18
+    }
+   }
+  },
+  "late": {
+   "totals_pct_yr": {
+    "gross": 23.77,
+    "cost": 23.07,
+    "net": 0.7
+   },
+   "all": {
+    "n": 688,
+    "gross_bp": 73.6,
+    "cost_bp": 71.5,
+    "net_bp": 2.2,
+    "net_usd": 120.0,
+    "net_pct_yr": 0.7
+   },
+   "exit_reason": {
+    "force_exit": {
+     "n": 7,
+     "gross_bp": 52.6,
+     "cost_bp": 54.0,
+     "net_bp": -1.4,
+     "net_usd": -1.0,
+     "net_pct_yr": -0.0
+    },
+    "roi": {
+     "n": 17,
+     "gross_bp": 520.4,
+     "cost_bp": 63.2,
+     "net_bp": 457.2,
+     "net_usd": 818.0,
+     "net_pct_yr": 4.74
+    },
+    "stop_loss": {
+     "n": 13,
+     "gross_bp": -2696.6,
+     "cost_bp": 76.2,
+     "net_bp": -2772.8,
+     "net_usd": -2828.0,
+     "net_pct_yr": -16.39
+    },
+    "take_profit": {
+     "n": 370,
+     "gross_bp": 347.7,
+     "cost_bp": 71.5,
+     "net_bp": 276.2,
+     "net_usd": 8782.0,
+     "net_pct_yr": 50.91
+    },
+    "trailing_stop_loss": {
+     "n": 139,
+     "gross_bp": -603.9,
+     "cost_bp": 70.4,
+     "net_bp": -674.3,
+     "net_usd": -6992.0,
+     "net_pct_yr": -40.53
+    },
+    "unclog_12h": {
+     "n": 120,
+     "gross_bp": 119.6,
+     "cost_bp": 74.5,
+     "net_bp": 45.1,
+     "net_usd": 392.0,
+     "net_pct_yr": 2.27
+    },
+    "unclog_1d": {
+     "n": 22,
+     "gross_bp": 38.8,
+     "cost_bp": 71.8,
+     "net_bp": -33.0,
+     "net_usd": -53.0,
+     "net_pct_yr": -0.31
+    }
+   },
+   "agree": {
+    "agree": {
+     "n": 301,
+     "gross_bp": 122.4,
+     "cost_bp": 74.0,
+     "net_bp": 48.5,
+     "net_usd": 1624.0,
+     "net_pct_yr": 9.42
+    },
+    "disagree": {
+     "n": 387,
+     "gross_bp": -0.2,
+     "cost_bp": 67.7,
+     "net_bp": -67.8,
+     "net_usd": -1504.0,
+     "net_pct_yr": -8.72
+    }
+   },
+   "dust": {
+    "dust": {
+     "n": 335,
+     "gross_bp": 76.1,
+     "cost_bp": 72.2,
+     "net_bp": 3.9,
+     "net_usd": 99.0,
+     "net_pct_yr": 0.57
+    },
+    "other": {
+     "n": 21,
+     "gross_bp": 72.2,
+     "cost_bp": 76.5,
+     "net_bp": -4.3,
+     "net_usd": -8.0,
+     "net_pct_yr": -0.05
+    },
+    "shared": {
+     "n": 332,
+     "gross_bp": 71.5,
+     "cost_bp": 70.5,
+     "net_bp": 1.0,
+     "net_usd": 29.0,
+     "net_pct_yr": 0.17
+    }
+   },
+   "wq": {
+    "q1": {
+     "n": 205,
+     "gross_bp": -35.8,
+     "cost_bp": 71.5,
+     "net_bp": -107.3,
+     "net_usd": -1665.0,
+     "net_pct_yr": -9.65
+    },
+    "q2": {
+     "n": 189,
+     "gross_bp": 75.5,
+     "cost_bp": 65.1,
+     "net_bp": 10.4,
+     "net_usd": 140.0,
+     "net_pct_yr": 0.81
+    },
+    "q3": {
+     "n": 148,
+     "gross_bp": 60.1,
+     "cost_bp": 73.6,
+     "net_bp": -13.6,
+     "net_usd": -168.0,
+     "net_pct_yr": -0.97
+    },
+    "q4": {
+     "n": 64,
+     "gross_bp": 138.4,
+     "cost_bp": 74.1,
+     "net_bp": 64.3,
+     "net_usd": 384.0,
+     "net_pct_yr": 2.22
+    },
+    "q5": {
+     "n": 82,
+     "gross_bp": 245.7,
+     "cost_bp": 76.4,
+     "net_bp": 169.3,
+     "net_usd": 1429.0,
+     "net_pct_yr": 8.29
+    }
+   },
+   "pair": {
+    "AAVE/USDT": {
+     "n": 72,
+     "gross_bp": 67.0,
+     "cost_bp": 71.0,
+     "net_bp": -4.0,
+     "net_usd": -21.0,
+     "net_pct_yr": -0.12
+    },
+    "AVAX/USDT": {
+     "n": 61,
+     "gross_bp": 58.9,
+     "cost_bp": 71.0,
+     "net_bp": -12.1,
+     "net_usd": -54.0,
+     "net_pct_yr": -0.31
+    },
+    "BCH/USDT": {
+     "n": 36,
+     "gross_bp": 67.6,
+     "cost_bp": 74.0,
+     "net_bp": -6.4,
+     "net_usd": -14.0,
+     "net_pct_yr": -0.08
+    },
+    "DOT/USDT": {
+     "n": 46,
+     "gross_bp": -51.5,
+     "cost_bp": 67.2,
+     "net_bp": -118.7,
+     "net_usd": -399.0,
+     "net_pct_yr": -2.32
+    },
+    "LINK/USDT": {
+     "n": 62,
+     "gross_bp": 48.6,
+     "cost_bp": 73.9,
+     "net_bp": -25.2,
+     "net_usd": -126.0,
+     "net_pct_yr": -0.73
+    },
+    "LTC/USDT": {
+     "n": 43,
+     "gross_bp": 104.8,
+     "cost_bp": 64.8,
+     "net_bp": 40.0,
+     "net_usd": 140.0,
+     "net_pct_yr": 0.81
+    },
+    "NEAR/USDT": {
+     "n": 84,
+     "gross_bp": -61.1,
+     "cost_bp": 73.9,
+     "net_bp": -135.0,
+     "net_usd": -877.0,
+     "net_pct_yr": -5.08
+    },
+    "SOL/USDT": {
+     "n": 43,
+     "gross_bp": -15.3,
+     "cost_bp": 64.7,
+     "net_bp": -80.0,
+     "net_usd": -250.0,
+     "net_pct_yr": -1.45
+    },
+    "XRP/USDT": {
+     "n": 51,
+     "gross_bp": 135.5,
+     "cost_bp": 71.0,
+     "net_bp": 64.4,
+     "net_usd": 305.0,
+     "net_pct_yr": 1.77
+    },
+    "ZEC/USDT": {
+     "n": 190,
+     "gross_bp": 153.9,
+     "cost_bp": 73.3,
+     "net_bp": 80.7,
+     "net_usd": 1415.0,
+     "net_pct_yr": 8.2
+    }
+   }
+  },
+  "width_quintile_edges": [
+   0.0764,
+   0.0886,
+   0.0959,
+   0.1095,
+   0.1278,
+   0.4977
+  ]
+ },
+ "g03_s2": {
+  "early": {
+   "totals_pct_yr": {
+    "gross": 33.48,
+    "cost": 20.09,
+    "net": 13.39
+   },
+   "all": {
+    "n": 541,
+    "gross_bp": 152.3,
+    "cost_bp": 91.4,
+    "net_bp": 60.9,
+    "net_usd": 2640.0,
+    "net_pct_yr": 13.39
+   },
+   "exit_reason": {
+    "roi": {
+     "n": 11,
+     "gross_bp": 520.5,
+     "cost_bp": 107.6,
+     "net_bp": 412.9,
+     "net_usd": 366.0,
+     "net_pct_yr": 1.86
+    },
+    "stop_loss": {
+     "n": 1,
+     "gross_bp": -2697.3,
+     "cost_bp": 54.0,
+     "net_bp": -2751.3,
+     "net_usd": -165.0,
+     "net_pct_yr": -0.84
+    },
+    "take_profit": {
+     "n": 324,
+     "gross_bp": 337.2,
+     "cost_bp": 90.0,
+     "net_bp": 247.2,
+     "net_usd": 6670.0,
+     "net_pct_yr": 33.84
+    },
+    "trailing_stop_loss": {
+     "n": 90,
+     "gross_bp": -552.2,
+     "cost_bp": 90.9,
+     "net_bp": -643.1,
+     "net_usd": -4323.0,
+     "net_pct_yr": -21.93
+    },
+    "unclog_12h": {
+     "n": 102,
+     "gross_bp": 112.0,
+     "cost_bp": 95.1,
+     "net_bp": 16.9,
+     "net_usd": 133.0,
+     "net_pct_yr": 0.68
+    },
+    "unclog_1d": {
+     "n": 13,
+     "gross_bp": 37.2,
+     "cost_bp": 90.4,
+     "net_bp": -53.2,
+     "net_usd": -42.0,
+     "net_pct_yr": -0.21
+    }
+   },
+   "agree": {
+    "agree": {
+     "n": 247,
+     "gross_bp": 184.2,
+     "cost_bp": 90.5,
+     "net_bp": 93.7,
+     "net_usd": 2517.0,
+     "net_pct_yr": 12.77
+    },
+    "disagree": {
+     "n": 294,
+     "gross_bp": 100.3,
+     "cost_bp": 92.9,
+     "net_bp": 7.4,
+     "net_usd": 122.0,
+     "net_pct_yr": 0.62
+    }
+   },
+   "dust": {
+    "dust": {
+     "n": 217,
+     "gross_bp": 86.5,
+     "cost_bp": 94.9,
+     "net_bp": -8.5,
+     "net_usd": -128.0,
+     "net_pct_yr": -0.65
+    },
+    "other": {
+     "n": 30,
+     "gross_bp": 176.3,
+     "cost_bp": 86.0,
+     "net_bp": 90.3,
+     "net_usd": 224.0,
+     "net_pct_yr": 1.13
+    },
+    "shared": {
+     "n": 294,
+     "gross_bp": 188.8,
+     "cost_bp": 89.8,
+     "net_bp": 99.0,
+     "net_usd": 2544.0,
+     "net_pct_yr": 12.91
+    }
+   },
+   "wq": {
+    "q1": {
+     "n": 41,
+     "gross_bp": 69.0,
+     "cost_bp": 74.5,
+     "net_bp": -5.5,
+     "net_usd": -16.0,
+     "net_pct_yr": -0.08
+    },
+    "q2": {
+     "n": 57,
+     "gross_bp": 63.0,
+     "cost_bp": 74.8,
+     "net_bp": -11.9,
+     "net_usd": -59.0,
+     "net_pct_yr": -0.3
+    },
+    "q3": {
+     "n": 95,
+     "gross_bp": 89.5,
+     "cost_bp": 78.4,
+     "net_bp": 11.2,
+     "net_usd": 79.0,
+     "net_pct_yr": 0.4
+    },
+    "q4": {
+     "n": 184,
+     "gross_bp": 180.9,
+     "cost_bp": 91.3,
+     "net_bp": 89.5,
+     "net_usd": 1355.0,
+     "net_pct_yr": 6.87
+    },
+    "q5": {
+     "n": 164,
+     "gross_bp": 205.7,
+     "cost_bp": 108.5,
+     "net_bp": 97.2,
+     "net_usd": 1282.0,
+     "net_pct_yr": 6.5
+    }
+   },
+   "pair": {
+    "AAVE/USDT": {
+     "n": 56,
+     "gross_bp": 137.5,
+     "cost_bp": 93.1,
+     "net_bp": 44.4,
+     "net_usd": 188.0,
+     "net_pct_yr": 0.95
+    },
+    "AVAX/USDT": {
+     "n": 63,
+     "gross_bp": 83.7,
+     "cost_bp": 95.0,
+     "net_bp": -11.3,
+     "net_usd": -59.0,
+     "net_pct_yr": -0.3
+    },
+    "BCH/USDT": {
+     "n": 45,
+     "gross_bp": 59.6,
+     "cost_bp": 96.8,
+     "net_bp": -37.2,
+     "net_usd": -134.0,
+     "net_pct_yr": -0.68
+    },
+    "DOT/USDT": {
+     "n": 37,
+     "gross_bp": 164.7,
+     "cost_bp": 83.9,
+     "net_bp": 80.9,
+     "net_usd": 244.0,
+     "net_pct_yr": 1.24
+    },
+    "LINK/USDT": {
+     "n": 44,
+     "gross_bp": 136.3,
+     "cost_bp": 84.3,
+     "net_bp": 52.0,
+     "net_usd": 192.0,
+     "net_pct_yr": 0.97
+    },
+    "LTC/USDT": {
+     "n": 30,
+     "gross_bp": 131.3,
+     "cost_bp": 99.7,
+     "net_bp": 31.6,
+     "net_usd": 76.0,
+     "net_pct_yr": 0.38
+    },
+    "NEAR/USDT": {
+     "n": 85,
+     "gross_bp": 183.2,
+     "cost_bp": 86.3,
+     "net_bp": 96.9,
+     "net_usd": 733.0,
+     "net_pct_yr": 3.72
+    },
+    "SOL/USDT": {
+     "n": 63,
+     "gross_bp": 203.8,
+     "cost_bp": 90.9,
+     "net_bp": 112.9,
+     "net_usd": 603.0,
+     "net_pct_yr": 3.06
+    },
+    "XRP/USDT": {
+     "n": 52,
+     "gross_bp": 212.8,
+     "cost_bp": 94.0,
+     "net_bp": 118.8,
+     "net_usd": 549.0,
+     "net_pct_yr": 2.78
+    },
+    "ZEC/USDT": {
+     "n": 66,
+     "gross_bp": 163.8,
+     "cost_bp": 94.8,
+     "net_bp": 69.0,
+     "net_usd": 250.0,
+     "net_pct_yr": 1.27
+    }
+   }
+  },
+  "late": {
+   "totals_pct_yr": {
+    "gross": 21.85,
+    "cost": 22.78,
+    "net": -0.93
+   },
+   "all": {
+    "n": 691,
+    "gross_bp": 68.9,
+    "cost_bp": 71.8,
+    "net_bp": -2.9,
+    "net_usd": -160.0,
+    "net_pct_yr": -0.93
+   },
+   "exit_reason": {
+    "force_exit": {
+     "n": 7,
+     "gross_bp": 52.6,
+     "cost_bp": 54.0,
+     "net_bp": -1.4,
+     "net_usd": -1.0,
+     "net_pct_yr": -0.0
+    },
+    "roi": {
+     "n": 17,
+     "gross_bp": 520.4,
+     "cost_bp": 65.0,
+     "net_bp": 455.4,
+     "net_usd": 788.0,
+     "net_pct_yr": 4.57
+    },
+    "stop_loss": {
+     "n": 13,
+     "gross_bp": -2696.5,
+     "cost_bp": 75.6,
+     "net_bp": -2772.0,
+     "net_usd": -2993.0,
+     "net_pct_yr": -17.35
+    },
+    "take_profit": {
+     "n": 373,
+     "gross_bp": 346.0,
+     "cost_bp": 71.5,
+     "net_bp": 274.5,
+     "net_usd": 8532.0,
+     "net_pct_yr": 49.47
+    },
+    "trailing_stop_loss": {
+     "n": 138,
+     "gross_bp": -601.6,
+     "cost_bp": 71.1,
+     "net_bp": -672.7,
+     "net_usd": -6819.0,
+     "net_pct_yr": -39.54
+    },
+    "unclog_12h": {
+     "n": 121,
+     "gross_bp": 120.5,
+     "cost_bp": 75.1,
+     "net_bp": 45.5,
+     "net_usd": 391.0,
+     "net_pct_yr": 2.27
+    },
+    "unclog_1d": {
+     "n": 22,
+     "gross_bp": 38.7,
+     "cost_bp": 74.2,
+     "net_bp": -35.5,
+     "net_usd": -59.0,
+     "net_pct_yr": -0.34
+    }
+   },
+   "agree": {
+    "agree": {
+     "n": 281,
+     "gross_bp": 104.8,
+     "cost_bp": 74.0,
+     "net_bp": 30.8,
+     "net_usd": 965.0,
+     "net_pct_yr": 5.59
+    },
+    "disagree": {
+     "n": 410,
+     "gross_bp": 20.9,
+     "cost_bp": 68.9,
+     "net_bp": -48.0,
+     "net_usd": -1125.0,
+     "net_pct_yr": -6.52
+    }
+   },
+   "dust": {
+    "dust": {
+     "n": 338,
+     "gross_bp": 79.8,
+     "cost_bp": 72.4,
+     "net_bp": 7.3,
+     "net_usd": 182.0,
+     "net_pct_yr": 1.06
+    },
+    "other": {
+     "n": 21,
+     "gross_bp": 25.5,
+     "cost_bp": 73.0,
+     "net_bp": -47.5,
+     "net_usd": -74.0,
+     "net_pct_yr": -0.43
+    },
+    "shared": {
+     "n": 332,
+     "gross_bp": 61.7,
+     "cost_bp": 71.2,
+     "net_bp": -9.5,
+     "net_usd": -269.0,
+     "net_pct_yr": -1.56
+    }
+   },
+   "wq": {
+    "q1": {
+     "n": 206,
+     "gross_bp": -39.4,
+     "cost_bp": 71.7,
+     "net_bp": -111.0,
+     "net_usd": -1736.0,
+     "net_pct_yr": -10.06
+    },
+    "q2": {
+     "n": 189,
+     "gross_bp": 73.0,
+     "cost_bp": 65.4,
+     "net_bp": 7.6,
+     "net_usd": 101.0,
+     "net_pct_yr": 0.59
+    },
+    "q3": {
+     "n": 151,
+     "gross_bp": 58.2,
+     "cost_bp": 74.0,
+     "net_bp": -15.8,
+     "net_usd": -201.0,
+     "net_pct_yr": -1.17
+    },
+    "q4": {
+     "n": 62,
+     "gross_bp": 125.5,
+     "cost_bp": 74.8,
+     "net_bp": 50.7,
+     "net_usd": 279.0,
+     "net_pct_yr": 1.62
+    },
+    "q5": {
+     "n": 83,
+     "gross_bp": 263.4,
+     "cost_bp": 77.7,
+     "net_bp": 185.7,
+     "net_usd": 1396.0,
+     "net_pct_yr": 8.1
+    }
+   },
+   "pair": {
+    "AAVE/USDT": {
+     "n": 73,
+     "gross_bp": 76.1,
+     "cost_bp": 73.0,
+     "net_bp": 3.2,
+     "net_usd": 17.0,
+     "net_pct_yr": 0.1
+    },
+    "AVAX/USDT": {
+     "n": 62,
+     "gross_bp": 59.2,
+     "cost_bp": 71.2,
+     "net_bp": -11.9,
+     "net_usd": -55.0,
+     "net_pct_yr": -0.32
+    },
+    "BCH/USDT": {
+     "n": 36,
+     "gross_bp": 69.8,
+     "cost_bp": 74.2,
+     "net_bp": -4.4,
+     "net_usd": -10.0,
+     "net_pct_yr": -0.06
+    },
+    "DOT/USDT": {
+     "n": 45,
+     "gross_bp": -96.9,
+     "cost_bp": 68.2,
+     "net_bp": -165.0,
+     "net_usd": -537.0,
+     "net_pct_yr": -3.11
+    },
+    "LINK/USDT": {
+     "n": 62,
+     "gross_bp": 50.3,
+     "cost_bp": 76.5,
+     "net_bp": -26.2,
+     "net_usd": -126.0,
+     "net_pct_yr": -0.73
+    },
+    "LTC/USDT": {
+     "n": 43,
+     "gross_bp": 110.3,
+     "cost_bp": 65.0,
+     "net_bp": 45.3,
+     "net_usd": 159.0,
+     "net_pct_yr": 0.92
+    },
+    "NEAR/USDT": {
+     "n": 87,
+     "gross_bp": -36.1,
+     "cost_bp": 73.1,
+     "net_bp": -109.2,
+     "net_usd": -770.0,
+     "net_pct_yr": -4.46
+    },
+    "SOL/USDT": {
+     "n": 42,
+     "gross_bp": -25.3,
+     "cost_bp": 63.3,
+     "net_bp": -88.6,
+     "net_usd": -255.0,
+     "net_pct_yr": -1.48
+    },
+    "XRP/USDT": {
+     "n": 51,
+     "gross_bp": 115.0,
+     "cost_bp": 71.1,
+     "net_bp": 43.9,
+     "net_usd": 192.0,
+     "net_pct_yr": 1.12
+    },
+    "ZEC/USDT": {
+     "n": 190,
+     "gross_bp": 147.4,
+     "cost_bp": 73.2,
+     "net_bp": 74.2,
+     "net_usd": 1224.0,
+     "net_pct_yr": 7.1
+    }
+   }
+  },
+  "width_quintile_edges": [
+   0.0764,
+   0.0886,
+   0.0958,
+   0.1093,
+   0.1278,
+   0.4977
+  ]
+ },
+ "E2_1m_s1": {
+  "early": {
+   "totals_pct_yr": {
+    "gross": 29.68,
+    "cost": 16.05,
+    "net": 13.62
+   },
+   "all": {
+    "n": 548,
+    "gross_bp": 131.1,
+    "cost_bp": 70.9,
+    "net_bp": 60.2,
+    "net_usd": 2686.0,
+    "net_pct_yr": 13.62
+   },
+   "exit_reason": {
+    "roi": {
+     "n": 5,
+     "gross_bp": 519.7,
+     "cost_bp": 91.1,
+     "net_bp": 428.7,
+     "net_usd": 168.0,
+     "net_pct_yr": 0.85
+    },
+    "take_profit": {
+     "n": 338,
+     "gross_bp": 290.2,
+     "cost_bp": 69.7,
+     "net_bp": 220.5,
+     "net_usd": 6408.0,
+     "net_pct_yr": 32.51
+    },
+    "trailing_stop_loss": {
+     "n": 86,
+     "gross_bp": -609.4,
+     "cost_bp": 69.9,
+     "net_bp": -679.3,
+     "net_usd": -3963.0,
+     "net_pct_yr": -20.11
+    },
+    "unclog_12h": {
+     "n": 103,
+     "gross_bp": 89.2,
+     "cost_bp": 74.1,
+     "net_bp": 15.1,
+     "net_usd": 124.0,
+     "net_pct_yr": 0.63
+    },
+    "unclog_1d": {
+     "n": 16,
+     "gross_bp": 30.3,
+     "cost_bp": 76.1,
+     "net_bp": -45.8,
+     "net_usd": -51.0,
+     "net_pct_yr": -0.26
+    }
+   },
+   "agree": {
+    "agree": {
+     "n": 277,
+     "gross_bp": 166.7,
+     "cost_bp": 69.2,
+     "net_bp": 97.5,
+     "net_usd": 2879.0,
+     "net_pct_yr": 14.61
+    },
+    "disagree": {
+     "n": 271,
+     "gross_bp": 61.5,
+     "cost_bp": 74.3,
+     "net_bp": -12.8,
+     "net_usd": -194.0,
+     "net_pct_yr": -0.98
+    }
+   },
+   "dust": {
+    "dust": {
+     "n": 221,
+     "gross_bp": 77.6,
+     "cost_bp": 72.3,
+     "net_bp": 5.3,
+     "net_usd": 85.0,
+     "net_pct_yr": 0.43
+    },
+    "other": {
+     "n": 32,
+     "gross_bp": 217.4,
+     "cost_bp": 69.7,
+     "net_bp": 147.8,
+     "net_usd": 387.0,
+     "net_pct_yr": 1.96
+    },
+    "shared": {
+     "n": 295,
+     "gross_bp": 154.9,
+     "cost_bp": 70.2,
+     "net_bp": 84.7,
+     "net_usd": 2214.0,
+     "net_pct_yr": 11.23
+    }
+   },
+   "wq": {
+    "q1": {
+     "n": 41,
+     "gross_bp": 68.2,
+     "cost_bp": 57.0,
+     "net_bp": 11.2,
+     "net_usd": 33.0,
+     "net_pct_yr": 0.17
+    },
+    "q2": {
+     "n": 58,
+     "gross_bp": 69.4,
+     "cost_bp": 60.4,
+     "net_bp": 9.0,
+     "net_usd": 43.0,
+     "net_pct_yr": 0.22
+    },
+    "q3": {
+     "n": 98,
+     "gross_bp": 67.3,
+     "cost_bp": 61.8,
+     "net_bp": 5.4,
+     "net_usd": 41.0,
+     "net_pct_yr": 0.21
+    },
+    "q4": {
+     "n": 183,
+     "gross_bp": 140.3,
+     "cost_bp": 70.1,
+     "net_bp": 70.2,
+     "net_usd": 1048.0,
+     "net_pct_yr": 5.32
+    },
+    "q5": {
+     "n": 168,
+     "gross_bp": 187.8,
+     "cost_bp": 82.7,
+     "net_bp": 105.1,
+     "net_usd": 1521.0,
+     "net_pct_yr": 7.71
+    }
+   },
+   "pair": {
+    "AAVE/USDT": {
+     "n": 56,
+     "gross_bp": 110.1,
+     "cost_bp": 72.9,
+     "net_bp": 37.1,
+     "net_usd": 156.0,
+     "net_pct_yr": 0.79
+    },
+    "AVAX/USDT": {
+     "n": 69,
+     "gross_bp": 115.7,
+     "cost_bp": 73.5,
+     "net_bp": 42.2,
+     "net_usd": 249.0,
+     "net_pct_yr": 1.26
+    },
+    "BCH/USDT": {
+     "n": 44,
+     "gross_bp": 64.6,
+     "cost_bp": 77.1,
+     "net_bp": -12.5,
+     "net_usd": -46.0,
+     "net_pct_yr": -0.23
+    },
+    "DOT/USDT": {
+     "n": 36,
+     "gross_bp": 82.2,
+     "cost_bp": 67.1,
+     "net_bp": 15.1,
+     "net_usd": 46.0,
+     "net_pct_yr": 0.23
+    },
+    "LINK/USDT": {
+     "n": 46,
+     "gross_bp": 124.4,
+     "cost_bp": 64.9,
+     "net_bp": 59.5,
+     "net_usd": 241.0,
+     "net_pct_yr": 1.22
+    },
+    "LTC/USDT": {
+     "n": 30,
+     "gross_bp": 73.1,
+     "cost_bp": 74.2,
+     "net_bp": -1.1,
+     "net_usd": -3.0,
+     "net_pct_yr": -0.01
+    },
+    "NEAR/USDT": {
+     "n": 86,
+     "gross_bp": 150.9,
+     "cost_bp": 67.7,
+     "net_bp": 83.2,
+     "net_usd": 627.0,
+     "net_pct_yr": 3.18
+    },
+    "SOL/USDT": {
+     "n": 63,
+     "gross_bp": 164.8,
+     "cost_bp": 71.6,
+     "net_bp": 93.2,
+     "net_usd": 479.0,
+     "net_pct_yr": 2.43
+    },
+    "XRP/USDT": {
+     "n": 55,
+     "gross_bp": 225.2,
+     "cost_bp": 70.7,
+     "net_bp": 154.5,
+     "net_usd": 853.0,
+     "net_pct_yr": 4.33
+    },
+    "ZEC/USDT": {
+     "n": 63,
+     "gross_bp": 98.7,
+     "cost_bp": 71.7,
+     "net_bp": 26.9,
+     "net_usd": 83.0,
+     "net_pct_yr": 0.42
+    }
+   }
+  },
+  "late": {
+   "totals_pct_yr": {
+    "gross": 20.39,
+    "cost": 18.29,
+    "net": 2.1
+   },
+   "all": {
+    "n": 719,
+    "gross_bp": 61.6,
+    "cost_bp": 55.3,
+    "net_bp": 6.3,
+    "net_usd": 362.0,
+    "net_pct_yr": 2.1
+   },
+   "exit_reason": {
+    "force_exit": {
+     "n": 7,
+     "gross_bp": 60.4,
+     "cost_bp": 41.1,
+     "net_bp": 19.2,
+     "net_usd": 8.0,
+     "net_pct_yr": 0.05
+    },
+    "roi": {
+     "n": 5,
+     "gross_bp": 520.6,
+     "cost_bp": 46.6,
+     "net_bp": 473.9,
+     "net_usd": 239.0,
+     "net_pct_yr": 1.39
+    },
+    "stop_loss": {
+     "n": 13,
+     "gross_bp": -2696.8,
+     "cost_bp": 61.4,
+     "net_bp": -2758.2,
+     "net_usd": -2813.0,
+     "net_pct_yr": -16.31
+    },
+    "take_profit": {
+     "n": 419,
+     "gross_bp": 313.1,
+     "cost_bp": 55.0,
+     "net_bp": 258.1,
+     "net_usd": 9146.0,
+     "net_pct_yr": 53.03
+    },
+    "trailing_stop_loss": {
+     "n": 130,
+     "gross_bp": -650.6,
+     "cost_bp": 54.9,
+     "net_bp": -705.4,
+     "net_usd": -6537.0,
+     "net_pct_yr": -37.9
+    },
+    "unclog_12h": {
+     "n": 129,
+     "gross_bp": 93.5,
+     "cost_bp": 57.6,
+     "net_bp": 35.9,
+     "net_usd": 338.0,
+     "net_pct_yr": 1.96
+    },
+    "unclog_1d": {
+     "n": 16,
+     "gross_bp": 31.7,
+     "cost_bp": 51.2,
+     "net_bp": -19.4,
+     "net_usd": -20.0,
+     "net_pct_yr": -0.12
+    }
+   },
+   "agree": {
+    "agree": {
+     "n": 309,
+     "gross_bp": 114.2,
+     "cost_bp": 57.3,
+     "net_bp": 56.9,
+     "net_usd": 1917.0,
+     "net_pct_yr": 11.11
+    },
+    "disagree": {
+     "n": 410,
+     "gross_bp": -14.2,
+     "cost_bp": 52.3,
+     "net_bp": -66.5,
+     "net_usd": -1555.0,
+     "net_pct_yr": -9.01
+    }
+   },
+   "dust": {
+    "dust": {
+     "n": 360,
+     "gross_bp": 63.0,
+     "cost_bp": 56.8,
+     "net_bp": 6.2,
+     "net_usd": 163.0,
+     "net_pct_yr": 0.95
+    },
+    "other": {
+     "n": 24,
+     "gross_bp": -22.1,
+     "cost_bp": 52.2,
+     "net_bp": -74.3,
+     "net_usd": -155.0,
+     "net_pct_yr": -0.9
+    },
+    "shared": {
+     "n": 335,
+     "gross_bp": 66.5,
+     "cost_bp": 54.1,
+     "net_bp": 12.3,
+     "net_usd": 354.0,
+     "net_pct_yr": 2.05
+    }
+   },
+   "wq": {
+    "q1": {
+     "n": 213,
+     "gross_bp": -50.7,
+     "cost_bp": 55.2,
+     "net_bp": -105.9,
+     "net_usd": -1707.0,
+     "net_pct_yr": -9.9
+    },
+    "q2": {
+     "n": 195,
+     "gross_bp": 58.1,
+     "cost_bp": 49.5,
+     "net_bp": 8.6,
+     "net_usd": 119.0,
+     "net_pct_yr": 0.69
+    },
+    "q3": {
+     "n": 155,
+     "gross_bp": 49.3,
+     "cost_bp": 57.1,
+     "net_bp": -7.8,
+     "net_usd": -97.0,
+     "net_pct_yr": -0.56
+    },
+    "q4": {
+     "n": 70,
+     "gross_bp": 120.6,
+     "cost_bp": 59.1,
+     "net_bp": 61.5,
+     "net_usd": 374.0,
+     "net_pct_yr": 2.17
+    },
+    "q5": {
+     "n": 86,
+     "gross_bp": 252.1,
+     "cost_bp": 59.1,
+     "net_bp": 193.0,
+     "net_usd": 1673.0,
+     "net_pct_yr": 9.7
+    }
+   },
+   "pair": {
+    "AAVE/USDT": {
+     "n": 75,
+     "gross_bp": 64.4,
+     "cost_bp": 55.9,
+     "net_bp": 8.5,
+     "net_usd": 45.0,
+     "net_pct_yr": 0.26
+    },
+    "AVAX/USDT": {
+     "n": 62,
+     "gross_bp": 21.8,
+     "cost_bp": 56.6,
+     "net_bp": -34.8,
+     "net_usd": -149.0,
+     "net_pct_yr": -0.86
+    },
+    "BCH/USDT": {
+     "n": 39,
+     "gross_bp": 22.3,
+     "cost_bp": 59.7,
+     "net_bp": -37.3,
+     "net_usd": -86.0,
+     "net_pct_yr": -0.5
+    },
+    "DOT/USDT": {
+     "n": 49,
+     "gross_bp": -64.3,
+     "cost_bp": 51.4,
+     "net_bp": -115.6,
+     "net_usd": -405.0,
+     "net_pct_yr": -2.35
+    },
+    "LINK/USDT": {
+     "n": 66,
+     "gross_bp": 75.7,
+     "cost_bp": 56.9,
+     "net_bp": 18.8,
+     "net_usd": 100.0,
+     "net_pct_yr": 0.58
+    },
+    "LTC/USDT": {
+     "n": 43,
+     "gross_bp": 41.7,
+     "cost_bp": 49.1,
+     "net_bp": -7.4,
+     "net_usd": -26.0,
+     "net_pct_yr": -0.15
+    },
+    "NEAR/USDT": {
+     "n": 90,
+     "gross_bp": -39.6,
+     "cost_bp": 58.1,
+     "net_bp": -97.8,
+     "net_usd": -653.0,
+     "net_pct_yr": -3.78
+    },
+    "SOL/USDT": {
+     "n": 45,
+     "gross_bp": -14.9,
+     "cost_bp": 48.2,
+     "net_bp": -63.1,
+     "net_usd": -208.0,
+     "net_pct_yr": -1.21
+    },
+    "XRP/USDT": {
+     "n": 52,
+     "gross_bp": 164.8,
+     "cost_bp": 52.6,
+     "net_bp": 112.3,
+     "net_usd": 539.0,
+     "net_pct_yr": 3.12
+    },
+    "ZEC/USDT": {
+     "n": 198,
+     "gross_bp": 123.0,
+     "cost_bp": 56.6,
+     "net_bp": 66.4,
+     "net_usd": 1204.0,
+     "net_pct_yr": 6.98
+    }
+   }
+  },
+  "width_quintile_edges": [
+   0.0764,
+   0.0886,
+   0.096,
+   0.1097,
+   0.1282,
+   0.4977
+  ]
+ },
+ "E2_1m_s2": {
+  "early": {
+   "totals_pct_yr": {
+    "gross": 28.94,
+    "cost": 16.03,
+    "net": 12.9
+   },
+   "all": {
+    "n": 548,
+    "gross_bp": 129.9,
+    "cost_bp": 72.0,
+    "net_bp": 57.9,
+    "net_usd": 2544.0,
+    "net_pct_yr": 12.9
+   },
+   "exit_reason": {
+    "roi": {
+     "n": 5,
+     "gross_bp": 519.7,
+     "cost_bp": 91.1,
+     "net_bp": 428.7,
+     "net_usd": 168.0,
+     "net_pct_yr": 0.85
+    },
+    "take_profit": {
+     "n": 338,
+     "gross_bp": 292.7,
+     "cost_bp": 70.7,
+     "net_bp": 222.0,
+     "net_usd": 6300.0,
+     "net_pct_yr": 31.96
+    },
+    "trailing_stop_loss": {
+     "n": 86,
+     "gross_bp": -608.4,
+     "cost_bp": 71.3,
+     "net_bp": -679.8,
+     "net_usd": -3985.0,
+     "net_pct_yr": -20.21
+    },
+    "unclog_12h": {
+     "n": 103,
+     "gross_bp": 89.3,
+     "cost_bp": 75.6,
+     "net_bp": 13.8,
+     "net_usd": 112.0,
+     "net_pct_yr": 0.57
+    },
+    "unclog_1d": {
+     "n": 16,
+     "gross_bp": 30.3,
+     "cost_bp": 76.6,
+     "net_bp": -46.3,
+     "net_usd": -52.0,
+     "net_pct_yr": -0.26
+    }
+   },
+   "agree": {
+    "agree": {
+     "n": 260,
+     "gross_bp": 166.2,
+     "cost_bp": 71.0,
+     "net_bp": 95.3,
+     "net_usd": 2650.0,
+     "net_pct_yr": 13.44
+    },
+    "disagree": {
+     "n": 288,
+     "gross_bp": 67.2,
+     "cost_bp": 73.8,
+     "net_bp": -6.6,
+     "net_usd": -106.0,
+     "net_pct_yr": -0.54
+    }
+   },
+   "dust": {
+    "dust": {
+     "n": 219,
+     "gross_bp": 72.5,
+     "cost_bp": 73.6,
+     "net_bp": -1.1,
+     "net_usd": -17.0,
+     "net_pct_yr": -0.08
+    },
+    "other": {
+     "n": 34,
+     "gross_bp": 218.0,
+     "cost_bp": 69.4,
+     "net_bp": 148.6,
+     "net_usd": 406.0,
+     "net_pct_yr": 2.06
+    },
+    "shared": {
+     "n": 295,
+     "gross_bp": 154.3,
+     "cost_bp": 71.3,
+     "net_bp": 83.0,
+     "net_usd": 2154.0,
+     "net_pct_yr": 10.93
+    }
+   },
+   "wq": {
+    "q1": {
+     "n": 41,
+     "gross_bp": 68.2,
+     "cost_bp": 59.3,
+     "net_bp": 8.8,
+     "net_usd": 27.0,
+     "net_pct_yr": 0.13
+    },
+    "q2": {
+     "n": 58,
+     "gross_bp": 57.0,
+     "cost_bp": 62.9,
+     "net_bp": -5.9,
+     "net_usd": -30.0,
+     "net_pct_yr": -0.15
+    },
+    "q3": {
+     "n": 97,
+     "gross_bp": 65.2,
+     "cost_bp": 63.2,
+     "net_bp": 2.0,
+     "net_usd": 15.0,
+     "net_pct_yr": 0.07
+    },
+    "q4": {
+     "n": 182,
+     "gross_bp": 147.7,
+     "cost_bp": 70.1,
+     "net_bp": 77.6,
+     "net_usd": 1140.0,
+     "net_pct_yr": 5.78
+    },
+    "q5": {
+     "n": 170,
+     "gross_bp": 185.6,
+     "cost_bp": 84.7,
+     "net_bp": 100.8,
+     "net_usd": 1392.0,
+     "net_pct_yr": 7.06
+    }
+   },
+   "pair": {
+    "AAVE/USDT": {
+     "n": 56,
+     "gross_bp": 124.2,
+     "cost_bp": 73.6,
+     "net_bp": 50.7,
+     "net_usd": 219.0,
+     "net_pct_yr": 1.11
+    },
+    "AVAX/USDT": {
+     "n": 69,
+     "gross_bp": 113.8,
+     "cost_bp": 74.5,
+     "net_bp": 39.3,
+     "net_usd": 232.0,
+     "net_pct_yr": 1.18
+    },
+    "BCH/USDT": {
+     "n": 44,
+     "gross_bp": 46.8,
+     "cost_bp": 78.4,
+     "net_bp": -31.6,
+     "net_usd": -111.0,
+     "net_pct_yr": -0.56
+    },
+    "DOT/USDT": {
+     "n": 36,
+     "gross_bp": 73.9,
+     "cost_bp": 69.0,
+     "net_bp": 4.9,
+     "net_usd": 15.0,
+     "net_pct_yr": 0.07
+    },
+    "LINK/USDT": {
+     "n": 46,
+     "gross_bp": 126.7,
+     "cost_bp": 65.7,
+     "net_bp": 60.9,
+     "net_usd": 244.0,
+     "net_pct_yr": 1.24
+    },
+    "LTC/USDT": {
+     "n": 30,
+     "gross_bp": 92.7,
+     "cost_bp": 78.8,
+     "net_bp": 13.8,
+     "net_usd": 33.0,
+     "net_pct_yr": 0.17
+    },
+    "NEAR/USDT": {
+     "n": 86,
+     "gross_bp": 151.5,
+     "cost_bp": 69.0,
+     "net_bp": 82.4,
+     "net_usd": 634.0,
+     "net_pct_yr": 3.21
+    },
+    "SOL/USDT": {
+     "n": 63,
+     "gross_bp": 158.2,
+     "cost_bp": 71.9,
+     "net_bp": 86.3,
+     "net_usd": 448.0,
+     "net_pct_yr": 2.27
+    },
+    "XRP/USDT": {
+     "n": 55,
+     "gross_bp": 222.6,
+     "cost_bp": 70.9,
+     "net_bp": 151.7,
+     "net_usd": 737.0,
+     "net_pct_yr": 3.74
+    },
+    "ZEC/USDT": {
+     "n": 63,
+     "gross_bp": 103.0,
+     "cost_bp": 72.6,
+     "net_bp": 30.4,
+     "net_usd": 93.0,
+     "net_pct_yr": 0.47
+    }
+   }
+  },
+  "late": {
+   "totals_pct_yr": {
+    "gross": 16.11,
+    "cost": 17.98,
+    "net": -1.88
+   },
+   "all": {
+    "n": 714,
+    "gross_bp": 50.0,
+    "cost_bp": 55.8,
+    "net_bp": -5.8,
+    "net_usd": -324.0,
+    "net_pct_yr": -1.88
+   },
+   "exit_reason": {
+    "force_exit": {
+     "n": 7,
+     "gross_bp": 60.4,
+     "cost_bp": 41.1,
+     "net_bp": 19.2,
+     "net_usd": 8.0,
+     "net_pct_yr": 0.05
+    },
+    "roi": {
+     "n": 5,
+     "gross_bp": 520.6,
+     "cost_bp": 46.6,
+     "net_bp": 473.9,
+     "net_usd": 239.0,
+     "net_pct_yr": 1.39
+    },
+    "stop_loss": {
+     "n": 13,
+     "gross_bp": -2696.8,
+     "cost_bp": 59.0,
+     "net_bp": -2755.8,
+     "net_usd": -3130.0,
+     "net_pct_yr": -18.15
+    },
+    "take_profit": {
+     "n": 414,
+     "gross_bp": 315.2,
+     "cost_bp": 55.2,
+     "net_bp": 260.0,
+     "net_usd": 8825.0,
+     "net_pct_yr": 51.17
+    },
+    "trailing_stop_loss": {
+     "n": 130,
+     "gross_bp": -652.4,
+     "cost_bp": 55.6,
+     "net_bp": -708.0,
+     "net_usd": -6569.0,
+     "net_pct_yr": -38.09
+    },
+    "unclog_12h": {
+     "n": 129,
+     "gross_bp": 94.2,
+     "cost_bp": 59.4,
+     "net_bp": 34.8,
+     "net_usd": 323.0,
+     "net_pct_yr": 1.87
+    },
+    "unclog_1d": {
+     "n": 16,
+     "gross_bp": 31.7,
+     "cost_bp": 51.7,
+     "net_bp": -20.0,
+     "net_usd": -21.0,
+     "net_pct_yr": -0.12
+    }
+   },
+   "agree": {
+    "agree": {
+     "n": 289,
+     "gross_bp": 82.8,
+     "cost_bp": 58.1,
+     "net_bp": 24.7,
+     "net_usd": 774.0,
+     "net_pct_yr": 4.49
+    },
+    "disagree": {
+     "n": 425,
+     "gross_bp": 7.7,
+     "cost_bp": 52.8,
+     "net_bp": -45.1,
+     "net_usd": -1098.0,
+     "net_pct_yr": -6.36
+    }
+   },
+   "dust": {
+    "dust": {
+     "n": 354,
+     "gross_bp": 55.1,
+     "cost_bp": 57.2,
+     "net_bp": -2.1,
+     "net_usd": -54.0,
+     "net_pct_yr": -0.31
+    },
+    "other": {
+     "n": 24,
+     "gross_bp": -60.3,
+     "cost_bp": 51.9,
+     "net_bp": -112.2,
+     "net_usd": -207.0,
+     "net_pct_yr": -1.2
+    },
+    "shared": {
+     "n": 336,
+     "gross_bp": 52.6,
+     "cost_bp": 54.8,
+     "net_bp": -2.2,
+     "net_usd": -63.0,
+     "net_pct_yr": -0.37
+    }
+   },
+   "wq": {
+    "q1": {
+     "n": 212,
+     "gross_bp": -58.0,
+     "cost_bp": 55.7,
+     "net_bp": -113.7,
+     "net_usd": -1816.0,
+     "net_pct_yr": -10.53
+    },
+    "q2": {
+     "n": 194,
+     "gross_bp": 52.0,
+     "cost_bp": 49.5,
+     "net_bp": 2.5,
+     "net_usd": 34.0,
+     "net_pct_yr": 0.2
+    },
+    "q3": {
+     "n": 155,
+     "gross_bp": 69.8,
+     "cost_bp": 57.8,
+     "net_bp": 12.0,
+     "net_usd": 151.0,
+     "net_pct_yr": 0.88
+    },
+    "q4": {
+     "n": 70,
+     "gross_bp": 69.4,
+     "cost_bp": 60.2,
+     "net_bp": 9.1,
+     "net_usd": 55.0,
+     "net_pct_yr": 0.32
+    },
+    "q5": {
+     "n": 83,
+     "gross_bp": 229.2,
+     "cost_bp": 60.6,
+     "net_bp": 168.6,
+     "net_usd": 1252.0,
+     "net_pct_yr": 7.26
+    }
+   },
+   "pair": {
+    "AAVE/USDT": {
+     "n": 75,
+     "gross_bp": 71.0,
+     "cost_bp": 57.1,
+     "net_bp": 13.9,
+     "net_usd": 75.0,
+     "net_pct_yr": 0.44
+    },
+    "AVAX/USDT": {
+     "n": 62,
+     "gross_bp": 17.5,
+     "cost_bp": 56.6,
+     "net_bp": -39.1,
+     "net_usd": -170.0,
+     "net_pct_yr": -0.99
+    },
+    "BCH/USDT": {
+     "n": 39,
+     "gross_bp": 18.6,
+     "cost_bp": 60.4,
+     "net_bp": -41.8,
+     "net_usd": -96.0,
+     "net_pct_yr": -0.56
+    },
+    "DOT/USDT": {
+     "n": 47,
+     "gross_bp": -104.8,
+     "cost_bp": 51.9,
+     "net_bp": -156.8,
+     "net_usd": -514.0,
+     "net_pct_yr": -2.98
+    },
+    "LINK/USDT": {
+     "n": 66,
+     "gross_bp": 77.7,
+     "cost_bp": 59.2,
+     "net_bp": 18.4,
+     "net_usd": 94.0,
+     "net_pct_yr": 0.55
+    },
+    "LTC/USDT": {
+     "n": 43,
+     "gross_bp": 51.1,
+     "cost_bp": 51.1,
+     "net_bp": -0.0,
+     "net_usd": -0.0,
+     "net_pct_yr": -0.0
+    },
+    "NEAR/USDT": {
+     "n": 88,
+     "gross_bp": -65.1,
+     "cost_bp": 57.7,
+     "net_bp": -122.9,
+     "net_usd": -840.0,
+     "net_pct_yr": -4.87
+    },
+    "SOL/USDT": {
+     "n": 45,
+     "gross_bp": -11.8,
+     "cost_bp": 47.0,
+     "net_bp": -58.8,
+     "net_usd": -187.0,
+     "net_pct_yr": -1.08
+    },
+    "XRP/USDT": {
+     "n": 51,
+     "gross_bp": 114.1,
+     "cost_bp": 52.5,
+     "net_bp": 61.6,
+     "net_usd": 273.0,
+     "net_pct_yr": 1.58
+    },
+    "ZEC/USDT": {
+     "n": 198,
+     "gross_bp": 117.4,
+     "cost_bp": 56.9,
+     "net_bp": 60.5,
+     "net_usd": 1042.0,
+     "net_pct_yr": 6.04
+    }
+   }
+  },
+  "width_quintile_edges": [
+   0.0764,
+   0.0886,
+   0.0959,
+   0.1097,
+   0.1279,
+   0.4977
+  ]
+ }
+}
