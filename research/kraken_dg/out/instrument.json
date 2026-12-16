@@ -20,13 +20,13 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3523,
-    "late": 0.2997
+    "early": 0.3333,
+    "late": 0.2866
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
-   "cap_mismatches": 10,
-   "pass": false
+   "cap_mismatches": 0,
+   "pass": true
   },
   "C_s2": {
    "trades": 1235,
@@ -38,13 +38,13 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3401,
-    "late": 0.2982
+    "early": 0.3158,
+    "late": 0.2912
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
-   "cap_mismatches": 8,
-   "pass": false
+   "cap_mismatches": 0,
+   "pass": true
   },
   "M_s1": {
    "trades": 1233,
@@ -94,15 +94,15 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4811,
-    "late": 0.4007
+    "early": 0.4697,
+    "late": 0.3909
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
-   "cap_mismatches": 7,
+   "cap_mismatches": 0,
    "market_max_abs_diff": 4.982997052899174e-07,
    "market_missing_share": 0.0,
-   "pass": false
+   "pass": true
   },
   "B_s2": {
    "trades": 1235,
@@ -114,15 +114,15 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4777,
-    "late": 0.3965
+    "early": 0.4656,
+    "late": 0.393
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
-   "cap_mismatches": 4,
+   "cap_mismatches": 0,
    "market_max_abs_diff": 4.982997052899174e-07,
    "market_missing_share": 0.0,
-   "pass": false
+   "pass": true
   },
   "CPL01_s1": {
    "trades": 1235,
@@ -134,8 +134,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3788,
-    "late": 0.2866
+    "early": 0.3636,
+    "late": 0.2704
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -151,8 +151,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3441,
-    "late": 0.2877
+    "early": 0.3198,
+    "late": 0.2807
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -168,8 +168,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4015,
-    "late": 0.3013
+    "early": 0.3598,
+    "late": 0.2881
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -185,8 +185,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3765,
-    "late": 0.2993
+    "early": 0.3401,
+    "late": 0.2958
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -202,8 +202,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3788,
-    "late": 0.2964
+    "early": 0.3598,
+    "late": 0.2834
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -219,7 +219,7 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3684,
+    "early": 0.3401,
     "late": 0.3018
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
@@ -236,8 +236,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3144,
-    "late": 0.2899
+    "early": 0.2917,
+    "late": 0.2769
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -253,8 +253,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.2996,
-    "late": 0.2632
+    "early": 0.2713,
+    "late": 0.2596
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -270,8 +270,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3864,
-    "late": 0.2834
+    "early": 0.375,
+    "late": 0.2704
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -287,8 +287,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3644,
-    "late": 0.2877
+    "early": 0.3482,
+    "late": 0.2807
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -304,8 +304,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3826,
-    "late": 0.3125
+    "early": 0.3712,
+    "late": 0.2993
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -321,8 +321,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3482,
-    "late": 0.3028
+    "early": 0.332,
+    "late": 0.2958
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -338,8 +338,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3636,
-    "late": 0.2614
+    "early": 0.3523,
+    "late": 0.2484
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -355,25 +355,25 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3441,
-    "late": 0.2491
+    "early": 0.3279,
+    "late": 0.2456
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
    "pass": true
   },
   "CPL08_s1": {
-   "trades": 1235,
+   "trades": 1232,
    "zero_trade_folds": [],
    "folds_bad_log": [],
    "entry_overlap_vs_g03": {
     "early": 1.0,
-    "late": 0.9884
+    "late": 0.9898
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3636,
-    "late": 0.3039
+    "early": 0.3447,
+    "late": 0.2805
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -389,8 +389,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3765,
-    "late": 0.2711
+    "early": 0.3401,
+    "late": 0.2676
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -406,8 +406,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3598,
-    "late": 0.2941
+    "early": 0.3409,
+    "late": 0.2745
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -423,8 +423,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.332,
-    "late": 0.2667
+    "early": 0.3117,
+    "late": 0.2632
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -440,8 +440,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3636,
-    "late": 0.3453
+    "early": 0.3485,
+    "late": 0.3322
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -457,8 +457,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.3725,
-    "late": 0.3404
+    "early": 0.3563,
+    "late": 0.3333
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -814,8 +814,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.5038,
-    "late": 0.3909
+    "early": 0.4848,
+    "late": 0.3746
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -831,7 +831,7 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4818,
+    "early": 0.4737,
     "late": 0.3684
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
@@ -848,8 +848,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.5038,
-    "late": 0.3907
+    "early": 0.4886,
+    "late": 0.3742
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -865,8 +865,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4939,
-    "late": 0.4049
+    "early": 0.4899,
+    "late": 0.3979
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -882,8 +882,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.5303,
-    "late": 0.3909
+    "early": 0.5227,
+    "late": 0.3746
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -899,8 +899,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.5304,
-    "late": 0.393
+    "early": 0.5101,
+    "late": 0.3895
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -916,8 +916,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4318,
-    "late": 0.3485
+    "early": 0.4205,
+    "late": 0.3453
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -933,8 +933,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4089,
-    "late": 0.3439
+    "early": 0.3927,
+    "late": 0.3404
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -950,8 +950,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4697,
-    "late": 0.4007
+    "early": 0.4583,
+    "late": 0.3974
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -967,8 +967,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4575,
-    "late": 0.407
+    "early": 0.4453,
+    "late": 0.3965
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -984,8 +984,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.5379,
-    "late": 0.4309
+    "early": 0.5152,
+    "late": 0.4243
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -1001,8 +1001,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4696,
-    "late": 0.3965
+    "early": 0.4656,
+    "late": 0.393
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -1018,8 +1018,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4886,
-    "late": 0.3562
+    "early": 0.4811,
+    "late": 0.3464
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -1035,7 +1035,7 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4939,
+    "early": 0.4858,
     "late": 0.3368
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
@@ -1052,8 +1052,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4811,
-    "late": 0.3693
+    "early": 0.4659,
+    "late": 0.3627
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -1069,8 +1069,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.5142,
-    "late": 0.3662
+    "early": 0.4899,
+    "late": 0.3627
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -1086,8 +1086,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4773,
-    "late": 0.3856
+    "early": 0.4583,
+    "late": 0.3791
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -1103,8 +1103,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.4818,
-    "late": 0.3579
+    "early": 0.4656,
+    "late": 0.3544
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -1120,8 +1120,8 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.5114,
-    "late": 0.4658
+    "early": 0.5,
+    "late": 0.456
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
    "stake_ratio_full_vs_disagree": 2.0,
@@ -1137,7 +1137,7 @@
    },
    "agree_without_decision": 0,
    "downgrade_share": {
-    "early": 0.5425,
+    "early": 0.5182,
     "late": 0.4421
    },
    "stake_ratio_downgraded_vs_disagree": 1.0,
@@ -1147,24 +1147,24 @@
  },
  "share_match": {
   "C_s1_early": {
-   "arm": 0.3523,
-   "placebo_mean": 0.3693,
-   "ratio": 1.048
+   "arm": 0.3333,
+   "placebo_mean": 0.3508,
+   "ratio": 1.052
   },
   "C_s1_late": {
-   "arm": 0.2997,
-   "placebo_mean": 0.2975,
-   "ratio": 0.993
+   "arm": 0.2866,
+   "placebo_mean": 0.2824,
+   "ratio": 0.985
   },
   "C_s2_early": {
-   "arm": 0.3401,
-   "placebo_mean": 0.3526,
-   "ratio": 1.037
+   "arm": 0.3158,
+   "placebo_mean": 0.3287,
+   "ratio": 1.041
   },
   "C_s2_late": {
-   "arm": 0.2982,
-   "placebo_mean": 0.287,
-   "ratio": 0.962
+   "arm": 0.2912,
+   "placebo_mean": 0.2824,
+   "ratio": 0.97
   },
   "M_s1_early": {
    "arm": 0.322,
@@ -1187,25 +1187,25 @@
    "ratio": 0.95
   },
   "B_s1_early": {
-   "arm": 0.4811,
-   "placebo_mean": 0.4936,
-   "ratio": 1.026
+   "arm": 0.4697,
+   "placebo_mean": 0.4795,
+   "ratio": 1.021
   },
   "B_s1_late": {
-   "arm": 0.4007,
-   "placebo_mean": 0.393,
+   "arm": 0.3909,
+   "placebo_mean": 0.3835,
    "ratio": 0.981
   },
   "B_s2_early": {
-   "arm": 0.4777,
-   "placebo_mean": 0.4874,
-   "ratio": 1.02
+   "arm": 0.4656,
+   "placebo_mean": 0.4737,
+   "ratio": 1.017
   },
   "B_s2_late": {
-   "arm": 0.3965,
-   "placebo_mean": 0.3817,
-   "ratio": 0.963
+   "arm": 0.393,
+   "placebo_mean": 0.3782,
+   "ratio": 0.962
   }
  },
- "pass": false
+ "pass": true
 }
