@@ -1,0 +1,49 @@
+{
+ "title": "Kraken maker E2, 1-minute check: g03 and E2 re-run on f00-f14 (seeds 1 and 2) with freqtrade's --timeframe-detail 1m on Kraken's 1-minute archive candles",
+ "date": "2026-12-16",
+ "user": "2026-12-16: 'continue with the E2 tasks. OK to download' (the follow-up named in preregistration_part2.json rule.meaning: 'if one is kept, a 1-minute-data check of the fill timing is the follow-up (needs a download, user's permission)').",
+ "label": "PROVISIONAL (walk-forward f00-f14, two seeds). Execution only; signals, stakes, thresholds and models are g03's. The f16 blind fold of the kept candidates is separate and needs data to about 2027-03-06.",
+ "question": "When entry fills, E2's fallback and every exit are simulated minute by minute inside the 15-minute bars, does E2 still beat g03 (both simulated the same way) in both halves on both seeds, after Kraken fees?",
+ "why": "The 15-minute candle cannot say in what order things happened inside a bar: when the post-only bid filled, whether a stop or take-profit came before or after, or (for g03 as well) where inside the bar a trailing stop or take-profit was reached. With 1m detail freqtrade walks the bar minute by minute.",
+ "data": {
+  "source": "Kraken's official OHLCVT archive (Kraken_OHLCVT_Full.zip, the same archive as the 15m data), members <SYM>USD_1.csv for the 10 traded pairs, read by HTTP range (research/venue_kraken/remote_zip.py; 455.9 MB transferred, zip CRC32 checked); BTC/ETH are model inputs only and need no detail data",
+  "files": "user_data/data/kraken_priced/<SYM>_USDT-1m.feather (research/kraken_maker/m1.py convert; manifest_1m.json), to 2026-09-30. No-trade minutes are filled at the previous close with zero volume, as convert.py does for 15m and as freqtrade itself does on load",
+  "agreement": "seen before registering: traded 1m bars rebuild the backtested 15m bars exactly (open, high, low, close 100 %, volume within 1 % 100 %) on the test span 2023-01-01..2026-09-07, every pair"
+ },
+ "books": {
+  "g03_1m": "kn_g03_1m (seed 1) / kn_g03_1m_2 (seed 2): g03's plans (kn_cs_aro_g03 / kn_cs_aro_g03r2), class NNNC_CS_ARO_KN_G03, config config_wf_krk_1m.json = config_wf_krk.json + timeframe_detail 1m only",
+  "E2_1m": "kn_mke2_1m / kn_mke2_1m_2: E2's plans, class NNNC_CS_ARO_KN_G03_MKE2M (= MKE2, its own sidecar), config config_wf_krk_mk_1m.json = config_wf_krk_mk.json + timeframe_detail 1m only",
+  "models": "model keys equal g03's on every fold and seed (keys: none differing)"
+ },
+ "code_changes": {
+  "bar_end_guard": "NNNC/_mk_exec.py adjust_order_price: with detail candles freqtrade asks on every minute, so E2 acts (fallback) only once the order's 15-minute bar has closed. A no-op on 15m candles: smoke E2 seed 1 f04 on 15m, all 162 trades identical to the committed kn_mke2 record.",
+  "gap_fill": "NNNC/_mk_exec.py _mk_patch_fill (detail backtests only, entry orders of long trades only): freqtrade fills a limit order only if its price lies inside a candle (low <= price <= high). On 1m candles price can step THROUGH a resting bid between two minutes (one minute ends above it, the next trades wholly below), which on the exchange fills the bid. Such an order is filled at its own price, logged as 'gapfill'. Without it, the smoke run left 25 orders unfilled whose bar's 1m lows had reached them (in-bar fill share 47 % vs 75 % on 15m); with it, every reached order filled in its bar and none unreached (136 / 0), in-bar fill share 74.7 % vs 75.3 % on 15m. Stops, exits, g03's entries and every 15m backtest are unchanged (the 15m smoke above was rerun with the patch: identical)."
+ },
+ "realism_note": "With detail the order is priced at the first minute's open; if that minute had no trade, that is the previous close (what a live bot sees at the bar start) rather than the bar's first trade, so a few posted prices differ from the 15m run (18 of 187 orders on the smoke fold).",
+ "metric": "as Part 2: %/yr at a fixed 10,000 USD wallet, Kraken Pro fee tiers by the book's traded notional (research/venue_kraken/tiers.py); E2 entries filled before their bar closed pay the maker fee and no half-spread, every other leg the taker fee and 2 bp; g03 all taker; early f00-f07 / late f08-f14. All-taker readouts reported.",
+ "instrument": [
+  "1m data: every pair to >= 2026-09-07; traded-minute high and low agree with the 15m bars on >= 99 % of test-span bars",
+  "every book: 15 folds with trades; arm logs show the Kraken datadir, g03's model key and the book's 1m config",
+  "entry overlap with the same book at 15m (committed Part 2 records) >= 0.85 per half",
+  "E2_1m: Part 2's entry checks (price and rounded order rate below the bar open, no first-bar fill above the 15m low, fill at the order rate, touch-only share <= 15 %, untraded fallbacks explained by the volume check and traded ones not); every fallback exactly at the bar close and filled at the 1m open there; an order fills in its bar iff a 1m low in the bar reached it; every gap fill at the order price; at least one maker fill after minute 0 (detail active)",
+  "any failure -> INCONCLUSIVE, no P&L read"
+ ],
+ "rule": {
+  "E2": "KEPT: E2_1m beats g03_1m in BOTH halves on BOTH seeds; DROPPED otherwise (no placebo tier: E2 removes no trades by design).",
+  "reported_not_filters": "gains vs g03 at 1m next to the Part 2 gains at 15m; each book's change 15m -> 1m; seed means; worthwhile (> 10 %/yr both halves); all-taker readouts; gap-fill share; maker fill minute quartiles; exits inside the entry bar.",
+  "meaning": "KEPT: E2 stays a candidate for the f16 blind fold, and its 15m Part 2 figures are not an artefact of the candle. DROPPED: E2 leaves the f16 list; the 15m result is recorded as not surviving 1m simulation."
+ },
+ "procedure": [
+  "convert, plans, keys (done before this file was committed)",
+  "runner research/kraken_maker/run_m1.sh: g03_1m and E2_1m for seeds 1 and 2 (4 runs x 15 folds, CPU, FT_MODEL_EVAL_STRICT=1); check; verdict; commit"
+ ],
+ "seen_before": {
+  "part2": "E2 KEPT on 15m (b26cad2d): %/yr taker basis early / late E2 15.13 / +5.62 (s1), 14.18 / +3.34 (s2) vs g03 13.98 / +0.70, 13.39 / -0.93.",
+  "smoke": "E2 seed 1 fold f04 at 1m from throwaway plans (kn_m1smk1, kn_m1smk15), mechanics only: 175 trades (15m: 162), entry overlap 0.914, 46 fallbacks all at +15 min, maker fills mostly in minute 0 (quartiles 0 / 0 / 2 min), 37 gap fills at the order price. P&L not read; smoke records and plans deleted."
+ },
+ "notes": [
+  "Never touches the bots or recorders. CPU only, existing g03 models, no training. The 1m csv members stay in user_data/data/external/kraken/ohlcvt1 (not committed).",
+  "Fold classes generated by run_folds are not committed."
+ ],
+ "errata": []
+}
