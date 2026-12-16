@@ -51,5 +51,11 @@ If the result taught something portable (an instrument trap, a placebo design fl
 - republish the artifact from `docs/plan-page.html` (the same artifact URL as in `scripts/plan_md.py` PAGE_URL).
 The repo is public: plain words, no pids, account or personal details, the same rules as the research log.
 
-## 7. Report
-Tell the user the result in plain terms (both halves, tier, the cash floor per half, what's next) and the commit hash.
+## 7. Push (owner's standing approval, 2026-12-16)
+After the research log, plan page and outputs are committed: check `git log --oneline origin/master..master` lists
+only what you expect, scan the outgoing diff for secrets (`git diff origin/master master | grep -iE "secret|api[_-]?key|password|PRIVATE KEY|@gmail"`;
+empty `jwt_secret_key` fields are fine), then `git push origin master`. Do not push if the scan finds anything or the
+outgoing commits include something unexpected; tell the owner instead. The repo is public.
+
+## 8. Report
+Tell the user the result in plain terms (both halves, tier, the cash floor per half, what's next), the commit hash and that it was pushed.
