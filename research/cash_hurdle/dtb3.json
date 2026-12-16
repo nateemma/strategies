@@ -1,0 +1,10 @@
+{
+ "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2021-01-01",
+ "series": "DTB3 (3-Month Treasury Bill Secondary Market Rate, Discount Basis, percent, daily)",
+ "fetched": "2026-12-16",
+ "first": "2021-01-04",
+ "last": "2026-12-14",
+ "rows": 1551,
+ "blank": 64,
+ "sha256": "57c3cc7e32bfbf05e6c6d61924389f3c72a44e71d04c099d631e886519932743"
+}

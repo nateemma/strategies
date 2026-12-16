@@ -1,0 +1,563 @@
+{
+ "what": "077: current candidates vs the cash floor (excess over the 3-month T-bill rate of the same days >= 3.0 points per year, in each half)",
+ "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16",
+ "cash_pct": {
+  "early": 5.03,
+  "late": 3.9
+ },
+ "periods": {
+  "early": [
+   "2023-01-01",
+   "2024-12-21"
+  ],
+  "late": [
+   "2024-12-21",
+   "2026-09-07"
+  ]
+ },
+ "rows": [
+  {
+   "candidate": "g03",
+   "venue": "Kraken",
+   "seed": 1,
+   "source": "research/kraken_maker/out/verdict_m1.json",
+   "trades": 1294,
+   "pct_15m": {
+    "early": 13.98,
+    "late": 0.7
+   },
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers, 1-minute simulation, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 11.58,
+      "cash_pct": 5.03,
+      "excess_pts": 6.55,
+      "met": true
+     },
+     "late": {
+      "book_pct": 0.14,
+      "cash_pct": 3.9,
+      "excess_pts": -3.76,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  {
+   "candidate": "g03",
+   "venue": "Kraken",
+   "seed": 2,
+   "source": "research/kraken_maker/out/verdict_m1.json",
+   "trades": 1292,
+   "pct_15m": {
+    "early": 13.39,
+    "late": -0.93
+   },
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers, 1-minute simulation, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 10.96,
+      "cash_pct": 5.03,
+      "excess_pts": 5.93,
+      "met": true
+     },
+     "late": {
+      "book_pct": -3.41,
+      "cash_pct": 3.9,
+      "excess_pts": -7.31,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  {
+   "candidate": "g03",
+   "venue": "Kraken",
+   "seed": "mean",
+   "source": "seed mean of the rows above",
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers, 1-minute simulation, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 11.27,
+      "cash_pct": 5.03,
+      "excess_pts": 6.24,
+      "met": true
+     },
+     "late": {
+      "book_pct": -1.64,
+      "cash_pct": 3.9,
+      "excess_pts": -5.53,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  {
+   "candidate": "E2 maker",
+   "venue": "Kraken",
+   "seed": 1,
+   "source": "research/kraken_maker/out/verdict_m1.json",
+   "trades": 1267,
+   "pct_15m": {
+    "early": 15.13,
+    "late": 5.62
+   },
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers, 1-minute simulation, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 13.62,
+      "cash_pct": 5.03,
+      "excess_pts": 8.59,
+      "met": true
+     },
+     "late": {
+      "book_pct": 2.1,
+      "cash_pct": 3.9,
+      "excess_pts": -1.8,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  {
+   "candidate": "E2 maker",
+   "venue": "Kraken",
+   "seed": 2,
+   "source": "research/kraken_maker/out/verdict_m1.json",
+   "trades": 1262,
+   "pct_15m": {
+    "early": 14.18,
+    "late": 3.34
+   },
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers, 1-minute simulation, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 12.9,
+      "cash_pct": 5.03,
+      "excess_pts": 7.87,
+      "met": true
+     },
+     "late": {
+      "book_pct": -1.88,
+      "cash_pct": 3.9,
+      "excess_pts": -5.78,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  {
+   "candidate": "E2 maker",
+   "venue": "Kraken",
+   "seed": "mean",
+   "source": "seed mean of the rows above",
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers, 1-minute simulation, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 13.26,
+      "cash_pct": 5.03,
+      "excess_pts": 8.23,
+      "met": true
+     },
+     "late": {
+      "book_pct": 0.11,
+      "cash_pct": 3.9,
+      "excess_pts": -3.79,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  {
+   "candidate": "all3k",
+   "venue": "binance.us",
+   "seed": 1,
+   "source": "regime/arms records of plan cs_aro_all3k, seed 1 (evaluation/folds/results_cs_aro_all3k_seed1.json)",
+   "trades": 911,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "binance.us backtest, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 40.77,
+      "cash_pct": 5.03,
+      "excess_pts": 35.74,
+      "met": true,
+      "trades": 399
+     },
+     "late": {
+      "book_pct": 19.6,
+      "cash_pct": 3.9,
+      "excess_pts": 15.71,
+      "met": true,
+      "trades": 512
+     }
+    },
+    "met": true,
+    "provisional": "binance.us backtest costs (0.10 % a side); live US costs not yet in (cost gate)",
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  {
+   "candidate": "all3k",
+   "venue": "binance.us",
+   "seed": 2,
+   "source": "regime/arms records of plan cs_aro_all3k_r2, seed 2 (evaluation/folds/results_cs_aro_all3k_r2_seed2.json)",
+   "trades": 906,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "binance.us backtest, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 39.11,
+      "cash_pct": 5.03,
+      "excess_pts": 34.08,
+      "met": true,
+      "trades": 394
+     },
+     "late": {
+      "book_pct": 21.3,
+      "cash_pct": 3.9,
+      "excess_pts": 17.4,
+      "met": true,
+      "trades": 512
+     }
+    },
+    "met": true,
+    "provisional": "binance.us backtest costs (0.10 % a side); live US costs not yet in (cost gate)",
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  {
+   "candidate": "all3k",
+   "venue": "binance.us",
+   "seed": "mean",
+   "source": "seed mean of the rows above",
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "binance.us backtest, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 39.94,
+      "cash_pct": 5.03,
+      "excess_pts": 34.91,
+      "met": true
+     },
+     "late": {
+      "book_pct": 20.45,
+      "cash_pct": 3.9,
+      "excess_pts": 16.55,
+      "met": true
+     }
+    },
+    "met": true,
+    "provisional": "binance.us backtest costs (0.10 % a side); live US costs not yet in (cost gate)",
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  {
+   "candidate": "cs_aro",
+   "venue": "binance.us",
+   "seed": 1,
+   "source": "regime/arms records of plan cs_aro, seed 1 (evaluation/folds/results_cs_aro_seed1.json)",
+   "trades": 930,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "binance.us backtest, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 20.65,
+      "cash_pct": 5.03,
+      "excess_pts": 15.62,
+      "met": true,
+      "trades": 411
+     },
+     "late": {
+      "book_pct": 11.16,
+      "cash_pct": 3.9,
+      "excess_pts": 7.26,
+      "met": true,
+      "trades": 519
+     }
+    },
+    "met": true,
+    "provisional": "binance.us backtest costs (0.10 % a side); live US costs not yet in (cost gate)",
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  {
+   "candidate": "cs_aro",
+   "venue": "binance.us",
+   "seed": 2,
+   "source": "regime/arms records of plan cs_aro_r2, seed 2 (evaluation/folds/results_cs_aro_r2_seed2.json)",
+   "trades": 930,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "binance.us backtest, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 19.68,
+      "cash_pct": 5.03,
+      "excess_pts": 14.65,
+      "met": true,
+      "trades": 411
+     },
+     "late": {
+      "book_pct": 10.65,
+      "cash_pct": 3.9,
+      "excess_pts": 6.75,
+      "met": true,
+      "trades": 519
+     }
+    },
+    "met": true,
+    "provisional": "binance.us backtest costs (0.10 % a side); live US costs not yet in (cost gate)",
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  {
+   "candidate": "cs_aro",
+   "venue": "binance.us",
+   "seed": "mean",
+   "source": "seed mean of the rows above",
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "binance.us backtest, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 20.16,
+      "cash_pct": 5.03,
+      "excess_pts": 15.13,
+      "met": true
+     },
+     "late": {
+      "book_pct": 10.9,
+      "cash_pct": 3.9,
+      "excess_pts": 7.01,
+      "met": true
+     }
+    },
+    "met": true,
+    "provisional": "binance.us backtest costs (0.10 % a side); live US costs not yet in (cost gate)",
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  {
+   "candidate": "w_free (no model)",
+   "venue": "binance.us",
+   "seed": "-",
+   "source": "regime/arms records of plan w_free, seed 1 (evaluation/folds/results_w_free_seed1.json)",
+   "trades": 981,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "binance.us backtest, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 21.7,
+      "cash_pct": 5.03,
+      "excess_pts": 16.67,
+      "met": true,
+      "trades": 503
+     },
+     "late": {
+      "book_pct": 8.46,
+      "cash_pct": 3.9,
+      "excess_pts": 4.56,
+      "met": true,
+      "trades": 478
+     }
+    },
+    "met": true,
+    "provisional": "binance.us backtest costs (0.10 % a side); live US costs not yet in (cost gate)",
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  }
+ ],
+ "f15_information_only": {
+  "cash_pct": 4.06,
+  "rows": [
+   {
+    "candidate": "g03",
+    "venue": "Kraken",
+    "seed": 1,
+    "source": "research/forward_f15/out/verdict.json",
+    "cash_floor": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, one 90-day fold",
+     "halves": {
+      "f15": {
+       "book_pct": -24.08,
+       "cash_pct": 4.06,
+       "excess_pts": -28.14,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    }
+   },
+   {
+    "candidate": "g03",
+    "venue": "Kraken",
+    "seed": 2,
+    "source": "research/forward_f15/out/verdict.json",
+    "cash_floor": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, one 90-day fold",
+     "halves": {
+      "f15": {
+       "book_pct": -24.06,
+       "cash_pct": 4.06,
+       "excess_pts": -28.12,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    }
+   },
+   {
+    "candidate": "all3k",
+    "venue": "binance.us",
+    "seed": "1",
+    "source": "research/forward_f15/out/verdict.json",
+    "trades": 86,
+    "cash_floor": {
+     "margin_pts": 3.0,
+     "basis": "binance.us backtest, one 90-day fold",
+     "halves": {
+      "f15": {
+       "book_pct": 45.91,
+       "cash_pct": 4.06,
+       "excess_pts": 41.85,
+       "met": true
+      }
+     },
+     "met": true,
+     "provisional": "binance.us backtest costs (0.10 % a side); live US costs not yet in (cost gate)",
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    }
+   },
+   {
+    "candidate": "all3k",
+    "venue": "binance.us",
+    "seed": "2",
+    "source": "research/forward_f15/out/verdict.json",
+    "trades": 85,
+    "cash_floor": {
+     "margin_pts": 3.0,
+     "basis": "binance.us backtest, one 90-day fold",
+     "halves": {
+      "f15": {
+       "book_pct": 35.17,
+       "cash_pct": 4.06,
+       "excess_pts": 31.11,
+       "met": true
+      }
+     },
+     "met": true,
+     "provisional": "binance.us backtest costs (0.10 % a side); live US costs not yet in (cost gate)",
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    }
+   },
+   {
+    "candidate": "cs_aro",
+    "venue": "binance.us",
+    "seed": "1",
+    "source": "research/forward_f15/out/verdict.json",
+    "trades": 88,
+    "cash_floor": {
+     "margin_pts": 3.0,
+     "basis": "binance.us backtest, one 90-day fold",
+     "halves": {
+      "f15": {
+       "book_pct": 8.77,
+       "cash_pct": 4.06,
+       "excess_pts": 4.71,
+       "met": true
+      }
+     },
+     "met": true,
+     "provisional": "binance.us backtest costs (0.10 % a side); live US costs not yet in (cost gate)",
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    }
+   },
+   {
+    "candidate": "cs_aro",
+    "venue": "binance.us",
+    "seed": "2",
+    "source": "research/forward_f15/out/verdict.json",
+    "trades": 88,
+    "cash_floor": {
+     "margin_pts": 3.0,
+     "basis": "binance.us backtest, one 90-day fold",
+     "halves": {
+      "f15": {
+       "book_pct": 10.27,
+       "cash_pct": 4.06,
+       "excess_pts": 6.21,
+       "met": true
+      }
+     },
+     "met": true,
+     "provisional": "binance.us backtest costs (0.10 % a side); live US costs not yet in (cost gate)",
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    }
+   },
+   {
+    "candidate": "w_free (no model)",
+    "venue": "binance.us",
+    "seed": "-",
+    "source": "research/forward_f15/out/verdict.json",
+    "trades": 120,
+    "cash_floor": {
+     "margin_pts": 3.0,
+     "basis": "binance.us backtest, one 90-day fold",
+     "halves": {
+      "f15": {
+       "book_pct": 10.44,
+       "cash_pct": 4.06,
+       "excess_pts": 6.38,
+       "met": true
+      }
+     },
+     "met": true,
+     "provisional": "binance.us backtest costs (0.10 % a side); live US costs not yet in (cost gate)",
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    }
+   }
+  ]
+ }
+}

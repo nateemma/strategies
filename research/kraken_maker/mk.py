@@ -377,6 +377,13 @@ def verdict() -> int:
             d["tier"] = "KEPT" if comp else "DROPPED"
         doc["arms"][a] = d
     doc["g03_seed_mean"] = {e: round((v("g03_s1", e) + v("g03_s2", e)) / 2, 2) for e in H}
+    # 077 cash floor (specs/077-cash-hurdle-goals): excess over the T-bill rate of the same days >= 3 points, each half
+    from research.cash_hurdle.cash import add_floor
+
+    basis = "Kraken fee tiers, 15-minute candles, 10,000 USD wallet"
+    doc["cash_floor"] = {b: add_floor({e: v(b, e) for e in H}, basis=basis)
+                         for b in [f"{a}_s{s}" for a in ("g03", *comps) for s in (1, 2)]}
+    doc["cash_floor"].update({f"{a}_seed_mean": add_floor(doc["arms"][a]["seed_mean"], basis=basis) for a in comps})
     (OUT / "verdict_part2.json").write_text(json.dumps(doc, indent=1) + "\n")
     print(json.dumps({k: x for k, x in doc.items() if k != "books_pct_per_year"}, indent=1))
     return 0

@@ -116,5 +116,133 @@
   "s1": false,
   "s2": false
  },
- "tier": "KEPT"
+ "tier": "KEPT",
+ "cash_floor": {
+  "g03_1m_s1": {
+   "margin_pts": 3.0,
+   "basis": "Kraken fee tiers, 1-minute simulation, 10,000 USD wallet",
+   "halves": {
+    "early": {
+     "book_pct": 11.58,
+     "cash_pct": 5.03,
+     "excess_pts": 6.55,
+     "met": true
+    },
+    "late": {
+     "book_pct": 0.14,
+     "cash_pct": 3.9,
+     "excess_pts": -3.76,
+     "met": false
+    }
+   },
+   "met": false,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "g03_1m_s2": {
+   "margin_pts": 3.0,
+   "basis": "Kraken fee tiers, 1-minute simulation, 10,000 USD wallet",
+   "halves": {
+    "early": {
+     "book_pct": 10.96,
+     "cash_pct": 5.03,
+     "excess_pts": 5.93,
+     "met": true
+    },
+    "late": {
+     "book_pct": -3.41,
+     "cash_pct": 3.9,
+     "excess_pts": -7.31,
+     "met": false
+    }
+   },
+   "met": false,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "E2_1m_s1": {
+   "margin_pts": 3.0,
+   "basis": "Kraken fee tiers, 1-minute simulation, 10,000 USD wallet",
+   "halves": {
+    "early": {
+     "book_pct": 13.62,
+     "cash_pct": 5.03,
+     "excess_pts": 8.59,
+     "met": true
+    },
+    "late": {
+     "book_pct": 2.1,
+     "cash_pct": 3.9,
+     "excess_pts": -1.8,
+     "met": false
+    }
+   },
+   "met": false,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "E2_1m_s2": {
+   "margin_pts": 3.0,
+   "basis": "Kraken fee tiers, 1-minute simulation, 10,000 USD wallet",
+   "halves": {
+    "early": {
+     "book_pct": 12.9,
+     "cash_pct": 5.03,
+     "excess_pts": 7.87,
+     "met": true
+    },
+    "late": {
+     "book_pct": -1.88,
+     "cash_pct": 3.9,
+     "excess_pts": -5.78,
+     "met": false
+    }
+   },
+   "met": false,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "g03_1m_seed_mean": {
+   "margin_pts": 3.0,
+   "basis": "Kraken fee tiers, 1-minute simulation, 10,000 USD wallet",
+   "halves": {
+    "early": {
+     "book_pct": 11.27,
+     "cash_pct": 5.03,
+     "excess_pts": 6.24,
+     "met": true
+    },
+    "late": {
+     "book_pct": -1.64,
+     "cash_pct": 3.9,
+     "excess_pts": -5.54,
+     "met": false
+    }
+   },
+   "met": false,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "E2_1m_seed_mean": {
+   "margin_pts": 3.0,
+   "basis": "Kraken fee tiers, 1-minute simulation, 10,000 USD wallet",
+   "halves": {
+    "early": {
+     "book_pct": 13.26,
+     "cash_pct": 5.03,
+     "excess_pts": 8.23,
+     "met": true
+    },
+    "late": {
+     "book_pct": 0.11,
+     "cash_pct": 3.9,
+     "excess_pts": -3.79,
+     "met": false
+    }
+   },
+   "met": false,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  }
+ }
 }
