@@ -263,8 +263,8 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
    "title": "Doing next",
    "items": [
     {
-     "text": "Entry-side crash fixes are exhausted: skipping (079), smaller stakes and a cap on open crash trades (080) all did worse than random. The late-half loss is the FIRST entries into a crash; next fix (owner to choose): wait deeper into a crash before entering, or an exit rule for crash entries.",
-     "rel": "080 crash exposure"
+     "text": "Crash-entry fixes so far all did worse than random: skipping (079), smaller stakes and a cap on open crash trades (080), waiting out a crash's first hour or a tighter backstop in its first 2 hours (081). The late-half loss is the first entries into a crash, and they are also the best entries; next fix (owner to choose): an exit rule for crash entries that keeps the recovery, or new information that tells the crash entries that recover from those that don't.",
+     "rel": "081 crash timing"
     },
     {
      "text": "Keep this page in step with the research log after every verdict, and push.",
@@ -347,7 +347,7 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
   {
    "name": "Kraken book",
    "state": "progress",
-   "note": "Main line (proposed). Passes the cash floor early, misses it late. The late gap is 13 crash stop-outs (-16 to -18 %/yr). Skipping crash entries, tightening the backstop (079), smaller crash stakes or a cap on open crash trades (080) all made both halves worse; the loss sits in the first entries into a crash."
+   "note": "Main line (proposed). Passes the cash floor early, misses it late. The late gap is 13 crash stop-outs (-16 to -18 %/yr). Skipping crash entries, tightening the backstop (079), smaller crash stakes or a cap on open crash trades (080), delaying or tightening the first crash entries (081) all made both halves worse; the loss sits in the first entries into a crash."
   },
   {
    "name": "binance.us NNNC",
@@ -403,6 +403,10 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
   }
  ],
  "recent": [
+  {
+   "date": "17 Dec",
+   "text": "Kraken crash-entry timing (081) DROPPED: waiting out the first hour of a crash, a -15 % backstop for entries in its first 2 hours, and both together all lost in both halves; the delay did worse than delaying random signals by the same amount. The first hour of a crash holds the edge."
+  },
   {
    "date": "16 Dec",
    "text": "Kraken crash exposure (080) DROPPED: half stakes on crash entries and a cap of 3 open crash trades both lost in both halves and did worse than random cuts of the same size. The later entries in a crash are the best ones."
