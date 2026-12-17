@@ -1,0 +1,51 @@
+{
+ "title": "081 Kraken crash-entry timing on g03 f00-f14 (seeds 1 and 2): D = wait out the first hour of a crash; E = -15 % backstop for entries in the first 2 hours of a crash; DE = both; 10 placebos per D and E arm and seed",
+ "date": "2026-12-17",
+ "user": "2026-12-17: 'do 3 (both)' -- after 080, offered: (1) wait for the crash to deepen (delay, not skip), (2) a tighter exit for early crash entries only, (3) both together, if each holds on its own.",
+ "label": "PROVISIONAL (walk-forward f00-f14, two seeds). Entry timing (D) or the grace backstop of early-crash entries (E) only; signals, stakes, thresholds, models and every other exit are g03's. A kept arm then gets a 2022 check, a 1-minute run stacked with E2, and joins the f16 blind fold; adoption is a separate decision.",
+ "question": "079/080: crash entries are the book's edge, the pile-on (later) crash entries are the best, and the big grace-backstop losses are mostly the first entries into a crash. Does treating the start of a crash differently -- waiting it out (D), or a tighter backstop on early crash entries (E), or both (DE) -- beat g03 in both halves on both seeds after Kraken fees, and beat the same change applied to random entries?",
+ "crash": "079's A1 flag, unchanged (research/kraken_crash/flags_A1.json: >= 5 of the 10 traded pairs with a 4-hour return <= -5 % at the bar or any of the 7 bars before it). Episode: a run of flagged bars; it starts at a flagged bar with no flagged bar in the 2 hours before it (235 episodes 2023-2026). Signal bar = entry candle - 15 minutes. Windows fixed here: D 1 hour, E 2 hours from the episode start; E level -0.15 (the framework's default grace level, the level 079's B used on every trade).",
+ "arms": {
+  "D": "NNNC_CS_ARO_KN_G03_CTD = CrashTimingMixin (NNNC/_crash_timing.py, CT_DELAY_H 1) + g03: entry-signal bars in the first hour of an episode are removed (get_entry_conditions). A signal still on after that hour enters then, as it would live (a delay; a signal that ends inside the hour is skipped).",
+  "E": "NNNC_CS_ARO_KN_G03_CTE (CT_EARLY_H 2, CT_LEVEL -0.15): a trade whose signal bar is in the first 2 hours of an episode gets the -0.15 grace backstop at its fill instead of g03's -0.27 (custom_stoploss, max of the two); the 24-hour grace window and the stops after it are g03's.",
+  "DE": "NNNC_CS_ARO_KN_G03_CTDE: both. With the first hour removed, E's tighter backstop falls on entries in the second hour of an episode.",
+  "common": "Plans copied from kn_cs_aro_g03 (seed 1) / kn_cs_aro_g03r2 (seed 2), thresholds per seed; config_wf_krk.json (15-minute candles, Kraken data); model keys equal to g03's on every fold and seed (keys: none differing, all 92 books)."
+ },
+ "placebos": {
+  "D": "10 classes NNNC_CS_ARO_KN_G03_CTD_PL01..10: the first hour of a whole signal run is removed iff sha256('ct|D|seed|pair|ISO run start') as a uniform < q, q = the share of g03's trades (per fold and model seed) whose signal bar is in a D window. Same change (a 1-hour delay), random runs instead of crash starts.",
+  "E": "10 classes NNNC_CS_ARO_KN_G03_CTE_PL01..10: a trade gets the -0.15 backstop iff sha256('ct|E|seed|pair|ISO open') < q, q = the share of g03's trades whose signal bar is in an E window. Same change (one trade's backstop), random trades.",
+  "shares": "q written by `timing.py plans` before any arm ran, from g03's trade timings only (NNNC/NNNC_CS_ARO_KN_G03_CT_SHARE.py): D 0-0.43 per fold (early ~0.26, late ~0.26 of trades), E 0-0.86 (early ~0.49, late ~0.35).",
+  "DE": "no placebos of its own (it is the sum of two placebo-tested parts)."
+ },
+ "comparators": "g03 at the same seed (all taker). DE also against D and E.",
+ "metric": "%/yr at a fixed 10,000 USD wallet, Kraken Pro fee tiers by the book's traded notional (research/kraken_maker/mk.py pct), all taker legs (+2 bp each); early f00-f07 / late f08-f14. The 077 cash floor is reported per arm, seed and seed mean; grace stop-outs worse than -12 % per book and half are reported.",
+ "instrument": [
+  "every book: 15 folds with trades; fold logs show the Kraken datadir and g03's model key",
+  "D, DE: no trade with its signal bar in a D window; of g03's entries outside D windows >= 0.95 also entries of the arm, per half (D only)",
+  "D placebos: some bars removed; mean share of g03's trades whose signal bar was removed / the arm's within 0.5-1.5 per seed and half",
+  "E, DE: the trades given -0.15 are exactly the arm's trades with signal bars in an E window (none outside, none missed); at least one grace stop-out among them; entry overlap with g03 >= 0.85 per half (E; DE >= 0.5)",
+  "E placebos: some trades tightened; mean tightened share / the arm's within 0.5-1.5 per seed and half; entry overlap >= 0.85",
+  "any failure -> INCONCLUSIVE, no P&L read"
+ ],
+ "rule": {
+  "D, E": "KEPT: beats g03 in BOTH halves on BOTH seeds AND on each seed beats >= 6 of its 10 placebos in at least one half. KEPT_STRONG: KEPT and beats all 10 placebos in both halves on both seeds. DROPPED otherwise.",
+  "DE": "KEPT only if D and E are both at least KEPT, and DE beats g03, D and E in both halves on both seeds. Otherwise DROPPED (its figures reported).",
+  "reported_not_filters": "gains vs g03 per seed and half; seed means; cash floor (077); sorted placebo figures; grace stop-outs; touched / tightened shares.",
+  "meaning": "A kept arm: 2022 check, a 1-minute run stacked with E2, then f16. If DE is KEPT it goes forward; otherwise the kept single arm with the larger seed-mean late gain."
+ },
+ "procedure": [
+  "plans, shares and keys (done before this file was committed: keys none differing)",
+  "runner research/kraken_timing/run_timing.sh: D, E, DE x seeds 1, 2 (6 runs, CPU, FT_MLX_DEVICE=cpu, FT_MODEL_EVAL_STRICT=1); 40 placebo runs; check; verdict; commit"
+ ],
+ "seen_before": {
+  "080": "(1deb18c8) S (half stake at flagged entries) 6.96 / -2.62 %/yr seed means, K (cap of 3 open crash trades) 7.06 / -5.69, vs g03 13.69 / -0.12; S beat 0-1, K 0 of 10 placebos; K's placebo (random crash runs removed) beat the cap. Late grace stop-outs worse than -20 %: g03 13 (about -2.8k USD), S 13, K 11.",
+  "079": "(8acb5862) removing A1-flagged entries 1.41 / -6.12; backstop -0.15 on every trade (B) 10.02 / -9.22.",
+  "timings": "g03 trade timings only (no P&L): of 541 early / 688 late trades (seed 1), 143 / 181 have signal bars in the first hour of an episode and 265 / 240 in the first two hours; 54 / 52 episodes entered. Seed 2 near-identical. The 1 h and 2 h windows were the ones proposed to the user in the 080 report, fixed before these counts were taken; the counts only confirmed the windows are not empty.",
+  "smoke": "throwaway plans, seed 1, fold f11, mechanics only: DE removed 250 signal bars touching 58 of g03's 259 trades (q 0.224), no entry in a D window, tightened exactly the 71 trades in E windows, 4 grace stop-outs at -0.15; D placebo 01 touched 45 of 259; E placebo 01 tightened 62 of 262, 3 stop-outs at -0.15. A sidecar-reading bug in timing.py (mixed row types) was fixed. P&L not read; smoke plans, results, arm logs and sidecars deleted."
+ },
+ "notes": [
+  "Never touches the bots or recorders. CPU only, existing g03 models, no training, no downloads.",
+  "Fold classes generated by run_folds are not committed."
+ ],
+ "errata": []
+}
