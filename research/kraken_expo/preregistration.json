@@ -1,0 +1,48 @@
+{
+ "title": "080 Kraken crash-exposure limits on g03 f00-f14 (seeds 1 and 2): S = half stake on entries at crash-flagged signal bars; K = cap of 3 open crash-entered trades; 10 placebos per arm and seed",
+ "date": "2026-12-16",
+ "user": "2026-12-16: 'smaller stakes during a crash and a cap on open trades both sound feasible. test both of those' (after 079: crash guards and the -15 % backstop DROPPED).",
+ "label": "PROVISIONAL (walk-forward f00-f14, two seeds). Stakes (S) or the entries refused by the cap (K) only; signals, tags, thresholds, exits and models are g03's. A kept arm then gets a 2022 check, a 1-minute run stacked with E2, and joins the f16 blind fold; adoption is a separate decision.",
+ "question": "Keeping crash entries (079: they are the book's edge) but limiting the exposure taken in them -- halving their stakes (S) or capping how many are open at once (K) -- does it beat g03 in both halves on both seeds after Kraken fees, and beat the same exposure cut made at random?",
+ "crash": "079's A1 flag, unchanged (research/kraken_crash/flags_A1.json): a signal bar is flagged when >= 5 of the 10 traded pairs have a 4-hour return <= -5 % at that bar or any of the 7 bars before it. Signal bar = entry candle - 15 minutes. One definition, fixed here; A2 is not tested.",
+ "arms": {
+  "S": "NNNC_CS_ARO_KN_G03_CES = CrashExposureMixin (NNNC/_crash_expo.py, CE_MODE 'S', CE_SCALE 0.5) + g03: an entry at a flagged signal bar gets 0.5 x the stake g03's width sizer gives it (agree 1200 -> 600, disagree 600 -> 300 USD; never below the exchange minimum). Every entry is still taken.",
+  "K": "NNNC_CS_ARO_KN_G03_CEK (CE_MODE 'K', CE_K 3): at a flagged signal bar, the entry is refused (confirm_trade_entry) while >= 3 open trades were themselves entered at flagged signal bars. A refused signal may enter on a later bar (when the flag clears or a crash trade closes), as it would live. Unflagged entries are never refused.",
+  "common": "Plans copied from kn_cs_aro_g03 (seed 1) / kn_cs_aro_g03r2 (seed 2), thresholds per seed; config_wf_krk.json (15-minute candles, Kraken data); model keys equal to g03's on every fold and seed (keys: none differing, all 44 books)."
+ },
+ "placebos": {
+  "S": "10 classes NNNC_CS_ARO_KN_G03_CES_PL01..10: an entry's stake is halved iff sha256('ce|S|seed|pair|ISO signal') as a uniform < q, q = the arm's realised share of trades whose stake was halved, per fold and model seed (NNNC_CS_ARO_KN_G03_CE_SHARE.py, written by `share S` after the arms). Same unit (one entry's stake), random entries.",
+  "K": "10 classes NNNC_CS_ARO_KN_G03_CEK_PL01..10: the flagged bars of an A1-flagged signal run are removed (the 079 A1 unit, applied to a random subset of flagged runs) iff sha256('ce|K|seed|pair|ISO run start') < q, q = min(1, K's removed-trade share / 079 A1's removed-trade share) per fold and seed. Asks whether WHICH crash entries the cap refuses (the pile-on) matters, against removing the same share of crash entries at random."
+ },
+ "comparators": "g03 at the same seed (all taker).",
+ "metric": "%/yr at a fixed 10,000 USD wallet, Kraken Pro fee tiers by the book's traded notional (research/kraken_maker/mk.py pct), all taker legs (+2 bp each); early f00-f07 / late f08-f14. Fixed-wallet basis: S lowers exposure and its placebos lower it by the same share, so the placebo rank is the control for exposure. The 077 cash floor is reported per arm, seed and seed mean; backstop stop-outs (24-hour grace, worse than -20 %) per book and half are reported.",
+ "instrument": [
+  "every book: 15 folds with trades; fold logs show the Kraken datadir and g03's model key",
+  "S: some stakes halved; stakes halved exactly on the trades entered at flagged signal bars (none unflagged, none flagged left full); max stake at a flagged entry <= 600; entry overlap with g03 >= 0.9 per half",
+  "S placebos: some stakes halved; entry overlap >= 0.9; mean halved share / the arm's within 0.5-1.5 per seed and half",
+  "K: some cap refusals; no trade entered at a flagged bar while >= 3 crash-entered trades were open (from the arm's own trades); of g03's entries at unflagged bars >= 0.95 also entries of the arm, per half",
+  "K placebos: some runs removed; mean removed-trade share / the arm's within 0.5-1.5 per seed and half (halves where the arm removes < 2 % exempt)",
+  "any failure -> INCONCLUSIVE, no P&L read"
+ ],
+ "rule": {
+  "S, K": "KEPT: beats g03 in BOTH halves on BOTH seeds AND on each seed beats >= 6 of its 10 placebos in at least one half. KEPT_STRONG: KEPT and beats all 10 placebos in both halves on both seeds. DROPPED otherwise.",
+  "reported_not_filters": "gains vs g03 per seed and half; seed means; cash floor (077); placebo figures sorted; backstop stop-outs; halved / removed shares.",
+  "meaning": "A kept arm: 2022 check, a 1-minute run stacked with E2, then f16. Both kept: the one with the larger seed-mean gain in the late half goes forward; reported together."
+ },
+ "procedure": [
+  "plans and keys (done before this file was committed: keys none differing)",
+  "runner research/kraken_expo/run_expo.sh: S, K x seeds 1, 2 (4 runs, CPU, FT_MLX_DEVICE=cpu, FT_MODEL_EVAL_STRICT=1); share 1, share 2; 40 placebo runs; check; verdict; commit"
+ ],
+ "seen_before": {
+  "079": "(8acb5862) removing entries at A1-flagged bars: A1 1.41 / -6.12 %/yr seed means vs g03 13.69 / -0.12, beat 0-1 of 10 random-run placebos; A2 7.44 / -3.15; backstop -15 % 10.02 / -9.22. So crash entries are net profitable in BOTH halves; S halves them and is expected to give up some profit: whether it gives up less than halving random entries is the question the placebos answer.",
+  "073": "(DROPPED) M: agree stake downgraded to the disagree stake when the median pair's 24-hour return <= -8 % -- lost in every half; C: a cap on FULL stakes within 1 hour -- lost too. S differs: the 4-hour breadth flag, every entry, a 0.5 scale; K differs: it caps concurrent crash-entered trades, not stake size.",
+  "pile_up": "g03 trade timings only (no P&L), seed 1: of its entries at flagged bars, early 334: 235 / 194 / 151 / 127 / 69 had >= 1 / 2 / 3 / 4 / 6 other crash-entered trades open; late 308: 231 / 173 / 135 / 107 / 58. K = 3 was fixed from these counts (cuts the pile-on tail, leaves most crash entries).",
+  "stakes": "g03 stakes are 1200 (agree) or 600 (disagree), smaller when the wallet binds.",
+  "smoke": "throwaway plans, seed 1, fold f11, mechanics only, temporary placebo share 0.3: S halved exactly the 107 trades entered at flagged bars (stakes 300 / 600), none else; K: 493 refused attempts (retries of the same signals bar by bar), 0 entries over the cap, crash entries 103 -> 50, trades 259 -> 212; S placebo halved 79 of 269; K placebo removed 33 of 117 flagged runs. P&L not read; smoke plans, results, arm logs and sidecars deleted."
+ },
+ "notes": [
+  "Never touches the bots or recorders. CPU only, existing g03 models, no training, no downloads.",
+  "Fold classes generated by run_folds are not committed."
+ ],
+ "errata": []
+}
