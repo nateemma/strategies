@@ -1,0 +1,5 @@
+# Fast-suite failures that predate the Stop hook (2026-12-17). The Stop hook blocks only on failures NOT listed here.
+# Remove a line when its test is fixed.
+Framework/tests/test_exit_policy_single_source.py::test_exit_parameter_references_match_allowlist
+Framework/tests/test_model_key_audit.py::test_every_multiply_defined_name_is_classified_exactly_once[attributes]
+Framework/tests/test_model_key_audit.py::test_every_multiply_defined_name_is_classified_exactly_once[methods]

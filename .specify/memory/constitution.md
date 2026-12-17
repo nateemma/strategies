@@ -1,7 +1,14 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version change: 1.1.0 → 1.2.0
+Version change: 1.2.0 → 1.2.1 (2026-12-17)
+Bump rationale: PATCH. Clarification under Governance: during /speckit.implement an ambiguity is
+recorded and unblocked tasks continue; the agent asks only when no task can proceed (so the
+global "if unclear, stop and ask" guidance cannot stall an implement run). No principle changed.
+Follow-up TODOs: none. Mechanical checks for the Repository and Code Constraints now live in
+docs/AGENT_CHECKS.md (hooks, deny rules, git hooks); the constraints themselves are unchanged.
+
+Previous: 1.1.0 → 1.2.0
 Bump rationale: MINOR. Principle XI materially refined from evidence (057 M1/M2): a fixed,
 input-only, per-column affine scaler used identically live may be shared across folds if
 its fit span is recorded; every other fitted artefact stays per fold. No principle removed
@@ -247,7 +254,11 @@ incompatible governance changes, principle removals, or redefinitions that inval
 work. MINOR for a new principle or materially expanded guidance. PATCH for clarifications,
 wording, and non-semantic refinements.
 
+**Ambiguity during implementation.** During `/speckit.implement`, an ambiguity is recorded in
+`tasks.md` and work continues on the tasks it does not block; the agent asks only when no task can
+proceed. Questions about scope belong in `/speckit.clarify`, before implementation starts.
+
 **Runtime guidance.** Day-to-day conventions that are not governance live in `AGENT_GUIDE.md`
 and in project memory. Those are subordinate to this document and MUST NOT contradict it.
 
-**Version**: 1.2.0 | **Ratified**: 2026-09-02 | **Last Amended**: 2026-11-17
+**Version**: 1.2.1 | **Ratified**: 2026-09-02 | **Last Amended**: 2026-12-17

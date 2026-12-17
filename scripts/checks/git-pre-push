@@ -1,0 +1,14 @@
+#!/bin/zsh
+# git pre-push (installed by scripts/checks/install_git_hooks.sh; docs/AGENT_CHECKS.md): refuse to publish commits that
+# add a home-directory path (the repo is public). stdin: <local ref> <local sha> <remote ref> <remote sha> per ref.
+R=$(git rev-parse --show-toplevel)
+PY="${R:h:h}/.venv/bin/python"
+Z=0000000000000000000000000000000000000000
+rc=0
+while read lref lsha rref rsha; do
+  [[ $lsha == $Z ]] && continue
+  if [[ $rsha == $Z ]]; then base=$(git merge-base $lsha origin/master 2>/dev/null) || base=$(git rev-list --max-parents=0 $lsha | tail -1); else base=$rsha; fi
+  "$PY" "$R/scripts/checks/agent_checks.py" range "$base..$lsha" || rc=1
+done
+[[ $rc == 0 ]] || echo "pre-push: home-directory paths in the outgoing commits -- scrub them (repo-relative paths) and commit again" >&2
+exit $rc

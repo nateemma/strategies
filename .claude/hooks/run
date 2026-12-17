@@ -1,0 +1,5 @@
+#!/bin/zsh
+# Hook launcher (docs/AGENT_CHECKS.md): run <name> -> the freqtrade venv's python on .claude/hooks/<name>.py, stdin passed
+# through. Resolves its own location, so the same file serves sessions started in the outer checkout or in this repo.
+H=${0:A:h}
+exec "${H:h:h:h:h}/.venv/bin/python" "$H/$1.py"

@@ -119,3 +119,6 @@ research/flh/runs/*/folds/
 research/flh/runs/*/plan.json
 research/wfilter/results/*.feather
 research/xsel/results/*.feather
+
+# Claude Code hook state (per-session edited-file lists; docs/AGENT_CHECKS.md)
+.claude/hooks/.state/

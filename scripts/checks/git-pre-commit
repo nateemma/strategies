@@ -1,0 +1,6 @@
+#!/bin/zsh
+# git pre-commit (installed by scripts/checks/install_git_hooks.sh; docs/AGENT_CHECKS.md): the agent checks on what this
+# commit adds (staged content vs HEAD). Covers commits made by scripts and runner chains too, which Claude Code hooks never
+# see. Bypass for a reviewed exception: git commit --no-verify.
+R=$(git rev-parse --show-toplevel)
+exec "${R:h:h}/.venv/bin/python" "$R/scripts/checks/agent_checks.py" staged

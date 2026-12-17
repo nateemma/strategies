@@ -201,9 +201,8 @@ fills gaps. So:
 - Give every arm its own json copied from the parent's, **unless** the parent has none
   (e.g. `NNMT_MLX`), in which case the arm should also have none — that is the matching config.
 
-**Parameter dicts on a subclass must MERGE with the parent's.** A fresh `buy_params = {...}` (or
-any dict-valued class setting) silently drops every parent key you did not repeat. This once ran
-a strategy with its stop-loss grace disabled. Build from the parent: `{**Parent.x, "k": v}`.
+**Parameter dicts on a subclass must MERGE with the parent's** *(enforced for `*_params`, AGT001)*:
+`{**Parent.x, "k": v}`. A fresh literal drops every parent key; it once ran stop-loss grace disabled.
 
 **`test_strat.sh` exits 0 even when training crashed.** The only reliable check is whether the
 weights exist (`scripts/model_index.py key <CLS>` prints whether they do).
@@ -385,23 +384,22 @@ Consequences:
 
 ## Operational rules
 
-- **Run everything sequentially: one training or backtest chain at a time.** Two concurrent jobs
-  put load 60 on 14 cores and finished slower than serialising; parallel trainers have caused
-  out-of-memory kills and Metal faults; concurrent runs can cross-contaminate the arm archive.
-  Check `ps` before starting one.
-- **Never `pkill -9 -f freqtrade`** — that pattern matches the live `freqtrade trade` dry run.
-  Use `pkill -9 -f 'freqtrade backtesting'`, or kill by PID after checking `ps`. `TaskStop` does
-  not kill process trees.
-- **Only the nested `user_data/strategies` repo is ours**; the outer freqtrade checkout is
-  upstream. Commit directly to `master` there.
-- **Never `git add -A` / `git add .`** — files are edited concurrently outside the agent session.
-  Stage only the files your change touched, and check `git status` first.
-- **`Framework/` stays strategy-agnostic.** Strategy-specific behaviour registers at runtime
-  from the strategy; no pair-specific code anywhere.
+Rules marked *(enforced)* are checked by hooks, deny rules or git hooks -- see `docs/AGENT_CHECKS.md`.
+
+- **One training or backtest chain at a time** *(enforced: the Bash hook refuses a second launch;
+  `AGENT_ALLOW_PARALLEL=1` for a CPU-only job that is safe beside it)*. Parallel trainers caused OOM
+  kills and Metal faults; concurrent runs can cross-contaminate the arm archive.
+- **Never kill by pattern** *(enforced: `pkill` / `killall` denied)* -- `freqtrade` patterns match the
+  live dry runs. Kill by PID after checking `ps`. `TaskStop` does not kill process trees.
+- **Only `user_data/strategies` is ours; commit to its `master`** *(enforced: no commit/push in the
+  outer checkout)*.
+- **Stage only the files your change touched** *(enforced: `git add -A/./-u`, `git commit -a` denied)* --
+  files are edited concurrently outside the agent session; check `git status` first.
+- **`Framework/` stays strategy-agnostic** *(imports of strategy families enforced, AGT002)*; no
+  pair-specific code anywhere.
 - **New switches default OFF and byte-identical when off**; adopting one as a default is the
   owner's decision, not the experiment's.
-- **Never run `setup.sh -i`** to upgrade freqtrade (it wipes `.venv`); use
-  `scripts/upgrade_freqtrade.sh`.
+- **Never `setup.sh -i`** *(enforced: denied)* -- it wipes `.venv`; use `scripts/upgrade_freqtrade.sh`.
 
 ---
 
