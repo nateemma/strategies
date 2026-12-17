@@ -47,7 +47,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 **Doing next**
 
-- Crash-entry fixes so far all did worse than random: skipping (079), smaller stakes and a cap on open crash trades (080), waiting out a crash's first hour or a tighter backstop in its first 2 hours (081). The late-half loss is the first entries into a crash, and they are also the best entries; next fix (owner to choose): an exit rule for crash entries that keeps the recovery, or new information that tells the crash entries that recover from those that don't. _(081 crash timing)_
+- Kraken crash hold (082) KEPT: crash entries keep the -27 % backstop instead of the -5 % cut after 24 h. Next: its 2022 check (Kraken models trained on 2023-26, tested on 2022's quarters; a BTC bear switch as fallback if it misses the 2022 risk goals), then a 1-minute run with maker entries (E2) and the f16 blind fold. _(082 crash hold)_
 - Keep this page in step with the research log after every verdict, and push. _(record-result skill)_
 
 **When it arrives**
@@ -76,7 +76,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 | Track | State | Notes |
 |---|---|---|
-| Kraken book | **in progress** | Main line (proposed). Passes the cash floor early, misses it late. The late gap is 13 crash stop-outs (-16 to -18 %/yr). Skipping crash entries, tightening the backstop (079), smaller crash stakes or a cap on open crash trades (080), delaying or tightening the first crash entries (081) all made both halves worse; the loss sits in the first entries into a crash. |
+| Kraken book | **in progress** | Main line (proposed). Passes the cash floor early, misses it late. The late gap is 13 crash stop-outs (-16 to -18 %/yr). Skipping crash entries, tightening the backstop (079), smaller crash stakes or a cap on open crash trades (080), delaying or tightening the first crash entries (081) all made both halves worse. Holding crash entries through the crash instead of cutting them at -5 % after 24 h (082) lifts the book to 15.0 / 5.4 %/yr: KEPT, pending its 2022 check; the late half is still 1.5 points short of the cash floor. |
 | binance.us NNNC | open | Suspended until the cost gate opens (~8 Jan). all3k is the best book there; US depth is the limit. |
 | Bear-market robustness | open | 2022 drawdown misses by ~2 points. Price-only fixes (profit lock, cascade cap, regime gates, DVOL, option flow) all failed; needs new information. |
 | Better models | open | 058 forward-label harness: 103 + 5 cells, all MODEL_FAIL; on these inputs the model is close to a band-width sort. New inputs, not new architectures. |
@@ -93,6 +93,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 ## Recent results
 
+- **17 Dec:** Kraken crash hold (082) KEPT: letting crash entries ride out the crash (no -5 % cut after the 24-hour grace window; the -27 % backstop and the book's own exits stay) gives 15.0 / 5.4 %/yr against g03's 13.7 / -0.1, in both halves on both seeds, and beats holding random trades in the late half (10 of 10). The late half still misses the cash floor by 1.5 points.
 - **17 Dec:** Kraken crash-entry timing (081) DROPPED: waiting out the first hour of a crash, a -15 % backstop for entries in its first 2 hours, and both together all lost in both halves; the delay did worse than delaying random signals by the same amount. The first hour of a crash holds the edge.
 - **16 Dec:** Kraken crash exposure (080) DROPPED: half stakes on crash entries and a cap of 3 open crash trades both lost in both halves and did worse than random cuts of the same size. The later entries in a crash are the best ones.
 - **16 Dec:** Kraken crash guard (079) DROPPED: skipping new entries while the market falls (breadth or BTC) lost in both halves and to random removal of the same trades; a -15 % backstop lost too. Crash-time entries earn more than they lose.

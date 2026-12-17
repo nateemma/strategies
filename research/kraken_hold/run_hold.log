@@ -294,3 +294,5 @@ instrument PASS
   "late": -0.12
  }
 }
+=== done Thu Dec 17 12:16:58 PST 2026
+vm.swapusage: total = 2048.00M  used = 1019.75M  free = 1028.25M  (encrypted)
