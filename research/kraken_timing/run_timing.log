@@ -1,0 +1,599 @@
+=== keys Thu Dec 17 06:27:12 PST 2026
+model keys differing from g03's: none
+=== arms Thu Dec 17 06:27:19 PST 2026
+[06:30:47] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_ctd_seed1.json
+[06:34:15] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_ctd_2_seed2.json
+[06:37:49] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_cte_seed1.json
+[06:41:35] DONE 15/15 folds in 3.8 min -> evaluation/folds/results_kn_cte_2_seed2.json
+[06:45:08] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_ctde_seed1.json
+[06:48:41] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_ctde_2_seed2.json
+=== placebos Thu Dec 17 06:48:41 PST 2026
+[06:52:15] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_ctd_pl01_seed1.json
+[06:55:51] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_ctd_pl01_2_seed2.json
+[06:59:31] DONE 15/15 folds in 3.7 min -> evaluation/folds/results_kn_ctd_pl02_seed1.json
+[07:03:16] DONE 15/15 folds in 3.7 min -> evaluation/folds/results_kn_ctd_pl02_2_seed2.json
+[07:06:57] DONE 15/15 folds in 3.7 min -> evaluation/folds/results_kn_ctd_pl03_seed1.json
+[07:10:32] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_ctd_pl03_2_seed2.json
+[07:14:06] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_ctd_pl04_seed1.json
+[07:17:42] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_ctd_pl04_2_seed2.json
+[07:21:17] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_ctd_pl05_seed1.json
+[07:24:54] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_ctd_pl05_2_seed2.json
+[07:28:27] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_ctd_pl06_seed1.json
+[07:32:01] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_ctd_pl06_2_seed2.json
+[07:35:34] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_ctd_pl07_seed1.json
+[07:39:07] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_ctd_pl07_2_seed2.json
+[07:42:40] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_ctd_pl08_seed1.json
+[07:46:11] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_ctd_pl08_2_seed2.json
+[07:49:42] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_ctd_pl09_seed1.json
+[07:53:14] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_ctd_pl09_2_seed2.json
+[07:56:45] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_ctd_pl10_seed1.json
+[08:00:16] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_ctd_pl10_2_seed2.json
+[08:03:48] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl01_seed1.json
+[08:07:19] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl01_2_seed2.json
+[08:10:50] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl02_seed1.json
+[08:14:21] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl02_2_seed2.json
+[08:17:52] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl03_seed1.json
+[08:21:23] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl03_2_seed2.json
+[08:24:56] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl04_seed1.json
+[08:28:26] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl04_2_seed2.json
+[08:31:57] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl05_seed1.json
+[08:35:27] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl05_2_seed2.json
+[08:38:58] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl06_seed1.json
+[08:42:30] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl06_2_seed2.json
+[08:46:02] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl07_seed1.json
+[08:49:35] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl07_2_seed2.json
+[08:53:08] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_cte_pl08_seed1.json
+[08:56:39] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl08_2_seed2.json
+[09:00:14] DONE 15/15 folds in 3.6 min -> evaluation/folds/results_kn_cte_pl09_seed1.json
+[09:03:46] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl09_2_seed2.json
+[09:07:18] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl10_seed1.json
+[09:10:49] DONE 15/15 folds in 3.5 min -> evaluation/folds/results_kn_cte_pl10_2_seed2.json
+=== check Thu Dec 17 09:10:49 PST 2026
+D_s1 {"trades": 1165, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.6303, "late": 0.7151}, "entries_in_delay_window": 0, "g03_outside_window_kept": {"early": 0.8568, "late": 0.9704}, "g03_touched_share": {"early": 0.2643, "late": 0.2631}, "pass": false}
+D_s2 {"trades": 1167, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.634, "late": 0.7077}, "entries_in_delay_window": 0, "g03_outside_window_kept": {"early": 0.8618, "late": 0.9607}, "g03_touched_share": {"early": 0.2643, "late": 0.2634}, "pass": false}
+E_s1 {"trades": 1271, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9945, "late": 0.9782}, "tight_share": {"early": 0.4726, "late": 0.3484}, "grace_stops_tight": 28, "tight_not_in_window": 0, "window_not_tight": 0, "pass": true}
+E_s2 {"trades": 1271, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9963, "late": 0.9841}, "tight_share": {"early": 0.4708, "late": 0.3484}, "grace_stops_tight": 28, "tight_not_in_window": 0, "window_not_tight": 0, "pass": true}
+DE_s1 {"trades": 1208, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.6303, "late": 0.7035}, "entries_in_delay_window": 0, "g03_outside_window_kept": {"early": 0.8568, "late": 0.9546}, "g03_touched_share": {"early": 0.2643, "late": 0.2631}, "tight_share": {"early": 0.42, "late": 0.3309}, "grace_stops_tight": 23, "tight_not_in_window": 0, "window_not_tight": 0, "pass": false}
+DE_s2 {"trades": 1207, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.634, "late": 0.699}, "entries_in_delay_window": 0, "g03_outside_window_kept": {"early": 0.8618, "late": 0.9489}, "g03_touched_share": {"early": 0.2643, "late": 0.2634}, "tight_share": {"early": 0.4212, "late": 0.329}, "grace_stops_tight": 23, "tight_not_in_window": 0, "window_not_tight": 0, "pass": false}
+DPL01_s1 {"trades": 1142, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7412, "late": 0.7413}, "g03_touched_share": {"early": 0.2163, "late": 0.2297}, "pass": true}
+DPL01_s2 {"trades": 1140, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7449, "late": 0.7438}, "g03_touched_share": {"early": 0.2163, "late": 0.2287}, "pass": true}
+DPL02_s1 {"trades": 1136, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7468, "late": 0.7122}, "g03_touched_share": {"early": 0.2163, "late": 0.2515}, "pass": true}
+DPL02_s2 {"trades": 1136, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7486, "late": 0.7149}, "g03_touched_share": {"early": 0.2163, "late": 0.2489}, "pass": true}
+DPL03_s1 {"trades": 1126, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7726, "late": 0.7078}, "g03_touched_share": {"early": 0.1959, "late": 0.2515}, "pass": true}
+DPL03_s2 {"trades": 1127, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7726, "late": 0.7077}, "g03_touched_share": {"early": 0.1959, "late": 0.2518}, "pass": true}
+DPL04_s1 {"trades": 1149, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7357, "late": 0.7485}, "g03_touched_share": {"early": 0.2311, "late": 0.2224}, "pass": true}
+DPL04_s2 {"trades": 1151, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7357, "late": 0.7554}, "g03_touched_share": {"early": 0.2311, "late": 0.22}, "pass": true}
+DPL05_s1 {"trades": 1146, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7486, "late": 0.7078}, "g03_touched_share": {"early": 0.2181, "late": 0.2558}, "pass": true}
+DPL05_s2 {"trades": 1147, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7486, "late": 0.7106}, "g03_touched_share": {"early": 0.2181, "late": 0.2547}, "pass": true}
+DPL06_s1 {"trades": 1137, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7172, "late": 0.7035}, "g03_touched_share": {"early": 0.2421, "late": 0.266}, "pass": true}
+DPL06_s2 {"trades": 1140, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7172, "late": 0.7019}, "g03_touched_share": {"early": 0.2421, "late": 0.2648}, "pass": true}
+DPL07_s1 {"trades": 1138, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7043, "late": 0.7485}, "g03_touched_share": {"early": 0.2403, "late": 0.2195}, "pass": true}
+DPL07_s2 {"trades": 1139, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7079, "late": 0.7467}, "g03_touched_share": {"early": 0.2403, "late": 0.2185}, "pass": true}
+DPL08_s1 {"trades": 1123, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7079, "late": 0.7078}, "g03_touched_share": {"early": 0.2458, "late": 0.2529}, "pass": true}
+DPL08_s2 {"trades": 1125, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7079, "late": 0.7135}, "g03_touched_share": {"early": 0.2458, "late": 0.2518}, "pass": true}
+DPL09_s1 {"trades": 1133, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7153, "late": 0.7282}, "g03_touched_share": {"early": 0.2274, "late": 0.2355}, "pass": true}
+DPL09_s2 {"trades": 1136, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7227, "late": 0.7236}, "g03_touched_share": {"early": 0.2274, "late": 0.2388}, "pass": true}
+DPL10_s1 {"trades": 1149, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7227, "late": 0.7108}, "g03_touched_share": {"early": 0.2274, "late": 0.2427}, "pass": true}
+DPL10_s2 {"trades": 1153, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.7264, "late": 0.7192}, "g03_touched_share": {"early": 0.2274, "late": 0.2373}, "pass": true}
+EPL01_s1 {"trades": 1259, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9963, "late": 0.9869}, "tight_share": {"early": 0.4731, "late": 0.3224}, "grace_stops_tight": 24, "pass": true}
+EPL01_s2 {"trades": 1263, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9963, "late": 0.9884}, "tight_share": {"early": 0.4731, "late": 0.3262}, "grace_stops_tight": 24, "pass": true}
+EPL02_s1 {"trades": 1255, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9982, "late": 0.9927}, "tight_share": {"early": 0.5081, "late": 0.3486}, "grace_stops_tight": 25, "pass": true}
+EPL02_s2 {"trades": 1259, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9982, "late": 0.9971}, "tight_share": {"early": 0.5081, "late": 0.3494}, "grace_stops_tight": 25, "pass": true}
+EPL03_s1 {"trades": 1260, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9963, "late": 0.9869}, "tight_share": {"early": 0.4747, "late": 0.3867}, "grace_stops_tight": 23, "pass": true}
+EPL03_s2 {"trades": 1264, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9963, "late": 0.9884}, "tight_share": {"early": 0.4747, "late": 0.3845}, "grace_stops_tight": 23, "pass": true}
+EPL04_s1 {"trades": 1261, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9945, "late": 0.9767}, "tight_share": {"early": 0.4588, "late": 0.367}, "grace_stops_tight": 28, "pass": true}
+EPL04_s2 {"trades": 1261, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9945, "late": 0.9826}, "tight_share": {"early": 0.4588, "late": 0.3713}, "grace_stops_tight": 28, "pass": true}
+EPL05_s1 {"trades": 1253, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9982, "late": 0.9869}, "tight_share": {"early": 0.5136, "late": 0.3529}, "grace_stops_tight": 25, "pass": true}
+EPL05_s2 {"trades": 1257, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9982, "late": 0.9884}, "tight_share": {"early": 0.5136, "late": 0.3523}, "grace_stops_tight": 25, "pass": true}
+EPL06_s1 {"trades": 1263, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9945, "late": 0.9869}, "tight_share": {"early": 0.4776, "late": 0.3598}, "grace_stops_tight": 27, "pass": true}
+EPL06_s2 {"trades": 1266, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9945, "late": 0.987}, "tight_share": {"early": 0.4776, "late": 0.3583}, "grace_stops_tight": 27, "pass": true}
+EPL07_s1 {"trades": 1269, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9982, "late": 0.9869}, "tight_share": {"early": 0.5018, "late": 0.3568}, "grace_stops_tight": 30, "pass": true}
+EPL07_s2 {"trades": 1270, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9982, "late": 0.9841}, "tight_share": {"early": 0.5018, "late": 0.3577}, "grace_stops_tight": 30, "pass": true}
+EPL08_s1 {"trades": 1273, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9945, "late": 0.9898}, "tight_share": {"early": 0.4795, "late": 0.3596}, "grace_stops_tight": 35, "pass": true}
+EPL08_s2 {"trades": 1277, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9945, "late": 0.9855}, "tight_share": {"early": 0.4795, "late": 0.3645}, "grace_stops_tight": 35, "pass": true}
+EPL09_s1 {"trades": 1257, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9963, "late": 0.9826}, "tight_share": {"early": 0.4855, "late": 0.3904}, "grace_stops_tight": 24, "pass": true}
+EPL09_s2 {"trades": 1262, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9963, "late": 0.9855}, "tight_share": {"early": 0.4855, "late": 0.3904}, "grace_stops_tight": 25, "pass": true}
+EPL10_s1 {"trades": 1273, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9982, "late": 0.9797}, "tight_share": {"early": 0.5027, "late": 0.3445}, "grace_stops_tight": 32, "pass": true}
+EPL10_s2 {"trades": 1274, "zero_trade_folds": [], "folds_bad_log": [], "entry_overlap_vs_g03": {"early": 0.9982, "late": 0.987}, "tight_share": {"early": 0.5027, "late": 0.3427}, "grace_stops_tight": 32, "pass": true}
+share match {"D_s1_early": {"arm": 0.2643, "placebo_mean": 0.2261, "ratio": 0.855}, "D_s1_late": {"arm": 0.2631, "placebo_mean": 0.2428, "ratio": 0.923}, "D_s2_early": {"arm": 0.2643, "placebo_mean": 0.2261, "ratio": 0.855}, "D_s2_late": {"arm": 0.2634, "placebo_mean": 0.2415, "ratio": 0.917}, "E_s1_early": {"arm": 0.4726, "placebo_mean": 0.4875, "ratio": 1.032}, "E_s1_late": {"arm": 0.3484, "placebo_mean": 0.3589, "ratio": 1.03}, "E_s2_early": {"arm": 0.4708, "placebo_mean": 0.4875, "ratio": 1.036}, "E_s2_late": {"arm": 0.3484, "placebo_mean": 0.3597, "ratio": 1.033}} 
+instrument FAIL
+*** instrument failed -- INCONCLUSIVE, no P&L read (research/kraken_timing/out/instrument.json) -- stopping Thu Dec 17 09:11:04 PST 2026
+D_s1 {"trades": 1165, "zero_trade_folds": [], "folds_bad_log": [], ... "entries_in_delay_window": 0, "displaced_pair_busy": {"early": 52, "late": 10}, "g03_outside_window_kept": {"early": 0.9855, "late": 0.9899}, "g03_touched_share": {"early": 0.2643, "late": 0.2631}, "pass": true}
+D_s2 {"trades": 1167, "zero_trade_folds": [], "folds_bad_log": [], ... "entries_in_delay_window": 0, "displaced_pair_busy": {"early": 52, "late": 13}, "g03_outside_window_kept": {"early": 0.9913, "late": 0.9859}, "g03_touched_share": {"early": 0.2643, "late": 0.2634}, "pass": true}
+DE_s1 {"trades": 1208, "zero_trade_folds": [], "folds_bad_log": [], ... "entries_in_delay_window": 0, "displaced_pair_busy": {"early": 53, "late": 16}, "g03_outside_window_kept": {"early": 0.9884, "late": 0.9857}, "g03_touched_share": {"early": 0.2643, "late": 0.2631}, "tight_share": {"early": 0.42, "late": 0.3309}, "grace_stops_tight": 23, "tight_not_in_window": 0, "window_not_tight": 0, "pass": true}
+DE_s2 {"trades": 1207, "zero_trade_folds": [], "folds_bad_log": [], ... "entries_in_delay_window": 0, "displaced_pair_busy": {"early": 53, "late": 17}, "g03_outside_window_kept": {"early": 0.9942, "late": 0.9817}, "g03_touched_share": {"early": 0.2643, "late": 0.2634}, "tight_share": {"early": 0.4212, "late": 0.329}, "grace_stops_tight": 23, "tight_not_in_window": 0, "window_not_tight": 0, "pass": true}
+instrument PASS
+{
+ "basis": "%/yr at a fixed 10,000 USD wallet, Kraken fee tiers by the book's volume, all taker (+2 bp per leg); 15-minute candles; early f00-f07 / late f08-f14",
+ "arms": {
+  "D": {
+   "beats_g03_both_halves": {
+    "1": false,
+    "2": false
+   },
+   "gain_vs_g03": {
+    "s1": {
+     "early": -7.17,
+     "late": -2.96
+    },
+    "s2": {
+     "early": -8.01,
+     "late": -3.73
+    }
+   },
+   "seed_mean": {
+    "early": 6.09,
+    "late": -3.46
+   },
+   "cash_floor": {
+    "s1": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 6.81,
+       "cash_pct": 5.03,
+       "excess_pts": 1.78,
+       "met": false
+      },
+      "late": {
+       "book_pct": -2.26,
+       "cash_pct": 3.9,
+       "excess_pts": -6.16,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "s2": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 5.38,
+       "cash_pct": 5.03,
+       "excess_pts": 0.35,
+       "met": false
+      },
+      "late": {
+       "book_pct": -4.66,
+       "cash_pct": 3.9,
+       "excess_pts": -8.56,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "seed_mean": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 6.09,
+       "cash_pct": 5.03,
+       "excess_pts": 1.06,
+       "met": false
+      },
+      "late": {
+       "book_pct": -3.46,
+       "cash_pct": 3.9,
+       "excess_pts": -7.36,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    }
+   },
+   "placebo_ranks": {
+    "s1_early": {
+     "beats": 0,
+     "arm": 6.81,
+     "placebos_sorted": [
+      10.27,
+      11.67,
+      11.94,
+      12.39,
+      12.8,
+      13.37,
+      13.43,
+      13.97,
+      14.46,
+      15.27
+     ]
+    },
+    "s1_late": {
+     "beats": 0,
+     "arm": -2.26,
+     "placebos_sorted": [
+      -2.16,
+      -2.12,
+      -0.31,
+      -0.22,
+      -0.1,
+      0.55,
+      0.87,
+      1.03,
+      1.04,
+      2.05
+     ]
+    },
+    "s2_early": {
+     "beats": 0,
+     "arm": 5.38,
+     "placebos_sorted": [
+      10.21,
+      11.45,
+      11.72,
+      11.93,
+      12.15,
+      12.26,
+      12.62,
+      13.36,
+      14.09,
+      14.58
+     ]
+    },
+    "s2_late": {
+     "beats": 1,
+     "arm": -4.66,
+     "placebos_sorted": [
+      -5.2,
+      -3.9,
+      -3.25,
+      -2.7,
+      -2.36,
+      -1.6,
+      -1.42,
+      -1.22,
+      -0.61,
+      -0.13
+     ]
+    }
+   },
+   "placebo_rule_both_seeds": false,
+   "tier": "DROPPED"
+  },
+  "E": {
+   "beats_g03_both_halves": {
+    "1": false,
+    "2": false
+   },
+   "gain_vs_g03": {
+    "s1": {
+     "early": -2.37,
+     "late": -3.04
+    },
+    "s2": {
+     "early": -2.81,
+     "late": -4.07
+    }
+   },
+   "seed_mean": {
+    "early": 11.09,
+    "late": -3.67
+   },
+   "cash_floor": {
+    "s1": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 11.61,
+       "cash_pct": 5.03,
+       "excess_pts": 6.58,
+       "met": true
+      },
+      "late": {
+       "book_pct": -2.34,
+       "cash_pct": 3.9,
+       "excess_pts": -6.24,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "s2": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 10.58,
+       "cash_pct": 5.03,
+       "excess_pts": 5.55,
+       "met": true
+      },
+      "late": {
+       "book_pct": -5.0,
+       "cash_pct": 3.9,
+       "excess_pts": -8.9,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "seed_mean": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 11.09,
+       "cash_pct": 5.03,
+       "excess_pts": 6.06,
+       "met": true
+      },
+      "late": {
+       "book_pct": -3.67,
+       "cash_pct": 3.9,
+       "excess_pts": -7.57,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    }
+   },
+   "placebo_ranks": {
+    "s1_early": {
+     "beats": 1,
+     "arm": 11.61,
+     "placebos_sorted": [
+      11.46,
+      11.72,
+      12.13,
+      12.18,
+      12.22,
+      12.75,
+      12.82,
+      13.02,
+      13.15,
+      13.89
+     ]
+    },
+    "s1_late": {
+     "beats": 7,
+     "arm": -2.34,
+     "placebos_sorted": [
+      -5.43,
+      -5.31,
+      -3.41,
+      -3.33,
+      -3.24,
+      -2.76,
+      -2.61,
+      -0.7,
+      -0.58,
+      0.04
+     ]
+    },
+    "s2_early": {
+     "beats": 0,
+     "arm": 10.58,
+     "placebos_sorted": [
+      10.93,
+      11.1,
+      11.16,
+      11.21,
+      11.65,
+      11.79,
+      12.11,
+      12.38,
+      12.42,
+      12.78
+     ]
+    },
+    "s2_late": {
+     "beats": 4,
+     "arm": -5.0,
+     "placebos_sorted": [
+      -8.92,
+      -5.96,
+      -5.79,
+      -5.39,
+      -4.49,
+      -4.48,
+      -4.4,
+      -3.05,
+      -2.52,
+      -2.1
+     ]
+    }
+   },
+   "placebo_rule_both_seeds": false,
+   "tier": "DROPPED"
+  },
+  "DE": {
+   "beats_g03_both_halves": {
+    "1": false,
+    "2": false
+   },
+   "gain_vs_g03": {
+    "s1": {
+     "early": -9.09,
+     "late": -6.32
+    },
+    "s2": {
+     "early": -10.23,
+     "late": -7.97
+    }
+   },
+   "seed_mean": {
+    "early": 4.03,
+    "late": -7.26
+   },
+   "cash_floor": {
+    "s1": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 4.89,
+       "cash_pct": 5.03,
+       "excess_pts": -0.14,
+       "met": false
+      },
+      "late": {
+       "book_pct": -5.62,
+       "cash_pct": 3.9,
+       "excess_pts": -9.52,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "s2": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 3.16,
+       "cash_pct": 5.03,
+       "excess_pts": -1.87,
+       "met": false
+      },
+      "late": {
+       "book_pct": -8.9,
+       "cash_pct": 3.9,
+       "excess_pts": -12.8,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "seed_mean": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 4.03,
+       "cash_pct": 5.03,
+       "excess_pts": -1.0,
+       "met": false
+      },
+      "late": {
+       "book_pct": -7.26,
+       "cash_pct": 3.9,
+       "excess_pts": -11.16,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    }
+   },
+   "beats_parts_both_halves": {
+    "D": {
+     "1": false,
+     "2": false
+    },
+    "E": {
+     "1": false,
+     "2": false
+    }
+   },
+   "parts_kept": false,
+   "tier": "DROPPED"
+  }
+ },
+ "grace_stop_outs_worse_than_12pct": {
+  "g03_s1": {
+   "early": {
+    "n": 1,
+    "usd": -163.0
+   },
+   "late": {
+    "n": 13,
+    "usd": -2770.0
+   }
+  },
+  "g03_s2": {
+   "early": {
+    "n": 1,
+    "usd": -163.0
+   },
+   "late": {
+    "n": 13,
+    "usd": -2933.0
+   }
+  },
+  "D_s1": {
+   "early": {
+    "n": 1,
+    "usd": -163.0
+   },
+   "late": {
+    "n": 13,
+    "usd": -2934.0
+   }
+  },
+  "D_s2": {
+   "early": {
+    "n": 1,
+    "usd": -163.0
+   },
+   "late": {
+    "n": 13,
+    "usd": -3096.0
+   }
+  },
+  "E_s1": {
+   "early": {
+    "n": 14,
+    "usd": -1802.0
+   },
+   "late": {
+    "n": 25,
+    "usd": -3918.0
+   }
+  },
+  "E_s2": {
+   "early": {
+    "n": 14,
+    "usd": -1893.0
+   },
+   "late": {
+    "n": 25,
+    "usd": -4100.0
+   }
+  },
+  "DE_s1": {
+   "early": {
+    "n": 14,
+    "usd": -1681.0
+   },
+   "late": {
+    "n": 22,
+    "usd": -4045.0
+   }
+  },
+  "DE_s2": {
+   "early": {
+    "n": 14,
+    "usd": -1772.0
+   },
+   "late": {
+    "n": 22,
+    "usd": -4208.0
+   }
+  }
+ },
+ "g03_seed_mean": {
+  "early": 13.69,
+  "late": -0.12
+ }
+}

@@ -1,0 +1,832 @@
+{
+ "basis": "%/yr at a fixed 10,000 USD wallet, Kraken fee tiers by the book's volume, all taker (+2 bp per leg); 15-minute candles; early f00-f07 / late f08-f14",
+ "books_pct_per_year": {
+  "g03_s1": {
+   "trades": 1229,
+   "early": 13.98,
+   "early_all_taker": 13.98,
+   "late": 0.7,
+   "late_all_taker": 0.7
+  },
+  "g03_s2": {
+   "trades": 1232,
+   "early": 13.39,
+   "early_all_taker": 13.39,
+   "late": -0.93,
+   "late_all_taker": -0.93
+  },
+  "D_s1": {
+   "trades": 1165,
+   "early": 6.81,
+   "early_all_taker": 6.81,
+   "late": -2.26,
+   "late_all_taker": -2.26
+  },
+  "D_s2": {
+   "trades": 1167,
+   "early": 5.38,
+   "early_all_taker": 5.38,
+   "late": -4.66,
+   "late_all_taker": -4.66
+  },
+  "E_s1": {
+   "trades": 1271,
+   "early": 11.61,
+   "early_all_taker": 11.61,
+   "late": -2.34,
+   "late_all_taker": -2.34
+  },
+  "E_s2": {
+   "trades": 1271,
+   "early": 10.58,
+   "early_all_taker": 10.58,
+   "late": -5.0,
+   "late_all_taker": -5.0
+  },
+  "DE_s1": {
+   "trades": 1208,
+   "early": 4.89,
+   "early_all_taker": 4.89,
+   "late": -5.62,
+   "late_all_taker": -5.62
+  },
+  "DE_s2": {
+   "trades": 1207,
+   "early": 3.16,
+   "early_all_taker": 3.16,
+   "late": -8.9,
+   "late_all_taker": -8.9
+  },
+  "DPL01_s1": {
+   "trades": 1142,
+   "early": 13.97,
+   "early_all_taker": 13.97,
+   "late": -0.1,
+   "late_all_taker": -0.1
+  },
+  "DPL01_s2": {
+   "trades": 1140,
+   "early": 13.36,
+   "early_all_taker": 13.36,
+   "late": -2.7,
+   "late_all_taker": -2.7
+  },
+  "DPL02_s1": {
+   "trades": 1136,
+   "early": 11.67,
+   "early_all_taker": 11.67,
+   "late": 2.05,
+   "late_all_taker": 2.05
+  },
+  "DPL02_s2": {
+   "trades": 1136,
+   "early": 11.45,
+   "early_all_taker": 11.45,
+   "late": -0.13,
+   "late_all_taker": -0.13
+  },
+  "DPL03_s1": {
+   "trades": 1126,
+   "early": 11.94,
+   "early_all_taker": 11.94,
+   "late": 1.03,
+   "late_all_taker": 1.03
+  },
+  "DPL03_s2": {
+   "trades": 1127,
+   "early": 11.72,
+   "early_all_taker": 11.72,
+   "late": -0.61,
+   "late_all_taker": -0.61
+  },
+  "DPL04_s1": {
+   "trades": 1149,
+   "early": 15.27,
+   "early_all_taker": 15.27,
+   "late": 0.87,
+   "late_all_taker": 0.87
+  },
+  "DPL04_s2": {
+   "trades": 1151,
+   "early": 14.58,
+   "early_all_taker": 14.58,
+   "late": -1.22,
+   "late_all_taker": -1.22
+  },
+  "DPL05_s1": {
+   "trades": 1146,
+   "early": 14.46,
+   "early_all_taker": 14.46,
+   "late": -2.16,
+   "late_all_taker": -2.16
+  },
+  "DPL05_s2": {
+   "trades": 1147,
+   "early": 14.09,
+   "early_all_taker": 14.09,
+   "late": -5.2,
+   "late_all_taker": -5.2
+  },
+  "DPL06_s1": {
+   "trades": 1137,
+   "early": 12.39,
+   "early_all_taker": 12.39,
+   "late": -0.22,
+   "late_all_taker": -0.22
+  },
+  "DPL06_s2": {
+   "trades": 1140,
+   "early": 11.93,
+   "early_all_taker": 11.93,
+   "late": -1.6,
+   "late_all_taker": -1.6
+  },
+  "DPL07_s1": {
+   "trades": 1138,
+   "early": 13.37,
+   "early_all_taker": 13.37,
+   "late": 0.55,
+   "late_all_taker": 0.55
+  },
+  "DPL07_s2": {
+   "trades": 1139,
+   "early": 12.62,
+   "early_all_taker": 12.62,
+   "late": -2.36,
+   "late_all_taker": -2.36
+  },
+  "DPL08_s1": {
+   "trades": 1123,
+   "early": 10.27,
+   "early_all_taker": 10.27,
+   "late": -2.12,
+   "late_all_taker": -2.12
+  },
+  "DPL08_s2": {
+   "trades": 1125,
+   "early": 10.21,
+   "early_all_taker": 10.21,
+   "late": -3.9,
+   "late_all_taker": -3.9
+  },
+  "DPL09_s1": {
+   "trades": 1133,
+   "early": 13.43,
+   "early_all_taker": 13.43,
+   "late": 1.04,
+   "late_all_taker": 1.04
+  },
+  "DPL09_s2": {
+   "trades": 1136,
+   "early": 12.26,
+   "early_all_taker": 12.26,
+   "late": -1.42,
+   "late_all_taker": -1.42
+  },
+  "DPL10_s1": {
+   "trades": 1149,
+   "early": 12.8,
+   "early_all_taker": 12.8,
+   "late": -0.31,
+   "late_all_taker": -0.31
+  },
+  "DPL10_s2": {
+   "trades": 1153,
+   "early": 12.15,
+   "early_all_taker": 12.15,
+   "late": -3.25,
+   "late_all_taker": -3.25
+  },
+  "EPL01_s1": {
+   "trades": 1259,
+   "early": 13.02,
+   "early_all_taker": 13.02,
+   "late": -2.76,
+   "late_all_taker": -2.76
+  },
+  "EPL01_s2": {
+   "trades": 1263,
+   "early": 12.42,
+   "early_all_taker": 12.42,
+   "late": -4.48,
+   "late_all_taker": -4.48
+  },
+  "EPL02_s1": {
+   "trades": 1255,
+   "early": 13.15,
+   "early_all_taker": 13.15,
+   "late": -3.33,
+   "late_all_taker": -3.33
+  },
+  "EPL02_s2": {
+   "trades": 1259,
+   "early": 12.11,
+   "early_all_taker": 12.11,
+   "late": -5.39,
+   "late_all_taker": -5.39
+  },
+  "EPL03_s1": {
+   "trades": 1260,
+   "early": 12.22,
+   "early_all_taker": 12.22,
+   "late": -3.24,
+   "late_all_taker": -3.24
+  },
+  "EPL03_s2": {
+   "trades": 1264,
+   "early": 11.16,
+   "early_all_taker": 11.16,
+   "late": -4.4,
+   "late_all_taker": -4.4
+  },
+  "EPL04_s1": {
+   "trades": 1261,
+   "early": 12.18,
+   "early_all_taker": 12.18,
+   "late": 0.04,
+   "late_all_taker": 0.04
+  },
+  "EPL04_s2": {
+   "trades": 1261,
+   "early": 11.65,
+   "early_all_taker": 11.65,
+   "late": -2.1,
+   "late_all_taker": -2.1
+  },
+  "EPL05_s1": {
+   "trades": 1253,
+   "early": 12.75,
+   "early_all_taker": 12.75,
+   "late": -0.7,
+   "late_all_taker": -0.7
+  },
+  "EPL05_s2": {
+   "trades": 1257,
+   "early": 11.79,
+   "early_all_taker": 11.79,
+   "late": -2.52,
+   "late_all_taker": -2.52
+  },
+  "EPL06_s1": {
+   "trades": 1263,
+   "early": 13.89,
+   "early_all_taker": 13.89,
+   "late": -0.58,
+   "late_all_taker": -0.58
+  },
+  "EPL06_s2": {
+   "trades": 1266,
+   "early": 12.78,
+   "early_all_taker": 12.78,
+   "late": -3.05,
+   "late_all_taker": -3.05
+  },
+  "EPL07_s1": {
+   "trades": 1269,
+   "early": 11.46,
+   "early_all_taker": 11.46,
+   "late": -2.61,
+   "late_all_taker": -2.61
+  },
+  "EPL07_s2": {
+   "trades": 1270,
+   "early": 10.93,
+   "early_all_taker": 10.93,
+   "late": -4.49,
+   "late_all_taker": -4.49
+  },
+  "EPL08_s1": {
+   "trades": 1273,
+   "early": 12.13,
+   "early_all_taker": 12.13,
+   "late": -3.41,
+   "late_all_taker": -3.41
+  },
+  "EPL08_s2": {
+   "trades": 1277,
+   "early": 11.1,
+   "early_all_taker": 11.1,
+   "late": -5.96,
+   "late_all_taker": -5.96
+  },
+  "EPL09_s1": {
+   "trades": 1257,
+   "early": 11.72,
+   "early_all_taker": 11.72,
+   "late": -5.31,
+   "late_all_taker": -5.31
+  },
+  "EPL09_s2": {
+   "trades": 1262,
+   "early": 11.21,
+   "early_all_taker": 11.21,
+   "late": -5.79,
+   "late_all_taker": -5.79
+  },
+  "EPL10_s1": {
+   "trades": 1273,
+   "early": 12.82,
+   "early_all_taker": 12.82,
+   "late": -5.43,
+   "late_all_taker": -5.43
+  },
+  "EPL10_s2": {
+   "trades": 1274,
+   "early": 12.38,
+   "early_all_taker": 12.38,
+   "late": -8.92,
+   "late_all_taker": -8.92
+  }
+ },
+ "arms": {
+  "D": {
+   "beats_g03_both_halves": {
+    "1": false,
+    "2": false
+   },
+   "gain_vs_g03": {
+    "s1": {
+     "early": -7.17,
+     "late": -2.96
+    },
+    "s2": {
+     "early": -8.01,
+     "late": -3.73
+    }
+   },
+   "seed_mean": {
+    "early": 6.09,
+    "late": -3.46
+   },
+   "cash_floor": {
+    "s1": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 6.81,
+       "cash_pct": 5.03,
+       "excess_pts": 1.78,
+       "met": false
+      },
+      "late": {
+       "book_pct": -2.26,
+       "cash_pct": 3.9,
+       "excess_pts": -6.16,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "s2": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 5.38,
+       "cash_pct": 5.03,
+       "excess_pts": 0.35,
+       "met": false
+      },
+      "late": {
+       "book_pct": -4.66,
+       "cash_pct": 3.9,
+       "excess_pts": -8.56,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "seed_mean": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 6.09,
+       "cash_pct": 5.03,
+       "excess_pts": 1.06,
+       "met": false
+      },
+      "late": {
+       "book_pct": -3.46,
+       "cash_pct": 3.9,
+       "excess_pts": -7.36,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    }
+   },
+   "placebo_ranks": {
+    "s1_early": {
+     "beats": 0,
+     "arm": 6.81,
+     "placebos_sorted": [
+      10.27,
+      11.67,
+      11.94,
+      12.39,
+      12.8,
+      13.37,
+      13.43,
+      13.97,
+      14.46,
+      15.27
+     ]
+    },
+    "s1_late": {
+     "beats": 0,
+     "arm": -2.26,
+     "placebos_sorted": [
+      -2.16,
+      -2.12,
+      -0.31,
+      -0.22,
+      -0.1,
+      0.55,
+      0.87,
+      1.03,
+      1.04,
+      2.05
+     ]
+    },
+    "s2_early": {
+     "beats": 0,
+     "arm": 5.38,
+     "placebos_sorted": [
+      10.21,
+      11.45,
+      11.72,
+      11.93,
+      12.15,
+      12.26,
+      12.62,
+      13.36,
+      14.09,
+      14.58
+     ]
+    },
+    "s2_late": {
+     "beats": 1,
+     "arm": -4.66,
+     "placebos_sorted": [
+      -5.2,
+      -3.9,
+      -3.25,
+      -2.7,
+      -2.36,
+      -1.6,
+      -1.42,
+      -1.22,
+      -0.61,
+      -0.13
+     ]
+    }
+   },
+   "placebo_rule_both_seeds": false,
+   "tier": "DROPPED"
+  },
+  "E": {
+   "beats_g03_both_halves": {
+    "1": false,
+    "2": false
+   },
+   "gain_vs_g03": {
+    "s1": {
+     "early": -2.37,
+     "late": -3.04
+    },
+    "s2": {
+     "early": -2.81,
+     "late": -4.07
+    }
+   },
+   "seed_mean": {
+    "early": 11.09,
+    "late": -3.67
+   },
+   "cash_floor": {
+    "s1": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 11.61,
+       "cash_pct": 5.03,
+       "excess_pts": 6.58,
+       "met": true
+      },
+      "late": {
+       "book_pct": -2.34,
+       "cash_pct": 3.9,
+       "excess_pts": -6.24,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "s2": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 10.58,
+       "cash_pct": 5.03,
+       "excess_pts": 5.55,
+       "met": true
+      },
+      "late": {
+       "book_pct": -5.0,
+       "cash_pct": 3.9,
+       "excess_pts": -8.9,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "seed_mean": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 11.09,
+       "cash_pct": 5.03,
+       "excess_pts": 6.06,
+       "met": true
+      },
+      "late": {
+       "book_pct": -3.67,
+       "cash_pct": 3.9,
+       "excess_pts": -7.57,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    }
+   },
+   "placebo_ranks": {
+    "s1_early": {
+     "beats": 1,
+     "arm": 11.61,
+     "placebos_sorted": [
+      11.46,
+      11.72,
+      12.13,
+      12.18,
+      12.22,
+      12.75,
+      12.82,
+      13.02,
+      13.15,
+      13.89
+     ]
+    },
+    "s1_late": {
+     "beats": 7,
+     "arm": -2.34,
+     "placebos_sorted": [
+      -5.43,
+      -5.31,
+      -3.41,
+      -3.33,
+      -3.24,
+      -2.76,
+      -2.61,
+      -0.7,
+      -0.58,
+      0.04
+     ]
+    },
+    "s2_early": {
+     "beats": 0,
+     "arm": 10.58,
+     "placebos_sorted": [
+      10.93,
+      11.1,
+      11.16,
+      11.21,
+      11.65,
+      11.79,
+      12.11,
+      12.38,
+      12.42,
+      12.78
+     ]
+    },
+    "s2_late": {
+     "beats": 4,
+     "arm": -5.0,
+     "placebos_sorted": [
+      -8.92,
+      -5.96,
+      -5.79,
+      -5.39,
+      -4.49,
+      -4.48,
+      -4.4,
+      -3.05,
+      -2.52,
+      -2.1
+     ]
+    }
+   },
+   "placebo_rule_both_seeds": false,
+   "tier": "DROPPED"
+  },
+  "DE": {
+   "beats_g03_both_halves": {
+    "1": false,
+    "2": false
+   },
+   "gain_vs_g03": {
+    "s1": {
+     "early": -9.09,
+     "late": -6.32
+    },
+    "s2": {
+     "early": -10.23,
+     "late": -7.97
+    }
+   },
+   "seed_mean": {
+    "early": 4.03,
+    "late": -7.26
+   },
+   "cash_floor": {
+    "s1": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 4.89,
+       "cash_pct": 5.03,
+       "excess_pts": -0.14,
+       "met": false
+      },
+      "late": {
+       "book_pct": -5.62,
+       "cash_pct": 3.9,
+       "excess_pts": -9.52,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "s2": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 3.16,
+       "cash_pct": 5.03,
+       "excess_pts": -1.87,
+       "met": false
+      },
+      "late": {
+       "book_pct": -8.9,
+       "cash_pct": 3.9,
+       "excess_pts": -12.8,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "seed_mean": {
+     "margin_pts": 3.0,
+     "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+     "halves": {
+      "early": {
+       "book_pct": 4.03,
+       "cash_pct": 5.03,
+       "excess_pts": -1.0,
+       "met": false
+      },
+      "late": {
+       "book_pct": -7.26,
+       "cash_pct": 3.9,
+       "excess_pts": -11.16,
+       "met": false
+      }
+     },
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    }
+   },
+   "beats_parts_both_halves": {
+    "D": {
+     "1": false,
+     "2": false
+    },
+    "E": {
+     "1": false,
+     "2": false
+    }
+   },
+   "parts_kept": false,
+   "tier": "DROPPED"
+  }
+ },
+ "grace_stop_outs_worse_than_12pct": {
+  "g03_s1": {
+   "early": {
+    "n": 1,
+    "usd": -163.0
+   },
+   "late": {
+    "n": 13,
+    "usd": -2770.0
+   }
+  },
+  "g03_s2": {
+   "early": {
+    "n": 1,
+    "usd": -163.0
+   },
+   "late": {
+    "n": 13,
+    "usd": -2933.0
+   }
+  },
+  "D_s1": {
+   "early": {
+    "n": 1,
+    "usd": -163.0
+   },
+   "late": {
+    "n": 13,
+    "usd": -2934.0
+   }
+  },
+  "D_s2": {
+   "early": {
+    "n": 1,
+    "usd": -163.0
+   },
+   "late": {
+    "n": 13,
+    "usd": -3096.0
+   }
+  },
+  "E_s1": {
+   "early": {
+    "n": 14,
+    "usd": -1802.0
+   },
+   "late": {
+    "n": 25,
+    "usd": -3918.0
+   }
+  },
+  "E_s2": {
+   "early": {
+    "n": 14,
+    "usd": -1893.0
+   },
+   "late": {
+    "n": 25,
+    "usd": -4100.0
+   }
+  },
+  "DE_s1": {
+   "early": {
+    "n": 14,
+    "usd": -1681.0
+   },
+   "late": {
+    "n": 22,
+    "usd": -4045.0
+   }
+  },
+  "DE_s2": {
+   "early": {
+    "n": 14,
+    "usd": -1772.0
+   },
+   "late": {
+    "n": 22,
+    "usd": -4208.0
+   }
+  }
+ },
+ "g03_seed_mean": {
+  "early": 13.69,
+  "late": -0.12
+ }
+}
