@@ -138,7 +138,7 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
 
 <script id="plan-data" type="application/json">{
  "asOf": "16 Dec 2026",
- "commit": "371bbc8f",
+ "commit": "da518f45",
  "lede": "Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.",
  "draft": "DRAFT PLAN, 16 Dec. The history, status and candidates are from the research log. The plan itself is a proposal until the owner settles three questions: (1) the end state (the cash floor, spec 077, is now the minimum): live trading with real money on Kraken, at what size and by when? (2) which track is the main line and which are side bets? (3) what result would stop or switch a track?",
  "phases": [
@@ -263,8 +263,8 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
    "title": "Doing next",
    "items": [
     {
-     "text": "Crash guards and a tighter backstop all lost (079): crash-time entries are the book's edge. Next fix for the late half (owner to choose): keep crash entries but cap exposure in them (smaller stakes or fewer concurrent trades during a crash), or agree-only.",
-     "rel": "079 crash guard"
+     "text": "Entry-side crash fixes are exhausted: skipping (079), smaller stakes and a cap on open crash trades (080) all did worse than random. The late-half loss is the FIRST entries into a crash; next fix (owner to choose): wait deeper into a crash before entering, or an exit rule for crash entries.",
+     "rel": "080 crash exposure"
     },
     {
      "text": "Keep this page in step with the research log after every verdict, and push.",
@@ -347,7 +347,7 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
   {
    "name": "Kraken book",
    "state": "progress",
-   "note": "Main line (proposed). Passes the cash floor early, misses it late. The late gap is 13 crash stop-outs (-16 to -18 %/yr). Skipping crash entries or tightening the backstop made both halves worse (079); next, limit exposure during crashes instead."
+   "note": "Main line (proposed). Passes the cash floor early, misses it late. The late gap is 13 crash stop-outs (-16 to -18 %/yr). Skipping crash entries, tightening the backstop (079), smaller crash stakes or a cap on open crash trades (080) all made both halves worse; the loss sits in the first entries into a crash."
   },
   {
    "name": "binance.us NNNC",
@@ -403,6 +403,10 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
   }
  ],
  "recent": [
+  {
+   "date": "16 Dec",
+   "text": "Kraken crash exposure (080) DROPPED: half stakes on crash entries and a cap of 3 open crash trades both lost in both halves and did worse than random cuts of the same size. The later entries in a crash are the best ones."
+  },
   {
    "date": "16 Dec",
    "text": "Kraken crash guard (079) DROPPED: skipping new entries while the market falls (breadth or BTC) lost in both halves and to random removal of the same trades; a -15 % backstop lost too. Crash-time entries earn more than they lose."
