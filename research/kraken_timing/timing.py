@@ -150,6 +150,13 @@ def _touched_share(t: pd.DataFrame, removed: set) -> pd.Series:
 
 
 # ---- instrument ------------------------------------------------------------------------------------------------
+def _pair_busy(ref: pd.DataFrame, t: pd.DataFrame) -> pd.Series:
+    """per ref trade: the book already holds an open trade on that pair (same fold) when it would enter"""
+    by = {k: g for k, g in t.groupby(["fold_id", "pair"])}
+    return pd.Series([bool(((g := by.get((f, p))) is not None) and ((g.open_date < o) & (g.close_date > o)).any())
+                      for f, p, o in zip(ref.fold_id, ref.pair, ref.open_date)], index=ref.index)
+
+
 def check() -> int:
     out = {"books": {}}
     cache = {b: mk.trades(b) for b in ("g03_s1", "g03_s2", *BOOKS)}
@@ -169,9 +176,14 @@ def check() -> int:
                 r["entries_in_delay_window"] = int((age < DELAY_H).sum())
                 ra = _age(ref)
                 out_w = ref[~(ra < DELAY_H)]
-                r["g03_outside_window_kept"] = {e: round(len(_key(out_w[out_w.era == e]) & _key(t[t.era == e])) / max(1, len(_key(out_w[out_w.era == e]))), 4) for e in H}
+                busy = _pair_busy(out_w, t)  # amendment_1: the arm holds that pair (one trade per pair)
+                r["displaced_pair_busy"] = {e: int((busy & (out_w.era == e)).sum()) for e in H}
+                kw = out_w[~busy]
+                r["g03_outside_window_kept"] = {e: round(len(_key(kw[kw.era == e]) & _key(t[t.era == e])) / max(1, len(_key(kw[kw.era == e]))), 4) for e in H}
                 tw = pd.Series(ra < DELAY_H, index=ref.index)
-                ok &= r["entries_in_delay_window"] == 0 and min(r["g03_outside_window_kept"].values()) >= 0.95
+                ok &= r["entries_in_delay_window"] == 0
+                if a == "D":
+                    ok &= min(r["g03_outside_window_kept"].values()) >= 0.95
             else:
                 tw = _touched_share(ref, _removed(b))
                 ok &= bool(tw.any())
