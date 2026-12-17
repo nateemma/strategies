@@ -1,0 +1,47 @@
+{
+ "title": "082 Kraken crash-entry hold on g03 f00-f14 (seeds 1 and 2): H = crash entries keep the -27 % grace backstop after the 24-hour grace window instead of the -5 % cut; 10 placebos per seed",
+ "date": "2026-12-17",
+ "user": "2026-12-17: 'do 1, then we'll look at 2' -- after 081, offered: (1) an exit rule for crash entries that keeps the recovery (hold crash entries longer, or replace the fixed backstop with a time-based exit once the crash ends), (2) new information that tells recovering crash entries from failing ones, (3) stack E2 at 1-minute detail and judge on f16.",
+ "label": "PROVISIONAL (walk-forward f00-f14, two seeds). Exit rule of crash entries only; signals, stakes, thresholds, models, entries and every other trade's exits are g03's. A kept arm then gets a 2022 check (holding crash entries up to 10 days in a bear year is this arm's main risk: RISK goal 2022 >= -15 %, drawdown <= 25 %), a 1-minute run stacked with E2, and joins the f16 blind fold; adoption is a separate decision.",
+ "question": "079-081: crash entries are the book's edge, and their size, count and timing are best as g03 has them. g03's crash-entry losses come from its exits: the -5 % cut when the 24-hour grace window ends (freqtrade labels it trailing_stop_loss) and the -27 % backstop. Does letting crash entries ride out the crash -- no -5 % cut after the grace window, the -27 % backstop kept to the 10-day max hold, leaving through the book's own exits (unclog_1d exits at break-even net of fees after 24 h) -- beat g03 in both halves on both seeds after Kraken fees, and beat the same hold given to random trades?",
+ "crash": "079's A1 flag, unchanged (research/kraken_crash/flags_A1.json). Crash entry: the trade's signal bar (entry candle - 15 minutes) is flagged, at any point of a crash (not only its start). About 60 % of g03's trades early and 40 % late are crash entries (shares per fold in NNNC/NNNC_CS_ARO_KN_G03_CH_SHARE.py).",
+ "arms": {
+  "H": "NNNC_CS_ARO_KN_G03_CH = CrashHoldMixin (NNNC/_crash_hold.py, CH_ON) + g03: for a crash entry, custom_stoploss returns the book's own value at the fill (the -0.27 grace backstop) and 1.0 (no change) afterwards, so the post-grace tightening to -5 % never happens; the stop stays at -27 % from entry. Exits otherwise g03's: take-profit 2.2 %, ROI 5 %, unclog_12h (> 0.5 % after 12 h), unclog_1d (>= 0 net after 24 h), max hold 10 days.",
+  "common": "Plans copied from kn_cs_aro_g03 (seed 1) / kn_cs_aro_g03r2 (seed 2), thresholds per seed; config_wf_krk.json (15-minute candles, Kraken data); model keys equal to g03's on every fold and seed (keys: none differing, all 22 books)."
+ },
+ "placebos": {
+  "H": "10 classes NNNC_CS_ARO_KN_G03_CH_PL01..10: a trade gets the same hold iff sha256('ch|seed|pair|ISO open') as a uniform < q, q = the share of g03's trades (per fold and model seed) that are crash entries. Same change, random trades (they include crash entries at their base rate).",
+  "shares": "q written by `hold.py plans` before any arm ran, from g03's trade timings only: 0-0.86 per fold (f10 0: no crash entries in g03's f10 trades, so f10's placebos hold nothing, as the arm)."
+ },
+ "comparators": "g03 at the same seed (all taker).",
+ "metric": "%/yr at a fixed 10,000 USD wallet, Kraken Pro fee tiers by the book's traded notional (research/kraken_maker/mk.py pct), all taker legs (+2 bp each); early f00-f07 / late f08-f14. The 077 cash floor is reported per seed and seed mean.",
+ "instrument": [
+  "every book: 15 folds with trades; fold logs show the Kraken datadir and g03's model key",
+  "H: the held trades (sidecar 'hold' events) are exactly the arm's trades with A1-flagged signal bars (none outside, none missed); no held trade exits by the post-grace cut (trailing_stop_loss); at least one trade that g03 cut after the grace window leaves another way in the arm; entry overlap with g03 >= 0.7 per half (held trades keep slots longer: in the smoke fold the arm made 238 trades to g03's 259)",
+  "placebos: some trades held; no held trade cut after the grace window; entry overlap >= 0.7 per half; mean held share / the arm's within 0.5-1.5 per seed and half",
+  "any failure -> INCONCLUSIVE, no P&L read"
+ ],
+ "rule": {
+  "H": "KEPT: beats g03 in BOTH halves on BOTH seeds AND on each seed beats >= 6 of its 10 placebos in at least one half. KEPT_STRONG: KEPT and beats all 10 placebos in both halves on both seeds. DROPPED otherwise.",
+  "reported_not_filters": "gains vs g03 per seed and half; seed means; cash floor (077); sorted placebo figures; per book and half: stop-outs worse than -12 % (any age), 10-day max-hold exits, post-grace cuts, mean hours held.",
+  "meaning": "KEPT: 2022 check, 1-minute run stacked with E2, then f16. DROPPED: g03 stays the candidate; next is the user's option 2 (new information)."
+ },
+ "procedure": [
+  "plans, shares and keys (done before this file was committed: keys none differing)",
+  "runner research/kraken_hold/run_hold.sh: H x seeds 1, 2 (2 runs, CPU, FT_MLX_DEVICE=cpu, FT_MODEL_EVAL_STRICT=1); 20 placebo runs; check; verdict; commit"
+ ],
+ "seen_before": {
+  "081": "(f3badd06) D 6.09 / -3.46, E 11.09 / -3.67, DE 4.03 / -7.26 %/yr seed means vs g03 13.69 / -0.12; all DROPPED.",
+  "080": "(1deb18c8) S 6.96 / -2.62, K 7.06 / -5.69; both DROPPED, worse than random.",
+  "079": "(8acb5862) A1 skip 1.41 / -6.12; -0.15 backstop on every trade 10.02 / -9.22.",
+  "g03_exits": "g03 trades (seed 1, USD at the 10k wallet; seed 2 near-identical), by half and crash entry: crash entries early: take_profit 196 trades +5306, post-grace cut (trailing_stop_loss) 46 trades -1556 (mean -5.2 %), -27 % backstop 1 trade -163, unclog_12h 78 +546; crash entries late: take_profit 174 +5064, post-grace cut 57 -1997, backstop 7 -1467; non-crash entries late: post-grace cut 82 -4472, backstop 6 -1304. These are g03's own (already reported) trades broken down by exit; read before choosing the arm.",
+  "path_screen": "A rough candle-path replay of g03's 243 stop-exited trades per seed (15-minute bars, no slots, no unclog_12h, take-profit 2.2 %, 10-day hold), six variants screened, of which this arm ('no -5 % cut after 24 h; -27 % to day 10; exit at break-even') was chosen as the only one better for crash entries in both halves on both seeds: crash-entry stop exits early -1569 -> -1172 USD (seed 2 -1671 -> -1238), late -3368 -> -1993 (-3437 -> -2182); the same rule on non-crash entries was worse late (-5212 -> -5883). Others screened: grace 72 h (late better, early worse), -12 % after 24 h (small, mixed), grace 72 h + -12 %, -15 % after 24 h with break-even (about neutral), 48 h + break-even and 72 h + break-even (like the chosen one, early slightly worse). The replay ignores slot occupancy and re-entries, so it overstates; it chose the arm, it is not evidence for it.",
+  "smoke": "throwaway plans, seed 1, fold f11, mechanics only: arm 238 trades (g03 259), 96 held = 96 crash entries exactly, no held trade cut after grace, 22 trades g03 cut now leave by unclog_1d 11, max_hold 6, unclog_12h 3, take_profit 1, roi 1; placebo 01 held 97 of 247, none cut. P&L not read; smoke plans, results, arm logs and sidecars deleted."
+ },
+ "notes": [
+  "Never touches the bots or recorders. CPU only, existing g03 models, no training, no downloads.",
+  "Fold classes generated by run_folds are not committed.",
+  "unclog_1d already exits any trade at >= 0 net after 24 h, so the arm needs no new exit: it only removes the post-grace cut for crash entries."
+ ],
+ "errata": []
+}
