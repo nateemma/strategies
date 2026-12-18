@@ -1,0 +1,254 @@
+{
+ "basis": "2022: Kraken taker net, four quarters on a fresh 10k wallet each, summed; chained drawdown of closed trades on one 10k wallet. f00-f14: %/yr at a fixed 10,000 USD wallet, Kraken fee tiers, all taker.",
+ "y2022": {
+  "g03y22_s1": {
+   "quarters": {
+    "f00": -1.09,
+    "f01": -11.75,
+    "f02": -7.82,
+    "f03": -9.75
+   },
+   "y2022": -30.41,
+   "chained_dd": 38.35,
+   "risk_met": false,
+   "trades": 643,
+   "deep_stops": 16,
+   "max_hold_exits": 0
+  },
+  "g03y22_s2": {
+   "quarters": {
+    "f00": -0.2,
+    "f01": -13.4,
+    "f02": -7.19,
+    "f03": -9.48
+   },
+   "y2022": -30.27,
+   "chained_dd": 38.41,
+   "risk_met": false,
+   "trades": 643,
+   "deep_stops": 16,
+   "max_hold_exits": 0
+  },
+  "Hy22_s1": {
+   "quarters": {
+    "f00": -2.19,
+    "f01": -18.89,
+    "f02": -13.5,
+    "f03": -13.56
+   },
+   "y2022": -48.14,
+   "chained_dd": 49.65,
+   "risk_met": false,
+   "trades": 565,
+   "deep_stops": 35,
+   "max_hold_exits": 21
+  },
+  "Hy22_s2": {
+   "quarters": {
+    "f00": -1.26,
+    "f01": -19.86,
+    "f02": -12.88,
+    "f03": -13.13
+   },
+   "y2022": -47.13,
+   "chained_dd": 48.58,
+   "risk_met": false,
+   "trades": 564,
+   "deep_stops": 35,
+   "max_hold_exits": 21
+  },
+  "HBy22_s1": {
+   "quarters": {
+    "f00": -1.09,
+    "f01": -11.75,
+    "f02": -7.82,
+    "f03": -9.75
+   },
+   "y2022": -30.41,
+   "chained_dd": 38.35,
+   "risk_met": false,
+   "trades": 643,
+   "deep_stops": 16,
+   "max_hold_exits": 0
+  },
+  "HBy22_s2": {
+   "quarters": {
+    "f00": -0.2,
+    "f01": -13.4,
+    "f02": -7.19,
+    "f03": -9.48
+   },
+   "y2022": -30.27,
+   "chained_dd": 38.41,
+   "risk_met": false,
+   "trades": 643,
+   "deep_stops": 16,
+   "max_hold_exits": 0
+  },
+  "HDy22_s1": {
+   "quarters": {
+    "f00": -6.89,
+    "f01": -17.97,
+    "f02": -13.5,
+    "f03": -9.3
+   },
+   "y2022": -47.66,
+   "chained_dd": 49.11,
+   "risk_met": false,
+   "trades": 584,
+   "deep_stops": 23,
+   "max_hold_exits": 17
+  },
+  "HDy22_s2": {
+   "quarters": {
+    "f00": -5.54,
+    "f01": -19.21,
+    "f02": -12.88,
+    "f03": -8.87
+   },
+   "y2022": -46.5,
+   "chained_dd": 47.96,
+   "risk_met": false,
+   "trades": 583,
+   "deep_stops": 23,
+   "max_hold_exits": 17
+  }
+ },
+ "risk_met_both_seeds": {
+  "g03": false,
+  "H": false,
+  "HB": false,
+  "HD": false
+ },
+ "walk_forward_pct_per_year": {
+  "g03_s1": {
+   "trades": 1229,
+   "early": 13.98,
+   "early_all_taker": 13.98,
+   "late": 0.7,
+   "late_all_taker": 0.7
+  },
+  "g03_s2": {
+   "trades": 1232,
+   "early": 13.39,
+   "early_all_taker": 13.39,
+   "late": -0.93,
+   "late_all_taker": -0.93
+  },
+  "H_s1": {
+   "trades": 1176,
+   "early": 15.42,
+   "early_all_taker": 15.42,
+   "late": 6.54,
+   "late_all_taker": 6.54
+  },
+  "H_s2": {
+   "trades": 1179,
+   "early": 14.61,
+   "early_all_taker": 14.61,
+   "late": 4.25,
+   "late_all_taker": 4.25
+  },
+  "HB_s1": {
+   "trades": 1189,
+   "early": 14.58,
+   "early_all_taker": 14.58,
+   "late": 5.68,
+   "late_all_taker": 5.68
+  },
+  "HB_s2": {
+   "trades": 1192,
+   "early": 13.78,
+   "early_all_taker": 13.78,
+   "late": 3.53,
+   "late_all_taker": 3.53
+  },
+  "HD_s1": {
+   "trades": 1181,
+   "early": 15.35,
+   "early_all_taker": 15.35,
+   "late": 5.89,
+   "late_all_taker": 5.89
+  },
+  "HD_s2": {
+   "trades": 1184,
+   "early": 14.53,
+   "early_all_taker": 14.53,
+   "late": 3.53,
+   "late_all_taker": 3.53
+  }
+ },
+ "H_seed_mean": {
+  "early": 15.02,
+  "late": 5.39
+ },
+ "g03_seed_mean": {
+  "early": 13.69,
+  "late": -0.12
+ },
+ "switches": {
+  "HB": {
+   "seed_mean": {
+    "early": 14.18,
+    "late": 4.6
+   },
+   "within_1pt_of_H": true,
+   "beats_g03_both_halves_both_seeds": true,
+   "risk_met_both_seeds": false,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 14.18,
+      "cash_pct": 5.03,
+      "excess_pts": 9.15,
+      "met": true
+     },
+     "late": {
+      "book_pct": 4.6,
+      "cash_pct": 3.9,
+      "excess_pts": 0.7,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   },
+   "qualifies": false
+  },
+  "HD": {
+   "seed_mean": {
+    "early": 14.94,
+    "late": 4.71
+   },
+   "within_1pt_of_H": true,
+   "beats_g03_both_halves_both_seeds": true,
+   "risk_met_both_seeds": false,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 14.94,
+      "cash_pct": 5.03,
+      "excess_pts": 9.91,
+      "met": true
+     },
+     "late": {
+      "book_pct": 4.71,
+      "cash_pct": 3.9,
+      "excess_pts": 0.81,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   },
+   "qualifies": false
+  }
+ },
+ "decision": "g03 itself misses a RISK goal: reported; no switch replaces H on this check"
+}

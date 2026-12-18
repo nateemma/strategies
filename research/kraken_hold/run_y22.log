@@ -1,0 +1,771 @@
+=== train 2022-check models (GPU) Fri Dec 18 07:10:03 PST 2026
+vm.swapusage: total = 2048.00M  used = 1019.75M  free = 1028.25M  (encrypted)
+[07:19:02] DONE 1/1 folds in 9.0 min -> evaluation/folds/results_y22_g03_tr_seed1.json
+[07:28:36] DONE 1/1 folds in 9.6 min -> evaluation/folds/results_y22_g03_tr_seed2.json
+{"train_keys": {"1": "lstmraw_gbbpath_g0.03_h48__33a2b21264f023da", "2": "lstmraw_gbbpath_g0.03_h48__45f143d43081a012"}, "bad": [], "seed2_equals_seed1": false, "equals_a_walk_forward_key": [], "missing": []}
+=== picks Fri Dec 18 07:28:41 PST 2026
+'NNNC/NNNC_CS_ARO_KN_G03_Y22_f00.py'...
+'market', 'force_exit': 'market', 'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 
+'stoploss_on_exchange_limit_ratio': 0.99}.
+'unit': 'minutes'}.
+'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 'stoploss_on_exchange_limit_ratio': 0.99}
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU'), PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 1.1
+        entry_enable_guards: True
+        entry_guard_threshold: 1.1
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.8
+
+      Sell Parameters:
+        cexit_max_days: 21
+        cexit_take_profit: 0.022
+        enable_exit_signal: True
+        exit_close_norm_threshold: 0.6
+        exit_guard_threshold: -0.2
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 2.6
+        stoploss_grace_level: -0.17
+        cexit_enable_profit_checks: True
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 19.917348917324993)]
+    Loading existing MLX model (saved_data/models/lstmraw_gbbpath_g0.03_h48__33a2b21264f023da/lstmraw_gbbpath_g0.03_h48__33a2b21264f023da.safetensors)...
+    MLX model loaded: saved_data/models/lstmraw_gbbpath_g0.03_h48__33a2b21264f023da/lstmraw_gbbpath_g0.03_h48__33a2b21264f023da.safetensors
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.872     0.932    119514
+           1      0.384     0.997     0.555      9575
+
+    accuracy                          0.881    129089
+   macro avg      0.692     0.935     0.743    129089
+weighted avg      0.954     0.881     0.904    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.384   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.555   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.578   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.502   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 32.873800250990286)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.935     0.966    125860
+           1      0.281     0.996     0.438      3229
+
+    accuracy                          0.936    129089
+   macro avg      0.640     0.965     0.702    129089
+weighted avg      0.982     0.936     0.953    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.281   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.438   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.511   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.415   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 14.722397907969308)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.909     0.953    123631
+           1      0.327     0.997     0.493      5458
+
+    accuracy                          0.913    129089
+   macro avg      0.664     0.953     0.723    129089
+weighted avg      0.971     0.913     0.933    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.327   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.493   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.545   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.458   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 16.47780735989922)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.914     0.955    124232
+           1      0.313     0.999     0.477      4857
+
+    accuracy                          0.917    129089
+   macro avg      0.656     0.957     0.716    129089
+weighted avg      0.974     0.917     0.937    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.313   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.477   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.535   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.445   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 16.43462524146251)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.869     0.930    120029
+           1      0.365     0.998     0.535      9060
+
+    accuracy                          0.878    129089
+   macro avg      0.682     0.933     0.732    129089
+weighted avg      0.955     0.878     0.902    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.365   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.535   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.562   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.481   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 16.125554477500604)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.894     0.944    122339
+           1      0.341     0.997     0.509      6750
+
+    accuracy                          0.899    129089
+   macro avg      0.671     0.945     0.726    129089
+weighted avg      0.965     0.899     0.921    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.341   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.509   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.551   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.467   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 19.79549997589464)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.904     0.949    123270
+           1      0.329     0.997     0.494      5819
+
+    accuracy                          0.908    129089
+   macro avg      0.664     0.950     0.722    129089
+weighted avg      0.970     0.908     0.929    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.329   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.494   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.544   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.458   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 20.56531011972138)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.939     0.969    125802
+           1      0.300     0.996     0.461      3287
+
+    accuracy                          0.941    129089
+   macro avg      0.650     0.968     0.715    129089
+weighted avg      0.982     0.941     0.956    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.300   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.461   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.530   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.439   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 17.68932402402395)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.927     0.962    125146
+           1      0.302     0.998     0.464      3943
+
+    accuracy                          0.930    129089
+   macro avg      0.651     0.963     0.713    129089
+weighted avg      0.979     0.930     0.947    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.302   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.464   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.529   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.437   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 17.100249424950704)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.921     0.959    124868
+           1      0.300     0.996     0.461      4221
+
+    accuracy                          0.924    129089
+   macro avg      0.650     0.959     0.710    129089
+weighted avg      0.977     0.924     0.943    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.300   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.461   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.524   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.432   Moderate. Meaningful agreement.          Agreement better than random chance
+
+pick 1 {"target_share": 0.5, "achieved_share": 0.5, "run_starts": 192, "buy_argmax_share": 0.9792, "threshold": 0.7795}
+'NNNC/NNNC_CS_ARO_KN_G03_Y22_f00_s2.py'...
+'market', 'force_exit': 'market', 'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 
+'stoploss_on_exchange_limit_ratio': 0.99}.
+'unit': 'minutes'}.
+'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 'stoploss_on_exchange_limit_ratio': 0.99}
+
+Software Environment:
+
+    freqtrade:  2026.9-dev-243ddaef4
+    OS Type:    darwin (MacOS), Version: macOS-26.6.2-arm64-arm-64bit
+    python:     ['3.12.13 (main, Mar 24 2026, 15:07:12) [Clang 21.0.0 (clang-2100.0.123.102)]']
+    sklearn:    1.9.0
+    tensorflow: 2.17.0, devices:[PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU'), PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+    keras:      3.15.1
+    pytorch:    2.13.0
+    lightning:  2.5.2
+    darts:      (not installed)
+
+
+    Current Hyperopt Parameters:
+      Buy Parameters:
+        entry_adx_threshold: -1.0
+        entry_atr_pct: -1.0
+        entry_bb_width_threshold: -1.0
+        entry_close_norm_threshold: 1.1
+        entry_enable_guards: True
+        entry_guard_threshold: 1.1
+        entry_rvol_threshold: -1.0
+        prediction_threshold: 0.8
+
+      Sell Parameters:
+        cexit_max_days: 21
+        cexit_take_profit: 0.022
+        enable_exit_signal: True
+        exit_close_norm_threshold: 0.6
+        exit_guard_threshold: -0.2
+        exit_rvol_threshold: 2.0
+        stoploss_grace_hours: 2.6
+        stoploss_grace_level: -0.17
+        cexit_enable_profit_checks: True
+
+Strategy Parameters/Flags
+
+    refit_model:    False
+    model_per_pair: False
+    combine_models: False
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 19.917348917324993)]
+    Loading existing MLX model (saved_data/models/lstmraw_gbbpath_g0.03_h48__45f143d43081a012/lstmraw_gbbpath_g0.03_h48__45f143d43081a012.safetensors)...
+    MLX model loaded: saved_data/models/lstmraw_gbbpath_g0.03_h48__45f143d43081a012/lstmraw_gbbpath_g0.03_h48__45f143d43081a012.safetensors
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.871     0.931    119514
+           1      0.383     0.996     0.553      9575
+
+    accuracy                          0.881    129089
+   macro avg      0.691     0.934     0.742    129089
+weighted avg      0.954     0.881     0.903    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.383   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.553   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.576   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.500   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 32.873800250990286)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.934     0.966    125860
+           1      0.280     0.996     0.437      3229
+
+    accuracy                          0.936    129089
+   macro avg      0.640     0.965     0.701    129089
+weighted avg      0.982     0.936     0.953    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.280   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.437   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.510   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.414   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 14.722397907969308)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.909     0.952    123631
+           1      0.326     0.997     0.491      5458
+
+    accuracy                          0.913    129089
+   macro avg      0.663     0.953     0.722    129089
+weighted avg      0.971     0.913     0.933    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.326   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.491   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.543   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.457   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 16.47780735989922)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.914     0.955    124232
+           1      0.311     0.997     0.475      4857
+
+    accuracy                          0.917    129089
+   macro avg      0.656     0.956     0.715    129089
+weighted avg      0.974     0.917     0.937    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.311   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.475   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.532   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.443   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 16.43462524146251)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.868     0.929    120029
+           1      0.363     0.997     0.533      9060
+
+    accuracy                          0.877    129089
+   macro avg      0.682     0.933     0.731    129089
+weighted avg      0.955     0.877     0.901    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.363   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.533   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.560   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.479   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 16.125554477500604)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.893     0.944    122339
+           1      0.340     0.996     0.507      6750
+
+    accuracy                          0.899    129089
+   macro avg      0.670     0.945     0.725    129089
+weighted avg      0.965     0.899     0.921    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.340   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.507   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.550   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.465   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 19.79549997589464)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.903     0.949    123270
+           1      0.327     0.995     0.492      5819
+
+    accuracy                          0.907    129089
+   macro avg      0.663     0.949     0.721    129089
+weighted avg      0.969     0.907     0.929    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.327   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.492   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.542   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.455   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 20.56531011972138)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.939     0.968    125802
+           1      0.298     0.995     0.459      3287
+
+    accuracy                          0.940    129089
+   macro avg      0.649     0.967     0.714    129089
+weighted avg      0.982     0.940     0.955    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.298   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.459   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.528   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.437   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 17.68932402402395)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.927     0.962    125146
+           1      0.301     0.998     0.462      3943
+
+    accuracy                          0.929    129089
+   macro avg      0.650     0.962     0.712    129089
+weighted avg      0.979     0.929     0.947    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.301   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.462   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.528   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.436   Moderate. Meaningful agreement.          Agreement better than random chance
+
+    Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 17.100249424950704)]
+
+CLASSIFICATION PERFORMANCE ASSESSMENT (Binary)
+--- Detailed Classification Report ---
+              precision    recall  f1-score   support
+
+           0      1.000     0.921     0.959    124868
+           1      0.298     0.996     0.459      4221
+
+    accuracy                          0.923    129089
+   macro avg      0.649     0.958     0.709    129089
+weighted avg      0.977     0.923     0.942    129089
+
+
+--- Qualitative Assessment of Key Metrics ---
+Metric                    Score   Assessment                               Trading Context
+-------------------------   -------   ----------------------------------------   ------------------------------
+Precision (1.0)           0.298   Poor. Significant room for improvement.  Trading objective: Avoid False Alarms
+F1-Score (1.0)            0.459   Okay. Acceptable, but needs improvement. Balanced performance on the Buy signal
+MCC                       0.523   Good. Reliable positive correlation.     Correlation between prediction and reality
+Cohen's Kappa             0.430   Moderate. Meaningful agreement.          Agreement better than random chance
+
+pick 2 {"target_share": 0.5, "achieved_share": 0.5, "run_starts": 192, "buy_argmax_share": 0.9844, "threshold": 0.7735}
+=== 2022 books Fri Dec 18 07:30:02 PST 2026
+[07:31:11] DONE 4/4 folds in 1.2 min -> evaluation/folds/results_y22_g03_1_seed1.json
+[07:32:22] DONE 4/4 folds in 1.2 min -> evaluation/folds/results_y22_g03_2_seed2.json
+[07:33:42] DONE 4/4 folds in 1.3 min -> evaluation/folds/results_y22_h_1_seed1.json
+[07:35:03] DONE 4/4 folds in 1.4 min -> evaluation/folds/results_y22_h_2_seed2.json
+[07:36:15] DONE 4/4 folds in 1.2 min -> evaluation/folds/results_y22_hb_1_seed1.json
+[07:37:26] DONE 4/4 folds in 1.2 min -> evaluation/folds/results_y22_hb_2_seed2.json
+[07:38:50] DONE 4/4 folds in 1.4 min -> evaluation/folds/results_y22_hd_1_seed1.json
+[07:40:11] DONE 4/4 folds in 1.3 min -> evaluation/folds/results_y22_hd_2_seed2.json
+=== HB, HD on f00-f14 Fri Dec 18 07:40:12 PST 2026
+[07:44:19] DONE 15/15 folds in 4.1 min -> evaluation/folds/results_kn_chb_seed1.json
+[07:48:31] DONE 15/15 folds in 4.2 min -> evaluation/folds/results_kn_chb_2_seed2.json
+[07:52:40] DONE 15/15 folds in 4.2 min -> evaluation/folds/results_kn_chd_seed1.json
+[07:56:51] DONE 15/15 folds in 4.2 min -> evaluation/folds/results_kn_chd_2_seed2.json
+=== check Fri Dec 18 07:56:52 PST 2026
+g03y22_s1 {"trades": 643, "crash_entries": 380, "held": 0, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "trades_per_quarter": {"f00": 157, "f01": 276, "f02": 108, "f03": 102}, "folds_bad_log": [], "pass": true}
+g03y22_s2 {"trades": 643, "crash_entries": 380, "held": 0, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "trades_per_quarter": {"f00": 159, "f01": 276, "f02": 108, "f03": 100}, "folds_bad_log": [], "pass": true}
+Hy22_s1 {"trades": 565, "crash_entries": 328, "held": 328, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "trades_per_quarter": {"f00": 140, "f01": 252, "f02": 94, "f03": 79}, "folds_bad_log": [], "pass": true}
+Hy22_s2 {"trades": 564, "crash_entries": 328, "held": 328, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "trades_per_quarter": {"f00": 140, "f01": 252, "f02": 93, "f03": 79}, "folds_bad_log": [], "pass": true}
+HBy22_s1 {"trades": 643, "crash_entries": 380, "held": 0, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "trades_per_quarter": {"f00": 157, "f01": 276, "f02": 108, "f03": 102}, "folds_bad_log": [], "identical_to_g03_y22": true, "pass": true}
+HBy22_s2 {"trades": 643, "crash_entries": 380, "held": 0, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "trades_per_quarter": {"f00": 159, "f01": 276, "f02": 108, "f03": 100}, "folds_bad_log": [], "identical_to_g03_y22": true, "pass": true}
+HDy22_s1 {"trades": 584, "crash_entries": 334, "held": 132, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "trades_per_quarter": {"f00": 137, "f01": 267, "f02": 94, "f03": 86}, "folds_bad_log": [], "pass": true}
+HDy22_s2 {"trades": 583, "crash_entries": 334, "held": 132, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "trades_per_quarter": {"f00": 137, "f01": 267, "f02": 93, "f03": 86}, "folds_bad_log": [], "pass": true}
+HB_s1 {"trades": 1189, "crash_entries": 621, "held": 474, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "zero_trade_folds": [], "entry_overlap_vs_g03": {"early": 0.9538, "late": 0.9666}, "switched_off_share_of_crash": {"early": 0.0972, "late": 0.3841}, "pass": true}
+HB_s2 {"trades": 1192, "crash_entries": 623, "held": 477, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "zero_trade_folds": [], "entry_overlap_vs_g03": {"early": 0.9538, "late": 0.9696}, "switched_off_share_of_crash": {"early": 0.0972, "late": 0.3783}, "pass": true}
+HD_s1 {"trades": 1181, "crash_entries": 616, "held": 535, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "zero_trade_folds": [], "entry_overlap_vs_g03": {"early": 0.9519, "late": 0.9535}, "switched_off_share_of_crash": {"early": 0.0878, "late": 0.1785}, "pass": true}
+HD_s2 {"trades": 1184, "crash_entries": 618, "held": 538, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "zero_trade_folds": [], "entry_overlap_vs_g03": {"early": 0.9519, "late": 0.9566}, "switched_off_share_of_crash": {"early": 0.0878, "late": 0.1739}, "pass": true}
+instrument PASS
+=== verdict Fri Dec 18 07:56:58 PST 2026
+{
+ "basis": "2022: Kraken taker net, four quarters on a fresh 10k wallet each, summed; chained drawdown of closed trades on one 10k wallet. f00-f14: %/yr at a fixed 10,000 USD wallet, Kraken fee tiers, all taker.",
+ "y2022": {
+  "g03y22_s1": {
+   "quarters": {
+    "f00": -1.09,
+    "f01": -11.75,
+    "f02": -7.82,
+    "f03": -9.75
+   },
+   "y2022": -30.41,
+   "chained_dd": 38.35,
+   "risk_met": false,
+   "trades": 643,
+   "deep_stops": 16,
+   "max_hold_exits": 0
+  },
+  "g03y22_s2": {
+   "quarters": {
+    "f00": -0.2,
+    "f01": -13.4,
+    "f02": -7.19,
+    "f03": -9.48
+   },
+   "y2022": -30.27,
+   "chained_dd": 38.41,
+   "risk_met": false,
+   "trades": 643,
+   "deep_stops": 16,
+   "max_hold_exits": 0
+  },
+  "Hy22_s1": {
+   "quarters": {
+    "f00": -2.19,
+    "f01": -18.89,
+    "f02": -13.5,
+    "f03": -13.56
+   },
+   "y2022": -48.14,
+   "chained_dd": 49.65,
+   "risk_met": false,
+   "trades": 565,
+   "deep_stops": 35,
+   "max_hold_exits": 21
+  },
+  "Hy22_s2": {
+   "quarters": {
+    "f00": -1.26,
+    "f01": -19.86,
+    "f02": -12.88,
+    "f03": -13.13
+   },
+   "y2022": -47.13,
+   "chained_dd": 48.58,
+   "risk_met": false,
+   "trades": 564,
+   "deep_stops": 35,
+   "max_hold_exits": 21
+  },
+  "HBy22_s1": {
+   "quarters": {
+    "f00": -1.09,
+    "f01": -11.75,
+    "f02": -7.82,
+    "f03": -9.75
+   },
+   "y2022": -30.41,
+   "chained_dd": 38.35,
+   "risk_met": false,
+   "trades": 643,
+   "deep_stops": 16,
+   "max_hold_exits": 0
+  },
+  "HBy22_s2": {
+   "quarters": {
+    "f00": -0.2,
+    "f01": -13.4,
+    "f02": -7.19,
+    "f03": -9.48
+   },
+   "y2022": -30.27,
+   "chained_dd": 38.41,
+   "risk_met": false,
+   "trades": 643,
+   "deep_stops": 16,
+   "max_hold_exits": 0
+  },
+  "HDy22_s1": {
+   "quarters": {
+    "f00": -6.89,
+    "f01": -17.97,
+    "f02": -13.5,
+    "f03": -9.3
+   },
+   "y2022": -47.66,
+   "chained_dd": 49.11,
+   "risk_met": false,
+   "trades": 584,
+   "deep_stops": 23,
+   "max_hold_exits": 17
+  },
+  "HDy22_s2": {
+   "quarters": {
+    "f00": -5.54,
+    "f01": -19.21,
+    "f02": -12.88,
+    "f03": -8.87
+   },
+   "y2022": -46.5,
+   "chained_dd": 47.96,
+   "risk_met": false,
+   "trades": 583,
+   "deep_stops": 23,
+   "max_hold_exits": 17
+  }
+ },
+ "risk_met_both_seeds": {
+  "g03": false,
+  "H": false,
+  "HB": false,
+  "HD": false
+ },
+ "H_seed_mean": {
+  "early": 15.02,
+  "late": 5.39
+ },
+ "g03_seed_mean": {
+  "early": 13.69,
+  "late": -0.12
+ },
+ "switches": {
+  "HB": {
+   "seed_mean": {
+    "early": 14.18,
+    "late": 4.6
+   },
+   "within_1pt_of_H": true,
+   "beats_g03_both_halves_both_seeds": true,
+   "risk_met_both_seeds": false,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 14.18,
+      "cash_pct": 5.03,
+      "excess_pts": 9.15,
+      "met": true
+     },
+     "late": {
+      "book_pct": 4.6,
+      "cash_pct": 3.9,
+      "excess_pts": 0.7,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   },
+   "qualifies": false
+  },
+  "HD": {
+   "seed_mean": {
+    "early": 14.94,
+    "late": 4.71
+   },
+   "within_1pt_of_H": true,
+   "beats_g03_both_halves_both_seeds": true,
+   "risk_met_both_seeds": false,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers (taker), 15-minute candles, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 14.94,
+      "cash_pct": 5.03,
+      "excess_pts": 9.91,
+      "met": true
+     },
+     "late": {
+      "book_pct": 4.71,
+      "cash_pct": 3.9,
+      "excess_pts": 0.81,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   },
+   "qualifies": false
+  }
+ },
+ "decision": "g03 itself misses a RISK goal: reported; no switch replaces H on this check"
+}

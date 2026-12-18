@@ -1,0 +1,10 @@
+{
+ "train_keys": {
+  "1": "lstmraw_gbbpath_g0.03_h48__33a2b21264f023da",
+  "2": "lstmraw_gbbpath_g0.03_h48__45f143d43081a012"
+ },
+ "bad": [],
+ "seed2_equals_seed1": false,
+ "equals_a_walk_forward_key": [],
+ "missing": []
+}
