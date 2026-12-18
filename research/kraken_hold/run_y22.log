@@ -769,3 +769,5 @@ instrument PASS
  },
  "decision": "g03 itself misses a RISK goal: reported; no switch replaces H on this check"
 }
+=== done Fri Dec 18 07:57:01 PST 2026
+vm.swapusage: total = 2048.00M  used = 1011.75M  free = 1036.25M  (encrypted)
