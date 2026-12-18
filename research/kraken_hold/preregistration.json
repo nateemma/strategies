@@ -63,5 +63,20 @@
    ],
    "reported": "2022 per quarter and total, chained drawdown, deep stop-outs and max-hold exits per book and seed; HB vs H and vs g03 per half on f00-f14; cash floor (077) for HB."
   }
+ },
+ "amendment_2": {
+  "date": "2026-12-18",
+  "user": "2026-12-18: 'yes, add HD as amendment 2. OK to start GPU training' (after the 082 verdict H KEPT, and after being offered a fast crash switch as an alternative to the slow 200-day one: 'is there an alternative that can identify crash periods (quickly) rather than long term bears?').",
+  "written": "after the 082 verdict (H KEPT), before any 2022 model is trained and before any HB or HD result exists. Adds a second switch next to amendment 1's; changes nothing already decided.",
+  "hd_switch": "HD = H with a fast crash switch: a crash entry is NOT held (keeps g03's exits, the -5 % cut after grace) when, at its signal bar (fill bar - 15 minutes), the Kraken BTC/USDT 15-minute close is more than 20 % below the highest 15-minute high of the 30 days up to and including that bar (user_data/data/kraken_priced/BTC_USDT-15m.feather). Decided once, at the fill. 20 % and 30 days are fixed here, not fitted. Implemented as CrashHoldMixin.CH_BEAR = 'dd30' (HB is CH_BEAR = 'sma200').",
+  "design_facts_known_now": "From prices only, share of 15-minute bars that are HD-bear: 2022 = 0.31; 2023-01..2024-12 = 0.01; 2025-01..2026-09-07 = 0.09 (daily-close version: 0.25 / 0.001 / 0.075). The figures quoted to the user earlier (38 % / 2 % / 12 %) came from a quick calculation that this fixed definition does not reproduce; this definition is the one tested. So HD differs from H on few days in 2023-26 and on about a third of 2022.",
+  "books": "per seed, added to amendment 1's: HD_y22 (four 2022 quarters, same models and threshold as g03_y22) and HD on f00-f14 (same plans as H).",
+  "instrument": "as amendment 1's for HB: HD_y22 and HD f00-f14 held trades are exactly the crash entries whose signal bar is not HD-bear; no crash entry on an HD-bear bar is held; no held trade is cut after the grace window; HD f00-f14 entry overlap with g03 >= 0.7. Any failure -> INCONCLUSIVE, no P&L read.",
+  "rule": [
+   "Unchanged first line: H meets both RISK goals on both seeds -> H goes forward unchanged; HB and HD reported only.",
+   "H misses a RISK goal on either seed while g03 meets both: a switch S in {HB, HD} QUALIFIES if (a) S meets both RISK goals on both seeds (HB does iff g03 does, since HB = g03 in 2022), (b) seed means, S's %/yr is within 1.0 point of H's in EACH half of f00-f14, and (c) S beats g03 in both halves on both seeds. One qualifies -> it replaces H. Both qualify -> the one with the higher mean of its two seed-mean halves replaces H (HB on a tie). Neither -> neither goes forward as is; reported with fix options.",
+   "g03 itself misses a RISK goal: reported; HD may still be reported against RISK, but no switch replaces H on this check alone."
+  ],
+  "reported": "as amendment 1, for HD too: 2022 per quarter and total, chained drawdown, deep stop-outs, max-hold exits; HD vs H and vs g03 per half; cash floor (077) for HD; share of crash entries HD and HB switch off per half."
  }
 }
