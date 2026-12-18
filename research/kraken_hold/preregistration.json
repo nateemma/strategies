@@ -139,7 +139,8 @@
   ],
   "notes": "2022 is one bear year (four quarters); an arm adopted on it is confirmed on the f16 blind fold with the rest of the candidate. Stakes are smaller in BEAR, so volume-based Kraken fee tiers can rise; the metric includes this.",
   "errata": [
-   "2026-12-18, after the first 2022 book (S50 seed 1) finished, from stakes and fill amounts only (no P&L read): the check that each trade's stake equals its logged scaled stake now allows 2 % (+1 cent) instead of 0.5 %: freqtrade rounds the filled amount down to the pair's lot size (e.g. AVAX 1.8625 -> 1.85, NEAR 18.94 -> 18.8), which on small scaled stakes leaves the filled stake up to ~1 % below the requested one (2 of 600 trades). The pre-registered checks (log: out == max(scale x in, min_stake) to the cent; no non-BEAR entry scaled) are unchanged and passed on that book."
+   "2026-12-18, after the first 2022 book (S50 seed 1) finished, from stakes and fill amounts only (no P&L read): the check that each trade's stake equals its logged scaled stake now allows 2 % (+1 cent) instead of 0.5 %: freqtrade rounds the filled amount down to the pair's lot size (e.g. AVAX 1.8625 -> 1.85, NEAR 18.94 -> 18.8), which on small scaled stakes leaves the filled stake up to ~1 % below the requested one (2 of 600 trades). The pre-registered checks (log: out == max(scale x in, min_stake) to the cent; no non-BEAR entry scaled) are unchanged and passed on that book.",
+   "2026-12-18, after the verdict ran: the verdict code netted the g03_1m comparator with maker fees on its in-bar entries (opt3.net treats every book as a maker book), giving g03 16.9 / 6.2 %/yr (seed 1) instead of the pre-registered metric's 11.6 / 0.1 (amendment 3 nets g03 as a taker book, as opt1 reported). Fixed to amendment 3's metric; rule, arms and thresholds unchanged. Disclosed because the fix changes the outcome: with the wrong comparator no arm (not even HE2 itself) beat g03, so none was adopted."
   ]
  }
 }

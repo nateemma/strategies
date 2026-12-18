@@ -21,17 +21,17 @@
  "risk_met": [
   "S25"
  ],
- "adopted": null,
- "candidate": "HE2",
- "closest_if_none": "S25",
+ "adopted": "S25",
+ "candidate": "HE2+S25",
+ "closest_if_none": null,
  "g03_1m": {
   "1": {
-   "early": 16.85,
-   "late": 6.23
+   "early": 11.58,
+   "late": 0.14
   },
   "2": {
-   "early": 16.18,
-   "late": 2.61
+   "early": 10.96,
+   "late": -3.41
   }
  },
  "rows": {
@@ -88,7 +88,7 @@
      "late": -1.88
     }
    },
-   "beats_g03_both": false,
+   "beats_g03_both": true,
    "cash_floor": {
     "margin_pts": 3.0,
     "basis": "Kraken fee tiers, E2 maker entries, 1-minute detail, 10,000 USD wallet",
@@ -164,7 +164,7 @@
      "late": -2.85
     }
    },
-   "beats_g03_both": false,
+   "beats_g03_both": true,
    "cash_floor": {
     "margin_pts": 3.0,
     "basis": "Kraken fee tiers, E2 maker entries, 1-minute detail, 10,000 USD wallet",
@@ -240,7 +240,7 @@
      "late": -0.71
     }
    },
-   "beats_g03_both": false,
+   "beats_g03_both": true,
    "cash_floor": {
     "margin_pts": 3.0,
     "basis": "Kraken fee tiers, E2 maker entries, 1-minute detail, 10,000 USD wallet",
@@ -316,7 +316,7 @@
      "late": -1.19
     }
    },
-   "beats_g03_both": false,
+   "beats_g03_both": true,
    "cash_floor": {
     "margin_pts": 3.0,
     "basis": "Kraken fee tiers, E2 maker entries, 1-minute detail, 10,000 USD wallet",
@@ -392,7 +392,7 @@
      "late": 0.0
     }
    },
-   "beats_g03_both": false,
+   "beats_g03_both": true,
    "cash_floor": {
     "margin_pts": 3.0,
     "basis": "Kraken fee tiers, E2 maker entries, 1-minute detail, 10,000 USD wallet",

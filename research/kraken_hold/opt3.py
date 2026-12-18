@@ -176,10 +176,11 @@ def _y22(t: pd.DataFrame) -> dict:
             "risk_met": bool(sum(q.values()) >= -15 and dd <= 25), "trades": int(len(t))}
 
 
-def _pct(t: pd.DataFrame) -> dict:
+def _pct(t: pd.DataFrame, book: str | None = None) -> dict:
+    """book given: net as that option-1 book (g03 is a taker book: no maker fee on its entries)"""
     from research.venue_kraken.tiers import YEARS
 
-    w = net(t)
+    w = net(t) if book is None else O.net(book, t)
     return {e: round(100 * float(w.net[w.era == e].sum()) / GC.WALLET / YEARS[e], 2) for e in HO.H}
 
 
@@ -197,7 +198,7 @@ def verdict() -> int:
     from research.cash_hurdle.cash import add_floor
 
     he2 = {s: (M1.trades(f"HE2y22m_s{s}"), M1.trades(f"HE21m_s{s}")) for s in (1, 2)}
-    g03 = {s: _pct(M1.trades(f"g03_1m_s{s}")) for s in (1, 2)}
+    g03 = {s: _pct(M1.trades(f"g03_1m_s{s}"), f"g03_1m_s{s}") for s in (1, 2)}   # erratum 2
     ref = {"HE2": {s: {"y2022": _y22(he2[s][0]), "wf": _pct(he2[s][1])} for s in (1, 2)}}
     for x in UNIFORM:   # descriptive control: every HE2 stake x the same scale
         ref[f"uniform_{x}"] = {s: {"y2022": _y22(_scaled(he2[s][0], x)), "wf": _pct(_scaled(he2[s][1], x))} for s in (1, 2)}
