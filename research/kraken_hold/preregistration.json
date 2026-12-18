@@ -78,5 +78,31 @@
    "g03 itself misses a RISK goal: reported; HD may still be reported against RISK, but no switch replaces H on this check alone."
   ],
   "reported": "as amendment 1, for HD too: 2022 per quarter and total, chained drawdown, deep stop-outs, max-hold exits; HD vs H and vs g03 per half; cash floor (077) for HD; share of crash entries HD and HB switch off per half."
+ },
+ "amendment_3": {
+  "date": "2026-12-18",
+  "user": "2026-12-18, after the 2022 check (no Kraken book meets the 2022 risk goals; g03's 2022 is -3.4 % at the backtest's own 0.10 % fee vs -30.3 % at Kraken taker): 'options 1-3 all look feasible (and not mutually exclusive) so we should work through all of them. 2 seems the most complex so maybe do that last?' Option 1 = cut costs first, with maker entries (E2, KEPT in research/kraken_maker part 2 and its 1-minute check).",
+  "written": "after the 2022 check verdict, before any E2 or H+E2 run in 2022 and before any H+E2 or 1-minute H run on f00-f14.",
+  "question": "(a) Does H survive 1-minute simulation (082 was 15-minute only)? (b) Does H stack with E2 (HE2 = crash hold + maker entries)? (c) Do maker entries bring g03, H or HE2 within the 2022 risk goals?",
+  "simulation": "all books in this amendment at 1-minute detail (freqtrade --timeframe-detail 1m via config_wf_krk_1m.json / config_wf_krk_mk_1m.json, Kraken 1-minute archive candles), the most realistic available; NEAR has no Kraken data before 2022-06-16 in either timeframe (all books alike).",
+  "books": {
+   "2022 (quarters f00-f03, the 2022-check models and thresholds, seeds 1+2)": "g03_y22m, H_y22m, E2_y22m, HE2_y22m",
+   "walk-forward f00-f14 (g03's models, seeds 1+2)": "H_1m, HE2_1m (new); g03_1m and E2_1m from research/kraken_maker m1 (existing)"
+  },
+  "classes": "HE2 = CrashHoldMixin + MakerMixin (MK_ENTRY, MK_FALLBACK = E2) on g03 (and on NNNC_CS_ARO_KN_G03_Y22 for 2022); the combined class lists both mixins' model-key exclusions; the keys check must show every class loads g03's (walk-forward) or the 2022-check (2022) model.",
+  "metric": "research.kraken_maker.mk net: E2 entries filled before their 15-minute bar closed pay the maker fee and no half-spread; all other legs taker + 2 bp; Kraken tiers by the book's own volume. 2022: quarterly wallet % summed, chained drawdown on one 10k wallet (as the 2022 check). f00-f14: %/yr, both halves.",
+  "instrument": "held set == crash entries (H, HE2 books); no held trade cut after grace; every fold log shows the book's 1-minute config and the expected model; walk-forward: no zero-trade fold, entry overlap >= 0.7 (H_1m vs g03_1m, HE2_1m vs E2_1m); E2 books: share of entries filled before their bar closed is within 0.5-1.5 x E2_1m's walk-forward share for the same seed. Any failure -> INCONCLUSIVE, no P&L read.",
+  "rule": [
+   "(a) H_1m CONFIRMED at 1m if it beats g03_1m in both halves on both seeds; otherwise reported as not confirmed at 1m.",
+   "(b) HE2 STACK KEPT if HE2_1m beats both H_1m and E2_1m in both halves on both seeds.",
+   "Candidate after option 1: HE2 if its stack is KEPT; else, of H_1m (if confirmed) and E2_1m, the one with the higher mean of its two seed-mean halves. The candidate's 2022 (1m) result is the one option 3 must fix.",
+   "(c) 2022 risk goals (sum >= -15 %, chained drawdown <= 25 %) per book and seed, reported; a book meeting both on both seeds is noted as meeting RISK at 1m with maker entries."
+  ],
+  "reported": "all books' 2022 quarters, total, drawdown, deep stops, maker-fill share; f00-f14 %/yr both halves both seeds, cash floor (077) for the candidate; gross (0.10 %/side) vs net for 2022, to show the fee share.",
+  "seen_before": [
+   "g03 and E2 at 1m on f00-f14 (m1: E2 13.3 / 0.1 vs g03 11.3 / -1.6 seed means)",
+   "H at 15m (15.0 / 5.4) and the 2022 check at 15m taker (g03 -30.3, H -47.6)",
+   "no 1-minute H, no HE2, and no 2022 E2 result has been run or seen"
+  ]
  }
 }
