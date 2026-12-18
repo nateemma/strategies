@@ -1,0 +1,279 @@
+{
+ "basis": "1-minute detail everywhere. 2022: quarters on a fresh 10k wallet, summed; chained drawdown on one 10k wallet. f00-f14: %/yr at a fixed 10k wallet. Kraken tiers by the book's volume; maker books' in-bar entry fills pay maker, other legs taker + 2 bp.",
+ "y2022": {
+  "g03y22m_s1": {
+   "quarters": {
+    "f00": -4.49,
+    "f01": -21.79,
+    "f02": -8.71,
+    "f03": -11.67
+   },
+   "y2022": -46.66,
+   "chained_dd": 53.37,
+   "risk_met": false,
+   "gross_at_0.10pct_side": -17.17,
+   "trades": 681,
+   "deep_stops": 17,
+   "maker_fill_share": 0.0
+  },
+  "g03y22m_s2": {
+   "quarters": {
+    "f00": -3.82,
+    "f01": -23.26,
+    "f02": -8.05,
+    "f03": -12.04
+   },
+   "y2022": -47.17,
+   "chained_dd": 53.13,
+   "risk_met": false,
+   "gross_at_0.10pct_side": -18.54,
+   "trades": 676,
+   "deep_stops": 17,
+   "maker_fill_share": 0.0
+  },
+  "Hy22m_s1": {
+   "quarters": {
+    "f00": -3.3,
+    "f01": -24.41,
+    "f02": -13.84,
+    "f03": -14.69
+   },
+   "y2022": -56.24,
+   "chained_dd": 57.99,
+   "risk_met": false,
+   "gross_at_0.10pct_side": -30.3,
+   "trades": 610,
+   "deep_stops": 36,
+   "maker_fill_share": 0.0
+  },
+  "Hy22m_s2": {
+   "quarters": {
+    "f00": -2.11,
+    "f01": -25.6,
+    "f02": -13.29,
+    "f03": -13.83
+   },
+   "y2022": -54.83,
+   "chained_dd": 56.95,
+   "risk_met": false,
+   "gross_at_0.10pct_side": -29.1,
+   "trades": 609,
+   "deep_stops": 36,
+   "maker_fill_share": 0.0
+  },
+  "E2y22m_s1": {
+   "quarters": {
+    "f00": -6.06,
+    "f01": -13.1,
+    "f02": -7.16,
+    "f03": -8.81
+   },
+   "y2022": -35.13,
+   "chained_dd": 44.51,
+   "risk_met": false,
+   "gross_at_0.10pct_side": -15.52,
+   "trades": 651,
+   "deep_stops": 14,
+   "maker_fill_share": 0.8786
+  },
+  "E2y22m_s2": {
+   "quarters": {
+    "f00": -5.03,
+    "f01": -14.55,
+    "f02": -6.54,
+    "f03": -9.1
+   },
+   "y2022": -35.22,
+   "chained_dd": 43.96,
+   "risk_met": false,
+   "gross_at_0.10pct_side": -15.98,
+   "trades": 650,
+   "deep_stops": 14,
+   "maker_fill_share": 0.8769
+  },
+  "HE2y22m_s1": {
+   "quarters": {
+    "f00": -4.99,
+    "f01": -21.11,
+    "f02": -12.07,
+    "f03": -11.21
+   },
+   "y2022": -49.38,
+   "chained_dd": 51.52,
+   "risk_met": false,
+   "gross_at_0.10pct_side": -32.25,
+   "trades": 582,
+   "deep_stops": 33,
+   "maker_fill_share": 0.878
+  },
+  "HE2y22m_s2": {
+   "quarters": {
+    "f00": -3.67,
+    "f01": -22.31,
+    "f02": -11.43,
+    "f03": -10.46
+   },
+   "y2022": -47.87,
+   "chained_dd": 50.27,
+   "risk_met": false,
+   "gross_at_0.10pct_side": -30.93,
+   "trades": 580,
+   "deep_stops": 33,
+   "maker_fill_share": 0.8776
+  }
+ },
+ "risk_met_both_seeds": {
+  "g03": false,
+  "H": false,
+  "E2": false,
+  "HE2": false
+ },
+ "walk_forward_pct_per_year": {
+  "g03_1m_s1": {
+   "early": 11.58,
+   "late": 0.14,
+   "trades": 1294
+  },
+  "g03_1m_s2": {
+   "early": 10.96,
+   "late": -3.41,
+   "trades": 1292
+  },
+  "H1m_s1": {
+   "early": 14.25,
+   "late": 5.56,
+   "trades": 1242
+  },
+  "H1m_s2": {
+   "early": 13.32,
+   "late": 1.94,
+   "trades": 1242
+  },
+  "E2_1m_s1": {
+   "early": 13.62,
+   "late": 2.1,
+   "trades": 1267
+  },
+  "E2_1m_s2": {
+   "early": 12.9,
+   "late": -1.88,
+   "trades": 1262
+  },
+  "HE21m_s1": {
+   "early": 15.66,
+   "late": 8.29,
+   "trades": 1218
+  },
+  "HE21m_s2": {
+   "early": 14.63,
+   "late": 4.5,
+   "trades": 1216
+  }
+ },
+ "seed_mean": {
+  "g03": {
+   "early": 11.27,
+   "late": -1.64
+  },
+  "H": {
+   "early": 13.79,
+   "late": 3.75
+  },
+  "E2": {
+   "early": 13.26,
+   "late": 0.11
+  },
+  "HE2": {
+   "early": 15.14,
+   "late": 6.39
+  }
+ },
+ "a_H_confirmed_at_1m": true,
+ "b_HE2_stack_kept": true,
+ "gains": {
+  "H_vs_g03": {
+   "s1": {
+    "early": 2.67,
+    "late": 5.42
+   },
+   "s2": {
+    "early": 2.36,
+    "late": 5.35
+   }
+  },
+  "HE2_vs_H": {
+   "s1": {
+    "early": 1.41,
+    "late": 2.73
+   },
+   "s2": {
+    "early": 1.31,
+    "late": 2.56
+   }
+  },
+  "HE2_vs_E2": {
+   "s1": {
+    "early": 2.04,
+    "late": 6.19
+   },
+   "s2": {
+    "early": 1.73,
+    "late": 6.38
+   }
+  }
+ },
+ "candidate": "HE2",
+ "candidate_cash_floor": {
+  "margin_pts": 3.0,
+  "basis": "Kraken fee tiers, E2 maker entries, 1-minute detail, 10,000 USD wallet",
+  "halves": {
+   "early": {
+    "book_pct": 15.14,
+    "cash_pct": 5.03,
+    "excess_pts": 10.11,
+    "met": true
+   },
+   "late": {
+    "book_pct": 6.39,
+    "cash_pct": 3.9,
+    "excess_pts": 2.49,
+    "met": false
+   }
+  },
+  "met": false,
+  "provisional": null,
+  "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+ },
+ "candidate_2022": {
+  "1": {
+   "quarters": {
+    "f00": -4.99,
+    "f01": -21.11,
+    "f02": -12.07,
+    "f03": -11.21
+   },
+   "y2022": -49.38,
+   "chained_dd": 51.52,
+   "risk_met": false,
+   "gross_at_0.10pct_side": -32.25,
+   "trades": 582,
+   "deep_stops": 33,
+   "maker_fill_share": 0.878
+  },
+  "2": {
+   "quarters": {
+    "f00": -3.67,
+    "f01": -22.31,
+    "f02": -11.43,
+    "f03": -10.46
+   },
+   "y2022": -47.87,
+   "chained_dd": 50.27,
+   "risk_met": false,
+   "gross_at_0.10pct_side": -30.93,
+   "trades": 580,
+   "deep_stops": 33,
+   "maker_fill_share": 0.8776
+  }
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "books": {
+  "g03y22m_s1": {
+   "trades": 681,
+   "crash_entries": 409,
+   "held": 0,
+   "held_not_wanted": 0,
+   "wanted_not_held": 0,
+   "held_cut_after_grace": 0,
+   "folds_bad_log": [],
+   "trades_per_quarter": {
+    "f00": 165,
+    "f01": 291,
+    "f02": 109,
+    "f03": 116
+   },
+   "pass": true
+  },
+  "g03y22m_s2": {
+   "trades": 676,
+   "crash_entries": 405,
+   "held": 0,
+   "held_not_wanted": 0,
+   "wanted_not_held": 0,
+   "held_cut_after_grace": 0,
+   "folds_bad_log": [],
+   "trades_per_quarter": {
+    "f00": 165,
+    "f01": 290,
+    "f02": 109,
+    "f03": 112
+   },
+   "pass": true
+  },
+  "Hy22m_s1": {
+   "trades": 610,
+   "crash_entries": 355,
+   "held": 355,
+   "held_not_wanted": 0,
+   "wanted_not_held": 0,
+   "held_cut_after_grace": 0,
+   "folds_bad_log": [],
+   "trades_per_quarter": {
+    "f00": 147,
+    "f01": 279,
+    "f02": 95,
+    "f03": 89
+   },
+   "pass": true
+  },
+  "Hy22m_s2": {
+   "trades": 609,
+   "crash_entries": 354,
+   "held": 354,
+   "held_not_wanted": 0,
+   "wanted_not_held": 0,
+   "held_cut_after_grace": 0,
+   "folds_bad_log": [],
+   "trades_per_quarter": {
+    "f00": 147,
+    "f01": 279,
+    "f02": 94,
+    "f03": 89
+   },
+   "pass": true
+  },
+  "E2y22m_s1": {
+   "trades": 651,
+   "crash_entries": 400,
+   "held": 0,
+   "held_not_wanted": 0,
+   "wanted_not_held": 0,
+   "held_cut_after_grace": 0,
+   "folds_bad_log": [],
+   "maker_fill_share": 0.8786,
+   "maker_fill_ratio_vs_E2_1m": 1.012,
+   "trades_per_quarter": {
+    "f00": 158,
+    "f01": 277,
+    "f02": 104,
+    "f03": 112
+   },
+   "pass": true
+  },
+  "E2y22m_s2": {
+   "trades": 650,
+   "crash_entries": 400,
+   "held": 0,
+   "held_not_wanted": 0,
+   "wanted_not_held": 0,
+   "held_cut_after_grace": 0,
+   "folds_bad_log": [],
+   "maker_fill_share": 0.8769,
+   "maker_fill_ratio_vs_E2_1m": 1.007,
+   "trades_per_quarter": {
+    "f00": 159,
+    "f01": 277,
+    "f02": 104,
+    "f03": 110
+   },
+   "pass": true
+  },
+  "HE2y22m_s1": {
+   "trades": 582,
+   "crash_entries": 349,
+   "held": 349,
+   "held_not_wanted": 0,
+   "wanted_not_held": 0,
+   "held_cut_after_grace": 0,
+   "folds_bad_log": [],
+   "maker_fill_share": 0.878,
+   "maker_fill_ratio_vs_E2_1m": 1.011,
+   "trades_per_quarter": {
+    "f00": 141,
+    "f01": 266,
+    "f02": 90,
+    "f03": 85
+   },
+   "pass": true
+  },
+  "HE2y22m_s2": {
+   "trades": 580,
+   "crash_entries": 347,
+   "held": 347,
+   "held_not_wanted": 0,
+   "wanted_not_held": 0,
+   "held_cut_after_grace": 0,
+   "folds_bad_log": [],
+   "maker_fill_share": 0.8776,
+   "maker_fill_ratio_vs_E2_1m": 1.008,
+   "trades_per_quarter": {
+    "f00": 141,
+    "f01": 264,
+    "f02": 90,
+    "f03": 85
+   },
+   "pass": true
+  },
+  "H1m_s1": {
+   "trades": 1242,
+   "crash_entries": 659,
+   "held": 659,
+   "held_not_wanted": 0,
+   "wanted_not_held": 0,
+   "held_cut_after_grace": 0,
+   "folds_bad_log": [],
+   "zero_trade_folds": [],
+   "entry_overlap": {
+    "early": 0.9541,
+    "late": 0.9519
+   },
+   "pass": true
+  },
+  "H1m_s2": {
+   "trades": 1242,
+   "crash_entries": 659,
+   "held": 659,
+   "held_not_wanted": 0,
+   "wanted_not_held": 0,
+   "held_cut_after_grace": 0,
+   "folds_bad_log": [],
+   "zero_trade_folds": [],
+   "entry_overlap": {
+    "early": 0.9523,
+    "late": 0.9463
+   },
+   "pass": true
+  },
+  "HE21m_s1": {
+   "trades": 1218,
+   "crash_entries": 637,
+   "held": 637,
+   "held_not_wanted": 0,
+   "wanted_not_held": 0,
+   "held_cut_after_grace": 0,
+   "folds_bad_log": [],
+   "maker_fill_share": 0.867,
+   "maker_fill_ratio_vs_E2_1m": 0.999,
+   "zero_trade_folds": [],
+   "entry_overlap": {
+    "early": 0.9526,
+    "late": 0.9527
+   },
+   "pass": true
+  },
+  "HE21m_s2": {
+   "trades": 1216,
+   "crash_entries": 636,
+   "held": 636,
+   "held_not_wanted": 0,
+   "wanted_not_held": 0,
+   "held_cut_after_grace": 0,
+   "folds_bad_log": [],
+   "maker_fill_share": 0.8692,
+   "maker_fill_ratio_vs_E2_1m": 0.998,
+   "zero_trade_folds": [],
+   "entry_overlap": {
+    "early": 0.9526,
+    "late": 0.9482
+   },
+   "pass": true
+  }
+ },
+ "pass": true
+}

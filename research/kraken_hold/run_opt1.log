@@ -1,0 +1,153 @@
+model keys differing from expected: none
+=== 2022 books, 1m Fri Dec 18 08:07:48 PST 2026
+[08:10:43] DONE 4/4 folds in 2.9 min -> evaluation/folds/results_y22m_g03_1_seed1.json
+[08:13:39] DONE 4/4 folds in 2.9 min -> evaluation/folds/results_y22m_g03_2_seed2.json
+[08:20:00] DONE 4/4 folds in 6.3 min -> evaluation/folds/results_y22m_h_1_seed1.json
+[08:26:36] DONE 4/4 folds in 6.6 min -> evaluation/folds/results_y22m_h_2_seed2.json
+[08:29:49] DONE 4/4 folds in 3.2 min -> evaluation/folds/results_y22m_e2_1_seed1.json
+[08:33:04] DONE 4/4 folds in 3.2 min -> evaluation/folds/results_y22m_e2_2_seed2.json
+[08:39:19] DONE 4/4 folds in 6.2 min -> evaluation/folds/results_y22m_he2_1_seed1.json
+[08:45:28] DONE 4/4 folds in 6.1 min -> evaluation/folds/results_y22m_he2_2_seed2.json
+=== H, HE2 on f00-f14, 1m Fri Dec 18 08:45:28 PST 2026
+[08:55:45] DONE 15/15 folds in 10.3 min -> evaluation/folds/results_kn_h_1m_seed1.json
+[09:06:00] DONE 15/15 folds in 10.2 min -> evaluation/folds/results_kn_h_1m_2_seed2.json
+[09:16:07] DONE 15/15 folds in 10.1 min -> evaluation/folds/results_kn_he2_1m_seed1.json
+[09:26:12] DONE 15/15 folds in 10.1 min -> evaluation/folds/results_kn_he2_1m_2_seed2.json
+=== check Fri Dec 18 09:26:12 PST 2026
+g03y22m_s1 {"trades": 681, "crash_entries": 409, "held": 0, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "trades_per_quarter": {"f00": 165, "f01": 291, "f02": 109, "f03": 116}, "pass": true}
+g03y22m_s2 {"trades": 676, "crash_entries": 405, "held": 0, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "trades_per_quarter": {"f00": 165, "f01": 290, "f02": 109, "f03": 112}, "pass": true}
+Hy22m_s1 {"trades": 610, "crash_entries": 355, "held": 355, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "trades_per_quarter": {"f00": 147, "f01": 279, "f02": 95, "f03": 89}, "pass": true}
+Hy22m_s2 {"trades": 609, "crash_entries": 354, "held": 354, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "trades_per_quarter": {"f00": 147, "f01": 279, "f02": 94, "f03": 89}, "pass": true}
+E2y22m_s1 {"trades": 651, "crash_entries": 400, "held": 0, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_share": 0.8786, "maker_fill_ratio_vs_E2_1m": 1.012, "trades_per_quarter": {"f00": 158, "f01": 277, "f02": 104, "f03": 112}, "pass": true}
+E2y22m_s2 {"trades": 650, "crash_entries": 400, "held": 0, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_share": 0.8769, "maker_fill_ratio_vs_E2_1m": 1.007, "trades_per_quarter": {"f00": 159, "f01": 277, "f02": 104, "f03": 110}, "pass": true}
+HE2y22m_s1 {"trades": 582, "crash_entries": 349, "held": 349, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_share": 0.878, "maker_fill_ratio_vs_E2_1m": 1.011, "trades_per_quarter": {"f00": 141, "f01": 266, "f02": 90, "f03": 85}, "pass": true}
+HE2y22m_s2 {"trades": 580, "crash_entries": 347, "held": 347, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_share": 0.8776, "maker_fill_ratio_vs_E2_1m": 1.008, "trades_per_quarter": {"f00": 141, "f01": 264, "f02": 90, "f03": 85}, "pass": true}
+H1m_s1 {"trades": 1242, "crash_entries": 659, "held": 659, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "zero_trade_folds": [], "entry_overlap": {"early": 0.9541, "late": 0.9519}, "pass": true}
+H1m_s2 {"trades": 1242, "crash_entries": 659, "held": 659, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "zero_trade_folds": [], "entry_overlap": {"early": 0.9523, "late": 0.9463}, "pass": true}
+HE21m_s1 {"trades": 1218, "crash_entries": 637, "held": 637, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_share": 0.867, "maker_fill_ratio_vs_E2_1m": 0.999, "zero_trade_folds": [], "entry_overlap": {"early": 0.9526, "late": 0.9527}, "pass": true}
+HE21m_s2 {"trades": 1216, "crash_entries": 636, "held": 636, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_share": 0.8692, "maker_fill_ratio_vs_E2_1m": 0.998, "zero_trade_folds": [], "entry_overlap": {"early": 0.9526, "late": 0.9482}, "pass": true}
+instrument PASS
+=== verdict Fri Dec 18 09:26:18 PST 2026
+{
+ "basis": "1-minute detail everywhere. 2022: quarters on a fresh 10k wallet, summed; chained drawdown on one 10k wallet. f00-f14: %/yr at a fixed 10k wallet. Kraken tiers by the book's volume; maker books' in-bar entry fills pay maker, other legs taker + 2 bp.",
+ "risk_met_both_seeds": {
+  "g03": false,
+  "H": false,
+  "E2": false,
+  "HE2": false
+ },
+ "seed_mean": {
+  "g03": {
+   "early": 11.27,
+   "late": -1.64
+  },
+  "H": {
+   "early": 13.79,
+   "late": 3.75
+  },
+  "E2": {
+   "early": 13.26,
+   "late": 0.11
+  },
+  "HE2": {
+   "early": 15.14,
+   "late": 6.39
+  }
+ },
+ "a_H_confirmed_at_1m": true,
+ "b_HE2_stack_kept": true,
+ "gains": {
+  "H_vs_g03": {
+   "s1": {
+    "early": 2.67,
+    "late": 5.42
+   },
+   "s2": {
+    "early": 2.36,
+    "late": 5.35
+   }
+  },
+  "HE2_vs_H": {
+   "s1": {
+    "early": 1.41,
+    "late": 2.73
+   },
+   "s2": {
+    "early": 1.31,
+    "late": 2.56
+   }
+  },
+  "HE2_vs_E2": {
+   "s1": {
+    "early": 2.04,
+    "late": 6.19
+   },
+   "s2": {
+    "early": 1.73,
+    "late": 6.38
+   }
+  }
+ },
+ "candidate": "HE2",
+ "candidate_cash_floor": {
+  "margin_pts": 3.0,
+  "basis": "Kraken fee tiers, E2 maker entries, 1-minute detail, 10,000 USD wallet",
+  "halves": {
+   "early": {
+    "book_pct": 15.14,
+    "cash_pct": 5.03,
+    "excess_pts": 10.11,
+    "met": true
+   },
+   "late": {
+    "book_pct": 6.39,
+    "cash_pct": 3.9,
+    "excess_pts": 2.49,
+    "met": false
+   }
+  },
+  "met": false,
+  "provisional": null,
+  "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+ },
+ "candidate_2022": {
+  "1": {
+   "quarters": {
+    "f00": -4.99,
+    "f01": -21.11,
+    "f02": -12.07,
+    "f03": -11.21
+   },
+   "y2022": -49.38,
+   "chained_dd": 51.52,
+   "risk_met": false,
+   "gross_at_0.10pct_side": -32.25,
+   "trades": 582,
+   "deep_stops": 33,
+   "maker_fill_share": 0.878
+  },
+  "2": {
+   "quarters": {
+    "f00": -3.67,
+    "f01": -22.31,
+    "f02": -11.43,
+    "f03": -10.46
+   },
+   "y2022": -47.87,
+   "chained_dd": 50.27,
+   "risk_met": false,
+   "gross_at_0.10pct_side": -30.93,
+   "trades": 580,
+   "deep_stops": 33,
+   "maker_fill_share": 0.8776
+  }
+ }
+}
+g03y22m_s1 {'f00': -4.49, 'f01': -21.79, 'f02': -8.71, 'f03': -11.67} -46.66 53.37 -17.17
+g03y22m_s2 {'f00': -3.82, 'f01': -23.26, 'f02': -8.05, 'f03': -12.04} -47.17 53.13 -18.54
+Hy22m_s1 {'f00': -3.3, 'f01': -24.41, 'f02': -13.84, 'f03': -14.69} -56.24 57.99 -30.3
+Hy22m_s2 {'f00': -2.11, 'f01': -25.6, 'f02': -13.29, 'f03': -13.83} -54.83 56.95 -29.1
+E2y22m_s1 {'f00': -6.06, 'f01': -13.1, 'f02': -7.16, 'f03': -8.81} -35.13 44.51 -15.52
+E2y22m_s2 {'f00': -5.03, 'f01': -14.55, 'f02': -6.54, 'f03': -9.1} -35.22 43.96 -15.98
+HE2y22m_s1 {'f00': -4.99, 'f01': -21.11, 'f02': -12.07, 'f03': -11.21} -49.38 51.52 -32.25
+HE2y22m_s2 {'f00': -3.67, 'f01': -22.31, 'f02': -11.43, 'f03': -10.46} -47.87 50.27 -30.93
