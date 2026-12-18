@@ -1,0 +1,571 @@
+{
+ "basis": "1-minute detail everywhere. 2022: quarters on a fresh 10k wallet, summed; chained drawdown on one 10k wallet. f00-f14: %/yr at a fixed 10k wallet. Kraken tiers by the book's volume; maker books' in-bar entry fills pay maker, other legs taker + 2 bp.",
+ "arms": {
+  "S50": {
+   "switch": "sma200",
+   "scale": 0.5
+  },
+  "S25": {
+   "switch": "sma200",
+   "scale": 0.25
+  },
+  "D50": {
+   "switch": "dd30",
+   "scale": 0.5
+  },
+  "D25": {
+   "switch": "dd30",
+   "scale": 0.25
+  }
+ },
+ "risk_met": [
+  "S25"
+ ],
+ "adopted": null,
+ "candidate": "HE2",
+ "closest_if_none": "S25",
+ "g03_1m": {
+  "1": {
+   "early": 16.85,
+   "late": 6.23
+  },
+  "2": {
+   "early": 16.18,
+   "late": 2.61
+  }
+ },
+ "rows": {
+  "S50": {
+   "y2022": {
+    "1": {
+     "quarters": {
+      "f00": -2.76,
+      "f01": -10.86,
+      "f02": -6.13,
+      "f03": -6.03
+     },
+     "y2022": -25.78,
+     "chained_dd": 26.95,
+     "risk_met": false,
+     "trades": 600
+    },
+    "2": {
+     "quarters": {
+      "f00": -2.07,
+      "f01": -11.28,
+      "f02": -5.8,
+      "f03": -5.59
+     },
+     "y2022": -24.74,
+     "chained_dd": 26.02,
+     "risk_met": false,
+     "trades": 600
+    }
+   },
+   "walk_forward": {
+    "1": {
+     "early": 14.8,
+     "late": 6.11
+    },
+    "2": {
+     "early": 13.74,
+     "late": 2.62
+    }
+   },
+   "seed_mean": {
+    "early": 14.27,
+    "late": 4.37
+   },
+   "risk_met_both_seeds": false,
+   "y2022_seed_mean": -25.26,
+   "cost_vs_HE2": {
+    "1": {
+     "early": -0.86,
+     "late": -2.18
+    },
+    "2": {
+     "early": -0.89,
+     "late": -1.88
+    }
+   },
+   "beats_g03_both": false,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers, E2 maker entries, 1-minute detail, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 14.27,
+      "cash_pct": 5.03,
+      "excess_pts": 9.24,
+      "met": true
+     },
+     "late": {
+      "book_pct": 4.37,
+      "cash_pct": 3.9,
+      "excess_pts": 0.47,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  "S25": {
+   "y2022": {
+    "1": {
+     "quarters": {
+      "f00": -1.64,
+      "f01": -5.68,
+      "f02": -3.33,
+      "f03": -3.03
+     },
+     "y2022": -13.68,
+     "chained_dd": 14.28,
+     "risk_met": true,
+     "trades": 600
+    },
+    "2": {
+     "quarters": {
+      "f00": -1.29,
+      "f01": -5.89,
+      "f02": -3.26,
+      "f03": -2.81
+     },
+     "y2022": -13.25,
+     "chained_dd": 13.9,
+     "risk_met": true,
+     "trades": 600
+    }
+   },
+   "walk_forward": {
+    "1": {
+     "early": 14.02,
+     "late": 5.09
+    },
+    "2": {
+     "early": 12.96,
+     "late": 1.65
+    }
+   },
+   "seed_mean": {
+    "early": 13.49,
+    "late": 3.37
+   },
+   "risk_met_both_seeds": true,
+   "y2022_seed_mean": -13.46,
+   "cost_vs_HE2": {
+    "1": {
+     "early": -1.64,
+     "late": -3.2
+    },
+    "2": {
+     "early": -1.67,
+     "late": -2.85
+    }
+   },
+   "beats_g03_both": false,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers, E2 maker entries, 1-minute detail, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 13.49,
+      "cash_pct": 5.03,
+      "excess_pts": 8.46,
+      "met": true
+     },
+     "late": {
+      "book_pct": 3.37,
+      "cash_pct": 3.9,
+      "excess_pts": -0.53,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  "D50": {
+   "y2022": {
+    "1": {
+     "quarters": {
+      "f00": -4.6,
+      "f01": -14.8,
+      "f02": -11.93,
+      "f03": -11.39
+     },
+     "y2022": -42.72,
+     "chained_dd": 44.29,
+     "risk_met": false,
+     "trades": 591
+    },
+    "2": {
+     "quarters": {
+      "f00": -3.05,
+      "f01": -15.22,
+      "f02": -11.48,
+      "f03": -10.66
+     },
+     "y2022": -40.41,
+     "chained_dd": 42.3,
+     "risk_met": false,
+     "trades": 591
+    }
+   },
+   "walk_forward": {
+    "1": {
+     "early": 15.06,
+     "late": 7.34
+    },
+    "2": {
+     "early": 14.01,
+     "late": 3.79
+    }
+   },
+   "seed_mean": {
+    "early": 14.54,
+    "late": 5.56
+   },
+   "risk_met_both_seeds": false,
+   "y2022_seed_mean": -41.56,
+   "cost_vs_HE2": {
+    "1": {
+     "early": -0.6,
+     "late": -0.95
+    },
+    "2": {
+     "early": -0.62,
+     "late": -0.71
+    }
+   },
+   "beats_g03_both": false,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers, E2 maker entries, 1-minute detail, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 14.54,
+      "cash_pct": 5.03,
+      "excess_pts": 9.51,
+      "met": true
+     },
+     "late": {
+      "book_pct": 5.56,
+      "cash_pct": 3.9,
+      "excess_pts": 1.66,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  "D25": {
+   "y2022": {
+    "1": {
+     "quarters": {
+      "f00": -4.56,
+      "f01": -13.98,
+      "f02": -12.05,
+      "f03": -11.88
+     },
+     "y2022": -42.47,
+     "chained_dd": 43.96,
+     "risk_met": false,
+     "trades": 594
+    },
+    "2": {
+     "quarters": {
+      "f00": -2.95,
+      "f01": -14.18,
+      "f02": -11.7,
+      "f03": -11.11
+     },
+     "y2022": -39.94,
+     "chained_dd": 41.74,
+     "risk_met": false,
+     "trades": 594
+    }
+   },
+   "walk_forward": {
+    "1": {
+     "early": 14.38,
+     "late": 6.84
+    },
+    "2": {
+     "early": 13.34,
+     "late": 3.31
+    }
+   },
+   "seed_mean": {
+    "early": 13.86,
+    "late": 5.08
+   },
+   "risk_met_both_seeds": false,
+   "y2022_seed_mean": -41.2,
+   "cost_vs_HE2": {
+    "1": {
+     "early": -1.28,
+     "late": -1.45
+    },
+    "2": {
+     "early": -1.29,
+     "late": -1.19
+    }
+   },
+   "beats_g03_both": false,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers, E2 maker entries, 1-minute detail, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 13.86,
+      "cash_pct": 5.03,
+      "excess_pts": 8.83,
+      "met": true
+     },
+     "late": {
+      "book_pct": 5.08,
+      "cash_pct": 3.9,
+      "excess_pts": 1.18,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  "HE2": {
+   "y2022": {
+    "1": {
+     "quarters": {
+      "f00": -4.99,
+      "f01": -21.11,
+      "f02": -12.07,
+      "f03": -11.21
+     },
+     "y2022": -49.38,
+     "chained_dd": 51.52,
+     "risk_met": false,
+     "trades": 582
+    },
+    "2": {
+     "quarters": {
+      "f00": -3.67,
+      "f01": -22.31,
+      "f02": -11.43,
+      "f03": -10.46
+     },
+     "y2022": -47.87,
+     "chained_dd": 50.27,
+     "risk_met": false,
+     "trades": 580
+    }
+   },
+   "walk_forward": {
+    "1": {
+     "early": 15.66,
+     "late": 8.29
+    },
+    "2": {
+     "early": 14.63,
+     "late": 4.5
+    }
+   },
+   "seed_mean": {
+    "early": 15.14,
+    "late": 6.39
+   },
+   "risk_met_both_seeds": false,
+   "y2022_seed_mean": -48.62,
+   "cost_vs_HE2": {
+    "1": {
+     "early": 0.0,
+     "late": 0.0
+    },
+    "2": {
+     "early": 0.0,
+     "late": 0.0
+    }
+   },
+   "beats_g03_both": false,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers, E2 maker entries, 1-minute detail, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 15.14,
+      "cash_pct": 5.03,
+      "excess_pts": 10.11,
+      "met": true
+     },
+     "late": {
+      "book_pct": 6.39,
+      "cash_pct": 3.9,
+      "excess_pts": 2.49,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  "uniform_0.5": {
+   "y2022": {
+    "1": {
+     "quarters": {
+      "f00": -2.99,
+      "f01": -12.93,
+      "f02": -6.22,
+      "f03": -6.58
+     },
+     "y2022": -28.72,
+     "chained_dd": 29.84,
+     "risk_met": false,
+     "trades": 582
+    },
+    "2": {
+     "quarters": {
+      "f00": -2.31,
+      "f01": -13.51,
+      "f02": -5.89,
+      "f03": -6.2
+     },
+     "y2022": -27.91,
+     "chained_dd": 29.15,
+     "risk_met": false,
+     "trades": 580
+    }
+   },
+   "walk_forward": {
+    "1": {
+     "early": 7.1,
+     "late": 2.86
+    },
+    "2": {
+     "early": 6.69,
+     "late": 1.03
+    }
+   },
+   "seed_mean": {
+    "early": 6.89,
+    "late": 1.94
+   },
+   "risk_met_both_seeds": false,
+   "y2022_seed_mean": -28.31,
+   "cost_vs_HE2": {
+    "1": {
+     "early": -8.56,
+     "late": -5.43
+    },
+    "2": {
+     "early": -7.94,
+     "late": -3.47
+    }
+   },
+   "beats_g03_both": false,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers, E2 maker entries, 1-minute detail, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 6.89,
+      "cash_pct": 5.03,
+      "excess_pts": 1.86,
+      "met": false
+     },
+     "late": {
+      "book_pct": 1.94,
+      "cash_pct": 3.9,
+      "excess_pts": -1.96,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  },
+  "uniform_0.25": {
+   "y2022": {
+    "1": {
+     "quarters": {
+      "f00": -1.76,
+      "f01": -6.71,
+      "f02": -3.37,
+      "f03": -3.31
+     },
+     "y2022": -15.15,
+     "chained_dd": 15.72,
+     "risk_met": false,
+     "trades": 582
+    },
+    "2": {
+     "quarters": {
+      "f00": -1.42,
+      "f01": -7.0,
+      "f02": -3.31,
+      "f03": -3.12
+     },
+     "y2022": -14.85,
+     "chained_dd": 15.46,
+     "risk_met": true,
+     "trades": 580
+    }
+   },
+   "walk_forward": {
+    "1": {
+     "early": 2.76,
+     "late": 0.3
+    },
+    "2": {
+     "early": 2.55,
+     "late": -0.57
+    }
+   },
+   "seed_mean": {
+    "early": 2.65,
+    "late": -0.13
+   },
+   "risk_met_both_seeds": false,
+   "y2022_seed_mean": -15.0,
+   "cost_vs_HE2": {
+    "1": {
+     "early": -12.9,
+     "late": -7.99
+    },
+    "2": {
+     "early": -12.08,
+     "late": -5.07
+    }
+   },
+   "beats_g03_both": false,
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "Kraken fee tiers, E2 maker entries, 1-minute detail, 10,000 USD wallet",
+    "halves": {
+     "early": {
+      "book_pct": 2.65,
+      "cash_pct": 5.03,
+      "excess_pts": -2.38,
+      "met": false
+     },
+     "late": {
+      "book_pct": -0.13,
+      "cash_pct": 3.9,
+      "excess_pts": -4.03,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   }
+  }
+ }
+}

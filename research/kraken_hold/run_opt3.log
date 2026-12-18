@@ -1,0 +1,46 @@
+model keys differing from expected: none
+=== 2022 books, 1m Fri Dec 18 09:31:43 PST 2026
+[09:37:43] DONE 4/4 folds in 6.0 min -> evaluation/folds/results_y22m_he2s50_1_seed1.json
+[09:43:48] DONE 4/4 folds in 6.1 min -> evaluation/folds/results_y22m_he2s50_2_seed2.json
+[09:50:00] DONE 4/4 folds in 6.2 min -> evaluation/folds/results_y22m_he2s25_1_seed1.json
+[09:55:58] DONE 4/4 folds in 6.0 min -> evaluation/folds/results_y22m_he2s25_2_seed2.json
+[10:01:51] DONE 4/4 folds in 5.9 min -> evaluation/folds/results_y22m_he2d50_1_seed1.json
+[10:07:41] DONE 4/4 folds in 5.8 min -> evaluation/folds/results_y22m_he2d50_2_seed2.json
+[10:13:33] DONE 4/4 folds in 5.9 min -> evaluation/folds/results_y22m_he2d25_1_seed1.json
+[10:19:23] DONE 4/4 folds in 5.8 min -> evaluation/folds/results_y22m_he2d25_2_seed2.json
+=== f00-f14, 1m Fri Dec 18 10:19:24 PST 2026
+[10:29:28] DONE 15/15 folds in 10.1 min -> evaluation/folds/results_kn_he2s50_1m_seed1.json
+[10:39:35] DONE 15/15 folds in 10.1 min -> evaluation/folds/results_kn_he2s50_1m_2_seed2.json
+[10:49:42] DONE 15/15 folds in 10.1 min -> evaluation/folds/results_kn_he2s25_1m_seed1.json
+[10:59:49] DONE 15/15 folds in 10.1 min -> evaluation/folds/results_kn_he2s25_1m_2_seed2.json
+[11:09:51] DONE 15/15 folds in 10.0 min -> evaluation/folds/results_kn_he2d50_1m_seed1.json
+[11:19:59] DONE 15/15 folds in 10.1 min -> evaluation/folds/results_kn_he2d50_1m_2_seed2.json
+[11:30:27] DONE 15/15 folds in 10.4 min -> evaluation/folds/results_kn_he2d25_1m_seed1.json
+[11:40:40] DONE 15/15 folds in 10.2 min -> evaluation/folds/results_kn_he2d25_1m_2_seed2.json
+=== check Fri Dec 18 11:40:41 PST 2026
+S50y22m_s1 {"trades": 600, "bear_entries": 600, "bear_share": 1.0, "log_records": 3095, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.985, "trade_ratio_vs_HE2": 1.031, "pass": true}
+S50y22m_s2 {"trades": 600, "bear_entries": 600, "bear_share": 1.0, "log_records": 3095, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.986, "trade_ratio_vs_HE2": 1.034, "pass": true}
+S25y22m_s1 {"trades": 600, "bear_entries": 600, "bear_share": 1.0, "log_records": 3090, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.979, "trade_ratio_vs_HE2": 1.031, "pass": true}
+S25y22m_s2 {"trades": 600, "bear_entries": 600, "bear_share": 1.0, "log_records": 3090, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.98, "trade_ratio_vs_HE2": 1.034, "pass": true}
+D50y22m_s1 {"trades": 591, "bear_entries": 355, "bear_share": 0.6007, "log_records": 3080, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.989, "trade_ratio_vs_HE2": 1.015, "pass": true}
+D50y22m_s2 {"trades": 591, "bear_entries": 355, "bear_share": 0.6007, "log_records": 3079, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.987, "trade_ratio_vs_HE2": 1.019, "pass": true}
+D25y22m_s1 {"trades": 594, "bear_entries": 358, "bear_share": 0.6027, "log_records": 3080, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.986, "trade_ratio_vs_HE2": 1.021, "pass": true}
+D25y22m_s2 {"trades": 594, "bear_entries": 358, "bear_share": 0.6027, "log_records": 3079, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.984, "trade_ratio_vs_HE2": 1.024, "pass": true}
+S501m_s1 {"trades": 1219, "bear_entries": 348, "bear_share": 0.2855, "log_records": 2898, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.999, "zero_trade_folds": [], "entry_overlap_vs_HE2": {"early": 0.9981, "late": 0.9971}, "pass": true}
+S501m_s2 {"trades": 1219, "bear_entries": 348, "bear_share": 0.2855, "log_records": 2900, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.998, "zero_trade_folds": [], "entry_overlap_vs_HE2": {"early": 0.9981, "late": 0.9956}, "pass": true}
+S251m_s1 {"trades": 1219, "bear_entries": 348, "bear_share": 0.2855, "log_records": 2896, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.998, "zero_trade_folds": [], "entry_overlap_vs_HE2": {"early": 0.9962, "late": 0.9956}, "pass": true}
+S251m_s2 {"trades": 1219, "bear_entries": 348, "bear_share": 0.2855, "log_records": 2897, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.996, "zero_trade_folds": [], "entry_overlap_vs_HE2": {"early": 0.9962, "late": 0.9927}, "pass": true}
+D501m_s1 {"trades": 1219, "bear_entries": 135, "bear_share": 0.1107, "log_records": 2898, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.999, "zero_trade_folds": [], "entry_overlap_vs_HE2": {"early": 0.9981, "late": 0.9971}, "pass": true}
+D501m_s2 {"trades": 1219, "bear_entries": 135, "bear_share": 0.1107, "log_records": 2901, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.998, "zero_trade_folds": [], "entry_overlap_vs_HE2": {"early": 0.9981, "late": 0.9971}, "pass": true}
+D251m_s1 {"trades": 1219, "bear_entries": 135, "bear_share": 0.1107, "log_records": 2898, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.999, "zero_trade_folds": [], "entry_overlap_vs_HE2": {"early": 0.9981, "late": 0.9971}, "pass": true}
+D251m_s2 {"trades": 1219, "bear_entries": 135, "bear_share": 0.1107, "log_records": 2900, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_ratio_vs_HE2": 0.998, "zero_trade_folds": [], "entry_overlap_vs_HE2": {"early": 0.9981, "late": 0.9956}, "pass": true}
+instrument PASS
+=== verdict Fri Dec 18 11:40:48 PST 2026
+S50          2022  -25.78  -24.74  dd  26.95  26.02  wf {'early': 14.27, 'late': 4.37}  risk False  floor [9.24, 0.47]
+S25          2022  -13.68  -13.25  dd  14.28  13.90  wf {'early': 13.49, 'late': 3.37}  risk True  floor [8.46, -0.53]
+D50          2022  -42.72  -40.41  dd  44.29  42.30  wf {'early': 14.54, 'late': 5.56}  risk False  floor [9.51, 1.66]
+D25          2022  -42.47  -39.94  dd  43.96  41.74  wf {'early': 13.86, 'late': 5.08}  risk False  floor [8.83, 1.18]
+HE2          2022  -49.38  -47.87  dd  51.52  50.27  wf {'early': 15.14, 'late': 6.39}  risk False  floor [10.11, 2.49]
+uniform_0.5  2022  -28.72  -27.91  dd  29.84  29.15  wf {'early': 6.89, 'late': 1.94}  risk False  floor [1.86, -1.96]
+uniform_0.25 2022  -15.15  -14.85  dd  15.72  15.46  wf {'early': 2.65, 'late': -0.13}  risk False  floor [-2.38, -4.03]
+risk_met ['S25'] adopted None candidate HE2
