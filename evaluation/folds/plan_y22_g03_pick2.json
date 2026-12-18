@@ -1,0 +1,36 @@
+{
+ "run_id": "y22_g03_pick2",
+ "family": "NNNC",
+ "base_strategy": "NNNC_CS_ARO_KN_G03_Y22",
+ "anchored": false,
+ "min_train_days": 730,
+ "test_days": 90,
+ "data_start": "2021-01-01",
+ "data_end": "2026-09-07",
+ "config": "user_data/strategies/config/config_wf_krk.json",
+ "params_snapshot": "user_data/strategies/evaluation/folds/params_20261013-g24_NNNC_A_Raw_Open.json",
+ "params_sha": "10d203e2ad2ee9da",
+ "derived_from": "kn_cs_aro_g03",
+ "note": "082 2022 check: PICK ONLY, seed-2 classes",
+ "folds": [
+  {
+   "fold_id": "f00",
+   "train_start": "2023-01-02",
+   "train_end": "2026-09-07",
+   "test_start": "2026-09-08",
+   "test_end": "2026-09-30",
+   "train_timerange": "20230102-20260907",
+   "test_timerange": "20260908-20260930",
+   "test_days": 90,
+   "strategy_class": "NNNC_CS_ARO_KN_G03_Y22_f00_s2",
+   "model_dir": "user_data/strategies/saved_data/NNNC_CS_ARO_KN_G03_Y22_f00_s2",
+   "arm_tag": "y22_g03_pick2_f00",
+   "status": "planned"
+  }
+ ],
+ "thresholds": {
+  "f00": 0.7444
+ },
+ "validated": true,
+ "validation_errors": []
+}

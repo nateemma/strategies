@@ -1,0 +1,37 @@
+{
+ "run_id": "y22_g03_tr",
+ "family": "NNNC",
+ "base_strategy": "NNNC_CS_ARO_KN_G03_Y22",
+ "anchored": false,
+ "min_train_days": 730,
+ "test_days": 90,
+ "data_start": "2021-01-01",
+ "data_end": "2026-09-07",
+ "config": "user_data/strategies/config/config_wf_krk.json",
+ "params_snapshot": "user_data/strategies/evaluation/folds/params_20261013-g24_NNNC_A_Raw_Open.json",
+ "params_sha": "10d203e2ad2ee9da",
+ "derived_from": "kn_cs_aro_g03",
+ "note": "082 2022 check: g03 TRAINING run on 2022 Q1 (placeholder threshold = g03's f14; evaluation never read); seed 2 via --seed 2",
+ "folds": [
+  {
+   "fold_id": "f00",
+   "train_start": "2023-01-02",
+   "train_end": "2026-09-07",
+   "test_start": "2022-01-01",
+   "test_end": "2022-04-01",
+   "train_timerange": "20230102-20260907",
+   "test_timerange": "20220101-20220401",
+   "test_days": 90,
+   "strategy_class": "NNNC_CS_ARO_KN_G03_Y22_f00",
+   "model_dir": "user_data/strategies/saved_data/NNNC_CS_ARO_KN_G03_Y22_f00",
+   "arm_tag": "y22_g03_tr_f00",
+   "status": "planned"
+  }
+ ],
+ "thresholds": {
+  "f00": 0.7444
+ },
+ "stress_test_note": "2022 stress test: test window ends before training starts (not walk-forward)",
+ "validated": true,
+ "validation_errors": []
+}

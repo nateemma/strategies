@@ -10,6 +10,11 @@ max hold) or the backstop. Every other trade, and every entry rule, is the book'
                (research/kraken_crash/flags_A1.json), at any point of the crash
   CH_PL_SEED   placebo: a trade is held iff sha256('ch|seed|pair|ISO open') < q,
                q = CH_SHARE_MODULE.CH_SHARE[model seed][fold] (the share of g03's trades that are crash entries)
+  CH_BEAR      bear switch (preregistration.json amendments 1 and 2; None = off): a crash entry is NOT held when
+               "sma200": the fill's UTC day D is BEAR (Kraken BTC/USDT daily close of D-1 below the 200-day simple
+                         average of daily closes up to D-1)
+               "dd30":   at the signal bar, the BTC/USDT 15-minute close is more than 20 % below the highest
+                         15-minute high of the 30 days up to and including that bar
 Decisions are logged to research/kraken_hold/sidecar/<class>.jsonl. Backtests only; dry/live would need live flags.
 """
 import hashlib
@@ -25,14 +30,32 @@ from _crash_timing import episode_age_h
 
 STRAT = Path(__file__).resolve().parents[1]
 SIDECAR = STRAT / "research" / "kraken_hold" / "sidecar"
+BTC = STRAT.parent / "data" / "kraken_priced" / "BTC_USDT-15m.feather"
 _STARTED: set = set()
+_BEAR: dict = {}
+
+
+def bear_sets() -> dict:
+    """{"sma200": set of BEAR UTC dates, "dd30": set of BEAR 15-minute bar times}, from Kraken BTC/USDT prices only;
+    each decision uses data up to the day before (sma200) or up to the signal bar (dd30)"""
+    if not _BEAR:
+        d = pd.read_feather(BTC)
+        d["date"] = pd.to_datetime(d["date"], utc=True)
+        d = d.set_index("date").sort_index()
+        c = d["close"].resample("1D").last().dropna()
+        prev_bear = (c < c.rolling(200).mean()).shift(1, fill_value=False)
+        _BEAR["sma200"] = {t.date() for t, b in prev_bear.items() if b}
+        dd = d["close"] < 0.8 * d["high"].rolling("30D").max()
+        _BEAR["dd30"] = set(dd.index[dd.to_numpy()])
+    return _BEAR
 
 
 class CrashHoldMixin:
     CH_ON = False
     CH_PL_SEED = None
     CH_SHARE_MODULE = "NNNC_CS_ARO_KN_G03_CH_SHARE"
-    MODEL_KEY_IGNORED = ("CH_ON", "CH_PL_SEED", "CH_SHARE_MODULE")
+    CH_BEAR = None
+    MODEL_KEY_IGNORED = ("CH_ON", "CH_PL_SEED", "CH_SHARE_MODULE", "CH_BEAR")
     MODEL_KEY_METHODS_IGNORED = ("custom_stoploss", "_ch_log", "_ch_fold", "_ch_sel")
 
     def _ch_log(self, rec: dict) -> None:
@@ -61,6 +84,9 @@ class CrashHoldMixin:
             else:
                 sig = pd.Timestamp(opened).floor("15min") - timedelta(minutes=15)
                 cache[k] = bool(pd.notna(episode_age_h([sig])[0]))
+                if cache[k] and self.CH_BEAR is not None:
+                    b = bear_sets()[self.CH_BEAR]
+                    cache[k] = (pd.Timestamp(opened).date() if self.CH_BEAR == "sma200" else sig) not in b
         return cache[k]
 
     def custom_stoploss(self, pair, trade, current_time, current_rate, current_profit, after_fill, **kwargs):

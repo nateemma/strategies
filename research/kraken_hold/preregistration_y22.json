@@ -1,0 +1,35 @@
+{
+ "title": "082 2022 check: Kraken g03, H, HB, HD on the four 2022 quarters, and HB, HD on f00-f14",
+ "date": "2026-12-18",
+ "user": [
+  "2026-12-17: 'yes, add the bear switch to H's 2022 check' (amendment 1)",
+  "2026-12-18: 'yes, add HD as amendment 2. OK to start GPU training'"
+ ],
+ "label": "DESCRIPTIVE stress test for 2022 (the model is trained AFTER the test era) plus a walk-forward cost measure for the switches. Rules: research/kraken_hold/preregistration.json amendment_1 and amendment_2 (this file only fixes how they are run).",
+ "models": {
+  "class": "NNNC_CS_ARO_KN_G03_Y22 = NNNC_CS_ARO_KN_G03 with WIDTH_CUTS['20230102-20260907'] = 0.09443291685409393 (g03's own causal cut for a model trained to 2026-09-07, f14's matched cut, as g03's f15 and live bot)",
+  "training": "evaluation/folds/plan_y22_g03_tr.json (one fold: train 20230102-20260907, Kraken candles user_data/data/kraken_priced via config_wf_krk.json), run_folds --seed 1 then --seed 2, GPU, one at a time; its 2022 Q1 evaluation uses a placeholder threshold and is never read",
+  "expected_keys": {
+   "seed1": "lstmraw_gbbpath_g0.03_h48__33a2b21264f023da",
+   "seed2": "lstmraw_gbbpath_g0.03_h48__45f143d43081a012"
+  },
+  "keys_rule": "every y22 book's four quarter classes resolve to its seed's key; seed 2 differs from seed 1; neither equals any g03 walk-forward key; both model directories exist after training (research.kraken_hold.y22 keys); HB/HD f00-f14 classes resolve to g03's walk-forward keys"
+ },
+ "threshold": "ONE agree threshold per seed at the 0.5 share of validation-tail run starts (research/control_sizer/pick.py rule) on plan_y22_g03_pick{1,2}.json (training window unchanged; test window moved to 2026-09-08..09-30 only to pass the leak guard), copied to all four quarters of every y22 book of that seed. Same procedure as research/bear2022's y22cs_aro.",
+ "books": {
+  "y22 (quarters f00-f03 = 2022 Q1..Q4, plans y22_<g03|h|hb|hd>_<seed>)": "g03_y22, H_y22, HB_y22 (CH_BEAR sma200), HD_y22 (CH_BEAR dd30)",
+  "walk-forward (plans kn_chb, kn_chb_2, kn_chd, kn_chd_2; g03's plans and models)": "HB, HD on f00-f14",
+  "already run (082)": "H and g03 on f00-f14, seeds 1 and 2"
+ },
+ "data_note": "A1 crash flags start 2022-01-05: no crash entry can be flagged before that, so 2022 Q1's first four days are g03 in every book.",
+ "metric": "2022: Kraken taker net with fee tiers by the book's own volume (research.venue_kraken.tiers.with_tiers net_taker), each quarter on a fresh 10k wallet, summed; chained drawdown of closed trades by close date on one 10k wallet. f00-f14: research.kraken_maker.mk.pct (%/yr, fixed 10k wallet, Kraken tiers), both halves.",
+ "instrument": "research.kraken_hold.y22 check (writes out_y22/instrument.json): per book held set == crash entries not switched off (H: all crash entries; HB: none on a BEAR day; HD: none on an HD-bear signal bar; g03: none); no held trade cut after grace; HB_y22 trade list identical to g03_y22; every y22 quarter log shows the Kraken data directory and the seed's model; walk-forward books: Kraken datadir and g03's model in every fold log, no zero-trade fold, entry overlap with g03 >= 0.7. Any failure -> INCONCLUSIVE, no P&L read.",
+ "reported": "research.kraken_hold.y22 verdict -> out_y22/verdict.json: per book and seed 2022 quarters, total, chained drawdown, RISK met, deep stops, max-hold exits; HB/HD vs H and g03 per half on f00-f14; cash floor; the amendment rule's decision.",
+ "seen_before": [
+  "082 walk-forward verdict (H 15.02 / 5.39 vs g03 13.69 / -0.12 seed means) and its exit counts",
+  "price-only switch shares (amendments 1 and 2)",
+  "No Kraken 2022 backtest of any book has been run or seen. binance.us cs_aro 2022: seed 1 -11.70 % (chained DD 27.1 %), from research/bear2022 (different venue and book)."
+ ],
+ "execution": "research/kraken_hold/run_y22.sh: GPU training (seeds 1, 2), keys, picks, y22 runs, HB/HD walk-forward runs (CPU, strict), check, verdict, commit. Refuses to start if another research job is running.",
+ "errata": []
+}
