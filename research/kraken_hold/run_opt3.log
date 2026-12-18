@@ -44,3 +44,4 @@ HE2          2022  -49.38  -47.87  dd  51.52  50.27  wf {'early': 15.14, 'late':
 uniform_0.5  2022  -28.72  -27.91  dd  29.84  29.15  wf {'early': 6.89, 'late': 1.94}  risk False  floor [1.86, -1.96]
 uniform_0.25 2022  -15.15  -14.85  dd  15.72  15.46  wf {'early': 2.65, 'late': -0.13}  risk False  floor [-2.38, -4.03]
 risk_met ['S25'] adopted None candidate HE2
+=== done Fri Dec 18 11:40:51 PST 2026
