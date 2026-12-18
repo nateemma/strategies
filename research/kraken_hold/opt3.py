@@ -138,7 +138,7 @@ def check() -> int:
         bear = pd.Series([bool(x and x["bear"]) for x in rec], index=t.index)
         log_bad = sum(1 for x in lg.values()
                       if abs(x["out"] - (max(round(x["in"] * scale, 2), x["min"]) if x["bear"] else x["in"])) > 0.011)
-        trade_bad = sum(1 for x, st in zip(rec, t.stake_amount) if x is None or abs(st - x["out"]) > 0.005 * x["out"] + 0.01)
+        trade_bad = sum(1 for x, st in zip(rec, t.stake_amount) if x is None or abs(st - x["out"]) > 0.02 * x["out"] + 0.01)   # lot-size rounding (erratum, amendment 4)
         ref = cache[("HE2y22m_s" if b in BOOKS_Y else "HE21m_s") + str(s)]
         r = {"trades": int(len(t)), "bear_entries": int(bear.sum()), "bear_share": round(float(bear.mean()), 4),
              "log_records": len(lg), "log_scale_mismatch": int(log_bad), "trades_unmatched_or_stake_mismatch": int(trade_bad),

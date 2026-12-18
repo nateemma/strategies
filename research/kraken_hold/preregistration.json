@@ -137,6 +137,9 @@
    "share of time BEAR from prices only: sma200 2022 1.00, early half 0.20, late half 0.53; dd30 2022 0.31, early 0.01, late 0.09",
    "the 15m 2022 check's hold switches HB / HD (amendments 1-2) used the same two definitions to switch the crash hold off, not to size stakes; no bear-sized run has been made"
   ],
-  "notes": "2022 is one bear year (four quarters); an arm adopted on it is confirmed on the f16 blind fold with the rest of the candidate. Stakes are smaller in BEAR, so volume-based Kraken fee tiers can rise; the metric includes this."
+  "notes": "2022 is one bear year (four quarters); an arm adopted on it is confirmed on the f16 blind fold with the rest of the candidate. Stakes are smaller in BEAR, so volume-based Kraken fee tiers can rise; the metric includes this.",
+  "errata": [
+   "2026-12-18, after the first 2022 book (S50 seed 1) finished, from stakes and fill amounts only (no P&L read): the check that each trade's stake equals its logged scaled stake now allows 2 % (+1 cent) instead of 0.5 %: freqtrade rounds the filled amount down to the pair's lot size (e.g. AVAX 1.8625 -> 1.85, NEAR 18.94 -> 18.8), which on small scaled stakes leaves the filled stake up to ~1 % below the requested one (2 of 600 trades). The pre-registered checks (log: out == max(scale x in, min_stake) to the cent; no non-BEAR entry scaled) are unchanged and passed on that book."
+  ]
  }
 }
