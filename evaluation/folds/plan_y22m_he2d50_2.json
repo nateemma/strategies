@@ -1,0 +1,112 @@
+{
+ "run_id": "y22m_he2d50_2",
+ "family": "NNNC",
+ "base_strategy": "NNNC_CS_ARO_KN_G03_Y22_CHE2D50",
+ "anchored": false,
+ "min_train_days": 730,
+ "test_days": 90,
+ "data_start": "2021-01-01",
+ "data_end": "2026-09-07",
+ "config": "user_data/strategies/config/config_wf_krk_mk_1m.json",
+ "params_snapshot": "user_data/strategies/evaluation/folds/params_20261013-g24_NNNC_A_Raw_Open.json",
+ "params_sha": "10d203e2ad2ee9da",
+ "derived_from": "y22m_he2_2",
+ "note": "082 option 3 (amendment 4): HE2 D50 in 2022 at 1-minute detail, seed 2",
+ "folds": [
+  {
+   "fold_id": "f00",
+   "train_start": "2023-01-02",
+   "train_end": "2026-09-07",
+   "test_start": "2022-01-01",
+   "test_end": "2022-04-01",
+   "train_timerange": "20230102-20260907",
+   "test_timerange": "20220101-20220401",
+   "test_days": 90,
+   "strategy_class": "NNNC_CS_ARO_KN_G03_Y22_CHE2D50_f00",
+   "model_dir": "user_data/strategies/saved_data/NNNC_CS_ARO_KN_G03_Y22_CHE2D50_f00",
+   "arm_tag": "y22m_he2d50_2_f00",
+   "status": "planned"
+  },
+  {
+   "fold_id": "f01",
+   "train_start": "2023-01-02",
+   "train_end": "2026-09-07",
+   "test_start": "2022-04-01",
+   "test_end": "2022-07-01",
+   "train_timerange": "20230102-20260907",
+   "test_timerange": "20220401-20220701",
+   "test_days": 90,
+   "strategy_class": "NNNC_CS_ARO_KN_G03_Y22_CHE2D50_f01",
+   "model_dir": "user_data/strategies/saved_data/NNNC_CS_ARO_KN_G03_Y22_CHE2D50_f01",
+   "arm_tag": "y22m_he2d50_2_f01",
+   "status": "planned"
+  },
+  {
+   "fold_id": "f02",
+   "train_start": "2023-01-02",
+   "train_end": "2026-09-07",
+   "test_start": "2022-07-01",
+   "test_end": "2022-10-01",
+   "train_timerange": "20230102-20260907",
+   "test_timerange": "20220701-20221001",
+   "test_days": 90,
+   "strategy_class": "NNNC_CS_ARO_KN_G03_Y22_CHE2D50_f02",
+   "model_dir": "user_data/strategies/saved_data/NNNC_CS_ARO_KN_G03_Y22_CHE2D50_f02",
+   "arm_tag": "y22m_he2d50_2_f02",
+   "status": "planned"
+  },
+  {
+   "fold_id": "f03",
+   "train_start": "2023-01-02",
+   "train_end": "2026-09-07",
+   "test_start": "2022-10-01",
+   "test_end": "2023-01-01",
+   "train_timerange": "20230102-20260907",
+   "test_timerange": "20221001-20230101",
+   "test_days": 90,
+   "strategy_class": "NNNC_CS_ARO_KN_G03_Y22_CHE2D50_f03",
+   "model_dir": "user_data/strategies/saved_data/NNNC_CS_ARO_KN_G03_Y22_CHE2D50_f03",
+   "arm_tag": "y22m_he2d50_2_f03",
+   "status": "planned"
+  }
+ ],
+ "stress_test_note": "2022 stress test: test window ends before training starts (not walk-forward)",
+ "validation_errors": [],
+ "thresholds": {
+  "f00": 0.7735,
+  "f01": 0.7735,
+  "f02": 0.7735,
+  "f03": 0.7735
+ },
+ "threshold_picks": {
+  "f00": {
+   "target_share": 0.5,
+   "achieved_share": 0.5,
+   "run_starts": 192,
+   "buy_argmax_share": 0.9844,
+   "threshold": 0.7735
+  },
+  "f01": {
+   "target_share": 0.5,
+   "achieved_share": 0.5,
+   "run_starts": 192,
+   "buy_argmax_share": 0.9844,
+   "threshold": 0.7735
+  },
+  "f02": {
+   "target_share": 0.5,
+   "achieved_share": 0.5,
+   "run_starts": 192,
+   "buy_argmax_share": 0.9844,
+   "threshold": 0.7735
+  },
+  "f03": {
+   "target_share": 0.5,
+   "achieved_share": 0.5,
+   "run_starts": 192,
+   "buy_argmax_share": 0.9844,
+   "threshold": 0.7735
+  }
+ },
+ "validated": true
+}
