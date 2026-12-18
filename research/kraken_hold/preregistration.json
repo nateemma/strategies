@@ -104,5 +104,39 @@
    "H at 15m (15.0 / 5.4) and the 2022 check at 15m taker (g03 -30.3, H -47.6)",
    "no 1-minute H, no HE2, and no 2022 E2 result has been run or seen"
   ]
+ },
+ "amendment_4": {
+  "date": "2026-12-18",
+  "user": "2026-12-18: 'options 1-3 all look feasible (and not mutually exclusive) so we should work through all of them. 2 seems the most complex so maybe do that last?' Option 3 = size down in a sustained bear, as a risk control.",
+  "written": "after option 1's verdict (amendment 3: HE2 KEPT, candidate HE2), before any bear-sized run.",
+  "question": "Does sizing HE2's stakes down while BTC is in a bear bring 2022 within the risk goals (sum of quarters >= -15 %, chained drawdown <= 25 %) on both seeds, and what does it cost in 2023-26?",
+  "simulation": "as amendment 3: 1-minute detail, maker-entry config (config_wf_krk_mk_1m.json), HE2's classes and models (walk-forward: g03's; 2022: the 2022-check models and thresholds).",
+  "arms": {
+   "S50": "HE2; an entry whose fill day is BEAR by sma200 gets 0.5 x its stake",
+   "S25": "HE2; sma200 BEAR entries get 0.25 x",
+   "D50": "HE2; an entry whose signal bar is BEAR by dd30 gets 0.5 x",
+   "D25": "HE2; dd30 BEAR entries get 0.25 x"
+  },
+  "switches": "_crash_hold.bear_sets(), unchanged from amendments 1-2 (Kraken BTC/USDT only): sma200 = UTC day D BEAR if the daily close of D-1 is below the 200-day average; dd30 = at the signal bar the 15-minute close is more than 20 % below the 30-day highest high. The scaled stake is max(scale x the stake HE2 would place, min_stake); every other entry, the crash hold, exits and maker execution are HE2's own.",
+  "books": {
+   "2022 (f00-f03, seeds 1+2)": "{arm}y22m_s{s}",
+   "walk-forward f00-f14 (seeds 1+2)": "{arm}1m_s{s}"
+  },
+  "comparators": "HE2_1m / HE2_y22m (amendment 3); g03_1m (m1).",
+  "placebos": "none: the question is a risk limit, not an edge. The control is descriptive: HE2 with EVERY stake x the same scale (computed from HE2's trades, fees re-tiered), to show whether bear timing costs less in 2023-26 than sizing everything down.",
+  "metric": "as amendment 3 (opt1.net: maker fee on in-bar maker fills, taker + 2 bp otherwise, Kraken tiers by the book's own volume; 2022 quarters summed on a fresh 10k wallet each, chained drawdown on one 10k wallet; f00-f14 %/yr at a fixed 10k wallet, both halves).",
+  "instrument": "every fold log shows the 1-minute maker config and the expected model key; sidecar: every BEAR entry scaled by exactly its scale (out == max(scale x in, min_stake), to the cent) and no non-BEAR entry scaled; held set == crash entries, none cut after grace; maker-fill share within 0.5-1.5 x HE2's; walk-forward: no zero-trade fold, entry overlap with HE2_1m >= 0.9 per half; 2022: trade count within 0.9-1.1 x HE2_y22m's per seed. Any failure -> INCONCLUSIVE, no P&L read.",
+  "rule": [
+   "RISK_MET (per arm): 2022 sum >= -15 % and chained drawdown <= 25 % on both seeds.",
+   "ADOPTED: among RISK_MET arms that still beat g03_1m in both halves on both seeds, the one with the highest walk-forward seed mean (mean of the two halves). The candidate becomes HE2 + that arm.",
+   "If no arm is RISK_MET (or none of those beats g03_1m): none adopted; HE2 stays the candidate with its 2022 weakness; the arm with the best 2022 seed mean and its walk-forward cost are reported, and option 2 proceeds."
+  ],
+  "reported": "per arm: 2022 quarters, sum, drawdown, share of entries scaled; f00-f14 %/yr both halves both seeds, cost vs HE2 per half and seed; cash floor (077) for every arm; the uniform-scale control at 0.5 and 0.25.",
+  "seen_before": [
+   "HE2: 15.1 / 6.4 %/yr seed means at 1m; 2022 -49.4 / -47.9 (drawdown 51.5 / 50.3)",
+   "share of time BEAR from prices only: sma200 2022 1.00, early half 0.20, late half 0.53; dd30 2022 0.31, early 0.01, late 0.09",
+   "the 15m 2022 check's hold switches HB / HD (amendments 1-2) used the same two definitions to switch the crash hold off, not to size stakes; no bear-sized run has been made"
+  ],
+  "notes": "2022 is one bear year (four quarters); an arm adopted on it is confirmed on the f16 blind fold with the rest of the candidate. Stakes are smaller in BEAR, so volume-based Kraken fee tiers can rise; the metric includes this."
  }
 }
