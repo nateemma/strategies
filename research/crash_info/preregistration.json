@@ -1,0 +1,31 @@
+{
+ "title": "083 crash-hold information screen (082 option 2): does non-price information known at the signal bar tell crash entries that recover from those that fail?",
+ "date": "2026-12-18",
+ "user": "2026-12-18: 'options 1-3 all look feasible (and not mutually exclusive) so we should work through all of them. 2 seems the most complex so maybe do that last?' (option 2 = new information that tells recovering crash entries from failing ones); 'continue'; 'ok to download data'.",
+ "label": "SCREEN (descriptive gate before any backtest arm); seed 1 decides, seed 2 reported",
+ "written": "after 082 option 3 (candidate HE2 + S25), before any feature below has been joined to any trade outcome.",
+ "question": "For each crash entry that HE2 holds, the value of holding = (HE2 net - E2 net) / stake for the same entry (same pair and open time; E2 exits it with g03's -5 % cut after the 24-hour grace). Does a feature known at the signal bar rank that value, with the same sign in 2023-24 and in 2025-26, and in 2022?",
+ "units": "held crash entries of HE21m_s{s} (f00-f14) and HE2y22m_s{s} (2022) matched to an E2_1m_s{s} / E2y22m_s{s} trade with the same pair and open time (counts known: seed 1 early 317, late 310, 2022 297; seed 2 317 / 302 / 295). Net = research/kraken_hold/opt1.net (maker book). Full-size stakes: S25 only rescales stakes, so the per-dollar value of holding is the same.",
+ "features": {
+  "F1_funding": "the pair's last Binance USD-M funding rate settled at or before the entry time (um_funding)",
+  "F2_oi_24h": "the pair's USD-M open interest (sum_open_interest) at the last 5-minute snapshot at or before the entry time, divided by the snapshot 24 h earlier, minus 1 (um_metrics)",
+  "F3_taker_buy": "binance.us spot taker-buy quote volume / quote volume summed over the 4 15-minute bars ending with the signal bar (us_spot klines)",
+  "F4_premium": "the pair's USD-M premium index close of the signal bar (um_premium 15m)",
+  "F5_toptrader_24h": "change of the top-trader long/short ratio (sum_toptrader_long_short_ratio) over the 24 h to the last snapshot at or before the entry time (um_metrics)"
+ },
+ "causality": "signal bar = entry candle - 15 minutes; bar data use bars opening at or before the signal bar (closed at entry); snapshot data use timestamps at or before the entry time. A missing value leaves the entry out of that feature's test (counts reported).",
+ "live_path": "history is Binance global / binance.us; Binance global's API is blocked from the US, so F1, F2, F4, F5 would need a live source (OKX derivatives work live) before any live use; F3 is live from binance.us. Reported, not part of the rule.",
+ "rule": {
+  "sign": "fixed by the Spearman correlation between the feature and the value of holding in the early half (2023-01..2024-12), seed 1",
+  "worst_tercile": "the tercile of the feature (cut points from the early half's values) with the lowest early-half mean value of holding",
+  "PASS (per feature)": "early |rho| >= 0.10; late rho has the early sign with |rho| >= 0.10 and a one-sided permutation p < 0.05 (2000 shuffles of the feature within the late half); the summed value of holding of the late half's worst-tercile entries (early cut points) is < 0 (not holding them would have helped); and in 2022 the rho has the early sign and the worst tercile's summed value is < 0.",
+  "outcome": "PASS features go to a backtest arm (HE2 + S25 holding only crash entries outside the worst tercile; g03's cut for the rest), pre-registered as its own amendment with placebos before running. No PASS: option 2 found no signal in these sources; the next sources (order-book depth 2023+, liquidations) are proposed to the user."
+ },
+ "multiple_testing": "5 features; the late-half permutation test and the 2022 sign are the out-of-sample checks; the early half chooses only the sign and the tercile.",
+ "reported": "per feature: n, rho per half and 2022 (both seeds), tercile means and sums of the value of holding per half, permutation p, coverage; the overall mean value of holding per half.",
+ "seen_before": [
+  "aggregate only: HE2 beats E2 by +1.4..2.0 / +6.2..6.4 %/yr (option 1), so the mean value of holding is positive in both halves; in 2022 holding loses (H crash trades -31.5 net vs g03's -6.6 at 15m, option 1 2022 HE2 -48 vs E2 -35)",
+  "082 hold switches HB/HD (BTC 200-day, BTC 30-day drawdown) and 079-081 (crash breadth, timing, exposure) used price data only; none of F1-F5 has been joined to these trades",
+  "075 tested BTC DVOL as a regime gate (no candidate); 051 non-price regime gate (no candidate); funding did not predict the gbb label at 12 h (different target)"
+ ]
+}
