@@ -16,7 +16,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 | f15 | First blind fold | done | Sep-Dec 2026: all3k PASS on binance.us; Kraken g03 FAIL (-24 %/yr taker, in a market down 34 %). |
 | DRY | Kraken dry-run bot | **current** | g03 running since 7 Dec; width cut set to the causal 0.0944 on 16 Dec. Trade-by-trade comparison with the backtest due after a few weeks. |
 | MK | Maker execution (E2) | done | Post-only entries with a taker fallback. KEPT on 15-minute candles, and again on 16 Dec simulated minute by minute: +2.0 / +1.7 %/yr over g03 (seed means; 15m had +1.0 / +4.6). |
-| ◆ A | **Gate:** f16 blind fold (data ~Mar 2027) | | |
+| ◆ A | **Gate:** f16 blind fold (Kraken from 15 Feb 2027; binance.us after 25 Jan) | | |
 | LR | Live readiness | not started | Checklist: inputs computed live, warm-up within 720 candles, retraining cadence, wallet size. |
 | ◆ B | **Gate:** Owner: real money? | | |
 | LIVE | Live on Kraken, small stake | not started | Proposed end state (to be confirmed). |
@@ -40,14 +40,14 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 **Decisions coming up**
 
 - Cost gate: when the live-depth recording is long enough (about 8 Jan), fit the cost model and restate all3k at realistic costs. _(036 / 053)_
-- Data download for the f16 blind fold once Kraken data covers about 6 Mar 2027 (binance.us 057/056 f16 arms need data to 25 Jan). _(f16)_
+- f16 blind fold data: Kraken f16 (7 Dec 2026 - 14 Feb 2027, pre-registered 19 Dec) built from Kraken trade prints, runnable from 15 Feb 2027; binance.us 057/056 f16 arms need data to 25 Jan. _(f16)_
 - Kraken real wallet size and whether to go live. _(Live readiness item 7)_
 
 ## Claude does next
 
 **Doing next**
 
-- Kraken crash hold (082) KEPT: crash entries keep the -27 % backstop instead of the -5 % cut after 24 h. Its 2022 check (18 Dec): no Kraken book meets the 2022 risk goals, g03 included (g03 -30 %, H -48 %, drawdowns 38-50 %); neither bear switch fixes it. Option 1 (18 Dec): crash hold plus maker entries (HE2) KEPT at 1-minute detail, 15.1 / 6.4 %/yr. Option 3: quarter stakes while BTC is below its 200-day average (HE2 + S25) meets the 2022 risk goals (-13.5 %, drawdown 14 %) at 13.5 / 3.4 %/yr; the late half is 3.5 points short of the cash floor. Next: information that tells recovering crash entries from failing ones (option 2), then the f16 blind fold. _(082 crash hold)_
+- Kraken crash hold (082) KEPT: crash entries keep the -27 % backstop instead of the -5 % cut after 24 h. Its 2022 check (18 Dec): no Kraken book meets the 2022 risk goals, g03 included (g03 -30 %, H -48 %, drawdowns 38-50 %); neither bear switch fixes it. Option 1 (18 Dec): crash hold plus maker entries (HE2) KEPT at 1-minute detail, 15.1 / 6.4 %/yr. Option 3: quarter stakes while BTC is below its 200-day average (HE2 + S25) meets the 2022 risk goals (-13.5 %, drawdown 14 %) at 13.5 / 3.4 %/yr; the late half is 3.5 points short of the cash floor. Option 2: neither per-entry information (083) nor market-wide measures (084) improve on it. f15 check (19 Dec): HE2 + S25 -0.9 % vs g03 -5.6 % over 90 days. Next: the Kraken f16 blind fold from 15 Feb 2027. _(082 crash hold)_
 - Keep this page in step with the research log after every verdict, and push. _(record-result skill)_
 
 **When it arrives**
@@ -93,6 +93,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 ## Recent results
 
+- **19 Dec:** Kraken market-wide regime screen (084): none of six market-wide measures (S&P 500 trend, VIX, dollar index, perpetual funding, stablecoin supply, Fear & Greed) separates 2022's bear from 2025-26's well enough to trade full size on benign bear days and still meet the 2022 risk goals. Closest: the dollar index (2022 -17 to -19 %, late half +3 points). HE2 + S25 goes to the f16 blind fold unchanged; f16 is pre-registered for 7 Dec 2026 - 14 Feb 2027 and can run from 15 Feb.
 - **19 Dec:** Kraken candidate on f15 (Sep-Dec 2026, market -34 %), 1-minute detail: HE2 + S25 lost 0.9 % over the 90 days against g03's 5.6 % (drawdown 3.9 % vs 8 %); crash hold and maker entries alone each saved about half a point, quarter stakes on 200-day bear days did the rest. Not a blind test (g03's f15 loss was known); f16 (data to late Jan 2027) remains the blind check.
 - **18 Dec:** Kraken crash-hold information screen (083): none of five non-price measures at the entry (funding rate, open-interest change, taker-buy share, perpetual premium, top-trader positioning) tells a crash entry worth holding from one that fails, in either half or in 2022. The value of holding is a market-regime effect, which the 200-day sizing already uses. HE2 + S25 stays the Kraken candidate.
 - **18 Dec:** Kraken option 3 (082): trading at a quarter of normal size while BTC is below its 200-day average (HE2 + S25) is the first Kraken book to meet the 2022 risk goals: 2022 -13.5 % (drawdown 14 %), and 13.5 / 3.4 %/yr in 2023-26 (HE2 alone 15.1 / 6.4). Sizing everything down to the same 2022 loss would leave only 2.7 / -0.1 %/yr. The late half is now 3.5 points short of the cash floor. Next: information that tells recovering crash entries from failing ones.

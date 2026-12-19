@@ -1,0 +1,317 @@
+{
+ "coverage_missing": {
+  "H1_spx": 0,
+  "H2_vix": 0,
+  "H3_dxy": 0,
+  "H4_funding": 2,
+  "H5_stablecoins": 0,
+  "H6_fng": 0
+ },
+ "hostile_share_of_bear_entry_days": {
+  "H1_spx": {
+   "y2022": 0.854,
+   "early": 0.133,
+   "late": 0.181,
+   "f15": 0.5
+  },
+  "H2_vix": {
+   "y2022": 0.628,
+   "early": 0.0,
+   "late": 0.095,
+   "f15": 0.25
+  },
+  "H3_dxy": {
+   "y2022": 0.657,
+   "early": 0.067,
+   "late": 0.01,
+   "f15": 1.0
+  },
+  "H4_funding": {
+   "y2022": 0.511,
+   "early": 0.533,
+   "late": 0.857,
+   "f15": 0.2
+  },
+  "H5_stablecoins": {
+   "y2022": 0.664,
+   "early": 0.2,
+   "late": 0.457,
+   "f15": 1.0
+  },
+  "H6_fng": {
+   "y2022": 0.591,
+   "early": 0.0,
+   "late": 0.638,
+   "f15": 0.75
+  }
+ },
+ "seeds": {
+  "1": {
+   "H1_spx": {
+    "estimate": {
+     "y2022": -27.71,
+     "dd2022": 29.02,
+     "early": 15.53,
+     "late": 6.24,
+     "f15_total": -1.24
+    },
+    "a_risk": false,
+    "b_late": true,
+    "c_early": true,
+    "d_f15": false,
+    "full_size_bear_entries": {
+     "y2022": 59,
+     "wf": 289,
+     "f15": 23
+    },
+    "PASS": false
+   },
+   "H2_vix": {
+    "estimate": {
+     "y2022": -23.52,
+     "dd2022": 25.83,
+     "early": 15.66,
+     "late": 8.07,
+     "f15_total": -5.82
+    },
+    "a_risk": false,
+    "b_late": true,
+    "c_early": true,
+    "d_f15": false,
+    "full_size_bear_entries": {
+     "y2022": 167,
+     "wf": 332,
+     "f15": 44
+    },
+    "PASS": false
+   },
+   "H3_dxy": {
+    "estimate": {
+     "y2022": -18.77,
+     "dd2022": 21.22,
+     "early": 15.66,
+     "late": 8.29,
+     "f15_total": -0.92
+    },
+    "a_risk": false,
+    "b_late": true,
+    "c_early": true,
+    "d_f15": true,
+    "full_size_bear_entries": {
+     "y2022": 177,
+     "wf": 344,
+     "f15": 0
+    },
+    "PASS": false
+   },
+   "H4_funding": {
+    "estimate": {
+     "y2022": -55.43,
+     "dd2022": 56.39,
+     "early": 15.04,
+     "late": 5.93,
+     "f15_total": 0.68
+    },
+    "a_risk": false,
+    "b_late": false,
+    "c_early": true,
+    "d_f15": true,
+    "full_size_bear_entries": {
+     "y2022": 277,
+     "wf": 51,
+     "f15": 29
+    },
+    "PASS": false
+   },
+   "H5_stablecoins": {
+    "estimate": {
+     "y2022": -19.34,
+     "dd2022": 20.87,
+     "early": 15.53,
+     "late": 7.48,
+     "f15_total": -0.92
+    },
+    "a_risk": false,
+    "b_late": true,
+    "c_early": true,
+    "d_f15": true,
+    "full_size_bear_entries": {
+     "y2022": 169,
+     "wf": 210,
+     "f15": 0
+    },
+    "PASS": false
+   },
+   "H6_fng": {
+    "estimate": {
+     "y2022": -29.68,
+     "dd2022": 31.21,
+     "early": 15.66,
+     "late": 8.26,
+     "f15_total": -0.84
+    },
+    "a_risk": false,
+    "b_late": true,
+    "c_early": true,
+    "d_f15": true,
+    "full_size_bear_entries": {
+     "y2022": 204,
+     "wf": 158,
+     "f15": 7
+    },
+    "PASS": false
+   }
+  },
+  "2": {
+   "H1_spx": {
+    "estimate": {
+     "y2022": -26.37,
+     "dd2022": 27.68,
+     "early": 14.47,
+     "late": 2.53,
+     "f15_total": -1.29
+    },
+    "a_risk": false,
+    "b_late": false,
+    "c_early": true,
+    "d_f15": false,
+    "full_size_bear_entries": {
+     "y2022": 59,
+     "wf": 288,
+     "f15": 23
+    },
+    "PASS": false
+   },
+   "H2_vix": {
+    "estimate": {
+     "y2022": -21.42,
+     "dd2022": 23.95,
+     "early": 14.63,
+     "late": 4.37,
+     "f15_total": -5.72
+    },
+    "a_risk": false,
+    "b_late": true,
+    "c_early": true,
+    "d_f15": false,
+    "full_size_bear_entries": {
+     "y2022": 167,
+     "wf": 331,
+     "f15": 44
+    },
+    "PASS": false
+   },
+   "H3_dxy": {
+    "estimate": {
+     "y2022": -16.78,
+     "dd2022": 19.45,
+     "early": 14.64,
+     "late": 4.5,
+     "f15_total": -0.8
+    },
+    "a_risk": false,
+    "b_late": true,
+    "c_early": true,
+    "d_f15": true,
+    "full_size_bear_entries": {
+     "y2022": 177,
+     "wf": 343,
+     "f15": 0
+    },
+    "PASS": false
+   },
+   "H4_funding": {
+    "estimate": {
+     "y2022": -53.34,
+     "dd2022": 54.34,
+     "early": 14.02,
+     "late": 2.34,
+     "f15_total": 0.82
+    },
+    "a_risk": false,
+    "b_late": false,
+    "c_early": true,
+    "d_f15": true,
+    "full_size_bear_entries": {
+     "y2022": 277,
+     "wf": 51,
+     "f15": 29
+    },
+    "PASS": false
+   },
+   "H5_stablecoins": {
+    "estimate": {
+     "y2022": -17.6,
+     "dd2022": 19.11,
+     "early": 14.47,
+     "late": 3.91,
+     "f15_total": -0.8
+    },
+    "a_risk": false,
+    "b_late": true,
+    "c_early": true,
+    "d_f15": true,
+    "full_size_bear_entries": {
+     "y2022": 169,
+     "wf": 210,
+     "f15": 0
+    },
+    "PASS": false
+   },
+   "H6_fng": {
+    "estimate": {
+     "y2022": -27.24,
+     "dd2022": 29.09,
+     "early": 14.63,
+     "late": 4.58,
+     "f15_total": -0.73
+    },
+    "a_risk": false,
+    "b_late": true,
+    "c_early": true,
+    "d_f15": true,
+    "full_size_bear_entries": {
+     "y2022": 204,
+     "wf": 158,
+     "f15": 7
+    },
+    "PASS": false
+   }
+  }
+ },
+ "s25_calibration": {
+  "1": {
+   "estimate": {
+    "y2022": -15.15,
+    "dd2022": 15.72,
+    "early": 13.97,
+    "late": 5.12,
+    "f15_total": -0.92
+   },
+   "actual": {
+    "y2022": -13.68,
+    "dd2022": 14.28,
+    "early": 14.02,
+    "late": 5.09,
+    "f15_total": -0.92
+   }
+  },
+  "2": {
+   "estimate": {
+    "y2022": -14.85,
+    "dd2022": 15.46,
+    "early": 12.92,
+    "late": 1.6,
+    "f15_total": -0.8
+   },
+   "actual": {
+    "y2022": -13.25,
+    "dd2022": 13.9,
+    "early": 12.96,
+    "late": 1.65,
+    "f15_total": -0.8
+   }
+  }
+ },
+ "PASS": []
+}
