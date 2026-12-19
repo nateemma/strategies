@@ -113,7 +113,7 @@ Every few months the author re-runs the comparison with newer data, for example 
 - **Fee basis**: Binance global spot base tier, 0.10 % maker and 0.10 % taker, as published on the run date. The 0.075 % BNB-discounted fee is reported as sensitivity. Tier changes by 30-day volume are ignored at these stake sizes (a 10,000 USD wallet stays in the base tier).
 - **Spread**: 1 basis point per taker leg for these pairs on Binance global (deep books), with 3 bp as sensitivity. Maker entries (E2) pay no spread, as on Kraken.
 - **Maker fills**: E2's in-bar maker fill rule is applied to Binance global candles the same way as on Kraken. It is not separately validated against Binance prints in this feature, and the report says so.
-- **Thresholds, width cuts and switches** (crash flags, 200-day BTC bear days) are computed from each run's own venue prices with the books' existing rules. They are not re-tuned.
+- **Thresholds and width cuts** are kept from each book's own runs, as in the 072 Kraken price test. The **market-state switches** (crash flags, 200-day BTC bear days) are recomputed on Binance global prices with the existing rules. Nothing is re-tuned. (Refined in research.md §5, 2026-12-19.)
 - **Cash floor** uses the project's existing 3-month T-bill series (077), the same for every venue.
 - **Downloads** from Binance's public archive are covered by the user's OK of 2026-12-18. No other new data source is needed.
 - **The report is a static generated markdown page**, refreshed by the re-run command and committed. No web hosting beyond GitHub's own rendering.
