@@ -2,13 +2,13 @@
 
 Written 2026-11-27. Order is roughly the order to do it in.
 
-**Status 2026-12-10** (model: g03 = NNNC_CS_ARO_KN_G03, KEPT_STRONG on two seeds + placebos):
+**Status 2026-12-19** (model: g03 = NNNC_CS_ARO_KN_G03, KEPT_STRONG on two seeds + placebos):
 - 1 done (all agree).
 - 2 not started: only needed if a tree score is used (the g03 + tree combined sizer is being tested, preregistration_g03_tree.json).
 - 3 partly: the dry-run bot produced predictions on all 719 startup candles; the per-input look-back audit is not written down.
 - 4 done for g03 (B4 mainline, trained to 2026-09-07; agree threshold 0.7573, width cut = f14's); no retraining cadence yet.
 - 5 done for the dry-run (config/config_kraken_dryrun.json, port 8082); real wallet size still open.
-- 6 running since 2026-12-07 (scripts/kraken_dryrun.sh); the trade-by-trade backtest comparison is due after a few weeks.
+- 6 running since 2026-12-07 (scripts/kraken_dryrun.sh). **First trade-by-trade comparison 2026-12-19** (research/kraken_dryrun/compare.py, out/compare_1m.json): all 6 bot trades (8-19 Dec) are the backtest's, same bar, tag and stake, none extra either way, none since the 16 Dec cut change in either; at 1-minute detail all exit reasons agree (exits within 0.3-5 min), total -92.8 bot vs -87.2 backtest, the gap = entry slippage (bot buys at the ask ~15 s after the open, mean ~8 bp). A 15-minute backtest misses one intra-bar take-profit, so compare at 1-minute detail. Small sample: re-run as trades accumulate.
 - 7 not started (user's decision).
 
 ## 1. Live candles = backtest candles
