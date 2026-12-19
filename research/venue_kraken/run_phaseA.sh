@@ -2,8 +2,8 @@
 # 073 Phase A CPU chain (preregistration_phaseA.json), sequential, after run_50k.sh: space-a thresholds picked on the
 # Kraken training tails -> early folds of the 4 arms -> selection committed (path-limited) -> late folds -> confirm ->
 # the Kraken gap screen. Frozen models, FT_MLX_DEVICE=cpu, nice. Never touches pids 2661 / 41849; never trains.
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 . $HOME/.freqtrade_env
 export FT_MLX_DEVICE=cpu

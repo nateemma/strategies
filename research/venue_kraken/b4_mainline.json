@@ -3,7 +3,7 @@
   "pass": true,
   "failures": [],
   "class": "NNNC_CS_ARO_KN_G03",
-  "weights": "/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/mainline/lstmraw_gbbpath_g0.03_h48__940917cbb50e835b/lstmraw_gbbpath_g0.03_h48__940917cbb50e835b.keras",
+  "weights": "user_data/strategies/saved_data/mainline/lstmraw_gbbpath_g0.03_h48__940917cbb50e835b/lstmraw_gbbpath_g0.03_h48__940917cbb50e835b.keras",
   "manifest": {
    "hash": "a05c64e64a0e9b6a",
    "key": {

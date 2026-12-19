@@ -14,8 +14,8 @@
 # chain is running; that is logged and the day can be re-run later with its date as the argument.
 #
 # Cron (user crontab; local time, after the UTC day has closed):
-#   40 17 * * * zsh /Users/philprice95/projects/freqtrade/user_data/strategies/scripts/live_pnl_daily.sh \
-#     >> /Users/philprice95/projects/freqtrade/user_data/logs/live_pnl_daily.log 2>&1
+#   40 17 * * * zsh $HOME/projects/freqtrade/user_data/strategies/scripts/live_pnl_daily.sh \
+#     >> $HOME/projects/freqtrade/user_data/logs/live_pnl_daily.log 2>&1
 set -u
 cd "$(dirname "$0")/.."            # -> user_data/strategies
 [ -f "$HOME/.freqtrade_env" ] && { set -a; . "$HOME/.freqtrade_env"; set +a; }

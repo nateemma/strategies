@@ -30,7 +30,7 @@ for _p in (str(_STRATS), str(_STRATS / "utils")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-DATA_DIR = Path("/Users/philprice95/projects/freqtrade/user_data/data/binanceus")
+DATA_DIR = Path(__file__).resolve().parents[3] / "data" / "binanceus"
 DEFAULT_PAIRS = ["BTC", "ETH", "SOL", "XRP", "ADA", "LINK"]
 
 

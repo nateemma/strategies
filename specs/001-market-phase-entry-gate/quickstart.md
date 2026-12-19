@@ -11,7 +11,7 @@ Interfaces are defined in [contracts/study-cli.md](./contracts/study-cli.md); ou
 ## Prerequisites
 
 ```bash
-cd /Users/philprice95/projects/freqtrade
+cd ~/projects/freqtrade
 ```
 
 | Requirement | Check |

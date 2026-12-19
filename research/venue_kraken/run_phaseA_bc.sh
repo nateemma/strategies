@@ -5,8 +5,8 @@
 # space b's verdict (its take-profit = b's locked value). CPU (FT_MLX_DEVICE=cpu), nice, never trains, never touches
 # the live bots or the depth recorders.
 #   nohup zsh research/venue_kraken/run_phaseA_bc.sh >> research/venue_kraken/run_phaseA_bc.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 . $HOME/.freqtrade_env
 export FT_MLX_DEVICE=cpu

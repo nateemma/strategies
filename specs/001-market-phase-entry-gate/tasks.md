@@ -24,7 +24,7 @@ description: "Task list for 001-market-phase-entry-gate"
 - **Study code**: `regime/` (new, standalone — mirrors `btc_corr/`)
 - **Shared indicators**: `utils/custom_indicators.py` (the ONLY existing file modified in Phases A–C)
 - **Strategy code**: `utils/PhaseGate.py`, `NNNC/` — Phase D only
-- **Execution**: everything runs from the freqtrade root (`/Users/philprice95/projects/freqtrade`) as `PYTHONPATH=. .venv/bin/python user_data/strategies/regime/<script>.py` — the system Python has no pandas
+- **Execution**: everything runs from the freqtrade root (`~/projects/freqtrade`) as `PYTHONPATH=. .venv/bin/python user_data/strategies/regime/<script>.py` — the system Python has no pandas
 
 ---
 

@@ -20,7 +20,7 @@ Before starting:
 
 ```bash
 source .venv/bin/activate
-cd /Users/philprice95/Documents/freqtrade
+cd ~/Documents/freqtrade
 ```
 
 Confirm MLX is available (production code path):
@@ -31,7 +31,7 @@ python -c "import mlx.core as mx; print('metal:', mx.metal.is_available())"
 
 Expected: `metal: True`. If the venv is broken (see `docs/superpowers/specs/2026-05-11-tabddpm-design.md` for the iCloud-corruption story), repair it before starting — the implementation tests need a working MLX install.
 
-**Working dir for all commands:** `/Users/philprice95/Documents/freqtrade` (repo root). All `pytest` commands run from there.
+**Working dir for all commands:** `~/Documents/freqtrade` (repo root). All `pytest` commands run from there.
 
 ---
 

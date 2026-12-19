@@ -128,10 +128,10 @@ Strategy Parameters/Flags
         Trading distribution: [ 3505 61647  4033] [5.1%, 89.1%, 5.8%]
         %train_buy/%train_sell counts: buys=4033, sells=3505, holds=61647
     Training model on 11 pairs
-    Main scaler loaded from /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/
+    Main scaler loaded from user_data/strategies/saved_data/
     PCA data loaded: n_components=20
     Columns exceeding ±10 before clipping: [('bb_width', -1.0592798149279803, 21.02968379768294)]
-    GAN scaler A loaded from /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/
+    GAN scaler A loaded from user_data/strategies/saved_data/
       columns: ['bb_width', 'atr_norm', 'rsi_scaled', 'mfi_scaled', 'guard_metric_pos', 'guard_metric_neg', 'gain_norm', 'macdhist_norm', 'ema_fast_norm', 'macd_pos', 'macd_neg', 'fastk_scaled', 'fast_diff', 'adx_scaled', 'aroonosc_scaled', 'bb_position', 'vwap_pos', 'vwap_neg', 'di_diff_scaled', 'sar_ratio', 'spread_ma', 'cci_scaled', 'fisher_ss', 'cg_ss']
     balance_single_task: class counts {0: 5754, 1: 44634, 2: 4945} (gan_type=WGAN)
     balance_single_task: per-class additions {0: 7636, 2: 8445}
@@ -605,7 +605,7 @@ Strategy Parameters/Flags
           guard_metric_neg   × fast_diff           real ρ=-0.03  syn ρ=-0.26  Δρ=+0.24
           guard_metric_pos   × fast_diff           real ρ=-0.00  syn ρ=+0.23  Δρ=-0.23
           rsi_scaled         × guard_metric_neg    real ρ=-0.59  syn ρ=-0.36  Δρ=-0.23
-    MLX model not found (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/WGANAB_w2_s13/WGANAB_w2_s13.safetensors)...
+    MLX model not found (user_data/strategies/saved_data/WGANAB_w2_s13/WGANAB_w2_s13.safetensors)...
     MLX model created.  Parameters: 12,483
 
     Training MLX model: WGANAB_w2_s13
@@ -756,7 +756,7 @@ Strategy Parameters/Flags
     Epoch  99/100 — loss: 0.0431  val_loss: 0.0481  val_precision: 0.3858  val_f1_class_2: 0.5568  val_mcc: 0.5883  val_conf: 0.7469  val_conf_x_mcc: 0.4394  clips:2
     Epoch 100/100 — loss: 0.0431  val_loss: 0.0481  val_precision: 0.3847  val_f1_class_2: 0.5556  val_mcc: 0.5876  val_conf: 0.7484  val_conf_x_mcc: 0.4397  clips:5
     Restoring best weights from /tmp/WGANAB_w2_s13/checkpoint.safetensors
-    Saving MLX model to: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/WGANAB_w2_s13/WGANAB_w2_s13.safetensors
+    Saving MLX model to: user_data/strategies/saved_data/WGANAB_w2_s13/WGANAB_w2_s13.safetensors
     Columns exceeding ±10 before clipping: [('bb_width', -1.0592798149279803, 21.02968379768294)]
     Trading - Sell:
         min: 0.000 max: 0.934, mean: 0.191
@@ -1465,8 +1465,8 @@ Backtested 2024-06-29 00:00:00 -> 2026-06-19 00:00:00 | Max open trades : 10
 2026-08-28 11:59:01,642 - freqtrade.configuration.configuration - INFO - Using additional Strategy lookup path: user_data/strategies/NNNC
 2026-08-28 11:59:01,642 - freqtrade.configuration.configuration - INFO - Using max_open_trades: 10 ...
 2026-08-28 11:59:01,642 - freqtrade.configuration.configuration - INFO - Parameter --timerange detected: 20240629-20260619 ...
-2026-08-28 11:59:01,642 - freqtrade.configuration.configuration - INFO - Using user-data directory: /Users/philprice95/projects/freqtrade/user_data ...
-2026-08-28 11:59:01,642 - freqtrade.configuration.configuration - INFO - Using data directory: /Users/philprice95/projects/freqtrade/user_data/data/binanceus ...
+2026-08-28 11:59:01,642 - freqtrade.configuration.configuration - INFO - Using user-data directory: user_data ...
+2026-08-28 11:59:01,642 - freqtrade.configuration.configuration - INFO - Using data directory: user_data/data/binanceus ...
 2026-08-28 11:59:01,642 - freqtrade.configuration.configuration - INFO - Using strategy list of 1 strategies
 2026-08-28 11:59:01,642 - freqtrade.configuration.configuration - INFO - Parameter --breakdown detected ...
 2026-08-28 11:59:01,643 - freqtrade.configuration.configuration - INFO - Parameter --cache=none detected ...
@@ -1480,11 +1480,11 @@ Backtested 2024-06-29 00:00:00 -> 2026-06-19 00:00:00 | Max open trades : 10
 2026-08-28 11:59:01,650 - freqtrade.exchange.exchange - INFO - Using CCXT 4.5.50
 2026-08-28 11:59:01,659 - freqtrade.exchange.exchange - INFO - Using Exchange "Binance US"
 2026-08-28 11:59:02,088 - freqtrade.resolvers.exchange_resolver - INFO - Using resolved exchange 'Binanceus'...
-/Users/philprice95/projects/freqtrade/.venv/lib/python3.12/site-packages/_distutils_hack/__init__.py:15: UserWarning: Distutils was imported before Setuptools, but importing Setuptools also replaces the `distutils` module in `sys.modules`. This may lead to undesirable behaviors or errors. To avoid these issues, avoid using distutils directly, ensure that setuptools is installed in the traditional way (e.g. not an editable install), and/or make sure that setuptools is always imported before distutils.
+.venv/lib/python3.12/site-packages/_distutils_hack/__init__.py:15: UserWarning: Distutils was imported before Setuptools, but importing Setuptools also replaces the `distutils` module in `sys.modules`. This may lead to undesirable behaviors or errors. To avoid these issues, avoid using distutils directly, ensure that setuptools is installed in the traditional way (e.g. not an editable install), and/or make sure that setuptools is always imported before distutils.
   warnings.warn(
-/Users/philprice95/projects/freqtrade/.venv/lib/python3.12/site-packages/_distutils_hack/__init__.py:30: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+.venv/lib/python3.12/site-packages/_distutils_hack/__init__.py:30: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
   warnings.warn(
-2026-08-28 11:59:04,370 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy WGANAB_w2_s13 from '/Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/WGANAB_w2_s13.py'...
+2026-08-28 11:59:04,370 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy WGANAB_w2_s13 from 'user_data/strategies/NNNC/WGANAB_w2_s13.py'...
 2026-08-28 11:59:04,370 - freqtrade.strategy.hyper - INFO - Found no parameter file.
 2026-08-28 11:59:04,371 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 15m.
 2026-08-28 11:59:04,371 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'order_types' with value from the configuration: {'entry': 'limit', 'exit': 'market', 'emergency_exit': 
@@ -1521,7 +1521,7 @@ Backtested 2024-06-29 00:00:00 -> 2026-06-19 00:00:00 | Max open trades : 10
 2026-08-28 11:59:04,373 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1
 2026-08-28 11:59:04,374 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 10
 2026-08-28 11:59:04,374 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
-2026-08-28 11:59:04,376 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from '/Users/philprice95/projects/freqtrade/freqtrade/plugins/pairlist/StaticPairList.py'...
+2026-08-28 11:59:04,376 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from 'freqtrade/plugins/pairlist/StaticPairList.py'...
 2026-08-28 11:59:04,379 - freqtrade.optimize.backtesting - INFO - Using fee 0.1000% - worst case fee from exchange (lowest tier).
 2026-08-28 11:59:04,485 - freqtrade.data.history.datahandlers.idatahandler - INFO - Price jump in ZEC/USDT, 15m, spot between two candles of 33.14% detected.
 2026-08-28 11:59:04,624 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-06-28 08:00:00 up to 2026-06-19 00:00:00 (720 days).
@@ -1544,4 +1544,4 @@ Backtested 2024-06-29 00:00:00 -> 2026-06-19 00:00:00 | Max open trades : 10
 2026-08-28 11:59:06,763 - freqtrade.strategy.hyper - INFO - Strategy Parameter: entry_rvol_threshold = 0.5
 2026-08-28 11:59:06,764 - freqtrade.strategy.hyper - INFO - Strategy Parameter: prediction_threshold = 0.45
 2026-08-28 12:07:07,018 - freqtrade.optimize.backtesting - INFO - Backtesting with data from 2024-06-29 00:00:00 up to 2026-06-19 00:00:00 (720 days).
-2026-08-28 12:07:13,521 - freqtrade.misc - INFO - dumping json to "/Users/philprice95/projects/freqtrade/user_data/backtest_results/backtest-result-2026-08-28_12-07-13.meta.json"
+2026-08-28 12:07:13,521 - freqtrade.misc - INFO - dumping json to "user_data/backtest_results/backtest-result-2026-08-28_12-07-13.meta.json"

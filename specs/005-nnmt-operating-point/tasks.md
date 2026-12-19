@@ -7,7 +7,7 @@ description: "Task list for 005 NNMT Operating Point"
 
 **Input**: Design documents from `specs/005-nnmt-operating-point/`
 
-All commands run from the repository root `/Users/philprice95/projects/freqtrade`.
+All commands run from the repository root `~/projects/freqtrade`.
 Paths below are relative to `user_data/strategies/` unless shown otherwise.
 
 ## Standing conventions (apply to EVERY evaluation task)

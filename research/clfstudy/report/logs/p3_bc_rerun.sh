@@ -1,7 +1,7 @@
 #!/bin/bash
 # Phase-3 window-B/C re-run (author decision A, 2026-09-18), gated on a passing real-data smoke test.
-cd /Users/philprice95/projects/freqtrade/user_data/strategies
-source /Users/philprice95/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
+cd $HOME/projects/freqtrade/user_data/strategies
+source $HOME/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
 LOG=research/clfstudy/report/logs
 until [ -f $LOG/BC_RERUN_P2P4_DONE ] && [ -f $LOG/E2E_READY ]; do sleep 120; done
 echo "p3bc: smoke test on GPU ($(date))"

@@ -1,6 +1,6 @@
 #!/bin/zsh
 # 073 A1: $50k twins (cs_aro, cs_aro_all3k) on binance.us and Kraken candles, frozen models, CPU, sequential.
-ROOT=/Users/philprice95/projects/freqtrade
+ROOT=$HOME/projects/freqtrade
 . $HOME/.freqtrade_env
 export FT_MLX_DEVICE=cpu
 cd $ROOT

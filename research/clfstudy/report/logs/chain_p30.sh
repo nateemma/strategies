@@ -6,8 +6,8 @@
 # split-set order (A, B, C) outer and seeds inner, and v1's first window is A
 # (test 2023-07-01..2023-12-31). No code change needed, and because the rows key on
 # config_id, running B and C later just resumes -- window A will be skipped.
-cd /Users/philprice95/projects/freqtrade/user_data/strategies
-source /Users/philprice95/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
+cd $HOME/projects/freqtrade/user_data/strategies
+source $HOME/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
 LOG=research/clfstudy/report/logs
 
 while [ ! -f $LOG/P29_DONE ]; do

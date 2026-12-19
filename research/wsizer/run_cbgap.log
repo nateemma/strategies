@@ -59,4 +59,4 @@
 [15:50:05] f14: model already present — skipping training
 [15:50:05] f14: model OK; evaluating 20260614-20260907
 [15:50:18] f14: evaluated  n_trades=20
-[15:50:18] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_rs_cbgap_seed1.json
+[15:50:18] DONE 15/15 folds in 3.4 min -> user_data/strategies/evaluation/folds/results_rs_cbgap_seed1.json

@@ -21,7 +21,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-ROOT = Path("/Users/philprice95/projects/freqtrade")
+ROOT = Path(__file__).resolve().parents[4]
 ARMS = ROOT / "user_data/strategies/regime/arms"
 BT_RESULTS = ROOT / "user_data/backtest_results"
 

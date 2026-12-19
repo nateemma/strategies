@@ -1,7 +1,7 @@
 import os
 import re
 
-directory = "/Users/philprice/freqtrade/user_data/strategies/SimpleStrategies"
+directory = os.path.dirname(os.path.abspath(__file__))
 
 # Pattern to find buy_params and sell_params assignment blocks
 # We look for the assignment and then the opening brace

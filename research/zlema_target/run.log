@@ -29,7 +29,7 @@
 [13:13:49] f13: evaluated  n_trades=250
 [13:13:49] f14: training on 20210101-20260613
 [13:21:54] f14: evaluated  n_trades=197
-[13:21:54] DONE 15/15 folds in 81.7 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_tgt_raw16_seed1.json
+[13:21:54] DONE 15/15 folds in 81.7 min -> user_data/strategies/evaluation/folds/results_tgt_raw16_seed1.json
 == tgt_zl12_16
 [13:21:59] f00: training on 20210101-20221231
 [13:24:37] f00: evaluated  n_trades=323
@@ -61,7 +61,7 @@
 [14:38:04] f13: evaluated  n_trades=257
 [14:38:04] f14: training on 20210101-20260613
 [14:46:27] f14: evaluated  n_trades=194
-[14:46:27] DONE 15/15 folds in 84.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_tgt_zl12_16_seed1.json
+[14:46:27] DONE 15/15 folds in 84.5 min -> user_data/strategies/evaluation/folds/results_tgt_zl12_16_seed1.json
 == tgt_zl24_16
 [14:46:45] f00: evaluated  n_trades=172
 [14:46:45] f01: training on 20210101-20230331
@@ -92,7 +92,7 @@
 [16:01:52] f13: evaluated  n_trades=153
 [16:01:52] f14: training on 20210101-20260613
 [16:10:13] f14: evaluated  n_trades=101
-[16:10:13] DONE 15/15 folds in 83.7 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_tgt_zl24_16_seed1.json
+[16:10:13] DONE 15/15 folds in 83.7 min -> user_data/strategies/evaluation/folds/results_tgt_zl24_16_seed1.json
 
 Saving session...
 ...saving history...truncating history files...

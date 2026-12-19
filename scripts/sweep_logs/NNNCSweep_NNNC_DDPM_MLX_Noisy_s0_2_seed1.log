@@ -127,11 +127,11 @@ Strategy Parameters/Flags
         Final trading_classes counts: buys=5775, sells=5531
         Trading distribution: [ 5531 57879  5775] [8.0%, 83.7%, 8.3%]
         %train_buy/%train_sell counts: buys=5775, sells=5531, holds=57879
-    Main scaler loaded from /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/
+    Main scaler loaded from user_data/strategies/saved_data/
     PCA data loaded: n_components=19
     Columns exceeding ±10 before clipping: [('bb_width', -1.0634608875857425, 20.93692215251771)]
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_DDPM_MLX/NNNC_DDPM_MLX.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_DDPM_MLX/NNNC_DDPM_MLX.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_DDPM_MLX/NNNC_DDPM_MLX.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_DDPM_MLX/NNNC_DDPM_MLX.safetensors
     Trading - Sell:
         min: 0.000 max: 0.865, mean: 0.192
         signals > 0.600: 11585 (16.7%)
@@ -1122,8 +1122,8 @@ Backtested 2024-06-29 00:00:00 -> 2026-06-19 00:00:00 | Max open trades : 10
 2026-07-20 11:05:54,204 - freqtrade.configuration.configuration - INFO - Using additional Strategy lookup path: user_data/strategies/NNNC
 2026-07-20 11:05:54,205 - freqtrade.configuration.configuration - INFO - Using max_open_trades: 10 ...
 2026-07-20 11:05:54,205 - freqtrade.configuration.configuration - INFO - Parameter --timerange detected: 20240629-20260619 ...
-2026-07-20 11:05:54,205 - freqtrade.configuration.configuration - INFO - Using user-data directory: /Users/philprice95/projects/freqtrade/user_data ...
-2026-07-20 11:05:54,205 - freqtrade.configuration.configuration - INFO - Using data directory: /Users/philprice95/projects/freqtrade/user_data/data/binanceus ...
+2026-07-20 11:05:54,205 - freqtrade.configuration.configuration - INFO - Using user-data directory: user_data ...
+2026-07-20 11:05:54,205 - freqtrade.configuration.configuration - INFO - Using data directory: user_data/data/binanceus ...
 2026-07-20 11:05:54,205 - freqtrade.configuration.configuration - INFO - Using strategy list of 1 strategies
 2026-07-20 11:05:54,205 - freqtrade.configuration.configuration - INFO - Parameter --breakdown detected ...
 2026-07-20 11:05:54,205 - freqtrade.configuration.configuration - INFO - Parameter --cache=none detected ...
@@ -1137,12 +1137,12 @@ Backtested 2024-06-29 00:00:00 -> 2026-06-19 00:00:00 | Max open trades : 10
 2026-07-20 11:05:54,213 - freqtrade.exchange.exchange - INFO - Using CCXT 4.5.50
 2026-07-20 11:05:54,222 - freqtrade.exchange.exchange - INFO - Using Exchange "Binance US"
 2026-07-20 11:05:54,665 - freqtrade.resolvers.exchange_resolver - INFO - Using resolved exchange 'Binanceus'...
-/Users/philprice95/projects/freqtrade/.venv/lib/python3.12/site-packages/_distutils_hack/__init__.py:15: UserWarning: Distutils was imported before Setuptools, but importing Setuptools also replaces the `distutils` module in `sys.modules`. This may lead to undesirable behaviors or errors. To avoid these issues, avoid using distutils directly, ensure that setuptools is installed in the traditional way (e.g. not an editable install), and/or make sure that setuptools is always imported before distutils.
+.venv/lib/python3.12/site-packages/_distutils_hack/__init__.py:15: UserWarning: Distutils was imported before Setuptools, but importing Setuptools also replaces the `distutils` module in `sys.modules`. This may lead to undesirable behaviors or errors. To avoid these issues, avoid using distutils directly, ensure that setuptools is installed in the traditional way (e.g. not an editable install), and/or make sure that setuptools is always imported before distutils.
   warnings.warn(
-/Users/philprice95/projects/freqtrade/.venv/lib/python3.12/site-packages/_distutils_hack/__init__.py:30: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+.venv/lib/python3.12/site-packages/_distutils_hack/__init__.py:30: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
   warnings.warn(
 2026-07-20 11:05:56,972 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy NNNCSweep_NNNC_DDPM_MLX_Noisy_s0_2_seed1 from 
-'/Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNCSweep_NNNC_DDPM_MLX_Noisy_s0_2_seed1.py'...
+'user_data/strategies/NNNC/NNNCSweep_NNNC_DDPM_MLX_Noisy_s0_2_seed1.py'...
 2026-07-20 11:05:56,973 - freqtrade.strategy.hyper - INFO - Found no parameter file.
 2026-07-20 11:05:56,973 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 15m.
 2026-07-20 11:05:56,973 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'order_types' with value from the configuration: {'entry': 'limit', 'exit': 'market', 'emergency_exit': 
@@ -1179,7 +1179,7 @@ Backtested 2024-06-29 00:00:00 -> 2026-06-19 00:00:00 | Max open trades : 10
 2026-07-20 11:05:56,976 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1
 2026-07-20 11:05:56,976 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 10
 2026-07-20 11:05:56,976 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
-2026-07-20 11:05:56,978 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from '/Users/philprice95/projects/freqtrade/freqtrade/plugins/pairlist/StaticPairList.py'...
+2026-07-20 11:05:56,978 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from 'freqtrade/plugins/pairlist/StaticPairList.py'...
 2026-07-20 11:05:56,981 - freqtrade.optimize.backtesting - INFO - Using fee 0.1000% - worst case fee from exchange (lowest tier).
 2026-07-20 11:05:57,086 - freqtrade.data.history.datahandlers.idatahandler - INFO - Price jump in ZEC/USDT, 15m, spot between two candles of 33.14% detected.
 2026-07-20 11:05:57,218 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-06-28 08:00:00 up to 2026-06-19 00:00:00 (720 days).
@@ -1200,4 +1200,4 @@ Backtested 2024-06-29 00:00:00 -> 2026-06-19 00:00:00 | Max open trades : 10
 2026-07-20 11:05:59,380 - freqtrade.strategy.hyper - INFO - Strategy Parameter: entry_rvol_threshold = 1.9
 2026-07-20 11:05:59,380 - freqtrade.strategy.hyper - INFO - Strategy Parameter: prediction_threshold = 0.6
 2026-07-20 11:06:10,335 - freqtrade.optimize.backtesting - INFO - Backtesting with data from 2024-06-29 00:00:00 up to 2026-06-19 00:00:00 (720 days).
-2026-07-20 11:06:14,487 - freqtrade.misc - INFO - dumping json to "/Users/philprice95/projects/freqtrade/user_data/backtest_results/backtest-result-2026-07-20_11-06-14.meta.json"
+2026-07-20 11:06:14,487 - freqtrade.misc - INFO - dumping json to "user_data/backtest_results/backtest-result-2026-07-20_11-06-14.meta.json"

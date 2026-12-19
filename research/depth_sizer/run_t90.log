@@ -7,7 +7,7 @@
 [08:33:02] f08: model already present — skipping training
 [08:33:02] f08: model OK; evaluating 20241221-20250321
 [08:33:15] f08: evaluated  n_trades=92
-[08:33:15] DONE 2/2 folds in 0.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_d3_neutral_t90_b150w_seed1.json
+[08:33:15] DONE 2/2 folds in 0.5 min -> user_data/strategies/evaluation/folds/results_d3_neutral_t90_b150w_seed1.json
 == d3_free_t90_b150w
 [08:33:16] f00: generating NNNC_D3_FREE_T90_f00
 [08:33:19] f00: model already present — skipping training
@@ -69,7 +69,7 @@
 [08:36:18] f14: model already present — skipping training
 [08:36:18] f14: model OK; evaluating 20260614-20260907
 [08:36:30] f14: evaluated  n_trades=20
-[08:36:30] DONE 15/15 folds in 3.2 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_d3_free_t90_b150w_seed1.json
+[08:36:30] DONE 15/15 folds in 3.2 min -> user_data/strategies/evaluation/folds/results_d3_free_t90_b150w_seed1.json
 == d3_placebo_t90_b150w
 [08:36:31] f00: generating NNNC_D3_FREE_PLACEBO_T90_f00
 [08:36:34] f00: model already present — skipping training
@@ -131,7 +131,7 @@
 [08:39:35] f14: model already present — skipping training
 [08:39:35] f14: model OK; evaluating 20260614-20260907
 [08:39:47] f14: evaluated  n_trades=20
-[08:39:47] DONE 14/15 folds in 3.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_d3_placebo_t90_b150w_seed1.json
+[08:39:47] DONE 14/15 folds in 3.3 min -> user_data/strategies/evaluation/folds/results_d3_placebo_t90_b150w_seed1.json
 == d3bs_free_t90_b150w35
 [08:39:48] f00: generating NNNC_D3BS_FREE_T90_f00
 [08:39:51] f00: model already present — skipping training
@@ -193,4 +193,4 @@
 [08:42:53] f14: model already present — skipping training
 [08:42:53] f14: model OK; evaluating 20260614-20260907
 [08:43:06] f14: evaluated  n_trades=20
-[08:43:06] DONE 15/15 folds in 3.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_d3bs_free_t90_b150w35_seed1.json
+[08:43:06] DONE 15/15 folds in 3.3 min -> user_data/strategies/evaluation/folds/results_d3bs_free_t90_b150w35_seed1.json

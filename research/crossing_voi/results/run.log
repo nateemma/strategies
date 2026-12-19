@@ -2,78 +2,78 @@ mech ao0: 4 keys, 3s
 mech aroon_x: 3 keys, 4s
 mech cci_m100: 5 keys, 5s
 mech cci_p100: 4 keys, 4s
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
 mech close_cloud_bot: 5 keys, 5s
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
 mech close_cloud_top: 6 keys, 5s
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
 mech close_ema200: 5 keys, 5s
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
 mech ctl_bbmid: 4 keys, 5s
 mech di_x: 4 keys, 4s
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
 mech ema_x: 5 keys, 5s
 mech fss_0: 4 keys, 5s
@@ -92,173 +92,173 @@ mech ppo0: 3 keys, 3s
 mech psar_flip: 3 keys, 4s
 mech rsi30: 8 keys, 7s
 mech rsi70: 4 keys, 3s
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
 mech sma_x: 5 keys, 5s
 mech stc25: 3 keys, 3s
 mech stc75: 4 keys, 4s
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
 mech tema_x: 4 keys, 3s
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
 mech tenkan_kijun: 3 keys, 3s
 mech trix0: 5 keys, 4s
 mech tsi_sig: 3 keys, 2s
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
   g = _side(f, a) - _side(f, b)
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
   g = _side(f, a) - _side(f, b)
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
   g = _side(f, a) - _side(f, b)
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
   g = _side(f, a) - _side(f, b)
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
   g = _side(f, a) - _side(f, b)
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
   g = _side(f, a) - _side(f, b)
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
   g = _side(f, a) - _side(f, b)
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
+user_data/strategies/research/crossing_voi/grammar.py:89: RuntimeWarning: invalid value encountered in subtract
   g = _side(f, a) - _side(f, b)
 mech vortex_x: 3 keys, 2s
 mech wt_x: 3 keys, 3s
 mech z_m2: 5 keys, 4s
 mech z_p2: 5 keys, 4s
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
 mech zlema_x: 4 keys, 3s
 stage 0: 166 keys, 155s
 side features I: 471 columns
 side features N: 21 columns
 I fwr_p09: 1 keys, 103s
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
 I ctl_bbmid: 1 keys, 101s
 N fwr_p09: 1 keys, 37s
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: invalid value encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
-/Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
+user_data/strategies/research/crossing_voi/features.py:30: RuntimeWarning: divide by zero encountered in divide
   cols.append(g / (f["base:atr_pct"].to_numpy(float) * close))
 N ctl_bbmid: 1 keys, 37s
   fwr_p09|up|48: label None, break-even BA 0.6661, BA mech {'E0': 0.5791, 'early': 0.5699, 'late': 0.5724}
   ctl_bbmid|up|16: label None, break-even BA 0.7049, BA mech {'E0': 0.5959, 'early': 0.5766, 'late': 0.5588}
 stage 2: 0 / 1 survivors keep the value
 VERDICT: NO_CANDIDATE []
-written: /Users/philprice95/projects/freqtrade/user_data/strategies/research/crossing_voi/report.md
+written: user_data/strategies/research/crossing_voi/report.md

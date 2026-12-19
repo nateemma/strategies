@@ -2,8 +2,8 @@
 # wallet_bind: 10M / 50M-wallet twins of the Kraken all3k books (stake unchanged), CPU only, beside the GPU queue.
 # Descriptive (how much the wallet cost these books), no adoption rule. Never touches the live bots or depth recorders.
 #   nohup zsh research/wallet_bind/run_twins.sh >> research/wallet_bind/run_twins.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 . $HOME/.freqtrade_env
 export FT_MLX_DEVICE=cpu

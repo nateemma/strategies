@@ -2,8 +2,8 @@
 # Kraken maker E2, 1-minute check (research/kraken_maker/preregistration_m1.json): g03 and E2 with timeframe_detail 1m,
 # seeds 1 + 2, f00-f14; check (no P&L read on failure); verdict; commit. CPU only, g03's models. Never touches the bots.
 #   nohup zsh research/kraken_maker/run_m1.sh >> research/kraken_maker/run_m1.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 set -a; . $HOME/.freqtrade_env; set +a
 export FT_MLX_DEVICE=cpu FT_MODEL_EVAL_STRICT=1

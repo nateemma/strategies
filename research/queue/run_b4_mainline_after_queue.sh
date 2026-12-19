@@ -7,8 +7,8 @@
 # the /USD dry-run config), pick the agree threshold (share 0.5, training tail; NOT applied), commit b4_mainline.json.
 # Never touches the live bots / recorders. Lives outside research/flh/.
 #   nohup zsh research/queue/run_b4_mainline_after_queue.sh >> research/venue_kraken/run_phase_b.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 set -a; . $HOME/.freqtrade_env; set +a
 unset FT_MLX_DEVICE

@@ -131,14 +131,14 @@
         "hash": "cc0666043dca5555",
         "prefix": "lstmraw_gbbpath_g0.02_h48",
         "kind": "keyed",
-        "path": "/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/models/lstmraw_gbbpath_g0.02_h48__cc0666043dca5555/lstmraw_gbbpath_g0.02_h48__cc0666043dca5555.keras"
+        "path": "user_data/strategies/saved_data/models/lstmraw_gbbpath_g0.02_h48__cc0666043dca5555/lstmraw_gbbpath_g0.02_h48__cc0666043dca5555.keras"
       },
       {
         "class": "MT_LR_RI_AH_f06",
         "hash": "107fe169c3692342",
         "prefix": "lstmraw_gbbpath_g0.02_h48",
         "kind": "keyed",
-        "path": "/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/models/lstmraw_gbbpath_g0.02_h48__107fe169c3692342/lstmraw_gbbpath_g0.02_h48__107fe169c3692342.keras"
+        "path": "user_data/strategies/saved_data/models/lstmraw_gbbpath_g0.02_h48__107fe169c3692342/lstmraw_gbbpath_g0.02_h48__107fe169c3692342.keras"
       }
     ]
   },

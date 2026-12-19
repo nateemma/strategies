@@ -1,6 +1,6 @@
 # Quickstart: running feature 022
 
-Run from the repo root (`/Users/philprice95/projects/freqtrade`) with the harness venv.
+Run from the repo root (`~/projects/freqtrade`) with the harness venv.
 `PY=.venv/bin/python`, `PYTHONPATH=user_data/strategies`.
 
 **Order matters.** Each step can terminate the feature with a complete result, and the cheap

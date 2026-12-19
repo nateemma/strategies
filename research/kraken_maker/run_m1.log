@@ -1,10 +1,10 @@
 === keys Wed Dec 16 07:50:36 PST 2026
 model keys differing from g03's: none
 === books Wed Dec 16 07:50:40 PST 2026
-[07:57:19] DONE 15/15 folds in 6.7 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_mke2_1m_seed1.json
-[08:03:54] DONE 15/15 folds in 6.6 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_mke2_1m_2_seed2.json
-[08:10:24] DONE 15/15 folds in 6.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_g03_1m_seed1.json
-[08:17:06] DONE 15/15 folds in 6.7 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_kn_g03_1m_2_seed2.json
+[07:57:19] DONE 15/15 folds in 6.7 min -> user_data/strategies/evaluation/folds/results_kn_mke2_1m_seed1.json
+[08:03:54] DONE 15/15 folds in 6.6 min -> user_data/strategies/evaluation/folds/results_kn_mke2_1m_2_seed2.json
+[08:10:24] DONE 15/15 folds in 6.5 min -> user_data/strategies/evaluation/folds/results_kn_g03_1m_seed1.json
+[08:17:06] DONE 15/15 folds in 6.7 min -> user_data/strategies/evaluation/folds/results_kn_g03_1m_2_seed2.json
 === check Wed Dec 16 08:17:06 PST 2026
 g03_1m_s1 {"trades": 1294, "zero_trade_folds": [], "folds_bad_log": [], "folds_no_1m_in_log": [], "exits_in_entry_bar": 1, "entry_overlap_vs_15m_same_book": {"early": 0.9261, "late": 0.939}, "pass": true}
 g03_1m_s2 {"trades": 1292, "zero_trade_folds": [], "folds_bad_log": [], "folds_no_1m_in_log": [], "exits_in_entry_bar": 1, "entry_overlap_vs_15m_same_book": {"early": 0.9242, "late": 0.9392}, "pass": true}

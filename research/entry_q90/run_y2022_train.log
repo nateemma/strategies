@@ -1,7 +1,7 @@
 plan tgt_raw16_y22
 == tgt_raw16_y22
 [13:44:13] y1: generating NNP_TGT_RAW16_y1
-/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
   import freqtrade.vendor.qtpylib.indicators as qtpylib
 [13:44:17] y1: training on 20210101-20211231
 [13:44:29] y1: *** NO MODEL ARTEFACT — fold FAILED (exit code is not evidence)
@@ -17,4 +17,4 @@ plan tgt_raw16_y22
 [13:47:46] y4: training on 20210101-20220927
 [13:49:28] y4: model OK; evaluating 20220928-20221227
 [13:49:44] y4: evaluated  n_trades=233
-[13:49:44] DONE 3/4 folds in 5.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_tgt_raw16_y22_seed1.json
+[13:49:44] DONE 3/4 folds in 5.5 min -> user_data/strategies/evaluation/folds/results_tgt_raw16_y22_seed1.json

@@ -46,7 +46,7 @@ import pandas as pd
 from regime.regimedata import WINDOWS
 from utils.ExitPolicy import SIMULATION_LOGIC_VERSION
 
-ROOT = Path("/Users/philprice95/projects/freqtrade")
+ROOT = Path(__file__).resolve().parents[3]
 STRAT_DIR = ROOT / "user_data/strategies"
 OUT_DIR = STRAT_DIR / "regime/arms"
 SCRATCH = STRAT_DIR / "regime/.scratch"

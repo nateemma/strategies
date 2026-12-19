@@ -3,8 +3,8 @@
 # process, runs beside the GPU queue. Resumable: picks already in tree_picks.json are skipped. Never touches the live
 # bots or the depth recorders.
 #   nohup zsh research/venue_kraken/run_tree.sh >> research/venue_kraken/run_tree.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 . $HOME/.freqtrade_env
 export PYTHONPATH=$R:$R/evaluation FT_MLX_DEVICE=cpu

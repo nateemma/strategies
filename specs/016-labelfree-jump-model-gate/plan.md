@@ -31,7 +31,7 @@ does not change the model — so real backtests cost 15 evaluations per arm and 
 
 ## Technical Context
 
-**Language/Version**: Python 3.12.13 at `/Users/philprice95/projects/freqtrade/.venv/bin/python`.
+**Language/Version**: Python 3.12.13 at `~/projects/freqtrade/.venv/bin/python`.
 The pyenv shim `~/.pyenv/shims/python3` is a *different* 3.12.13 without pandas/scipy and MUST NOT
 be used; every run asserts `sys.executable`.
 

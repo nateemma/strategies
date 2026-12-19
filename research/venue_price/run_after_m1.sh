@@ -2,8 +2,8 @@
 # 071 venue-price test: one Coinbase-priced backtest of w_free_b150w (frozen models), then the reading. Runs only after
 # m1, the 069 chain and the 068 chain have finished (one heavy job at a time). Never touches pids 2661 / 41849.
 #   nohup research/venue_price/run_after_m1.sh > research/venue_price/run.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 . $HOME/.freqtrade_env
 export PYTHONPATH=$R:$R/evaluation

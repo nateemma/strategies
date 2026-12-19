@@ -1,7 +1,7 @@
 #!/bin/bash
 # Re-run the phase-4 RNN family configs from scratch under the fresh-start harness (all earlier RNN rows predate the fix).
-cd /Users/philprice95/projects/freqtrade/user_data/strategies
-source /Users/philprice95/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
+cd $HOME/projects/freqtrade/user_data/strategies
+source $HOME/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
 until [ -f research/clfstudy/report/logs/CLEAN_RERUN_DONE ]; do sleep 120; done
 cp research/clfstudy/results/results.jsonl research/clfstudy/report/logs/results_before_rnn_sweep_rerun.jsonl
 python - <<'PY'

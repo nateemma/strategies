@@ -3,7 +3,7 @@
 # says open and no cost_model.json exists, fit the pre-registered cost model (it refuses while the gate is closed or
 # preregistration_cost.json is dirty) and commit it. The restatements (cs_aro, all3k both seeds, liquidity arms,
 # capacity) are run by hand afterwards.
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
+R=$HOME/projects/freqtrade/user_data/strategies
 PY=$R/../../.venv/bin/python
 cd $R
 [ -f research/live_pnl/cost_model.json ] && exit 0

@@ -15,7 +15,7 @@ description: "Task list for 006 Oracle-Instrumented Exit Diagnosis"
 
 **Input**: Design documents from `specs/006-oracle-exit-diagnosis/`
 
-All commands run from the repository root `/Users/philprice95/projects/freqtrade`.
+All commands run from the repository root `~/projects/freqtrade`.
 Paths below are relative to `user_data/strategies/` unless shown otherwise.
 
 **Tests**: No unit tests. This is a measurement feature; correctness is enforced

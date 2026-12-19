@@ -6,8 +6,8 @@
 # phase.expand_runs is config-major (for cfg: for window: for seed), so a global
 # cap would spend itself on the first config's three windows. Instead loop the
 # config_ids and cap each at 2, which is that config's window A seeds 0,1.
-cd /Users/philprice95/projects/freqtrade/user_data/strategies
-source /Users/philprice95/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
+cd $HOME/projects/freqtrade/user_data/strategies
+source $HOME/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
 LOG=research/clfstudy/report/logs
 
 while [ ! -f $LOG/P31_A_DONE ]; do

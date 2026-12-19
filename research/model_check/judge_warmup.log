@@ -1,10 +1,10 @@
-'/Users/philprice95/projects/freqtrade/user_data/strategies/NNPredict/NNP_TGT_RAW16_WU_f08.py'...
+'user_data/strategies/NNPredict/NNP_TGT_RAW16_WU_f08.py'...
 'market', 'force_exit': 'market', 'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 
 'stoploss_on_exchange_limit_ratio': 0.99}.
 'unit': 'minutes'}.
 'force_entry': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False, 'stoploss_price_type': 'last', 'stoploss_on_exchange_interval': 60, 'stoploss_on_exchange_limit_ratio': 0.99}
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/models/model_gbbpath_g0.02_h4__f0d5bf0196ab7089/model_gbbpath_g0.02_h4__f0d5bf0196ab7089.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/models/model_gbbpath_g0.02_h4__f0d5bf0196ab7089/model_gbbpath_g0.02_h4__f0d5bf0196ab7089.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/models/model_gbbpath_g0.02_h4__f0d5bf0196ab7089/model_gbbpath_g0.02_h4__f0d5bf0196ab7089.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/models/model_gbbpath_g0.02_h4__f0d5bf0196ab7089/model_gbbpath_g0.02_h4__f0d5bf0196ab7089.safetensors
     ========================================================================
     *** This strategy is running COMPLETELY UNGATED.
     *** entry_adx_threshold=-1, entry_atr_pct=-1, entry_bb_width_threshold=-1, entry_close_norm_threshold=5, entry_guard_threshold=5, entry_rvol_threshold=-1

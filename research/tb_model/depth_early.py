@@ -3,9 +3,10 @@ stakes the backtest books would place at each snapshot. Cap = quote volume of th
 15m candle / 10 (BaseStrategy._fillable_stake)."""
 import glob, gzip, json, sys
 import numpy as np, pandas as pd
-sys.path.insert(0, "/Users/philprice95/projects/freqtrade/user_data/strategies")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from research.live_pnl.depth import walk_cost_bps
-D = "/Users/philprice95/projects/freqtrade/user_data/data/live_nnnc/live1/"
+D = str(Path(__file__).resolve().parents[3] / "data" / "live_nnnc" / "live1") + "/"
 snaps = [json.loads(l) for f in sorted(glob.glob(D + "depth-*.jsonl.gz")) for l in gzip.open(f, "rt")]
 qv = {}
 for f in glob.glob(D + "signals-*.jsonl"):

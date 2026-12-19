@@ -17,4 +17,4 @@
 [08:44:15] f12: already evaluated — skipping (resumable)
 [08:44:15] f13: already evaluated — skipping (resumable)
 [08:44:15] f14: already evaluated — skipping (resumable)
-[08:44:15] DONE 15/15 folds in 0.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_d3_placebo_t90_b150w_seed1.json
+[08:44:15] DONE 15/15 folds in 0.3 min -> user_data/strategies/evaluation/folds/results_d3_placebo_t90_b150w_seed1.json

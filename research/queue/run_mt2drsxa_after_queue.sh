@@ -6,8 +6,8 @@
 # backtest (run_folds, seed 1) -> 057 card (model_check all, nnmt2 adapter) -> judge -> commit.
 # Never touches the live bots / recorders. Lives outside research/flh/.
 #   nohup zsh research/queue/run_mt2drsxa_after_queue.sh >> research/nnmt2/rsxa/run.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 set -a; . $HOME/.freqtrade_env; set +a
 unset FT_MLX_DEVICE

@@ -1,6 +1,6 @@
 # Feature 013 (brief 05) environment, recorded so a later reader can reproduce it.
 #
-# Interpreter: /Users/philprice95/projects/freqtrade/.venv/bin/python  (Python 3.12.13)
+# Interpreter: ~/projects/freqtrade/.venv/bin/python  (Python 3.12.13)
 #
 # NOT ~/.pyenv/shims/python3 — that is a different 3.12.13 which carries `cma` but neither
 # pandas nor scipy. es/__init__.py fails loudly on it rather than confusingly later.

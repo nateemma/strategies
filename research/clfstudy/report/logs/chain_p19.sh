@@ -1,7 +1,7 @@
 #!/bin/bash
 # 019: strict triple-barrier label swap. Smoke-gated; runs after the 018 tail jobs.
-cd /Users/philprice95/projects/freqtrade/user_data/strategies
-source /Users/philprice95/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
+cd $HOME/projects/freqtrade/user_data/strategies
+source $HOME/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
 LOG=research/clfstudy/report/logs
 until [ -f $LOG/ANOMALY_DONE ] && [ -f $LOG/GATE19_READY ]; do sleep 120; done
 echo "p19: smoke ($(date))"

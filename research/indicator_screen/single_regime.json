@@ -46,7 +46,7 @@
   "C-btc:672",
   "C-pair:672"
  ],
- "slim": "top 30 columns by median strength per target x population, plus every column with a candidate flag; full summary: /Users/philprice95/projects/freqtrade/user_data/data/indicator_screen/out/single_regime_full.json",
+ "slim": "top 30 columns by median strength per target x population, plus every column with a candidate flag; full summary: user_data/data/indicator_screen/out/single_regime_full.json",
  "results": [
   {
    "column": "AO:aosc/close",

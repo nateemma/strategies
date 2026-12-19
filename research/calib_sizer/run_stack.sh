@@ -2,8 +2,8 @@
 # calib_sizer candidate stack part A (preregistration_stack.json): stack + 10 run placebos on all3k, CPU only, beside the GPU queue.
 # Never touches the live bots or depth recorders.
 #   nohup zsh research/calib_sizer/run_stack.sh >> research/calib_sizer/run_stack.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 set -a; . $HOME/.freqtrade_env; set +a
 export FT_MLX_DEVICE=cpu

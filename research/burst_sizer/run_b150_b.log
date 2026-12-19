@@ -59,7 +59,7 @@
 [06:42:28] f14: model already present — skipping training
 [06:42:28] f14: model OK; evaluating 20260614-20260907
 [06:42:41] f14: evaluated  n_trades=20
-[06:42:41] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_bs_free_b150_seed1.json
+[06:42:41] DONE 15/15 folds in 3.4 min -> user_data/strategies/evaluation/folds/results_bs_free_b150_seed1.json
 == bs_placebo_b150
 [06:42:41] f00: generating NNNC_BS_FREE_PLACEBO_f00
 [06:42:44] f00: model already present — skipping training
@@ -121,7 +121,7 @@
 [06:45:45] f14: model already present — skipping training
 [06:45:45] f14: model OK; evaluating 20260614-20260907
 [06:45:57] f14: evaluated  n_trades=20
-[06:45:57] DONE 15/15 folds in 3.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_bs_placebo_b150_seed1.json
+[06:45:57] DONE 15/15 folds in 3.3 min -> user_data/strategies/evaluation/folds/results_bs_placebo_b150_seed1.json
 == w_free_y22_b150
 [06:45:58] f00: generating NNNC_W_FREE_Y22_f00
 [06:46:01] f00: model already present — skipping training
@@ -139,7 +139,7 @@
 [06:46:44] f03: model already present — skipping training
 [06:46:44] f03: model OK; evaluating 20221001-20230101
 [06:46:57] f03: evaluated  n_trades=92
-[06:46:57] DONE 4/4 folds in 1.0 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_w_free_y22_b150_seed1.json
+[06:46:57] DONE 4/4 folds in 1.0 min -> user_data/strategies/evaluation/folds/results_w_free_y22_b150_seed1.json
 == bs_free_y22_b150
 [06:46:58] f00: generating NNNC_BS_FREE_Y22_f00
 [06:47:01] f00: model already present — skipping training
@@ -157,4 +157,4 @@
 [06:47:44] f03: model already present — skipping training
 [06:47:44] f03: model OK; evaluating 20221001-20230101
 [06:47:57] f03: evaluated  n_trades=92
-[06:47:57] DONE 4/4 folds in 1.0 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_bs_free_y22_b150_seed1.json
+[06:47:57] DONE 4/4 folds in 1.0 min -> user_data/strategies/evaluation/folds/results_bs_free_y22_b150_seed1.json

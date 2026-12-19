@@ -2,8 +2,8 @@
 # 073 story 2: the 059 label screen on Kraken candles (research/venue_kraken/fld_kraken.py: separate caches/results,
 # Kraken datadir). CPU-light (fld runs 2 threads, nice). Starts after run_books.sh. The early verdict is committed
 # (explicit path) before the late era is read, as 059's protocol requires. Never touches pids 2661 / 41849.
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-PY=/Users/philprice95/projects/freqtrade/.venv/bin/python
+R=$HOME/projects/freqtrade/user_data/strategies
+PY=$HOME/projects/freqtrade/.venv/bin/python
 . $HOME/.freqtrade_env
 export FT_MLX_DEVICE=cpu PYTHONPATH=$R:$R/evaluation
 cd $R

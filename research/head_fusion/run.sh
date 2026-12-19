@@ -2,8 +2,8 @@
 # 074 head fusion screen (preregistration.json): capture -> fit per (model, fold), then judge, then commit.
 # CPU only (MLX on cpu, existing models, never trains NNMT2) beside the GPU queue; waits while system free memory < 25%.
 #   nohup zsh research/head_fusion/run.sh >> research/head_fusion/run.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-PY=/Users/philprice95/projects/freqtrade/.venv/bin/python
+R=$HOME/projects/freqtrade/user_data/strategies
+PY=$HOME/projects/freqtrade/.venv/bin/python
 cd $R
 set -a; . $HOME/.freqtrade_env; set +a
 export FT_MLX_DEVICE=cpu OMP_NUM_THREADS=4 PYTHONPATH=.:evaluation

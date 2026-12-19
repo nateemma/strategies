@@ -13,8 +13,8 @@
 #   * fully resumable: every stage is idempotent, rows key on config_id, and
 #     re-running the campaign skips everything already in results.jsonl
 # ----------------------------------------------------------------------------
-cd /Users/philprice95/projects/freqtrade/user_data/strategies
-source /Users/philprice95/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
+cd $HOME/projects/freqtrade/user_data/strategies
+source $HOME/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
 LOG=research/clfstudy/report/logs
 RESULTS=research/clfstudy/results/results.jsonl
 STALL_MIN=${STALL_MIN:-90}

@@ -39,7 +39,7 @@ Resulting order: **Setup → Foundational → US3 → US1 → US2 → US4 → Po
 ## Phase 1: Setup
 
 - [X] T001 Create the package skeleton `research/labelfree/jump/__init__.py` and the entry point `research/labelfree/jump_gate.py` named by the brief, dispatching the subcommands in `specs/016-labelfree-jump-model-gate/quickstart.md`
-- [X] T002 Install the cross-check dependency into the venv and record the resolved version in `research/labelfree/jump/__init__.py`: `/Users/philprice95/projects/freqtrade/.venv/bin/python -m pip install jumpmodels` (expected 0.1.1)
+- [X] T002 Install the cross-check dependency into the venv and record the resolved version in `research/labelfree/jump/__init__.py`: `~/projects/freqtrade/.venv/bin/python -m pip install jumpmodels` (expected 0.1.1)
 - [X] T003 [P] Add the interpreter guard to `research/labelfree/jump/__init__.py`: raise unless `sys.executable` resolves under `freqtrade/.venv` — the pyenv shim is a different 3.12.13 with no pandas or scipy
 - [X] T004a Save the pre-implementation `/speckit-analyze` report as `specs/016-labelfree-jump-model-gate/analyze.md`, matching features 014 and 015 (SC-015)
 - [X] T004 [P] Create the artefact directory `research/labelfree/jump/out/` and add it to `.gitignore`

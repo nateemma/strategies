@@ -11,7 +11,7 @@ description: "Task list for 004 Oracle-First Label/Exit Alignment"
 contracts/forensics-cli.md, quickstart.md
 
 All commands run from the repository root
-`/Users/philprice95/projects/freqtrade`. Paths below are relative to
+`~/projects/freqtrade`. Paths below are relative to
 `user_data/strategies/` unless shown otherwise.
 
 ## Standing conventions (apply to EVERY evaluation task)

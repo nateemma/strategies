@@ -9,8 +9,8 @@
 # run_folds output goes in full to /tmp/phase_b2_<step>.log; rc is run_folds' own (not grep's). Patterns bracketed.
 # Lives outside research/flh/. One GPU job at a time; never touches the live bots / recorders.
 #   nohup zsh research/queue/run_phase_b2_then_stage2.sh >> research/venue_kraken/run_phase_b.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 . $HOME/.freqtrade_env
 unset FT_MLX_DEVICE

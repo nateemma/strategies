@@ -4,8 +4,8 @@
 # B1 moved up the queue (user 2026-11-24): queue/run_phase_b1_after_stage2.sh runs it after 070 stage 2; it is skipped
 # here once verdict_native.json exists. One GPU job at a time; never touches pids 2661 / 41849. B3 / B4 are added once Phase A's confirmations are known.
 #   nohup research/venue_kraken/run_phase_b.sh > research/venue_kraken/run_phase_b.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 . $HOME/.freqtrade_env
 unset FT_MLX_DEVICE

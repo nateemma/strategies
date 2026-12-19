@@ -1,6 +1,6 @@
 # Quickstart — Validating Feature 003
 
-Run from the repository root (`/Users/philprice95/projects/freqtrade`) with
+Run from the repository root (`~/projects/freqtrade`) with
 `PYTHONPATH=user_data/strategies`. Execute steps **sequentially** — concurrent
 jobs on this machine run slower than serialised ones.
 

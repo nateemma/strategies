@@ -10,7 +10,7 @@ import sys, shutil
 import numpy as np, pandas as pd
 from pathlib import Path
 
-REAL = Path('/Users/philprice95/projects/freqtrade/user_data/data/binanceus')
+REAL = Path(__file__).resolve().parents[3] / 'data' / 'binanceus'
 
 def make_coin(rng, index, med_qv, mode='soft'):
     n = len(index)

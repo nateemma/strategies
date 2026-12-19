@@ -59,4 +59,4 @@
 [07:24:14] f14: model already present — skipping training
 [07:24:14] f14: model OK; evaluating 20260614-20260907
 [07:24:27] f14: evaluated  n_trades=20
-[07:24:27] DONE 15/15 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_rs_harxa_seed1.json
+[07:24:27] DONE 15/15 folds in 3.5 min -> user_data/strategies/evaluation/folds/results_rs_harxa_seed1.json

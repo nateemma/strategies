@@ -9,7 +9,7 @@ prerequisite, the command shape, and the outcome that constitutes a pass. Implem
 ## Prerequisites
 
 ```bash
-cd /Users/philprice95/projects/freqtrade
+cd ~/projects/freqtrade
 source .venv/bin/activate          # Python 3.12.13, MLX with Metal GPU
 cd user_data/strategies
 ```

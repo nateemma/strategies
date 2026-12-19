@@ -59,11 +59,11 @@ def assert_interpreter() -> None:
         raise SystemExit(
             f"not running inside a virtualenv: {sys.executable}\n"
             f"(prefix {sys.prefix})\n"
-            f"use /Users/philprice95/projects/freqtrade/.venv/bin/python")
+            f"use the freqtrade venv (.venv/bin/python)")
     if "freqtrade/.venv" not in sys.prefix:
         raise SystemExit(
             f"wrong virtualenv: {sys.prefix}\n"
-            f"use /Users/philprice95/projects/freqtrade/.venv/bin/python")
+            f"use the freqtrade venv (.venv/bin/python)")
 
 
 assert_interpreter()

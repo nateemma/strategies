@@ -4,7 +4,7 @@
 
 The study exposes its interface as command-line scripts, matching the `btc_corr/` convention: `__file__`-relative, re-runnable from a clean checkout with no manual path editing (FR-006).
 
-All invocations are from the **freqtrade root** (`/Users/philprice95/projects/freqtrade`), not from the strategies directory.
+All invocations are from the **freqtrade root** (`~/projects/freqtrade`), not from the strategies directory.
 
 ```
 PYTHONPATH=. .venv/bin/python user_data/strategies/regime/<script>.py [options]

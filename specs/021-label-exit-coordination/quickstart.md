@@ -3,7 +3,7 @@
 Runnable validation. Every command assumes:
 
 ```bash
-cd /Users/philprice95/projects/freqtrade
+cd ~/projects/freqtrade
 source .venv/bin/activate
 export PYTHONPATH="user_data/strategies:user_data/strategies/NNNC:user_data/strategies/utils"
 ```

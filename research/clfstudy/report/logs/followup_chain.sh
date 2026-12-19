@@ -1,8 +1,8 @@
 #!/bin/bash
 # Single sequential follow-up chain installed by the main session (2026-09-16).
 # Waits for the phase-3 trainer/restart loop to finish, then runs the remaining steps ONE AT A TIME.
-cd /Users/philprice95/projects/freqtrade/user_data/strategies
-source /Users/philprice95/projects/freqtrade/.venv/bin/activate
+cd $HOME/projects/freqtrade/user_data/strategies
+source $HOME/projects/freqtrade/.venv/bin/activate
 export PYTHONPATH=.
 LOG=research/clfstudy/report/logs
 echo "chain: waiting for phase 3 ($(date))"

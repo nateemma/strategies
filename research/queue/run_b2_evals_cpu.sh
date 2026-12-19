@@ -7,8 +7,8 @@
 # on CPU beside the GPU trainer). FT_MLX_DEVICE=cpu. Waits for >= 35 % free memory before each step.
 # Steps as the original chain: g04 early eval -> b2select + commit -> g03, g04 late evals -> b2confirm + commit.
 #   nohup zsh research/queue/run_b2_evals_cpu.sh >> research/venue_kraken/run_phase_b.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 set -a; . $HOME/.freqtrade_env; set +a
 export FT_MLX_DEVICE=cpu

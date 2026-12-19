@@ -1,7 +1,7 @@
 #!/bin/bash
 # Reviewer-4 cheap diagnostics: read-out (pool last vs mean) and patience 40, on the TCN/Transformer anchors, window C, 3 seeds.
-cd /Users/philprice95/projects/freqtrade/user_data/strategies
-source /Users/philprice95/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
+cd $HOME/projects/freqtrade/user_data/strategies
+source $HOME/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
 until [ -f research/clfstudy/report/logs/SIZE32_DONE ] && [ -f research/clfstudy/report/logs/POOL_TOGGLE_READY ]; do sleep 120; done
 run() { python -m research.clfstudy.run --config "{\"arch\":\"$1\",\"hp\":$2,\"input_set\":\"ind24\",\"seq_len\":16,\"split_set\":\"v1\",\"phase\":0,\"train\":$3,\"tags\":[\"pool-patience-diag\",\"$4\"]}" --window C --seed $5; }
 for s in 0 1 2; do

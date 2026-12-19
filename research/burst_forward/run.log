@@ -3,22 +3,22 @@
 [07:36:18] fwd1: model already present — skipping training
 [07:36:18] fwd1: model OK; evaluating 20260907-20261110
 [07:36:31] fwd1: evaluated  n_trades=48
-[07:36:31] DONE 1/1 folds in 0.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_fwd_neutral_b150w_seed1.json
+[07:36:31] DONE 1/1 folds in 0.3 min -> user_data/strategies/evaluation/folds/results_fwd_neutral_b150w_seed1.json
 == fwd_width_b150w
 [07:36:31] fwd1: generating NNNC_W_FREE_fwd1
 [07:36:34] fwd1: model already present — skipping training
 [07:36:34] fwd1: model OK; evaluating 20260907-20261110
 [07:36:47] fwd1: evaluated  n_trades=48
-[07:36:47] DONE 1/1 folds in 0.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_fwd_width_b150w_seed1.json
+[07:36:47] DONE 1/1 folds in 0.3 min -> user_data/strategies/evaluation/folds/results_fwd_width_b150w_seed1.json
 == fwd_sizer_b150w
 [07:36:48] fwd1: generating NNNC_BS_FREE_fwd1
 [07:36:51] fwd1: model already present — skipping training
 [07:36:51] fwd1: model OK; evaluating 20260907-20261110
 [07:37:03] fwd1: evaluated  n_trades=48
-[07:37:03] DONE 1/1 folds in 0.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_fwd_sizer_b150w_seed1.json
+[07:37:03] DONE 1/1 folds in 0.3 min -> user_data/strategies/evaluation/folds/results_fwd_sizer_b150w_seed1.json
 == fwd_placebo_b150w
 [07:37:04] fwd1: generating NNNC_BS_FREE_PLACEBO_fwd1
 [07:37:07] fwd1: model already present — skipping training
 [07:37:07] fwd1: model OK; evaluating 20260907-20261110
 [07:37:19] fwd1: evaluated  n_trades=48
-[07:37:19] DONE 1/1 folds in 0.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_fwd_placebo_b150w_seed1.json
+[07:37:19] DONE 1/1 folds in 0.3 min -> user_data/strategies/evaluation/folds/results_fwd_placebo_b150w_seed1.json

@@ -1,6 +1,6 @@
 == ctl_b150
 [07:08:00] f02: generating NNP_TGT_RAW16_ATR_CTL_B150_f02
-/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
   import freqtrade.vendor.qtpylib.indicators as qtpylib
 [07:08:03] f02: model already present — skipping training
 [07:08:03] f02: model OK; evaluating 20230630-20230928
@@ -53,10 +53,10 @@
 [07:11:10] f14: model already present — skipping training
 [07:11:10] f14: model OK; evaluating 20260614-20260907
 [07:11:24] f14: evaluated  n_trades=197
-[07:11:24] DONE 13/13 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_ctl_b150_seed1.json
+[07:11:24] DONE 13/13 folds in 3.4 min -> user_data/strategies/evaluation/folds/results_ctl_b150_seed1.json
 == atr_b150
 [07:11:25] f02: generating NNP_TGT_RAW16_ATR_B150_f02
-/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
   import freqtrade.vendor.qtpylib.indicators as qtpylib
 [07:11:28] f02: model already present — skipping training
 [07:11:28] f02: model OK; evaluating 20230630-20230928
@@ -109,10 +109,10 @@
 [07:14:39] f14: model already present — skipping training
 [07:14:39] f14: model OK; evaluating 20260614-20260907
 [07:14:53] f14: evaluated  n_trades=197
-[07:14:53] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_atr_b150_seed1.json
+[07:14:53] DONE 13/13 folds in 3.5 min -> user_data/strategies/evaluation/folds/results_atr_b150_seed1.json
 == pl01_b150
 [07:14:53] f02: generating NNP_TGT_RAW16_ATR_PL01_B150_f02
-/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
   import freqtrade.vendor.qtpylib.indicators as qtpylib
 [07:14:56] f02: model already present — skipping training
 [07:14:56] f02: model OK; evaluating 20230630-20230928
@@ -165,10 +165,10 @@
 [07:18:11] f14: model already present — skipping training
 [07:18:11] f14: model OK; evaluating 20260614-20260907
 [07:18:26] f14: evaluated  n_trades=197
-[07:18:26] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_pl01_b150_seed1.json
+[07:18:26] DONE 13/13 folds in 3.5 min -> user_data/strategies/evaluation/folds/results_pl01_b150_seed1.json
 == pl02_b150
 [07:18:26] f02: generating NNP_TGT_RAW16_ATR_PL02_B150_f02
-/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
   import freqtrade.vendor.qtpylib.indicators as qtpylib
 [07:18:29] f02: model already present — skipping training
 [07:18:29] f02: model OK; evaluating 20230630-20230928
@@ -221,10 +221,10 @@
 [07:21:45] f14: model already present — skipping training
 [07:21:45] f14: model OK; evaluating 20260614-20260907
 [07:21:59] f14: evaluated  n_trades=197
-[07:21:59] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_pl02_b150_seed1.json
+[07:21:59] DONE 13/13 folds in 3.5 min -> user_data/strategies/evaluation/folds/results_pl02_b150_seed1.json
 == pl03_b150
 [07:21:59] f02: generating NNP_TGT_RAW16_ATR_PL03_B150_f02
-/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
   import freqtrade.vendor.qtpylib.indicators as qtpylib
 [07:22:03] f02: model already present — skipping training
 [07:22:03] f02: model OK; evaluating 20230630-20230928
@@ -277,10 +277,10 @@
 [07:25:14] f14: model already present — skipping training
 [07:25:14] f14: model OK; evaluating 20260614-20260907
 [07:25:28] f14: evaluated  n_trades=197
-[07:25:28] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_pl03_b150_seed1.json
+[07:25:28] DONE 13/13 folds in 3.5 min -> user_data/strategies/evaluation/folds/results_pl03_b150_seed1.json
 == pl04_b150
 [07:25:29] f02: generating NNP_TGT_RAW16_ATR_PL04_B150_f02
-/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
   import freqtrade.vendor.qtpylib.indicators as qtpylib
 [07:25:32] f02: model already present — skipping training
 [07:25:32] f02: model OK; evaluating 20230630-20230928
@@ -333,10 +333,10 @@
 [07:28:44] f14: model already present — skipping training
 [07:28:44] f14: model OK; evaluating 20260614-20260907
 [07:28:59] f14: evaluated  n_trades=197
-[07:28:59] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_pl04_b150_seed1.json
+[07:28:59] DONE 13/13 folds in 3.5 min -> user_data/strategies/evaluation/folds/results_pl04_b150_seed1.json
 == pl05_b150
 [07:28:59] f02: generating NNP_TGT_RAW16_ATR_PL05_B150_f02
-/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
   import freqtrade.vendor.qtpylib.indicators as qtpylib
 [07:29:03] f02: model already present — skipping training
 [07:29:03] f02: model OK; evaluating 20230630-20230928
@@ -389,10 +389,10 @@
 [07:32:15] f14: model already present — skipping training
 [07:32:15] f14: model OK; evaluating 20260614-20260907
 [07:32:29] f14: evaluated  n_trades=197
-[07:32:29] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_pl05_b150_seed1.json
+[07:32:29] DONE 13/13 folds in 3.5 min -> user_data/strategies/evaluation/folds/results_pl05_b150_seed1.json
 == pl06_b150
 [07:32:29] f02: generating NNP_TGT_RAW16_ATR_PL06_B150_f02
-/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
   import freqtrade.vendor.qtpylib.indicators as qtpylib
 [07:32:33] f02: model already present — skipping training
 [07:32:33] f02: model OK; evaluating 20230630-20230928
@@ -445,10 +445,10 @@
 [07:35:44] f14: model already present — skipping training
 [07:35:44] f14: model OK; evaluating 20260614-20260907
 [07:35:58] f14: evaluated  n_trades=197
-[07:35:58] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_pl06_b150_seed1.json
+[07:35:58] DONE 13/13 folds in 3.5 min -> user_data/strategies/evaluation/folds/results_pl06_b150_seed1.json
 == pl07_b150
 [07:35:58] f02: generating NNP_TGT_RAW16_ATR_PL07_B150_f02
-/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
   import freqtrade.vendor.qtpylib.indicators as qtpylib
 [07:36:02] f02: model already present — skipping training
 [07:36:02] f02: model OK; evaluating 20230630-20230928
@@ -501,10 +501,10 @@
 [07:39:14] f14: model already present — skipping training
 [07:39:14] f14: model OK; evaluating 20260614-20260907
 [07:39:28] f14: evaluated  n_trades=197
-[07:39:28] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_pl07_b150_seed1.json
+[07:39:28] DONE 13/13 folds in 3.5 min -> user_data/strategies/evaluation/folds/results_pl07_b150_seed1.json
 == pl08_b150
 [07:39:29] f02: generating NNP_TGT_RAW16_ATR_PL08_B150_f02
-/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
   import freqtrade.vendor.qtpylib.indicators as qtpylib
 [07:39:32] f02: model already present — skipping training
 [07:39:32] f02: model OK; evaluating 20230630-20230928
@@ -557,10 +557,10 @@
 [07:42:43] f14: model already present — skipping training
 [07:42:43] f14: model OK; evaluating 20260614-20260907
 [07:42:57] f14: evaluated  n_trades=197
-[07:42:57] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_pl08_b150_seed1.json
+[07:42:57] DONE 13/13 folds in 3.5 min -> user_data/strategies/evaluation/folds/results_pl08_b150_seed1.json
 == pl09_b150
 [07:42:58] f02: generating NNP_TGT_RAW16_ATR_PL09_B150_f02
-/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
   import freqtrade.vendor.qtpylib.indicators as qtpylib
 [07:43:01] f02: model already present — skipping training
 [07:43:01] f02: model OK; evaluating 20230630-20230928
@@ -613,10 +613,10 @@
 [07:46:12] f14: model already present — skipping training
 [07:46:12] f14: model OK; evaluating 20260614-20260907
 [07:46:26] f14: evaluated  n_trades=197
-[07:46:26] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_pl09_b150_seed1.json
+[07:46:26] DONE 13/13 folds in 3.5 min -> user_data/strategies/evaluation/folds/results_pl09_b150_seed1.json
 == pl10_b150
 [07:46:27] f02: generating NNP_TGT_RAW16_ATR_PL10_B150_f02
-/Users/philprice95/projects/freqtrade/user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
+user_data/strategies/utils/DataframePopulator.py:31: FutureWarning: 'freqtrade.vendor.qtpylib.indicators' is deprecated and will be removed in a future release. Import from technical instead - either the module (`from technical import qtpylib`) or a single function (`from technical.qtpylib import crossed_above`).
   import freqtrade.vendor.qtpylib.indicators as qtpylib
 [07:46:30] f02: model already present — skipping training
 [07:46:30] f02: model OK; evaluating 20230630-20230928
@@ -669,4 +669,4 @@
 [07:49:40] f14: model already present — skipping training
 [07:49:40] f14: model OK; evaluating 20260614-20260907
 [07:49:54] f14: evaluated  n_trades=197
-[07:49:54] DONE 13/13 folds in 3.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_pl10_b150_seed1.json
+[07:49:54] DONE 13/13 folds in 3.5 min -> user_data/strategies/evaluation/folds/results_pl10_b150_seed1.json

@@ -3,8 +3,8 @@
 # CPU only, g03's existing models (FT_MODEL_EVAL_STRICT=1). 1. keys guard  2. arms C, M, B x seeds 1, 2
 # 3. share -> placebos (10 per arm and seed)  4. check (no P&L read on failure)  5. verdict  6. commit. Never touches the bots.
 #   nohup zsh research/kraken_dg/run_dg.sh >> research/kraken_dg/run_dg.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 set -a; . $HOME/.freqtrade_env; set +a
 export FT_MLX_DEVICE=cpu FT_MODEL_EVAL_STRICT=1

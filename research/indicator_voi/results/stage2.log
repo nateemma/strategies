@@ -15,4 +15,4 @@ IN 60/235 columns (29 distinct) 3475s
 IN 120/235 columns (22 distinct) 2573s
 IN 180/235 columns (33 distinct) 3874s
 IN 235/235 columns (54 distinct) 7167s
-stage 2 summary: 541 columns -> /Users/philprice95/projects/freqtrade/user_data/strategies/research/indicator_voi/results/stage2.json
+stage 2 summary: 541 columns -> user_data/strategies/research/indicator_voi/results/stage2.json

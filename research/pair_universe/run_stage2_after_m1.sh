@@ -4,8 +4,8 @@
 # 069 chain (user 2026-11-23: "queue stage 2 after m1, before 069"; 069's waiter waits for this script to exit).
 # Never touches the live bots or the depth recorders.
 #   nohup zsh research/pair_universe/run_stage2_after_m1.sh >> research/pair_universe/run_stage2.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-PY=/Users/philprice95/projects/freqtrade/.venv/bin/python
+R=$HOME/projects/freqtrade/user_data/strategies
+PY=$HOME/projects/freqtrade/.venv/bin/python
 . $HOME/.freqtrade_env
 export PYTHONPATH=$R:$R/evaluation
 cd $R

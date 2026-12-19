@@ -4,8 +4,8 @@
 # chains have exited and nothing heavy runs (3 idle checks 10 min apart), removes "paused" from m1.json (committed,
 # path-limited) and runs m1 to 122/122. Lives outside research/flh/ (other chains' `pgrep -f "research.flh"`).
 #   nohup zsh research/queue/run_m1_rest.sh >> research/queue/run_m1_rest.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-PY=/Users/philprice95/projects/freqtrade/.venv/bin/python
+R=$HOME/projects/freqtrade/user_data/strategies
+PY=$HOME/projects/freqtrade/.venv/bin/python
 . $HOME/.freqtrade_env
 export PYTHONPATH=$R:$R/evaluation
 cd $R

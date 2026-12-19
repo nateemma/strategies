@@ -2,8 +2,8 @@
 # 073 B1-T amendment 1 (preregistration_tree.json): arm 2 and its comparator re-run with a 10M wallet (stake unchanged),
 # CPU only, beside the GPU queue. Never touches the live bots or the depth recorders.
 #   nohup zsh research/venue_kraken/run_tree_bw.sh >> research/venue_kraken/run_tree_bw.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 . $HOME/.freqtrade_env
 export PYTHONPATH=$R:$R/evaluation FT_MLX_DEVICE=cpu

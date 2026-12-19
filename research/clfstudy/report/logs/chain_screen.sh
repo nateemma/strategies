@@ -1,6 +1,6 @@
 #!/bin/bash
-cd /Users/philprice95/projects/freqtrade/user_data/strategies
-source /Users/philprice95/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
+cd $HOME/projects/freqtrade/user_data/strategies
+source $HOME/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
 LOG=research/clfstudy/report/logs
 echo "screen: smoke ($(date))"
 python -m research.clfstudy.smoke --arch LSTM_FAM --stride 16 --epochs 3 --pairs LINK/USDT > $LOG/smoke_screen.log 2>&1 || { echo FAIL > $LOG/SMOKE_SCREEN_FAIL; exit 1; }

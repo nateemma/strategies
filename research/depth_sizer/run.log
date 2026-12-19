@@ -7,7 +7,7 @@
 [07:25:32] f08: model already present — skipping training
 [07:25:32] f08: model OK; evaluating 20241221-20250321
 [07:25:45] f08: evaluated  n_trades=92
-[07:25:45] DONE 2/2 folds in 0.5 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_d3_neutral_b150w_seed1.json
+[07:25:45] DONE 2/2 folds in 0.5 min -> user_data/strategies/evaluation/folds/results_d3_neutral_b150w_seed1.json
 == d3_free_b150w
 [07:25:45] f00: generating NNNC_D3_FREE_f00
 [07:25:49] f00: model already present — skipping training
@@ -69,7 +69,7 @@
 [07:28:50] f14: model already present — skipping training
 [07:28:50] f14: model OK; evaluating 20260614-20260907
 [07:29:02] f14: evaluated  n_trades=20
-[07:29:02] DONE 15/15 folds in 3.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_d3_free_b150w_seed1.json
+[07:29:02] DONE 15/15 folds in 3.3 min -> user_data/strategies/evaluation/folds/results_d3_free_b150w_seed1.json
 == d3_placebo_b150w
 [07:29:02] f00: generating NNNC_D3_FREE_PLACEBO_f00
 [07:29:06] f00: model already present — skipping training
@@ -131,7 +131,7 @@
 [07:32:09] f14: model already present — skipping training
 [07:32:09] f14: model OK; evaluating 20260614-20260907
 [07:32:21] f14: evaluated  n_trades=20
-[07:32:21] DONE 15/15 folds in 3.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_d3_placebo_b150w_seed1.json
+[07:32:21] DONE 15/15 folds in 3.3 min -> user_data/strategies/evaluation/folds/results_d3_placebo_b150w_seed1.json
 == w_free_b150w35
 [07:32:22] f00: generating NNNC_W_FREE_f00
 [07:32:25] f00: model already present — skipping training
@@ -193,7 +193,7 @@
 [07:35:31] f14: model already present — skipping training
 [07:35:31] f14: model OK; evaluating 20260614-20260907
 [07:35:44] f14: evaluated  n_trades=20
-[07:35:44] DONE 15/15 folds in 3.4 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_w_free_b150w35_seed1.json
+[07:35:44] DONE 15/15 folds in 3.4 min -> user_data/strategies/evaluation/folds/results_w_free_b150w35_seed1.json
 == bs_free_b150w35
 [07:35:44] f00: generating NNNC_BS_FREE_f00
 [07:35:47] f00: model already present — skipping training
@@ -255,7 +255,7 @@
 [07:38:48] f14: model already present — skipping training
 [07:38:48] f14: model OK; evaluating 20260614-20260907
 [07:39:01] f14: evaluated  n_trades=20
-[07:39:01] DONE 15/15 folds in 3.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_bs_free_b150w35_seed1.json
+[07:39:01] DONE 15/15 folds in 3.3 min -> user_data/strategies/evaluation/folds/results_bs_free_b150w35_seed1.json
 == d3bs_free_b150w35
 [07:39:01] f00: generating NNNC_D3BS_FREE_f00
 [07:39:05] f00: model already present — skipping training
@@ -317,4 +317,4 @@
 [07:42:08] f14: model already present — skipping training
 [07:42:08] f14: model OK; evaluating 20260614-20260907
 [07:42:21] f14: evaluated  n_trades=20
-[07:42:21] DONE 15/15 folds in 3.3 min -> /Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/results_d3bs_free_b150w35_seed1.json
+[07:42:21] DONE 15/15 folds in 3.3 min -> user_data/strategies/evaluation/folds/results_d3bs_free_b150w35_seed1.json

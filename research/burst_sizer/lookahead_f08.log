@@ -12,8 +12,8 @@
 2026-11-10 08:39:24,449 - freqtrade.loggers - INFO - Verbosity set to 0
 2026-11-10 08:39:24,449 - freqtrade.configuration.configuration - INFO - Using additional Strategy lookup path: user_data/strategies/regime/.scratch/bs_free_b150w_f08_F08
 2026-11-10 08:39:24,449 - freqtrade.configuration.configuration - INFO - Parameter --timerange detected: 20241221-20250321 ...
-2026-11-10 08:39:24,449 - freqtrade.configuration.configuration - INFO - Using user-data directory: /Users/philprice95/projects/freqtrade/user_data ...
-2026-11-10 08:39:24,449 - freqtrade.configuration.configuration - INFO - Using data directory: /Users/philprice95/projects/freqtrade/user_data/data/binanceus ...
+2026-11-10 08:39:24,449 - freqtrade.configuration.configuration - INFO - Using user-data directory: user_data ...
+2026-11-10 08:39:24,449 - freqtrade.configuration.configuration - INFO - Using data directory: user_data/data/binanceus ...
 2026-11-10 08:39:24,449 - freqtrade.configuration.configuration - INFO - Filter trades by timerange: 20241221-20250321
 2026-11-10 08:39:24,450 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
 2026-11-10 08:39:24,457 - freqtrade.exchange.check_exchange - INFO - Exchange "binanceus" is officially supported by the Freqtrade development team.
@@ -23,18 +23,18 @@
 2026-11-10 08:39:24,458 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Forced max_open_trades to -1 (same amount as there are pairs)
 2026-11-10 08:39:24,458 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Dry run wallet was not set to 1 billion, pushing it up there just to avoid false positives
 2026-11-10 08:39:24,458 - freqtrade.optimize.analysis.lookahead_helpers - INFO - fixing stake_amount to 10k
-2026-11-10 08:39:27,503 - freqtrade.resolvers.iresolver - WARNING - Could not import /Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_DDPM_MLX_LSTM_MT_v2.py due to 'No module named
+2026-11-10 08:39:27,503 - freqtrade.resolvers.iresolver - WARNING - Could not import user_data/strategies/NNNC/NNNC_DDPM_MLX_LSTM_MT_v2.py due to 'No module named
 'NNNC_DDPM_MLX_LSTM''
-2026-11-10 08:39:27,810 - freqtrade.resolvers.iresolver - WARNING - Could not import /Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_DDPM_MLX_LSTM_MT.py due to 'No module named 
+2026-11-10 08:39:27,810 - freqtrade.resolvers.iresolver - WARNING - Could not import user_data/strategies/NNNC/NNNC_DDPM_MLX_LSTM_MT.py due to 'No module named 
 'NNNC_DDPM_MLX_LSTM''
 2026-11-10 08:39:28,922 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Bias test of NNNC_BS_FREE_f08.py started.
 2026-11-10 08:39:28,924 - freqtrade.exchange.exchange - INFO - Instance is running with dry_run enabled
 2026-11-10 08:39:28,924 - freqtrade.exchange.exchange - INFO - Using CCXT 4.5.77
 2026-11-10 08:39:28,937 - freqtrade.exchange.exchange - INFO - Using Exchange "Binance US"
 2026-11-10 08:39:29,521 - freqtrade.resolvers.exchange_resolver - INFO - Using resolved exchange class 'Binanceus' ...
-2026-11-10 08:39:29,553 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy NNNC_BS_FREE_f08 from '/Users/philprice95/projects/freqtrade/user_data/strategies/NNNC/NNNC_BS_FREE_f08.py'...
+2026-11-10 08:39:29,553 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy NNNC_BS_FREE_f08 from 'user_data/strategies/NNNC/NNNC_BS_FREE_f08.py'...
 2026-11-10 08:39:29,554 - freqtrade.strategy.hyper - INFO - Loading parameters from file 
-/Users/philprice95/projects/freqtrade/user_data/strategies/regime/.scratch/bs_free_b150w_f08_F08/NNNC_BS_FREE_f08.json
+user_data/strategies/regime/.scratch/bs_free_b150w_f08_F08/NNNC_BS_FREE_f08.json
 2026-11-10 08:39:29,555 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 15m.
 2026-11-10 08:39:29,555 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'order_types' with value from the configuration: {'entry': 'market', 'exit': 'market', 'stoploss': 'market', 
 'stoploss_on_exchange': False}.
@@ -68,7 +68,7 @@
 2026-11-10 08:39:29,557 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1
 2026-11-10 08:39:29,557 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: -1
 2026-11-10 08:39:29,558 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
-2026-11-10 08:39:29,562 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from '/Users/philprice95/projects/freqtrade/freqtrade/plugins/pairlist/StaticPairList.py'...
+2026-11-10 08:39:29,562 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from 'freqtrade/plugins/pairlist/StaticPairList.py'...
 2026-11-10 08:39:29,563 - freqtrade.optimize.backtesting - INFO - Using fee 0.1000% - worst case fee from exchange (lowest tier).
 2026-11-10 08:39:31,372 - freqtrade.strategy.hyper - INFO - Strategy Parameter: cexit_enable_profit_checks = True
 2026-11-10 08:39:31,372 - freqtrade.strategy.hyper - INFO - Strategy Parameter: cexit_max_days = 10
@@ -134,8 +134,8 @@ Strategy Parameters/Flags
     combine_models: False
 
     Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 17.764690122736937)]
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -303,8 +303,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -357,8 +357,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -421,8 +421,8 @@ Strategy Parameters/Flags
     combine_models: False
 
     Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 12.132169005890614)]
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -477,8 +477,8 @@ Strategy Parameters/Flags
     combine_models: False
 
     Columns exceeding ±10 before clipping: [('bb_width', -1.048722002291194, 12.132169005890614)]
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -535,8 +535,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -589,8 +589,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -647,8 +647,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -701,8 +701,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -758,8 +758,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -812,8 +812,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -869,8 +869,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -923,8 +923,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -980,8 +980,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1034,8 +1034,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1090,8 +1090,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1146,8 +1146,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1204,8 +1204,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1258,8 +1258,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1314,8 +1314,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1370,8 +1370,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1427,8 +1427,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1484,8 +1484,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1543,8 +1543,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1597,8 +1597,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1654,8 +1654,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1708,8 +1708,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1764,8 +1764,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1820,8 +1820,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1877,8 +1877,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1933,8 +1933,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -1990,8 +1990,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -2046,8 +2046,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -2103,8 +2103,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -2159,8 +2159,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -2216,8 +2216,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -2272,8 +2272,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -2329,8 +2329,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -2385,8 +2385,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -2442,8 +2442,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.
@@ -2499,8 +2499,8 @@ Strategy Parameters/Flags
     model_per_pair: False
     combine_models: False
 
-    Loading existing MLX model (/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
-    MLX model loaded: /Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
+    Loading existing MLX model (user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors)...
+    MLX model loaded: user_data/strategies/saved_data/NNNC_ARO_f08/NNNC_ARO_f08.safetensors
     ========================================================================
     *** WARNING: entry_enable_guards is True but EVERY guard is neutralised.
     *** This strategy is running COMPLETELY UNGATED.

@@ -2,8 +2,8 @@
 # calib_sizer veto arm (preregistration_veto_arm.json): amendment 2: run-level arm, CPU only, beside the GPU queue.
 # Never touches the live bots or depth recorders.
 #   nohup zsh research/calib_sizer/run_veto_runarm.sh >> research/calib_sizer/run_veto_runarm.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 set -a; . $HOME/.freqtrade_env; set +a
 export FT_MLX_DEVICE=cpu

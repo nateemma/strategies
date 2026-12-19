@@ -1,10 +1,10 @@
 # Quickstart / Validation Guide: signal-context-timing
 
 All commands run from `user_data/strategies`, **sequentially**, under
-`/Users/philprice95/projects/freqtrade/.venv/bin/python`.
+`~/projects/freqtrade/.venv/bin/python`.
 
 ```bash
-PY=/Users/philprice95/projects/freqtrade/.venv/bin/python
+PY=~/projects/freqtrade/.venv/bin/python
 $PY -c "import sys; print(sys.prefix)"   # must end in freqtrade/.venv
 ```
 

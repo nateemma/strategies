@@ -1,501 +1,501 @@
 {
  "039_nnp_lstm_ind_default": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_defau"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_defau"
  },
  "039_nnp_lstm_ind_op": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op.js"
  },
  "039_nnp_lstm_ind_op_famm": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_fa"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_fa"
  },
  "039_nnp_lstm_ind_op_fw0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_fw"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_fw"
  },
  "039_nnp_lstm_ind_op_g24": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_g2"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_g2"
  },
  "039_nnp_lstm_ind_op_gate": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_ga"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_ga"
  },
  "039_nnp_lstm_ind_op_gate_g24": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_ga"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_ga"
  },
  "039_nnp_lstm_ind_op_hpa": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_hp"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_hp"
  },
  "039_nnp_lstm_ind_op_revg": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_re"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_re"
  },
  "039_nnp_lstm_ind_op_revx": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_re"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ind_op_re"
  },
  "039_nnp_lstm_raw_op": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_lstm_raw_op.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_lstm_raw_op.js"
  },
  "039_nnp_lstm_ret_op": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ret_op.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_lstm_ret_op.js"
  },
  "039_nnp_ridge": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_ridge.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_ridge.json'"
  },
  "039_nnp_ridge_exc32_op": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc32_op"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc32_op"
  },
  "039_nnp_ridge_exc32_op_cs": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc32_op"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc32_op"
  },
  "039_nnp_ridge_exc32_op_csa": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc32_op"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc32_op"
  },
  "039_nnp_ridge_exc32_op_revg": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc32_op"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc32_op"
  },
  "039_nnp_ridge_exc32_op_revx": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc32_op"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc32_op"
  },
  "039_nnp_ridge_exc32_op_wa": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc32_op"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc32_op"
  },
  "039_nnp_ridge_exc32_op_wb": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc32_op"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc32_op"
  },
  "039_nnp_ridge_exc_op": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc_op.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_ridge_exc_op.j"
  },
  "039_nnp_ridge_flip_op": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_ridge_flip_op."
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_ridge_flip_op."
  },
  "039_nnp_ridge_h24_op": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_ridge_h24_op.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_ridge_h24_op.j"
  },
  "039_nnp_ridge_op": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_ridge_op.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_ridge_op.json'"
  },
  "039_nnp_ridge_sa_op": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_039_nnp_ridge_sa_op.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_039_nnp_ridge_sa_op.js"
  },
  "040_cs_aro_tr_v2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_cs_aro_tr_v2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_cs_aro_tr_v2.json'"
  },
  "040_hd_atr_g24": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_hd_atr_g24.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_hd_atr_g24.json'"
  },
  "040_hd_profit_g24": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_hd_profit_g24.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_hd_profit_g24.json"
  },
  "040_mt": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt.json'"
  },
  "040_mt2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt2.json'"
  },
  "040_mt_fw0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_fw0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_fw0.json'"
  },
  "040_mt_lr": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr.json'"
  },
  "040_mt_lr_raw": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_raw.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_raw.json'"
  },
  "040_mt_lr_ri": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri.json'"
  },
  "040_mt_lr_ri_ah": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_ah.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_ah.json'"
  },
  "040_mt_lr_ri_cs": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_cs.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_cs.json'"
  },
  "040_mt_lr_ri_cs_chk": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_cs_chk.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_cs_chk.js"
  },
  "040_mt_lr_ri_def": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_def.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_def.json'"
  },
  "040_mt_lr_ri_def_chk": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_def_chk.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_def_chk.j"
  },
  "040_mt_lr_ri_dtr": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_dtr.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_dtr.json'"
  },
  "040_mt_lr_ri_g24": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_g24.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_g24.json'"
  },
  "040_mt_lr_ri_g24_pw": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_g24_pw.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_g24_pw.js"
  },
  "040_mt_lr_ri_gate": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_gate.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_gate.json"
  },
  "040_mt_lr_ri_hpa": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_hpa.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_hpa.json'"
  },
  "040_mt_lr_ri_rg": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_rg.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_rg.json'"
  },
  "040_mt_lr_ri_rgm": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_rgm.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_rgm.json'"
  },
  "040_mt_lr_ri_tp": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_tp.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_tp.json'"
  },
  "040_mt_lr_ri_tr": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_tr.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_tr.json'"
  },
  "040_mt_lr_ri_trh672": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_trh672.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_trh672.js"
  },
  "040_mt_lr_ri_trh96": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_trh96.jso"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_trh96.jso"
  },
  "040_mt_lr_ri_wb": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_wb.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_lr_ri_wb.json'"
  },
  "040_mt_ls": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_ls.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_ls.json'"
  },
  "040_mt_op": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_op.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_op.json'"
  },
  "040_mt_raw": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_raw.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_raw.json'"
  },
  "040_mt_vx": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_mt_vx.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_mt_vx.json'"
  },
  "040_tr_exit": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_tr_exit.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_tr_exit.json'"
  },
  "040_tr_gate": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_tr_gate.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_tr_gate.json'"
  },
  "040_tr_long": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_tr_long.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_tr_long.json'"
  },
  "040_tr_long_bs1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_tr_long_bs1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_tr_long_bs1.json'"
  },
  "040_tr_long_rs1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_tr_long_rs1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_tr_long_rs1.json'"
  },
  "040_tr_scale": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_tr_scale.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_tr_scale.json'"
  },
  "040_tr_scale_bs1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_tr_scale_bs1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_tr_scale_bs1.json'"
  },
  "040_tr_scale_gbr": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_tr_scale_gbr.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_tr_scale_gbr.json'"
  },
  "040_tr_scale_gbr_bs1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_tr_scale_gbr_bs1.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_tr_scale_gbr_bs1.j"
  },
  "040_tr_scale_mt": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_tr_scale_mt.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_tr_scale_mt.json'"
  },
  "040_tr_scale_mt_bs1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_tr_scale_mt_bs1.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_tr_scale_mt_bs1.js"
  },
  "040_tr_scale_mt_chk": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_tr_scale_mt_chk.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_tr_scale_mt_chk.js"
  },
  "040_tr_scale_mt_v2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_tr_scale_mt_v2.jso"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_tr_scale_mt_v2.jso"
  },
  "040_tr_scale_rs1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_040_tr_scale_rs1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_040_tr_scale_rs1.json'"
  },
  "041_mt2a": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2a.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2a.json'"
  },
  "041_mt2b": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2b.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2b.json'"
  },
  "041_mt2b_vxv": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2b_vxv.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2b_vxv.json'"
  },
  "041_mt2bx": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2bx.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2bx.json'"
  },
  "041_mt2d": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2d.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2d.json'"
  },
  "041_mt2e": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2e.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2e.json'"
  },
  "041_mt2f": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2f.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2f.json'"
  },
  "041_mt2fev": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2fev.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2fev.json'"
  },
  "041_mt2fevo": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2fevo.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2fevo.json'"
  },
  "041_mt2fr": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2fr.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2fr.json'"
  },
  "041_mt2t": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2t.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2t.json'"
  },
  "041_mt2tev": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2tev.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2tev.json'"
  },
  "041_mt2tevo": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2tevo.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2tevo.json'"
  },
  "041_mt2tr": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2tr.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2tr.json'"
  },
  "041_mt2tr_vxv": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2tr_vxv.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2tr_vxv.json'"
  },
  "041_mt2tx": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2tx.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2tx.json'"
  },
  "041_mt2w": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2w.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2w.json'"
  },
  "041_mt2wcap": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2wcap.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2wcap.json'"
  },
  "041_mt2wev": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2wev.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2wev.json'"
  },
  "041_mt2wevo": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2wevo.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2wevo.json'"
  },
  "041_mt2wr": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2wr.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2wr.json'"
  },
  "041_mt2wspk": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_041_mt2wspk.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_041_mt2wspk.json'"
  },
  "057_mt2d_ss": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_057_mt2d_ss.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_057_mt2d_ss.json'"
  },
  "057_mt2d_sv": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_057_mt2d_sv.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_057_mt2d_sv.json'"
  },
  "057_mt2drs": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_057_mt2drs.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_057_mt2drs.json'"
  },
  "057_mt2dxa": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_057_mt2dxa.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_057_mt2dxa.json'"
  },
  "20260909-105839": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20260909-105839.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20260909-105839.json'"
  },
  "20260909-110334": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20260909-110334.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20260909-110334.json'"
  },
  "20261007-080945": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261007-080945.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261007-080945.json'"
  },
  "20261007-085458": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261007-085458.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261007-085458.json'"
  },
  "20261007-085500": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261007-085500.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261007-085500.json'"
  },
  "20261007-085500_pw": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261007-085500_pw.jso"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261007-085500_pw.jso"
  },
  "20261007-162930": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261007-162930.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261007-162930.json'"
  },
  "20261008-051210": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261008-051210.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261008-051210.json'"
  },
  "20261010-093554": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-093554.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-093554.json'"
  },
  "20261010-093555": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-093555.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-093555.json'"
  },
  "20261010-093556": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-093556.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-093556.json'"
  },
  "20261010-093557": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-093557.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-093557.json'"
  },
  "20261010-093558": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-093558.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-093558.json'"
  },
  "20261010-093559": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-093559.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-093559.json'"
  },
  "20261010-093600": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-093600.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-093600.json'"
  },
  "20261010-100847": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-100847.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-100847.json'"
  },
  "20261010-100848": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-100848.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-100848.json'"
  },
  "20261010-100849": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-100849.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-100849.json'"
  },
  "20261010-102309": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-102309.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-102309.json'"
  },
  "20261010-103102": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-103102.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-103102.json'"
  },
  "20261010-103540": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-103540.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-103540.json'"
  },
  "20261010-104005": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-104005.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-104005.json'"
  },
  "20261010-104429": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-104429.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-104429.json'"
  },
  "20261010-104902": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-104902.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-104902.json'"
  },
  "20261010-105315": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-105315.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-105315.json'"
  },
  "20261010-105811": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-105811.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-105811.json'"
  },
  "20261010-110241": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-110241.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-110241.json'"
  },
  "20261010-134215": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-134215.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-134215.json'"
  },
  "20261010-134216": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-134216.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-134216.json'"
  },
  "20261010-155421": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-155421.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-155421.json'"
  },
  "20261010-155425": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-155425.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-155425.json'"
  },
  "20261010-155429": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-155429.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-155429.json'"
  },
  "20261010-155433": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-155433.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-155433.json'"
  },
  "20261010-155437": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-155437.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-155437.json'"
  },
  "20261010-155441": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-155441.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-155441.json'"
  },
  "20261010-155445": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-155445.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-155445.json'"
  },
  "20261010-155449": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-155449.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-155449.json'"
  },
  "20261010-155453": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-155453.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-155453.json'"
  },
  "20261010-155457": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-155457.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-155457.json'"
  },
  "20261010-155502": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-155502.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-155502.json'"
  },
  "20261010-155506": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-155506.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-155506.json'"
  },
  "20261010-155511": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-155511.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-155511.json'"
  },
  "20261010-155515": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261010-155515.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261010-155515.json'"
  },
  "20261011-062749": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-062749.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-062749.json'"
  },
  "20261011-062750": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-062750.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-062750.json'"
  },
  "20261011-065933": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-065933.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-065933.json'"
  },
  "20261011-070455": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-070455.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-070455.json'"
  },
  "20261011-072546": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-072546.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-072546.json'"
  },
  "20261011-085540": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-085540.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-085540.json'"
  },
  "20261011-085541": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-085541.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-085541.json'"
  },
  "20261011-090614": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-090614.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-090614.json'"
  },
  "20261011-090615": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-090615.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-090615.json'"
  },
  "20261011-101923": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-101923.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-101923.json'"
  },
  "20261011-103104": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-103104.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-103104.json'"
  },
  "20261011-103105": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-103105.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-103105.json'"
  },
  "20261011-110546": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-110546.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-110546.json'"
  },
  "20261011-112329": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-112329.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-112329.json'"
  },
  "20261011-113522": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-113522.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-113522.json'"
  },
  "20261011-114710": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-114710.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-114710.json'"
  },
  "20261011-142455": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-142455.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-142455.json'"
  },
  "20261011-200000": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-200000.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-200000.json'"
  },
  "20261011-213678": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-213678.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-213678.json'"
  },
  "20261011-214794": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-214794.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-214794.json'"
  },
  "20261011-216983": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-216983.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-216983.json'"
  },
  "20261011-217531": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-217531.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-217531.json'"
  },
  "20261011-218091": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261011-218091.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261011-218091.json'"
  },
  "20261017-090056": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261017-090056.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261017-090056.json'"
  },
  "20261017-090057": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261017-090057.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261017-090057.json'"
  },
  "20261017-110445": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261017-110445.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261017-110445.json'"
  },
  "20261017-115157": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261017-115157.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261017-115157.json'"
  },
  "20261019-holt": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_20261019-holt.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_20261019-holt.json'"
  },
  "aro_ora": {
   "wallet": 10000.0,
@@ -558,76 +558,76 @@
   "saturated_share": 0.0
  },
  "bear22_mt2b_e12": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_mt2b_e12.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_mt2b_e12.json'"
  },
  "bear22_mt2bbg": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_mt2bbg.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_mt2bbg.json'"
  },
  "bear22_mt2bhv": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_mt2bhv.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_mt2bhv.json'"
  },
  "bear22_mt2bn22": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_mt2bn22.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_mt2bn22.json'"
  },
  "bear22_mt2brc": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_mt2brc.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_mt2brc.json'"
  },
  "bear22_mt2brc_e12": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_mt2brc_e12.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_mt2brc_e12.json"
  },
  "bear22_mt2brcbg": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_mt2brcbg.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_mt2brcbg.json'"
  },
  "bear22_mt2brcbghv": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_mt2brcbghv.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_mt2brcbghv.json"
  },
  "bear22_mt2brccg": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_mt2brccg.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_mt2brccg.json'"
  },
  "bear22_mt2brch": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_mt2brch.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_mt2brch.json'"
  },
  "bear22_mt2bxr": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_mt2bxr.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_mt2bxr.json'"
  },
  "bear22_mt2bxr1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_mt2bxr1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_mt2bxr1.json'"
  },
  "bear22_mt2bxr99": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_mt2bxr99.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_mt2bxr99.json'"
  },
  "bear22_y22b_e12": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_y22b_e12.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_y22b_e12.json'"
  },
  "bear22_y22bbg": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_y22bbg.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_y22bbg.json'"
  },
  "bear22_y22bhv": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_y22bhv.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_y22bhv.json'"
  },
  "bear22_y22brc": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_y22brc.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_y22brc.json'"
  },
  "bear22_y22brc_e12": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_y22brc_e12.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_y22brc_e12.json"
  },
  "bear22_y22brcbg": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_y22brcbg.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_y22brcbg.json'"
  },
  "bear22_y22brcbghv": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_y22brcbghv.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_y22brcbghv.json"
  },
  "bear22_y22brccg": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_y22brccg.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_y22brccg.json'"
  },
  "bear22_y22brch": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_y22brch.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_y22brch.json'"
  },
  "bear22_y22bxr": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_y22bxr.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_y22bxr.json'"
  },
  "bear22_y22bxr1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_bear22_y22bxr1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_bear22_y22bxr1.json'"
  },
  "bf_cap": {
   "wallet": 10000.0,
@@ -2660,820 +2660,820 @@
   "saturated_share": 0.0
  },
  "lo_flip_p10_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p10_s1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p10_s1.json'"
  },
  "lo_flip_p10_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p10_s1_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p10_s1_e0.json"
  },
  "lo_flip_p10_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p10_s2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p10_s2.json'"
  },
  "lo_flip_p10_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p10_s2_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p10_s2_e0.json"
  },
  "lo_flip_p10_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p10_s3.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p10_s3.json'"
  },
  "lo_flip_p10_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p10_s3_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p10_s3_e0.json"
  },
  "lo_flip_p10_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p10_s4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p10_s4.json'"
  },
  "lo_flip_p10_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p10_s4_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p10_s4_e0.json"
  },
  "lo_flip_p10_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p10_s5.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p10_s5.json'"
  },
  "lo_flip_p10_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p10_s5_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p10_s5_e0.json"
  },
  "lo_flip_p20_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p20_s1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p20_s1.json'"
  },
  "lo_flip_p20_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p20_s1_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p20_s1_e0.json"
  },
  "lo_flip_p20_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p20_s2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p20_s2.json'"
  },
  "lo_flip_p20_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p20_s2_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p20_s2_e0.json"
  },
  "lo_flip_p20_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p20_s3.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p20_s3.json'"
  },
  "lo_flip_p20_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p20_s3_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p20_s3_e0.json"
  },
  "lo_flip_p20_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p20_s4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p20_s4.json'"
  },
  "lo_flip_p20_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p20_s4_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p20_s4_e0.json"
  },
  "lo_flip_p20_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p20_s5.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p20_s5.json'"
  },
  "lo_flip_p20_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p20_s5_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p20_s5_e0.json"
  },
  "lo_flip_p30_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p30_s1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p30_s1.json'"
  },
  "lo_flip_p30_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p30_s1_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p30_s1_e0.json"
  },
  "lo_flip_p30_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p30_s2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p30_s2.json'"
  },
  "lo_flip_p30_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p30_s2_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p30_s2_e0.json"
  },
  "lo_flip_p30_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p30_s3.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p30_s3.json'"
  },
  "lo_flip_p30_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p30_s3_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p30_s3_e0.json"
  },
  "lo_flip_p30_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p30_s4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p30_s4.json'"
  },
  "lo_flip_p30_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p30_s4_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p30_s4_e0.json"
  },
  "lo_flip_p30_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p30_s5.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p30_s5.json'"
  },
  "lo_flip_p30_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p30_s5_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p30_s5_e0.json"
  },
  "lo_flip_p35_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p35_s1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p35_s1.json'"
  },
  "lo_flip_p35_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p35_s1_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p35_s1_e0.json"
  },
  "lo_flip_p35_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p35_s2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p35_s2.json'"
  },
  "lo_flip_p35_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p35_s2_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p35_s2_e0.json"
  },
  "lo_flip_p35_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p35_s3.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p35_s3.json'"
  },
  "lo_flip_p35_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p35_s3_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p35_s3_e0.json"
  },
  "lo_flip_p35_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p35_s4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p35_s4.json'"
  },
  "lo_flip_p35_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p35_s4_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p35_s4_e0.json"
  },
  "lo_flip_p35_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p35_s5.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p35_s5.json'"
  },
  "lo_flip_p35_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p35_s5_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p35_s5_e0.json"
  },
  "lo_flip_p40_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p40_s1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p40_s1.json'"
  },
  "lo_flip_p40_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p40_s1_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p40_s1_e0.json"
  },
  "lo_flip_p40_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p40_s2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p40_s2.json'"
  },
  "lo_flip_p40_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p40_s2_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p40_s2_e0.json"
  },
  "lo_flip_p40_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p40_s3.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p40_s3.json'"
  },
  "lo_flip_p40_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p40_s3_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p40_s3_e0.json"
  },
  "lo_flip_p40_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p40_s4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p40_s4.json'"
  },
  "lo_flip_p40_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p40_s4_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p40_s4_e0.json"
  },
  "lo_flip_p40_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p40_s5.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p40_s5.json'"
  },
  "lo_flip_p40_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p40_s5_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p40_s5_e0.json"
  },
  "lo_flip_p45_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p45_s1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p45_s1.json'"
  },
  "lo_flip_p45_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p45_s1_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p45_s1_e0.json"
  },
  "lo_flip_p45_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p45_s2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p45_s2.json'"
  },
  "lo_flip_p45_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p45_s2_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p45_s2_e0.json"
  },
  "lo_flip_p45_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p45_s3.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p45_s3.json'"
  },
  "lo_flip_p45_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p45_s3_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p45_s3_e0.json"
  },
  "lo_flip_p45_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p45_s4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p45_s4.json'"
  },
  "lo_flip_p45_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p45_s4_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p45_s4_e0.json"
  },
  "lo_flip_p45_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p45_s5.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p45_s5.json'"
  },
  "lo_flip_p45_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p45_s5_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p45_s5_e0.json"
  },
  "lo_flip_p50_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p50_s1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p50_s1.json'"
  },
  "lo_flip_p50_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p50_s1_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p50_s1_e0.json"
  },
  "lo_flip_p50_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p50_s2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p50_s2.json'"
  },
  "lo_flip_p50_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p50_s2_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p50_s2_e0.json"
  },
  "lo_flip_p50_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p50_s3.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p50_s3.json'"
  },
  "lo_flip_p50_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p50_s3_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p50_s3_e0.json"
  },
  "lo_flip_p50_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p50_s4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p50_s4.json'"
  },
  "lo_flip_p50_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p50_s4_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p50_s4_e0.json"
  },
  "lo_flip_p50_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p50_s5.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p50_s5.json'"
  },
  "lo_flip_p50_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_flip_p50_s5_e0.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_flip_p50_s5_e0.json"
  },
  "lo_mag_b55_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b55_s1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b55_s1.json'"
  },
  "lo_mag_b55_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b55_s1_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b55_s1_e0.json'"
  },
  "lo_mag_b55_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b55_s2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b55_s2.json'"
  },
  "lo_mag_b55_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b55_s2_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b55_s2_e0.json'"
  },
  "lo_mag_b55_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b55_s3.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b55_s3.json'"
  },
  "lo_mag_b55_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b55_s3_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b55_s3_e0.json'"
  },
  "lo_mag_b55_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b55_s4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b55_s4.json'"
  },
  "lo_mag_b55_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b55_s4_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b55_s4_e0.json'"
  },
  "lo_mag_b55_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b55_s5.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b55_s5.json'"
  },
  "lo_mag_b55_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b55_s5_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b55_s5_e0.json'"
  },
  "lo_mag_b60_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b60_s1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b60_s1.json'"
  },
  "lo_mag_b60_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b60_s1_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b60_s1_e0.json'"
  },
  "lo_mag_b60_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b60_s2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b60_s2.json'"
  },
  "lo_mag_b60_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b60_s2_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b60_s2_e0.json'"
  },
  "lo_mag_b60_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b60_s3.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b60_s3.json'"
  },
  "lo_mag_b60_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b60_s3_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b60_s3_e0.json'"
  },
  "lo_mag_b60_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b60_s4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b60_s4.json'"
  },
  "lo_mag_b60_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b60_s4_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b60_s4_e0.json'"
  },
  "lo_mag_b60_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b60_s5.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b60_s5.json'"
  },
  "lo_mag_b60_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b60_s5_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b60_s5_e0.json'"
  },
  "lo_mag_b65_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b65_s1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b65_s1.json'"
  },
  "lo_mag_b65_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b65_s1_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b65_s1_e0.json'"
  },
  "lo_mag_b65_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b65_s2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b65_s2.json'"
  },
  "lo_mag_b65_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b65_s2_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b65_s2_e0.json'"
  },
  "lo_mag_b65_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b65_s3.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b65_s3.json'"
  },
  "lo_mag_b65_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b65_s3_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b65_s3_e0.json'"
  },
  "lo_mag_b65_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b65_s4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b65_s4.json'"
  },
  "lo_mag_b65_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b65_s4_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b65_s4_e0.json'"
  },
  "lo_mag_b65_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b65_s5.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b65_s5.json'"
  },
  "lo_mag_b65_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b65_s5_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b65_s5_e0.json'"
  },
  "lo_mag_b70_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b70_s1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b70_s1.json'"
  },
  "lo_mag_b70_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b70_s1_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b70_s1_e0.json'"
  },
  "lo_mag_b70_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b70_s2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b70_s2.json'"
  },
  "lo_mag_b70_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b70_s2_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b70_s2_e0.json'"
  },
  "lo_mag_b70_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b70_s3.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b70_s3.json'"
  },
  "lo_mag_b70_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b70_s3_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b70_s3_e0.json'"
  },
  "lo_mag_b70_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b70_s4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b70_s4.json'"
  },
  "lo_mag_b70_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b70_s4_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b70_s4_e0.json'"
  },
  "lo_mag_b70_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b70_s5.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b70_s5.json'"
  },
  "lo_mag_b70_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b70_s5_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b70_s5_e0.json'"
  },
  "lo_mag_b80_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b80_s1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b80_s1.json'"
  },
  "lo_mag_b80_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b80_s1_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b80_s1_e0.json'"
  },
  "lo_mag_b80_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b80_s2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b80_s2.json'"
  },
  "lo_mag_b80_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b80_s2_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b80_s2_e0.json'"
  },
  "lo_mag_b80_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b80_s3.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b80_s3.json'"
  },
  "lo_mag_b80_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b80_s3_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b80_s3_e0.json'"
  },
  "lo_mag_b80_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b80_s4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b80_s4.json'"
  },
  "lo_mag_b80_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b80_s4_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b80_s4_e0.json'"
  },
  "lo_mag_b80_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b80_s5.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b80_s5.json'"
  },
  "lo_mag_b80_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b80_s5_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b80_s5_e0.json'"
  },
  "lo_mag_b90_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b90_s1.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b90_s1.json'"
  },
  "lo_mag_b90_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b90_s1_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b90_s1_e0.json'"
  },
  "lo_mag_b90_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b90_s2.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b90_s2.json'"
  },
  "lo_mag_b90_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b90_s2_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b90_s2_e0.json'"
  },
  "lo_mag_b90_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b90_s3.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b90_s3.json'"
  },
  "lo_mag_b90_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b90_s3_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b90_s3_e0.json'"
  },
  "lo_mag_b90_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b90_s4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b90_s4.json'"
  },
  "lo_mag_b90_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b90_s4_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b90_s4_e0.json'"
  },
  "lo_mag_b90_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b90_s5.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b90_s5.json'"
  },
  "lo_mag_b90_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_mag_b90_s5_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_mag_b90_s5_e0.json'"
  },
  "lo_nohtf_flip_p10_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s1.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s1.j"
  },
  "lo_nohtf_flip_p10_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s1_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s1_e"
  },
  "lo_nohtf_flip_p10_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s2.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s2.j"
  },
  "lo_nohtf_flip_p10_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s2_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s2_e"
  },
  "lo_nohtf_flip_p10_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s3.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s3.j"
  },
  "lo_nohtf_flip_p10_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s3_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s3_e"
  },
  "lo_nohtf_flip_p10_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s4.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s4.j"
  },
  "lo_nohtf_flip_p10_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s4_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s4_e"
  },
  "lo_nohtf_flip_p10_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s5.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s5.j"
  },
  "lo_nohtf_flip_p10_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s5_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p10_s5_e"
  },
  "lo_nohtf_flip_p20_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s1.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s1.j"
  },
  "lo_nohtf_flip_p20_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s1_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s1_e"
  },
  "lo_nohtf_flip_p20_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s2.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s2.j"
  },
  "lo_nohtf_flip_p20_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s2_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s2_e"
  },
  "lo_nohtf_flip_p20_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s3.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s3.j"
  },
  "lo_nohtf_flip_p20_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s3_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s3_e"
  },
  "lo_nohtf_flip_p20_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s4.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s4.j"
  },
  "lo_nohtf_flip_p20_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s4_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s4_e"
  },
  "lo_nohtf_flip_p20_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s5.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s5.j"
  },
  "lo_nohtf_flip_p20_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s5_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p20_s5_e"
  },
  "lo_nohtf_flip_p30_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s1.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s1.j"
  },
  "lo_nohtf_flip_p30_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s1_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s1_e"
  },
  "lo_nohtf_flip_p30_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s2.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s2.j"
  },
  "lo_nohtf_flip_p30_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s2_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s2_e"
  },
  "lo_nohtf_flip_p30_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s3.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s3.j"
  },
  "lo_nohtf_flip_p30_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s3_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s3_e"
  },
  "lo_nohtf_flip_p30_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s4.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s4.j"
  },
  "lo_nohtf_flip_p30_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s4_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s4_e"
  },
  "lo_nohtf_flip_p30_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s5.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s5.j"
  },
  "lo_nohtf_flip_p30_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s5_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p30_s5_e"
  },
  "lo_nohtf_flip_p35_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s1.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s1.j"
  },
  "lo_nohtf_flip_p35_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s1_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s1_e"
  },
  "lo_nohtf_flip_p35_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s2.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s2.j"
  },
  "lo_nohtf_flip_p35_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s2_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s2_e"
  },
  "lo_nohtf_flip_p35_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s3.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s3.j"
  },
  "lo_nohtf_flip_p35_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s3_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s3_e"
  },
  "lo_nohtf_flip_p35_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s4.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s4.j"
  },
  "lo_nohtf_flip_p35_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s4_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s4_e"
  },
  "lo_nohtf_flip_p35_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s5.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s5.j"
  },
  "lo_nohtf_flip_p35_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s5_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p35_s5_e"
  },
  "lo_nohtf_flip_p40_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s1.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s1.j"
  },
  "lo_nohtf_flip_p40_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s1_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s1_e"
  },
  "lo_nohtf_flip_p40_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s2.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s2.j"
  },
  "lo_nohtf_flip_p40_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s2_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s2_e"
  },
  "lo_nohtf_flip_p40_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s3.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s3.j"
  },
  "lo_nohtf_flip_p40_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s3_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s3_e"
  },
  "lo_nohtf_flip_p40_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s4.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s4.j"
  },
  "lo_nohtf_flip_p40_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s4_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s4_e"
  },
  "lo_nohtf_flip_p40_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s5.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s5.j"
  },
  "lo_nohtf_flip_p40_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s5_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p40_s5_e"
  },
  "lo_nohtf_flip_p45_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s1.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s1.j"
  },
  "lo_nohtf_flip_p45_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s1_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s1_e"
  },
  "lo_nohtf_flip_p45_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s2.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s2.j"
  },
  "lo_nohtf_flip_p45_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s2_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s2_e"
  },
  "lo_nohtf_flip_p45_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s3.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s3.j"
  },
  "lo_nohtf_flip_p45_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s3_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s3_e"
  },
  "lo_nohtf_flip_p45_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s4.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s4.j"
  },
  "lo_nohtf_flip_p45_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s4_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s4_e"
  },
  "lo_nohtf_flip_p45_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s5.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s5.j"
  },
  "lo_nohtf_flip_p45_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s5_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p45_s5_e"
  },
  "lo_nohtf_flip_p50_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s1.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s1.j"
  },
  "lo_nohtf_flip_p50_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s1_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s1_e"
  },
  "lo_nohtf_flip_p50_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s2.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s2.j"
  },
  "lo_nohtf_flip_p50_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s2_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s2_e"
  },
  "lo_nohtf_flip_p50_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s3.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s3.j"
  },
  "lo_nohtf_flip_p50_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s3_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s3_e"
  },
  "lo_nohtf_flip_p50_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s4.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s4.j"
  },
  "lo_nohtf_flip_p50_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s4_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s4_e"
  },
  "lo_nohtf_flip_p50_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s5.j"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s5.j"
  },
  "lo_nohtf_flip_p50_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s5_e"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_flip_p50_s5_e"
  },
  "lo_nohtf_mag_b55_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s1.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s1.js"
  },
  "lo_nohtf_mag_b55_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s1_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s1_e0"
  },
  "lo_nohtf_mag_b55_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s2.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s2.js"
  },
  "lo_nohtf_mag_b55_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s2_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s2_e0"
  },
  "lo_nohtf_mag_b55_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s3.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s3.js"
  },
  "lo_nohtf_mag_b55_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s3_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s3_e0"
  },
  "lo_nohtf_mag_b55_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s4.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s4.js"
  },
  "lo_nohtf_mag_b55_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s4_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s4_e0"
  },
  "lo_nohtf_mag_b55_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s5.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s5.js"
  },
  "lo_nohtf_mag_b55_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s5_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b55_s5_e0"
  },
  "lo_nohtf_mag_b60_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s1.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s1.js"
  },
  "lo_nohtf_mag_b60_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s1_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s1_e0"
  },
  "lo_nohtf_mag_b60_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s2.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s2.js"
  },
  "lo_nohtf_mag_b60_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s2_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s2_e0"
  },
  "lo_nohtf_mag_b60_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s3.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s3.js"
  },
  "lo_nohtf_mag_b60_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s3_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s3_e0"
  },
  "lo_nohtf_mag_b60_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s4.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s4.js"
  },
  "lo_nohtf_mag_b60_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s4_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s4_e0"
  },
  "lo_nohtf_mag_b60_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s5.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s5.js"
  },
  "lo_nohtf_mag_b60_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s5_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b60_s5_e0"
  },
  "lo_nohtf_mag_b65_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s1.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s1.js"
  },
  "lo_nohtf_mag_b65_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s1_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s1_e0"
  },
  "lo_nohtf_mag_b65_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s2.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s2.js"
  },
  "lo_nohtf_mag_b65_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s2_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s2_e0"
  },
  "lo_nohtf_mag_b65_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s3.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s3.js"
  },
  "lo_nohtf_mag_b65_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s3_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s3_e0"
  },
  "lo_nohtf_mag_b65_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s4.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s4.js"
  },
  "lo_nohtf_mag_b65_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s4_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s4_e0"
  },
  "lo_nohtf_mag_b65_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s5.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s5.js"
  },
  "lo_nohtf_mag_b65_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s5_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b65_s5_e0"
  },
  "lo_nohtf_mag_b70_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s1.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s1.js"
  },
  "lo_nohtf_mag_b70_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s1_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s1_e0"
  },
  "lo_nohtf_mag_b70_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s2.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s2.js"
  },
  "lo_nohtf_mag_b70_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s2_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s2_e0"
  },
  "lo_nohtf_mag_b70_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s3.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s3.js"
  },
  "lo_nohtf_mag_b70_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s3_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s3_e0"
  },
  "lo_nohtf_mag_b70_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s4.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s4.js"
  },
  "lo_nohtf_mag_b70_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s4_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s4_e0"
  },
  "lo_nohtf_mag_b70_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s5.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s5.js"
  },
  "lo_nohtf_mag_b70_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s5_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b70_s5_e0"
  },
  "lo_nohtf_mag_b80_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s1.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s1.js"
  },
  "lo_nohtf_mag_b80_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s1_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s1_e0"
  },
  "lo_nohtf_mag_b80_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s2.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s2.js"
  },
  "lo_nohtf_mag_b80_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s2_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s2_e0"
  },
  "lo_nohtf_mag_b80_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s3.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s3.js"
  },
  "lo_nohtf_mag_b80_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s3_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s3_e0"
  },
  "lo_nohtf_mag_b80_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s4.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s4.js"
  },
  "lo_nohtf_mag_b80_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s4_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s4_e0"
  },
  "lo_nohtf_mag_b80_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s5.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s5.js"
  },
  "lo_nohtf_mag_b80_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s5_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b80_s5_e0"
  },
  "lo_nohtf_mag_b90_s1": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s1.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s1.js"
  },
  "lo_nohtf_mag_b90_s1_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s1_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s1_e0"
  },
  "lo_nohtf_mag_b90_s2": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s2.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s2.js"
  },
  "lo_nohtf_mag_b90_s2_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s2_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s2_e0"
  },
  "lo_nohtf_mag_b90_s3": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s3.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s3.js"
  },
  "lo_nohtf_mag_b90_s3_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s3_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s3_e0"
  },
  "lo_nohtf_mag_b90_s4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s4.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s4.js"
  },
  "lo_nohtf_mag_b90_s4_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s4_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s4_e0"
  },
  "lo_nohtf_mag_b90_s5": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s5.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s5.js"
  },
  "lo_nohtf_mag_b90_s5_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s5_e0"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_mag_b90_s5_e0"
  },
  "lo_nohtf_off": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_off.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_off.json'"
  },
  "lo_nohtf_off_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_off_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_off_e0.json'"
  },
  "lo_nohtf_perfect": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_perfect.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_perfect.json'"
  },
  "lo_nohtf_perfect_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_perfect_e0.js"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_perfect_e0.js"
  },
  "lo_nohtf_replay_logistic": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_replay_logist"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_replay_logist"
  },
  "lo_nohtf_replay_logistic_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_nohtf_replay_logist"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_nohtf_replay_logist"
  },
  "lo_off": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_off.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_off.json'"
  },
  "lo_off_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_off_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_off_e0.json'"
  },
  "lo_perfect": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_perfect.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_perfect.json'"
  },
  "lo_perfect_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_perfect_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_perfect_e0.json'"
  },
  "lo_replay_logistic": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_replay_logistic.jso"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_replay_logistic.jso"
  },
  "lo_replay_logistic_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_lo_replay_logistic_e0."
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_lo_replay_logistic_e0."
  },
  "mt2b_ora": {
   "wallet": 10000.0,
@@ -6606,22 +6606,22 @@
   "saturated_share": 0.0013
  },
  "wx_census": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_wx_census.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_wx_census.json'"
  },
  "wx_census_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_wx_census_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_wx_census_e0.json'"
  },
  "wx_off": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_wx_off.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_wx_off.json'"
  },
  "wx_off_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_wx_off_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_wx_off_e0.json'"
  },
  "wx_perfect": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_wx_perfect.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_wx_perfect.json'"
  },
  "wx_perfect_e0": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_wx_perfect_e0.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_wx_perfect_e0.json'"
  },
  "xs_bar": {
   "wallet": 2500.0,
@@ -6754,16 +6754,16 @@
   "saturated_share": 0.0
  },
  "y22_y22aro": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_y22_y22aro.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_y22_y22aro.json'"
  },
  "y22_y22aro_rc": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_y22_y22aro_rc.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_y22_y22aro_rc.json'"
  },
  "y22_y22b": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_y22_y22b.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_y22_y22b.json'"
  },
  "y22_y22tevo": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_y22_y22tevo.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_y22_y22tevo.json'"
  },
  "y22aro_ora": {
   "wallet": 10000.0,
@@ -6886,81 +6886,81 @@
   "saturated_share": 0.0014
  },
  "zo_nnp_off": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_nnp_off.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_nnp_off.json'"
  },
  "zo_nnp_raw_h16": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_nnp_raw_h16.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_nnp_raw_h16.json'"
  },
  "zo_nnp_raw_h4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_nnp_raw_h4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_nnp_raw_h4.json'"
  },
  "zo_nnp_raw_h48": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_nnp_raw_h48.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_nnp_raw_h48.json'"
  },
  "zo_nnp_zl12_h16": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_nnp_zl12_h16.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_nnp_zl12_h16.json'"
  },
  "zo_nnp_zl12_h4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_nnp_zl12_h4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_nnp_zl12_h4.json'"
  },
  "zo_nnp_zl12_h48": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_nnp_zl12_h48.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_nnp_zl12_h48.json'"
  },
  "zo_nnp_zl24_h16": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_nnp_zl24_h16.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_nnp_zl24_h16.json'"
  },
  "zo_nnp_zl24_h4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_nnp_zl24_h4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_nnp_zl24_h4.json'"
  },
  "zo_nnp_zl24_h48": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_nnp_zl24_h48.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_nnp_zl24_h48.json'"
  },
  "zo_nnp_zl48_h16": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_nnp_zl48_h16.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_nnp_zl48_h16.json'"
  },
  "zo_nnp_zl48_h4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_nnp_zl48_h4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_nnp_zl48_h4.json'"
  },
  "zo_nnp_zl48_h48": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_nnp_zl48_h48.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_nnp_zl48_h48.json'"
  },
  "zo_wfree_off": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_wfree_off.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_wfree_off.json'"
  },
  "zo_wfree_raw_h16": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_wfree_raw_h16.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_wfree_raw_h16.json'"
  },
  "zo_wfree_raw_h4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_wfree_raw_h4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_wfree_raw_h4.json'"
  },
  "zo_wfree_raw_h48": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_wfree_raw_h48.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_wfree_raw_h48.json'"
  },
  "zo_wfree_zl12_h16": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_wfree_zl12_h16.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_wfree_zl12_h16.json"
  },
  "zo_wfree_zl12_h4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_wfree_zl12_h4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_wfree_zl12_h4.json'"
  },
  "zo_wfree_zl12_h48": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_wfree_zl12_h48.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_wfree_zl12_h48.json"
  },
  "zo_wfree_zl24_h16": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_wfree_zl24_h16.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_wfree_zl24_h16.json"
  },
  "zo_wfree_zl24_h4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_wfree_zl24_h4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_wfree_zl24_h4.json'"
  },
  "zo_wfree_zl24_h48": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_wfree_zl24_h48.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_wfree_zl24_h48.json"
  },
  "zo_wfree_zl48_h16": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_wfree_zl48_h16.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_wfree_zl48_h16.json"
  },
  "zo_wfree_zl48_h4": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_wfree_zl48_h4.json'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_wfree_zl48_h4.json'"
  },
  "zo_wfree_zl48_h48": {
-  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/philprice95/projects/freqtrade/user_data/strategies/evaluation/folds/plan_zo_wfree_zl48_h48.json"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'user_data/strategies/evaluation/folds/plan_zo_wfree_zl48_h48.json"
  }
 }

@@ -1,7 +1,7 @@
 #!/bin/bash
 # After the pt/sl shim fix: purge the +3%/-2% rows, re-run phase 19 at a true +/-2%, then the screening campaign (phases 20-22).
-cd /Users/philprice95/projects/freqtrade/user_data/strategies
-source /Users/philprice95/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
+cd $HOME/projects/freqtrade/user_data/strategies
+source $HOME/projects/freqtrade/.venv/bin/activate; export PYTHONPATH=.
 LOG=research/clfstudy/report/logs
 until [ -f $LOG/SHIM_FIX_READY ]; do sleep 60; done
 cp research/clfstudy/results/results.jsonl $LOG/results_before_tb_floor_fix.jsonl

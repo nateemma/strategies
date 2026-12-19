@@ -140,7 +140,7 @@
     "hash": "cad07dd311667e0f",
     "prefix": "model_gbbpath_g0.02_h4",
     "kind": "keyed",
-    "path": "/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/models/model_gbbpath_g0.02_h4__cad07dd311667e0f/model_gbbpath_g0.02_h4__cad07dd311667e0f.keras"
+    "path": "user_data/strategies/saved_data/models/model_gbbpath_g0.02_h4__cad07dd311667e0f/model_gbbpath_g0.02_h4__cad07dd311667e0f.keras"
   },
   "result_file": "backtest-result-2026-11-15_18-17-27.zip",
   "n_trades": 23,

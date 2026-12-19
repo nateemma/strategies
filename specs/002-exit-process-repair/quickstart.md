@@ -11,7 +11,7 @@ rules in [data-model.md](./data-model.md); the resolved mechanism in
 ## Prerequisites
 
 ```bash
-cd /Users/philprice95/projects/freqtrade
+cd ~/projects/freqtrade
 ```
 
 | Requirement | Check |

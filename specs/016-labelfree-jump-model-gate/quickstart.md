@@ -1,11 +1,11 @@
 # Quickstart / Validation Guide: labelfree-jump-model-gate
 
 Every command runs from `user_data/strategies`, **sequentially**, under
-`/Users/philprice95/projects/freqtrade/.venv/bin/python`. The pyenv shim is a different
+`~/projects/freqtrade/.venv/bin/python`. The pyenv shim is a different
 interpreter without pandas or scipy.
 
 ```bash
-PY=/Users/philprice95/projects/freqtrade/.venv/bin/python
+PY=~/projects/freqtrade/.venv/bin/python
 $PY -c "import sys; print(sys.executable)"     # must print the .venv path
 ```
 

@@ -3,8 +3,8 @@
 # 058 m1 matrix AND the 069 model-type chain (research/model_type/run_after_m1.sh) are finished. One heavy job at a time;
 # never touches the live bots (pids 2661, 41849).
 #   nohup research/wsizer/run_068_after_m1.sh > research/wsizer/run_068.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 . $HOME/.freqtrade_env
 export PYTHONPATH=$R:$R/evaluation:$R/NNNC

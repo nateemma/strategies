@@ -4,8 +4,8 @@
 # candidate + comparator runs, share, placebos  4. check (no P&L read on failure)  5. verdict  6. commit.
 # Never touches the bots / recorders.
 #   nohup zsh research/forward_f15/run_f15.sh >> research/forward_f15/run_f15.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 set -a; . $HOME/.freqtrade_env; set +a
 die() { echo "*** $1 -- stopping $(date)"; exit 1; }

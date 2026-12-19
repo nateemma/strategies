@@ -129,7 +129,7 @@
     "hash": "63bc0b3889bf9629",
     "prefix": "lstmraw_gbbpath_g0.02_h48",
     "kind": "keyed",
-    "path": "/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/models/lstmraw_gbbpath_g0.02_h48__63bc0b3889bf9629/lstmraw_gbbpath_g0.02_h48__63bc0b3889bf9629.keras"
+    "path": "user_data/strategies/saved_data/models/lstmraw_gbbpath_g0.02_h48__63bc0b3889bf9629/lstmraw_gbbpath_g0.02_h48__63bc0b3889bf9629.keras"
   },
   "result_file": "backtest-result-2026-10-26_23-46-29.zip",
   "n_trades": 147,

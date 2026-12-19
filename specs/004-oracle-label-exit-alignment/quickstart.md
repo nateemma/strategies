@@ -1,7 +1,7 @@
 # Quickstart — 004 Oracle-First Label/Exit Alignment
 
 Validation scenarios proving the feature end to end. Run from the repository
-root `/Users/philprice95/projects/freqtrade`. Nothing here trains a model.
+root `~/projects/freqtrade`. Nothing here trains a model.
 
 ## Window treatment (applies to every scenario)
 

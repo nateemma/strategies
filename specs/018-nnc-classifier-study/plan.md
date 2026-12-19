@@ -41,7 +41,7 @@ Five measurements taken during planning decide the shape of this plan:
 
 ## Technical Context
 
-**Language/Version**: Python 3.12.13 at `/Users/philprice95/projects/freqtrade/.venv/bin/python`
+**Language/Version**: Python 3.12.13 at `~/projects/freqtrade/.venv/bin/python`
 (guard on `sys.prefix`, never on a resolved `sys.executable`; recorded 2026-09-15).
 
 **Primary Dependencies**: mlx 0.32.2 (`mlx.nn` has `RMSNorm`, `RoPE`, `MultiHeadAttention`,

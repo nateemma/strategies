@@ -2,8 +2,8 @@
 # 069 model-type check: run cs_tree then cs_lin, one heavy step at a time, only after the 058 m1 matrix is
 # complete (user 2026-11-22: retrains wait until m1 finishes). Never touches the live bots (pids 2661, 41849).
 #   nohup research/model_type/run_after_m1.sh > research/model_type/run.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 . $HOME/.freqtrade_env
 export PYTHONPATH=$R:$R/evaluation

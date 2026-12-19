@@ -7,7 +7,7 @@ Ordered validation scenarios. Implementation belongs in `tasks.md`.
 ## Prerequisites
 
 ```bash
-cd /Users/philprice95/projects/freqtrade && source .venv/bin/activate
+cd ~/projects/freqtrade && source .venv/bin/activate
 cd user_data/strategies
 python -m research.labelfree.preflight      # inherited from brief 01
 python -m pytest research/labelfree/tests/ -q    # 16 existing tests must pass first

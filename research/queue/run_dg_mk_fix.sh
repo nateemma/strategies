@@ -4,8 +4,8 @@
 # 20 E1 placebos; each study then check (no P&L read on failure) and verdict, and commits. M, its placebos and X are
 # not rerun. CPU only, g03's models. Never touches the bots or recorders.
 #   nohup zsh research/queue/run_dg_mk_fix.sh >> research/queue/run_dg_mk_fix.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 set -a; . $HOME/.freqtrade_env; set +a
 export FT_MLX_DEVICE=cpu FT_MODEL_EVAL_STRICT=1

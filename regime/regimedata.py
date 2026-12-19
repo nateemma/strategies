@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-DATA = Path("/Users/philprice95/projects/freqtrade/user_data/data/binanceus")
+DATA = Path(__file__).resolve().parents[2] / "data" / "binanceus"
 TF = "15m"
 BARS_PER_HOUR = 4
 

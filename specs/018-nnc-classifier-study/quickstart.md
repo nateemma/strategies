@@ -1,6 +1,6 @@
 # Quickstart: validate the study harness end to end
 
-Prerequisites: `cd /Users/philprice95/projects/freqtrade/user_data/strategies`,
+Prerequisites: `cd ~/projects/freqtrade/user_data/strategies`,
 `source ../../.venv/bin/activate`, `export PYTHONPATH=.`, binanceus 15m feathers present for
 the 11 pairs.
 

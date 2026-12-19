@@ -121,7 +121,7 @@
     "hash": "def3f30e8a0e20c3",
     "prefix": "lstmraw_gbbpath_g0.02_h48",
     "kind": "migrated",
-    "path": "/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_ARO_f06/NNNC_ARO_f06.keras"
+    "path": "user_data/strategies/saved_data/NNNC_ARO_f06/NNNC_ARO_f06.keras"
   },
   "result_file": "backtest-result-2026-11-22_23-47-16.zip",
   "n_trades": 44,

@@ -3,7 +3,7 @@ Flat: s fixed per side. Impact: s = k x sqrt(participation), participation = sta
 import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
-STRAT = Path("/Users/philprice95/projects/freqtrade/user_data/strategies")
+STRAT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(STRAT), str(STRAT / "evaluation")]
 from evaluation.pool import pool
 from research.nnnc_switches import judge as J

@@ -1,7 +1,7 @@
 # CLI Contract: `research/clfstudy`
 
 All commands run from the repo root `user_data/strategies` with the venv interpreter:
-`PYTHONPATH=. /Users/philprice95/projects/freqtrade/.venv/bin/python -m research.clfstudy.<cmd>`.
+`PYTHONPATH=. ~/projects/freqtrade/.venv/bin/python -m research.clfstudy.<cmd>`.
 Every command refuses to run outside the `.venv` (guard on `sys.prefix`).
 
 | command | arguments | effect |

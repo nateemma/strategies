@@ -16,7 +16,7 @@ the provenance audit, the write-up, and anything touching shared harness code.
 
 ## Path Conventions
 
-Repository root is `user_data/strategies/`. Commands run from `/Users/philprice95/projects/freqtrade`
+Repository root is `user_data/strategies/`. Commands run from `~/projects/freqtrade`
 with `PYTHONPATH=user_data/strategies` and `.venv/bin/python`.
 
 **Standing constraints, every phase**: the exit is held FIXED (FR-009) — no task may change an

@@ -12,7 +12,7 @@
 
 set -uo pipefail
 
-ROOT="/Users/philprice95/projects/freqtrade"
+ROOT="$HOME/projects/freqtrade"
 cd "$ROOT"
 
 TIMEFRAME="${TIMEFRAME:-15m}"

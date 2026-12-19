@@ -30,7 +30,7 @@ half is US2 and US5, and only if the cheap half survives.
 
 ## Technical Context
 
-**Language/Version**: Python 3.12.13 at `/Users/philprice95/projects/freqtrade/.venv/bin/python`.
+**Language/Version**: Python 3.12.13 at `~/projects/freqtrade/.venv/bin/python`.
 Guarded by `sys.prefix`, never `Path(sys.executable).resolve()` — the venv's `bin/python` is a
 symlink to the pyenv binary, so resolving it lands outside the venv and rejects the correct
 interpreter (recorded 2026-09-15).

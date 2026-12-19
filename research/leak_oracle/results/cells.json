@@ -4129,7 +4129,7 @@
   "class": "Ichimoku_LO_replay_logistic",
   "oracle": {
    "mode": "replay",
-   "file": "/Users/philprice95/projects/freqtrade/user_data/data/leak_oracle/replay_logistic.feather"
+   "file": "user_data/data/leak_oracle/replay_logistic.feather"
   },
   "missing_windows": [],
   "eras": {

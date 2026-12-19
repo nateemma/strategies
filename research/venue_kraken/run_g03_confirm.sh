@@ -4,8 +4,8 @@
 # 3. pick2 (seed-2 agree thresholds)  4. seed-2 runs  5. share 2 -> 10 placebos on the g03 seed-2 models
 # 6. check (no P&L read on failure)  7. verdict  8. commit. Never touches the bots / recorders.
 #   nohup zsh research/venue_kraken/run_g03_confirm.sh >> research/venue_kraken/run_g03_confirm.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 set -a; . $HOME/.freqtrade_env; set +a
 die() { echo "*** $1 -- stopping $(date)"; exit 1; }

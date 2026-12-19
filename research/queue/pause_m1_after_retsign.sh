@@ -4,8 +4,8 @@
 # card written). The cell it has just begun is lost (minutes; an interrupted cell restarts from scratch when resumed).
 # Lives outside research/flh/ (other chains' `pgrep -f "research.flh"` would match that path).
 #   nohup zsh research/queue/pause_m1_after_retsign.sh >> research/queue/pause_m1.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-PY=/Users/philprice95/projects/freqtrade/.venv/bin/python
+R=$HOME/projects/freqtrade/user_data/strategies
+PY=$HOME/projects/freqtrade/.venv/bin/python
 export PYTHONPATH=$R:$R/evaluation
 cd $R
 echo "=== watching m1 $(date)"

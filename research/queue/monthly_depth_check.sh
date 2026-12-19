@@ -4,7 +4,7 @@
 # month (marker) and only from 2026-12-14. Waits until no freqtrade research job is running (fetch refuses otherwise).
 # Steps: EXT_LAST -> today-2 (archive lag) in research/depth_gate/common.py; fetch --extend; drop the um_bars cache;
 # features --forward-only; live_agreement; sizer --forward; commit. The 068 forward look is done by hand.
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
+R=$HOME/projects/freqtrade/user_data/strategies
 PY=$R/../../.venv/bin/python
 cd $R
 set -a; . $HOME/.freqtrade_env; set +a

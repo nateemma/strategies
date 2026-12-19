@@ -159,7 +159,7 @@
     "hash": "e7f249dd9e8e12ed",
     "prefix": "lstm_gbbpath_g0.02_h48",
     "kind": "migrated",
-    "path": "/Users/philprice95/projects/freqtrade/user_data/strategies/saved_data/NNNC_WF_f06/NNNC_WF_f06.keras"
+    "path": "user_data/strategies/saved_data/NNNC_WF_f06/NNNC_WF_f06.keras"
   },
   "result_file": "backtest-result-2026-11-22_21-29-31.zip",
   "n_trades": 35,

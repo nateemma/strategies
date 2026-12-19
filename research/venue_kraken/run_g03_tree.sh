@@ -4,8 +4,8 @@
 # 1. knots, both seeds, one fold per process  2. apply  3. keys guard  4. arm s1, arm s2, tree-only
 # 5. share 1/2 -> placebos s1, s2  6. check (no P&L read on failure)  7. verdict  8. commit. Never touches the bots.
 #   nohup zsh research/venue_kraken/run_g03_tree.sh >> research/venue_kraken/run_g03_tree.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 PY=$ROOT/.venv/bin/python
 set -a; . $HOME/.freqtrade_env; set +a
 export FT_MLX_DEVICE=cpu FT_MODEL_EVAL_STRICT=1

@@ -2,8 +2,8 @@
 # 073 story 2: the three reference books on Kraken candles + same-device binance.us controls, CPU inference
 # (FT_MLX_DEVICE=cpu) so it runs beside m1; sequential (one backtest at a time). Never touches pids 2661 / 41849.
 #   nohup research/venue_kraken/run_books.sh > research/venue_kraken/run_books.log 2>&1 &
-R=/Users/philprice95/projects/freqtrade/user_data/strategies
-ROOT=/Users/philprice95/projects/freqtrade
+R=$HOME/projects/freqtrade/user_data/strategies
+ROOT=$HOME/projects/freqtrade
 . $HOME/.freqtrade_env
 export FT_MLX_DEVICE=cpu
 cd $ROOT

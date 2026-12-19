@@ -44,7 +44,7 @@ Expected in `research/nnmt2/instrument_f00.json`:
 ## 4. Training (only after the vx chain has finished: one trainer)
 
 ```text
-cd /Users/philprice95/projects/freqtrade
+cd ~/projects/freqtrade
 PYTHONPATH=user_data/strategies:user_data/strategies/evaluation .venv/bin/python user_data/strategies/evaluation/run_folds.py --plan user_data/strategies/evaluation/folds/plan_mt2.json --folds f00
 ```
 
