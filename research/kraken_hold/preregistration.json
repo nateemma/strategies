@@ -169,5 +169,26 @@
    "2026-12-19, data check only (no P&L exists): the 15-minute rebuild acceptance aggregates traded minutes only. Aggregating the filled empty minutes (previous close, zero volume) moved the open/high/low of 15-minute bars whose first or extreme minutes had no trades, failing thin pairs (BCH 0.58, AAVE 0.74) although the trade prints equal the archive on 2026-09 (>= 99.997 % of traded minutes, every pair). research/kraken_maker m1 rebuilt its 15-minute bars from traded minutes the same way.",
    "2026-12-19, instrument check failed (no P&L read): the check reused opt1._held, which reads hold logs for folds f00-f14 only, so every f15 crash entry showed as not held (48 wanted, 0 held). The f15 hold logs hold exactly 48 'hold' records per held book. Fixed to read the f15 log; checks unchanged; re-run check and verdict on the same backtests."
   ]
+ },
+ "amendment_6": {
+  "date": "2026-12-19",
+  "user": "2026-12-19: 'yes, go ahead in that order' (1. pre-register f16 for the Kraken books with a window starting 2026-12-07; 2. market-wide regime screen; 3. Binance global feature).",
+  "written": "before any Kraken data after 2026-12-06 has been built or looked at, and before any f16 model is trained.",
+  "fold": "Kraken f16: train 2021-01-01 .. 2026-12-06 (train_timerange 20210101-20261207, the f15 pattern), test 2026-12-07 .. 2027-02-14 (70 days; test_timerange 20261207-20270215). It starts after f15 so no tested day has been seen. (The binance.us f16 of research/book_gates and research/entry_q90, 2026-11-17 .. 2027-01-25, is separate and unchanged.)",
+  "data": "15-minute and 1-minute bars to 2027-02-14 23:59 UTC from Kraken public trade prints (research/venue_kraken/forward.py fetch; user OK for downloads 2026-12-18), built as research/kraken_hold/f15h.py data (archive where it exists, trade-print bars after, empty intervals at the previous close with zero volume). Accepted iff the trade-print bars equal Kraken's official archive on >= 99 % of traded minutes over every period both cover (at least 2026-09; the 2026-Q4 archive if released by then), and the 1-minute bars rebuild the 15-minute bars (traded minutes) on >= 99 %. Crash flags (079 A1) and the 200-day BEAR days rebuilt on these bars, equal to the f15 versions up to 2026-12-06. Run no earlier than 2027-02-15.",
+  "models": "g03 trained once per seed (1, 2) on the train range, GPU one at a time, as f15; agree threshold per seed by research/control_sizer/pick.py's rule on the model's validation tail (ends before 2026-12-07); width cut = the causal rule (fold i uses fold i-1's matched cut): f15's matched cut computed by the f14 procedure (research/model_calibration width_twin) before any f16 result is read; if that procedure cannot be run, 0.0944 (f15's and the dry-run bot's cut), and the choice is recorded before the run.",
+  "books": "seeds 1+2, all at 1-minute detail: g03 (taker), E2, HE2, HE2+S25 (primary). A candidate adopted after today by its own pre-registered rule (e.g. 084) may be added as a secondary book; it never changes the primary rule.",
+  "metric": "opt1.net (Kraken tiers by the book's own volume; maker fee on in-bar maker fills); 70-day total %, %/yr (x 365.25/70), max drawdown; cash (FRED DTB3, fetched for the window).",
+  "instrument": "as amendment 5: configs and model keys in every log; held set == crash entries (f16 flags); none cut after grace; BEAR stakes exact; maker-fill share 0.5-1.5 x E2's f00-f14 share; no zero-trade book. Failure -> INCONCLUSIVE, no P&L read, fix and amend before reading.",
+  "rule": {
+   "PASS": "HE2+S25 seed-mean %/yr > g03's AND > on each seed.",
+   "reported": "E2, HE2 vs g03 and each other; 90 % daily-bootstrap interval of HE2+S25 - g03; excess over cash; BEAR-day share; 2026-12-07..2027-02-14 market return (12-pair equal weight).",
+   "power": "one 70-day fold: a PASS with an interval including 0 is reported as 'direction holds, not significant'.",
+   "one_shot": "f16 is run once; no book, cut, threshold, switch or rule is changed after any f16 result is read."
+  },
+  "seen_before": [
+   "f00-f14, 2022 and f15 results of every book (amendments 3-5)",
+   "no Kraken bar, trade or result after 2026-12-06 has been built or read for this study"
+  ]
  }
 }
