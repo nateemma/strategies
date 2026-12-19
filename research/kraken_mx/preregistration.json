@@ -1,0 +1,39 @@
+{
+ "title": "086 Kraken maker exits with a taker fallback (MX) on the candidate HE2 + S25, 1-minute detail, seeds 1 and 2",
+ "date": "2026-12-19",
+ "user": "2026-12-19: after the 085 Binance comparison showed fees are most of Kraken's gap, Claude proposed 'cut Kraken's costs, starting with maker exits ... a pre-registered maker-exit arm'; the user: 'yes, go ahead with both' (with the dry-run trade-by-trade comparison).",
+ "label": "PROVISIONAL (walk-forward f00-f14 on g03's models; confirmation on the f16 blind fold with the candidate)",
+ "question": "Does selling with a post-only limit one tick above the close when a custom exit fires (take-profit, time exits), falling back to a taker sale after 15 minutes if unfilled, beat HE2 + S25's taker exits in both halves on both seeds after Kraken fees, without losing the 2022 risk goals?",
+ "why_not_073_X": "073 arm X (resting take-profit sell AT the +2.2 % target, via ROI) was DROPPED: it saves the fee but gives up the price run past the target (seed 2 late -1.19). MX keeps every exit's trigger and time and changes only the order (as E2 did for entries), so it keeps the overshoot; it also covers the time exits (unclog_12h / unclog_1d / max_hold), which X did not.",
+ "arm": {
+  "tag": "MX",
+  "classes": "NNNC_CS_ARO_KN_G03_CHE2S25MX (f00-f14), NNNC_CS_ARO_KN_G03_Y22_CHE2S25MX (2022), NNNC_CS_ARO_KN_G03_F15_CHE2S25MX (f15) = MakerExitMixin (NNNC/_mk_exit.py, MX_ON, MX_REST_MIN 15) on the HE2 + S25 class, otherwise unchanged",
+  "mechanics": "custom exit fires at a 1-minute candle -> limit sell at ceil(close / tick) * tick + tick (tick: freqtrade's historic price precision, as E2); never filled on its own candle (lookahead guard); filled when a later minute's high reaches it, or when price steps over it between minutes (gap fill, as E2's entries); after 15 minutes unfilled -> re-priced to that minute's open (taker). While it rests no new custom exit is taken (live freqtrade does no exit checks with an open exit order); a stop or ROI exit replaces it, as freqtrade does. Stops and ROI exits are unchanged.",
+  "config": "config_wf_krk_mkx_1m.json / config_wf_krk_mkx_f15_1m.json = the maker configs with order_types.exit 'limit' (freqtrade calls custom_exit_price only for limit exits; a limit exit at the proposed price fills exactly as the market exit did) and unfilledtimeout.exit 20 min (longer than the 15-minute rest)",
+  "plan_from": "kn_he2s25_1m / kn_he2s25_1m_2 (f00-f14), y22m_he2s25_1 / _2 (2022), f15m_he2s25_1 / _2 (f15); models and thresholds unchanged (model keys must equal the comparator's on every fold)"
+ },
+ "comparators": {"HE2+S25": "S251m_s1 / S251m_s2 (f00-f14), S25y22m_s1 / _s2 (2022), HE2S25_f15m_s1 / _s2 (f15): the recorded runs"},
+ "placebos": "none: an execution arm on every custom exit, no selection (every trade still exits, by the same rule at the same time); a random-exit placebo would change which trades exist, not how they are executed. As for E2 in 073.",
+ "metric": "Kraken net %/yr at a fixed 10,000 USD wallet (opt1/opt3 net): tiers by the book's own volume; entries as E2 (in-bar fill maker, else taker + 2 bp); exits filled as a maker post pay the maker fee and no spread, every other exit leg taker + 2 bp. early = f00-f07, late = f08-f14. 2022: quarters on a fresh wallet, summed; drawdown chained on one wallet (as opt3).",
+ "instrument": [
+  "every fold's log: the mkx config, Kraken datadir, and the comparator's model key",
+  "no zero-trade fold; trades within 5 % of the comparator's per run",
+  "entries (pair, open time) shared with the comparator >= 0.9 per run",
+  "every trade that closed by a custom exit has a post; every post is filled, falls back, or is replaced by a stop / ROI exit (none unaccounted)",
+  "no post filled at or before its placement minute; every maker fill at the post price",
+  "posts actually fill: maker share of custom exits > 0.3 (else the mechanism did nothing)",
+  "a smoke run (seed 1, fold f14, throwaway plan) checks the mechanics first; its P&L is not read"
+ ],
+ "rule": {
+  "KEPT": "net beats HE2 + S25 in BOTH halves on BOTH seeds AND the 2022 risk goals stay met on both seeds (2022 >= -15 %, chained drawdown <= 25 %)",
+  "DROPPED": "otherwise",
+  "reported_not_rules": "seed means; gain per half; f15 (90 days) vs HE2 + S25; cash floor (cash + 3 points) per half; maker share of custom exits and by exit reason; mean price given up vs the decision close on maker fills and on fallbacks; minutes resting; worthwhile (> 10 %/yr both halves)"
+ },
+ "seen_before": [
+  "HE2 + S25 (082 option 3): f00-f14 14.02 / 5.09 (s1), 12.96 / 1.65 (s2), seed mean 13.49 / 3.37 %/yr; cash floor early met (+8.46), late missed (-0.53); 2022 -13.68 % dd 14.3 (s1), -13.25 % dd 13.9 (s2); f15 -0.9 / -0.8 %",
+  "Upper-bound estimate on HE2 + S25's seed-1 trades (19 Dec, before this file): if every exit paid maker without spread, +4.6 points/yr; take_profit exits (60 % of exits) +2.9, unclog_12h +0.8, unclog_1d +0.3, trailing stop +0.4 (not in MX), others small. Median taker fee 0.35 %, maker 0.20 %. This ignores fills and prices, which MX decides.",
+  "073 Part 1 (f15 Kraken prints): 56/56 take_profit exits would have filled as resting sells at the target; candle touch agreed with prints exactly",
+  "073 arm X DROPPED (above); 073 E2 KEPT; 085: fees are 16 of g03's 20-point gap to Binance global early, 28 of 32 in 2022"
+ ],
+ "errata": []
+}
