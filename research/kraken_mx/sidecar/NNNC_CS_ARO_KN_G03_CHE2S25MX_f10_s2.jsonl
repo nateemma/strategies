@@ -1,0 +1,8 @@
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-07-09T03:30:00+00:00", "time": "2025-07-09T23:00:00+00:00", "price": 41.12, "close": 41.11, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "fill", "pair": "ZEC/USDT", "open": "2025-07-09T03:30:00+00:00", "order_time": "2025-07-09T23:00:00+00:00", "at": "2025-07-09T23:01:00+00:00", "price": 41.12}
+{"event": "post", "pair": "XRP/USDT", "open": "2025-07-11T16:45:00+00:00", "time": "2025-07-11T18:16:00+00:00", "price": 2.83618, "close": 2.83617, "tick": 1e-05, "reason": "take_profit"}
+{"event": "fallback", "pair": "XRP/USDT", "open": "2025-07-11T16:45:00+00:00", "post_time": "2025-07-11T18:16:00+00:00", "at": "2025-07-11T18:31:00+00:00", "price": 2.83618, "new": 2.80595}
+{"event": "fallback_fill", "pair": "XRP/USDT", "open": "2025-07-11T16:45:00+00:00", "order_time": "2025-07-11T18:31:00+00:00", "at": "2025-07-11T18:31:00+00:00", "price": 2.80595}
+{"event": "post", "pair": "LINK/USDT", "open": "2025-08-28T16:00:00+00:00", "time": "2025-08-28T22:40:00+00:00", "price": 25.397160000000003, "close": 25.39715, "tick": 1e-05, "reason": "take_profit"}
+{"event": "fallback", "pair": "LINK/USDT", "open": "2025-08-28T16:00:00+00:00", "post_time": "2025-08-28T22:40:00+00:00", "at": "2025-08-28T22:55:00+00:00", "price": 25.39716, "new": 25.23457}
+{"event": "fallback_fill", "pair": "LINK/USDT", "open": "2025-08-28T16:00:00+00:00", "order_time": "2025-08-28T22:55:00+00:00", "at": "2025-08-28T22:55:00+00:00", "price": 25.23457}

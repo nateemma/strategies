@@ -1,0 +1,97 @@
+{
+ "books": {
+  "MX1m_s1": {
+   "trades": 1214,
+   "trade_ratio_vs_ref": 0.996,
+   "folds_bad_log": [],
+   "custom_exits": 1053,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8348,
+   "posts_superseded_by_stop_or_roi": 15,
+   "zero_trade_folds": [],
+   "entry_overlap_vs_ref": {
+    "early": 0.953,
+    "late": 0.9476
+   },
+   "pass": true
+  },
+  "MX1m_s2": {
+   "trades": 1214,
+   "trade_ratio_vs_ref": 0.996,
+   "folds_bad_log": [],
+   "custom_exits": 1053,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8348,
+   "posts_superseded_by_stop_or_roi": 15,
+   "zero_trade_folds": [],
+   "entry_overlap_vs_ref": {
+    "early": 0.953,
+    "late": 0.9505
+   },
+   "pass": true
+  },
+  "MXy22m_s1": {
+   "trades": 597,
+   "trade_ratio_vs_ref": 0.995,
+   "folds_bad_log": [],
+   "custom_exits": 483,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.7826,
+   "posts_superseded_by_stop_or_roi": 19,
+   "entry_overlap_vs_ref": 0.9567,
+   "pass": true
+  },
+  "MXy22m_s2": {
+   "trades": 597,
+   "trade_ratio_vs_ref": 0.995,
+   "folds_bad_log": [],
+   "custom_exits": 483,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.7826,
+   "posts_superseded_by_stop_or_roi": 19,
+   "entry_overlap_vs_ref": 0.9567,
+   "pass": true
+  },
+  "MX_f15m_s1": {
+   "trades": 116,
+   "trade_ratio_vs_ref": 1.018,
+   "folds_bad_log": [],
+   "custom_exits": 89,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8652,
+   "posts_superseded_by_stop_or_roi": 1,
+   "entry_overlap_vs_ref": 0.9825,
+   "pass": true
+  },
+  "MX_f15m_s2": {
+   "trades": 116,
+   "trade_ratio_vs_ref": 1.018,
+   "folds_bad_log": [],
+   "custom_exits": 89,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8652,
+   "posts_superseded_by_stop_or_roi": 1,
+   "entry_overlap_vs_ref": 0.9825,
+   "pass": true
+  }
+ },
+ "pass": true
+}

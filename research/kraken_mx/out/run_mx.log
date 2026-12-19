@@ -1,0 +1,19 @@
+=== runs Sat Dec 19 14:01:03 PST 2026
+[14:10:52] DONE 15/15 folds in 9.8 min -> evaluation/folds/results_kn_he2s25mx_1m_seed1.json
+[14:20:40] DONE 15/15 folds in 9.8 min -> evaluation/folds/results_kn_he2s25mx_1m_2_seed2.json
+[14:26:29] DONE 4/4 folds in 5.8 min -> evaluation/folds/results_y22m_he2s25mx_1_seed1.json
+[14:27:07] DONE 1/1 folds in 0.6 min -> evaluation/folds/results_f15m_he2s25mx_1_seed1.json
+[14:32:58] DONE 4/4 folds in 5.9 min -> evaluation/folds/results_y22m_he2s25mx_2_seed2.json
+[14:33:37] DONE 1/1 folds in 0.6 min -> evaluation/folds/results_f15m_he2s25mx_2_seed2.json
+=== check Sat Dec 19 14:33:37 PST 2026
+MX1m_s1 {"trades": 1214, "trade_ratio_vs_ref": 0.996, "folds_bad_log": [], "custom_exits": 1053, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.8348, "posts_superseded_by_stop_or_roi": 15, "zero_trade_folds": [], "entry_overlap_vs_ref": {"early": 0.953, "late": 0.9476}, "pass": true}
+MX1m_s2 {"trades": 1214, "trade_ratio_vs_ref": 0.996, "folds_bad_log": [], "custom_exits": 1053, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.8348, "posts_superseded_by_stop_or_roi": 15, "zero_trade_folds": [], "entry_overlap_vs_ref": {"early": 0.953, "late": 0.9505}, "pass": true}
+MXy22m_s1 {"trades": 597, "trade_ratio_vs_ref": 0.995, "folds_bad_log": [], "custom_exits": 483, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.7826, "posts_superseded_by_stop_or_roi": 19, "entry_overlap_vs_ref": 0.9567, "pass": true}
+MXy22m_s2 {"trades": 597, "trade_ratio_vs_ref": 0.995, "folds_bad_log": [], "custom_exits": 483, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.7826, "posts_superseded_by_stop_or_roi": 19, "entry_overlap_vs_ref": 0.9567, "pass": true}
+MX_f15m_s1 {"trades": 116, "trade_ratio_vs_ref": 1.018, "folds_bad_log": [], "custom_exits": 89, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.8652, "posts_superseded_by_stop_or_roi": 1, "entry_overlap_vs_ref": 0.9825, "pass": true}
+MX_f15m_s2 {"trades": 116, "trade_ratio_vs_ref": 1.018, "folds_bad_log": [], "custom_exits": 89, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.8652, "posts_superseded_by_stop_or_roi": 1, "entry_overlap_vs_ref": 0.9825, "pass": true}
+instrument PASS
+=== verdict Sat Dec 19 14:33:42 PST 2026
+{"seed_mean": {"MX": {"early": 16.0, "late": 3.63}, "HE2+S25": {"early": 13.49, "late": 3.37}, "gain": {"early": 2.51, "late": 0.26}}, "tier": "KEPT", "candidate": "HE2+S25+MX"}
+1 gain {'early': 2.66, 'late': 0.3} 2022 -14.0 14.57 vs -13.68 f15 -4.84 vs -0.92
+2 gain {'early': 2.36, 'late': 0.22} 2022 -13.52 14.15 vs -13.25 f15 -4.79 vs -0.8

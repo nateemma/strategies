@@ -1,0 +1,392 @@
+{
+ "basis": "1-minute detail. f00-f14 %/yr at a fixed 10k wallet; 2022 quarters on a fresh 10k wallet summed, drawdown chained; f15 total over 90 days. Kraken tiers by the book's volume; in-bar maker entries and filled maker exit posts pay maker, no spread; other legs taker + 2 bp.",
+ "seeds": {
+  "1": {
+   "wf": {
+    "MX": {
+     "early": 16.68,
+     "late": 5.39
+    },
+    "HE2+S25": {
+     "early": 14.02,
+     "late": 5.09
+    },
+    "trades": [
+     1214,
+     1219
+    ],
+    "diag": {
+     "by_reason": {
+      "max_hold": {
+       "n": 18,
+       "maker_share": 0.556
+      },
+      "roi": {
+       "n": 10,
+       "maker_share": 0.0
+      },
+      "stop_loss": {
+       "n": 1,
+       "maker_share": 0.0
+      },
+      "take_profit": {
+       "n": 715,
+       "maker_share": 0.857
+      },
+      "trailing_stop_loss": {
+       "n": 4,
+       "maker_share": 0.0
+      },
+      "unclog_12h": {
+       "n": 221,
+       "maker_share": 0.801
+      },
+      "unclog_1d": {
+       "n": 99,
+       "maker_share": 0.798
+      }
+     },
+     "maker_fill_vs_close_bp_mean": 1.38,
+     "fallback_vs_close_bp_mean": -78.69,
+     "maker_minutes_median": 1.0,
+     "fallback_share": 0.163
+    },
+    "exit_maker_share_all": 0.7241
+   },
+   "y22": {
+    "MX": {
+     "quarters": {
+      "f00": -1.22,
+      "f01": -6.3,
+      "f02": -3.37,
+      "f03": -3.11
+     },
+     "y2022": -14.0,
+     "chained_dd": 14.57,
+     "risk_met": true
+    },
+    "HE2+S25": {
+     "quarters": {
+      "f00": -1.64,
+      "f01": -5.68,
+      "f02": -3.33,
+      "f03": -3.03
+     },
+     "y2022": -13.68,
+     "chained_dd": 14.28,
+     "risk_met": true
+    },
+    "trades": [
+     597,
+     600
+    ],
+    "diag": {
+     "by_reason": {
+      "max_hold": {
+       "n": 18,
+       "maker_share": 0.778
+      },
+      "roi": {
+       "n": 14,
+       "maker_share": 0.0
+      },
+      "stop_loss": {
+       "n": 3,
+       "maker_share": 0.0
+      },
+      "take_profit": {
+       "n": 310,
+       "maker_share": 0.816
+      },
+      "trailing_stop_loss": {
+       "n": 2,
+       "maker_share": 0.0
+      },
+      "unclog_12h": {
+       "n": 110,
+       "maker_share": 0.691
+      },
+      "unclog_1d": {
+       "n": 45,
+       "maker_share": 0.778
+      }
+     },
+     "maker_fill_vs_close_bp_mean": 1.46,
+     "fallback_vs_close_bp_mean": -89.01,
+     "maker_minutes_median": 1.0,
+     "fallback_share": 0.211
+    },
+    "exit_maker_share_all": 0.6332
+   },
+   "f15": {
+    "MX": {
+     "total_pct": -4.84,
+     "max_dd": 8.39
+    },
+    "HE2+S25": {
+     "total_pct": -0.92,
+     "max_dd": 3.84
+    },
+    "trades": [
+     116,
+     114
+    ],
+    "diag": {
+     "by_reason": {
+      "force_exit": {
+       "n": 1,
+       "maker_share": 0.0
+      },
+      "take_profit": {
+       "n": 66,
+       "maker_share": 0.909
+      },
+      "unclog_12h": {
+       "n": 20,
+       "maker_share": 0.7
+      },
+      "unclog_1d": {
+       "n": 3,
+       "maker_share": 1.0
+      }
+     },
+     "maker_fill_vs_close_bp_mean": 0.59,
+     "fallback_vs_close_bp_mean": -97.47,
+     "maker_minutes_median": 1.0,
+     "fallback_share": 0.133
+    },
+    "exit_maker_share_all": 0.6638
+   },
+   "gain": {
+    "early": 2.66,
+    "late": 0.3
+   },
+   "beats_both_halves": true,
+   "risk_met_2022": true
+  },
+  "2": {
+   "wf": {
+    "MX": {
+     "early": 15.32,
+     "late": 1.87
+    },
+    "HE2+S25": {
+     "early": 12.96,
+     "late": 1.65
+    },
+    "trades": [
+     1214,
+     1219
+    ],
+    "diag": {
+     "by_reason": {
+      "max_hold": {
+       "n": 18,
+       "maker_share": 0.556
+      },
+      "roi": {
+       "n": 10,
+       "maker_share": 0.0
+      },
+      "stop_loss": {
+       "n": 1,
+       "maker_share": 0.0
+      },
+      "take_profit": {
+       "n": 715,
+       "maker_share": 0.857
+      },
+      "trailing_stop_loss": {
+       "n": 4,
+       "maker_share": 0.0
+      },
+      "unclog_12h": {
+       "n": 221,
+       "maker_share": 0.801
+      },
+      "unclog_1d": {
+       "n": 99,
+       "maker_share": 0.798
+      }
+     },
+     "maker_fill_vs_close_bp_mean": 1.38,
+     "fallback_vs_close_bp_mean": -78.69,
+     "maker_minutes_median": 1.0,
+     "fallback_share": 0.163
+    },
+    "exit_maker_share_all": 0.7241
+   },
+   "y22": {
+    "MX": {
+     "quarters": {
+      "f00": -0.83,
+      "f01": -6.52,
+      "f02": -3.28,
+      "f03": -2.89
+     },
+     "y2022": -13.52,
+     "chained_dd": 14.15,
+     "risk_met": true
+    },
+    "HE2+S25": {
+     "quarters": {
+      "f00": -1.29,
+      "f01": -5.89,
+      "f02": -3.26,
+      "f03": -2.81
+     },
+     "y2022": -13.25,
+     "chained_dd": 13.9,
+     "risk_met": true
+    },
+    "trades": [
+     597,
+     600
+    ],
+    "diag": {
+     "by_reason": {
+      "max_hold": {
+       "n": 18,
+       "maker_share": 0.778
+      },
+      "roi": {
+       "n": 14,
+       "maker_share": 0.0
+      },
+      "stop_loss": {
+       "n": 3,
+       "maker_share": 0.0
+      },
+      "take_profit": {
+       "n": 310,
+       "maker_share": 0.816
+      },
+      "trailing_stop_loss": {
+       "n": 2,
+       "maker_share": 0.0
+      },
+      "unclog_12h": {
+       "n": 110,
+       "maker_share": 0.691
+      },
+      "unclog_1d": {
+       "n": 45,
+       "maker_share": 0.778
+      }
+     },
+     "maker_fill_vs_close_bp_mean": 1.46,
+     "fallback_vs_close_bp_mean": -89.01,
+     "maker_minutes_median": 1.0,
+     "fallback_share": 0.211
+    },
+    "exit_maker_share_all": 0.6332
+   },
+   "f15": {
+    "MX": {
+     "total_pct": -4.79,
+     "max_dd": 8.47
+    },
+    "HE2+S25": {
+     "total_pct": -0.8,
+     "max_dd": 3.86
+    },
+    "trades": [
+     116,
+     114
+    ],
+    "diag": {
+     "by_reason": {
+      "force_exit": {
+       "n": 1,
+       "maker_share": 0.0
+      },
+      "take_profit": {
+       "n": 66,
+       "maker_share": 0.909
+      },
+      "unclog_12h": {
+       "n": 20,
+       "maker_share": 0.7
+      },
+      "unclog_1d": {
+       "n": 3,
+       "maker_share": 1.0
+      }
+     },
+     "maker_fill_vs_close_bp_mean": 0.59,
+     "fallback_vs_close_bp_mean": -97.47,
+     "maker_minutes_median": 1.0,
+     "fallback_share": 0.133
+    },
+    "exit_maker_share_all": 0.6638
+   },
+   "gain": {
+    "early": 2.36,
+    "late": 0.22
+   },
+   "beats_both_halves": true,
+   "risk_met_2022": true
+  }
+ },
+ "seed_mean": {
+  "MX": {
+   "early": 16.0,
+   "late": 3.63
+  },
+  "HE2+S25": {
+   "early": 13.49,
+   "late": 3.37
+  },
+  "gain": {
+   "early": 2.51,
+   "late": 0.26
+  }
+ },
+ "cash_floor": {
+  "MX": {
+   "margin_pts": 3.0,
+   "basis": "",
+   "halves": {
+    "early": {
+     "book_pct": 16.0,
+     "cash_pct": 5.03,
+     "excess_pts": 10.97,
+     "met": true
+    },
+    "late": {
+     "book_pct": 3.63,
+     "cash_pct": 3.9,
+     "excess_pts": -0.27,
+     "met": false
+    }
+   },
+   "met": false,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "HE2+S25": {
+   "margin_pts": 3.0,
+   "basis": "",
+   "halves": {
+    "early": {
+     "book_pct": 13.49,
+     "cash_pct": 5.03,
+     "excess_pts": 8.46,
+     "met": true
+    },
+    "late": {
+     "book_pct": 3.37,
+     "cash_pct": 3.9,
+     "excess_pts": -0.53,
+     "met": false
+    }
+   },
+   "met": false,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  }
+ },
+ "worthwhile": false,
+ "tier": "KEPT",
+ "candidate": "HE2+S25+MX"
+}
