@@ -40,7 +40,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 **Decisions coming up**
 
 - Cost gate: when the live-depth recording is long enough (about 8 Jan), fit the cost model and restate all3k at realistic costs. _(036 / 053)_
-- f16 blind fold data: Kraken f16 (7 Dec 2026 - 14 Feb 2027, pre-registered 19 Dec) built from Kraken trade prints, runnable from 15 Feb 2027; binance.us 057/056 f16 arms need data to 25 Jan. _(f16)_
+- f16 blind fold data: Kraken f16 (7 Dec 2026 - 14 Feb 2027, pre-registered 19 Dec; HE2 + S25 vs g03, plus HE2 + S25 with maker exits as a second book) built from Kraken trade prints, runnable from 15 Feb 2027; binance.us 057/056 f16 arms need data to 25 Jan. _(f16)_
 - Kraken real wallet size and whether to go live. _(Live readiness item 7)_
 
 ## Claude does next
