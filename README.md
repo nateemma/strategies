@@ -29,6 +29,8 @@ I have done a lot of satistical studies on indicators, coins, timeframes, order 
 
 **Current plan and status:** [docs/PLAN.md](docs/PLAN.md) — what is being worked on now, the candidates waiting for fresh data, and how the project got here. Every study's verdict is in the [research log](docs/RESEARCH_LOG.md).
 
+**Binance global (backtest comparison, for readers outside the US):** [docs/BINANCE_GLOBAL.md](docs/BINANCE_GLOBAL.md) — the current books on Binance global prices and costs next to Kraken and binance.us. Backtests only.
+
 Note that, like the rest of the software world, I have been playing with agent-assisted coding, so some of the code might look a little strange. I added a file [AGENT_GUIDE.md](AGENT_GUIDE.md) that should be useful for agents (or humans) looking at the code.
 
 If you use a coding agent (Codex, Claude Code etc) then ask it to read AGENT_GUIDE.md, which will point it to all of the research and testing that I have been doing with Binance US. All of the test code should be in the repo, so your agent should be able to rerun tests and studies if you want to try them on another exchange (or your own strategies). If you are a glutten for punishment, take a look at the research and specs directories, which contain documents for various features and studies.

@@ -1,0 +1,10 @@
+{
+ "flagged_bars": 3880,
+ "flag_overlap_with_kraken_A1": 0.868,
+ "sma200_bear_share": {
+  "y2022": 1.0,
+  "early": 0.197,
+  "late": 0.533,
+  "f15": 0.264
+ }
+}

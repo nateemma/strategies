@@ -30,8 +30,9 @@ def _row(name: str, v: str, m: dict) -> str:
     cf = m["cash_floor"]["halves"]
     t = m["trades"]
     return (f"| {name} | {VENUE[v]} | {_f(m['early'])} | {_f(m['late'])} | {_f(cf['early']['excess_pts'])} / {_f(cf['late']['excess_pts'])} | "
-            f"{_f(m['y2022'], True)} / {m['dd2022']:.1f} % | {'yes' if m['risk_met_both_seeds'] else 'no'} | {_f(m['f15_total'], True)} | "
-            f"{t['trades_early']} / {t['trades_late']} / {t['trades_2022']} / {t['trades_f15']} |")
+            + (f"{_f(m['y2022'], True)} / {m['dd2022']:.1f} % | {'yes' if m['risk_met_both_seeds'] else 'no'} | " if m["y2022"] is not None
+               else "n/a (not run) | n/a | ")
+            + f"{_f(m['f15_total'], True)} | {t['trades_early']} / {t['trades_late']} / {t['trades_2022'] if t['trades_2022'] is not None else 'n/a'} / {t['trades_f15']} |")
 
 
 HEAD = ("| Book | Venue | Early %/yr (2023-24) | Late %/yr (2025-26) | Excess over cash, early / late (pts) | 2022 / drawdown | "
@@ -65,7 +66,7 @@ def main() -> int:
     L += ["", "## binance.us track", "",
           "The two binance.us books on Binance global and on binance.us (their recorded runs: 15-minute detail, the backtest's "
           "0.10 % per side, no spread, so before live US costs). These books were not run on Kraken for this comparison "
-          "(cs_aro on Kraken is study 073's g02; see the research log).", "", HEAD]
+          "(cs_aro on Kraken is study 073's g02; see the research log). all3k has no recorded 2022 run on binance.us.", "", HEAD]
     for b in ("cs_aro", "all3k"):
         for v in ("global", "binance.us"):
             L.append(_row(NAMES[b], v, s[b][v]))

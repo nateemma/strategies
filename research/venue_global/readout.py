@@ -77,8 +77,10 @@ def _log_bad(book: str, r: str, s: int) -> list:
         log = Path(f"/tmp/wf_arm_{f['arm_tag']}.log")
         txt = log.read_text(errors="ignore") if log.exists() else ""
         key = B.GT._key(r, f["fold_id"], s)
+        # the store dir can be a symlink to an older model dir (e.g. models/<key> -> ../NNNC_ARO_f00); the loader logs the target
+        real = (STRAT / "saved_data" / "models" / key).resolve()
         if (f"Using config: {B.CFG[B.BOOKS[book][0]]} ..." not in txt or f"Using data directory: {B.DATADIR} ..." not in txt
-                or f"saved_data/models/{key}/" not in txt):
+                or not (f"saved_data/models/{key}/" in txt or f"MLX model loaded: {real}/" in txt)):
             bad.append(f["fold_id"])
     return bad
 
@@ -130,6 +132,11 @@ def check() -> int:
 
 
 # ---- metrics --------------------------------------------------------------------------------------------------------
+def gross(t: pd.DataFrame) -> pd.Series:
+    """before any trading cost: the backtest's own fee (BT_FEE per side, already in profit_abs) added back"""
+    return t.profit_abs + t.stake_amount.astype(float) * 2 * BT_FEE
+
+
 def net_global(t: pd.DataFrame, maker: bool, fee: float = FEE["base"], spread: float = SPREAD["base"]) -> pd.Series:
     """Binance global: fee on both legs (maker = taker at the base tier), spread on taker legs; maker in-bar entries
     pay no spread"""
@@ -180,12 +187,12 @@ def results() -> int:
                 r = B.rid(book, period, s)
                 t, src = M1.trades(r), M1.trades(f"src_{r}")
                 gl = {k: _metrics(t, n, period) for k, n in (
-                    ("net", net_global(t, maker)), ("gross", t.profit_abs), ("bnb", net_global(t, maker, fee=FEE["bnb"])),
+                    ("net", net_global(t, maker)), ("gross", gross(t)), ("bnb", net_global(t, maker, fee=FEE["bnb"])),
                     ("spread3", net_global(t, maker, spread=SPREAD["wide"])))}
                 row = {"global": gl}
                 if book in ("g03", "he2s25"):
                     k = M1.trades(KRAKEN[(book, period)].format(s=s))
-                    row["kraken"] = {"net": _metrics(k, net_kraken(k, book), period), "gross": _metrics(k, k.profit_abs, period),
+                    row["kraken"] = {"net": _metrics(k, net_kraken(k, book), period), "gross": _metrics(k, gross(k), period),
                                      "at_global_costs": _metrics(k, net_global(k, maker), period)}
                     row["global_at_kraken_costs"] = _metrics(t, net_kraken(t, book), period)
                 else:
@@ -221,6 +228,9 @@ def results() -> int:
                               "y2022": mean(book, ["y22", "global", "gross", "y2022"]), "f15_total": mean(book, ["f15", "global", "gross", "f15_total"])}
                 m["bnb"] = {"early": mean(book, ["wf", "global", "bnb", "early"]), "late": mean(book, ["wf", "global", "bnb", "late"])}
                 m["spread3"] = {"early": mean(book, ["wf", "global", "spread3", "early"]), "late": mean(book, ["wf", "global", "spread3", "late"])}
+            if book == "all3k" and v == "binance.us":   # no recorded all3k 2022 run on binance.us: its source is cs_aro's
+                m.update(y2022=None, dd2022=None, risk_met_both_seeds=None, note_2022="not run on binance.us (source run is cs_aro's)")
+                m["trades"]["trades_2022"] = None
             sb[v] = m
         if book in ("g03", "he2s25"):
             sw = {}

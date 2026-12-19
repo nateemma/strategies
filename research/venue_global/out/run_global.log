@@ -1,0 +1,95 @@
+=== data Sat Dec 19 09:08:36 PST 2026
+15m ZEC files 88
+15m XRP files 88
+15m SOL files 88
+15m LINK files 88
+15m NEAR files 88
+15m AAVE files 88
+15m AVAX files 88
+15m LTC files 88
+15m BCH files 88
+15m DOT files 88
+15m BTC files 88
+15m ETH files 88
+1m ZEC files 88
+1m XRP files 88
+1m SOL files 88
+1m LINK files 88
+1m NEAR files 88
+1m AAVE files 88
+1m AVAX files 88
+1m LTC files 88
+1m BCH files 88
+1m DOT files 88
+1m BTC files 88
+1m ETH files 88
+new files 0 mismatches 0
+ZEC {"first": "2021-01-01 00:00:00+00:00", "last": "2026-12-17 23:45:00+00:00", "bars_15m": 208992, "filled_15m_share": 0.00033, "bars_1m": 3134880, "filled_1m_share": 0.00034, "rebuild_15m_match": 0.99819, "rebuild_bars": 208897, "continuous": true, "accepted": true, "sha256_15m": "132280a460ed51eb8374fb9c2f665b18206a1c3d039d3a098042ff1aeffd0dd5", "sha256_1m": "6233149d141e5322f8a9525ce48a3bccbd40e5f231d307f5cd88746ae54df171"}
+XRP {"first": "2021-01-01 00:00:00+00:00", "last": "2026-12-17 23:45:00+00:00", "bars_15m": 208992, "filled_15m_share": 0.00033, "bars_1m": 3134880, "filled_1m_share": 0.00034, "rebuild_15m_match": 0.9999, "rebuild_bars": 208912, "continuous": true, "accepted": true, "sha256_15m": "21e5041db63767ce9f5fdfc6d23d6bc8cfc461e62596303e460468eed3945967", "sha256_1m": "92f2dd76050ffe85c56ac249001dd3c43e2e472f9c7250b50fb50a83536839f0"}
+SOL {"first": "2021-01-01 00:00:00+00:00", "last": "2026-12-17 23:45:00+00:00", "bars_15m": 208992, "filled_15m_share": 0.00033, "bars_1m": 3134880, "filled_1m_share": 0.00034, "rebuild_15m_match": 0.99979, "rebuild_bars": 208912, "continuous": true, "accepted": true, "sha256_15m": "7f2f7c5a8d91530a685dbcb7564f319cba049d45e546ae9752440ebf09ade243", "sha256_1m": "da17f286abbb1c0b97e79dd6ca87589a20b98d3a9aa99a3ed97aa25f703b9d6d"}
+LINK {"first": "2021-01-01 00:00:00+00:00", "last": "2026-12-17 23:45:00+00:00", "bars_15m": 208992, "filled_15m_share": 0.00033, "bars_1m": 3134880, "filled_1m_share": 0.00034, "rebuild_15m_match": 0.99908, "rebuild_bars": 208912, "continuous": true, "accepted": true, "sha256_15m": "260c2bda30c174c9d50f89ecc55c2745f94d7cb696ab48c73a6181191df2628d", "sha256_1m": "33383329b404c3040b2f5e19ac0b800789f36f7f93b7f2621599ca03ef752dce"}
+NEAR {"first": "2021-01-01 00:00:00+00:00", "last": "2026-12-17 23:45:00+00:00", "bars_15m": 208992, "filled_15m_share": 0.00033, "bars_1m": 3134880, "filled_1m_share": 0.00034, "rebuild_15m_match": 0.99978, "rebuild_bars": 208912, "continuous": true, "accepted": true, "sha256_15m": "a3f7438657326e3d7f6b688493314d39dda230cec836244403a199361541108d", "sha256_1m": "868998dee9ce37033f93b51b98a46db850c4472224b119272ccf7402cc2a41a5"}
+AAVE {"first": "2021-01-01 00:00:00+00:00", "last": "2026-12-17 23:45:00+00:00", "bars_15m": 208992, "filled_15m_share": 0.00033, "bars_1m": 3134880, "filled_1m_share": 0.00034, "rebuild_15m_match": 0.99877, "rebuild_bars": 208912, "continuous": true, "accepted": true, "sha256_15m": "b8b9eff7af8973a33d285868fac43ed7aca96027fbec43017add844907e3e57c", "sha256_1m": "4fc30a1e43f62814bdc7a884c92915f6ebd717a69a836e2e71e39cdb4633f7b0"}
+AVAX {"first": "2021-01-01 00:00:00+00:00", "last": "2026-12-17 23:45:00+00:00", "bars_15m": 208992, "filled_15m_share": 0.00033, "bars_1m": 3134880, "filled_1m_share": 0.00034, "rebuild_15m_match": 0.99966, "rebuild_bars": 208912, "continuous": true, "accepted": true, "sha256_15m": "6a1c169006eefb020e2740c93bc618a88ea4fa813bd809ce33ad8b79483644d3", "sha256_1m": "b6ecc6807e61641072002b37f1e525951824ccf25800c3acf6ac1b3182c6065c"}
+LTC {"first": "2021-01-01 00:00:00+00:00", "last": "2026-12-17 23:45:00+00:00", "bars_15m": 208992, "filled_15m_share": 0.00033, "bars_1m": 3134880, "filled_1m_share": 0.00034, "rebuild_15m_match": 0.99901, "rebuild_bars": 208912, "continuous": true, "accepted": true, "sha256_15m": "2d2ae55715d1c384d89f161dfe508af1b4f403cb807158b67fcbaef1ed140e30", "sha256_1m": "9b4cdb6081aa5c1dfd81977f54c277136d30ffab162dff79ad5f5c74854bec0e"}
+BCH {"first": "2021-01-01 00:00:00+00:00", "last": "2026-12-17 23:45:00+00:00", "bars_15m": 208992, "filled_15m_share": 0.00033, "bars_1m": 3134880, "filled_1m_share": 0.00034, "rebuild_15m_match": 0.99802, "rebuild_bars": 208912, "continuous": true, "accepted": true, "sha256_15m": "9db7b35a6458b7b0af0853e76fb2cf5176c0e19b9ca5c95fb6a5421c96987d9a", "sha256_1m": "75fceabdb331731da8dc026aaa04164524866c2319e16eb78a1334825ecfaef4"}
+DOT {"first": "2021-01-01 00:00:00+00:00", "last": "2026-12-17 23:45:00+00:00", "bars_15m": 208992, "filled_15m_share": 0.00033, "bars_1m": 3134880, "filled_1m_share": 0.00034, "rebuild_15m_match": 0.99899, "rebuild_bars": 208912, "continuous": true, "accepted": true, "sha256_15m": "10af2c4553b9d76f03b844b1dc1ad731348e46806391d9275a0e332fbe6cc129", "sha256_1m": "3a21dc255538446aaa85e053e263fc69da54f67840f82ace571a1c6da5706401"}
+BTC {"first": "2021-01-01 00:00:00+00:00", "last": "2026-12-17 23:45:00+00:00", "bars_15m": 208992, "filled_15m_share": 0.00033, "bars_1m": 3134880, "filled_1m_share": 0.00034, "rebuild_15m_match": 0.99989, "rebuild_bars": 208912, "continuous": true, "accepted": true, "sha256_15m": "c816f3c91c2e6d664532aad5c5a329a4e1c4d204e49ab01aa5ca9365ad1ac477", "sha256_1m": "3e387ebcd11376c1975389370ed3d8cb54a341fe40781e0af2d10fc7e4d06fbc"}
+ETH {"first": "2021-01-01 00:00:00+00:00", "last": "2026-12-17 23:45:00+00:00", "bars_15m": 208992, "filled_15m_share": 0.00033, "bars_1m": 3134880, "filled_1m_share": 0.00034, "rebuild_15m_match": 0.99988, "rebuild_bars": 208912, "continuous": true, "accepted": true, "sha256_15m": "cd0f8c71d8d0f667c5fd02638a41a950c37576ebb9640d70f51fd74a4e5aa372", "sha256_1m": "4c0fc65c7af7cfd80dbc477a00ea9dc0b3a72c742dfaf04f8ee9666e713c8792"}
+data accepted
+{"flagged_bars": 3880, "flag_overlap_with_kraken_A1": 0.868, "sma200_bear_share": {"y2022": 1.0, "early": 0.197, "late": 0.533, "f15": 0.264}}
+=== books Sat Dec 19 09:10:35 PST 2026
+built 24 plans; 12 _GL classes
+model keys differing: none
+=== runs Sat Dec 19 09:10:40 PST 2026
+[09:17:03] DONE 15/15 folds in 6.4 min -> evaluation/folds/results_gl_g03_wf_1_seed1.json
+[09:23:39] DONE 15/15 folds in 6.6 min -> evaluation/folds/results_gl_g03_wf_2_seed2.json
+[09:26:36] DONE 4/4 folds in 2.9 min -> evaluation/folds/results_gl_g03_y22_1_seed1.json
+[09:29:33] DONE 4/4 folds in 2.9 min -> evaluation/folds/results_gl_g03_y22_2_seed2.json
+[09:30:12] DONE 1/1 folds in 0.6 min -> evaluation/folds/results_gl_g03_f15_1_seed1.json
+[09:30:50] DONE 1/1 folds in 0.6 min -> evaluation/folds/results_gl_g03_f15_2_seed2.json
+[09:41:23] DONE 15/15 folds in 10.6 min -> evaluation/folds/results_gl_he2s25_wf_1_seed1.json
+[09:51:54] DONE 15/15 folds in 10.5 min -> evaluation/folds/results_gl_he2s25_wf_2_seed2.json
+[09:57:50] DONE 4/4 folds in 5.9 min -> evaluation/folds/results_gl_he2s25_y22_1_seed1.json
+[10:03:46] DONE 4/4 folds in 5.9 min -> evaluation/folds/results_gl_he2s25_y22_2_seed2.json
+[10:04:28] DONE 1/1 folds in 0.7 min -> evaluation/folds/results_gl_he2s25_f15_1_seed1.json
+[10:05:10] DONE 1/1 folds in 0.7 min -> evaluation/folds/results_gl_he2s25_f15_2_seed2.json
+[10:11:43] DONE 15/15 folds in 6.5 min -> evaluation/folds/results_gl_cs_aro_wf_1_seed1.json
+[10:18:15] DONE 15/15 folds in 6.5 min -> evaluation/folds/results_gl_cs_aro_wf_2_seed2.json
+[10:22:20] DONE 4/4 folds in 4.1 min -> evaluation/folds/results_gl_cs_aro_y22_1_seed1.json
+[10:26:22] DONE 4/4 folds in 4.0 min -> evaluation/folds/results_gl_cs_aro_y22_2_seed2.json
+[10:26:58] DONE 1/1 folds in 0.6 min -> evaluation/folds/results_gl_cs_aro_f15_1_seed1.json
+[10:27:34] DONE 1/1 folds in 0.6 min -> evaluation/folds/results_gl_cs_aro_f15_2_seed2.json
+[10:33:20] DONE 15/15 folds in 5.8 min -> evaluation/folds/results_gl_all3k_wf_1_seed1.json
+[10:39:06] DONE 15/15 folds in 5.8 min -> evaluation/folds/results_gl_all3k_wf_2_seed2.json
+[10:41:54] DONE 4/4 folds in 2.8 min -> evaluation/folds/results_gl_all3k_y22_1_seed1.json
+[10:44:40] DONE 4/4 folds in 2.7 min -> evaluation/folds/results_gl_all3k_y22_2_seed2.json
+[10:45:12] DONE 1/1 folds in 0.5 min -> evaluation/folds/results_gl_all3k_f15_1_seed1.json
+[10:45:45] DONE 1/1 folds in 0.5 min -> evaluation/folds/results_gl_all3k_f15_2_seed2.json
+=== check Sat Dec 19 10:45:45 PST 2026
+gl_g03_wf_1 {"trades": 1294, "folds_bad_log": [], "zero_trade_folds": [], "matched_with_source": 917, "open_rate_differs_share": 0.9727, "pass": true}
+gl_g03_wf_2 {"trades": 1294, "folds_bad_log": [], "zero_trade_folds": [], "matched_with_source": 922, "open_rate_differs_share": 0.9718, "pass": true}
+gl_g03_y22_1 {"trades": 747, "folds_bad_log": [], "matched_with_source": 447, "open_rate_differs_share": 0.962, "pass": true}
+gl_g03_y22_2 {"trades": 745, "folds_bad_log": [], "matched_with_source": 442, "open_rate_differs_share": 0.9615, "pass": true}
+gl_g03_f15_1 {"trades": 117, "folds_bad_log": [], "matched_with_source": 106, "open_rate_differs_share": 0.9811, "pass": true}
+gl_g03_f15_2 {"trades": 117, "folds_bad_log": [], "matched_with_source": 106, "open_rate_differs_share": 0.9811, "pass": true}
+gl_he2s25_wf_1 {"trades": 1245, "folds_bad_log": [], "zero_trade_folds": [], "matched_with_source": 924, "open_rate_differs_share": 0.9729, "crash_entries": 680, "held": 680, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "bear_entries": 340, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "maker_fill_ratio_vs_E2_1m": 1.106, "pass": true}
+gl_he2s25_wf_2 {"trades": 1246, "folds_bad_log": [], "zero_trade_folds": [], "matched_with_source": 927, "open_rate_differs_share": 0.972, "crash_entries": 680, "held": 680, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "bear_entries": 340, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "maker_fill_ratio_vs_E2_1m": 1.102, "pass": true}
+gl_he2s25_y22_1 {"trades": 720, "folds_bad_log": [], "matched_with_source": 408, "open_rate_differs_share": 0.9681, "crash_entries": 441, "held": 441, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "bear_entries": 720, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "maker_fill_ratio_vs_E2_1m": 1.091, "pass": true}
+gl_he2s25_y22_2 {"trades": 720, "folds_bad_log": [], "matched_with_source": 408, "open_rate_differs_share": 0.9681, "crash_entries": 441, "held": 441, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "bear_entries": 720, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "maker_fill_ratio_vs_E2_1m": 1.088, "pass": true}
+gl_he2s25_f15_1 {"trades": 114, "folds_bad_log": [], "matched_with_source": 102, "open_rate_differs_share": 1.0, "crash_entries": 46, "held": 46, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "bear_entries": 52, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "maker_fill_ratio_vs_E2_1m": 1.101, "pass": true}
+gl_he2s25_f15_2 {"trades": 114, "folds_bad_log": [], "matched_with_source": 102, "open_rate_differs_share": 1.0, "crash_entries": 46, "held": 46, "held_not_crash": 0, "crash_not_held": 0, "held_cut_after_grace": 0, "bear_entries": 52, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "maker_fill_ratio_vs_E2_1m": 1.098, "pass": true}
+gl_cs_aro_wf_1 {"trades": 1282, "folds_bad_log": ["f00", "f01", "f02", "f03", "f04", "f05", "f06", "f07", "f08", "f09", "f10", "f11", "f12", "f13", "f14"], "zero_trade_folds": [], "matched_with_source": 400, "open_rate_differs_share": 0.97, "pass": false}
+gl_cs_aro_wf_2 {"trades": 1287, "folds_bad_log": [], "zero_trade_folds": [], "matched_with_source": 398, "open_rate_differs_share": 0.9698, "pass": true}
+gl_cs_aro_y22_1 {"trades": 1084, "folds_bad_log": [], "matched_with_source": 423, "open_rate_differs_share": 0.9622, "pass": true}
+gl_cs_aro_y22_2 {"trades": 1099, "folds_bad_log": [], "matched_with_source": 433, "open_rate_differs_share": 0.9607, "pass": true}
+gl_cs_aro_f15_1 {"trades": 117, "folds_bad_log": [], "matched_with_source": 52, "open_rate_differs_share": 0.8654, "pass": true}
+gl_cs_aro_f15_2 {"trades": 117, "folds_bad_log": [], "matched_with_source": 53, "open_rate_differs_share": 0.8679, "pass": true}
+gl_all3k_wf_1 {"trades": 953, "folds_bad_log": ["f00", "f01", "f02", "f03", "f04", "f05", "f06", "f07", "f08", "f09", "f10", "f11", "f12", "f13", "f14"], "zero_trade_folds": [], "matched_with_source": 279, "open_rate_differs_share": 0.957, "pass": false}
+gl_all3k_wf_2 {"trades": 944, "folds_bad_log": [], "zero_trade_folds": [], "matched_with_source": 270, "open_rate_differs_share": 0.9556, "pass": true}
+gl_all3k_y22_1 {"trades": 626, "folds_bad_log": [], "matched_with_source": 231, "open_rate_differs_share": 0.974, "pass": true}
+gl_all3k_y22_2 {"trades": 621, "folds_bad_log": [], "matched_with_source": 221, "open_rate_differs_share": 0.9729, "pass": true}
+gl_all3k_f15_1 {"trades": 92, "folds_bad_log": [], "matched_with_source": 43, "open_rate_differs_share": 0.907, "pass": true}
+gl_all3k_f15_2 {"trades": 92, "folds_bad_log": [], "matched_with_source": 44, "open_rate_differs_share": 0.9091, "pass": true}
+instrument FAIL
+*** instrument failed -- INCONCLUSIVE, no P&L read (research/venue_global/out/instrument.json) -- stopping Sat Dec 19 10:45:54 PST 2026

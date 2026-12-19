@@ -1,0 +1,28 @@
+{
+  "run_id": "gl_cs_aro_f15_2",
+  "seed": 2,
+  "params_sha": "10d203e2ad2ee9da",
+  "elapsed_minutes": 0.6,
+  "folds_planned": 1,
+  "folds_complete": 1,
+  "status": "complete",
+  "folds": [
+    {
+      "fold_id": "f15",
+      "train_start": "2021-01-01",
+      "train_end": "2026-09-06",
+      "test_start": "2026-09-07",
+      "test_end": "2026-12-06",
+      "train_timerange": "20210101-20260907",
+      "test_timerange": "20260907-20261206",
+      "test_days": 90,
+      "strategy_class": "NNNC_CS_ARO_F15_f15_GL_s2",
+      "model_dir": "user_data/strategies/saved_data/NNNC_CS_ARO_F15_f15_GL_s2",
+      "arm_tag": "gl_cs_aro_f15_2_f15_s2",
+      "status": "evaluated",
+      "model_artifact_verified": true,
+      "n_trades": 117,
+      "arm_returncode": 0
+    }
+  ]
+}
