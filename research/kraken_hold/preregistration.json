@@ -142,5 +142,28 @@
    "2026-12-18, after the first 2022 book (S50 seed 1) finished, from stakes and fill amounts only (no P&L read): the check that each trade's stake equals its logged scaled stake now allows 2 % (+1 cent) instead of 0.5 %: freqtrade rounds the filled amount down to the pair's lot size (e.g. AVAX 1.8625 -> 1.85, NEAR 18.94 -> 18.8), which on small scaled stakes leaves the filled stake up to ~1 % below the requested one (2 of 600 trades). The pre-registered checks (log: out == max(scale x in, min_stake) to the cent; no non-BEAR entry scaled) are unchanged and passed on that book.",
    "2026-12-18, after the verdict ran: the verdict code netted the g03_1m comparator with maker fees on its in-bar entries (opt3.net treats every book as a maker book), giving g03 16.9 / 6.2 %/yr (seed 1) instead of the pre-registered metric's 11.6 / 0.1 (amendment 3 nets g03 as a taker book, as opt1 reported). Fixed to amendment 3's metric; rule, arms and thresholds unchanged. Disclosed because the fix changes the outcome: with the wrong comparator no arm (not even HE2 itself) beat g03, so none was adopted."
   ]
+ },
+ "amendment_5": {
+  "date": "2026-12-19",
+  "user": "2026-12-19: chose 'HE2+S25 on f15' after learning f16's data (to 2027-01-25) is not yet available.",
+  "written": "after option 3 (HE2 + S25 adopted) and the 083 screen, before any HE2, H, E2-at-1m or bear-sized run on f15 and before the f15 1-minute bars or f15 crash flags exist.",
+  "question": "On f15 (test 2026-09-07..2026-12-06, models trained through 2026-09-06, f15's own picked thresholds), does the candidate HE2 + S25 beat g03 at 1-minute detail? And how do E2 and HE2 compare, in a fold where the Kraken 12-pair market fell 34 %?",
+  "not_blind": "f15 is not a blind fold for g03: its f15 result is known (taker -24.1 %/yr seed mean at 15m, below g02 and all 10 placebos; market -34 %; one week 11-23..29 lost -640 USD, mostly trailing stops). The crash hold, maker entries and 200-day sizing were chosen on f00-f14 and 2022 only; none of them has been run on f15.",
+  "data": {
+   "1m": "kraken_f15/<SYM>_USDT-1m.feather = Kraken's 1-minute archive (kraken_priced, to 2026-09-30) + 1-minute bars built from Kraken trade prints (external/kraken/trades, from 2026-09-01) for 2026-10-01..2026-12-06, empty minutes filled at the previous close with zero volume (as the 15m f15 bars). Accepted only if, on 2026-09-01..09-30, the trade-built minutes equal the archive's (OHLC within 1e-9 relative, volume within 1e-6 relative) on >= 99 % of traded minutes, and the 1-minute bars rebuild the existing kraken_f15 15-minute bars for 2026-10-01..12-06 on >= 99 % of bars.",
+   "crash_flags": "flags_A1_f15.json = 079's A1 definition (unchanged) on kraken_f15 closes; must equal flags_A1.json on every bar up to 2026-09-30. Used by the f15 books only (environment variable FT_CRASH_FLAGS).",
+   "bear": "sma200 / dd30 from kraken_f15 BTC/USDT (environment variable FT_BEAR_BTC); the BEAR sets must equal the kraken_priced ones up to 2026-09-30."
+  },
+  "books": "f15, seeds 1+2, all at 1-minute detail on kraken_f15: g03_f15m (taker), E2_f15m, HE2_f15m, HE2S25_f15m; classes = 082's mixins on NNNC_CS_ARO_KN_G03_F15 (f15's models and per-seed thresholds).",
+  "metric": "opt1.net (Kraken tiers by the book's own volume; maker fee on in-bar maker fills for E2 books, taker + 2 bp otherwise); %/yr over the 90 days at a fixed 10k wallet (x 365.25 / 90); also total % and max drawdown over the fold.",
+  "instrument": "every fold log shows the f15 1-minute config (datadir kraken_f15, timeframe_detail 1m) and f15's expected model key; held set == crash entries by flags_A1_f15; no held trade cut after grace; BEAR stakes exact (as amendment 4, lot-size tolerance); maker-fill share 0.5-1.5 x E2's f00-f14 share; no zero-trade book. Any failure -> INCONCLUSIVE, no P&L read.",
+  "rule": [
+   "HOLDS: HE2 + S25 seed-mean %/yr > g03_f15m seed mean, and > on each seed.",
+   "Reported, not rules: E2, HE2 vs g03 and each other; HE2 + S25 vs HE2 (the 200-day switch's effect in this fold); share of f15 days BEAR; a paired daily-P&L bootstrap 90 % interval of HE2S25 - g03 (research/forward_f15 _boot); cash over the 90 days (077, FRED DTB3 to 2026-12-14)."
+  ],
+  "seen_before": [
+   "g03 / g02 f15 at 15m (above); f15 loss diagnostic (research/forward_f15/diagnosis)",
+   "no 1-minute f15 run, no E2 / H / HE2 / bear-sized f15 run has been made"
+  ]
  }
 }
