@@ -199,6 +199,20 @@ def _key_for(p: str, s: int):
             "f15": lambda f: F.expected_key(f"g03_s{s}")}[p]
 
 
+def _holds(cls: str, p: str, s: int) -> int:
+    n = 0
+    for fid in _folds(p):
+        f = HO.SIDECAR / (f"{cls}_{fid}" + ("" if s == 1 else "_s2") + ".jsonl")
+        if f.is_file():
+            n += sum(1 for l in f.read_text().splitlines() if '"hold"' in l)
+    return n
+
+
+def _same_stake(t: pd.DataFrame, ref: pd.DataFrame) -> float:
+    j = t.merge(ref, on=["pair", "open_date"], suffixes=("", "_ref"))
+    return round(float(np.mean(np.isclose(j.stake_amount, j.stake_amount_ref, rtol=0.02))), 4)
+
+
 def _entries(t: pd.DataFrame) -> set:
     return set(zip(t.pair, t.open_date))
 
@@ -212,7 +226,9 @@ def check(books: list | None = None) -> int:
                 continue
             t, ref, ev = M1.trades(b), M1.trades(REF[p].format(s=s)), _events(b)
             r = {"trades": int(len(t)), "trade_ratio_vs_ref": round(len(t) / max(1, len(ref)), 3),
-                 "folds_bad_log": _log_bad(b, p, _key_for(p, s)), **_mech(t, ev)}
+                 "folds_bad_log": _log_bad(b, p, _key_for(p, s)), **_mech(t, ev),
+                 "stake_same_share": _same_stake(t, ref),                                    # amendment 1
+                 "holds_vs_ref": [_holds(CLS[p], p, s), _holds(PARENT[p], p, s)]}
             if p == "wf":
                 r["zero_trade_folds"] = sorted(set(GC.ALL) - set(t.fold_id.unique()))
                 r["entry_overlap_vs_ref"] = {e: round(len(_entries(t[t.era == e]) & _entries(ref[ref.era == e]))
@@ -222,7 +238,8 @@ def check(books: list | None = None) -> int:
                 ov = r["entry_overlap_vs_ref"] = round(len(_entries(t) & _entries(ref)) / max(1, len(_entries(ref))), 4)
             ok = (len(t) > 0 and not r["folds_bad_log"] and not r.get("zero_trade_folds") and 0.95 <= r["trade_ratio_vs_ref"] <= 1.05
                   and ov >= 0.9 and not (r["custom_no_post"] or r["custom_unaccounted"] or r["fills_at_or_before_post"]
-                                         or r["fills_off_post_price"]) and r["maker_share_of_custom"] > 0.3)
+                                         or r["fills_off_post_price"]) and r["maker_share_of_custom"] > 0.3
+                  and r["stake_same_share"] >= 0.98 and 0.95 <= r["holds_vs_ref"][0] / max(1, r["holds_vs_ref"][1]) <= 1.05)
             r["pass"] = bool(ok)
             ok_all &= ok
             out["books"][b] = r

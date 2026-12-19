@@ -174,10 +174,8 @@
 {"event": "fill", "pair": "AAVE/USDT", "open": "2026-11-21T04:45:00+00:00", "order_time": "2026-11-21T06:46:00+00:00", "at": "2026-11-21T06:47:00+00:00", "price": 95.08}
 {"event": "post", "pair": "LINK/USDT", "open": "2026-11-21T05:30:00+00:00", "time": "2026-11-21T06:47:00+00:00", "price": 8.338560000000001, "close": 8.33855, "tick": 1e-05, "reason": "take_profit"}
 {"event": "post", "pair": "BCH/USDT", "open": "2026-11-21T05:45:00+00:00", "time": "2026-11-21T06:47:00+00:00", "price": 187.48999999999998, "close": 187.48, "tick": 0.01, "reason": "take_profit"}
-{"event": "post", "pair": "AVAX/USDT", "open": "2026-11-21T05:00:00+00:00", "time": "2026-11-21T06:48:00+00:00", "price": 6.323, "close": 6.322, "tick": 0.001, "reason": "take_profit"}
 {"event": "fill", "pair": "LINK/USDT", "open": "2026-11-21T05:30:00+00:00", "order_time": "2026-11-21T06:47:00+00:00", "at": "2026-11-21T06:48:00+00:00", "price": 8.33856}
 {"event": "fill", "pair": "BCH/USDT", "open": "2026-11-21T05:45:00+00:00", "order_time": "2026-11-21T06:47:00+00:00", "at": "2026-11-21T06:48:00+00:00", "price": 187.49}
-{"event": "fill", "pair": "AVAX/USDT", "open": "2026-11-21T05:00:00+00:00", "order_time": "2026-11-21T06:48:00+00:00", "at": "2026-11-21T06:49:00+00:00", "price": 6.323}
 {"event": "post", "pair": "DOT/USDT", "open": "2026-11-21T05:00:00+00:00", "time": "2026-11-21T06:49:00+00:00", "price": 0.6454, "close": 0.6453, "tick": 0.0001, "reason": "take_profit"}
 {"event": "fill", "pair": "DOT/USDT", "open": "2026-11-21T05:00:00+00:00", "order_time": "2026-11-21T06:49:00+00:00", "at": "2026-11-21T06:50:00+00:00", "price": 0.6454}
 {"event": "post", "pair": "NEAR/USDT", "open": "2026-11-21T04:15:00+00:00", "time": "2026-11-21T06:51:00+00:00", "price": 2.7268000000000003, "close": 2.7267, "tick": 0.0001, "reason": "take_profit"}
@@ -187,9 +185,6 @@
 {"event": "fallback_fill", "pair": "NEAR/USDT", "open": "2026-11-21T04:15:00+00:00", "order_time": "2026-11-21T07:06:00+00:00", "at": "2026-11-21T07:06:00+00:00", "price": 2.6928}
 {"event": "post", "pair": "AAVE/USDT", "open": "2026-11-21T07:00:00+00:00", "time": "2026-11-21T11:25:00+00:00", "price": 98.02000000000001, "close": 98.01, "tick": 0.01, "reason": "take_profit"}
 {"event": "fill", "pair": "AAVE/USDT", "open": "2026-11-21T07:00:00+00:00", "order_time": "2026-11-21T11:25:00+00:00", "at": "2026-11-21T11:27:00+00:00", "price": 98.02}
-{"event": "post", "pair": "AVAX/USDT", "open": "2026-11-21T07:00:00+00:00", "time": "2026-11-21T11:33:00+00:00", "price": 6.493, "close": 6.492, "tick": 0.001, "reason": "take_profit"}
-{"event": "fallback", "pair": "AVAX/USDT", "open": "2026-11-21T07:00:00+00:00", "post_time": "2026-11-21T11:33:00+00:00", "at": "2026-11-21T11:48:00+00:00", "price": 6.493, "new": 6.439}
-{"event": "fallback_fill", "pair": "AVAX/USDT", "open": "2026-11-21T07:00:00+00:00", "order_time": "2026-11-21T11:48:00+00:00", "at": "2026-11-21T11:48:00+00:00", "price": 6.439}
 {"event": "post", "pair": "ZEC/USDT", "open": "2026-11-20T18:30:00+00:00", "time": "2026-11-21T12:36:00+00:00", "price": 776.83, "close": 776.82, "tick": 0.01, "reason": "unclog_12h"}
 {"event": "post", "pair": "BCH/USDT", "open": "2026-11-21T07:00:00+00:00", "time": "2026-11-21T12:36:00+00:00", "price": 194.06, "close": 194.05, "tick": 0.01, "reason": "take_profit"}
 {"event": "fill", "pair": "BCH/USDT", "open": "2026-11-21T07:00:00+00:00", "order_time": "2026-11-21T12:36:00+00:00", "at": "2026-11-21T12:37:00+00:00", "price": 194.06}
@@ -200,6 +195,8 @@
 {"event": "post", "pair": "DOT/USDT", "open": "2026-11-21T07:00:00+00:00", "time": "2026-11-21T14:46:00+00:00", "price": 0.6631, "close": 0.663, "tick": 0.0001, "reason": "take_profit"}
 {"event": "fallback", "pair": "DOT/USDT", "open": "2026-11-21T07:00:00+00:00", "post_time": "2026-11-21T14:46:00+00:00", "at": "2026-11-21T15:01:00+00:00", "price": 0.6631, "new": 0.6606}
 {"event": "fallback_fill", "pair": "DOT/USDT", "open": "2026-11-21T07:00:00+00:00", "order_time": "2026-11-21T15:01:00+00:00", "at": "2026-11-21T15:01:00+00:00", "price": 0.6606}
+{"event": "post", "pair": "AVAX/USDT", "open": "2026-11-14T16:30:00+00:00", "time": "2026-11-24T16:30:00+00:00", "price": 6.505000000000001, "close": 6.504, "tick": 0.001, "reason": "max_hold"}
+{"event": "fill", "pair": "AVAX/USDT", "open": "2026-11-14T16:30:00+00:00", "order_time": "2026-11-24T16:30:00+00:00", "at": "2026-11-24T16:31:00+00:00", "price": 6.505}
 {"event": "post", "pair": "ZEC/USDT", "open": "2026-11-25T15:30:00+00:00", "time": "2026-11-25T15:56:00+00:00", "price": 696.54, "close": 696.53, "tick": 0.01, "reason": "take_profit"}
 {"event": "post", "pair": "ZEC/USDT", "open": "2026-11-25T15:30:00+00:00", "time": "2026-11-25T15:57:00+00:00", "price": 696.3, "close": 696.29, "tick": 0.01, "reason": "take_profit"}
 {"event": "post", "pair": "ZEC/USDT", "open": "2026-11-25T15:30:00+00:00", "time": "2026-11-25T17:03:00+00:00", "price": 695.71, "close": 695.7, "tick": 0.01, "reason": "take_profit"}

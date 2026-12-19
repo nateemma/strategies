@@ -2,7 +2,7 @@
   "run_id": "f15m_he2s25mx_1",
   "seed": 1,
   "params_sha": "10d203e2ad2ee9da",
-  "elapsed_minutes": 0.6,
+  "elapsed_minutes": 0.7,
   "folds_planned": 1,
   "folds_complete": 1,
   "status": "complete",
@@ -21,7 +21,7 @@
       "arm_tag": "f15m_he2s25mx_1_f15",
       "status": "evaluated",
       "model_artifact_verified": true,
-      "n_trades": 116,
+      "n_trades": 113,
       "arm_returncode": 0
     }
   ]
