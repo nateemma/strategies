@@ -36,11 +36,11 @@
 ## Run
 - Key: (book, period ∈ {wf f00–f14, y2022 f00–f03 quarters, f15}, seed ∈ {1, 2}).
 - Run id: `gl_<book>_<period>_<seed>`.
-- Plan derived from the book's existing plan for that period and seed. Only the config (datadir → binance_global_priced, 1m detail) and the run id and tags change. The model key must equal the source plan's.
+- Plan derived from the book's existing plan for that period and seed. The config (datadir → binance_global_priced, 1m detail), the run id and tags change, and so does the strategy class: a generated `<source class>_GL` subclass (no attribute changes), so that hold and bear-size logs never overwrite the source studies' logs. The model key must equal the source plan's.
 - Outputs: freqtrade results (in `evaluation/folds/`, committed as for other runs) and trades read by `research.kraken_maker.m1.trades`.
 
 ## Result (`research/venue_global/out/results.json`)
-For each book and seed: early and late %/yr, 2022 sum and chained drawdown, f15 total, gross (at 0.10 %/side, no spread), net at base, BNB and 3 bp, cost share, cash excess per half, and RISK met.
+For each book and seed: trades per period, early and late %/yr, 2022 sum and chained drawdown, f15 total, gross (at 0.10 %/side, no spread), net at base, BNB and 3 bp, cost share, cash excess per half, and RISK met.
 
 The cost swap applies to the Kraken track: global trades at Kraken costs, and Kraken trades at global costs.
 

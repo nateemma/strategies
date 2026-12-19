@@ -16,7 +16,7 @@ A reader finds the project on GitHub and wants to know whether the strategies wo
 
 **Why this priority**: This is the reason for the feature: it answers the question readers ask most often, on the public page.
 
-**Independent Test**: Open the README on GitHub, follow the link, and check that the report shows every listed book on all three venues, with the caveats, the data end date and the run date visible without scrolling past the first table.
+**Independent Test**: Open the README on GitHub, follow the link, and check that the report shows every listed book on Binance global and on every venue where the project has recorded a result for it ("n/a" with a reason elsewhere), with the caveats, the data end date and the run date visible without scrolling past the first table.
 
 **Acceptance Scenarios**:
 
@@ -78,11 +78,11 @@ Every few months the author re-runs the comparison with newer data, for example 
   - **binance.us track**: cs_aro (reference) and all3k (top binance.us book).
 - **FR-005**: Binance global costs MUST use Binance's published spot fee schedule at the base tier (dated in the report), plus a stated spread assumption on taker legs. A sensitivity line MUST show the result at the BNB-discounted fee and at a wider spread.
 - **FR-006**: The comparison MUST show each book on its other venues (binance.us, Kraken) using the results already recorded by the project, and MUST say when a venue's figures come from a different simulation level (for example 15-minute instead of 1-minute).
-- **FR-007**: For every book and venue the report MUST show: %/yr early and late, 2022 total and chained drawdown, f15 total, excess over cash per half (the project's cash floor, 077), the 2022 risk goals met or not, and gross vs net (cost share).
+- **FR-007**: For every book and venue the report MUST show: %/yr early and late, 2022 total and chained drawdown, f15 total, excess over cash per half (the project's cash floor, 077), the 2022 risk goals met or not, gross vs net (cost share), the number of trades, and the basis of the figures (simulation level and wallet basis).
 - **FR-008**: The report MUST include a cost swap for each Kraken-track book: the Binance global trades re-priced at Kraken costs and the Kraken trades re-priced at Binance global costs, so the cost part and the price part of the venue gap are shown separately.
 - **FR-009**: The report MUST be a markdown page in `docs/` that renders on GitHub, linked from the main README with a one-line description.
 - **FR-010**: The report MUST state on its first screen: these are backtest results, not live or paper trading; the author is in the US and cannot trade Binance global; past results do not predict future ones; which venue's prices each model was trained on; the data end date; the run date.
-- **FR-011**: One command MUST re-run the whole comparison (data check or refresh, backtests, report) without manual steps, and MUST stop before any backtest if data verification fails.
+- **FR-011**: One command MUST re-run the whole comparison (data check or refresh, backtests, report) without manual steps, and MUST stop before any backtest if data verification fails. The tested periods are a fixed list (2023-26 walk-forward, 2022, f15). A new fold (for example f16) joins the list once its models and plans exist. The report shows both "tested through" (the last tested day) and "data through" (the last downloaded day).
 - **FR-012**: The runs MUST NOT touch the running dry-run bots or data recorders, MUST run backtests on CPU beside any GPU job, and MUST follow the project's one-trainer-at-a-time rule if any training is added later.
 - **FR-013**: Nothing in the feature may use API keys, accounts or order placement on any venue.
 - **FR-014**: The report and committed files MUST contain no personal details and no local paths (the repository is public).
@@ -100,7 +100,7 @@ Every few months the author re-runs the comparison with newer data, for example 
 
 ### Measurable Outcomes
 
-- **SC-001**: A reader can go from the README to the comparison table in one click, and the page shows all four books on all three venues.
+- **SC-001**: A reader can go from the README to the comparison table in one click, and the page shows all four books on Binance global, each next to every recorded result on binance.us and Kraken (a cell without a recorded result says "n/a" and why).
 - **SC-002**: 100 % of Binance global source files used are checksum-verified and listed in the manifest; the 1-minute data rebuild the 15-minute data on at least 99 % of bars for every pair.
 - **SC-003**: The re-run command completes end to end on unchanged data and reproduces the previous figures exactly.
 - **SC-004**: For each Kraken-track book, the cost part and the price part of the Kraken vs Binance global gap add up to the total gap within 0.1 %/yr.
