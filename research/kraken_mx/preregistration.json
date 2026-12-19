@@ -12,7 +12,9 @@
   "config": "config_wf_krk_mkx_1m.json / config_wf_krk_mkx_f15_1m.json = the maker configs with order_types.exit 'limit' (freqtrade calls custom_exit_price only for limit exits; a limit exit at the proposed price fills exactly as the market exit did) and unfilledtimeout.exit 20 min (longer than the 15-minute rest)",
   "plan_from": "kn_he2s25_1m / kn_he2s25_1m_2 (f00-f14), y22m_he2s25_1 / _2 (2022), f15m_he2s25_1 / _2 (f15); models and thresholds unchanged (model keys must equal the comparator's on every fold)"
  },
- "comparators": {"HE2+S25": "S251m_s1 / S251m_s2 (f00-f14), S25y22m_s1 / _s2 (2022), HE2S25_f15m_s1 / _s2 (f15): the recorded runs"},
+ "comparators": {
+  "HE2+S25": "S251m_s1 / S251m_s2 (f00-f14), S25y22m_s1 / _s2 (2022), HE2S25_f15m_s1 / _s2 (f15): the recorded runs"
+ },
  "placebos": "none: an execution arm on every custom exit, no selection (every trade still exits, by the same rule at the same time); a random-exit placebo would change which trades exist, not how they are executed. As for E2 in 073.",
  "metric": "Kraken net %/yr at a fixed 10,000 USD wallet (opt1/opt3 net): tiers by the book's own volume; entries as E2 (in-bar fill maker, else taker + 2 bp); exits filled as a maker post pay the maker fee and no spread, every other exit leg taker + 2 bp. early = f00-f07, late = f08-f14. 2022: quarters on a fresh wallet, summed; drawdown chained on one wallet (as opt3).",
  "instrument": [
@@ -35,5 +37,7 @@
   "073 Part 1 (f15 Kraken prints): 56/56 take_profit exits would have filled as resting sells at the target; candle touch agreed with prints exactly",
   "073 arm X DROPPED (above); 073 E2 KEPT; 085: fees are 16 of g03's 20-point gap to Binance global early, 28 of 32 in 2022"
  ],
- "errata": []
+ "errata": [
+  "2026-12-19, after the smoke run, before the real runs (no P&L read): posts are logged in custom_exit_price, which freqtrade also calls for exits the strategy then refuses (BaseStrategy.confirm_trade_exit: no take-profit in a trade's first hour), so a trade can log many posts and only the last before an order is real (smoke f14: 176 posts, 53 custom exits). The check already matches each fill to its post by time; the diagnostics now do the same. Mechanics unchanged."
+ ]
 }
