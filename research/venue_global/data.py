@@ -76,8 +76,12 @@ def fetch(until: dt.date) -> int:
             for path, name in _files(s, tf, until):
                 e = man.get(path)
                 f = d / name
-                if e and e["status"] in ("verified", "missing") and (e["status"] == "missing" or f.exists()) \
-                        and not path.startswith("daily/"):
+                if e and e["status"] == "verified" and f.exists() and not path.startswith("daily/"):
+                    if hashlib.sha256(f.read_bytes()).hexdigest() == e["sha256"]:
+                        continue
+                    bad.append(path)     # changed on disk since it was verified: refuse (delete it and fetch again to restore)
+                    continue
+                if e and e["status"] == "missing" and not path.startswith("daily/"):
                     continue
                 ck = _get(f"{BASE}/{path}.CHECKSUM")
                 if ck is None:
@@ -112,7 +116,10 @@ def _read(sym: str, tf: str) -> pd.DataFrame:
     for path, e in sorted(man.items()):
         if e["status"] != "verified" or f"/{sym}USDT/{tf}/" not in path:
             continue
-        with zipfile.ZipFile(SRC[tf] / f"{sym}USDT" / Path(path).name) as z:
+        zp = SRC[tf] / f"{sym}USDT" / Path(path).name
+        if hashlib.sha256(zp.read_bytes()).hexdigest() != e["sha256"]:
+            raise SystemExit(f"REFUSED: {path} differs from its verified checksum (run data fetch)")
+        with zipfile.ZipFile(zp) as z:
             txt = z.read(z.namelist()[0]).decode()
         rows.append(pd.read_csv(io.StringIO(txt), header=None, names=COLS, skiprows=0 if txt[:1].isdigit() else 1,
                                 usecols=range(6)))
@@ -136,10 +143,25 @@ def _fill(d: pd.DataFrame, freq: str) -> tuple[pd.DataFrame, int]:
     return f, missing
 
 
+def _inputs(man: dict, sym: str) -> str:
+    """one hash over the symbol's verified archive files (path + checksum): unchanged inputs -> same feathers"""
+    keys = sorted(k for k, v in man.items() if f"/{sym}USDT/" in k and v["status"] == "verified")
+    return hashlib.sha256("".join(f"{k}={man[k]['sha256']}\n" for k in keys).encode()).hexdigest()
+
+
 def convert() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rep, ok = {}, True
+    man = json.loads(MANIFEST.read_text())
+    prev = json.loads((OUT / "data.json").read_text())["pairs"] if (OUT / "data.json").exists() else {}
     for s in SYMS:
+        h, old = _inputs(man, s), prev.get(s, {})
+        if old.get("inputs_sha256") == h and old.get("accepted") and all(
+                (OUT_DIR / f"{s}_USDT-{tf}.feather").exists() and hashlib.sha256((OUT_DIR / f"{s}_USDT-{tf}.feather").read_bytes()).hexdigest()
+                == old.get(f"sha256_{tf}") for tf in ("15m", "1m")):
+            rep[s] = old
+            print(s, "unchanged inputs: kept", flush=True)
+            continue
         q, m = _read(s, "15m"), _read(s, "1m")
         r = m[m.volume > 0].set_index("date").resample("15min").agg(
             {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}).dropna()
@@ -151,7 +173,7 @@ def convert() -> int:
         cont = bool((q15.date.diff().dropna() == pd.Timedelta(minutes=15)).all() and (m1.date.diff().dropna() == pd.Timedelta(minutes=1)).all())
         r_ = {"first": str(q15.date.min()), "last": str(q15.date.max()), "bars_15m": int(len(q15)), "filled_15m_share": round(miss15 / len(q15), 5),
               "bars_1m": int(len(m1)), "filled_1m_share": round(miss1 / len(m1), 5), "rebuild_15m_match": round(float(good.mean()), 5),
-              "rebuild_bars": int(len(j)), "continuous": cont}
+              "rebuild_bars": int(len(j)), "continuous": cont, "inputs_sha256": h}
         r_["accepted"] = bool(cont and r_["rebuild_15m_match"] >= 0.99)
         ok &= r_["accepted"]
         if r_["accepted"]:
@@ -161,7 +183,6 @@ def convert() -> int:
                 r_[f"sha256_{tf}"] = hashlib.sha256(p.read_bytes()).hexdigest()
         rep[s] = r_
         print(s, json.dumps(r_), flush=True)
-    man = json.loads(MANIFEST.read_text())
     doc = {"accepted": bool(ok), "data_through": min(v["last"] for v in rep.values()),
            "source_files_verified": sum(1 for v in man.values() if v["status"] == "verified"),
            "manifest_sha256": hashlib.sha256(MANIFEST.read_bytes()).hexdigest(), "pairs": rep}

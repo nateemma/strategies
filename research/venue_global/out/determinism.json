@@ -1,0 +1,9 @@
+{
+ "date": "2026-12-19",
+ "check": "readout results + report run twice on unchanged data",
+ "results_json_identical": true,
+ "results_sha256": "35148dc58df32ad8c38ce224ace52592b38cda441e5f61200b485c65a64b1938",
+ "report_identical_except_run_line": true,
+ "convert_rerun": "unchanged inputs: all 12 symbols kept, feathers byte-identical to the first build",
+ "fetch_rerun": "0 new files, 0 mismatches; a one-byte change to a verified zip is refused (tested on a scratch copy)"
+}

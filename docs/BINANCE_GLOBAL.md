@@ -6,7 +6,7 @@
 > - Past results do not predict future ones. Nothing here is advice to trade on any venue.
 > - The models were trained on **Kraken** prices (Kraken-track books) or **binance.us** prices (binance.us-track books), not on Binance global's. Thresholds and width cuts are the books' own; only the market-state switches (crash flags, BTC 200-day bear days) are recomputed on Binance global prices.
 
-**Tested through:** 2026-12-06 (end of f15). **Data through:** 2026-12-17. **Run:** 2026-12-19 (commit `0b7143a1`). Seeds 1 and 2 (seed means shown), 1-minute detail on Binance global.
+**Tested through:** 2026-12-06 (end of f15). **Data through:** 2026-12-17. **Run:** 2026-12-19 (commit `7c0fba6e`). Seeds 1 and 2 (seed means shown), 1-minute detail on Binance global.
 
 **Goals** (see the [research log](RESEARCH_LOG.md)): beat cash (3-month T-bill) by at least 3 points a year in each half; in the 2022 stress year lose no more than 15 % with a drawdown of at most 25 %.
 
@@ -63,6 +63,7 @@ The same trades priced at each venue's costs. **Price part** = Kraken's trades v
 - **Returns:** a fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 (four quarters, each on a fresh wallet; drawdown chained on one wallet) and f15 (2026-09-07 to 2026-12-06). Excess over cash uses the 3-month T-bill rate of the same days.
 - **Liquidity:** the books keep their volume limits. Binance global trades far more than binance.us, so those limits rarely bind; all3k (stake up to 3,000 USD when the candle allows) trades near full size more often there.
 - **Market-state switches on Binance prices:** 3880 crash-flagged bars (overlap with Kraken's flags 87%); BTC below its 200-day average on y2022 100%, early 20%, late 53%, f15 26% of days.
+- **Checks before any result was read:** every run's log shows the Binance global config, data directory and the source book's own model (same model key; no retraining); every fold traded; most matched trades opened at a different price than on the source venue (so the Binance prices were really used); HE2 + S25 held every crash entry and logged its quarter stakes. One check was fixed during the first run: two books load their models through a link to an older folder, and the log check now accepts the linked path (same file).
 - **Re-run:** `zsh research/venue_global/run_global.sh` (downloads new archive files, verifies, re-runs, rewrites this page).
 
 ### Data coverage

@@ -2,7 +2,7 @@
  "accepted": true,
  "data_through": "2026-12-17 23:45:00+00:00",
  "source_files_verified": 2112,
- "manifest_sha256": "eec18b5b49dd5527292db588fbf33d48469f036e0e9ac88bb87518804b4f286f",
+ "manifest_sha256": "0a5d51c3986502e2d7ff48c4b8e67a57f5d2ba26c5b0e90e0cb66ee337d8b5a8",
  "pairs": {
   "ZEC": {
    "first": "2021-01-01 00:00:00+00:00",
@@ -14,6 +14,7 @@
    "rebuild_15m_match": 0.99819,
    "rebuild_bars": 208897,
    "continuous": true,
+   "inputs_sha256": "3005a78ca115a408f3ed8eec583ab43eedb03f939cac000a12dfa34d6598451d",
    "accepted": true,
    "sha256_15m": "132280a460ed51eb8374fb9c2f665b18206a1c3d039d3a098042ff1aeffd0dd5",
    "sha256_1m": "6233149d141e5322f8a9525ce48a3bccbd40e5f231d307f5cd88746ae54df171"
@@ -28,6 +29,7 @@
    "rebuild_15m_match": 0.9999,
    "rebuild_bars": 208912,
    "continuous": true,
+   "inputs_sha256": "23d2b30078c57d3c47146ab57b5dd015c54e38d147cf2a242574dc1c5aad09a3",
    "accepted": true,
    "sha256_15m": "21e5041db63767ce9f5fdfc6d23d6bc8cfc461e62596303e460468eed3945967",
    "sha256_1m": "92f2dd76050ffe85c56ac249001dd3c43e2e472f9c7250b50fb50a83536839f0"
@@ -42,6 +44,7 @@
    "rebuild_15m_match": 0.99979,
    "rebuild_bars": 208912,
    "continuous": true,
+   "inputs_sha256": "5653099c03694f3d32d3ff1e8fdea6845b72bc5fcd00a8471ce519d9ad275e78",
    "accepted": true,
    "sha256_15m": "7f2f7c5a8d91530a685dbcb7564f319cba049d45e546ae9752440ebf09ade243",
    "sha256_1m": "da17f286abbb1c0b97e79dd6ca87589a20b98d3a9aa99a3ed97aa25f703b9d6d"
@@ -56,6 +59,7 @@
    "rebuild_15m_match": 0.99908,
    "rebuild_bars": 208912,
    "continuous": true,
+   "inputs_sha256": "19fcd3da8134c8f95120f74153dd65ffdc58f706a080ad5dc7fa86041f8374b9",
    "accepted": true,
    "sha256_15m": "260c2bda30c174c9d50f89ecc55c2745f94d7cb696ab48c73a6181191df2628d",
    "sha256_1m": "33383329b404c3040b2f5e19ac0b800789f36f7f93b7f2621599ca03ef752dce"
@@ -70,6 +74,7 @@
    "rebuild_15m_match": 0.99978,
    "rebuild_bars": 208912,
    "continuous": true,
+   "inputs_sha256": "56f488b38bedf0e5d25c50f8b92ab77032de57ee27ace3f560beb23883eb5d11",
    "accepted": true,
    "sha256_15m": "a3f7438657326e3d7f6b688493314d39dda230cec836244403a199361541108d",
    "sha256_1m": "868998dee9ce37033f93b51b98a46db850c4472224b119272ccf7402cc2a41a5"
@@ -84,6 +89,7 @@
    "rebuild_15m_match": 0.99877,
    "rebuild_bars": 208912,
    "continuous": true,
+   "inputs_sha256": "f6dc175c64524b38656e5c0b0d9f482b6902dc78b80bdac32eb8fcc9ccc33134",
    "accepted": true,
    "sha256_15m": "b8b9eff7af8973a33d285868fac43ed7aca96027fbec43017add844907e3e57c",
    "sha256_1m": "4fc30a1e43f62814bdc7a884c92915f6ebd717a69a836e2e71e39cdb4633f7b0"
@@ -98,6 +104,7 @@
    "rebuild_15m_match": 0.99966,
    "rebuild_bars": 208912,
    "continuous": true,
+   "inputs_sha256": "f4fe0ff11e961d13d1e5a78d4e5da3f5ae49026da998804031ccc1ea13378199",
    "accepted": true,
    "sha256_15m": "6a1c169006eefb020e2740c93bc618a88ea4fa813bd809ce33ad8b79483644d3",
    "sha256_1m": "b6ecc6807e61641072002b37f1e525951824ccf25800c3acf6ac1b3182c6065c"
@@ -112,6 +119,7 @@
    "rebuild_15m_match": 0.99901,
    "rebuild_bars": 208912,
    "continuous": true,
+   "inputs_sha256": "851898c4a3a3bd28b8369f6cce8ae53e7fe8e50291631375afffe105478d92e2",
    "accepted": true,
    "sha256_15m": "2d2ae55715d1c384d89f161dfe508af1b4f403cb807158b67fcbaef1ed140e30",
    "sha256_1m": "9b4cdb6081aa5c1dfd81977f54c277136d30ffab162dff79ad5f5c74854bec0e"
@@ -126,6 +134,7 @@
    "rebuild_15m_match": 0.99802,
    "rebuild_bars": 208912,
    "continuous": true,
+   "inputs_sha256": "e5bfea6014616c987024088d9989eb152f9a15c9387c46651fe5d344651742e7",
    "accepted": true,
    "sha256_15m": "9db7b35a6458b7b0af0853e76fb2cf5176c0e19b9ca5c95fb6a5421c96987d9a",
    "sha256_1m": "75fceabdb331731da8dc026aaa04164524866c2319e16eb78a1334825ecfaef4"
@@ -140,6 +149,7 @@
    "rebuild_15m_match": 0.99899,
    "rebuild_bars": 208912,
    "continuous": true,
+   "inputs_sha256": "35e708e0ee28d3ecc49d54cbfede2c4caf8de43fe801dee6f4a51530d1fe64c7",
    "accepted": true,
    "sha256_15m": "10af2c4553b9d76f03b844b1dc1ad731348e46806391d9275a0e332fbe6cc129",
    "sha256_1m": "3a21dc255538446aaa85e053e263fc69da54f67840f82ace571a1c6da5706401"
@@ -154,6 +164,7 @@
    "rebuild_15m_match": 0.99989,
    "rebuild_bars": 208912,
    "continuous": true,
+   "inputs_sha256": "514db669fbdce42360bf6291dea93cff9bc4232b06a815cdaffd7af4502c608e",
    "accepted": true,
    "sha256_15m": "c816f3c91c2e6d664532aad5c5a329a4e1c4d204e49ab01aa5ca9365ad1ac477",
    "sha256_1m": "3e387ebcd11376c1975389370ed3d8cb54a341fe40781e0af2d10fc7e4d06fbc"
@@ -168,6 +179,7 @@
    "rebuild_15m_match": 0.99988,
    "rebuild_bars": 208912,
    "continuous": true,
+   "inputs_sha256": "6054bed92109ab81ce0fc039d46fc38ad2bac60caa4d9e8ec9c0976af9b39293",
    "accepted": true,
    "sha256_15m": "cd0f8c71d8d0f667c5fd02638a41a950c37576ebb9640d70f51fd74a4e5aa372",
    "sha256_1m": "4c0fc65c7af7cfd80dbc477a00ea9dc0b3a72c742dfaf04f8ee9666e713c8792"

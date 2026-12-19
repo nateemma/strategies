@@ -100,6 +100,11 @@ def main() -> int:
           f"- **Market-state switches on Binance prices:** {flags['flagged_bars']} crash-flagged bars "
           f"(overlap with Kraken's flags {flags['flag_overlap_with_kraken_A1']:.0%}); BTC below its 200-day average on "
           + ", ".join(f"{k} {v:.0%}" for k, v in flags["sma200_bear_share"].items()) + " of days.",
+          "- **Checks before any result was read:** every run's log shows the Binance global config, data directory and the source "
+          "book's own model (same model key; no retraining); every fold traded; most matched trades opened at a different price than "
+          "on the source venue (so the Binance prices were really used); HE2 + S25 held every crash entry and logged its quarter stakes. "
+          "One check was fixed during the first run: two books load their models through a link to an older folder, and the log "
+          "check now accepts the linked path (same file).",
           "- **Re-run:** `zsh research/venue_global/run_global.sh` (downloads new archive files, verifies, re-runs, rewrites this page).", "",
           "### Data coverage", "", "| Pair | First bar | Last bar | Filled 15m bars | 1m rebuilds 15m |", "|---|---|---|---|---|"]
     for p, d in data["pairs"].items():

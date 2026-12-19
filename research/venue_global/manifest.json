@@ -1,2856 +1,2856 @@
 {
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-01.zip": {
   "bytes": 4427,
-  "fetched_at": "2026-12-19T17:08:55Z",
+  "fetched_at": "2026-12-19T18:50:55Z",
   "sha256": "fce926024bb36643e44b7b31b97aff0dee5121aa8eefd33af1e4eb60d2c9dc5a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-01.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-02.zip": {
   "bytes": 4362,
-  "fetched_at": "2026-12-19T17:08:55Z",
+  "fetched_at": "2026-12-19T18:50:55Z",
   "sha256": "c412edecf26e6147554b350d1ba5438b50195ef43b78f99b64e5733770bbe861",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-02.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-03.zip": {
   "bytes": 4647,
-  "fetched_at": "2026-12-19T17:08:56Z",
+  "fetched_at": "2026-12-19T18:50:56Z",
   "sha256": "7a3af57a8a2e02600746cc4a3479146fe54a40a2650dcb676f18458bf759b5cc",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-03.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-04.zip": {
   "bytes": 4583,
-  "fetched_at": "2026-12-19T17:08:56Z",
+  "fetched_at": "2026-12-19T18:50:56Z",
   "sha256": "542aa1d202af12cc2ee27e93aa73ec4fdb5b2379b87898d9895ba3ad69f04b61",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-04.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-05.zip": {
   "bytes": 4656,
-  "fetched_at": "2026-12-19T17:08:56Z",
+  "fetched_at": "2026-12-19T18:50:56Z",
   "sha256": "0d16764cbbf14b27087e1dfa3b5afcd3328d560a3dccc372bcf9d896bb478282",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-05.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-06.zip": {
   "bytes": 4582,
-  "fetched_at": "2026-12-19T17:08:56Z",
+  "fetched_at": "2026-12-19T18:50:56Z",
   "sha256": "27737f2e92d9e49e46adb437128ad27491a35bd2e6c8c8169b9b5372db6ba41b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-06.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-07.zip": {
   "bytes": 4447,
-  "fetched_at": "2026-12-19T17:08:56Z",
+  "fetched_at": "2026-12-19T18:50:56Z",
   "sha256": "28919009d814aac764ecc1c75d87d0f71eb47c8022809d8410a8ff34d4502e64",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-07.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-08.zip": {
   "bytes": 4527,
-  "fetched_at": "2026-12-19T17:08:57Z",
+  "fetched_at": "2026-12-19T18:50:57Z",
   "sha256": "157be0327bde794178dc968445cb0c55afe1feb523c5c57097b8e2f3fc438224",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-08.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-09.zip": {
   "bytes": 4526,
-  "fetched_at": "2026-12-19T17:08:57Z",
+  "fetched_at": "2026-12-19T18:50:57Z",
   "sha256": "e06279e2bb4a3421a8fce2546d726018c766932aa23ed014199780c68ad56e1d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-09.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-10.zip": {
   "bytes": 4526,
-  "fetched_at": "2026-12-19T17:08:57Z",
+  "fetched_at": "2026-12-19T18:50:57Z",
   "sha256": "c723547ae748eb1b34802dd241fafcf3578ea36a95638acaeafdcc95293cfb22",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-10.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-11.zip": {
   "bytes": 4486,
-  "fetched_at": "2026-12-19T17:08:57Z",
+  "fetched_at": "2026-12-19T18:50:57Z",
   "sha256": "eeccaf428b2d582bdb1734a0483e851a2557d39ba0f285b88a0a406c5cad784e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-11.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-12.zip": {
   "bytes": 4455,
-  "fetched_at": "2026-12-19T17:08:58Z",
+  "fetched_at": "2026-12-19T18:50:57Z",
   "sha256": "6bff376bd4afa5e1cd9bf4f036b7a50a95e8c53febe780ea0f17f93725108045",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-12.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-13.zip": {
   "bytes": 4386,
-  "fetched_at": "2026-12-19T17:08:58Z",
+  "fetched_at": "2026-12-19T18:50:57Z",
   "sha256": "9522b6a7b2d78eb443bca8fa48d366e1c233676cc4a6b770ba4195ade205bafc",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-13.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-14.zip": {
   "bytes": 4441,
-  "fetched_at": "2026-12-19T17:08:58Z",
+  "fetched_at": "2026-12-19T18:50:58Z",
   "sha256": "b5d96449f21796c087c217555b9f52f764b6c3bb32784d5b050609635780980b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-14.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-15.zip": {
   "bytes": 4499,
-  "fetched_at": "2026-12-19T17:08:58Z",
+  "fetched_at": "2026-12-19T18:50:58Z",
   "sha256": "96623603be7ad28332821b62da8d7987f641b3f2d43f2e5a9fe16cf2ba569599",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-15.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-16.zip": {
   "bytes": 4412,
-  "fetched_at": "2026-12-19T17:08:59Z",
+  "fetched_at": "2026-12-19T18:50:59Z",
   "sha256": "47a7d0ac1c2121b45c35f99f43dd114b1b590d14d02ad59742ed559a21b2d0ef",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-16.zip"
  },
  "daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-17.zip": {
   "bytes": 4538,
-  "fetched_at": "2026-12-19T17:08:59Z",
+  "fetched_at": "2026-12-19T18:50:59Z",
   "sha256": "bd7c238815725f1ff8b17f25c5e46284ce5c7650507dc4b9a62d1b3f727626d2",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/15m/AAVEUSDT-15m-2026-12-17.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-01.zip": {
   "bytes": 52266,
-  "fetched_at": "2026-12-19T17:09:41Z",
+  "fetched_at": "2026-12-19T18:51:44Z",
   "sha256": "b66d36d2a334b535b1168881c28fa8d2f41f767281ebe6460fa8eea0baec65dc",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-01.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-02.zip": {
   "bytes": 50750,
-  "fetched_at": "2026-12-19T17:09:41Z",
+  "fetched_at": "2026-12-19T18:51:44Z",
   "sha256": "b7cac61c5591773d819dfc274b987a04a38c2e2b52b1567b08df5b5fa8bc6ec7",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-02.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-03.zip": {
   "bytes": 56039,
-  "fetched_at": "2026-12-19T17:09:41Z",
+  "fetched_at": "2026-12-19T18:51:44Z",
   "sha256": "b0d06e0297b58b8c60086511bf65938125804dd647d684eb4f9b65b1a1686a68",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-03.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-04.zip": {
   "bytes": 56052,
-  "fetched_at": "2026-12-19T17:09:41Z",
+  "fetched_at": "2026-12-19T18:51:45Z",
   "sha256": "3abac13c6ca9aa8f7a72b36401eb365de775059f69e58cf2117ab90592d1a1c2",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-04.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-05.zip": {
   "bytes": 56842,
-  "fetched_at": "2026-12-19T17:09:42Z",
+  "fetched_at": "2026-12-19T18:51:45Z",
   "sha256": "873d5714bbbd291fef164c80e33756b8b1d6d5ae9c675dfe0841593256c8868f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-05.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-06.zip": {
   "bytes": 54539,
-  "fetched_at": "2026-12-19T17:09:42Z",
+  "fetched_at": "2026-12-19T18:51:45Z",
   "sha256": "2ae7284f05d3318169e38ca21a24fe0915437a3c131c7946bc8be3cc8d53099c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-06.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-07.zip": {
   "bytes": 53469,
-  "fetched_at": "2026-12-19T17:09:42Z",
+  "fetched_at": "2026-12-19T18:51:45Z",
   "sha256": "9b57434a31cbe260d1f65e079aa5af903ae75ae4f745f21af1af6d9d25d87658",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-07.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-08.zip": {
   "bytes": 54158,
-  "fetched_at": "2026-12-19T17:09:42Z",
+  "fetched_at": "2026-12-19T18:51:45Z",
   "sha256": "4e06e68eb8bf64c68f529b27328a5634a75c1ae9d80f16150b7a57d73d2a2dc0",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-08.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-09.zip": {
   "bytes": 54120,
-  "fetched_at": "2026-12-19T17:09:42Z",
+  "fetched_at": "2026-12-19T18:51:45Z",
   "sha256": "7feade0d502f41d7c9cb933c403ba3d9784ccf43621adbdf5f5d5872b1b53042",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-09.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-10.zip": {
   "bytes": 54350,
-  "fetched_at": "2026-12-19T17:09:43Z",
+  "fetched_at": "2026-12-19T18:51:46Z",
   "sha256": "39dc36de7455135220021be26d985f02e82559363db9787e36ed6a8f82429999",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-10.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-11.zip": {
   "bytes": 53305,
-  "fetched_at": "2026-12-19T17:09:43Z",
+  "fetched_at": "2026-12-19T18:51:46Z",
   "sha256": "f4cfbc7687142bf3e41178f561995fbe7201c2256351e18ee025427e03577de1",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-11.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-12.zip": {
   "bytes": 52476,
-  "fetched_at": "2026-12-19T17:09:43Z",
+  "fetched_at": "2026-12-19T18:51:46Z",
   "sha256": "c5430f584e363248a55e7ae2f1ff2d6798c1f2464a1de2f648920159abfd65d7",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-12.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-13.zip": {
   "bytes": 51402,
-  "fetched_at": "2026-12-19T17:09:44Z",
+  "fetched_at": "2026-12-19T18:51:46Z",
   "sha256": "03b440f62bbcb116ee1e834d435ba3d2cb7cb798d7ad52eb43fb1363b39217ff",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-13.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-14.zip": {
   "bytes": 52714,
-  "fetched_at": "2026-12-19T17:09:44Z",
+  "fetched_at": "2026-12-19T18:51:47Z",
   "sha256": "4fb851f4e60389d8dabf26556d76a80b91e43a9dec42666153eacd09dfdc757a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-14.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-15.zip": {
   "bytes": 53643,
-  "fetched_at": "2026-12-19T17:09:44Z",
+  "fetched_at": "2026-12-19T18:51:47Z",
   "sha256": "f3973ce87b526c0395f6bde5f9a8bc182896bd521df3b88bed90e4a7b5b9e1ef",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-15.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-16.zip": {
   "bytes": 52642,
-  "fetched_at": "2026-12-19T17:09:44Z",
+  "fetched_at": "2026-12-19T18:51:47Z",
   "sha256": "b61678f929110c175e8f7924c9e25541713f2189acc33b759ffc7093647c03a4",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-16.zip"
  },
  "daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-17.zip": {
   "bytes": 54174,
-  "fetched_at": "2026-12-19T17:09:45Z",
+  "fetched_at": "2026-12-19T18:51:47Z",
   "sha256": "17f7e10787cf7f860e1d1d9874e6c241521cd3393a9360099a2bd382fd52b69b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AAVEUSDT/1m/AAVEUSDT-1m-2026-12-17.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-01.zip": {
   "bytes": 4394,
-  "fetched_at": "2026-12-19T17:08:59Z",
+  "fetched_at": "2026-12-19T18:50:59Z",
   "sha256": "366b52a14567166d8759afd34eb161c110f4af7a0cf03388095bcfec831fd092",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-01.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-02.zip": {
   "bytes": 4334,
-  "fetched_at": "2026-12-19T17:08:59Z",
+  "fetched_at": "2026-12-19T18:51:00Z",
   "sha256": "179b56ba34b7299d4f382bf172b736a0ac49bff12148298146170d56f3f9d848",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-02.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-03.zip": {
   "bytes": 4656,
-  "fetched_at": "2026-12-19T17:09:00Z",
+  "fetched_at": "2026-12-19T18:51:00Z",
   "sha256": "74a94459051dc58366af017454a53965630dd98da668a77204869084d2f4e94f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-03.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-04.zip": {
   "bytes": 4612,
-  "fetched_at": "2026-12-19T17:09:00Z",
+  "fetched_at": "2026-12-19T18:51:00Z",
   "sha256": "18f744bc40c4bff513cf80144e6adcf979784b3cf8951a2d857462b7fc25a774",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-04.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-05.zip": {
   "bytes": 4652,
-  "fetched_at": "2026-12-19T17:09:00Z",
+  "fetched_at": "2026-12-19T18:51:01Z",
   "sha256": "cea26811336e36b76d55f28b03f45c56a7851b785a0d8bec9172aa3f8f54bbb0",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-05.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-06.zip": {
   "bytes": 4495,
-  "fetched_at": "2026-12-19T17:09:00Z",
+  "fetched_at": "2026-12-19T18:51:01Z",
   "sha256": "557c0c68cb0191ed361ce86bd01958e81389ae1533c21d26155f3b0bb0850e98",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-06.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-07.zip": {
   "bytes": 4438,
-  "fetched_at": "2026-12-19T17:09:00Z",
+  "fetched_at": "2026-12-19T18:51:01Z",
   "sha256": "24a6335713697b7a359676b8390000ae09e65259feb737909a1aa4483db4208d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-07.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-08.zip": {
   "bytes": 4469,
-  "fetched_at": "2026-12-19T17:09:01Z",
+  "fetched_at": "2026-12-19T18:51:01Z",
   "sha256": "8698d8ee8cccb16e0ac21f987ab5ff890b13d07c639226b8e4b27c6a24244720",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-08.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-09.zip": {
   "bytes": 4455,
-  "fetched_at": "2026-12-19T17:09:01Z",
+  "fetched_at": "2026-12-19T18:51:01Z",
   "sha256": "e83863879fc71c67bcc959f0bd313eb6e7957233d2f288b705a0bed9d524f5df",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-09.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-10.zip": {
   "bytes": 4350,
-  "fetched_at": "2026-12-19T17:09:01Z",
+  "fetched_at": "2026-12-19T18:51:02Z",
   "sha256": "8b4b8ad18153ad43be55eac51af30a265c47b1ad50aa380883ce0a23c97f2f5b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-10.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-11.zip": {
   "bytes": 4369,
-  "fetched_at": "2026-12-19T17:09:01Z",
+  "fetched_at": "2026-12-19T18:51:02Z",
   "sha256": "13ebf750200820ae8c2734008cf410328d057b0ab28ffd55fb670de5b124226e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-11.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-12.zip": {
   "bytes": 4394,
-  "fetched_at": "2026-12-19T17:09:01Z",
+  "fetched_at": "2026-12-19T18:51:02Z",
   "sha256": "4f21f4df86a330737e6b4cbe3ac87de39446cf74140fafd601ea44885ddce840",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-12.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-13.zip": {
   "bytes": 4301,
-  "fetched_at": "2026-12-19T17:09:01Z",
+  "fetched_at": "2026-12-19T18:51:02Z",
   "sha256": "18f52a61480bf329eedfeace47fea60de060450079c541f6de868fb60848c8b4",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-13.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-14.zip": {
   "bytes": 4387,
-  "fetched_at": "2026-12-19T17:09:02Z",
+  "fetched_at": "2026-12-19T18:51:02Z",
   "sha256": "271fb3c0f278c2888c197d788f5527c12bde1c618c02ffa72f16bd7965280d49",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-14.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-15.zip": {
   "bytes": 4383,
-  "fetched_at": "2026-12-19T17:09:02Z",
+  "fetched_at": "2026-12-19T18:51:03Z",
   "sha256": "1fa4db248aeebccf775b1e76e27fad4b25ff6b2752c7dffc27a2da3fc449e8a4",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-15.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-16.zip": {
   "bytes": 4391,
-  "fetched_at": "2026-12-19T17:09:02Z",
+  "fetched_at": "2026-12-19T18:51:03Z",
   "sha256": "53f9e51bdb10d6acc3dea5efc8392c6f74cec807d3404bf7798333dc0679747b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-16.zip"
  },
  "daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-17.zip": {
   "bytes": 4443,
-  "fetched_at": "2026-12-19T17:09:03Z",
+  "fetched_at": "2026-12-19T18:51:03Z",
   "sha256": "9e739d78e0319886e0b89b48b0247ddd85ef0069881981c6c3fdcf99b744e329",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/15m/AVAXUSDT-15m-2026-12-17.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-01.zip": {
   "bytes": 51734,
-  "fetched_at": "2026-12-19T17:09:45Z",
+  "fetched_at": "2026-12-19T18:51:47Z",
   "sha256": "4caa455ee0ab82de39e508fe66f830838499d26636ff9210aaf40b4609f843f4",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-01.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-02.zip": {
   "bytes": 50430,
-  "fetched_at": "2026-12-19T17:09:45Z",
+  "fetched_at": "2026-12-19T18:51:48Z",
   "sha256": "105486fcd4f25f7078b8ecee4497a0ce3c11ff81ca0bb25d3d3024b2634c46df",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-02.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-03.zip": {
   "bytes": 56474,
-  "fetched_at": "2026-12-19T17:09:45Z",
+  "fetched_at": "2026-12-19T18:51:48Z",
   "sha256": "9228296ef8ee9f863add28d66475e03a98a1ac7aa09f20dbbc7660bfdab0768b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-03.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-04.zip": {
   "bytes": 56187,
-  "fetched_at": "2026-12-19T17:09:46Z",
+  "fetched_at": "2026-12-19T18:51:48Z",
   "sha256": "b8640085dbe988d33bf7acbdc91f5c7f91165a328ce03a4bd46b373cb09fd78d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-04.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-05.zip": {
   "bytes": 56837,
-  "fetched_at": "2026-12-19T17:09:46Z",
+  "fetched_at": "2026-12-19T18:51:49Z",
   "sha256": "ef689c9939258b064a77dd31e0ba9a578f5389680197fc72c259cf94c855d015",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-05.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-06.zip": {
   "bytes": 53554,
-  "fetched_at": "2026-12-19T17:09:46Z",
+  "fetched_at": "2026-12-19T18:51:49Z",
   "sha256": "b610120f02af69babf4f062cf8726155b6e70a2bcd231a840800790a5e839536",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-06.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-07.zip": {
   "bytes": 52226,
-  "fetched_at": "2026-12-19T17:09:46Z",
+  "fetched_at": "2026-12-19T18:51:49Z",
   "sha256": "16edaf82371d945655f518445ac9946378ceeaa8b9862b2c40942cf7bff88612",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-07.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-08.zip": {
   "bytes": 51872,
-  "fetched_at": "2026-12-19T17:09:47Z",
+  "fetched_at": "2026-12-19T18:51:49Z",
   "sha256": "9355f1bd7712955a68019c812dcf254de5cefa4d11e79c292ec74db410ffa036",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-08.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-09.zip": {
   "bytes": 52168,
-  "fetched_at": "2026-12-19T17:09:47Z",
+  "fetched_at": "2026-12-19T18:51:50Z",
   "sha256": "cfb7e1ccfb2d20a83cc0e607cb12a1ec4313e7a38e05dd24514038df92e04924",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-09.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-10.zip": {
   "bytes": 50706,
-  "fetched_at": "2026-12-19T17:09:47Z",
+  "fetched_at": "2026-12-19T18:51:50Z",
   "sha256": "f196b2ed14ae227f250476140f7dfb3d56a87e89f5aa8a6f92237a9963a7b7ce",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-10.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-11.zip": {
   "bytes": 50439,
-  "fetched_at": "2026-12-19T17:09:47Z",
+  "fetched_at": "2026-12-19T18:51:50Z",
   "sha256": "a528072b376f2830e83bccbfacf4d5491f3702cd1fcfd1a2aeba50061f4bc9c5",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-11.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-12.zip": {
   "bytes": 49629,
-  "fetched_at": "2026-12-19T17:09:48Z",
+  "fetched_at": "2026-12-19T18:51:50Z",
   "sha256": "e8c1618e634f0769f5761d7e9a062c1e54cf63adb39e4abb599b4b1d629b3267",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-12.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-13.zip": {
   "bytes": 48058,
-  "fetched_at": "2026-12-19T17:09:48Z",
+  "fetched_at": "2026-12-19T18:51:51Z",
   "sha256": "c69d48c2481aacf37e4050c733d42fadfe2087b1ccb90d31146dbf9976ddfaa6",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-13.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-14.zip": {
   "bytes": 50990,
-  "fetched_at": "2026-12-19T17:09:48Z",
+  "fetched_at": "2026-12-19T18:51:51Z",
   "sha256": "3c02b8c1c0bc90eca10adbea3ef81d907c3b096d451fdd1a755df20ae92a252c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-14.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-15.zip": {
   "bytes": 51655,
-  "fetched_at": "2026-12-19T17:09:48Z",
+  "fetched_at": "2026-12-19T18:51:51Z",
   "sha256": "6e8a0c4d66ccb325563bda5155d070192bd3383a1d0279d0e6ffbb5965b284aa",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-15.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-16.zip": {
   "bytes": 51767,
-  "fetched_at": "2026-12-19T17:09:49Z",
+  "fetched_at": "2026-12-19T18:51:51Z",
   "sha256": "2ef5bddd1bcfe3da8756946fe85331a4b551ae2d088dcda2fb0fdba65b7847a6",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-16.zip"
  },
  "daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-17.zip": {
   "bytes": 51682,
-  "fetched_at": "2026-12-19T17:09:49Z",
+  "fetched_at": "2026-12-19T18:51:51Z",
   "sha256": "3d91d65839c7ea1e5dbe34669789a165e42202060b4eaac55569e0a72896a32a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/AVAXUSDT/1m/AVAXUSDT-1m-2026-12-17.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-01.zip": {
   "bytes": 4090,
-  "fetched_at": "2026-12-19T17:09:06Z",
+  "fetched_at": "2026-12-19T18:51:07Z",
   "sha256": "b6b0444664cb747020a91041263858588fd37bbd6b0d4482d38ce601c71bc68f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-01.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-02.zip": {
   "bytes": 3998,
-  "fetched_at": "2026-12-19T17:09:07Z",
+  "fetched_at": "2026-12-19T18:51:08Z",
   "sha256": "c733b5b0da96aba4f8bef5d06e4b8125c99ce9505a0b71429795166ee2efe04d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-02.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-03.zip": {
   "bytes": 4320,
-  "fetched_at": "2026-12-19T17:09:07Z",
+  "fetched_at": "2026-12-19T18:51:08Z",
   "sha256": "7cb128dffcc06a2da767fc1a44491b58e57166f7fce8aac3f579d72fccb9c415",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-03.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-04.zip": {
   "bytes": 4307,
-  "fetched_at": "2026-12-19T17:09:07Z",
+  "fetched_at": "2026-12-19T18:51:08Z",
   "sha256": "ad3afd9b037f5f5477159d4359760984f19d43756f809190bc1a9fa675069cd8",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-04.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-05.zip": {
   "bytes": 4356,
-  "fetched_at": "2026-12-19T17:09:08Z",
+  "fetched_at": "2026-12-19T18:51:09Z",
   "sha256": "4b28d6931de9af4558acad00d2bce495cd2c4e4573b5882ef0a2b9221e5a3d0f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-05.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-06.zip": {
   "bytes": 4256,
-  "fetched_at": "2026-12-19T17:09:08Z",
+  "fetched_at": "2026-12-19T18:51:09Z",
   "sha256": "9c61c01687978bf47706070be1cd9b31832d98e7dd6060d6a0e8e821c8aef2ba",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-06.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-07.zip": {
   "bytes": 4192,
-  "fetched_at": "2026-12-19T17:09:08Z",
+  "fetched_at": "2026-12-19T18:51:09Z",
   "sha256": "39b942a7a2ee0356f72eebb5ad600b2b62aaf70e0290625d7c3bf903005263cf",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-07.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-08.zip": {
   "bytes": 4146,
-  "fetched_at": "2026-12-19T17:09:08Z",
+  "fetched_at": "2026-12-19T18:51:09Z",
   "sha256": "0a48e63eebb836dc79170f49d9e920f51f36b90f2e22a18952b213fdeed81298",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-08.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-09.zip": {
   "bytes": 4174,
-  "fetched_at": "2026-12-19T17:09:08Z",
+  "fetched_at": "2026-12-19T18:51:10Z",
   "sha256": "faec189ce1183448b8968bcfa3b5dc9fd87f094e68ff75b4b5a80993d4276bc6",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-09.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-10.zip": {
   "bytes": 3991,
-  "fetched_at": "2026-12-19T17:09:09Z",
+  "fetched_at": "2026-12-19T18:51:10Z",
   "sha256": "c08217d22ea6f360271e0f6f97e589c7ad0d0e086d64c75d78e41823239c58df",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-10.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-11.zip": {
   "bytes": 4108,
-  "fetched_at": "2026-12-19T17:09:09Z",
+  "fetched_at": "2026-12-19T18:51:10Z",
   "sha256": "a8ce46f32e3a2c5656eda5ca403dd0718310ac9b44f6b39a003d51d429bee226",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-11.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-12.zip": {
   "bytes": 3917,
-  "fetched_at": "2026-12-19T17:09:09Z",
+  "fetched_at": "2026-12-19T18:51:10Z",
   "sha256": "8a037949adcbdb7b06ff01d2a14b436e8bc95a26070d50f84c376a122564d3f0",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-12.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-13.zip": {
   "bytes": 3898,
-  "fetched_at": "2026-12-19T17:09:09Z",
+  "fetched_at": "2026-12-19T18:51:11Z",
   "sha256": "f7277ae36724610be1fa413d41d19bb3338fda1e3b6973a2dea92cd27fae8ddc",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-13.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-14.zip": {
   "bytes": 3939,
-  "fetched_at": "2026-12-19T17:09:09Z",
+  "fetched_at": "2026-12-19T18:51:11Z",
   "sha256": "c4af8a67f3cfc5dd36eb9cca9fdbc5d6a60bab9aefa9cb98e323d88f65f1dd85",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-14.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-15.zip": {
   "bytes": 4064,
-  "fetched_at": "2026-12-19T17:09:10Z",
+  "fetched_at": "2026-12-19T18:51:11Z",
   "sha256": "b8f1860b4c86c7297704b2269ad30b9ad4f38d38f5171771770bd90369932c32",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-15.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-16.zip": {
   "bytes": 4136,
-  "fetched_at": "2026-12-19T17:09:10Z",
+  "fetched_at": "2026-12-19T18:51:11Z",
   "sha256": "9ec1b218ce0ae9f0f4604cebd42ff349c4d79aaf1ec22d8b15d48094d6637e45",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-16.zip"
  },
  "daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-17.zip": {
   "bytes": 4054,
-  "fetched_at": "2026-12-19T17:09:10Z",
+  "fetched_at": "2026-12-19T18:51:11Z",
   "sha256": "4b9348c60dbce2990c24c364b39bb16789e216c8af9661d1ea0e359f8690b06a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/15m/BCHUSDT-15m-2026-12-17.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-01.zip": {
   "bytes": 44332,
-  "fetched_at": "2026-12-19T17:09:54Z",
+  "fetched_at": "2026-12-19T18:51:56Z",
   "sha256": "14db3d3edea70530a2e148eddc167308ffe744ef044f8a0e25916b21c4f1fb2c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-01.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-02.zip": {
   "bytes": 42616,
-  "fetched_at": "2026-12-19T17:09:54Z",
+  "fetched_at": "2026-12-19T18:51:56Z",
   "sha256": "a5fb605b2fc457bee11c533f0a29e2f174ee2db4bb97a2e1307527ce1526773a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-02.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-03.zip": {
   "bytes": 48939,
-  "fetched_at": "2026-12-19T17:09:54Z",
+  "fetched_at": "2026-12-19T18:51:56Z",
   "sha256": "b56c0f8104a28db25aa7d823c9a666d987a1574108f0c36b39a4b0936bb6076a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-03.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-04.zip": {
   "bytes": 49445,
-  "fetched_at": "2026-12-19T17:09:55Z",
+  "fetched_at": "2026-12-19T18:51:56Z",
   "sha256": "937fa6415b292aa95e96674d956c9879879c3e52212d4fbc53d6edf5b4cffe1f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-04.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-05.zip": {
   "bytes": 51184,
-  "fetched_at": "2026-12-19T17:09:55Z",
+  "fetched_at": "2026-12-19T18:51:57Z",
   "sha256": "1e34dc360011ae37028422a445ce4063cd11799b306592f182f8dabe32944a5c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-05.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-06.zip": {
   "bytes": 48896,
-  "fetched_at": "2026-12-19T17:09:55Z",
+  "fetched_at": "2026-12-19T18:51:57Z",
   "sha256": "8a73e08c49d29111d1ed6312c663b5aeeffb18fb4f4a8b82147985f4f6d83929",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-06.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-07.zip": {
   "bytes": 48182,
-  "fetched_at": "2026-12-19T17:09:55Z",
+  "fetched_at": "2026-12-19T18:51:57Z",
   "sha256": "11f23a2a59f6a097cc12e1538288b3ce35494f87bb2f0084f1aaf10e0c9ddde2",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-07.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-08.zip": {
   "bytes": 45289,
-  "fetched_at": "2026-12-19T17:09:56Z",
+  "fetched_at": "2026-12-19T18:51:57Z",
   "sha256": "a985e0a495e600bf78e80eb523a05c9b432638eb77611366796ee3d29dc6d2d8",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-08.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-09.zip": {
   "bytes": 45721,
-  "fetched_at": "2026-12-19T17:09:56Z",
+  "fetched_at": "2026-12-19T18:51:57Z",
   "sha256": "05f273f6806a10168b984d8275ec1af97eacf6409a2dead80fa75371289be29b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-09.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-10.zip": {
   "bytes": 42687,
-  "fetched_at": "2026-12-19T17:09:56Z",
+  "fetched_at": "2026-12-19T18:51:58Z",
   "sha256": "cd88220582767dfc89ac3bc7175b15fc4acf63ec675fe12de429ba816ab4e47e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-10.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-11.zip": {
   "bytes": 44789,
-  "fetched_at": "2026-12-19T17:09:56Z",
+  "fetched_at": "2026-12-19T18:51:58Z",
   "sha256": "e8d467b1e7ac99c2320b6a962d14b816e58276a96abb67c28bc0b4a1c2a8f97b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-11.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-12.zip": {
   "bytes": 37964,
-  "fetched_at": "2026-12-19T17:09:57Z",
+  "fetched_at": "2026-12-19T18:51:58Z",
   "sha256": "ddaa989400e5bc0f0b7805aad4e9c73d77a1d4915e61f5398e273d9d24eafc93",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-12.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-13.zip": {
   "bytes": 37227,
-  "fetched_at": "2026-12-19T17:09:57Z",
+  "fetched_at": "2026-12-19T18:51:59Z",
   "sha256": "ebf94ada56277dcfc56dad21f086dc295e5bf73f339e1e7d0a13a4345e3e8f49",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-13.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-14.zip": {
   "bytes": 41774,
-  "fetched_at": "2026-12-19T17:09:57Z",
+  "fetched_at": "2026-12-19T18:51:59Z",
   "sha256": "77e5d572618d2e8520b0cc65a804ed72ebe05fb36f003dfbf88a053d10231340",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-14.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-15.zip": {
   "bytes": 44412,
-  "fetched_at": "2026-12-19T17:09:57Z",
+  "fetched_at": "2026-12-19T18:52:00Z",
   "sha256": "37f4b7dcf4f03f8c7df48a85e0bbf3fc93a6ee6f8aef58d336262e74706f13ec",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-15.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-16.zip": {
   "bytes": 45912,
-  "fetched_at": "2026-12-19T17:09:57Z",
+  "fetched_at": "2026-12-19T18:52:00Z",
   "sha256": "c35b172769f242282862f458c6b873b98a01bd6e73d3a2c7f42ee876d1c12189",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-16.zip"
  },
  "daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-17.zip": {
   "bytes": 42986,
-  "fetched_at": "2026-12-19T17:09:58Z",
+  "fetched_at": "2026-12-19T18:52:00Z",
   "sha256": "4f541fdbcc744c7b386ccb824880e9fd30edb6d3d473ac3d50beb94802c09e3c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BCHUSDT/1m/BCHUSDT-1m-2026-12-17.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-01.zip": {
   "bytes": 5757,
-  "fetched_at": "2026-12-19T17:09:14Z",
+  "fetched_at": "2026-12-19T18:51:15Z",
   "sha256": "0782090eb54caefff7eef5cc009fda0411019225048c22f44140258aec9905c9",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-01.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-02.zip": {
   "bytes": 5716,
-  "fetched_at": "2026-12-19T17:09:14Z",
+  "fetched_at": "2026-12-19T18:51:15Z",
   "sha256": "94a8be4e2f6a375a0e4d81e4717c3632b1500620aba6441ebb1604fe45970359",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-02.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-03.zip": {
   "bytes": 5944,
-  "fetched_at": "2026-12-19T17:09:14Z",
+  "fetched_at": "2026-12-19T18:51:16Z",
   "sha256": "a018e6d259435993af498f3bc8cba3e27c1e7c6a7e557d47d576cdc0549a1365",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-03.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-04.zip": {
   "bytes": 5988,
-  "fetched_at": "2026-12-19T17:09:14Z",
+  "fetched_at": "2026-12-19T18:51:16Z",
   "sha256": "ebe90f2ce4ff25a4af8d012ac94536d1c1651ef44a069ded558ec5692bbf202a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-04.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-05.zip": {
   "bytes": 5994,
-  "fetched_at": "2026-12-19T17:09:14Z",
+  "fetched_at": "2026-12-19T18:51:16Z",
   "sha256": "ff8083cb4b8549d2fc70450a1d608937567e46812bf67e7e27c89a9c7a92b7b5",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-05.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-06.zip": {
   "bytes": 5836,
-  "fetched_at": "2026-12-19T17:09:15Z",
+  "fetched_at": "2026-12-19T18:51:16Z",
   "sha256": "43ce0f9d21d5feb3d7dfd65a12842bcd009df29a09dbcef05a771955681532f2",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-06.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-07.zip": {
   "bytes": 5844,
-  "fetched_at": "2026-12-19T17:09:15Z",
+  "fetched_at": "2026-12-19T18:51:16Z",
   "sha256": "0348d565180d35c9d9d8c1f619a31d77a104b46ddac82f11e1f3e9e79ceb3549",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-07.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-08.zip": {
   "bytes": 5765,
-  "fetched_at": "2026-12-19T17:09:15Z",
+  "fetched_at": "2026-12-19T18:51:17Z",
   "sha256": "5c925b157e3884704e1516ae70b0230789c76244be84b344c97b92708d4c39f1",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-08.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-09.zip": {
   "bytes": 5827,
-  "fetched_at": "2026-12-19T17:09:15Z",
+  "fetched_at": "2026-12-19T18:51:17Z",
   "sha256": "c649c85b1fc95a1841df1ea78eb7da9c0a81b0bd389152ed251e098cbe2f26fd",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-09.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-10.zip": {
   "bytes": 5808,
-  "fetched_at": "2026-12-19T17:09:15Z",
+  "fetched_at": "2026-12-19T18:51:17Z",
   "sha256": "97a00b8ef118f087fd8a5c07d090aa59974d763d19c91a21e4b530198c67af9d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-10.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-11.zip": {
   "bytes": 5767,
-  "fetched_at": "2026-12-19T17:09:15Z",
+  "fetched_at": "2026-12-19T18:51:17Z",
   "sha256": "e3e6fb5a7ee6c9520714a38aa94a65d6fd61487835a06cb036afa9ddd511321a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-11.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-12.zip": {
   "bytes": 5663,
-  "fetched_at": "2026-12-19T17:09:16Z",
+  "fetched_at": "2026-12-19T18:51:17Z",
   "sha256": "dec42117143a5d0439daba27989028319f86a0d53182497456525f38a3c9dde4",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-12.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-13.zip": {
   "bytes": 5645,
-  "fetched_at": "2026-12-19T17:09:16Z",
+  "fetched_at": "2026-12-19T18:51:17Z",
   "sha256": "2fdcca17f6a2b76fa8ddf228488315620082ebdcb70f10d25bffe5406a0ab673",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-13.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-14.zip": {
   "bytes": 5747,
-  "fetched_at": "2026-12-19T17:09:16Z",
+  "fetched_at": "2026-12-19T18:51:18Z",
   "sha256": "c29800558df0ea10e3d9035ec487eb3839e6594309f3f4564e28294b37841384",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-14.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-15.zip": {
   "bytes": 5831,
-  "fetched_at": "2026-12-19T17:09:17Z",
+  "fetched_at": "2026-12-19T18:51:18Z",
   "sha256": "0adc9743a39ece16be8fd86602b7a6fe9b7782a94872c2bb7417f222b80b8aba",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-15.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-16.zip": {
   "bytes": 5802,
-  "fetched_at": "2026-12-19T17:09:17Z",
+  "fetched_at": "2026-12-19T18:51:18Z",
   "sha256": "0618c00ad61b6a7fc54b4af8b96f2be8617ff9fda3bb48b8966a666ffbe3bf4a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-16.zip"
  },
  "daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-17.zip": {
   "bytes": 5805,
-  "fetched_at": "2026-12-19T17:09:17Z",
+  "fetched_at": "2026-12-19T18:51:18Z",
   "sha256": "7ba2a3d51c5cf1047e5771e63442b27e160fa19b1b3bdf5c48cea8f303472c06",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-17.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-01.zip": {
   "bytes": 72580,
-  "fetched_at": "2026-12-19T17:10:02Z",
+  "fetched_at": "2026-12-19T18:52:04Z",
   "sha256": "a5cfcc32116a9f642448b8de20f0862878810deddc610a8d7c9256bf5bbf031c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-01.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-02.zip": {
   "bytes": 71755,
-  "fetched_at": "2026-12-19T17:10:02Z",
+  "fetched_at": "2026-12-19T18:52:05Z",
   "sha256": "5a0313902909538c81d4076f4e921d5bba88f49c29ed6b4f3f733c1b172a522f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-02.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-03.zip": {
   "bytes": 76857,
-  "fetched_at": "2026-12-19T17:10:03Z",
+  "fetched_at": "2026-12-19T18:52:05Z",
   "sha256": "a416d6ba4543906f3d28f7ffb39884520388c2b0b9b86c913a24243e11c433b1",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-03.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-04.zip": {
   "bytes": 77529,
-  "fetched_at": "2026-12-19T17:10:03Z",
+  "fetched_at": "2026-12-19T18:52:05Z",
   "sha256": "9d21946bc7945200dc60cb88c7515b6e70e79c56552eec0a479728a4761a943c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-04.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-05.zip": {
   "bytes": 77697,
-  "fetched_at": "2026-12-19T17:10:03Z",
+  "fetched_at": "2026-12-19T18:52:05Z",
   "sha256": "b3e9f3ceedb8cefe6af821515083921536014bb66ed6eb25ecbb7a81bf6e8ae1",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-05.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-06.zip": {
   "bytes": 74987,
-  "fetched_at": "2026-12-19T17:10:04Z",
+  "fetched_at": "2026-12-19T18:52:06Z",
   "sha256": "6cb96707fcb6e46cacaa1e6b732b100bfd583b15883e158fbdf6edf16d2d4310",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-06.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-07.zip": {
   "bytes": 75199,
-  "fetched_at": "2026-12-19T17:10:04Z",
+  "fetched_at": "2026-12-19T18:52:06Z",
   "sha256": "acdba39e4e7b37f181550450873cde681e418cf1cf518a46a1f46c720744d064",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-07.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-08.zip": {
   "bytes": 73605,
-  "fetched_at": "2026-12-19T17:10:04Z",
+  "fetched_at": "2026-12-19T18:52:06Z",
   "sha256": "e9bd6229410c2a9927baa541bf1d529066169a74833b48cf04d5d882ae643b82",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-08.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-09.zip": {
   "bytes": 74436,
-  "fetched_at": "2026-12-19T17:10:04Z",
+  "fetched_at": "2026-12-19T18:52:06Z",
   "sha256": "f01b39cc953e8227242edf7adb053904ab3f7a11a7dc2e2392131d5aab3b7cb0",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-09.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-10.zip": {
   "bytes": 73790,
-  "fetched_at": "2026-12-19T17:10:05Z",
+  "fetched_at": "2026-12-19T18:52:06Z",
   "sha256": "eb2aa9cbdb0b97e0188879bf13270fb9a7a9e4597617314c705015e9f19a3ecb",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-10.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-11.zip": {
   "bytes": 73344,
-  "fetched_at": "2026-12-19T17:10:05Z",
+  "fetched_at": "2026-12-19T18:52:07Z",
   "sha256": "851e56e4146009a825810601618d1fc372e53545a0c6709d715a380613fb4eca",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-11.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-12.zip": {
   "bytes": 71180,
-  "fetched_at": "2026-12-19T17:10:05Z",
+  "fetched_at": "2026-12-19T18:52:07Z",
   "sha256": "cd8bf314ed54687012306535fe187f8563abe0234873ae2d0994ae10374b052d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-12.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-13.zip": {
   "bytes": 71062,
-  "fetched_at": "2026-12-19T17:10:05Z",
+  "fetched_at": "2026-12-19T18:52:07Z",
   "sha256": "84b17903a9098564010ef837d210651af613ead2cf15be447e3690dbee87eafe",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-13.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-14.zip": {
   "bytes": 72943,
-  "fetched_at": "2026-12-19T17:10:05Z",
+  "fetched_at": "2026-12-19T18:52:07Z",
   "sha256": "11db84a4616cde4c2ebc3f2c26673b587466037e1d7e948f98fafbd449c6bda3",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-14.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-15.zip": {
   "bytes": 74535,
-  "fetched_at": "2026-12-19T17:10:06Z",
+  "fetched_at": "2026-12-19T18:52:07Z",
   "sha256": "17835f62f2a03f6f40758ffe341c7c35ada6b8245eb8dc08feccd3e648336ce3",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-15.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-16.zip": {
   "bytes": 74079,
-  "fetched_at": "2026-12-19T17:10:06Z",
+  "fetched_at": "2026-12-19T18:52:07Z",
   "sha256": "654729c5e4440ec967e8499631a456dc173f1242cf84df43ecfec8c5c6657f7a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-16.zip"
  },
  "daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-17.zip": {
   "bytes": 73695,
-  "fetched_at": "2026-12-19T17:10:06Z",
+  "fetched_at": "2026-12-19T18:52:08Z",
   "sha256": "dacea061611e82d5a10e4822a2f6043abbc5fe05dc26db61211b89847df35ede",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-17.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-01.zip": {
   "bytes": 4092,
-  "fetched_at": "2026-12-19T17:09:10Z",
+  "fetched_at": "2026-12-19T18:51:12Z",
   "sha256": "1934d7673d1192c8bb41aaad17c6785b727d32cf9af1a654c28e52221fc01a51",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-01.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-02.zip": {
   "bytes": 3964,
-  "fetched_at": "2026-12-19T17:09:10Z",
+  "fetched_at": "2026-12-19T18:51:12Z",
   "sha256": "71cedc87321cc1898bb28d34b5497d8f68175a48f2d9832a9171163093601422",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-02.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-03.zip": {
   "bytes": 4393,
-  "fetched_at": "2026-12-19T17:09:10Z",
+  "fetched_at": "2026-12-19T18:51:12Z",
   "sha256": "90773df8161a7134bd927e463bd9ab15c929fdef105814a4d4de66b1839d3d42",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-03.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-04.zip": {
   "bytes": 4409,
-  "fetched_at": "2026-12-19T17:09:11Z",
+  "fetched_at": "2026-12-19T18:51:12Z",
   "sha256": "d8d8da278fe51856cffdbbd6c0def5a710d939cae3f80c848301a8320b2aa6ff",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-04.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-05.zip": {
   "bytes": 4367,
-  "fetched_at": "2026-12-19T17:09:11Z",
+  "fetched_at": "2026-12-19T18:51:12Z",
   "sha256": "486ab42997e631aec65e0fe50a70e9a0a9223a9044ca00fbf1a57ab7206a5a23",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-05.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-06.zip": {
   "bytes": 4202,
-  "fetched_at": "2026-12-19T17:09:11Z",
+  "fetched_at": "2026-12-19T18:51:13Z",
   "sha256": "5c2c9105edb84eeed7e403efb1eae3e99bdd10c329735f80d9a6130c59d3e733",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-06.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-07.zip": {
   "bytes": 4112,
-  "fetched_at": "2026-12-19T17:09:11Z",
+  "fetched_at": "2026-12-19T18:51:13Z",
   "sha256": "4cb6ac1419a801de165d7765ae9a222ae2f8239a397f862e3bfa11b85c7f5719",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-07.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-08.zip": {
   "bytes": 4082,
-  "fetched_at": "2026-12-19T17:09:11Z",
+  "fetched_at": "2026-12-19T18:51:13Z",
   "sha256": "2460d2b904ef2da21888b906ae8d3961f41f5c1db2b6cd543d3c861ca37abd99",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-08.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-09.zip": {
   "bytes": 4128,
-  "fetched_at": "2026-12-19T17:09:12Z",
+  "fetched_at": "2026-12-19T18:51:13Z",
   "sha256": "65f733b1ff95998548883c75cb6459c9b9dba327750deeac07af39f76488fab0",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-09.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-10.zip": {
   "bytes": 4113,
-  "fetched_at": "2026-12-19T17:09:12Z",
+  "fetched_at": "2026-12-19T18:51:14Z",
   "sha256": "b65be5277ae2a651b209e711efe3e72eb2f2628631ef7735fa04828fe4c5e429",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-10.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-11.zip": {
   "bytes": 4139,
-  "fetched_at": "2026-12-19T17:09:12Z",
+  "fetched_at": "2026-12-19T18:51:14Z",
   "sha256": "a24011b0156642c0b67959a217e811acedd08d9da6881620712511cdfb6b1ed5",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-11.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-12.zip": {
   "bytes": 3917,
-  "fetched_at": "2026-12-19T17:09:12Z",
+  "fetched_at": "2026-12-19T18:51:14Z",
   "sha256": "36ca22bca0360578c48b3e126e1d169f8dbbfa9cd803b4bd7a3a0bf3713f09d9",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-12.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-13.zip": {
   "bytes": 3972,
-  "fetched_at": "2026-12-19T17:09:13Z",
+  "fetched_at": "2026-12-19T18:51:14Z",
   "sha256": "cdf60b1329c027bd6984343e2f7c28eb40572184f2795ec16f988c477e85f66f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-13.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-14.zip": {
   "bytes": 4138,
-  "fetched_at": "2026-12-19T17:09:13Z",
+  "fetched_at": "2026-12-19T18:51:14Z",
   "sha256": "fe44e3291e00b4b97eccdc68d6993043b478458bc78bd094085ebad2867b23d1",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-14.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-15.zip": {
   "bytes": 4094,
-  "fetched_at": "2026-12-19T17:09:13Z",
+  "fetched_at": "2026-12-19T18:51:15Z",
   "sha256": "314569631832263991c03303c766453a417cb7d6cf7c89ccc44ccb6975247016",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-15.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-16.zip": {
   "bytes": 4161,
-  "fetched_at": "2026-12-19T17:09:13Z",
+  "fetched_at": "2026-12-19T18:51:15Z",
   "sha256": "260c3cb7d788a2e410ae6e9dcca14e3e8f8ce48edcaf402260a483c31ff6eb62",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-16.zip"
  },
  "daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-17.zip": {
   "bytes": 4179,
-  "fetched_at": "2026-12-19T17:09:13Z",
+  "fetched_at": "2026-12-19T18:51:15Z",
   "sha256": "d276446e52aceda987294f37af3e9b41825d9f77487da10965a7b4ea9e7257ee",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/15m/DOTUSDT-15m-2026-12-17.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-01.zip": {
   "bytes": 39363,
-  "fetched_at": "2026-12-19T17:09:58Z",
+  "fetched_at": "2026-12-19T18:52:00Z",
   "sha256": "474b4e6f60b769f3cc4a3cfae7e5f365eb1c97456748a4fe5d2ee3ec9930ae7a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-01.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-02.zip": {
   "bytes": 35717,
-  "fetched_at": "2026-12-19T17:09:59Z",
+  "fetched_at": "2026-12-19T18:52:00Z",
   "sha256": "9bb4ad30eae0155376704e5f6d72f6c5a4ef0d971685d7a7792d995c4303131a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-02.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-03.zip": {
   "bytes": 47960,
-  "fetched_at": "2026-12-19T17:09:59Z",
+  "fetched_at": "2026-12-19T18:52:01Z",
   "sha256": "81baee6a729b5d339de446dac0ad347b1d543ed6025d1aef2a65b42e8f07b8fd",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-03.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-04.zip": {
   "bytes": 50089,
-  "fetched_at": "2026-12-19T17:09:59Z",
+  "fetched_at": "2026-12-19T18:52:01Z",
   "sha256": "e80b3395b0906f5c0990ccba3877eeb0b72a608af7859b3d6ba447a96a79798a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-04.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-05.zip": {
   "bytes": 50531,
-  "fetched_at": "2026-12-19T17:10:00Z",
+  "fetched_at": "2026-12-19T18:52:01Z",
   "sha256": "3b2d14ab5e949a5d71d83416259fd69e340056c90d223da48808a03fe8fa5c36",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-05.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-06.zip": {
   "bytes": 42688,
-  "fetched_at": "2026-12-19T17:10:00Z",
+  "fetched_at": "2026-12-19T18:52:01Z",
   "sha256": "4b73b1a0ee6f5a623ebd7799ba481a1b44a0d8736a0e6b3669c96ecba371eb82",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-06.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-07.zip": {
   "bytes": 41255,
-  "fetched_at": "2026-12-19T17:10:00Z",
+  "fetched_at": "2026-12-19T18:52:01Z",
   "sha256": "351fd5be0f45633b45fc74a9e4d27fb7a51f0c23bae2f05c6b3883d3ce859e96",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-07.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-08.zip": {
   "bytes": 38283,
-  "fetched_at": "2026-12-19T17:10:00Z",
+  "fetched_at": "2026-12-19T18:52:02Z",
   "sha256": "ea15b4fe5257498a7662c6c2ceee2d06362c2c3e8340c7cb1dd56c6ad7d9e7aa",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-08.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-09.zip": {
   "bytes": 39819,
-  "fetched_at": "2026-12-19T17:10:00Z",
+  "fetched_at": "2026-12-19T18:52:02Z",
   "sha256": "ac90c176c157bc0924fecfd41beba2e0be2bdec6fd500891908ad66bffdfdbcd",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-09.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-10.zip": {
   "bytes": 39130,
-  "fetched_at": "2026-12-19T17:10:01Z",
+  "fetched_at": "2026-12-19T18:52:02Z",
   "sha256": "410cc7618a27ab7a9514d879532305504c105c197595cdf4ec7a75c886746a42",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-10.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-11.zip": {
   "bytes": 38843,
-  "fetched_at": "2026-12-19T17:10:01Z",
+  "fetched_at": "2026-12-19T18:52:02Z",
   "sha256": "4f9d2fc983f9447ccdd9544e43894d1b25ae60495880048cb97785d313de820a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-11.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-12.zip": {
   "bytes": 30498,
-  "fetched_at": "2026-12-19T17:10:01Z",
+  "fetched_at": "2026-12-19T18:52:02Z",
   "sha256": "e6244982e7894e4abc82537a05657ae4ebc907f941a9124e3f63df5c44f37eae",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-12.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-13.zip": {
   "bytes": 32700,
-  "fetched_at": "2026-12-19T17:10:01Z",
+  "fetched_at": "2026-12-19T18:52:03Z",
   "sha256": "13406be9ee032eccccb7c79f46be12e4214c29dc97e0c80db74f60f0f25f225e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-13.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-14.zip": {
   "bytes": 38843,
-  "fetched_at": "2026-12-19T17:10:01Z",
+  "fetched_at": "2026-12-19T18:52:03Z",
   "sha256": "67b6392cfc9bca37ed9c4f664ec8d7369bb677c393c78897dffde8bcd3688277",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-14.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-15.zip": {
   "bytes": 41899,
-  "fetched_at": "2026-12-19T17:10:02Z",
+  "fetched_at": "2026-12-19T18:52:03Z",
   "sha256": "1aabe4a87ebbb41c29536125c37c7e9c5a2a4674a89b2d4d730bf2f15a2d3b4d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-15.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-16.zip": {
   "bytes": 40732,
-  "fetched_at": "2026-12-19T17:10:02Z",
+  "fetched_at": "2026-12-19T18:52:03Z",
   "sha256": "93542b9de72c0f211a04acafc3fd3ce26adaf9c04d3fb9d4b74716fcc06f737d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-16.zip"
  },
  "daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-17.zip": {
   "bytes": 40682,
-  "fetched_at": "2026-12-19T17:10:02Z",
+  "fetched_at": "2026-12-19T18:52:04Z",
   "sha256": "5da759455dbe3037767e8f3e8c421ecd4d24a22096d357bc71cd2316376bd82c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/DOTUSDT/1m/DOTUSDT-1m-2026-12-17.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-01.zip": {
   "bytes": 5395,
-  "fetched_at": "2026-12-19T17:09:17Z",
+  "fetched_at": "2026-12-19T18:51:19Z",
   "sha256": "1aa2b20c538e4a418e9d676a10ddff9f1c329154c6fdb5dd830edaf20a58db26",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-01.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-02.zip": {
   "bytes": 5287,
-  "fetched_at": "2026-12-19T17:09:18Z",
+  "fetched_at": "2026-12-19T18:51:19Z",
   "sha256": "f5e48bc769f0758b171663d42be41ee2867d5bcf0f01e3a641b7ced2f525a028",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-02.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-03.zip": {
   "bytes": 5534,
-  "fetched_at": "2026-12-19T17:09:18Z",
+  "fetched_at": "2026-12-19T18:51:19Z",
   "sha256": "d2cf7663c477e6a3cb58c3cb29c4b2f53367df68fdcbeae1d82fc01301fabf1c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-03.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-04.zip": {
   "bytes": 5557,
-  "fetched_at": "2026-12-19T17:09:18Z",
+  "fetched_at": "2026-12-19T18:51:20Z",
   "sha256": "e90a5ba15e548f7d3e115a88a3985fb1687703337bc96e8b4d817e6be1c91781",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-04.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-05.zip": {
   "bytes": 5599,
-  "fetched_at": "2026-12-19T17:09:18Z",
+  "fetched_at": "2026-12-19T18:51:20Z",
   "sha256": "d73c45a3e9bf5d7bfd3946b15ada2317282244a8044a8e1cba00fc6acd7370e4",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-05.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-06.zip": {
   "bytes": 5420,
-  "fetched_at": "2026-12-19T17:09:19Z",
+  "fetched_at": "2026-12-19T18:51:20Z",
   "sha256": "9695a6b06d7f25907b1f42790ffb3f365252eaefea13b5ce2f1f07307217a3e2",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-06.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-07.zip": {
   "bytes": 5434,
-  "fetched_at": "2026-12-19T17:09:19Z",
+  "fetched_at": "2026-12-19T18:51:20Z",
   "sha256": "2b5d66c64a654093e764f7edb2372308cc12d67bc0b101ebe32900e6d45e001c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-07.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-08.zip": {
   "bytes": 5334,
-  "fetched_at": "2026-12-19T17:09:19Z",
+  "fetched_at": "2026-12-19T18:51:21Z",
   "sha256": "063a4d5dcaffe75417b1355179e08b1aee63d87395bfcfea52e49cf2debf89fb",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-08.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-09.zip": {
   "bytes": 5431,
-  "fetched_at": "2026-12-19T17:09:19Z",
+  "fetched_at": "2026-12-19T18:51:21Z",
   "sha256": "0663efa454433440ab545b2100acd4fa769fe7f0fc6c901bbe7e981620703dd3",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-09.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-10.zip": {
   "bytes": 5337,
-  "fetched_at": "2026-12-19T17:09:19Z",
+  "fetched_at": "2026-12-19T18:51:21Z",
   "sha256": "d7598034b019e2603480ca680e3a10f9a5a6960fda2942340d64f63d22149ecd",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-10.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-11.zip": {
   "bytes": 5314,
-  "fetched_at": "2026-12-19T17:09:20Z",
+  "fetched_at": "2026-12-19T18:51:21Z",
   "sha256": "68b8a0f584973ff641a2569f2818c2987f882e305f8ee923696b9e806a62da23",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-11.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-12.zip": {
   "bytes": 5166,
-  "fetched_at": "2026-12-19T17:09:20Z",
+  "fetched_at": "2026-12-19T18:51:21Z",
   "sha256": "d2434b615361db78a3c8993dc65fb9e197be60c2e9606288c10fc29c2060ed06",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-12.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-13.zip": {
   "bytes": 5305,
-  "fetched_at": "2026-12-19T17:09:20Z",
+  "fetched_at": "2026-12-19T18:51:22Z",
   "sha256": "57728b150b809767e152100c37ff4c5a93f1d9d9b852856e212e4129ceb634a6",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-13.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-14.zip": {
   "bytes": 5353,
-  "fetched_at": "2026-12-19T17:09:20Z",
+  "fetched_at": "2026-12-19T18:51:22Z",
   "sha256": "667d400025616cd68b692ebe33c5dad79f3b7ac8bf0e82ab9b9ee29712ab07dd",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-14.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-15.zip": {
   "bytes": 5379,
-  "fetched_at": "2026-12-19T17:09:20Z",
+  "fetched_at": "2026-12-19T18:51:22Z",
   "sha256": "a26365417fa860833b03dcd64095c341b328fd7c72bddf10009c533b34d29f57",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-15.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-16.zip": {
   "bytes": 5384,
-  "fetched_at": "2026-12-19T17:09:20Z",
+  "fetched_at": "2026-12-19T18:51:22Z",
   "sha256": "33033dd0329d14b92c026c966e50590124fbcb0ffc15598d2d68402ac0c0db47",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-16.zip"
  },
  "daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-17.zip": {
   "bytes": 5409,
-  "fetched_at": "2026-12-19T17:09:21Z",
+  "fetched_at": "2026-12-19T18:51:22Z",
   "sha256": "46128488b9d465088c635b9720615a77f153732e3b0cd5f9def4b97a7f8d69b6",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/15m/ETHUSDT-15m-2026-12-17.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-01.zip": {
   "bytes": 67702,
-  "fetched_at": "2026-12-19T17:10:06Z",
+  "fetched_at": "2026-12-19T18:52:08Z",
   "sha256": "d881d9c9b4a7457dfb8e749e8389125198b505b4e60caac5d47a554f4e9f362a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-01.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-02.zip": {
   "bytes": 66702,
-  "fetched_at": "2026-12-19T17:10:07Z",
+  "fetched_at": "2026-12-19T18:52:08Z",
   "sha256": "335bd76fb001582310f6ba9219846bfbd41f53b49888235ea3d8c25711eef484",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-02.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-03.zip": {
   "bytes": 70650,
-  "fetched_at": "2026-12-19T17:10:07Z",
+  "fetched_at": "2026-12-19T18:52:09Z",
   "sha256": "2931dbd699fe71c16c5acdf38081d08906b9ec9ef54fe90bf93fdc241356942f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-03.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-04.zip": {
   "bytes": 70903,
-  "fetched_at": "2026-12-19T17:10:07Z",
+  "fetched_at": "2026-12-19T18:52:09Z",
   "sha256": "1969f1836c4a0b4ebeccda0864bd72beafaa720c662c10f0c966812d6583afd1",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-04.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-05.zip": {
   "bytes": 72020,
-  "fetched_at": "2026-12-19T17:10:07Z",
+  "fetched_at": "2026-12-19T18:52:09Z",
   "sha256": "909fd7f442c3def2b97e098be7623797b7bab63c32b956938bcca1ff3b814415",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-05.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-06.zip": {
   "bytes": 69063,
-  "fetched_at": "2026-12-19T17:10:08Z",
+  "fetched_at": "2026-12-19T18:52:09Z",
   "sha256": "32c3d857fe349f90c67b33b186aeaad4c39d321cb97ea07915171786bd145f2e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-06.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-07.zip": {
   "bytes": 68893,
-  "fetched_at": "2026-12-19T17:10:08Z",
+  "fetched_at": "2026-12-19T18:52:10Z",
   "sha256": "861ede55eeb38d855fa908168b9f7014c6cb15ee612f1866e27341840720e0f9",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-07.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-08.zip": {
   "bytes": 67445,
-  "fetched_at": "2026-12-19T17:10:08Z",
+  "fetched_at": "2026-12-19T18:52:10Z",
   "sha256": "95decdcf7dc8fe2629602b47ac665fd2b1b4a2710f4cac3411b16b5bdf4a8801",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-08.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-09.zip": {
   "bytes": 68361,
-  "fetched_at": "2026-12-19T17:10:09Z",
+  "fetched_at": "2026-12-19T18:52:10Z",
   "sha256": "909f22a7625e4cf89cae7a02ffae1d329ca959ffc572711b7c4968c3a3c1989d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-09.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-10.zip": {
   "bytes": 67161,
-  "fetched_at": "2026-12-19T17:10:09Z",
+  "fetched_at": "2026-12-19T18:52:10Z",
   "sha256": "28f998dc92c21f06d4159c447efcf3a0cf2b9f23cdc2b5e909ebd28c837950a4",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-10.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-11.zip": {
   "bytes": 66631,
-  "fetched_at": "2026-12-19T17:10:09Z",
+  "fetched_at": "2026-12-19T18:52:11Z",
   "sha256": "46bef632adb3bfd5b1b1f5cf2bd1155c8a12edef8d7d20c28bfa43c38207e964",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-11.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-12.zip": {
   "bytes": 64041,
-  "fetched_at": "2026-12-19T17:10:09Z",
+  "fetched_at": "2026-12-19T18:52:11Z",
   "sha256": "fa55b93d4e4d6d7879fdc88299325ceb4c83439bc7f31f61ed547f8a470de67e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-12.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-13.zip": {
   "bytes": 65580,
-  "fetched_at": "2026-12-19T17:10:10Z",
+  "fetched_at": "2026-12-19T18:52:11Z",
   "sha256": "7ca4fa3df61a73e8ee2dc9ec559d24a3cb46c9ee3858e6fb64138c37c2f56fb6",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-13.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-14.zip": {
   "bytes": 67078,
-  "fetched_at": "2026-12-19T17:10:10Z",
+  "fetched_at": "2026-12-19T18:52:11Z",
   "sha256": "b9f9404072d4d3417e3c628ab8e09c0526530b4381b91b3e3e35164ec3491475",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-14.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-15.zip": {
   "bytes": 67641,
-  "fetched_at": "2026-12-19T17:10:10Z",
+  "fetched_at": "2026-12-19T18:52:11Z",
   "sha256": "c5324b8ba7b7a884de51329294ee2daf0116b9b9faee69a55ddae367a5826a4c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-15.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-16.zip": {
   "bytes": 67756,
-  "fetched_at": "2026-12-19T17:10:10Z",
+  "fetched_at": "2026-12-19T18:52:12Z",
   "sha256": "2c2ce97112e1459355f3e55527289cfb659d5e57affb44e5476ef91e01375b36",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-16.zip"
  },
  "daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-17.zip": {
   "bytes": 68024,
-  "fetched_at": "2026-12-19T17:10:11Z",
+  "fetched_at": "2026-12-19T18:52:12Z",
   "sha256": "6d62cd19b1be01dca5e6983f11685b502ef0cbaebd3fdaf973d957e5b2871912",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-17.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-01.zip": {
   "bytes": 4555,
-  "fetched_at": "2026-12-19T17:08:48Z",
+  "fetched_at": "2026-12-19T18:50:47Z",
   "sha256": "7b056d528db4edc21c6ab85dba341467b95dc9f7654569fa3bd13362704685ea",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-01.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-02.zip": {
   "bytes": 4504,
-  "fetched_at": "2026-12-19T17:08:49Z",
+  "fetched_at": "2026-12-19T18:50:48Z",
   "sha256": "0035734b716137a0b80f08779cd4d9caa6b727b0f94351c205b86b4ae143ae49",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-02.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-03.zip": {
   "bytes": 4709,
-  "fetched_at": "2026-12-19T17:08:49Z",
+  "fetched_at": "2026-12-19T18:50:48Z",
   "sha256": "5f636ed747a61f5cc18d7f766cea1de3061d8e8c957d9be2bd22dda07b46182c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-03.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-04.zip": {
   "bytes": 4698,
-  "fetched_at": "2026-12-19T17:08:49Z",
+  "fetched_at": "2026-12-19T18:50:48Z",
   "sha256": "6ec7822cf18883e560679376269388ecb8e3a9a9b4d3b98dddaf00dfdc1e4bec",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-04.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-05.zip": {
   "bytes": 4735,
-  "fetched_at": "2026-12-19T17:08:49Z",
+  "fetched_at": "2026-12-19T18:50:48Z",
   "sha256": "07e54dcaaf1e58dd1436c92440429659e14a7d06ab85bf82de4699091fa9b17f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-05.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-06.zip": {
   "bytes": 4564,
-  "fetched_at": "2026-12-19T17:08:49Z",
+  "fetched_at": "2026-12-19T18:50:48Z",
   "sha256": "02190154ef7bd5f3837b71f2b493d444a0ce0b1828907b44adac9898c826da13",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-06.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-07.zip": {
   "bytes": 4497,
-  "fetched_at": "2026-12-19T17:08:50Z",
+  "fetched_at": "2026-12-19T18:50:48Z",
   "sha256": "8a9ce694e6ea6bf99b834c3a7a353e11a03228986602f97e1cba972aa6bccc08",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-07.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-08.zip": {
   "bytes": 4485,
-  "fetched_at": "2026-12-19T17:08:50Z",
+  "fetched_at": "2026-12-19T18:50:49Z",
   "sha256": "030e985f84e98b136fbc598b5c772bb27bba15c18ec6cf94a61a430e0fbc36f8",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-08.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-09.zip": {
   "bytes": 4568,
-  "fetched_at": "2026-12-19T17:08:50Z",
+  "fetched_at": "2026-12-19T18:50:49Z",
   "sha256": "f9ffa5fc0e2261ce33f51efa55f2141556ab1d2180a48d1906476363daa0f01f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-09.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-10.zip": {
   "bytes": 4447,
-  "fetched_at": "2026-12-19T17:08:50Z",
+  "fetched_at": "2026-12-19T18:50:49Z",
   "sha256": "ff4c199228146668c4eb7bb2ef8016af7332817e9426ce0cb7794f4004cd3379",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-10.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-11.zip": {
   "bytes": 4527,
-  "fetched_at": "2026-12-19T17:08:50Z",
+  "fetched_at": "2026-12-19T18:50:50Z",
   "sha256": "32ba161d5d6ca306aac70a40dbbc3e18b0b3cafb6eebf6ec03604f0d1962ac3d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-11.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-12.zip": {
   "bytes": 4382,
-  "fetched_at": "2026-12-19T17:08:50Z",
+  "fetched_at": "2026-12-19T18:50:50Z",
   "sha256": "ccd12dce971fb299ef8cb196131a67e18f43fe536c3498cbe16e8a34c0a19c30",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-12.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-13.zip": {
   "bytes": 4297,
-  "fetched_at": "2026-12-19T17:08:51Z",
+  "fetched_at": "2026-12-19T18:50:50Z",
   "sha256": "c9239e760492827ea072903d2e4f8105509a235c3694ae8733459199fc52808f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-13.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-14.zip": {
   "bytes": 4521,
-  "fetched_at": "2026-12-19T17:08:51Z",
+  "fetched_at": "2026-12-19T18:50:50Z",
   "sha256": "ec31e57e5de440d8e195ccbf30dd0aa62ce927bc1497319efb8915f419df169c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-14.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-15.zip": {
   "bytes": 4516,
-  "fetched_at": "2026-12-19T17:08:51Z",
+  "fetched_at": "2026-12-19T18:50:51Z",
   "sha256": "26b7653d9d03d0c4a67e62f94a8f1faf308e22e2c2d99b008ed12611aa2b7d02",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-15.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-16.zip": {
   "bytes": 4493,
-  "fetched_at": "2026-12-19T17:08:51Z",
+  "fetched_at": "2026-12-19T18:50:51Z",
   "sha256": "263c61bb29591248c09abb1f44e6ff6ac818080ba36cc0c93b2c3ec4de51bfbc",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-16.zip"
  },
  "daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-17.zip": {
   "bytes": 4550,
-  "fetched_at": "2026-12-19T17:08:51Z",
+  "fetched_at": "2026-12-19T18:50:51Z",
   "sha256": "332fb816a3f90632e538999256995741442a82086d33d7e2d6e396b11d96648d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/15m/LINKUSDT-15m-2026-12-17.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-01.zip": {
   "bytes": 55128,
-  "fetched_at": "2026-12-19T17:09:33Z",
+  "fetched_at": "2026-12-19T18:51:35Z",
   "sha256": "fb9eb0f07c8239564cf66383dd21ebb22c0051400bc9a67f1be72bf4dfc921c6",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-01.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-02.zip": {
   "bytes": 53465,
-  "fetched_at": "2026-12-19T17:09:33Z",
+  "fetched_at": "2026-12-19T18:51:36Z",
   "sha256": "14a0a333524322213bfeccc492fce5a531b771f12c483ceb253ee680a0419429",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-02.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-03.zip": {
   "bytes": 57895,
-  "fetched_at": "2026-12-19T17:09:34Z",
+  "fetched_at": "2026-12-19T18:51:36Z",
   "sha256": "3f653bc5e2333b706177c8895cbe3cf78ab7a722baad32112fa949beee70b264",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-03.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-04.zip": {
   "bytes": 57451,
-  "fetched_at": "2026-12-19T17:09:34Z",
+  "fetched_at": "2026-12-19T18:51:36Z",
   "sha256": "aa0b9864e6e7b0fef9a51ce0782797767baccd11359f4308ab65aa9ebf515192",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-04.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-05.zip": {
   "bytes": 58884,
-  "fetched_at": "2026-12-19T17:09:34Z",
+  "fetched_at": "2026-12-19T18:51:36Z",
   "sha256": "c98c36200a4468763c3b67039e4d73a5bd63bde76b6bec1250c21210077dcc26",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-05.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-06.zip": {
   "bytes": 55478,
-  "fetched_at": "2026-12-19T17:09:34Z",
+  "fetched_at": "2026-12-19T18:51:36Z",
   "sha256": "750bab411de275eb9090414017b411881e60ece022a5339aede88f59e52d088a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-06.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-07.zip": {
   "bytes": 54678,
-  "fetched_at": "2026-12-19T17:09:35Z",
+  "fetched_at": "2026-12-19T18:51:37Z",
   "sha256": "2e6b25cf65d82cb2f1fe586edf640337549130324ec4496c74a50331058b5d0a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-07.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-08.zip": {
   "bytes": 53942,
-  "fetched_at": "2026-12-19T17:09:35Z",
+  "fetched_at": "2026-12-19T18:51:37Z",
   "sha256": "5e31c237bb9cdea5cdb40a5cb62661a0eb4a3852861fb284151b9b7911c798be",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-08.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-09.zip": {
   "bytes": 54955,
-  "fetched_at": "2026-12-19T17:09:35Z",
+  "fetched_at": "2026-12-19T18:51:37Z",
   "sha256": "8816bd956cda26ec692c7fb0b12938ee179b1b14ab4c48367aa36c664e6d0994",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-09.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-10.zip": {
   "bytes": 53350,
-  "fetched_at": "2026-12-19T17:09:35Z",
+  "fetched_at": "2026-12-19T18:51:37Z",
   "sha256": "5fc43edd332b8312d2d3de65d3199e1a0aa08b3e76c72da309ae930dd3ab5548",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-10.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-11.zip": {
   "bytes": 53832,
-  "fetched_at": "2026-12-19T17:09:35Z",
+  "fetched_at": "2026-12-19T18:51:38Z",
   "sha256": "6a76067dc102ac2db5eae56410bfd3f3dbd4630d116c9bb66fd4da6329dc956d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-11.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-12.zip": {
   "bytes": 50232,
-  "fetched_at": "2026-12-19T17:09:35Z",
+  "fetched_at": "2026-12-19T18:51:38Z",
   "sha256": "30dea91a762630d7d1890b9bd739e048ec78d87a9f1842bade86989f28fa9ed3",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-12.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-13.zip": {
   "bytes": 49143,
-  "fetched_at": "2026-12-19T17:09:36Z",
+  "fetched_at": "2026-12-19T18:51:38Z",
   "sha256": "d9593f640140fd92abf6746cce9a1387ab55e0c9beba4135b21ee18d1e282e9e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-13.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-14.zip": {
   "bytes": 54158,
-  "fetched_at": "2026-12-19T17:09:36Z",
+  "fetched_at": "2026-12-19T18:51:38Z",
   "sha256": "3541ec918fd5d611042977406b695f058028eb0d85bcfaed23780a4b5cb20d38",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-14.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-15.zip": {
   "bytes": 54594,
-  "fetched_at": "2026-12-19T17:09:36Z",
+  "fetched_at": "2026-12-19T18:51:39Z",
   "sha256": "e9d05018c283548eadaccee8708758c564ddbffce0915f7227dd553277b0dc27",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-15.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-16.zip": {
   "bytes": 53894,
-  "fetched_at": "2026-12-19T17:09:36Z",
+  "fetched_at": "2026-12-19T18:51:39Z",
   "sha256": "56c12bca42caf68149d4c934c3d4f1ee06998416c89a64929d2e06189d837d07",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-16.zip"
  },
  "daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-17.zip": {
   "bytes": 54339,
-  "fetched_at": "2026-12-19T17:09:36Z",
+  "fetched_at": "2026-12-19T18:51:39Z",
   "sha256": "f5a39448d779ff490bd2baf20c9ac361a0bf6460a6146e6e287b1ee442cdd2ec",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LINKUSDT/1m/LINKUSDT-1m-2026-12-17.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-01.zip": {
   "bytes": 4439,
-  "fetched_at": "2026-12-19T17:09:03Z",
+  "fetched_at": "2026-12-19T18:51:03Z",
   "sha256": "8e42c4e9c9401fcb1b7087efa87e9275527bfd217e92024c5fab1e0802ad890c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-01.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-02.zip": {
   "bytes": 4441,
-  "fetched_at": "2026-12-19T17:09:03Z",
+  "fetched_at": "2026-12-19T18:51:04Z",
   "sha256": "bf9ac7f77708947024195973861d58092f467b5da5a06723f5ae5f2968760ea7",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-02.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-03.zip": {
   "bytes": 4616,
-  "fetched_at": "2026-12-19T17:09:04Z",
+  "fetched_at": "2026-12-19T18:51:04Z",
   "sha256": "4b880688cb0c13a6baa85e766dc729530126b248281d0a13d89034b4968a65f8",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-03.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-04.zip": {
   "bytes": 4611,
-  "fetched_at": "2026-12-19T17:09:04Z",
+  "fetched_at": "2026-12-19T18:51:04Z",
   "sha256": "2bcd442023f5f0269505198c01406b9665d8870a3e48af756ae1beb7556473de",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-04.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-05.zip": {
   "bytes": 4699,
-  "fetched_at": "2026-12-19T17:09:04Z",
+  "fetched_at": "2026-12-19T18:51:05Z",
   "sha256": "bb37ba2a3bb990533847ace97c96366b8899e2e093d5100ef9423aa4e2a5980a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-05.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-06.zip": {
   "bytes": 4589,
-  "fetched_at": "2026-12-19T17:09:04Z",
+  "fetched_at": "2026-12-19T18:51:05Z",
   "sha256": "891374a1e720d5a2692cad7904d19c02951a920933a23013b4e3047d7bdd4124",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-06.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-07.zip": {
   "bytes": 4557,
-  "fetched_at": "2026-12-19T17:09:04Z",
+  "fetched_at": "2026-12-19T18:51:05Z",
   "sha256": "bd8ca8cd9852ee1d9919c1a91cb7145d67461cdb2698cde1d4b03b1e48a073be",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-07.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-08.zip": {
   "bytes": 4526,
-  "fetched_at": "2026-12-19T17:09:05Z",
+  "fetched_at": "2026-12-19T18:51:06Z",
   "sha256": "decbd85e31a04e691f5521c51d66976b1e025b89553d12794f4cc4c51feebec4",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-08.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-09.zip": {
   "bytes": 4515,
-  "fetched_at": "2026-12-19T17:09:05Z",
+  "fetched_at": "2026-12-19T18:51:06Z",
   "sha256": "29ac67381dff2d1d610c62108c63a5d83a982410744d9046a93b2d17ff19db8b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-09.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-10.zip": {
   "bytes": 4529,
-  "fetched_at": "2026-12-19T17:09:05Z",
+  "fetched_at": "2026-12-19T18:51:06Z",
   "sha256": "aed7f4d2beda9f7d27f46ae65fe3155f3cbc0157c70fca74343c0c5c091bc19a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-10.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-11.zip": {
   "bytes": 4628,
-  "fetched_at": "2026-12-19T17:09:05Z",
+  "fetched_at": "2026-12-19T18:51:06Z",
   "sha256": "71e90fed88f13451b75949e6db688d376e8846e2d97f0d5df95bac3fe9aa452b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-11.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-12.zip": {
   "bytes": 4542,
-  "fetched_at": "2026-12-19T17:09:05Z",
+  "fetched_at": "2026-12-19T18:51:06Z",
   "sha256": "5ca6efb1e1dff524911932bb517d1227693ac52fa08ce7a001a330edef91071f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-12.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-13.zip": {
   "bytes": 4503,
-  "fetched_at": "2026-12-19T17:09:06Z",
+  "fetched_at": "2026-12-19T18:51:06Z",
   "sha256": "4ee238bb737b1c3046766ad0c4fb14f32b57d82531a36f4920dacb0bd8d68fd8",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-13.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-14.zip": {
   "bytes": 4514,
-  "fetched_at": "2026-12-19T17:09:06Z",
+  "fetched_at": "2026-12-19T18:51:07Z",
   "sha256": "8d1bd1a28b62df917e31563e8b910e6d81555d5e7551ce2515a4ee8b42b7254a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-14.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-15.zip": {
   "bytes": 4589,
-  "fetched_at": "2026-12-19T17:09:06Z",
+  "fetched_at": "2026-12-19T18:51:07Z",
   "sha256": "a574141c0f72bb96c51e960a93983c4d7e2b4a95f7c2be20bbd957b0899cd3cd",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-15.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-16.zip": {
   "bytes": 4599,
-  "fetched_at": "2026-12-19T17:09:06Z",
+  "fetched_at": "2026-12-19T18:51:07Z",
   "sha256": "f072a33179a4341e32445439a172e35b6f256acfa3ce80b0ec7915e4b3131ffc",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-16.zip"
  },
  "daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-17.zip": {
   "bytes": 4565,
-  "fetched_at": "2026-12-19T17:09:06Z",
+  "fetched_at": "2026-12-19T18:51:07Z",
   "sha256": "8b7d32c431406cecb4ce0381c92eed3eb508f974aa05895b5011e972cdef35b9",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/15m/LTCUSDT-15m-2026-12-17.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-01.zip": {
   "bytes": 53323,
-  "fetched_at": "2026-12-19T17:09:49Z",
+  "fetched_at": "2026-12-19T18:51:51Z",
   "sha256": "5d522aa26120118bcaac28594542833851f114663031fde8546cbd324e23fa08",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-01.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-02.zip": {
   "bytes": 52869,
-  "fetched_at": "2026-12-19T17:09:50Z",
+  "fetched_at": "2026-12-19T18:51:52Z",
   "sha256": "e287a9990935aa96bf907f202482fcea4c8b23697a13c9659f6795c2974bdb0e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-02.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-03.zip": {
   "bytes": 56517,
-  "fetched_at": "2026-12-19T17:09:50Z",
+  "fetched_at": "2026-12-19T18:51:52Z",
   "sha256": "fdea1d0538acf5c261a0c97a1da4f08333e10c6c843560c130ce564e80cb7a34",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-03.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-04.zip": {
   "bytes": 56273,
-  "fetched_at": "2026-12-19T17:09:50Z",
+  "fetched_at": "2026-12-19T18:51:52Z",
   "sha256": "f03472b671190c565cdfb58da1d532201722c90701f9ef74ef6390cb747eee38",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-04.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-05.zip": {
   "bytes": 57792,
-  "fetched_at": "2026-12-19T17:09:50Z",
+  "fetched_at": "2026-12-19T18:51:52Z",
   "sha256": "e5bae15a446167609003ca371fd3324564e930423a7b54f44016101828362cb3",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-05.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-06.zip": {
   "bytes": 56003,
-  "fetched_at": "2026-12-19T17:09:51Z",
+  "fetched_at": "2026-12-19T18:51:52Z",
   "sha256": "d427a7b31ae18f4ae7a72378ee64aeb055dc61910da1f8ad47945d9c27644329",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-06.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-07.zip": {
   "bytes": 55773,
-  "fetched_at": "2026-12-19T17:09:51Z",
+  "fetched_at": "2026-12-19T18:51:53Z",
   "sha256": "106cae8a7de486a04eb3071f11796eacaf8c2a487bdd89aa58f13a6d3d408a1a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-07.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-08.zip": {
   "bytes": 54508,
-  "fetched_at": "2026-12-19T17:09:51Z",
+  "fetched_at": "2026-12-19T18:51:53Z",
   "sha256": "d01c0048a5e5ae24c1e74f3a11cca70fc9273208105cd71c0c5f39e2be933dfd",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-08.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-09.zip": {
   "bytes": 54290,
-  "fetched_at": "2026-12-19T17:09:51Z",
+  "fetched_at": "2026-12-19T18:51:54Z",
   "sha256": "fcfc58d00fab55bba1218f6274d51fa7e1f3bcfee2e02f704e3ae445b0cda828",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-09.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-10.zip": {
   "bytes": 54445,
-  "fetched_at": "2026-12-19T17:09:51Z",
+  "fetched_at": "2026-12-19T18:51:54Z",
   "sha256": "7b6be8cef5a95b0474785ab9444e8c0639c0b9674f9445eefe39058d88472571",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-10.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-11.zip": {
   "bytes": 57039,
-  "fetched_at": "2026-12-19T17:09:52Z",
+  "fetched_at": "2026-12-19T18:51:54Z",
   "sha256": "2227749b76b93956f474d52eede27b51ad5242f399643185838a6f27efb43ffc",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-11.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-12.zip": {
   "bytes": 55024,
-  "fetched_at": "2026-12-19T17:09:52Z",
+  "fetched_at": "2026-12-19T18:51:54Z",
   "sha256": "9da01a388b2db31fe0de4b6d8022207b607db069022a3d3377b2c293cf3bfe9a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-12.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-13.zip": {
   "bytes": 54224,
-  "fetched_at": "2026-12-19T17:09:52Z",
+  "fetched_at": "2026-12-19T18:51:55Z",
   "sha256": "284af017cf6ec8202e09d5b101cd6320ccf0e10b90d36dc68809ad9bc648ab37",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-13.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-14.zip": {
   "bytes": 54703,
-  "fetched_at": "2026-12-19T17:09:52Z",
+  "fetched_at": "2026-12-19T18:51:55Z",
   "sha256": "51b995a1e384b5546c5b5a246c9d637bc631d73f91f8192c971f65760bc59b67",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-14.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-15.zip": {
   "bytes": 55826,
-  "fetched_at": "2026-12-19T17:09:53Z",
+  "fetched_at": "2026-12-19T18:51:55Z",
   "sha256": "bf7463e87427596501bcf3b3640d6d3df369f4b4146619ba91a482729a6bf8b6",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-15.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-16.zip": {
   "bytes": 56449,
-  "fetched_at": "2026-12-19T17:09:53Z",
+  "fetched_at": "2026-12-19T18:51:55Z",
   "sha256": "6a5c623b6423a797b29cd3ea4079e9b954001698f0acdbbb184c764c19195502",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-16.zip"
  },
  "daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-17.zip": {
   "bytes": 55498,
-  "fetched_at": "2026-12-19T17:09:54Z",
+  "fetched_at": "2026-12-19T18:51:56Z",
   "sha256": "2e489f5e5c6639377be9cab420bfb1a1d0f02cf05f5ed62d2890e1d40b89a51c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/LTCUSDT/1m/LTCUSDT-1m-2026-12-17.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-01.zip": {
   "bytes": 4448,
-  "fetched_at": "2026-12-19T17:08:52Z",
+  "fetched_at": "2026-12-19T18:50:51Z",
   "sha256": "5623dac82e630f4131bae8ad0859a3c552cde58cd3e6eec964dffce78edc4029",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-01.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-02.zip": {
   "bytes": 4404,
-  "fetched_at": "2026-12-19T17:08:52Z",
+  "fetched_at": "2026-12-19T18:50:52Z",
   "sha256": "2b9657427f89843b8628845f40a1667730cdfb3216fe00be8504ac42d576b0b3",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-02.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-03.zip": {
   "bytes": 4692,
-  "fetched_at": "2026-12-19T17:08:52Z",
+  "fetched_at": "2026-12-19T18:50:52Z",
   "sha256": "6bcdb0faa773b720cfc34c9135af7cbc46752f09e817cc98d47552577e85b21d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-03.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-04.zip": {
   "bytes": 4613,
-  "fetched_at": "2026-12-19T17:08:52Z",
+  "fetched_at": "2026-12-19T18:50:52Z",
   "sha256": "f8d7f7eb3294f0152bed15312a1f193db1da3f29cea3bdef8053123a3435068a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-04.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-05.zip": {
   "bytes": 4630,
-  "fetched_at": "2026-12-19T17:08:53Z",
+  "fetched_at": "2026-12-19T18:50:52Z",
   "sha256": "333d704f53b9ea34dfbcac4406c22241c2b2058a25313a416cac4fcaaf78cf66",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-05.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-06.zip": {
   "bytes": 4461,
-  "fetched_at": "2026-12-19T17:08:53Z",
+  "fetched_at": "2026-12-19T18:50:52Z",
   "sha256": "6baa3237abf84143a5969d19785e4bf2add177661cce6ebb58082fe07c2903ec",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-06.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-07.zip": {
   "bytes": 4475,
-  "fetched_at": "2026-12-19T17:08:53Z",
+  "fetched_at": "2026-12-19T18:50:53Z",
   "sha256": "0b76b3a931d84073ad4f49ef14c05627815390ebc7b857501523a34f7d4a0c2c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-07.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-08.zip": {
   "bytes": 4425,
-  "fetched_at": "2026-12-19T17:08:53Z",
+  "fetched_at": "2026-12-19T18:50:53Z",
   "sha256": "3d42f08fe9d5c5f02ea91df160c2df60bf4569e5d23626e164d2e5ebfeeb970d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-08.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-09.zip": {
   "bytes": 4501,
-  "fetched_at": "2026-12-19T17:08:53Z",
+  "fetched_at": "2026-12-19T18:50:53Z",
   "sha256": "63b26be9842ab0f8af71308c9f627c1f35b5c92b5854e0d6ca701710fa9d4ab7",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-09.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-10.zip": {
   "bytes": 4393,
-  "fetched_at": "2026-12-19T17:08:54Z",
+  "fetched_at": "2026-12-19T18:50:53Z",
   "sha256": "a6c13a922ff2c6e976588f92ffb2b2b484f55346da0352e3bbcb2ad6c1ffd846",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-10.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-11.zip": {
   "bytes": 4332,
-  "fetched_at": "2026-12-19T17:08:54Z",
+  "fetched_at": "2026-12-19T18:50:54Z",
   "sha256": "a6bea4699f05a53c82e8704e941b18d671c96efa518d4c74064ed0e7ce9519a6",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-11.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-12.zip": {
   "bytes": 4271,
-  "fetched_at": "2026-12-19T17:08:54Z",
+  "fetched_at": "2026-12-19T18:50:54Z",
   "sha256": "8f716207246d5784ee8f56c75b0b80ea158be84e5378dee0292f41c32299d327",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-12.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-13.zip": {
   "bytes": 4174,
-  "fetched_at": "2026-12-19T17:08:54Z",
+  "fetched_at": "2026-12-19T18:50:54Z",
   "sha256": "38868eef88d692fb9b3e44b9b2baee4b668419345db3b1f51713a329aeca93bf",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-13.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-14.zip": {
   "bytes": 4370,
-  "fetched_at": "2026-12-19T17:08:55Z",
+  "fetched_at": "2026-12-19T18:50:54Z",
   "sha256": "e572530d66490f8ddc6a3d9b710a94689f058c8dd6b16be4c1122f850692e269",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-14.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-15.zip": {
   "bytes": 4410,
-  "fetched_at": "2026-12-19T17:08:55Z",
+  "fetched_at": "2026-12-19T18:50:55Z",
   "sha256": "38965999dc161104664cfbdda78c62bc2ec157b62cf2dfdc85c7426a4a13a471",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-15.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-16.zip": {
   "bytes": 4403,
-  "fetched_at": "2026-12-19T17:08:55Z",
+  "fetched_at": "2026-12-19T18:50:55Z",
   "sha256": "b6c33733b62647125d6609192436d211339d9a8839383c721b529cadb2038108",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-16.zip"
  },
  "daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-17.zip": {
   "bytes": 4331,
-  "fetched_at": "2026-12-19T17:08:55Z",
+  "fetched_at": "2026-12-19T18:50:55Z",
   "sha256": "2052fcd186e76dc4546d598b5b10309a757877516cc9a5de7524a53fce3dd3b2",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/15m/NEARUSDT-15m-2026-12-17.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-01.zip": {
   "bytes": 53891,
-  "fetched_at": "2026-12-19T17:09:37Z",
+  "fetched_at": "2026-12-19T18:51:40Z",
   "sha256": "7326e74f52265ce507db6e4336ed83c720305988919e86a7409b6070b4772fd7",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-01.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-02.zip": {
   "bytes": 52939,
-  "fetched_at": "2026-12-19T17:09:37Z",
+  "fetched_at": "2026-12-19T18:51:40Z",
   "sha256": "4389ff1475683487e8440128adccd62ba9986efc05a190e5f902dad204d5406c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-02.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-03.zip": {
   "bytes": 57979,
-  "fetched_at": "2026-12-19T17:09:37Z",
+  "fetched_at": "2026-12-19T18:51:40Z",
   "sha256": "c03d937abfa6feeccba47ab2c8018fdfb36bdd4f9b7004b21437417b480b1931",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-03.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-04.zip": {
   "bytes": 56725,
-  "fetched_at": "2026-12-19T17:09:37Z",
+  "fetched_at": "2026-12-19T18:51:40Z",
   "sha256": "6a925b4e9d551e2d30f90542bca614dc959885fbca6cf2436684215741ee2f3e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-04.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-05.zip": {
   "bytes": 57294,
-  "fetched_at": "2026-12-19T17:09:38Z",
+  "fetched_at": "2026-12-19T18:51:40Z",
   "sha256": "a15c400057d02d4543f5bc7a598afc198514cadad87583a3010e2ddb8678c06b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-05.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-06.zip": {
   "bytes": 54120,
-  "fetched_at": "2026-12-19T17:09:38Z",
+  "fetched_at": "2026-12-19T18:51:41Z",
   "sha256": "0c465eca48c6ca8636653a24fa36151a7b5395481ad8f85a64fc55842b604f4e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-06.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-07.zip": {
   "bytes": 54163,
-  "fetched_at": "2026-12-19T17:09:38Z",
+  "fetched_at": "2026-12-19T18:51:41Z",
   "sha256": "8cbd9ad410d9be21ad1777b580f8e9f8bc79f282b816d23a83f9200008d74c4d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-07.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-08.zip": {
   "bytes": 53336,
-  "fetched_at": "2026-12-19T17:09:39Z",
+  "fetched_at": "2026-12-19T18:51:41Z",
   "sha256": "1fb74473d38fb1f9b0548c7634ccc8acd3e7cfd988e00821d42e811d50cfe6a1",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-08.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-09.zip": {
   "bytes": 53973,
-  "fetched_at": "2026-12-19T17:09:39Z",
+  "fetched_at": "2026-12-19T18:51:42Z",
   "sha256": "11bb170f9087738f656171fbe9fe98835c9485ff34cb933423b4495fd98da334",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-09.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-10.zip": {
   "bytes": 52376,
-  "fetched_at": "2026-12-19T17:09:39Z",
+  "fetched_at": "2026-12-19T18:51:42Z",
   "sha256": "8ca1c015b66e865b45cb7bae6f1840b47d600d0f94ded20f93a959b53b3d8e31",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-10.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-11.zip": {
   "bytes": 51291,
-  "fetched_at": "2026-12-19T17:09:39Z",
+  "fetched_at": "2026-12-19T18:51:42Z",
   "sha256": "bcdba528756d8d3875af416d14b6bc5b0f02e083c6a5aba22b9dbf0a7658523c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-11.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-12.zip": {
   "bytes": 49129,
-  "fetched_at": "2026-12-19T17:09:40Z",
+  "fetched_at": "2026-12-19T18:51:42Z",
   "sha256": "3d4b1fb492bc7acf8180da3bb5259bfab997fcaeddca7e12bf13b1deced4157e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-12.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-13.zip": {
   "bytes": 48635,
-  "fetched_at": "2026-12-19T17:09:40Z",
+  "fetched_at": "2026-12-19T18:51:43Z",
   "sha256": "0651ac4c6b0d28483ced27457963b8842854b48c6cabcb2e14644222b03108e1",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-13.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-14.zip": {
   "bytes": 51850,
-  "fetched_at": "2026-12-19T17:09:40Z",
+  "fetched_at": "2026-12-19T18:51:43Z",
   "sha256": "a65b3cc6a156fc7966896d6b35753a586e20be79df0861e8cc7e90a2015efb4b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-14.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-15.zip": {
   "bytes": 52681,
-  "fetched_at": "2026-12-19T17:09:40Z",
+  "fetched_at": "2026-12-19T18:51:43Z",
   "sha256": "9b74df3bd6e366e04a2d287c32df27939f00abfa54aa4b9f336b7c65634c8b4a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-15.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-16.zip": {
   "bytes": 52137,
-  "fetched_at": "2026-12-19T17:09:40Z",
+  "fetched_at": "2026-12-19T18:51:43Z",
   "sha256": "a16a55a393927ce707ee53569def77c7748aeb8d6423cec61446a4ade4b156e3",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-16.zip"
  },
  "daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-17.zip": {
   "bytes": 51155,
-  "fetched_at": "2026-12-19T17:09:41Z",
+  "fetched_at": "2026-12-19T18:51:44Z",
   "sha256": "edc54b64b27cff8548dfff85a2229c53963f5def1eb60767a83df727136b1e5f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/NEARUSDT/1m/NEARUSDT-1m-2026-12-17.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-01.zip": {
   "bytes": 4782,
-  "fetched_at": "2026-12-19T17:08:45Z",
+  "fetched_at": "2026-12-19T18:50:43Z",
   "sha256": "ba912bc75cdaceb6933652eaa84a718961cd3c7dcfd93c8a77337ab69692db26",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-01.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-02.zip": {
   "bytes": 4762,
-  "fetched_at": "2026-12-19T17:08:45Z",
+  "fetched_at": "2026-12-19T18:50:43Z",
   "sha256": "0e10cb4e733e0d8ef1a3e7452421b73fd2c3e599de85afbe1d7a0461ca1ab2ff",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-02.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-03.zip": {
   "bytes": 5043,
-  "fetched_at": "2026-12-19T17:08:45Z",
+  "fetched_at": "2026-12-19T18:50:44Z",
   "sha256": "f565fce3060a229d17ca78009b8e625df603e6d709ace62d904450a76636500b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-03.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-04.zip": {
   "bytes": 5067,
-  "fetched_at": "2026-12-19T17:08:45Z",
+  "fetched_at": "2026-12-19T18:50:44Z",
   "sha256": "05d3bb36a5cce178f5dd0a177fccd4d87d9bea70246e0c066e6c9ac561df715b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-04.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-05.zip": {
   "bytes": 5033,
-  "fetched_at": "2026-12-19T17:08:45Z",
+  "fetched_at": "2026-12-19T18:50:44Z",
   "sha256": "72fffd41fbe375453fbac9646ca718a484aca3897a22b21bccf4c95c0d7c0a31",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-05.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-06.zip": {
   "bytes": 4962,
-  "fetched_at": "2026-12-19T17:08:46Z",
+  "fetched_at": "2026-12-19T18:50:45Z",
   "sha256": "5e2fcbed11e297a60dad75c7c3714b5826b3ae3c240aceedee958d972a5c95f7",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-06.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-07.zip": {
   "bytes": 4884,
-  "fetched_at": "2026-12-19T17:08:46Z",
+  "fetched_at": "2026-12-19T18:50:45Z",
   "sha256": "56ff9ab2c8b68ac8b80553a1093b40d9d0181d4f8ad471a8168939d1bea32f53",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-07.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-08.zip": {
   "bytes": 4795,
-  "fetched_at": "2026-12-19T17:08:46Z",
+  "fetched_at": "2026-12-19T18:50:45Z",
   "sha256": "c28efcb15f095f40c9d2904cc2ff2390d7a8176a0e6e533aba50000ab496689e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-08.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-09.zip": {
   "bytes": 4886,
-  "fetched_at": "2026-12-19T17:08:46Z",
+  "fetched_at": "2026-12-19T18:50:45Z",
   "sha256": "f1123371c0e2cf91247340217a046275d07983a7116e903d4ee7cfa92156f1fa",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-09.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-10.zip": {
   "bytes": 4834,
-  "fetched_at": "2026-12-19T17:08:46Z",
+  "fetched_at": "2026-12-19T18:50:46Z",
   "sha256": "4d8fa6d09988a2c8311957eea61d66e0e3b1d7c6a0d78a1f99f6866f6160ff05",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-10.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-11.zip": {
   "bytes": 4855,
-  "fetched_at": "2026-12-19T17:08:47Z",
+  "fetched_at": "2026-12-19T18:50:46Z",
   "sha256": "8f07434f355fa4d2157b4ba0c2d6d455d70fd613f7926943b2fdd33eb21ce0ab",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-11.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-12.zip": {
   "bytes": 4701,
-  "fetched_at": "2026-12-19T17:08:47Z",
+  "fetched_at": "2026-12-19T18:50:46Z",
   "sha256": "a486c9da40a37c3ec1a6e4f367630d4544cf078cdecc65ffdc744a0040c8ecce",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-12.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-13.zip": {
   "bytes": 4699,
-  "fetched_at": "2026-12-19T17:08:47Z",
+  "fetched_at": "2026-12-19T18:50:46Z",
   "sha256": "1cf162c772892fa597676bbd09798e5889b081e00c81a413c62dcdec07875c7d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-13.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-14.zip": {
   "bytes": 4807,
-  "fetched_at": "2026-12-19T17:08:47Z",
+  "fetched_at": "2026-12-19T18:50:46Z",
   "sha256": "f7f3bf675d8a1026ef3c566ab8c945c5ac5df1a4a69351c40cd8f83aabc9bac2",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-14.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-15.zip": {
   "bytes": 4831,
-  "fetched_at": "2026-12-19T17:08:48Z",
+  "fetched_at": "2026-12-19T18:50:47Z",
   "sha256": "23971603167d527af326d2a4698bd68bb2c524479f92890689a185f2f9843fc7",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-15.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-16.zip": {
   "bytes": 4774,
-  "fetched_at": "2026-12-19T17:08:48Z",
+  "fetched_at": "2026-12-19T18:50:47Z",
   "sha256": "56f26c5a71b23989358a985665de5fde67473662688243e7637a261e78140e78",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-16.zip"
  },
  "daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-17.zip": {
   "bytes": 4847,
-  "fetched_at": "2026-12-19T17:08:48Z",
+  "fetched_at": "2026-12-19T18:50:47Z",
   "sha256": "f8bec8d187d823da204877c1b6d3f0338929343d19c226373429c1d568845e5e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/15m/SOLUSDT-15m-2026-12-17.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-01.zip": {
   "bytes": 58956,
-  "fetched_at": "2026-12-19T17:09:29Z",
+  "fetched_at": "2026-12-19T18:51:31Z",
   "sha256": "e47fc80f6bc5387b584e91583ce6f9ccf525bb463bd239ab6f09186487bbb82a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-01.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-02.zip": {
   "bytes": 58259,
-  "fetched_at": "2026-12-19T17:09:29Z",
+  "fetched_at": "2026-12-19T18:51:31Z",
   "sha256": "3a0d8e86365395ddd2a7824a212bef31255abbffb2f7641473ac62520971a660",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-02.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-03.zip": {
   "bytes": 63192,
-  "fetched_at": "2026-12-19T17:09:29Z",
+  "fetched_at": "2026-12-19T18:51:32Z",
   "sha256": "d3a33503596c4add7973fd1460d19af9efcdcb84164b63c59bd8e659c9fe50aa",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-03.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-04.zip": {
   "bytes": 63696,
-  "fetched_at": "2026-12-19T17:09:29Z",
+  "fetched_at": "2026-12-19T18:51:32Z",
   "sha256": "ddeb35d6b404ad88e7dc6e0d12a6ecd759f79037d9e773832d9c5704e883c276",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-04.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-05.zip": {
   "bytes": 63582,
-  "fetched_at": "2026-12-19T17:09:30Z",
+  "fetched_at": "2026-12-19T18:51:32Z",
   "sha256": "74016e61b8081c29fa710f0a0a3774fc3879ea12d3e3493670e6ed1b300e62f8",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-05.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-06.zip": {
   "bytes": 61419,
-  "fetched_at": "2026-12-19T17:09:30Z",
+  "fetched_at": "2026-12-19T18:51:32Z",
   "sha256": "1842f54b4cce9f462f0d60a367918c2a94b5ff034b64ab4ac5ed478155727f27",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-06.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-07.zip": {
   "bytes": 61173,
-  "fetched_at": "2026-12-19T17:09:30Z",
+  "fetched_at": "2026-12-19T18:51:32Z",
   "sha256": "dad5eddab5eb86b74d5250b267ba8bea2603ce704e4b9b48f5e92cf10c7aa131",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-07.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-08.zip": {
   "bytes": 59611,
-  "fetched_at": "2026-12-19T17:09:30Z",
+  "fetched_at": "2026-12-19T18:51:33Z",
   "sha256": "4aa0671f456b4995aea8d0c01fa6e81ab5309662b9db3326fdfc6d29e8a54132",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-08.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-09.zip": {
   "bytes": 60283,
-  "fetched_at": "2026-12-19T17:09:31Z",
+  "fetched_at": "2026-12-19T18:51:33Z",
   "sha256": "aa59238c77120c6734c445198a3985dc6730b9ab887ce5d1d78ad7b4e83ac1bb",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-09.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-10.zip": {
   "bytes": 59396,
-  "fetched_at": "2026-12-19T17:09:31Z",
+  "fetched_at": "2026-12-19T18:51:33Z",
   "sha256": "c1b324d066733be97369868dec1f855eefa86f25e0bbdd0152e0d15b46b0591b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-10.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-11.zip": {
   "bytes": 60075,
-  "fetched_at": "2026-12-19T17:09:31Z",
+  "fetched_at": "2026-12-19T18:51:34Z",
   "sha256": "f316dfc5dc889f18d45ee5c6b4aaf355c3f0108b66e5c6a8394503748af95d26",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-11.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-12.zip": {
   "bytes": 57195,
-  "fetched_at": "2026-12-19T17:09:31Z",
+  "fetched_at": "2026-12-19T18:51:34Z",
   "sha256": "98cf15b4ba91e422496c83a61a29ca2eae24bc3db106087bde45241f1524bea9",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-12.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-13.zip": {
   "bytes": 57241,
-  "fetched_at": "2026-12-19T17:09:31Z",
+  "fetched_at": "2026-12-19T18:51:34Z",
   "sha256": "749be7d7e265c02bacfd8615052f600056a787dd900d82000708f35c485012be",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-13.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-14.zip": {
   "bytes": 59120,
-  "fetched_at": "2026-12-19T17:09:32Z",
+  "fetched_at": "2026-12-19T18:51:35Z",
   "sha256": "3060ea39eac82bb8f4471cad43eb1fb98ada34c65865a4de5455d69fd865d0c9",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-14.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-15.zip": {
   "bytes": 59552,
-  "fetched_at": "2026-12-19T17:09:32Z",
+  "fetched_at": "2026-12-19T18:51:35Z",
   "sha256": "1419ff8e66b278ab56d69219d67de8d8afb3783518bdeea484150ecec0ab81c9",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-15.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-16.zip": {
   "bytes": 59086,
-  "fetched_at": "2026-12-19T17:09:32Z",
+  "fetched_at": "2026-12-19T18:51:35Z",
   "sha256": "1cc2163dbceac41009458019c3560fc3cc5743f0b658b9591935f483d5d12a86",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-16.zip"
  },
  "daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-17.zip": {
   "bytes": 58953,
-  "fetched_at": "2026-12-19T17:09:33Z",
+  "fetched_at": "2026-12-19T18:51:35Z",
   "sha256": "6c9d24295ddf96a70e0dce5682531a9e47822d349a264e1e1350b3f1074532e8",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-17.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-01.zip": {
   "bytes": 4577,
-  "fetched_at": "2026-12-19T17:08:40Z",
+  "fetched_at": "2026-12-19T18:50:39Z",
   "sha256": "31313f96e3e1a7a3fcf5825af36b49a5924cb0909067ac27cf719306c396126e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-01.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-02.zip": {
   "bytes": 4615,
-  "fetched_at": "2026-12-19T17:08:41Z",
+  "fetched_at": "2026-12-19T18:50:39Z",
   "sha256": "77f019bc8841e7eb416c41f6767e219a4c94d3176d7f1cbda4b1d928db375c39",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-02.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-03.zip": {
   "bytes": 4891,
-  "fetched_at": "2026-12-19T17:08:41Z",
+  "fetched_at": "2026-12-19T18:50:39Z",
   "sha256": "121d035b93bae14e6017b24dd0d525748a276229fe6a4373dcbbca367fdca44e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-03.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-04.zip": {
   "bytes": 4926,
-  "fetched_at": "2026-12-19T17:08:41Z",
+  "fetched_at": "2026-12-19T18:50:39Z",
   "sha256": "1af809f05cd710e5683b9943d65814cf16f41e034b6cad871d11e57dcab46f9b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-04.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-05.zip": {
   "bytes": 4940,
-  "fetched_at": "2026-12-19T17:08:41Z",
+  "fetched_at": "2026-12-19T18:50:40Z",
   "sha256": "d8e04b6801337a5b74c05cd31084fd6577178f833a678be6738df8912d8a2924",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-05.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-06.zip": {
   "bytes": 4780,
-  "fetched_at": "2026-12-19T17:08:41Z",
+  "fetched_at": "2026-12-19T18:50:40Z",
   "sha256": "965c0c00a09e202c9572958c8da29e9a1327226849884fe792116a1730e2c743",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-06.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-07.zip": {
   "bytes": 4785,
-  "fetched_at": "2026-12-19T17:08:42Z",
+  "fetched_at": "2026-12-19T18:50:40Z",
   "sha256": "aeac6c59879950556a501978ebb8b7cbac378d208a95369de29de373c28c0268",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-07.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-08.zip": {
   "bytes": 4670,
-  "fetched_at": "2026-12-19T17:08:42Z",
+  "fetched_at": "2026-12-19T18:50:41Z",
   "sha256": "7143ce6e0cb22853f649da40afb5f729775babf57fcabfd9c3b3a42c1463d090",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-08.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-09.zip": {
   "bytes": 4730,
-  "fetched_at": "2026-12-19T17:08:42Z",
+  "fetched_at": "2026-12-19T18:50:41Z",
   "sha256": "ea40602415cbbed3cf013b411b532b129bef25151591b964e59dfa537fd3b579",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-09.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-10.zip": {
   "bytes": 4679,
-  "fetched_at": "2026-12-19T17:08:43Z",
+  "fetched_at": "2026-12-19T18:50:41Z",
   "sha256": "18f174a1c7ea83a12f9be5a85d00bc6aead156a565dac297fefa44075b1d3dad",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-10.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-11.zip": {
   "bytes": 4675,
-  "fetched_at": "2026-12-19T17:08:43Z",
+  "fetched_at": "2026-12-19T18:50:41Z",
   "sha256": "60a82d7a34ef6bc7649bc379cc0b1c15af0df95737dbc8c6491dee0b8902cf61",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-11.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-12.zip": {
   "bytes": 4535,
-  "fetched_at": "2026-12-19T17:08:43Z",
+  "fetched_at": "2026-12-19T18:50:42Z",
   "sha256": "f27ebb044ff252224c130f2666198ec3b5455b1e57c59315851cb05ce38a7a6f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-12.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-13.zip": {
   "bytes": 4563,
-  "fetched_at": "2026-12-19T17:08:44Z",
+  "fetched_at": "2026-12-19T18:50:42Z",
   "sha256": "9a6b1cd58908f4ca28facf7fc0414683c89e92eb02a80e24b7d25e1b90940bee",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-13.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-14.zip": {
   "bytes": 4635,
-  "fetched_at": "2026-12-19T17:08:44Z",
+  "fetched_at": "2026-12-19T18:50:42Z",
   "sha256": "d258b30ebe295018fc73bbf9a9e99d9c4c4fc254f6b52eeb5b18fe6a08bfece5",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-14.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-15.zip": {
   "bytes": 4716,
-  "fetched_at": "2026-12-19T17:08:44Z",
+  "fetched_at": "2026-12-19T18:50:42Z",
   "sha256": "f91ee6d57e2f7deb788d6898244d51048c8e787d449901e0f9057e2901cd72c9",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-15.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-16.zip": {
   "bytes": 4719,
-  "fetched_at": "2026-12-19T17:08:44Z",
+  "fetched_at": "2026-12-19T18:50:43Z",
   "sha256": "7432769f517be28d5969c973dce8abf663f249a81e39e3d97563d2a0678fd1a5",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-16.zip"
  },
  "daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-17.zip": {
   "bytes": 4736,
-  "fetched_at": "2026-12-19T17:08:44Z",
+  "fetched_at": "2026-12-19T18:50:43Z",
   "sha256": "e84ca3c8e4b63b2d47f598b7cff3de1f8c307a4e7b2f3e60386caaf8a2296e7d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/15m/XRPUSDT-15m-2026-12-17.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-01.zip": {
   "bytes": 56724,
-  "fetched_at": "2026-12-19T17:09:25Z",
+  "fetched_at": "2026-12-19T18:51:27Z",
   "sha256": "fb03c4e42aa37768207e17336190858487f1bb5ceb4521f98fe9e6196e95b3e5",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-01.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-02.zip": {
   "bytes": 55968,
-  "fetched_at": "2026-12-19T17:09:25Z",
+  "fetched_at": "2026-12-19T18:51:27Z",
   "sha256": "3a6fd76ed37d3de21cb70c4fc0af0381a508d6170758c11b3d3ede3189159b12",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-02.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-03.zip": {
   "bytes": 61253,
-  "fetched_at": "2026-12-19T17:09:25Z",
+  "fetched_at": "2026-12-19T18:51:27Z",
   "sha256": "bccf40cb47e12914f5f9c33988c0b81d4e89e4844d2ecbb5dcf99a174335efa3",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-03.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-04.zip": {
   "bytes": 61649,
-  "fetched_at": "2026-12-19T17:09:26Z",
+  "fetched_at": "2026-12-19T18:51:27Z",
   "sha256": "378c1e85c3ea6c54e1f44c908bb4ed4ad1643c238249d02248244428343642b7",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-04.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-05.zip": {
   "bytes": 62015,
-  "fetched_at": "2026-12-19T17:09:26Z",
+  "fetched_at": "2026-12-19T18:51:28Z",
   "sha256": "79feaa4c5fd2f41378130c74ca11f705898b4236cd6e30fe677b85fc7a02d07f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-05.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-06.zip": {
   "bytes": 59483,
-  "fetched_at": "2026-12-19T17:09:26Z",
+  "fetched_at": "2026-12-19T18:51:28Z",
   "sha256": "20750db1fa2846eaf885e92608a308d58387b095bf030d476840b9b0af669f0e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-06.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-07.zip": {
   "bytes": 59637,
-  "fetched_at": "2026-12-19T17:09:26Z",
+  "fetched_at": "2026-12-19T18:51:28Z",
   "sha256": "b26aa5b2ba5208dc4e25371ba9520835f51a1631652ae31a3786b5bf7533494d",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-07.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-08.zip": {
   "bytes": 57165,
-  "fetched_at": "2026-12-19T17:09:26Z",
+  "fetched_at": "2026-12-19T18:51:29Z",
   "sha256": "8f678640efa91e89244a56ad00f7386b49c129df6fb6be35e9edcb923b528ac2",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-08.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-09.zip": {
   "bytes": 58352,
-  "fetched_at": "2026-12-19T17:09:27Z",
+  "fetched_at": "2026-12-19T18:51:29Z",
   "sha256": "b262d7d642f89a08df486de598e711b6cbc290e05765569331ee1ba79611628b",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-09.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-10.zip": {
   "bytes": 57282,
-  "fetched_at": "2026-12-19T17:09:27Z",
+  "fetched_at": "2026-12-19T18:51:29Z",
   "sha256": "44f2142cbca81881d305727a421a757981b0216a2f279584b9f2a653400c30fb",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-10.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-11.zip": {
   "bytes": 57111,
-  "fetched_at": "2026-12-19T17:09:27Z",
+  "fetched_at": "2026-12-19T18:51:30Z",
   "sha256": "f8393901984345d37df8b6b342bb774c2bde394d4b2cafdcfca42af9c512d3b0",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-11.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-12.zip": {
   "bytes": 54505,
-  "fetched_at": "2026-12-19T17:09:27Z",
+  "fetched_at": "2026-12-19T18:51:30Z",
   "sha256": "4533a3030bbdaac6e7f3fb26aa44a5dbadad22c413d3c73574356ea205df062e",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-12.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-13.zip": {
   "bytes": 54285,
-  "fetched_at": "2026-12-19T17:09:28Z",
+  "fetched_at": "2026-12-19T18:51:30Z",
   "sha256": "da1ea1a6c418ecf90ce673d096161f19f29db35db12aa0f13c5168a5ad7e7327",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-13.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-14.zip": {
   "bytes": 56584,
-  "fetched_at": "2026-12-19T17:09:28Z",
+  "fetched_at": "2026-12-19T18:51:30Z",
   "sha256": "5e2e1b1f99a9e76b7e88bd2bfa6624dc599e0610cdbe322bb8c15c30492b3f60",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-14.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-15.zip": {
   "bytes": 57560,
-  "fetched_at": "2026-12-19T17:09:28Z",
+  "fetched_at": "2026-12-19T18:51:31Z",
   "sha256": "eb596ab84ba6f991b91020a17c22f9a79f6e33fd8f9852d1e455c5ed850aeca1",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-15.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-16.zip": {
   "bytes": 57121,
-  "fetched_at": "2026-12-19T17:09:28Z",
+  "fetched_at": "2026-12-19T18:51:31Z",
   "sha256": "f6560472468adb0059b23e8b78bfd269669f922db76f5931efaffc918ebf98c7",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-16.zip"
  },
  "daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-17.zip": {
   "bytes": 57947,
-  "fetched_at": "2026-12-19T17:09:29Z",
+  "fetched_at": "2026-12-19T18:51:31Z",
   "sha256": "32355c804c82e5f7d9ab4fab632eb4198b901a19a100127f43dc8d3c94b1dc33",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/XRPUSDT/1m/XRPUSDT-1m-2026-12-17.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-01.zip": {
   "bytes": 5029,
-  "fetched_at": "2026-12-19T17:08:36Z",
+  "fetched_at": "2026-12-19T18:50:34Z",
   "sha256": "a5a3c444377850b76fd65b171ebc05237f898501bbbf529579a8d9bdf3e7a2fb",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-01.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-02.zip": {
   "bytes": 4987,
-  "fetched_at": "2026-12-19T17:08:36Z",
+  "fetched_at": "2026-12-19T18:50:35Z",
   "sha256": "1d7bac485b006e7472919b0d089cf8b382b941817182c04e94a2738346354851",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-02.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-03.zip": {
   "bytes": 5250,
-  "fetched_at": "2026-12-19T17:08:37Z",
+  "fetched_at": "2026-12-19T18:50:35Z",
   "sha256": "c4021184b7015574afc5e5ca68c7dda4c8e2acdcd58bcb189a380617e9a7bbf3",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-03.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-04.zip": {
   "bytes": 5221,
-  "fetched_at": "2026-12-19T17:08:37Z",
+  "fetched_at": "2026-12-19T18:50:35Z",
   "sha256": "6d137624d7f4ea6a9f157d129f88fb244200ff4b669d9e56553e434cb4309d02",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-04.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-05.zip": {
   "bytes": 5237,
-  "fetched_at": "2026-12-19T17:08:37Z",
+  "fetched_at": "2026-12-19T18:50:35Z",
   "sha256": "8b8cc56cbd155464276473338e345e42632cd1c73a1193e0a338f048e5c51abc",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-05.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-06.zip": {
   "bytes": 5076,
-  "fetched_at": "2026-12-19T17:08:38Z",
+  "fetched_at": "2026-12-19T18:50:35Z",
   "sha256": "9436cf8054af90ec6e9b9b3512ae0e58e4696ef93361c599b997878f8f1ba9ff",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-06.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-07.zip": {
   "bytes": 5062,
-  "fetched_at": "2026-12-19T17:08:38Z",
+  "fetched_at": "2026-12-19T18:50:36Z",
   "sha256": "94772538b05323db3be702f485363b4db689b5ce0c996052c557cfad773cb22f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-07.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-08.zip": {
   "bytes": 4993,
-  "fetched_at": "2026-12-19T17:08:38Z",
+  "fetched_at": "2026-12-19T18:50:36Z",
   "sha256": "08d89a14adf9ab28b47e82b18dca678747b3ac3cbff31c7b66171c2db2a3d39c",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-08.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-09.zip": {
   "bytes": 5014,
-  "fetched_at": "2026-12-19T17:08:38Z",
+  "fetched_at": "2026-12-19T18:50:37Z",
   "sha256": "ed6227190b93a057ef58d1969966949855c9dc36cdc9c1ee2d5c7ee229fd9ef7",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-09.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-10.zip": {
   "bytes": 5004,
-  "fetched_at": "2026-12-19T17:08:39Z",
+  "fetched_at": "2026-12-19T18:50:37Z",
   "sha256": "18fecbfe6287777ba9c9317c4fe6f058a63cf5089451646319a1b4cf12344b66",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-10.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-11.zip": {
   "bytes": 5038,
-  "fetched_at": "2026-12-19T17:08:39Z",
+  "fetched_at": "2026-12-19T18:50:37Z",
   "sha256": "68376b1fa128b79d030e3085baae332350e5748d167fb831c2994ea589cc70dc",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-11.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-12.zip": {
   "bytes": 4904,
-  "fetched_at": "2026-12-19T17:08:39Z",
+  "fetched_at": "2026-12-19T18:50:37Z",
   "sha256": "ae91cd8ed6564ec5e0e4803040b9aafc86c3dbef06c671e211a23410727b25d0",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-12.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-13.zip": {
   "bytes": 4875,
-  "fetched_at": "2026-12-19T17:08:39Z",
+  "fetched_at": "2026-12-19T18:50:37Z",
   "sha256": "5fcc3370d080f1707ce193d1a0818fbf2632f00dde175f51d9a80b082dfdcbe9",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-13.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-14.zip": {
   "bytes": 5045,
-  "fetched_at": "2026-12-19T17:08:40Z",
+  "fetched_at": "2026-12-19T18:50:38Z",
   "sha256": "435225ae41a11bf42deeb2da4fe490bc9561f286e375c849af36c1fc59bbc9a1",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-14.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-15.zip": {
   "bytes": 5002,
-  "fetched_at": "2026-12-19T17:08:40Z",
+  "fetched_at": "2026-12-19T18:50:38Z",
   "sha256": "0af84c5867ef5976a0cd35b7494398188b8db067356369fd268be28b447a1a09",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-15.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-16.zip": {
   "bytes": 4949,
-  "fetched_at": "2026-12-19T17:08:40Z",
+  "fetched_at": "2026-12-19T18:50:38Z",
   "sha256": "fc40225cb84be07fc7a82f2579d430dfd8fad3f5e5c0aac2991eeb61b76662b6",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-16.zip"
  },
  "daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-17.zip": {
   "bytes": 4647,
-  "fetched_at": "2026-12-19T17:08:40Z",
+  "fetched_at": "2026-12-19T18:50:38Z",
   "sha256": "925d3a783ebcbec028d90533b4dfbe11a9de9f0e23caf814bbc97f80a463eb55",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/15m/ZECUSDT-15m-2026-12-17.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-01.zip": {
   "bytes": 62342,
-  "fetched_at": "2026-12-19T17:09:21Z",
+  "fetched_at": "2026-12-19T18:51:23Z",
   "sha256": "7167372c99db5c4466b96465119e387b6969f03bec2ae8b74c375ca32a826638",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-01.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-02.zip": {
   "bytes": 60993,
-  "fetched_at": "2026-12-19T17:09:21Z",
+  "fetched_at": "2026-12-19T18:51:23Z",
   "sha256": "d78eddb8d97e4302f2dea4d06bae0548c2fd2ff1b51184d49e88ca3667578e78",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-02.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-03.zip": {
   "bytes": 65476,
-  "fetched_at": "2026-12-19T17:09:21Z",
+  "fetched_at": "2026-12-19T18:51:23Z",
   "sha256": "4ee670714476efea85118ad94afdb6b4f887084280fa58b3f72097dedb86e3b1",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-03.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-04.zip": {
   "bytes": 65292,
-  "fetched_at": "2026-12-19T17:09:22Z",
+  "fetched_at": "2026-12-19T18:51:24Z",
   "sha256": "d945ba6c1a888b6d09496754a0969bae92deb18a3aabccfec09ae8077fab149f",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-04.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-05.zip": {
   "bytes": 65533,
-  "fetched_at": "2026-12-19T17:09:22Z",
+  "fetched_at": "2026-12-19T18:51:24Z",
   "sha256": "e8ae817bd81d692eec14f7d511c017167d3daab37b469b4b4bfe141fbe3c2a62",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-05.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-06.zip": {
   "bytes": 63053,
-  "fetched_at": "2026-12-19T17:09:22Z",
+  "fetched_at": "2026-12-19T18:51:24Z",
   "sha256": "637c783597986228d82d2f0262033c23d0d1929dffa580cea15e3010dfed5c40",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-06.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-07.zip": {
   "bytes": 63121,
-  "fetched_at": "2026-12-19T17:09:22Z",
+  "fetched_at": "2026-12-19T18:51:24Z",
   "sha256": "ed29caf409dede5214f8375c577a4d266d66fc2cf4fa41d9a0beadb8a09b25e4",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-07.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-08.zip": {
   "bytes": 61591,
-  "fetched_at": "2026-12-19T17:09:23Z",
+  "fetched_at": "2026-12-19T18:51:25Z",
   "sha256": "6ed1865d220aec6ff7730651cec233648aa5f5cbbd453a686d1b361e1e9f7025",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-08.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-09.zip": {
   "bytes": 61800,
-  "fetched_at": "2026-12-19T17:09:23Z",
+  "fetched_at": "2026-12-19T18:51:25Z",
   "sha256": "10f0c98e496d1df185bf79dce2edf57c727e62fde780c2cd7f4ee022e139f6c0",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-09.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-10.zip": {
   "bytes": 61754,
-  "fetched_at": "2026-12-19T17:09:23Z",
+  "fetched_at": "2026-12-19T18:51:25Z",
   "sha256": "0d9d616dd899491f8233522ac31d989d4bafec5e3cc1cde0ab478ebd859f6f95",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-10.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-11.zip": {
   "bytes": 62080,
-  "fetched_at": "2026-12-19T17:09:23Z",
+  "fetched_at": "2026-12-19T18:51:25Z",
   "sha256": "6b4c451c3a290f0418e38d031ec931e2a39d97e24a4257a14be00336660c276a",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-11.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-12.zip": {
   "bytes": 59691,
-  "fetched_at": "2026-12-19T17:09:24Z",
+  "fetched_at": "2026-12-19T18:51:26Z",
   "sha256": "fd750ae89e337eba2eb23f98a381151ea317292ac9895e3b86288aa199dc2610",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-12.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-13.zip": {
   "bytes": 58993,
-  "fetched_at": "2026-12-19T17:09:24Z",
+  "fetched_at": "2026-12-19T18:51:26Z",
   "sha256": "1144bbf3139fb81002b651aeaa1d35d8106716ee2775f49f4b9784f60dce87c8",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-13.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-14.zip": {
   "bytes": 62197,
-  "fetched_at": "2026-12-19T17:09:24Z",
+  "fetched_at": "2026-12-19T18:51:26Z",
   "sha256": "d1d2e5e5b7ab09363cde081542653ea4ac02649e8f3d5f0a05cbdf32c43e3160",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-14.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-15.zip": {
   "bytes": 61725,
-  "fetched_at": "2026-12-19T17:09:24Z",
+  "fetched_at": "2026-12-19T18:51:26Z",
   "sha256": "96d905417538dd42d354f7d841b64e14798f9ea5c655a15c0bc6cf1a9a7dc487",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-15.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-16.zip": {
   "bytes": 61241,
-  "fetched_at": "2026-12-19T17:09:25Z",
+  "fetched_at": "2026-12-19T18:51:26Z",
   "sha256": "15287f9d7202fc4f176bbf3f8f4b258a450e1fbd2962d7d2c0b24ab0ed7cbc21",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-16.zip"
  },
  "daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-17.zip": {
   "bytes": 55779,
-  "fetched_at": "2026-12-19T17:09:25Z",
+  "fetched_at": "2026-12-19T18:51:26Z",
   "sha256": "02182d33c49c0ce5d62f48b8c0b0ab213fd5fb6ad8166dd93443ec7a1755b139",
   "status": "verified",
   "url": "https://data.binance.vision/data/spot/daily/klines/ZECUSDT/1m/ZECUSDT-1m-2026-12-17.zip"
