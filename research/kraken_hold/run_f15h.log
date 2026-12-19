@@ -1,0 +1,26 @@
+model keys differing from f15 g03's: none
+=== f15 books, 1m Sat Dec 19 07:38:13 PST 2026
+   run_folds rc=1; tail:
+REFUSED: plan is not validated
+*** g03 seed 1 -- stopping Sat Dec 19 07:38:13 PST 2026
+model keys differing from f15 g03's: none
+=== f15 books, 1m Sat Dec 19 07:38:38 PST 2026
+[07:39:13] DONE 1/1 folds in 0.6 min -> evaluation/folds/results_f15m_g03_1_seed1.json
+[07:39:51] DONE 1/1 folds in 0.6 min -> evaluation/folds/results_f15m_g03_2_seed2.json
+[07:40:27] DONE 1/1 folds in 0.6 min -> evaluation/folds/results_f15m_e2_1_seed1.json
+[07:41:04] DONE 1/1 folds in 0.6 min -> evaluation/folds/results_f15m_e2_2_seed2.json
+[07:41:48] DONE 1/1 folds in 0.7 min -> evaluation/folds/results_f15m_he2_1_seed1.json
+[07:42:30] DONE 1/1 folds in 0.7 min -> evaluation/folds/results_f15m_he2_2_seed2.json
+[07:43:11] DONE 1/1 folds in 0.7 min -> evaluation/folds/results_f15m_he2s25_1_seed1.json
+[07:43:52] DONE 1/1 folds in 0.7 min -> evaluation/folds/results_f15m_he2s25_2_seed2.json
+=== check Sat Dec 19 07:43:52 PST 2026
+g03_f15m_s1 {"trades": 120, "crash_entries": 53, "held": 0, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "pass": true}
+g03_f15m_s2 {"trades": 120, "crash_entries": 53, "held": 0, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "pass": true}
+E2_f15m_s1 {"trades": 117, "crash_entries": 50, "held": 0, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_share": 0.9316, "maker_fill_ratio_vs_E2_1m": 1.073, "pass": true}
+E2_f15m_s2 {"trades": 117, "crash_entries": 50, "held": 0, "held_not_wanted": 0, "wanted_not_held": 0, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_share": 0.9316, "maker_fill_ratio_vs_E2_1m": 1.07, "pass": true}
+HE2_f15m_s1 {"trades": 114, "crash_entries": 48, "held": 0, "held_not_wanted": 0, "wanted_not_held": 48, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_share": 0.9298, "maker_fill_ratio_vs_E2_1m": 1.071, "pass": false}
+HE2_f15m_s2 {"trades": 114, "crash_entries": 48, "held": 0, "held_not_wanted": 0, "wanted_not_held": 48, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_share": 0.9298, "maker_fill_ratio_vs_E2_1m": 1.068, "pass": false}
+HE2S25_f15m_s1 {"trades": 114, "crash_entries": 48, "held": 0, "held_not_wanted": 0, "wanted_not_held": 48, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_share": 0.9298, "maker_fill_ratio_vs_E2_1m": 1.071, "bear_entries": 52, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "pass": false}
+HE2S25_f15m_s2 {"trades": 114, "crash_entries": 48, "held": 0, "held_not_wanted": 0, "wanted_not_held": 48, "held_cut_after_grace": 0, "folds_bad_log": [], "maker_fill_share": 0.9298, "maker_fill_ratio_vs_E2_1m": 1.068, "bear_entries": 52, "log_scale_mismatch": 0, "trades_unmatched_or_stake_mismatch": 0, "pass": false}
+instrument FAIL
+*** instrument failed -- INCONCLUSIVE, no P&L read (research/kraken_hold/out_f15/instrument.json) -- stopping Sat Dec 19 07:43:57 PST 2026

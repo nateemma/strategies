@@ -1,0 +1,85 @@
+{
+ "basis": "f15 (2026-09-07..12-06), 1-minute detail on kraken_f15, opt1.net, %/yr = fold total x 365.25/90 at a fixed 10k wallet",
+ "books": {
+  "g03_f15m_s1": {
+   "pct_per_year": -22.54,
+   "total_pct": -5.56,
+   "max_dd": 7.92,
+   "trades": 120
+  },
+  "g03_f15m_s2": {
+   "pct_per_year": -23.02,
+   "total_pct": -5.67,
+   "max_dd": 7.98,
+   "trades": 120
+  },
+  "E2_f15m_s1": {
+   "pct_per_year": -20.5,
+   "total_pct": -5.05,
+   "max_dd": 7.86,
+   "trades": 117
+  },
+  "E2_f15m_s2": {
+   "pct_per_year": -20.34,
+   "total_pct": -5.01,
+   "max_dd": 7.94,
+   "trades": 117
+  },
+  "HE2_f15m_s1": {
+   "pct_per_year": -20.14,
+   "total_pct": -4.96,
+   "max_dd": 7.77,
+   "trades": 114
+  },
+  "HE2_f15m_s2": {
+   "pct_per_year": -19.98,
+   "total_pct": -4.92,
+   "max_dd": 7.86,
+   "trades": 114
+  },
+  "HE2S25_f15m_s1": {
+   "pct_per_year": -3.72,
+   "total_pct": -0.92,
+   "max_dd": 3.84,
+   "trades": 114
+  },
+  "HE2S25_f15m_s2": {
+   "pct_per_year": -3.26,
+   "total_pct": -0.8,
+   "max_dd": 3.86,
+   "trades": 114
+  }
+ },
+ "seed_mean_pct_per_year": {
+  "g03": -22.78,
+  "E2": -20.42,
+  "HE2": -20.06,
+  "HE2S25": -3.49
+ },
+ "HOLDS": true,
+ "HE2S25_minus_g03_90pct_interval_pct_per_year": {
+  "1": [
+   -11.93,
+   56.92
+  ],
+  "2": [
+   -11.56,
+   58.77
+  ]
+ },
+ "pairwise_seed_mean": {
+  "E2-g03": 2.36,
+  "HE2-E2": 0.36,
+  "HE2-g03": 2.72,
+  "HE2S25-HE2": 16.57,
+  "HE2S25-g03": 19.29
+ },
+ "cash_pct_per_year": 4.06,
+ "excess_over_cash_seed_mean": {
+  "g03": -26.84,
+  "E2": -24.48,
+  "HE2": -24.12,
+  "HE2S25": -7.55
+ },
+ "sma200_bear_day_share": 0.264
+}

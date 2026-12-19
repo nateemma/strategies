@@ -166,7 +166,8 @@
    "no 1-minute f15 run, no E2 / H / HE2 / bear-sized f15 run has been made"
   ],
   "errata": [
-   "2026-12-19, data check only (no P&L exists): the 15-minute rebuild acceptance aggregates traded minutes only. Aggregating the filled empty minutes (previous close, zero volume) moved the open/high/low of 15-minute bars whose first or extreme minutes had no trades, failing thin pairs (BCH 0.58, AAVE 0.74) although the trade prints equal the archive on 2026-09 (>= 99.997 % of traded minutes, every pair). research/kraken_maker m1 rebuilt its 15-minute bars from traded minutes the same way."
+   "2026-12-19, data check only (no P&L exists): the 15-minute rebuild acceptance aggregates traded minutes only. Aggregating the filled empty minutes (previous close, zero volume) moved the open/high/low of 15-minute bars whose first or extreme minutes had no trades, failing thin pairs (BCH 0.58, AAVE 0.74) although the trade prints equal the archive on 2026-09 (>= 99.997 % of traded minutes, every pair). research/kraken_maker m1 rebuilt its 15-minute bars from traded minutes the same way.",
+   "2026-12-19, instrument check failed (no P&L read): the check reused opt1._held, which reads hold logs for folds f00-f14 only, so every f15 crash entry showed as not held (48 wanted, 0 held). The f15 hold logs hold exactly 48 'hold' records per held book. Fixed to read the f15 log; checks unchanged; re-run check and verdict on the same backtests."
   ]
  }
 }

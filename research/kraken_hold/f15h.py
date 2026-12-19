@@ -213,6 +213,17 @@ def _log_bad(book: str, maker: bool) -> list:
     return bad
 
 
+def _held(book: str, t: pd.DataFrame) -> pd.Series:
+    """opt1._held reads folds f00-f14 only; f15's hold log is <class>_f15[_s2].jsonl"""
+    r, s = BOOKS[book]
+    f = HO.SIDECAR / (f"{LAB[book.split('_')[0]][0]}_f15" + ("" if s == 1 else "_s2") + ".jsonl")
+    k = set()
+    if f.is_file():
+        k = {(d["pair"], d["open"]) for d in map(json.loads, filter(str.strip, f.read_text().splitlines()))
+             if d.get("event") == "hold"}
+    return pd.Series([(p, o.isoformat()) in k for p, o in zip(t.pair, t.open_date)], index=t.index)
+
+
 def _bs(book: str) -> dict:
     r, s = BOOKS[book]
     f = HO.SIDECAR / (f"{LAB[book.split('_')[0]][0]}_f15" + ("" if s == 1 else "_s2") + "_bs.jsonl")
@@ -235,7 +246,7 @@ def check() -> int:
         lab, s = b.split("_")[0], int(b[-1])
         cls, maker, hold, scale = LAB[lab]
         t = M1.trades(b)
-        held, crash = O._held(b, t), HO._crash(t)
+        held, crash = _held(b, t), HO._crash(t)
         want = crash if hold else pd.Series(False, index=t.index)
         r = {"trades": int(len(t)), "crash_entries": int(crash.sum()), "held": int(held.sum()),
              "held_not_wanted": int((held & ~want).sum()), "wanted_not_held": int((want & ~held).sum()),
