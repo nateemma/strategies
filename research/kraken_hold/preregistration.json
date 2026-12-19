@@ -164,6 +164,9 @@
   "seen_before": [
    "g03 / g02 f15 at 15m (above); f15 loss diagnostic (research/forward_f15/diagnosis)",
    "no 1-minute f15 run, no E2 / H / HE2 / bear-sized f15 run has been made"
+  ],
+  "errata": [
+   "2026-12-19, data check only (no P&L exists): the 15-minute rebuild acceptance aggregates traded minutes only. Aggregating the filled empty minutes (previous close, zero volume) moved the open/high/low of 15-minute bars whose first or extreme minutes had no trades, failing thin pairs (BCH 0.58, AAVE 0.74) although the trade prints equal the archive on 2026-09 (>= 99.997 % of traded minutes, every pair). research/kraken_maker m1 rebuilt its 15-minute bars from traded minutes the same way."
   ]
  }
 }

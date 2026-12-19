@@ -20,6 +20,7 @@ Decisions are logged to research/kraken_hold/sidecar/<class>.jsonl. Backtests on
 import hashlib
 import importlib
 import json
+import os
 import re
 from datetime import timedelta
 from pathlib import Path
@@ -30,7 +31,7 @@ from _crash_timing import episode_age_h
 
 STRAT = Path(__file__).resolve().parents[1]
 SIDECAR = STRAT / "research" / "kraken_hold" / "sidecar"
-BTC = STRAT.parent / "data" / "kraken_priced" / "BTC_USDT-15m.feather"
+BTC = Path(os.environ.get("FT_BEAR_BTC") or STRAT.parent / "data" / "kraken_priced" / "BTC_USDT-15m.feather")   # override: 082 amendment 5 (f15)
 _STARTED: set = set()
 _BEAR: dict = {}
 

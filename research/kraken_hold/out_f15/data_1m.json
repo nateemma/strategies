@@ -1,0 +1,125 @@
+{
+ "accepted": true,
+ "pairs": {
+  "ZEC": {
+   "overlap_traded_minutes": 42571,
+   "overlap_match": 1.0,
+   "overlap_price_match": 1.0,
+   "forward_minutes": 96480,
+   "forward_traded": 91536,
+   "rebuild_15m_bars": 6432,
+   "rebuild_15m_match": 0.99969,
+   "last": "2026-12-06 23:59:00+00:00",
+   "accepted": true,
+   "sha256": "29c1ee9babd90c054c9b49f1bbdda9cbe7c36815f98d9d76456a38f31bc41a34"
+  },
+  "XRP": {
+   "overlap_traded_minutes": 43166,
+   "overlap_match": 0.99998,
+   "overlap_price_match": 0.99998,
+   "forward_minutes": 96480,
+   "forward_traded": 96230,
+   "rebuild_15m_bars": 6432,
+   "rebuild_15m_match": 0.99969,
+   "last": "2026-12-06 23:59:00+00:00",
+   "accepted": true,
+   "sha256": "6b989aad5678cd4c686b31e0790113f0bbe02a366a00c2ea29785e2fb1421dec"
+  },
+  "SOL": {
+   "overlap_traded_minutes": 43192,
+   "overlap_match": 0.99998,
+   "overlap_price_match": 0.99998,
+   "forward_minutes": 96480,
+   "forward_traded": 96381,
+   "rebuild_15m_bars": 6432,
+   "rebuild_15m_match": 0.99969,
+   "last": "2026-12-06 23:59:00+00:00",
+   "accepted": true,
+   "sha256": "eebf03d9adb5230bb173d2b957eb5800cc66a895384f5993774d5be1c77c053d"
+  },
+  "LINK": {
+   "overlap_traded_minutes": 37212,
+   "overlap_match": 1.0,
+   "overlap_price_match": 1.0,
+   "forward_minutes": 96480,
+   "forward_traded": 77895,
+   "rebuild_15m_bars": 6432,
+   "rebuild_15m_match": 0.99969,
+   "last": "2026-12-06 23:59:00+00:00",
+   "accepted": true,
+   "sha256": "b1314466b4710468901d1be3d743548d169e82c9bb5066d5a5560eec34eb67ae"
+  },
+  "NEAR": {
+   "overlap_traded_minutes": 39956,
+   "overlap_match": 0.99997,
+   "overlap_price_match": 0.99997,
+   "forward_minutes": 96480,
+   "forward_traded": 89177,
+   "rebuild_15m_bars": 6432,
+   "rebuild_15m_match": 0.99969,
+   "last": "2026-12-06 23:59:00+00:00",
+   "accepted": true,
+   "sha256": "834ad5cb2d12fc195a12ffd9e00763566be884578b13b96502715bf78abe6686"
+  },
+  "AAVE": {
+   "overlap_traded_minutes": 29100,
+   "overlap_match": 1.0,
+   "overlap_price_match": 1.0,
+   "forward_minutes": 96482,
+   "forward_traded": 62380,
+   "rebuild_15m_bars": 6432,
+   "rebuild_15m_match": 0.99845,
+   "last": "2026-12-06 23:59:00+00:00",
+   "accepted": true,
+   "sha256": "5cfa6ec0e1ec6d33491942405a2c5e04c5036d37dfee74b8e91732e031a489bf"
+  },
+  "AVAX": {
+   "overlap_traded_minutes": 32054,
+   "overlap_match": 1.0,
+   "overlap_price_match": 1.0,
+   "forward_minutes": 96480,
+   "forward_traded": 70191,
+   "rebuild_15m_bars": 6432,
+   "rebuild_15m_match": 0.99953,
+   "last": "2026-12-06 23:59:00+00:00",
+   "accepted": true,
+   "sha256": "daee8426f4bc372d0ec3a151ed55e77150be8fcb5db91c1bf06f90500c6d45d7"
+  },
+  "LTC": {
+   "overlap_traded_minutes": 42594,
+   "overlap_match": 1.0,
+   "overlap_price_match": 1.0,
+   "forward_minutes": 96480,
+   "forward_traded": 94845,
+   "rebuild_15m_bars": 6432,
+   "rebuild_15m_match": 0.99969,
+   "last": "2026-12-06 23:59:00+00:00",
+   "accepted": true,
+   "sha256": "04fb564574e5ec7c569c6fb4be6e74076b4c5718520d2125ffdeba3ae93341f5"
+  },
+  "BCH": {
+   "overlap_traded_minutes": 23958,
+   "overlap_match": 1.0,
+   "overlap_price_match": 1.0,
+   "forward_minutes": 96480,
+   "forward_traded": 49689,
+   "rebuild_15m_bars": 6432,
+   "rebuild_15m_match": 0.99487,
+   "last": "2026-12-06 23:59:00+00:00",
+   "accepted": true,
+   "sha256": "b32e9793b577d2f9520863fc4940c3cfe0efeb0c572d7294eb1d439e3b603ef5"
+  },
+  "DOT": {
+   "overlap_traded_minutes": 40203,
+   "overlap_match": 1.0,
+   "overlap_price_match": 1.0,
+   "forward_minutes": 96480,
+   "forward_traded": 87661,
+   "rebuild_15m_bars": 6432,
+   "rebuild_15m_match": 0.99969,
+   "last": "2026-12-06 23:59:00+00:00",
+   "accepted": true,
+   "sha256": "240df832badd2107c0f24afc926e90fe8dcbfaecf39c112616d08c9417648b74"
+  }
+ }
+}

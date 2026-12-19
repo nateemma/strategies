@@ -19,6 +19,7 @@ Decisions are logged to research/kraken_timing/sidecar/<class>.jsonl. Backtests 
 import hashlib
 import importlib
 import json
+import os
 import re
 from datetime import timedelta
 from pathlib import Path
@@ -27,7 +28,7 @@ import numpy as np
 import pandas as pd
 
 STRAT = Path(__file__).resolve().parents[1]
-FLAGS = STRAT / "research" / "kraken_crash" / "flags_A1.json"
+FLAGS = Path(os.environ.get("FT_CRASH_FLAGS") or STRAT / "research" / "kraken_crash" / "flags_A1.json")   # override: 082 amendment 5 (f15)
 SIDECAR = STRAT / "research" / "kraken_timing" / "sidecar"
 _STARTED: set = set()
 _EP: dict = {}
