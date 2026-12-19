@@ -190,5 +190,21 @@
    "f00-f14, 2022 and f15 results of every book (amendments 3-5)",
    "no Kraken bar, trade or result after 2026-12-06 has been built or read for this study"
   ]
+ },
+ "amendment_7": {
+  "date": "2026-12-19",
+  "user": "2026-12-19, after 086 (maker exits) was KEPT: 'yes, also test with maker exits'.",
+  "written": "before any f16 model is trained and before any f16 book is run.",
+  "adds": "a secondary book on f16: HE2+S25+MX = HE2+S25 with 086's maker exits (NNNC/_mk_exit.py, MX_ON, 15-minute rest, taker fallback; research/kraken_mx/preregistration.json incl. amendment 1), seeds 1+2, 1-minute detail, the f16 models / thresholds / cut of the primary books, a config equal to the f16 maker config except order_types.exit 'limit' and unfilledtimeout.exit 20 min (as 086).",
+  "rule": {
+   "primary": "unchanged (amendment 6): HE2+S25 seed-mean %/yr > g03's AND > on each seed.",
+   "secondary_MX": "PASS_MX: HE2+S25+MX seed-mean %/yr > g03's AND > on each seed. Also reported, not a rule: HE2+S25+MX vs HE2+S25 per seed (does the maker-exit gain hold on fresh data); maker share of custom exits; fallback share and its price vs the decision close.",
+   "one_shot": "as amendment 6: run once; nothing changed after any f16 result is read."
+  },
+  "instrument_adds": "for HE2+S25+MX, 086's checks (amendment 1 included): every custom exit has a post, none unaccounted, none filled at or before its placement minute, maker fills at the post price, maker share of custom exits > 0.3, stakes equal to HE2+S25's on >= 98 % of shared entries, crash-hold events 0.95-1.05 x HE2+S25's, entry overlap >= 0.9, trades within 5 %; the f16 crash-flag and BTC overrides (FT_CRASH_FLAGS / FT_BEAR_BTC) set for EVERY f16 book (086's f15 failure). Failure -> INCONCLUSIVE, no P&L read, fix and amend.",
+  "seen_before": [
+   "086 (2026-12-19): HE2+S25+MX f00-f14 16.0 / 3.63 %/yr vs HE2+S25 13.49 / 3.37; 2022 -14.0 / -13.5 %; f15 -0.27 / -0.15 % vs -0.92 / -0.80 %",
+   "DISCLOSURE (correcting amendment 6's 'no Kraken bar ... after 2026-12-06 has been built or read'): on 2026-12-19 the dry-run comparison (research/kraken_dryrun/compare.py, not this study) built Kraken 15m and 1m bars to 2026-12-19 10:45 UTC (user_data/data/kraken_dr) and read the live g03 bot's 6 trades of 2026-12-09 .. 12-15 (mainline model trained to 2026-09-07, cut 0.0784): NEAR -78.45, ZEC +13.39, ZEC +12.85, LTC +4.61, AAVE -16.42, ZEC -28.78 USD, total -92.8 USD on 600-1200 USD stakes; its backtest at 1-minute detail -87.2. No f16 model, f16 book or other result in the f16 window has been run or read. The daily forward-fetch cron keeps extending the trade prints (not read for this study)."
+  ]
  }
 }
