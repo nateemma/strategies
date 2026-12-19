@@ -4,7 +4,6 @@
 """
 from __future__ import annotations
 
-import copy
 import hashlib
 import json
 import os
@@ -183,16 +182,9 @@ def build() -> int:
             _class(cls, maker, hold, scale)
         for s in (1, 2):
             src = f"f15_g03_{s}"
-            p = copy.deepcopy(F._plan(src))
             r = BOOKS[f"{lab}_f15m_s{s}"][0]
-            p.update(run_id=r, base_strategy=cls, config=CFG["maker" if maker else "taker"], derived_from=src,
-                     note=f"082 amendment 5: {lab} on f15 at 1-minute detail, seed {s}")
-            for f in p["folds"]:
-                f.update(strategy_class=f"{cls}_{f['fold_id']}", arm_tag=f"{r}_{f['fold_id']}", status="planned")
-                if "model_dir" in f:
-                    f["model_dir"] = f["model_dir"].replace(BASE, cls)
-            p.pop("validated", None)
-            F._write(r, p)
+            F._derive(r, src, cls, CFG["maker" if maker else "taker"], f"082 amendment 5: {lab} at 1-minute detail, seed {s}",
+                      F._plan(src)["thresholds"]["f15"])     # f15's own picked threshold for this seed
     print("built")
     return 0
 
