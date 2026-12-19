@@ -1,0 +1,116 @@
+{
+ "rule": "same pair, entry within 15 minutes",
+ "data_end": "2026-12-19 11:00:00+00:00",
+ "windows": {
+  "A": [
+   "2026-12-08 05:57:00+00:00",
+   "2026-12-16 15:40:00+00:00",
+   "NNNC_CS_ARO_KN_G03_DRA"
+  ],
+  "B": [
+   "2026-12-16 15:40:00+00:00",
+   "2026-12-19 11:00:00+00:00",
+   "NNNC_CS_ARO_KN_G03"
+  ]
+ },
+ "bot_trades": 6,
+ "backtest_trades": 6,
+ "matched": 6,
+ "bot_only": [],
+ "backtest_only": [],
+ "matched_trades": [
+  {
+   "pair": "NEAR/USD",
+   "window": "A",
+   "open_bot": "2026-12-09 16:15:15.128889+00:00",
+   "open_bt": "2026-12-09 16:15:00+00:00",
+   "entry_bp": 0.7,
+   "tag_same": true,
+   "stake_bot": 1200.0,
+   "stake_bt": 1200.0,
+   "exit_bot": "trailing_stop_loss",
+   "exit_bt": "trailing_stop_loss",
+   "close_minutes_diff": 0.3,
+   "profit_bot": -78.45,
+   "profit_bt": -74.06
+  },
+  {
+   "pair": "ZEC/USD",
+   "window": "A",
+   "open_bot": "2026-12-09 19:30:16.380430+00:00",
+   "open_bt": "2026-12-09 19:30:00+00:00",
+   "entry_bp": 17.6,
+   "tag_same": true,
+   "stake_bot": 600.0,
+   "stake_bt": 600.0,
+   "exit_bot": "take_profit",
+   "exit_bt": "take_profit",
+   "close_minutes_diff": -14.5,
+   "profit_bot": 13.39,
+   "profit_bt": 15.18
+  },
+  {
+   "pair": "ZEC/USD",
+   "window": "A",
+   "open_bot": "2026-12-10 18:00:15.023420+00:00",
+   "open_bt": "2026-12-10 18:00:00+00:00",
+   "entry_bp": 1.5,
+   "tag_same": true,
+   "stake_bot": 600.0,
+   "stake_bt": 600.0,
+   "exit_bot": "take_profit",
+   "exit_bt": "trailing_stop_loss",
+   "close_minutes_diff": -1334.1,
+   "profit_bot": 12.85,
+   "profit_bt": -40.79
+  },
+  {
+   "pair": "LTC/USD",
+   "window": "A",
+   "open_bot": "2026-12-11 20:15:15.166498+00:00",
+   "open_bt": "2026-12-11 20:15:00+00:00",
+   "entry_bp": 10.4,
+   "tag_same": true,
+   "stake_bot": 1200.0,
+   "stake_bt": 1200.0,
+   "exit_bot": "unclog_12h",
+   "exit_bt": "unclog_12h",
+   "close_minutes_diff": -13.8,
+   "profit_bot": 4.61,
+   "profit_bt": 8.1
+  },
+  {
+   "pair": "AAVE/USD",
+   "window": "A",
+   "open_bot": "2026-12-13 07:15:15.080184+00:00",
+   "open_bt": "2026-12-13 07:15:00+00:00",
+   "entry_bp": 7.6,
+   "tag_same": true,
+   "stake_bot": 600.0,
+   "stake_bt": 600.0,
+   "exit_bot": "trailing_stop_loss",
+   "exit_bt": "trailing_stop_loss",
+   "close_minutes_diff": 0.3,
+   "profit_bot": -16.42,
+   "profit_bt": -15.06
+  },
+  {
+   "pair": "ZEC/USD",
+   "window": "A",
+   "open_bot": "2026-12-14 21:00:13.932733+00:00",
+   "open_bt": "2026-12-14 21:00:00+00:00",
+   "entry_bp": 9.4,
+   "tag_same": true,
+   "stake_bot": 600.0,
+   "stake_bt": 600.0,
+   "exit_bot": "trailing_stop_loss",
+   "exit_bt": "trailing_stop_loss",
+   "close_minutes_diff": 0.3,
+   "profit_bot": -28.78,
+   "profit_bt": -27.14
+  }
+ ],
+ "same_exit_reason": 5,
+ "profit_bot_total": -92.8,
+ "profit_bt_total": -133.77
+}

@@ -1,0 +1,86 @@
+{
+ "ZEC": {
+  "bars": 355532,
+  "forward_bars": 7628,
+  "forward_filled": 2,
+  "last": "2026-12-19 10:45:00+00:00",
+  "sha256": "b17be897824a38b513633cd9d6c4d775abba48c059df42f35e1249a447195ba8"
+ },
+ "XRP": {
+  "bars": 336173,
+  "forward_bars": 7628,
+  "forward_filled": 2,
+  "last": "2026-12-19 10:45:00+00:00",
+  "sha256": "aeccea58e26695ba100ee452c380c721781aa4257c8bfcac90fac18d5ad02bf0"
+ },
+ "SOL": {
+  "bars": 193038,
+  "forward_bars": 7628,
+  "forward_filled": 2,
+  "last": "2026-12-19 10:45:00+00:00",
+  "sha256": "bb0fc3ce7c6887cdde1eccc8e7e0342d3af88d6713db274440e906dc62af0e76"
+ },
+ "LINK": {
+  "bars": 253620,
+  "forward_bars": 7628,
+  "forward_filled": 2,
+  "last": "2026-12-19 10:45:00+00:00",
+  "sha256": "9438a46c086bff60ea2776763401bee1813f5bcec210192fceb24974cd6b945f"
+ },
+ "NEAR": {
+  "bars": 158098,
+  "forward_bars": 7628,
+  "forward_filled": 2,
+  "last": "2026-12-19 10:45:00+00:00",
+  "sha256": "e65e8e05a9e5e55eb63bbd1e8ac2610312f97879e78957282484a4e98907225d"
+ },
+ "AAVE": {
+  "bars": 210707,
+  "forward_bars": 7628,
+  "forward_filled": 13,
+  "last": "2026-12-19 10:45:00+00:00",
+  "sha256": "ae48bf6a2b028c25f0e19704a30302345b5d0de4f5706d13b9623069cdac8e5c"
+ },
+ "AVAX": {
+  "bars": 175086,
+  "forward_bars": 7628,
+  "forward_filled": 3,
+  "last": "2026-12-19 10:45:00+00:00",
+  "sha256": "fe934f1c5073f4791758f53b26a38d28175cffd8b999308d8c824ac76e46cfca"
+ },
+ "LTC": {
+  "bars": 461174,
+  "forward_bars": 7628,
+  "forward_filled": 2,
+  "last": "2026-12-19 10:45:00+00:00",
+  "sha256": "3161f3d0b876327097042da270998332973e9b5860e862061c737e369808c0ba"
+ },
+ "BCH": {
+  "bars": 328972,
+  "forward_bars": 7628,
+  "forward_filled": 48,
+  "last": "2026-12-19 10:45:00+00:00",
+  "sha256": "2cda8e43eff8f1f68f1d71089c5ca163ea71da994a29bb440e7b2a453852df0a"
+ },
+ "DOT": {
+  "bars": 222120,
+  "forward_bars": 7628,
+  "forward_filled": 2,
+  "last": "2026-12-19 10:45:00+00:00",
+  "sha256": "d639cd46061c782d25ca64ee3350c7005277107f54b4a3a21feadeaf1a1057b5"
+ },
+ "BTC": {
+  "bars": 462870,
+  "forward_bars": 7628,
+  "forward_filled": 2,
+  "last": "2026-12-19 10:45:00+00:00",
+  "sha256": "d6f067dde84b06a4ea105e6eae0d90369f2dcb89517493aa647ee23a158bf01d"
+ },
+ "ETH": {
+  "bars": 398580,
+  "forward_bars": 7628,
+  "forward_filled": 2,
+  "last": "2026-12-19 10:45:00+00:00",
+  "sha256": "3a119531f3af5ebe6ddd7bce0499f8541a762e05d05450e97d88a8d9bda06e7b"
+ }
+}

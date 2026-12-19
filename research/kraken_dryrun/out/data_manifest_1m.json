@@ -1,0 +1,62 @@
+{
+ "ZEC": {
+  "bars_1m": 69780,
+  "traded_minutes": 66418,
+  "rebuild_15m_match": 1.0
+ },
+ "XRP": {
+  "bars_1m": 69780,
+  "traded_minutes": 69631,
+  "rebuild_15m_match": 1.0
+ },
+ "SOL": {
+  "bars_1m": 69780,
+  "traded_minutes": 69717,
+  "rebuild_15m_match": 1.0
+ },
+ "LINK": {
+  "bars_1m": 69780,
+  "traded_minutes": 55060,
+  "rebuild_15m_match": 1.0
+ },
+ "NEAR": {
+  "bars_1m": 69780,
+  "traded_minutes": 62797,
+  "rebuild_15m_match": 1.0
+ },
+ "AAVE": {
+  "bars_1m": 69780,
+  "traded_minutes": 42179,
+  "rebuild_15m_match": 1.0
+ },
+ "AVAX": {
+  "bars_1m": 69780,
+  "traded_minutes": 47400,
+  "rebuild_15m_match": 1.0
+ },
+ "LTC": {
+  "bars_1m": 69780,
+  "traded_minutes": 68784,
+  "rebuild_15m_match": 1.0
+ },
+ "BCH": {
+  "bars_1m": 69780,
+  "traded_minutes": 33466,
+  "rebuild_15m_match": 1.0
+ },
+ "DOT": {
+  "bars_1m": 69780,
+  "traded_minutes": 61880,
+  "rebuild_15m_match": 1.0
+ },
+ "BTC": {
+  "bars_1m": 69780,
+  "traded_minutes": 69737,
+  "rebuild_15m_match": 1.0
+ },
+ "ETH": {
+  "bars_1m": 69780,
+  "traded_minutes": 69730,
+  "rebuild_15m_match": 1.0
+ }
+}
