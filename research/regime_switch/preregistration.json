@@ -27,5 +27,9 @@
   "051 (non-price regime gate for the width book) used daily SPX / VIX / DXY / FNG / stablecoins against a different book and target: NO_CANDIDATE; its finding that 2022 is the only hostile bear informed this design",
   "075 DVOL gate: NO_CANDIDATE (DVOL not used here)",
   "no feature above has been joined to HE2 trades or to BEAR days"
+ ],
+ "errata": [
+  "2026-12-19, before the screen ran (no feature joined to any trade): 'BEAR & HOLD-to-shrink' in 'estimate' is a slip for 'BEAR & HOSTILE'.",
+  "Implementation choices fixed before running: a BEAR day whose feature value is missing counts as HOSTILE (S25's sizing kept, the conservative default); minimum data per value: SPX 200 closes, VIX 10, DXY 64, funding >= 180 settled rates (about 5 of 7 days of the 12 perpetuals' 8-hour rates), stablecoins both dates present, Fear & Greed >= 5 of 7 days. The refreshed daily series equal research 051's copies on every common date (S&P 1680, VIX 1682, DXY 1682 days, 0 differences); manifest user_data/data/external/manifest_084.json; funding Sep-Nov 2026 added for the 12 perpetuals (December not yet published monthly)."
  ]
 }
