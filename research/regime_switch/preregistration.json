@@ -1,0 +1,31 @@
+{
+ "title": "084 market-wide regime switch screen (082 option 2, second try): can market-wide information tell a 2022-type bear (holding crash entries loses) from a 2025-26-type bear (holding pays), so HE2 trades full size on benign bear days?",
+ "date": "2026-12-19",
+ "user": "2026-12-19: 'yes, go ahead in that order' (f16 pre-registration, then this screen, then the Binance global feature); 'ok to download data' (2026-12-18).",
+ "label": "SCREEN (estimates from existing trades; a PASS goes to a backtest arm with its own pre-registration); seeds 1 and 2",
+ "written": "after 083 (per-entry information: no signal) and 082 amendments 4-6, before any feature below has been joined to any trade or computed for any date.",
+ "candidate": "HE2 + S25: HE2 with 0.25 x stakes on sma200 BEAR days (BTC daily close of the day before below its 200-day average).",
+ "switch": "S25 only when the day is sma200 BEAR AND market-wide state is HOSTILE; on BEAR days that are not HOSTILE, HE2 trades full size. Every feature uses a conventional threshold fixed here (none fitted).",
+ "features": {
+  "H1_spx": "S&P 500 (^GSPC) last close before the entry's UTC day below its 200-trading-day average",
+  "H2_vix": "VIX (^VIX) mean of the last 10 closes before the entry's UTC day > 25",
+  "H3_dxy": "US dollar index (DX-Y.NYB) last close before the day / close 63 trading days earlier - 1 > +3 %",
+  "H4_funding": "mean over the 12 USD-M perpetuals of their funding rates settled in the 7 days before the entry's UTC day < 0",
+  "H5_stablecoins": "total USD-pegged stablecoin supply (DefiLlama) on the day before / 30 days before - 1 < 0",
+  "H6_fng": "Crypto Fear & Greed index (alternative.me) mean of the 7 days before the entry's UTC day < 25"
+ },
+ "data": "on disk to 2026-09: research 051's daily files (Yahoo chart API, alternative.me, DefiLlama) and Binance USD-M funding; refreshed copies to 2026-12-06 into user_data/data/external/daily_084 and um_funding (Sep-Nov 2026 months) for the f15 check, with a manifest (url, time, sha256); the refreshed series must equal the 051 copies on every common date (else reported).",
+ "estimate": "each switch is estimated from HE2's own trades (HE21m_s{s}, HE2y22m_s{s}, HE2_f15m_s{s}): stake and profit x 0.25 on BEAR & HOLD-to-shrink entries, full otherwise; opt1.net with tiers re-computed from the rescaled volume. The same estimator applied to plain S25 (all BEAR entries x 0.25) is the comparator and its calibration against the real S25 runs is reported (082 amendment 4 / 5 actual results).",
+ "rule": {
+  "PASS (per feature, both seeds)": "(a) 2022 estimate: sum of quarters >= -15 % and chained drawdown <= 25 %; (b) late half %/yr estimate >= S25's estimate + 1.0; (c) early half %/yr estimate >= S25's estimate - 0.25; (d) f15 90-day total estimate >= S25's estimate - 0.25 points.",
+  "outcome": "PASS features go to a backtest arm (HE2 + S25-when-HOSTILE, 2022 + f00-f14 + f15 at 1 minute) with its own pre-registration; a kept arm joins f16 as a secondary book (082 amendment 6). No PASS: HE2 + S25 goes to f16 unchanged."
+ },
+ "multiple_testing": "6 features with fixed thresholds; a PASS needs 2022 risk, late gain, no early or f15 harm on both seeds. 2022 is the only hostile bear year in the data; any PASS rests on it and f16 is the blind check.",
+ "reported": "per feature: share of BEAR days HOSTILE in 2022, early, late, f15; the estimates per period and seed; the S25 estimator calibration.",
+ "seen_before": [
+  "HE2 and HE2 + S25 results for 2022, both halves and f15 (082 amendments 3-5); the share of sma200 BEAR days per period",
+  "051 (non-price regime gate for the width book) used daily SPX / VIX / DXY / FNG / stablecoins against a different book and target: NO_CANDIDATE; its finding that 2022 is the only hostile bear informed this design",
+  "075 DVOL gate: NO_CANDIDATE (DVOL not used here)",
+  "no feature above has been joined to HE2 trades or to BEAR days"
+ ]
+}
