@@ -39,5 +39,11 @@
  ],
  "errata": [
   "2026-12-19, after the smoke run, before the real runs (no P&L read): posts are logged in custom_exit_price, which freqtrade also calls for exits the strategy then refuses (BaseStrategy.confirm_trade_exit: no take-profit in a trade's first hour), so a trade can log many posts and only the last before an order is real (smoke f14: 176 posts, 53 custom exits). The check already matches each fill to its post by time; the diagnostics now do the same. Mechanics unchanged."
- ]
+ ],
+ "amendment_1": {
+  "date": "2026-12-19",
+  "why": "INSTRUMENT FAILURE on f15, found after the verdict was printed (the f15 figures, -4.8 % vs -0.9 %, were seen; they are reported only, not part of the rule). The f15 comparator (run_f15h.sh) ran with FT_CRASH_FLAGS = flags_A1_f15.json and FT_BEAR_BTC = kraken_f15 BTC; run_mx.sh did not set them, so the f15 MX runs used the archive's flags and BTC (ending 2026-09-30): 0 crash holds (comparator 48), stakes equal on only 54 % of shared entries. The instrument had no stake or hold check, so it passed. Walk-forward and 2022 comparators ran without overrides (run_opt3.sh), as did MX: stakes equal on 99.8-100 % of shared entries, holds 632 vs 639 and 355 vs 360 (checked after the f15 failure).",
+  "change": "re-run the two f15 MX runs with the same overrides as run_f15h.sh (run_mx_amend1.sh); the instrument adds, for every book: stakes equal (within 2 %) on >= 98 % of entries shared with the comparator, and crash-hold events within 0.95-1.05 x the comparator's. Rule unchanged (walk-forward halves on both seeds + 2022 risk); f15 stays reported only.",
+  "seen_before": "the first verdict: seed means 16.0 / 3.63 vs 13.49 / 3.37 (gain +2.51 / +0.26; per seed +2.66 / +0.30, +2.36 / +0.22), 2022 -14.0 % dd 14.6 / -13.5 % dd 14.2, KEPT; the broken f15 runs' totals"
+ }
 }
