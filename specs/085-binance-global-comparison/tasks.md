@@ -96,9 +96,9 @@ description: "Task list for 085 Binance global venue comparison"
 
 ## Phase 6: Polish & cross-cutting
 
-- [x] T021 Privacy scan: `grep -nE "/Users/|@gmail|philprice"` over `docs/BINANCE_GLOBAL.md`, `research/venue_global/`, gl plans and the log must find nothing.
-- [ ] T022 Record the result with the `record-result` skill (and on every later re-run: a dated research log entry with data-through and the headline): a research log row (085, verdict "descriptive comparison", headline figures, folder), PLAN.md and `docs/plan-page.html` recent entries, memory (`project_binance_global_feature.md`, index line). Push after a secret scan.
-- [ ] T023 Run the quickstart validation scenarios 1–8 (scenario 1 on a copy of one zip in the scratchpad, not the real file) and tick the tasks in this file.
+- [x] T021 Privacy scan: `grep -nE "/Users/|@gmail|<account name>"` over `docs/BINANCE_GLOBAL.md`, `research/venue_global/`, gl plans and the log must find nothing.
+- [x] T022 Record the result with the `record-result` skill (and on every later re-run: a dated research log entry with data-through and the headline): a research log row (085, verdict "descriptive comparison", headline figures, folder), PLAN.md and `docs/plan-page.html` recent entries, memory (`project_binance_global_feature.md`, index line). Push after a secret scan.
+- [x] T023 Run the quickstart validation scenarios 1–8 (scenario 1 on a copy of one zip in the scratchpad, not the real file) and tick the tasks in this file.
 
 ## Dependencies & Execution Order
 
