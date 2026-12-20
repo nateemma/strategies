@@ -144,6 +144,10 @@ instead of building a walk-forward arm (the walk-forward has been used for this 
   instrument, seen_before), committed before 2027-02-15
 - [ ] T026 [US3] On or after 2027-02-15: build the f16 MXC class from the f16 MX class, run with the f16 books, check,
   read (per amendments 6–8)
+- [x] T027 [US4] Live path for the candle-only rule (`research/exit_pot/preregistration_shadow.json`, `shadow.py`,
+  `run_shadow.sh`): parity A PASS (100 % take agreement on 3,248 pre-f16 decisions), mid-minute timing B 82 %, dry-run
+  exits shadow-scored without outcomes (f16 amendment 9); re-run as the bot adds exits
+- [ ] T028 [US4] After the f16 verdict: amend to compute the shadow decisions' outcomes (post fill / saving)
 
 ## Phase 7: Polish & recording
 
