@@ -1,0 +1,10 @@
+{
+ "decisions": 3,
+ "custom_exits_in_db": 3,
+ "unscored_incomplete_window": [],
+ "take_share": 0.0,
+ "model_sha256": "c763ac291dd6518f985932801bb59f50ea800a7730b6047cb85a27c6f273653e",
+ "db_copied_at": "2026-12-20T21:50:10.240289+00:00",
+ "instrument_pass": true,
+ "note": "no outcome (post fill, later price, saving) is fetched or computed before the f16 verdict (amendment 9)"
+}
