@@ -1,0 +1,42 @@
+{
+ "title": "088 Kraken exit post-or-take screen: does Kraken signed trade flow before an MX exit post tell when to sell now (taker) instead of posting?",
+ "date": "2026-12-20",
+ "spec": "specs/088-exit-post-or-take (spec, plan, research R1-R9, tasks T001-T021)",
+ "user": "2026-12-19: 'yes, I meant the trading costs. run 1' (the post-or-take bound); 'is this worth its own spec?' -> Claude: the model, yes; 2026-12-20: 'continue and keep going unless you need input from me. Do not skip the analyze step and fix any issues'.",
+ "label": "SCREEN (descriptive gate, constitution VII): PASS unlocks a pre-registered backtest arm vs MX; STOP ends the feature",
+ "question": "On MX's recorded exit decisions, does a simple model on Kraken signed trade flow, fitted only on earlier periods, save money out of sample by selling some exits at the decision close instead of posting, by at least 10 % of the perfect-foresight bound in each walk-forward half, and more than candle-only information or random choices?",
+ "decisions": "one per custom exit with a real order in the 086 MX runs (MX1m_s{s}, MXy22m_s{s}, MX_f15m_s{s}): the post that became the order; outcome maker / fallback / same_price_taker (087 amendment 1). Seed 1 drives the screen; seed 2 re-scored with the seed-1 models, reported.",
+ "labels": "net exit vs the decision close in bp, 086 Kraken fees (tiered by book volume) and 2 bp taker spread: post = fill price - (maker fee if maker else taker fee + spread); take = -(taker fee + spread); saving = take - post; dollars = saving x amount x close.",
+ "data": "Kraken public Trades (no keys) for [decision minute - 30 min, + 16 min), with taker side and order type; verified against the 1-minute bars (kraken_priced, kraken_f15). No window past the f15 test end (f16 blind).",
+ "features": {
+  "flow (primary model)": "bal_1, bal_5, bal_15 = (buyer - seller volume) / total over the last 1, 5, 15 minutes; lcount_5 = log(1 + trades in 5 min); vol_15 = std of 1-minute log returns over 15 min (print-built); ret_1 = decision minute's return (prints); dist_bp = post distance; is_tp, is_time = exit-reason flags",
+  "candle-only placebo": "c_ret_1, c_range_1, c_ret_5 (from the 1-minute bars), dist_bp, is_tp, is_time",
+  "boundary": "only trades with time < decision minute + 60 s; checked by rebuilding every row from the truncated window (0 changes required)"
+ },
+ "models": "primary: standardised logistic regression (C = 1) on the flow features predicting P(outcome != maker); reported: decision tree depth 3, min 30 per leaf, same features; scaler and models fitted on the training split only.",
+ "decision_rule": "take iff P x mean(saving | not maker) + (1 - P) x mean(saving | maker) > 0, the two means from the training split; missing features -> post",
+ "splits": "time-ordered, expanding: fit_a = 2022 -> test 2023-24 (early); fit_b = 2022 + 2023-24 -> test 2025-26 (late); fit_c = 2022 + walk-forward -> test f15 (reported). Training decisions within 1 day of the test period's first decision are dropped.",
+ "placebos": "random: 10 deterministic rules (sha256('088|k|id') < the model's take share); candle-only: the same logistic form on the candle-only features",
+ "metric": "dollars saved over the test period's custom exits (seed 1), as points/yr = $ / 10,000 / period years x 100 (early 8 x 90 days, late 7 x 90 days); bound share = points / the 829ceb69 seed-1 bound (early 1.43, late 3.86)",
+ "instrument": [
+  "decisions equal the custom exits of every MX book; fallback dollars reconcile with research/kraken_mx/out/bound.json within 1 % per period and seed",
+  "windows present for >= 98 % of decisions in every era",
+  ">= 99 % of checked minutes (volume > 0) agree with the 1-minute bars (OHLC rel <= 1e-6, volume within 1 %), overall and per era",
+  "truncation test: 0 changed feature values",
+  "screen refuses on an instrument failure or an uncommitted pre-registration"
+ ],
+ "rule": {
+  "PASS": "for the primary model on seed 1: points >= 0.14 on 2023-24 (fit_a) and >= 0.38 on 2025-26 (fit_b), AND in both halves dollars saved > the candle-only placebo's AND > all 10 random placebos'",
+  "STOP": "otherwise; the negative result is recorded and no arm is built",
+  "reported_not_rules": "tree depth 3; seed 2; f15 (fit_c); take share; bp per custom exit; accuracy; coefficients; the per-split oracle (every positive saving taken)"
+ },
+ "seen_before": [
+  "086 MX: seed means 16.0 / 3.62 %/yr; 84-86 % of custom exits fill as maker (median 1 minute, +1.4 bp); fallbacks about -80 bp vs the close",
+  "829ceb69 bound (fallbacks sold at the close): +1.43 / +3.86 (s1), +1.36 / +3.76 (s2) points/yr; 2022 -14.0 -> -11.8 %",
+  "087 (DROPPED): rest 2 / 5 minutes vs 15: seed means 14.71 / 3.75 and 14.91 / 3.54 vs 16.0 / 3.62; fallbacks 40 % / 26 % of custom exits at -28 / -54 bp",
+  "minutes from post to maker fill (seed 1): about 70 % in the first minute, 78-80 % by minute 2, 90 % by minute 5",
+  "this screen's decisions step (2026-12-20): wf 1053 decisions (878 maker, 174 fallback, 1 same-price), 2022 483 (378 / 105), f15 88 (77 / 11) per seed; reconciliation exact",
+  "one test window (SOL 2025-01-16 17:22, late period): 978 trades, 100 % of minutes agree with the bars; its feature values were printed (bal_1 0.43, bal_5 0.54, bal_15 0.31); its outcome was not looked up"
+ ],
+ "errata": []
+}
