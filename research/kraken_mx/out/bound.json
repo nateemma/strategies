@@ -1,0 +1,139 @@
+{
+ "basis": "as 086 verdict (Kraken net, fixed 10k wallet, 1-minute detail); oracle = fallbacks sold at the decision close",
+ "seeds": {
+  "1": {
+   "wf": {
+    "MX": {
+     "early": 16.68,
+     "late": 5.39
+    },
+    "oracle": {
+     "early": 18.11,
+     "late": 9.25
+    },
+    "fallbacks": 174,
+    "exits": 1214,
+    "fallback_cost_bp_mean": 80.1,
+    "fallback_cost_usd": 949.1,
+    "maker_fee_saving_usd": 1248.0,
+    "bound_pts": {
+     "early": 1.43,
+     "late": 3.86
+    }
+   },
+   "y22": {
+    "MX": {
+     "quarters": {
+      "f00": -1.22,
+      "f01": -6.3,
+      "f02": -3.37,
+      "f03": -3.11
+     },
+     "y2022": -14.0,
+     "chained_dd": 14.57,
+     "risk_met": true
+    },
+    "oracle": {
+     "quarters": {
+      "f00": -0.81,
+      "f01": -5.41,
+      "f02": -3.08,
+      "f03": -2.54
+     },
+     "y2022": -11.84,
+     "chained_dd": 12.51,
+     "risk_met": true
+    },
+    "fallbacks": 106,
+    "exits": 597,
+    "fallback_cost_bp_mean": 91.2,
+    "fallback_cost_usd": 215.6,
+    "maker_fee_saving_usd": 212.2
+   },
+   "f15": {
+    "MX": {
+     "total_pct": -0.27,
+     "max_dd": 3.99
+    },
+    "oracle": {
+     "total_pct": 0.15,
+     "max_dd": 3.71
+    },
+    "fallbacks": 11,
+    "exits": 113,
+    "fallback_cost_bp_mean": 100.5,
+    "fallback_cost_usd": 42.0,
+    "maker_fee_saving_usd": 73.0
+   }
+  },
+  "2": {
+   "wf": {
+    "MX": {
+     "early": 15.32,
+     "late": 1.87
+    },
+    "oracle": {
+     "early": 16.68,
+     "late": 5.63
+    },
+    "fallbacks": 174,
+    "exits": 1214,
+    "fallback_cost_bp_mean": 80.1,
+    "fallback_cost_usd": 915.6,
+    "maker_fee_saving_usd": 1219.1,
+    "bound_pts": {
+     "early": 1.36,
+     "late": 3.76
+    }
+   },
+   "y22": {
+    "MX": {
+     "quarters": {
+      "f00": -0.83,
+      "f01": -6.52,
+      "f02": -3.28,
+      "f03": -2.89
+     },
+     "y2022": -13.52,
+     "chained_dd": 14.15,
+     "risk_met": true
+    },
+    "oracle": {
+     "quarters": {
+      "f00": -0.42,
+      "f01": -5.65,
+      "f02": -2.99,
+      "f03": -2.32
+     },
+     "y2022": -11.38,
+     "chained_dd": 12.1,
+     "risk_met": true
+    },
+    "fallbacks": 106,
+    "exits": 597,
+    "fallback_cost_bp_mean": 91.2,
+    "fallback_cost_usd": 213.8,
+    "maker_fee_saving_usd": 214.6
+   },
+   "f15": {
+    "MX": {
+     "total_pct": -0.15,
+     "max_dd": 4.0
+    },
+    "oracle": {
+     "total_pct": 0.27,
+     "max_dd": 3.73
+    },
+    "fallbacks": 11,
+    "exits": 113,
+    "fallback_cost_bp_mean": 100.5,
+    "fallback_cost_usd": 42.0,
+    "maker_fee_saving_usd": 74.1
+   }
+  }
+ },
+ "seed_mean_bound_pts": {
+  "early": 1.4,
+  "late": 3.81
+ }
+}
