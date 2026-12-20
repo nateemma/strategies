@@ -206,5 +206,23 @@
    "086 (2026-12-19): HE2+S25+MX f00-f14 16.0 / 3.63 %/yr vs HE2+S25 13.49 / 3.37; 2022 -14.0 / -13.5 %; f15 -0.27 / -0.15 % vs -0.92 / -0.80 %",
    "DISCLOSURE (correcting amendment 6's 'no Kraken bar ... after 2026-12-06 has been built or read'): on 2026-12-19 the dry-run comparison (research/kraken_dryrun/compare.py, not this study) built Kraken 15m and 1m bars to 2026-12-19 10:45 UTC (user_data/data/kraken_dr) and read the live g03 bot's 6 trades of 2026-12-09 .. 12-15 (mainline model trained to 2026-09-07, cut 0.0784): NEAR -78.45, ZEC +13.39, ZEC +12.85, LTC +4.61, AAVE -16.42, ZEC -28.78 USD, total -92.8 USD on 600-1200 USD stakes; its backtest at 1-minute detail -87.2. No f16 model, f16 book or other result in the f16 window has been run or read. The daily forward-fetch cron keeps extending the trade prints (not read for this study)."
   ]
+ },
+ "amendment_8": {
+  "date": "2026-12-20",
+  "user": "2026-12-20, after the 088 exit post-or-take screen stopped (flow model) with the candle-only rule saving +1.47 points/yr in 2025-26: Claude offered '1. Candle-only rule ... pre-registered now as another secondary f16 book'; the user: 'yes, option 1'.",
+  "written": "before any f16 model is trained and before any f16 book is run.",
+  "adds": "a secondary book on f16: HE2+S25+MXC = HE2+S25+MX (amendment 7) plus the candle-only post-or-take rule (NNNC/_pot_exit.py, CandlePotMixin, POT_ON): when a custom exit fires, a frozen logistic rule scores the decision minute's 1-minute candle (c_ret_1 = close/open - 1, c_range_1 = high/low - 1, c_ret_5 = close / close 5 minutes earlier - 1, the MX post's distance in bp, take-profit and time-exit flags); take iff P x mean saving(not maker) + (1 - P) x mean saving(maker) > 0 -> limit at the close (fills on that minute, taker), else the MX post. Model research/exit_pot/models/candle_frozen.json, sha256 c763ac291dd6518f985932801bb59f50ea800a7730b6047cb85a27c6f273653e: 088's pre-registered candle-only placebo form (standardised logistic, C = 1), fitted ONCE on all 1,624 seed-1 MX decisions before f16 (2022, f00-f14, f15; last decision 2026-12-05 22:04 UTC). Seeds 1+2, the f16 models / thresholds / cut of the primary books, amendment 7's MX config. The f16 class is the amendment-7 f16 MX class with CandlePotMixin first (as research/exit_pot/candle.py build); the model file must not change (hash checked).",
+  "rule": {
+   "secondary_MXC": "PASS_MXC: HE2+S25+MXC seed-mean %/yr > HE2+S25+MX's AND > on each seed (the post-or-take rule is tested against the maker exits it modifies). Reported, not a rule: vs g03 and vs HE2+S25; take share; dollars saved by take decisions; maker / fallback shares.",
+   "caveat": "seeds share almost all trades, so 'each seed' is weak replication; f16's late-2026/2027 regime decides.",
+   "one_shot": "as amendment 6: run once; nothing changed after any f16 result is read."
+  },
+  "instrument_adds": "for HE2+S25+MXC: amendment 7's MX checks against HE2+S25+MX (trades within 5 %, entry overlap >= 0.9, stakes within 2 % on >= 98 %, holds 0.95-1.05 x, every MX post accounted, no post filled at or before its minute); every logged decision re-scored offline from the f16 1-minute bars with 0 disagreements; take share of decisions 1-99 %; no MX post at any take decision's minute; every custom exit whose last decision was take sells at that decision's close on that minute; model file hash as above; the f16 crash-flag / BTC overrides set. Failure -> INCONCLUSIVE, no P&L read, fix and amend.",
+  "seen_before": [
+   "088 screen (2026-12-20, research/exit_pot/out/screen.json): candle-only placebo saved +1.47 points/yr on 2025-26 (fit on 2022-24), -0.66 on 2023-24 (fit on 2022 only), f15 +0.24 % of the wallet (fit on everything before f15); the flow model +1.17 / -0.55 / +0.11 (STOP)",
+   "the frozen model's coefficients (standardised): c_ret_1 -1.60, c_range_1 -1.00, c_ret_5 +0.03, dist_bp +0.24, is_tp -0.13, is_time +0.13, intercept -2.02; its in-sample savings were deliberately not computed",
+   "mechanics smoke (f14, seed 1, in-sample, P&L not read; research/exit_pot/out/candle_smoke.json): 176 logged decisions, 0 disagreements with the offline re-score, 22 % take; 39 take decisions placed no MX post; 17 custom exits sold at the decision close on the decision minute",
+   "no f16-window data read for this book; amendment 7's disclosure of the dry-run comparison stands"
+  ]
  }
 }

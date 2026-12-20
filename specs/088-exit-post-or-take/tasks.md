@@ -128,6 +128,23 @@ Backtests and fetches run CPU-only; never touch bots or recorders; stage files e
 - [ ] T019 [US4] Implement `research/exit_pot/parity.py`: second independent fetch of recorded windows + the live
   feature code path; ≥ 99 % of decisions equal within 1e-9; list safe-default cases; write `out/parity.json`
 
+## Phase 6b: Option 1 — candle-only rule as an f16 book (user decision 2026-12-20: "yes, option 1")
+
+After the screen STOPPED, the user chose to test 088's candle-only placebo form (+1.47 points/yr on 2025–26) on f16
+instead of building a walk-forward arm (the walk-forward has been used for this question).
+
+- [x] T022 [US3] Fit the candle-only rule once on all seed-1 decisions before f16 and freeze it in
+  `research/exit_pot/models/candle_frozen.json` (`research/exit_pot/candle.py fit`; sha256 recorded)
+- [x] T023 [US3] Implement `NNNC/_pot_exit.py` (CandlePotMixin on the MX class: score the decision minute's candle,
+  take = limit at the close, else the MX post; log every decision) and the class / smoke plan generator in
+  `research/exit_pot/candle.py build`
+- [x] T024 [US3] Mechanics smoke on f14 seed 1 (P&L not read): logged decisions re-scored offline agree 100 %, take
+  share 1–99 %, no MX post at a take minute, take exits sell at the decision close (`research/exit_pot/out/candle_smoke.json`)
+- [x] T025 [US3] Amendment 8 in `research/kraken_hold/preregistration.json` (book HE2+S25+MXC, rule PASS_MXC vs MX,
+  instrument, seen_before), committed before 2027-02-15
+- [ ] T026 [US3] On or after 2027-02-15: build the f16 MXC class from the f16 MX class, run with the f16 books, check,
+  read (per amendments 6–8)
+
 ## Phase 7: Polish & recording
 
 - [x] T020 Record the verdict: row in `docs/RESEARCH_LOG.md` (Open / Closed), project memory topic file + index line,
