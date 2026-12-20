@@ -1,0 +1,35 @@
+{
+ "title": "089 exit-decision bounds on HE2+S25+MX: how much could a per-trade model add at each of three exit decisions (take-profit, time exits, the 24-hour cut), with perfect foresight?",
+ "date": "2026-12-20",
+ "user": "2026-12-20: 'performance seems to be quite sensitive to exit parameters also, is that somewhere a small model might help (e.g. set values dynamically based on the current situation)?' -> Claude proposed bounds first at three decision points; 'does this need a spec?' -> Claude: not for the bounds, yes for a model if a bound clears a pre-set bar; the user: 'yes, pre-register and run the bounds'.",
+ "label": "DESCRIPTIVE BOUND (gate for a spec, not a candidate): no variant is a candidate book; variant P&L is reported only",
+ "book": "HE2+S25+MX (086, research/kraken_mx; classes NNNC_CS_ARO_KN_G03[_Y22|_F15]_CHE2S25MX), 1-minute detail, seeds 1 + 2, f00-f14 (early f00-f07, late f08-f14), 2022 quarters, f15. Its existing 086 runs are the base; no f16 data.",
+ "decision_points": {
+  "TP": "take_profit fires (net profit > 2.2 %). Alternative = let it run: variant TPX turns take-profit off; the trade then leaves through the book's other exits (ROI 5 %, unclog_12h, unclog_1d, max hold, stops).",
+  "TIME": "unclog_12h or unclog_1d fires. Alternative = keep holding: variant TMX suppresses both (max hold 10 days and every other exit unchanged).",
+  "CUT": "the post-grace cut (exit reason trailing_stop_loss: the -5 % stop after the 24-hour grace window; crash entries outside a BTC bear are already held by H). Alternative = hold: variant HAX keeps the -27 % grace backstop for every trade (082's hold applied to all)."
+ },
+ "variants": "each a subclass of the MX class with one switch (NNNC/_exit_variant.py, XV_TP_OFF / XV_TIME_OFF / XV_HOLD_ALL), model key unchanged; same plans, configs, env overrides as 086 (f15: FT_CRASH_FLAGS, FT_BEAR_BTC). Runs: 3 variants x (f00-f14, 2022, f15) x seeds 1, 2 = 18 CPU backtests with existing models.",
+ "oracle": "per decision point, per book (period, seed): trades of the base book are matched to the variant's by (fold, pair, open date). For each base trade whose exit reason is the decision point's (TP: take_profit; TIME: unclog_12h, unclog_1d; CUT: trailing_stop_loss), oracle net = max(base net, matched variant net); unmatched or other trades keep the base net. Net = 086's Kraken net (tiered fees, maker entries, maker exits where a post filled). Because each variant changes only that one rule, a matched trade's path is the same up to the decision; the variant net is 'hold through this and every later instance of the same decision'. Slot effects (a longer hold blocking a later entry) are ignored: the bound is per trade.",
+ "metric": "bound points/yr = oracle %/yr - base %/yr (086 readout: fixed 10k wallet, early / late), seed mean; 2022 (sum of quarters) and f15 (90-day total) reported.",
+ "rule": {
+  "SPEC_WORTHY": "a decision point whose seed-mean bound is >= 1.0 point/yr in BOTH early and late halves (each seed reported) earns a spec for a model (as 088 did); one below the bar in either half gets no spec now (recorded)",
+  "reported_not_rules": "bound per seed and per half, 2022 and f15; share of decision trades where the alternative is better; matched share; mean bp per decision trade; each variant's own %/yr (NOT a candidate: picking a variant from these numbers would be tuning on the walk-forward); the 088 bound for comparison (+1.43 / +3.86)"
+ },
+ "instrument": [
+  "model keys of every variant fold equal the base's (mx.keys pattern)",
+  "every fold ran with the 086 config and datadir (log check), no zero-trade fold",
+  "the switch acted: TPX has 0 take_profit exits; TMX has 0 unclog_12h / unclog_1d exits; HAX has 0 trailing_stop_loss exits and a hold logged for every trade",
+  "paths equal up to the decision: of the matched decision trades, <= 1 % whose variant trade closes more than 16 minutes before the base trade's close (the MX rest)",
+  "entry overlap with the base >= 0.85 per period and seed (longer holds block some entries); matched share of decision trades reported",
+  "MX mechanics as 086 (_mech): every custom exit posted and accounted, no fill at or before its post",
+  "smoke first: f14 seed 1 for each variant, mechanics only (switch acted, model key), P&L not read; disclosed below"
+ ],
+ "seen_before": [
+  "086 MX base (16.0 / 3.62 %/yr seed means), its exit reasons on seed 1 f00-f14: take_profit 715, unclog_12h 221, trailing_stop_loss 111, unclog_1d 99, roi 21, max_hold 18, stop_loss 17, force_exit 12 of 1,214",
+  "082: holding crash entries (H) KEPT; its placebos holding RANDOM trades at the same share helped the early half about as much (early gain = dropping the -5 % cut in general), late gain crash-specific; 083: no feature separated recovering from failing crash entries; 2022: holding cost ~20 points before fees",
+  "Study 11 / 073 A5b (older books): take-profit 3 % looked right and robust on binance.us; 073 tested 3 % and 4 % on Kraken g03 (taker)",
+  "088: the post-or-take bound +1.43 / +3.86 points/yr (seed 1); 087 DROPPED"
+ ],
+ "errata": []
+}
