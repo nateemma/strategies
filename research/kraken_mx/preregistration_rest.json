@@ -36,5 +36,11 @@
   "829ceb69 bound: fallbacks sold at the decision close instead: +1.43 / +3.86 (s1), +1.36 / +3.76 (s2) points/yr; 174 fallbacks of 1214 exits, mean 80 bp, about 950 USD vs a maker fee saving of about 1250 USD; 2022 -14.0 -> -11.8 %",
   "minutes from post to maker fill in MX seed 1 (read 2026-12-19 before this file, sidecar only, no prices): share of maker fills by minute 1 / 2 / 3 / 5 / 10: early 0.70 / 0.77 / 0.83 / 0.90 / 0.96 (397 fills), late 0.71 / 0.80 / 0.86 / 0.92 / 0.98 (482), 2022 0.69 / 0.78 / 0.83 / 0.90 / 0.97 (378). Not seen: the prices those exits would get under a shorter rest."
  ],
- "errata": []
+ "errata": [],
+ "amendment_1": {
+  "date": "2026-12-19",
+  "why": "INSTRUMENT FAILURE before any P&L was read: the rest check found maker fills logged after the rest (R2: 4 walk-forward, 2 in 2022, 1 in f15 per seed; R5: 1 walk-forward). Diagnosed from the sidecar only: in every case the minute at which the fallback fires opens exactly at the post price, so adjust_order_price asks for the same price, freqtrade keeps the order (check_order_replace re-prices only when the price changes), and the post fills at that open. The price is the fallback's taker price, but the readout counted it as a maker fill (maker fee, no spread): optimistic. No other late fill exists. 086 MX has one such case (at minute 15, walk-forward, each seed), so its recorded figures are optimistic by one exit's fee difference.",
+  "change": "readout only, no re-run: a fill at or after the rest whose fallback asked for the post's own price is a taker exit (taker fee + 2 bp), for both arms AND for the MX comparator (MX re-read the same way; its 086 recorded figures are reported beside it). The rest check accepts exactly these fills and fails on any other fill after the rest. Rule otherwise unchanged.",
+  "seen_before": "the instrument output only (trade counts, maker shares, shared entries, stakes, holds); no P&L"
+ }
 }
