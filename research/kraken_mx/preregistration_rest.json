@@ -1,0 +1,40 @@
+{
+ "title": "087 Kraken maker exits: shorter rest before the taker fallback (MX with 2 or 5 minutes instead of 15), 1-minute detail, seeds 1 and 2",
+ "date": "2026-12-19",
+ "user": "2026-12-19: after the 086 post-or-take bound (829ceb69), Claude proposed '1. Shorter rest (2 or 5 minutes) ... a one-setting rule ... a model has to beat this rule'; the user: 'yes, pre-register the shorter rest'.",
+ "label": "PROVISIONAL (walk-forward f00-f14 on g03's models; confirmation on the f16 blind fold)",
+ "question": "Does cutting the maker exit's rest from 15 minutes to 2 or 5 minutes beat MX (HE2 + S25 + maker exits, 086) in both halves on both seeds after Kraken fees, without losing the 2022 risk goals?",
+ "why": "086's fallbacks (174 of 1214 walk-forward exits) lose about 80 bp each against the decision close; selling them at the close would add +1.4 / +3.8 points/yr (perfect-foresight bound, 829ceb69). Most posts fill in the first minutes, so a shorter rest caps the fallback's drift, at the cost of the posts that would have filled later.",
+ "arms": {
+  "R2": "MX_REST_MIN = 2: classes NNNC_CS_ARO_KN_G03_CHE2S25MXR2 (f00-f14), NNNC_CS_ARO_KN_G03_Y22_CHE2S25MXR2 (2022), NNNC_CS_ARO_KN_G03_F15_CHE2S25MXR2 (f15)",
+  "R5": "MX_REST_MIN = 5: the same classes with suffix MXR5",
+  "mechanics": "everything as 086 MX except the rest. freqtrade re-prices an open order (step 1 of a candle) before it tests fills (step 5), so with rest N the post gets fill tests on minutes +1 .. +N-1 after its placement minute and is re-priced at minute +N's open (taker). R2 = one fill chance, R5 = four, MX = fourteen. Each arm is a subclass of the 086 MX class with only MX_REST_MIN changed (in MODEL_KEY_IGNORED: model keys unchanged).",
+  "config": "the 086 configs (config_wf_krk_mkx_1m.json / config_wf_krk_mkx_f15_1m.json), unchanged",
+  "plan_from": "the 086 MX plans (kn_he2s25mx_1m / _2, y22m_he2s25mx_1 / _2, f15m_he2s25mx_1 / _2); models and thresholds unchanged",
+  "env": "f15 runs with FT_CRASH_FLAGS = research/kraken_crash/flags_A1_f15.json and FT_BEAR_BTC = the kraken_f15 BTC feather (as run_f15h.sh and 086 amendment 1); walk-forward and 2022 without overrides"
+ },
+ "comparators": {
+  "MX": "MX1m_s1 / _s2 (f00-f14), MXy22m_s1 / _s2 (2022), MX_f15m_s1 / _s2 (f15): the recorded 086 runs (the current candidate)",
+  "HE2+S25": "reported only (S251m, S25y22m, HE2S25_f15m)"
+ },
+ "placebos": "none: an execution arm on every custom exit, as 086 and 073 E2",
+ "metric": "as 086: Kraken net %/yr at a fixed 10,000 USD wallet; entries as E2; exits filled as a maker post pay the maker fee and no spread, every other exit leg taker + 2 bp. early = f00-f07, late = f08-f14. 2022: quarters on a fresh wallet, summed; drawdown chained on one wallet.",
+ "instrument": [
+  "all 086 checks per arm book, against MX as the comparator: mkx config, Kraken datadir and the comparator's model key in every fold's log; no zero-trade fold; trades within 5 %; entries shared >= 0.9; stakes equal (within 2 %) on >= 98 % of shared entries; crash-hold events within 0.95-1.05 x; every custom exit has a post, none unaccounted; no post filled at or before its placement minute; every maker fill at the post price; maker share of custom exits > 0.3",
+  "rest honoured: every fallback is logged exactly N minutes after its post; every maker fill at most N-1 minutes after its post",
+  "a smoke run (R2, seed 1, fold f14, throwaway plan) checks the mechanics first; its P&L is not read"
+ ],
+ "rule": {
+  "KEPT": "an arm whose net beats MX in BOTH halves on BOTH seeds AND whose 2022 risk goals stay met on both seeds (2022 >= -15 %, chained drawdown <= 25 %)",
+  "choice": "if both arms are KEPT, the one with the larger seed-mean sum of the two halves becomes the candidate (HE2+S25+MXR<N>); the other is reported",
+  "DROPPED": "an arm that is not KEPT; if neither is KEPT, MX (rest 15) stays the candidate",
+  "reported_not_rules": "seed means; gain per half vs MX and vs HE2+S25; share of the 829ceb69 bound captured (gain vs MX / +1.4, +3.8); f15 vs MX; cash floor (cash + 3 points) per half; maker share of custom exits; mean price vs the decision close on maker fills and on fallbacks; worthwhile (> 10 %/yr both halves)",
+  "caveat": "the two seeds share 1209 of 1214 MX trades (only a few folds' models differ), so 'both seeds' is weak replication here; f16 is the real test"
+ },
+ "seen_before": [
+  "086 MX (KEPT): seed means 16.0 / 3.63 %/yr vs HE2 + S25 13.49 / 3.37; 2022 -14.0 % dd 14.6 (s1), -13.5 % dd 14.2 (s2); f15 -0.27 / -0.15 %; 85 % of custom exits fill as maker, median 1 minute, +1.4 bp vs close; fallbacks about -79 bp",
+  "829ceb69 bound: fallbacks sold at the decision close instead: +1.43 / +3.86 (s1), +1.36 / +3.76 (s2) points/yr; 174 fallbacks of 1214 exits, mean 80 bp, about 950 USD vs a maker fee saving of about 1250 USD; 2022 -14.0 -> -11.8 %",
+  "minutes from post to maker fill in MX seed 1 (read 2026-12-19 before this file, sidecar only, no prices): share of maker fills by minute 1 / 2 / 3 / 5 / 10: early 0.70 / 0.77 / 0.83 / 0.90 / 0.96 (397 fills), late 0.71 / 0.80 / 0.86 / 0.92 / 0.98 (482), 2022 0.69 / 0.78 / 0.83 / 0.90 / 0.97 (378). Not seen: the prices those exits would get under a shorter rest."
+ ],
+ "errata": []
+}
