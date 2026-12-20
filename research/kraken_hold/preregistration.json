@@ -224,5 +224,11 @@
    "mechanics smoke (f14, seed 1, in-sample, P&L not read; research/exit_pot/out/candle_smoke.json): 176 logged decisions, 0 disagreements with the offline re-score, 22 % take; 39 take decisions placed no MX post; 17 custom exits sold at the decision close on the decision minute",
    "no f16-window data read for this book; amendment 7's disclosure of the dry-run comparison stands"
   ]
+ },
+ "amendment_9": {
+  "date": "2026-12-20",
+  "user": "2026-12-20: 'yes, do 1 first' (shadow-score the Kraken dry-run bot's exits with the frozen MXC rule).",
+  "kind": "disclosure only; no rule, book or instrument of amendments 6-8 changes.",
+  "discloses": "research/exit_pot/preregistration_shadow.json scores the dry-run bot's custom exits (inside f16's test period) with the frozen candle-only rule. Before 2027-02-15 it fetches only Kraken prints in the 6 minutes before each exit and computes only features, P and the take decision; no post fill, price after the exit, or saving is fetched or computed. Those decisions are the bot's (g03, taker), not an f16 book's, and their profits were already disclosed in amendment 7."
  }
 }

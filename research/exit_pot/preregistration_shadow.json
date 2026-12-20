@@ -1,0 +1,25 @@
+{
+ "title": "088 live path (candle-only rule): shadow-score the Kraken dry-run bot's custom exits with the frozen MXC rule, and check that the live feature code matches the backtest",
+ "date": "2026-12-20",
+ "spec": "specs/088-exit-post-or-take (phase D, live path), reduced to the candle-only rule frozen in research/kraken_hold/preregistration.json amendment 8",
+ "user": "2026-12-20: Claude offered '1. Shadow-score the Kraken dry-run bot's exits with the frozen rule (recommended)'; the user: 'yes, do 1 first'.",
+ "label": "LIVE-PATH CHECK (mechanics, not P&L): no money result is read; the rule's value is judged only by f16 (amendment 8)",
+ "read_only": "the dry-run bot is never stopped, restarted or reconfigured; its database is read only through a copy (sqlite .backup in read-only mode). Kraken public Trades only (no keys).",
+ "live_features": {
+  "definition": "a live decision at instant tau (the exit order's time) with decision price = the exit order's price (the bot's rate at the decision). From Kraken trade prints with time < tau only: c_ret_1 = last / first price in [tau - 60 s, tau) - 1; c_range_1 = max / min price in [tau - 60 s, tau) - 1 (both 0 if no prints); c_ret_5 = last price before tau / last price before tau - 300 s - 1 (0 if either is missing); dist_bp = the MX post (one tick above the decision price, ceil to the tick + 1 tick; the exchange's market tick) vs the decision price in bp; is_tp, is_time from the exit reason. Take decision and P from the frozen model (sha256 c763ac29..., amendment 8) exactly as NNNC/_pot_exit.py.",
+  "why": "in the backtest a decision is the close of a whole 1-minute bar (tau = minute start + 60 s); the trailing 60 s window equals that bar when tau is on a minute boundary, and keeps the same meaning (the last minute of trading) when it is not."
+ },
+ "checks": {
+  "A_parity (rule)": "on every 088 decision with a fetched window (2022, walk-forward, f15; both seeds; all before f16), the live feature code at tau = decision minute + 60 s, with the decision's own close and post, against the backtest's features (out/features.csv c_ret_1, c_range_1, c_ret_5 from the 1-minute bars; dist_bp, is_tp, is_time): PASS iff take decisions agree on >= 99 % of decisions overall and in each period, AND the three candle features agree within 1e-9 on >= 99 %.",
+  "B_timing (reported, not a rule)": "the same decisions with tau moved later by delta = 60 s x u, u = sha256('088shadow|' + id) / 2^256 (deterministic, in [0, 1)), price = the last print before tau: share of take decisions equal to the backtest's at the minute, and take share. Shows how much a decision instant inside the minute (as live) moves the rule.",
+  "C_shadow (instrument; numbers reported)": "every dry-run bot trade whose exit reason is take_profit, unclog_12h, unclog_1d or max_hold gets one row; its print window [tau - 360 s, tau) is fetched complete; no print at or after tau is used (asserted); the model hash is unchanged. Reported: decisions, take share, P, features, per decision."
+ },
+ "f16_blindness": "the bot's exits from 2026-12-08 fall inside f16's test period (2026-12-07..2027-02-14). Before 2027-02-15 this check fetches only the 6 minutes BEFORE each exit and computes no outcome: whether a post would have filled, its price, and any saving are not fetched or computed. Outcomes may be computed only after the f16 verdict is recorded, by a later amendment. Disclosed in research/kraken_hold/preregistration.json amendment 9.",
+ "outputs": "research/exit_pot/out/shadow_parity.json (A, B), out/shadow.csv + out/shadow.json (C); runner research/exit_pot/run_shadow.sh (re-runnable: re-copies the DB, scores exits not yet scored, appends).",
+ "seen_before": [
+  "the dry-run bot's trades from its database (2026-12-08..2026-12-19): 6 trades, 3 custom exits (ZEC take_profit 12-09 21:30, ZEC take_profit 12-10 19:45, LTC unclog_12h 12-12 10:16) and 3 trailing stops, all market exits placed 9-55 s after a 15-minute boundary; profits already seen in the 12-19 dry-run comparison (amendment 7)",
+  "amendment-8 smoke on f14: 176 decisions, 0 disagreements with the offline re-score from the archive bars, take share 22 %",
+  "088 verify: 100 % of checked minutes agree between prints and 1-minute bars"
+ ],
+ "errata": []
+}
