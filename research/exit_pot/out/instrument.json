@@ -1,0 +1,22 @@
+{
+ "windows_present_by_era": {
+  "2022": 1.0,
+  "early": 1.0,
+  "f15": 1.0,
+  "late": 1.0
+ },
+ "present_ok": true,
+ "verify_pass": true,
+ "verify_share": 1.0,
+ "truncation_changes": 0,
+ "decisions_reconcile": true,
+ "decisions": {
+  "wf_s1": 1053,
+  "wf_s2": 1053,
+  "y22_s1": 483,
+  "y22_s2": 483,
+  "f15_s1": 88,
+  "f15_s2": 88
+ },
+ "pass": true
+}

@@ -1,0 +1,59 @@
+=== decisions Sun Dec 20 09:28:31 PST 2026
+wf 1 {'decisions': 1053, 'replaced_by_stop_or_roi': 15, 'outcomes': {'maker': 878, 'fallback': 174, 'same_price_taker': 1}, 'fallback_usd': 949.1, 'bound_fallback_usd': 949.1, 'reconciles': True}
+wf 2 {'decisions': 1053, 'replaced_by_stop_or_roi': 15, 'outcomes': {'maker': 878, 'fallback': 174, 'same_price_taker': 1}, 'fallback_usd': 915.6, 'bound_fallback_usd': 915.6, 'reconciles': True}
+y22 1 {'decisions': 483, 'replaced_by_stop_or_roi': 19, 'outcomes': {'maker': 378, 'fallback': 105}, 'fallback_usd': 215.6, 'bound_fallback_usd': 215.6, 'reconciles': True}
+y22 2 {'decisions': 483, 'replaced_by_stop_or_roi': 19, 'outcomes': {'maker': 378, 'fallback': 105}, 'fallback_usd': 213.8, 'bound_fallback_usd': 213.8, 'reconciles': True}
+f15 1 {'decisions': 88, 'replaced_by_stop_or_roi': 1, 'outcomes': {'maker': 77, 'fallback': 11}, 'fallback_usd': 42.0, 'bound_fallback_usd': 42.0, 'reconciles': True}
+f15 2 {'decisions': 88, 'replaced_by_stop_or_roi': 1, 'outcomes': {'maker': 77, 'fallback': 11}, 'fallback_usd': 42.0, 'bound_fallback_usd': 42.0, 'reconciles': True}
+decisions 3248 reconcile PASS
+=== fetch Sun Dec 20 09:28:32 PST 2026
+windows: 1628, to fetch: 1628
+  50/1628 XRP_20230610T0845 incomplete 0
+  100/1628 NEAR_20231211T0345 incomplete 0
+  150/1628 SOL_20240108T0108 incomplete 0
+  200/1628 XRP_20240229T0201 incomplete 0
+  250/1628 AVAX_20240323T0630 incomplete 0
+  300/1628 NEAR_20240607T1915 incomplete 0
+  350/1628 AAVE_20240804T0646 incomplete 0
+  400/1628 XRP_20241116T1700 incomplete 0
+  450/1628 XRP_20241210T1957 incomplete 0
+  500/1628 LINK_20250118T0855 incomplete 0
+  550/1628 LINK_20250203T1834 incomplete 0
+  600/1628 SOL_20250228T1130 incomplete 0
+  650/1628 AVAX_20250403T0243 incomplete 0
+  700/1628 LINK_20250606T0318 incomplete 0
+  750/1628 AAVE_20251010T2230 incomplete 0
+  800/1628 ZEC_20251015T0212 incomplete 0
+  850/1628 LTC_20251109T1046 incomplete 0
+  900/1628 LINK_20251202T1415 incomplete 0
+  950/1628 ZEC_20260131T2324 incomplete 0
+  1000/1628 ZEC_20260609T1715 incomplete 0
+  1050/1628 ZEC_20260902T1343 incomplete 0
+  1100/1628 DOT_20220126T2304 incomplete 0
+  1150/1628 SOL_20220224T1850 incomplete 0
+  1200/1628 SOL_20220510T0115 incomplete 0
+  1250/1628 AAVE_20220512T1453 incomplete 0
+  1300/1628 AAVE_20220524T1942 incomplete 0
+  1350/1628 AVAX_20220615T1129 incomplete 0
+  1400/1628 NEAR_20220713T0735 incomplete 0
+  1450/1628 LINK_20220919T1443 incomplete 0
+  1500/1628 SOL_20221110T0024 incomplete 0
+  1550/1628 NEAR_20260921T0027 incomplete 0
+  1600/1628 AAVE_20261121T0646 incomplete 0
+fetch done; incomplete 0
+=== verify Sun Dec 20 10:20:10 PST 2026
+{"by_era": {"early": {"minutes": 16123, "agree": 16123, "share": 1.0}, "late": {"minutes": 21605, "agree": 21605, "share": 1.0}, "2022": {"minutes": 15113, "agree": 15113, "share": 1.0}, "f15": {"minutes": 3855, "agree": 3855, "share": 1.0}}, "share": 1.0, "pass": true}
+=== features Sun Dec 20 10:20:25 PST 2026
+features 3248 missing 0 truncation changes 0
+=== check Sun Dec 20 10:20:44 PST 2026
+{"windows_present_by_era": {"2022": 1.0, "early": 1.0, "f15": 1.0, "late": 1.0}, "present_ok": true, "verify_pass": true, "verify_share": 1.0, "truncation_changes": 0, "decisions_reconcile": true, "decisions": {"wf_s1": 1053, "wf_s2": 1053, "y22_s1": 483, "y22_s2": 483, "f15_s1": 88, "f15_s2": 88}, "pass": true}
+instrument PASS
+=== screen Sun Dec 20 10:20:44 PST 2026
+fit_a_s1 early logit {'n': 471, 'take_share': 0.4225, 'usd_saved': -109.2, 'pts': -0.554, 'bound_share': -0.387} tree3 -0.518 candle -0.664 random max $ -165.0 oracle $ 283.1
+fit_a_s2 early logit {'n': 471, 'take_share': 0.4225, 'usd_saved': -103.4, 'pts': -0.525, 'bound_share': -0.367} tree3 -0.477 candle -0.658 random max $ -160.3 oracle $ 268.0
+fit_b_s1 late logit {'n': 582, 'take_share': 0.201, 'usd_saved': 201.0, 'pts': 1.165, 'bound_share': 0.302} tree3 1.998 candle 1.473 random max $ 83.4 oracle $ 666.7
+fit_b_s2 late logit {'n': 582, 'take_share': 0.201, 'usd_saved': 197.3, 'pts': 1.144, 'bound_share': 0.296} tree3 1.936 candle 1.419 random max $ 29.5 oracle $ 648.4
+fit_c_s1 f15 logit {'n': 88, 'take_share': 0.125, 'usd_saved': 10.8, 'pts': 0.108, 'bound_share': None} tree3 0.075 candle 0.237 random max $ 3.2 oracle $ 42.0
+fit_c_s2 f15 logit {'n': 88, 'take_share': 0.125, 'usd_saved': 10.8, 'pts': 0.108, 'bound_share': None} tree3 0.074 candle 0.237 random max $ 8.7 oracle $ 42.0
+conditions {'fit_a': {'pts_ge_threshold': False, 'beats_candle': True, 'beats_all_random': True}, 'fit_b': {'pts_ge_threshold': True, 'beats_candle': False, 'beats_all_random': True}}
+verdict STOP

@@ -1,0 +1,73 @@
+{
+ "books": {
+  "wf_s1": {
+   "decisions": 1053,
+   "replaced_by_stop_or_roi": 15,
+   "outcomes": {
+    "maker": 878,
+    "fallback": 174,
+    "same_price_taker": 1
+   },
+   "fallback_usd": 949.1,
+   "bound_fallback_usd": 949.1,
+   "reconciles": true
+  },
+  "wf_s2": {
+   "decisions": 1053,
+   "replaced_by_stop_or_roi": 15,
+   "outcomes": {
+    "maker": 878,
+    "fallback": 174,
+    "same_price_taker": 1
+   },
+   "fallback_usd": 915.6,
+   "bound_fallback_usd": 915.6,
+   "reconciles": true
+  },
+  "y22_s1": {
+   "decisions": 483,
+   "replaced_by_stop_or_roi": 19,
+   "outcomes": {
+    "maker": 378,
+    "fallback": 105
+   },
+   "fallback_usd": 215.6,
+   "bound_fallback_usd": 215.6,
+   "reconciles": true
+  },
+  "y22_s2": {
+   "decisions": 483,
+   "replaced_by_stop_or_roi": 19,
+   "outcomes": {
+    "maker": 378,
+    "fallback": 105
+   },
+   "fallback_usd": 213.8,
+   "bound_fallback_usd": 213.8,
+   "reconciles": true
+  },
+  "f15_s1": {
+   "decisions": 88,
+   "replaced_by_stop_or_roi": 1,
+   "outcomes": {
+    "maker": 77,
+    "fallback": 11
+   },
+   "fallback_usd": 42.0,
+   "bound_fallback_usd": 42.0,
+   "reconciles": true
+  },
+  "f15_s2": {
+   "decisions": 88,
+   "replaced_by_stop_or_roi": 1,
+   "outcomes": {
+    "maker": 77,
+    "fallback": 11
+   },
+   "fallback_usd": 42.0,
+   "bound_fallback_usd": 42.0,
+   "reconciles": true
+  }
+ },
+ "reconciles": true
+}

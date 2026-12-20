@@ -1,0 +1,27 @@
+{
+ "by_era": {
+  "early": {
+   "minutes": 16123,
+   "agree": 16123,
+   "share": 1.0
+  },
+  "late": {
+   "minutes": 21605,
+   "agree": 21605,
+   "share": 1.0
+  },
+  "2022": {
+   "minutes": 15113,
+   "agree": 15113,
+   "share": 1.0
+  },
+  "f15": {
+   "minutes": 3855,
+   "agree": 3855,
+   "share": 1.0
+  }
+ },
+ "share": 1.0,
+ "pass": true,
+ "examples": []
+}

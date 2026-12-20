@@ -1,0 +1,378 @@
+{
+ "basis": "dollars saved by taking at the decision close instead of posting, Kraken net (086 fees, 2 bp taker spread), summed over the test period's custom exits; points/yr = $ / 10,000 / period years x 100 (f15: % of the wallet over 90 days). Missing features -> post (saving 0).",
+ "splits": {
+  "fit_a_s1": {
+   "train": [
+    "2022"
+   ],
+   "test": "early",
+   "logit": {
+    "n": 471,
+    "take_share": 0.4225,
+    "usd_saved": -109.2,
+    "bp_per_exit": -2.93,
+    "pts": -0.554,
+    "bound_share": -0.387,
+    "acc": 0.6667,
+    "coef": {
+     "bal_1": -0.224,
+     "bal_5": 0.11,
+     "bal_15": -0.014,
+     "lcount_5": -0.392,
+     "vol_15": -0.443,
+     "ret_1": -1.374,
+     "dist_bp": 0.212,
+     "is_tp": -0.079,
+     "is_time": 0.079
+    },
+    "train_n": 483,
+    "train_fallbacks": 105
+   },
+   "tree3": {
+    "n": 471,
+    "take_share": 0.5478,
+    "usd_saved": -102.2,
+    "bp_per_exit": -1.91,
+    "pts": -0.518,
+    "bound_share": -0.362,
+    "acc": 0.6008
+   },
+   "candle": {
+    "n": 471,
+    "take_share": 0.4416,
+    "usd_saved": -130.9,
+    "bp_per_exit": -3.46,
+    "pts": -0.664,
+    "bound_share": -0.464,
+    "acc": 0.6306
+   },
+   "random": [
+    -171.7,
+    -213.9,
+    -165.0,
+    -227.6,
+    -248.0,
+    -222.2,
+    -262.8,
+    -209.2,
+    -281.0,
+    -205.6
+   ],
+   "oracle_usd": 283.1
+  },
+  "fit_a_s2": {
+   "train": [
+    "2022"
+   ],
+   "test": "early",
+   "logit": {
+    "n": 471,
+    "take_share": 0.4225,
+    "usd_saved": -103.4,
+    "bp_per_exit": -2.96,
+    "pts": -0.525,
+    "bound_share": -0.367,
+    "acc": 0.6667,
+    "coef": {
+     "bal_1": -0.224,
+     "bal_5": 0.11,
+     "bal_15": -0.014,
+     "lcount_5": -0.392,
+     "vol_15": -0.443,
+     "ret_1": -1.374,
+     "dist_bp": 0.212,
+     "is_tp": -0.079,
+     "is_time": 0.079
+    },
+    "train_n": 483,
+    "train_fallbacks": 105
+   },
+   "tree3": {
+    "n": 471,
+    "take_share": 0.5478,
+    "usd_saved": -94.0,
+    "bp_per_exit": -1.96,
+    "pts": -0.477,
+    "bound_share": -0.334,
+    "acc": 0.6008
+   },
+   "candle": {
+    "n": 471,
+    "take_share": 0.4416,
+    "usd_saved": -129.7,
+    "bp_per_exit": -3.51,
+    "pts": -0.658,
+    "bound_share": -0.46,
+    "acc": 0.6306
+   },
+   "random": [
+    -160.3,
+    -245.1,
+    -185.2,
+    -261.4,
+    -268.8,
+    -233.5,
+    -253.3,
+    -247.3,
+    -197.8,
+    -212.7
+   ],
+   "oracle_usd": 268.0
+  },
+  "fit_b_s1": {
+   "train": [
+    "2022",
+    "early"
+   ],
+   "test": "late",
+   "logit": {
+    "n": 582,
+    "take_share": 0.201,
+    "usd_saved": 201.0,
+    "bp_per_exit": 3.74,
+    "pts": 1.165,
+    "bound_share": 0.302,
+    "acc": 0.7595,
+    "coef": {
+     "bal_1": -0.23,
+     "bal_5": 0.108,
+     "bal_15": 0.044,
+     "lcount_5": -0.517,
+     "vol_15": -0.233,
+     "ret_1": -1.266,
+     "dist_bp": 0.228,
+     "is_tp": -0.106,
+     "is_time": 0.106
+    },
+    "train_n": 944,
+    "train_fallbacks": 179
+   },
+   "tree3": {
+    "n": 582,
+    "take_share": 0.5619,
+    "usd_saved": 344.6,
+    "bp_per_exit": 6.51,
+    "pts": 1.998,
+    "bound_share": 0.518,
+    "acc": 0.5739
+   },
+   "candle": {
+    "n": 582,
+    "take_share": 0.2388,
+    "usd_saved": 254.1,
+    "bp_per_exit": 4.82,
+    "pts": 1.473,
+    "bound_share": 0.382,
+    "acc": 0.7526
+   },
+   "random": [
+    -54.9,
+    -57.3,
+    9.9,
+    10.0,
+    83.4,
+    -9.5,
+    -17.2,
+    34.3,
+    75.3,
+    7.3
+   ],
+   "oracle_usd": 666.7
+  },
+  "fit_b_s2": {
+   "train": [
+    "2022",
+    "early"
+   ],
+   "test": "late",
+   "logit": {
+    "n": 582,
+    "take_share": 0.201,
+    "usd_saved": 197.3,
+    "bp_per_exit": 3.74,
+    "pts": 1.144,
+    "bound_share": 0.296,
+    "acc": 0.7595,
+    "coef": {
+     "bal_1": -0.23,
+     "bal_5": 0.108,
+     "bal_15": 0.044,
+     "lcount_5": -0.517,
+     "vol_15": -0.233,
+     "ret_1": -1.266,
+     "dist_bp": 0.228,
+     "is_tp": -0.106,
+     "is_time": 0.106
+    },
+    "train_n": 944,
+    "train_fallbacks": 179
+   },
+   "tree3": {
+    "n": 582,
+    "take_share": 0.5619,
+    "usd_saved": 334.0,
+    "bp_per_exit": 6.5,
+    "pts": 1.936,
+    "bound_share": 0.502,
+    "acc": 0.5739
+   },
+   "candle": {
+    "n": 582,
+    "take_share": 0.2388,
+    "usd_saved": 244.8,
+    "bp_per_exit": 4.82,
+    "pts": 1.419,
+    "bound_share": 0.368,
+    "acc": 0.7526
+   },
+   "random": [
+    -35.1,
+    -48.0,
+    -15.4,
+    -49.1,
+    -25.3,
+    -44.6,
+    -82.9,
+    23.9,
+    29.5,
+    18.3
+   ],
+   "oracle_usd": 648.4
+  },
+  "fit_c_s1": {
+   "train": [
+    "2022",
+    "early",
+    "late"
+   ],
+   "test": "f15",
+   "logit": {
+    "n": 88,
+    "take_share": 0.125,
+    "usd_saved": 10.8,
+    "bp_per_exit": 1.95,
+    "pts": 0.108,
+    "bound_share": null,
+    "acc": 0.8636,
+    "coef": {
+     "bal_1": -0.229,
+     "bal_5": 0.147,
+     "bal_15": 0.017,
+     "lcount_5": -0.467,
+     "vol_15": -0.211,
+     "ret_1": -1.181,
+     "dist_bp": 0.17,
+     "is_tp": -0.091,
+     "is_time": 0.091
+    },
+    "train_n": 1536,
+    "train_fallbacks": 280
+   },
+   "tree3": {
+    "n": 88,
+    "take_share": 0.5,
+    "usd_saved": 7.5,
+    "bp_per_exit": 5.71,
+    "pts": 0.075,
+    "bound_share": null,
+    "acc": 0.625
+   },
+   "candle": {
+    "n": 88,
+    "take_share": 0.2045,
+    "usd_saved": 23.7,
+    "bp_per_exit": 6.66,
+    "pts": 0.237,
+    "bound_share": null,
+    "acc": 0.8523
+   },
+   "random": [
+    -1.2,
+    -11.7,
+    -8.9,
+    -1.2,
+    1.1,
+    -4.1,
+    3.2,
+    -0.2,
+    2.0,
+    -6.3
+   ],
+   "oracle_usd": 42.0
+  },
+  "fit_c_s2": {
+   "train": [
+    "2022",
+    "early",
+    "late"
+   ],
+   "test": "f15",
+   "logit": {
+    "n": 88,
+    "take_share": 0.125,
+    "usd_saved": 10.8,
+    "bp_per_exit": 1.95,
+    "pts": 0.108,
+    "bound_share": null,
+    "acc": 0.8636,
+    "coef": {
+     "bal_1": -0.229,
+     "bal_5": 0.147,
+     "bal_15": 0.017,
+     "lcount_5": -0.467,
+     "vol_15": -0.211,
+     "ret_1": -1.181,
+     "dist_bp": 0.17,
+     "is_tp": -0.091,
+     "is_time": 0.091
+    },
+    "train_n": 1536,
+    "train_fallbacks": 280
+   },
+   "tree3": {
+    "n": 88,
+    "take_share": 0.5,
+    "usd_saved": 7.4,
+    "bp_per_exit": 5.71,
+    "pts": 0.074,
+    "bound_share": null,
+    "acc": 0.625
+   },
+   "candle": {
+    "n": 88,
+    "take_share": 0.2045,
+    "usd_saved": 23.7,
+    "bp_per_exit": 6.66,
+    "pts": 0.237,
+    "bound_share": null,
+    "acc": 0.8523
+   },
+   "random": [
+    -9.9,
+    -9.7,
+    -5.2,
+    -3.8,
+    0.7,
+    8.7,
+    1.0,
+    -7.6,
+    -5.5,
+    6.3
+   ],
+   "oracle_usd": 42.0
+  }
+ },
+ "conditions": {
+  "fit_a": {
+   "pts_ge_threshold": false,
+   "beats_candle": true,
+   "beats_all_random": true
+  },
+  "fit_b": {
+   "pts_ge_threshold": true,
+   "beats_candle": false,
+   "beats_all_random": true
+  }
+ },
+ "verdict": "STOP"
+}
