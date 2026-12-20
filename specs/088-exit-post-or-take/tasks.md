@@ -11,17 +11,17 @@ Backtests and fetches run CPU-only; never touch bots or recorders; stage files e
 
 ## Phase 1: Setup
 
-- [ ] T001 Create `research/exit_pot/__init__.py` and `research/exit_pot/pot.py` with the CLI skeleton (steps
+- [x] T001 Create `research/exit_pot/__init__.py` and `research/exit_pot/pot.py` with the CLI skeleton (steps
   `decisions | fetch | verify | features | check | screen`, as contracts/cli.md) and constants: SYMS (10 traded
   pairs), window = [time − 30 min, time + 16 min), boundary = time + 60 s, OUT = `research/exit_pot/out`, WIN =
   `user_data/data/external/kraken/pot_windows`
-- [ ] T002 Add `research/exit_pot/out/` to the module and make sure `user_data/data/external/kraken/pot_windows/` is
+- [x] T002 Add `research/exit_pot/out/` to the module and make sure `user_data/data/external/kraken/pot_windows/` is
   not tracked (it is under `user_data/data`, already outside the strategies repo — verify with `git check-ignore` or
   `git status`)
 
 ## Phase 2: Foundational (decisions and labels — blocks every story)
 
-- [ ] T003 Implement `decisions` in `research/exit_pot/pot.py`: for MX books `MX1m_s{s}`, `MXy22m_s{s}`,
+- [x] T003 Implement `decisions` in `research/exit_pot/pot.py`: for MX books `MX1m_s{s}`, `MXy22m_s{s}`,
   `MX_f15m_s{s}` (seeds 1, 2) read trades (`mx.M1.trades`) and events (`mx._events`); one row per custom exit with a
   real order (the post whose `time` equals the fill's `order_time`, else the fallback's `post_time`); exclude posts
   replaced by stop/ROI (count them); outcome `maker` / `fallback` / `same_price_taker` (087 amendment-1 rule,
@@ -29,7 +29,7 @@ Backtests and fetches run CPU-only; never touch bots or recorders; stage files e
   `post_net_bp`, `take_net_bp`, `saving_bp`, `saving_usd` exactly as data-model.md; `id` =
   `<period>_<seed>_<pair>_<time ISO>` unique; era from the trade (`early`/`late`, `2022`, `f15`); write
   `research/exit_pot/out/decisions.csv`
-- [ ] T004 In `decisions`, fail unless per book the decision count equals `mx._mech(...)["custom_exits"]` minus
+- [x] T004 In `decisions`, fail unless per book the decision count equals `mx._mech(...)["custom_exits"]` minus
   custom exits without an order, and the reconciliation holds: sum of `amount × (close − fill_price)` over fallbacks
   over `outcome == fallback` rows per period (wf, y22, f15; seed 1 and seed 2) equals that period's
   `fallback_cost_usd` in `research/kraken_mx/out/bound.json` within 1 % (the bound counted 087 same-price cases as
@@ -46,43 +46,43 @@ Backtests and fetches run CPU-only; never touch bots or recorders; stage files e
 
 ### Test
 
-- [ ] T005 [P] [US1] Write `research/exit_pot/test_pot.py`: synthetic window; a trade at `time + 59.999 s` is used,
+- [x] T005 [P] [US1] Write `research/exit_pot/test_pot.py`: synthetic window; a trade at `time + 59.999 s` is used,
   one at `time + 60 s` is not; features from the full window equal features from the window truncated at the
   boundary; empty decision minute gives `bal_1 = 0`, `empty_1 = 1`
 
 ### Data
 
-- [ ] T006 [US1] Implement `fetch` in `research/exit_pot/pot.py`: for each unique (SYM, time) in decisions.csv, page
+- [x] T006 [US1] Implement `fetch` in `research/exit_pot/pot.py`: for each unique (SYM, time) in decisions.csv, page
   Kraken `publicGetTrades` (pair `<SYM>USD` market id from ccxt, `since` in ns, `last` cursor) from window start until
   a trade passes the window end; keep rows `[ts float s, price, volume, side, otype, trade_id]` inside the window;
   refuse any window ending after the f15 test end (f16 is not read before 2027-02-15, FR-014);
   write `pot_windows/<SYM>USD/<id>.parquet` only when complete (resumable: skip existing files); retries with sleep on
   errors, ≤ 1 call/s; update `out/manifest.json` (id, rows, first/last ts, sha256, fetched_at; source; counts per
   period; incomplete list). Print progress every 50 windows
-- [ ] T007 [US1] Implement `verify`: aggregate each window to 1-minute OHLCV and compare with
+- [x] T007 [US1] Implement `verify`: aggregate each window to 1-minute OHLCV and compare with
   `user_data/data/kraken_priced/<SYM>_USDT-1m.feather` (wf, 2022) or `user_data/data/kraken_f15/<SYM>_USDT-1m.feather`
   (f15) on minutes inside the window with feather volume > 0: OHLC relative diff ≤ 1e-6, volume within 1 %; write
   `out/verify.json` (minutes checked, agree share per period, worst examples); fail if agree < 99 %
 
 ### Features
 
-- [ ] T008 [US1] Implement `features`: per decision, from trades with `ts < time + 60` only: `bal_1`, `bal_5`,
+- [x] T008 [US1] Implement `features`: per decision, from trades with `ts < time + 60` only: `bal_1`, `bal_5`,
   `bal_15` (`(buy − sell)/(buy + sell)` volume, 0 when none), `lcount_5` (log1p trade count), `vol_15` (std of
   1-minute log returns from print-built closes, forward-filled), `ret_1` (decision minute close/open − 1 from prints),
   `dist_bp`, `is_tp`, `is_time`, `n_trades_15`, `empty_1`; candle-only from the 1-minute feathers: `c_ret_1`,
   `c_range_1`, `c_ret_5`; write `out/features.csv`; missing windows listed with a reason
-- [ ] T009 [US1] Implement `check`: windows present ≥ 98 % per period; verify PASS; truncation test over every
+- [x] T009 [US1] Implement `check`: windows present ≥ 98 % per period; verify PASS; truncation test over every
   decision (rebuild from truncated window; 0 changes); decision count and reconciliation from T004; write
   `out/instrument.json` with `pass`
 
 ### Pre-registration and screen
 
-- [ ] T010 [US1] Write `research/exit_pot/preregistration.json` (title 088; user quote 2026-12-19/20; label
+- [x] T010 [US1] Write `research/exit_pot/preregistration.json` (title 088; user quote 2026-12-19/20; label
   PROVISIONAL; question; decisions/labels/features as research.md R4–R6; models R7 with logistic regression primary;
   splits; decision rule; PASS rule R8 verbatim; placebos; reported items; seen_before: 086 diagnostics, 829ceb69
   bound, 087 numbers, minutes-to-fill shares, fetch/verify/instrument outputs (no savings); errata) and commit it on
   its own before `screen` runs
-- [ ] T011 [US1] Implement `screen`: refuse unless `instrument.json` passes and the pre-registration is committed
+- [x] T011 [US1] Implement `screen`: refuse unless `instrument.json` passes and the pre-registration is committed
   (`git log -- research/exit_pot/preregistration.json` non-empty); seed-1 decisions; for each fit below: StandardScaler + LogisticRegression(C=1) and DecisionTreeClassifier(max_depth=3,
   min_samples_leaf=30) on y = outcome ≠ maker; expected saving = P·mean(saving | fallback) + (1 − P)·mean(saving |
   maker) from the training split; take if > 0; candle-only placebo (same logistic on
@@ -92,12 +92,14 @@ Backtests and fetches run CPU-only; never touch bots or recorders; stage files e
   1 day of the test start; report per model × fit × period: n, take share, $ saved, bp per custom exit, pts/yr
   (`$ / 10,000 / YEARS × 100`; 2022 years = 1), bound share, accuracy; seed-2 decisions re-scored with the seed-1
   models (reported); verdict PASS / STOP per R8; write `out/screen.json`
-- [ ] T012 [US1] Write `research/exit_pot/run_pot.sh` (zsh; as research/kraken_mx/run_mx.sh): refuse if another
+- [x] T012 [US1] Write `research/exit_pot/run_pot.sh` (zsh; as research/kraken_mx/run_mx.sh): refuse if another
   research job runs; steps decisions → fetch → verify → features → check, stop on failure; `screen` only if the
   pre-registration is committed; commit `research/exit_pot/out` + code path-limited with the attribution line; log
   paths made relative (no home paths)
 
 **Checkpoint**: verdict recorded; STOP ends the feature (skip to Phase 7).
+
+**Result 2026-12-20: STOP** (out/screen.json, 33837f3f): early −0.55 pts/yr (threshold +0.14), late +1.17 (met) but below the candle-only placebo (+1.47). Phases 4–6 (T013–T019) are not started: they are gated on a PASS.
 
 ## Phase 4: User Story 2 — Backtest arm (Priority: P2) — GATED: only after PASS
 
@@ -128,7 +130,7 @@ Backtests and fetches run CPU-only; never touch bots or recorders; stage files e
 
 ## Phase 7: Polish & recording
 
-- [ ] T020 Record the verdict: row in `docs/RESEARCH_LOG.md` (Open / Closed), project memory topic file + index line,
+- [x] T020 Record the verdict: row in `docs/RESEARCH_LOG.md` (Open / Closed), project memory topic file + index line,
   commit path-limited, secret scan, push (standing OK for recorded results)
 - [ ] T021 Run quickstart.md scenarios 1–3 again from a clean shell and tick this file
 
