@@ -108,16 +108,34 @@ def keys() -> int:
     return rc
 
 
+def _same_price(es: list, e: dict) -> bool:
+    """amendment 1: a fill at the fallback minute whose fallback asked for the post's own price (freqtrade kept the order)"""
+    return any(f["event"] == "fallback" and f["post_time"] == e["order_time"] and f["at"] == e["at"]
+               and abs(f["new"] - f["price"]) < 1e-12 and abs(e["price"] - f["price"]) < 1e-12 for f in es)
+
+
+def _late(e: dict, n: int) -> bool:
+    return pd.Timestamp(e["at"]) - pd.Timestamp(e["order_time"]) > pd.Timedelta(minutes=n - 1)
+
+
 def _rest(ev: dict, n: int) -> dict:
-    """fallbacks exactly n minutes after their post; maker fills at most n - 1 minutes after"""
-    fb_bad = fill_bad = 0
+    """fallbacks exactly n minutes after their post; maker fills at most n - 1 minutes after, except the amendment-1 case"""
+    fb_bad = fill_bad = same = 0
     for es in ev.values():
         for e in es:
             if e["event"] == "fallback":
                 fb_bad += int(pd.Timestamp(e["at"]) - pd.Timestamp(e["post_time"]) != pd.Timedelta(minutes=n))
-            elif e["event"] == "fill":
-                fill_bad += int(pd.Timestamp(e["at"]) - pd.Timestamp(e["order_time"]) > pd.Timedelta(minutes=n - 1))
-    return {"fallbacks_off_rest": fb_bad, "fills_after_rest": fill_bad}
+            elif e["event"] == "fill" and _late(e, n):
+                ok = _same_price(es, e)
+                same += int(ok)
+                fill_bad += int(not ok)
+    return {"fallbacks_off_rest": fb_bad, "fills_after_rest": fill_bad, "same_price_fallback_fills": same}
+
+
+def _xm(t: pd.DataFrame, ev: dict, n: int) -> pd.Series:
+    """maker exit = a post filled within the rest; amendment 1: a same-price fill at the fallback minute is taker"""
+    return pd.Series([any(e["event"] == "fill" and not (_late(e, n) and _same_price(es, e)) for e in es)
+                      for es in (ev.get((p, o.isoformat()), []) for p, o in zip(t.pair, t.open_date))], index=t.index)
 
 
 def check() -> int:
@@ -131,7 +149,7 @@ def check() -> int:
                     b = g["BOOK"][p].format(s=s)
                     r = _rest(mx._events(b), n)
                     out["books"][b].update(r)
-                    if any(r.values()):
+                    if r["fallbacks_off_rest"] or r["fills_after_rest"]:
                         out["books"][b]["pass"] = False
                         rc = 1
                     print(b, r)
@@ -156,11 +174,12 @@ def smoke() -> int:
     return 0
 
 
-def _book(a: str | None, p: str, s: int) -> tuple:
+def _book(a: str | None, p: str, s: int, recorded: bool = False) -> tuple:
     with use(a) as g:
         b = g["BOOK"][p].format(s=s)
         t, ev = mx.M1.trades(b), mx._events(b)
-        return mx.net(t, mx._xm(t, ev)), t, ev
+        xm = mx._xm(t, ev) if recorded else _xm(t, ev, ARMS.get(a, 15))
+        return mx.net(t, xm), t, ev
 
 
 def verdict() -> int:
@@ -174,8 +193,10 @@ def verdict() -> int:
     he = json.loads((mx.OUT / "verdict.json").read_text())["seed_mean"]["HE2+S25"]
     f = {"wf": mx._pct, "y22": mx._y22, "f15": mx._f15}
     ref = {s: {p: f[p](_book(None, p, s)[0]) for p in f} for s in mx.SEEDS}
+    rec = {s: mx._pct(_book(None, "wf", s, recorded=True)[0]) for s in mx.SEEDS}
     res = {"basis": "as 086: 1-minute detail; f00-f14 %/yr at a fixed 10k wallet; 2022 quarters on a fresh 10k wallet summed, "
-                    "drawdown chained; f15 total over 90 days", "MX": ref, "arms": {}}
+                    "drawdown chained; f15 total over 90 days. Amendment 1: a same-price fill at the fallback minute is a taker "
+                    "exit, for the arms and for MX", "MX": ref, "MX_wf_as_recorded_086": rec, "arms": {}}
     for a in ARMS:
         r = {"seeds": {}}
         for s in mx.SEEDS:

@@ -1,0 +1,66 @@
+=== runs Sat Dec 19 17:02:17 PST 2026
+[17:12:09] DONE 15/15 folds in 9.9 min -> evaluation/folds/results_kn_he2s25mxr2_1m_seed1.json
+[17:22:10] DONE 15/15 folds in 10.0 min -> evaluation/folds/results_kn_he2s25mxr2_1m_2_seed2.json
+[17:28:11] DONE 4/4 folds in 6.0 min -> evaluation/folds/results_y22m_he2s25mxr2_1_seed1.json
+[17:28:54] DONE 1/1 folds in 0.7 min -> evaluation/folds/results_f15m_he2s25mxr2_1_seed1.json
+[17:34:48] DONE 4/4 folds in 5.9 min -> evaluation/folds/results_y22m_he2s25mxr2_2_seed2.json
+[17:35:30] DONE 1/1 folds in 0.7 min -> evaluation/folds/results_f15m_he2s25mxr2_2_seed2.json
+[17:45:22] DONE 15/15 folds in 9.9 min -> evaluation/folds/results_kn_he2s25mxr5_1m_seed1.json
+[17:55:18] DONE 15/15 folds in 9.9 min -> evaluation/folds/results_kn_he2s25mxr5_1m_2_seed2.json
+[18:01:11] DONE 4/4 folds in 5.9 min -> evaluation/folds/results_y22m_he2s25mxr5_1_seed1.json
+[18:01:53] DONE 1/1 folds in 0.7 min -> evaluation/folds/results_f15m_he2s25mxr5_1_seed1.json
+[18:07:45] DONE 4/4 folds in 5.9 min -> evaluation/folds/results_y22m_he2s25mxr5_2_seed2.json
+[18:08:27] DONE 1/1 folds in 0.7 min -> evaluation/folds/results_f15m_he2s25mxr5_2_seed2.json
+=== check Sat Dec 19 18:08:27 PST 2026
+MXR21m_s1 {"trades": 1217, "trade_ratio_vs_ref": 1.002, "folds_bad_log": [], "custom_exits": 1056, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.5947, "posts_superseded_by_stop_or_roi": 13, "stake_same_share": 0.9992, "holds_vs_ref": [635, 632], "zero_trade_folds": [], "entry_overlap_vs_ref": {"early": 0.9755, "late": 0.9693}, "pass": true}
+MXR21m_s2 {"trades": 1217, "trade_ratio_vs_ref": 1.002, "folds_bad_log": [], "custom_exits": 1056, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.5947, "posts_superseded_by_stop_or_roi": 13, "stake_same_share": 0.9992, "holds_vs_ref": [635, 632], "zero_trade_folds": [], "entry_overlap_vs_ref": {"early": 0.9755, "late": 0.9693}, "pass": true}
+MXR2y22m_s1 {"trades": 597, "trade_ratio_vs_ref": 1.0, "folds_bad_log": [], "custom_exits": 487, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.5483, "posts_superseded_by_stop_or_roi": 17, "stake_same_share": 1.0, "holds_vs_ref": [357, 355], "entry_overlap_vs_ref": 0.9732, "pass": true}
+MXR2y22m_s2 {"trades": 597, "trade_ratio_vs_ref": 1.0, "folds_bad_log": [], "custom_exits": 487, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.5483, "posts_superseded_by_stop_or_roi": 17, "stake_same_share": 1.0, "holds_vs_ref": [357, 355], "entry_overlap_vs_ref": 0.9732, "pass": true}
+MXR2_f15m_s1 {"trades": 114, "trade_ratio_vs_ref": 1.009, "folds_bad_log": [], "custom_exits": 89, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.6966, "posts_superseded_by_stop_or_roi": 1, "stake_same_share": 1.0, "holds_vs_ref": [48, 47], "entry_overlap_vs_ref": 1.0, "pass": true}
+MXR2_f15m_s2 {"trades": 114, "trade_ratio_vs_ref": 1.009, "folds_bad_log": [], "custom_exits": 89, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.6966, "posts_superseded_by_stop_or_roi": 1, "stake_same_share": 1.0, "holds_vs_ref": [48, 47], "entry_overlap_vs_ref": 1.0, "pass": true}
+instrument PASS
+MXR21m_s1 {'fallbacks_off_rest': 0, 'fills_after_rest': 4}
+MXR21m_s2 {'fallbacks_off_rest': 0, 'fills_after_rest': 4}
+MXR2y22m_s1 {'fallbacks_off_rest': 0, 'fills_after_rest': 2}
+MXR2y22m_s2 {'fallbacks_off_rest': 0, 'fills_after_rest': 2}
+MXR2_f15m_s1 {'fallbacks_off_rest': 0, 'fills_after_rest': 1}
+MXR2_f15m_s2 {'fallbacks_off_rest': 0, 'fills_after_rest': 1}
+MXR51m_s1 {"trades": 1217, "trade_ratio_vs_ref": 1.002, "folds_bad_log": [], "custom_exits": 1056, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.7405, "posts_superseded_by_stop_or_roi": 13, "stake_same_share": 0.9992, "holds_vs_ref": [635, 632], "zero_trade_folds": [], "entry_overlap_vs_ref": {"early": 0.983, "late": 0.9737}, "pass": true}
+MXR51m_s2 {"trades": 1217, "trade_ratio_vs_ref": 1.002, "folds_bad_log": [], "custom_exits": 1056, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.7405, "posts_superseded_by_stop_or_roi": 13, "stake_same_share": 0.9992, "holds_vs_ref": [635, 632], "zero_trade_folds": [], "entry_overlap_vs_ref": {"early": 0.983, "late": 0.9751}, "pass": true}
+MXR5y22m_s1 {"trades": 596, "trade_ratio_vs_ref": 0.998, "folds_bad_log": [], "custom_exits": 486, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.6811, "posts_superseded_by_stop_or_roi": 17, "stake_same_share": 1.0, "holds_vs_ref": [357, 355], "entry_overlap_vs_ref": 0.9765, "pass": true}
+MXR5y22m_s2 {"trades": 596, "trade_ratio_vs_ref": 0.998, "folds_bad_log": [], "custom_exits": 486, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.6811, "posts_superseded_by_stop_or_roi": 17, "stake_same_share": 1.0, "holds_vs_ref": [357, 355], "entry_overlap_vs_ref": 0.9765, "pass": true}
+MXR5_f15m_s1 {"trades": 114, "trade_ratio_vs_ref": 1.009, "folds_bad_log": [], "custom_exits": 89, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.8315, "posts_superseded_by_stop_or_roi": 1, "stake_same_share": 1.0, "holds_vs_ref": [48, 47], "entry_overlap_vs_ref": 1.0, "pass": true}
+MXR5_f15m_s2 {"trades": 114, "trade_ratio_vs_ref": 1.009, "folds_bad_log": [], "custom_exits": 89, "custom_no_post": 0, "custom_unaccounted": 0, "fills_at_or_before_post": 0, "fills_off_post_price": 0, "maker_share_of_custom": 0.8315, "posts_superseded_by_stop_or_roi": 1, "stake_same_share": 1.0, "holds_vs_ref": [48, 47], "entry_overlap_vs_ref": 1.0, "pass": true}
+instrument PASS
+MXR51m_s1 {'fallbacks_off_rest': 0, 'fills_after_rest': 1}
+MXR51m_s2 {'fallbacks_off_rest': 0, 'fills_after_rest': 1}
+MXR5y22m_s1 {'fallbacks_off_rest': 0, 'fills_after_rest': 0}
+MXR5y22m_s2 {'fallbacks_off_rest': 0, 'fills_after_rest': 0}
+MXR5_f15m_s1 {'fallbacks_off_rest': 0, 'fills_after_rest': 0}
+MXR5_f15m_s2 {'fallbacks_off_rest': 0, 'fills_after_rest': 0}
+instrument (both arms) FAIL
+*** instrument failed -- INCONCLUSIVE, no P&L read (research/kraken_mx/out_rest/R*/instrument.json) -- stopping Sat Dec 19 18:08:34 PST 2026
+=== amendment 1: check Sat Dec 19 18:09:41 PST 2026
+instrument PASS
+MXR21m_s1 {'fallbacks_off_rest': 0, 'fills_after_rest': 0, 'same_price_fallback_fills': 4}
+MXR21m_s2 {'fallbacks_off_rest': 0, 'fills_after_rest': 0, 'same_price_fallback_fills': 4}
+MXR2y22m_s1 {'fallbacks_off_rest': 0, 'fills_after_rest': 0, 'same_price_fallback_fills': 2}
+MXR2y22m_s2 {'fallbacks_off_rest': 0, 'fills_after_rest': 0, 'same_price_fallback_fills': 2}
+MXR2_f15m_s1 {'fallbacks_off_rest': 0, 'fills_after_rest': 0, 'same_price_fallback_fills': 1}
+MXR2_f15m_s2 {'fallbacks_off_rest': 0, 'fills_after_rest': 0, 'same_price_fallback_fills': 1}
+instrument PASS
+MXR51m_s1 {'fallbacks_off_rest': 0, 'fills_after_rest': 0, 'same_price_fallback_fills': 1}
+MXR51m_s2 {'fallbacks_off_rest': 0, 'fills_after_rest': 0, 'same_price_fallback_fills': 1}
+MXR5y22m_s1 {'fallbacks_off_rest': 0, 'fills_after_rest': 0, 'same_price_fallback_fills': 0}
+MXR5y22m_s2 {'fallbacks_off_rest': 0, 'fills_after_rest': 0, 'same_price_fallback_fills': 0}
+MXR5_f15m_s1 {'fallbacks_off_rest': 0, 'fills_after_rest': 0, 'same_price_fallback_fills': 0}
+MXR5_f15m_s2 {'fallbacks_off_rest': 0, 'fills_after_rest': 0, 'same_price_fallback_fills': 0}
+instrument (both arms) PASS
+=== amendment 1: verdict Sat Dec 19 18:09:51 PST 2026
+R2 DROPPED mean {'early': 14.71, 'late': 3.75} vs MX {'early': 16.0, 'late': 3.62} gain {'early': -1.29, 'late': 0.13} bound share {'early': -0.92, 'late': 0.03}
+  seed 1 gain {'early': -1.46, 'late': 0.07} 2022 -14.41 15.01 f15 -0.38 vs MX -0.27
+  seed 2 gain {'early': -1.13, 'late': 0.17} 2022 -14.02 14.66 f15 -0.29 vs MX -0.15
+R5 DROPPED mean {'early': 14.91, 'late': 3.54} vs MX {'early': 16.0, 'late': 3.62} gain {'early': -1.09, 'late': -0.08} bound share {'early': -0.78, 'late': -0.02}
+  seed 1 gain {'early': -1.16, 'late': -0.09} 2022 -14.49 15.09 f15 -0.18 vs MX -0.27
+  seed 2 gain {'early': -1.01, 'late': -0.07} 2022 -14.1 14.75 f15 -0.08 vs MX -0.15
+candidate HE2+S25+MX (rest 15)

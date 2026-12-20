@@ -1,0 +1,252 @@
+{"event": "post", "pair": "XRP/USDT", "open": "2023-04-19T09:30:00+00:00", "time": "2023-04-19T14:38:00+00:00", "price": 0.50104, "close": 0.50103, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-04-19T09:15:00+00:00", "time": "2023-04-19T14:39:00+00:00", "price": 19.87, "close": 19.86, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "XRP/USDT", "open": "2023-04-19T09:30:00+00:00", "order_time": "2023-04-19T14:38:00+00:00", "at": "2023-04-19T14:39:00+00:00", "price": 0.50104}
+{"event": "fallback", "pair": "AVAX/USDT", "open": "2023-04-19T09:15:00+00:00", "post_time": "2023-04-19T14:39:00+00:00", "at": "2023-04-19T14:44:00+00:00", "price": 19.87, "new": 19.83}
+{"event": "fallback_fill", "pair": "AVAX/USDT", "open": "2023-04-19T09:15:00+00:00", "order_time": "2023-04-19T14:44:00+00:00", "at": "2023-04-19T14:44:00+00:00", "price": 19.83}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-04-19T09:45:00+00:00", "time": "2023-04-20T13:41:00+00:00", "price": 23.080000000000002, "close": 23.07, "tick": 0.01, "reason": "unclog_1d"}
+{"event": "fill", "pair": "SOL/USDT", "open": "2023-04-19T09:45:00+00:00", "order_time": "2023-04-20T13:41:00+00:00", "at": "2023-04-20T13:42:00+00:00", "price": 23.08}
+{"event": "post", "pair": "ZEC/USDT", "open": "2023-04-19T10:15:00+00:00", "time": "2023-04-26T13:21:00+00:00", "price": 39.03, "close": 39.02, "tick": 0.01, "reason": "unclog_1d"}
+{"event": "fallback", "pair": "ZEC/USDT", "open": "2023-04-19T10:15:00+00:00", "post_time": "2023-04-26T13:21:00+00:00", "at": "2023-04-26T13:26:00+00:00", "price": 39.03, "new": 38.8}
+{"event": "fallback_fill", "pair": "ZEC/USDT", "open": "2023-04-19T10:15:00+00:00", "order_time": "2023-04-26T13:26:00+00:00", "at": "2023-04-26T13:26:00+00:00", "price": 38.8}
+{"event": "post", "pair": "DOT/USDT", "open": "2023-04-26T20:45:00+00:00", "time": "2023-04-27T00:18:00+00:00", "price": 5.8936, "close": 5.8935, "tick": 0.0001, "reason": "take_profit"}
+{"event": "fill", "pair": "DOT/USDT", "open": "2023-04-26T20:45:00+00:00", "order_time": "2023-04-27T00:18:00+00:00", "at": "2023-04-27T00:19:00+00:00", "price": 5.8936}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-04-26T21:00:00+00:00", "time": "2023-04-27T00:21:00+00:00", "price": 17.42, "close": 17.41, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "AVAX/USDT", "open": "2023-04-26T21:00:00+00:00", "order_time": "2023-04-27T00:21:00+00:00", "at": "2023-04-27T00:22:00+00:00", "price": 17.42}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-04-26T21:15:00+00:00", "time": "2023-04-27T00:22:00+00:00", "price": 7.1374, "close": 7.13739, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-04-26T20:45:00+00:00", "time": "2023-04-27T00:23:00+00:00", "price": 21.810000000000002, "close": 21.8, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "LINK/USDT", "open": "2023-04-26T21:15:00+00:00", "order_time": "2023-04-27T00:22:00+00:00", "at": "2023-04-27T00:23:00+00:00", "price": 7.1374}
+{"event": "fill", "pair": "SOL/USDT", "open": "2023-04-26T20:45:00+00:00", "order_time": "2023-04-27T00:23:00+00:00", "at": "2023-04-27T00:24:00+00:00", "price": 21.81}
+{"event": "post", "pair": "NEAR/USDT", "open": "2023-04-19T09:45:00+00:00", "time": "2023-04-29T09:45:00+00:00", "price": 1.928, "close": 1.927, "tick": 0.001, "reason": "max_hold"}
+{"event": "post", "pair": "AAVE/USDT", "open": "2023-04-19T09:45:00+00:00", "time": "2023-04-29T09:45:00+00:00", "price": 72.07000000000001, "close": 72.06, "tick": 0.01, "reason": "max_hold"}
+{"event": "fallback", "pair": "NEAR/USDT", "open": "2023-04-19T09:45:00+00:00", "post_time": "2023-04-29T09:45:00+00:00", "at": "2023-04-29T09:50:00+00:00", "price": 1.928, "new": 1.927}
+{"event": "fallback_fill", "pair": "NEAR/USDT", "open": "2023-04-19T09:45:00+00:00", "order_time": "2023-04-29T09:50:00+00:00", "at": "2023-04-29T09:50:00+00:00", "price": 1.927}
+{"event": "fallback", "pair": "AAVE/USDT", "open": "2023-04-19T09:45:00+00:00", "post_time": "2023-04-29T09:45:00+00:00", "at": "2023-04-29T09:50:00+00:00", "price": 72.07, "new": 72.06}
+{"event": "fallback_fill", "pair": "AAVE/USDT", "open": "2023-04-19T09:45:00+00:00", "order_time": "2023-04-29T09:50:00+00:00", "at": "2023-04-29T09:50:00+00:00", "price": 72.06}
+{"event": "post", "pair": "ZEC/USDT", "open": "2023-06-05T17:15:00+00:00", "time": "2023-06-06T05:15:00+00:00", "price": 29.310000000000002, "close": 29.3, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "fallback", "pair": "ZEC/USDT", "open": "2023-06-05T17:15:00+00:00", "post_time": "2023-06-06T05:15:00+00:00", "at": "2023-06-06T05:20:00+00:00", "price": 29.31, "new": 29.3}
+{"event": "fallback_fill", "pair": "ZEC/USDT", "open": "2023-06-05T17:15:00+00:00", "order_time": "2023-06-06T05:20:00+00:00", "at": "2023-06-06T05:20:00+00:00", "price": 29.3}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-05T17:30:00+00:00", "time": "2023-06-06T08:00:00+00:00", "price": 20.130000000000003, "close": 20.12, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "fallback", "pair": "SOL/USDT", "open": "2023-06-05T17:30:00+00:00", "post_time": "2023-06-06T08:00:00+00:00", "at": "2023-06-06T08:05:00+00:00", "price": 20.13, "new": 20.09}
+{"event": "fallback_fill", "pair": "SOL/USDT", "open": "2023-06-05T17:30:00+00:00", "order_time": "2023-06-06T08:05:00+00:00", "at": "2023-06-06T08:05:00+00:00", "price": 20.09}
+{"event": "post", "pair": "NEAR/USDT", "open": "2023-06-05T16:30:00+00:00", "time": "2023-06-06T10:00:00+00:00", "price": 1.507, "close": 1.506, "tick": 0.001, "reason": "unclog_12h"}
+{"event": "fallback", "pair": "NEAR/USDT", "open": "2023-06-05T16:30:00+00:00", "post_time": "2023-06-06T10:00:00+00:00", "at": "2023-06-06T10:05:00+00:00", "price": 1.507, "new": 1.506}
+{"event": "fallback_fill", "pair": "NEAR/USDT", "open": "2023-06-05T16:30:00+00:00", "order_time": "2023-06-06T10:05:00+00:00", "at": "2023-06-06T10:05:00+00:00", "price": 1.506}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:31:00+00:00", "price": 10.8, "close": 10.79, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:32:00+00:00", "price": 14.33, "close": 14.32, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:32:00+00:00", "price": 10.77, "close": 10.76, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:33:00+00:00", "price": 10.79, "close": 10.78, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:34:00+00:00", "price": 10.83, "close": 10.82, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:35:00+00:00", "price": 10.83, "close": 10.82, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:36:00+00:00", "price": 14.34, "close": 14.33, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:36:00+00:00", "price": 11.1, "close": 11.09, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:37:00+00:00", "price": 14.34, "close": 14.33, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:37:00+00:00", "price": 11.15, "close": 11.14, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:38:00+00:00", "price": 14.6, "close": 14.59, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:38:00+00:00", "price": 11.3, "close": 11.29, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:39:00+00:00", "price": 14.7, "close": 14.69, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:39:00+00:00", "price": 11.37, "close": 11.36, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:40:00+00:00", "price": 14.91, "close": 14.9, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:40:00+00:00", "price": 5.18867, "close": 5.18866, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:40:00+00:00", "price": 11.37, "close": 11.36, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:41:00+00:00", "price": 14.83, "close": 14.82, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:41:00+00:00", "price": 5.17154, "close": 5.17153, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:41:00+00:00", "price": 11.34, "close": 11.33, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:42:00+00:00", "price": 14.72, "close": 14.71, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:42:00+00:00", "price": 11.25, "close": 11.24, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:43:00+00:00", "price": 14.6, "close": 14.59, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:43:00+00:00", "price": 11.18, "close": 11.17, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:44:00+00:00", "price": 14.82, "close": 14.81, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:44:00+00:00", "price": 11.32, "close": 11.31, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:45:00+00:00", "price": 14.88, "close": 14.87, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:45:00+00:00", "price": 5.18271, "close": 5.1827, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:45:00+00:00", "price": 11.25, "close": 11.24, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:46:00+00:00", "price": 14.87, "close": 14.86, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:46:00+00:00", "price": 11.25, "close": 11.24, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:47:00+00:00", "price": 15.01, "close": 15.0, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:47:00+00:00", "price": 5.19798, "close": 5.19797, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:47:00+00:00", "price": 11.27, "close": 11.26, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:48:00+00:00", "price": 15.19, "close": 15.18, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:48:00+00:00", "price": 5.21197, "close": 5.21196, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:48:00+00:00", "price": 11.37, "close": 11.36, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:49:00+00:00", "price": 15.16, "close": 15.15, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:49:00+00:00", "price": 5.2503, "close": 5.25029, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:49:00+00:00", "price": 11.42, "close": 11.41, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:50:00+00:00", "price": 15.09, "close": 15.08, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:50:00+00:00", "price": 5.23493, "close": 5.23492, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:50:00+00:00", "price": 11.44, "close": 11.43, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:51:00+00:00", "price": 14.95, "close": 14.94, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:51:00+00:00", "price": 5.24626, "close": 5.24625, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:51:00+00:00", "price": 11.39, "close": 11.38, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:52:00+00:00", "price": 14.84, "close": 14.83, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:52:00+00:00", "price": 5.20725, "close": 5.20724, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:52:00+00:00", "price": 11.33, "close": 11.32, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:53:00+00:00", "price": 14.92, "close": 14.91, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:53:00+00:00", "price": 5.2348, "close": 5.23479, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:53:00+00:00", "price": 11.31, "close": 11.3, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:54:00+00:00", "price": 14.85, "close": 14.84, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:54:00+00:00", "price": 5.20209, "close": 5.20208, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:54:00+00:00", "price": 11.28, "close": 11.27, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:55:00+00:00", "price": 14.85, "close": 14.84, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:55:00+00:00", "price": 5.21882, "close": 5.21881, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:55:00+00:00", "price": 11.28, "close": 11.27, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:56:00+00:00", "price": 14.88, "close": 14.87, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:56:00+00:00", "price": 5.21136, "close": 5.21135, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:56:00+00:00", "price": 11.29, "close": 11.28, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:57:00+00:00", "price": 14.95, "close": 14.94, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:57:00+00:00", "price": 5.21344, "close": 5.21343, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:57:00+00:00", "price": 11.31, "close": 11.3, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:58:00+00:00", "price": 14.87, "close": 14.86, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:58:00+00:00", "price": 5.2195, "close": 5.21949, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:58:00+00:00", "price": 11.25, "close": 11.24, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:59:00+00:00", "price": 14.69, "close": 14.68, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:59:00+00:00", "price": 5.19689, "close": 5.19688, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T04:59:00+00:00", "price": 11.17, "close": 11.16, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:00:00+00:00", "price": 14.65, "close": 14.64, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:00:00+00:00", "price": 5.17306, "close": 5.17305, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:00:00+00:00", "price": 11.12, "close": 11.11, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:01:00+00:00", "price": 14.59, "close": 14.58, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:01:00+00:00", "price": 11.14, "close": 11.13, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:02:00+00:00", "price": 14.7, "close": 14.69, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:02:00+00:00", "price": 11.23, "close": 11.22, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:03:00+00:00", "price": 14.78, "close": 14.77, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:03:00+00:00", "price": 5.19742, "close": 5.19741, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:03:00+00:00", "price": 11.28, "close": 11.27, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:04:00+00:00", "price": 14.72, "close": 14.71, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:04:00+00:00", "price": 5.22154, "close": 5.22153, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:04:00+00:00", "price": 11.31, "close": 11.3, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:05:00+00:00", "price": 24.270000000000003, "close": 24.26, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:05:00+00:00", "price": 14.68, "close": 14.67, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:05:00+00:00", "price": 5.22169, "close": 5.22168, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:05:00+00:00", "price": 11.29, "close": 11.28, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:06:00+00:00", "price": 14.66, "close": 14.65, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:06:00+00:00", "price": 5.19457, "close": 5.19456, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:06:00+00:00", "price": 11.33, "close": 11.32, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:07:00+00:00", "price": 14.58, "close": 14.57, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:07:00+00:00", "price": 5.18835, "close": 5.18834, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:07:00+00:00", "price": 11.3, "close": 11.29, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:08:00+00:00", "price": 14.58, "close": 14.57, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:08:00+00:00", "price": 5.18809, "close": 5.18808, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:08:00+00:00", "price": 11.24, "close": 11.23, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:09:00+00:00", "price": 14.65, "close": 14.64, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:09:00+00:00", "price": 5.19589, "close": 5.19588, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:09:00+00:00", "price": 11.31, "close": 11.3, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:10:00+00:00", "price": 14.7, "close": 14.69, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:10:00+00:00", "price": 5.19629, "close": 5.19628, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:10:00+00:00", "price": 11.35, "close": 11.34, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:11:00+00:00", "price": 14.73, "close": 14.72, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:11:00+00:00", "price": 5.1788, "close": 5.17879, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:11:00+00:00", "price": 11.36, "close": 11.35, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:12:00+00:00", "price": 14.790000000000001, "close": 14.78, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:12:00+00:00", "price": 5.19291, "close": 5.1929, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:12:00+00:00", "price": 11.36, "close": 11.35, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:13:00+00:00", "price": 14.83, "close": 14.82, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:13:00+00:00", "price": 5.21255, "close": 5.21254, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:13:00+00:00", "price": 11.43, "close": 11.42, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:14:00+00:00", "price": 14.89, "close": 14.88, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:14:00+00:00", "price": 5.21256, "close": 5.21255, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:14:00+00:00", "price": 11.44, "close": 11.43, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:15:00+00:00", "price": 14.86, "close": 14.85, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:15:00+00:00", "price": 5.20298, "close": 5.20297, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:15:00+00:00", "price": 11.42, "close": 11.41, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:16:00+00:00", "price": 14.96, "close": 14.95, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:16:00+00:00", "price": 5.23371, "close": 5.2337, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:16:00+00:00", "price": 11.46, "close": 11.45, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:17:00+00:00", "price": 14.98, "close": 14.97, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:17:00+00:00", "price": 5.23539, "close": 5.23538, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:17:00+00:00", "price": 11.5, "close": 11.49, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:18:00+00:00", "price": 15.02, "close": 15.01, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:18:00+00:00", "price": 5.23803, "close": 5.23802, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:18:00+00:00", "price": 11.49, "close": 11.48, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:19:00+00:00", "price": 14.93, "close": 14.92, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:19:00+00:00", "price": 5.2178700000000005, "close": 5.21786, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:19:00+00:00", "price": 11.51, "close": 11.5, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:20:00+00:00", "price": 14.85, "close": 14.84, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:20:00+00:00", "price": 5.2089, "close": 5.20889, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:20:00+00:00", "price": 11.44, "close": 11.43, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:21:00+00:00", "price": 14.8, "close": 14.79, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:21:00+00:00", "price": 5.20614, "close": 5.20613, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:21:00+00:00", "price": 11.4, "close": 11.39, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:22:00+00:00", "price": 14.85, "close": 14.84, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:22:00+00:00", "price": 5.21761, "close": 5.2176, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:22:00+00:00", "price": 11.45, "close": 11.44, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:23:00+00:00", "price": 14.92, "close": 14.91, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:23:00+00:00", "price": 5.20912, "close": 5.20911, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:23:00+00:00", "price": 11.47, "close": 11.46, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:24:00+00:00", "price": 14.83, "close": 14.82, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:24:00+00:00", "price": 5.20769, "close": 5.20768, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:24:00+00:00", "price": 11.49, "close": 11.48, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:25:00+00:00", "price": 14.88, "close": 14.87, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:25:00+00:00", "price": 5.20769, "close": 5.20768, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:25:00+00:00", "price": 11.5, "close": 11.49, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:26:00+00:00", "price": 14.95, "close": 14.94, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:26:00+00:00", "price": 5.2359, "close": 5.23589, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:26:00+00:00", "price": 11.51, "close": 11.5, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:27:00+00:00", "price": 15.06, "close": 15.05, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:27:00+00:00", "price": 5.23784, "close": 5.23783, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:27:00+00:00", "price": 11.5, "close": 11.49, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:28:00+00:00", "price": 14.98, "close": 14.97, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:28:00+00:00", "price": 5.23122, "close": 5.23121, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:28:00+00:00", "price": 11.47, "close": 11.46, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:29:00+00:00", "price": 14.95, "close": 14.94, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:29:00+00:00", "price": 5.23715, "close": 5.23714, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:29:00+00:00", "price": 11.44, "close": 11.43, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:30:00+00:00", "price": 14.86, "close": 14.85, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:30:00+00:00", "price": 5.23715, "close": 5.23714, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T05:30:00+00:00", "price": 11.38, "close": 11.37, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "post_time": "2023-06-10T05:30:00+00:00", "at": "2023-06-10T05:35:00+00:00", "price": 14.86, "new": 14.76}
+{"event": "fallback_fill", "pair": "SOL/USDT", "open": "2023-06-10T04:30:00+00:00", "order_time": "2023-06-10T05:35:00+00:00", "at": "2023-06-10T05:35:00+00:00", "price": 14.76}
+{"event": "fallback", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "post_time": "2023-06-10T05:30:00+00:00", "at": "2023-06-10T05:35:00+00:00", "price": 5.23715, "new": 5.19253}
+{"event": "fallback_fill", "pair": "LINK/USDT", "open": "2023-06-10T04:30:00+00:00", "order_time": "2023-06-10T05:35:00+00:00", "at": "2023-06-10T05:35:00+00:00", "price": 5.19253}
+{"event": "fallback", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "post_time": "2023-06-10T05:30:00+00:00", "at": "2023-06-10T05:35:00+00:00", "price": 11.38, "new": 11.29}
+{"event": "fallback_fill", "pair": "AVAX/USDT", "open": "2023-06-10T04:30:00+00:00", "order_time": "2023-06-10T05:35:00+00:00", "at": "2023-06-10T05:35:00+00:00", "price": 11.29}
+{"event": "post", "pair": "XRP/USDT", "open": "2023-06-10T06:00:00+00:00", "time": "2023-06-10T06:25:00+00:00", "price": 0.49289000000000005, "close": 0.49288, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "NEAR/USDT", "open": "2023-06-10T04:45:00+00:00", "time": "2023-06-10T08:14:00+00:00", "price": 1.238, "close": 1.237, "tick": 0.001, "reason": "take_profit"}
+{"event": "fill", "pair": "NEAR/USDT", "open": "2023-06-10T04:45:00+00:00", "order_time": "2023-06-10T08:14:00+00:00", "at": "2023-06-10T08:15:00+00:00", "price": 1.238}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T08:39:00+00:00", "price": 101.14, "close": 101.13, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "BCH/USDT", "open": "2023-06-10T04:30:00+00:00", "post_time": "2023-06-10T08:39:00+00:00", "at": "2023-06-10T08:44:00+00:00", "price": 101.14, "new": 101.08}
+{"event": "fallback_fill", "pair": "BCH/USDT", "open": "2023-06-10T04:30:00+00:00", "order_time": "2023-06-10T08:44:00+00:00", "at": "2023-06-10T08:44:00+00:00", "price": 101.08}
+{"event": "post", "pair": "XRP/USDT", "open": "2023-06-10T06:00:00+00:00", "time": "2023-06-10T08:45:00+00:00", "price": 0.4926900000000001, "close": 0.49268, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2023-06-10T05:45:00+00:00", "time": "2023-06-10T08:50:00+00:00", "price": 11.53, "close": 11.52, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "XRP/USDT", "open": "2023-06-10T06:00:00+00:00", "post_time": "2023-06-10T08:45:00+00:00", "at": "2023-06-10T08:50:00+00:00", "price": 0.49269, "new": 0.49055}
+{"event": "fallback_fill", "pair": "XRP/USDT", "open": "2023-06-10T06:00:00+00:00", "order_time": "2023-06-10T08:50:00+00:00", "at": "2023-06-10T08:50:00+00:00", "price": 0.49055}
+{"event": "fill", "pair": "AVAX/USDT", "open": "2023-06-10T05:45:00+00:00", "order_time": "2023-06-10T08:50:00+00:00", "at": "2023-06-10T08:51:00+00:00", "price": 11.53}
+{"event": "post", "pair": "DOT/USDT", "open": "2023-06-10T04:45:00+00:00", "time": "2023-06-10T17:08:00+00:00", "price": 4.4583, "close": 4.4582, "tick": 0.0001, "reason": "unclog_12h"}
+{"event": "fill", "pair": "DOT/USDT", "open": "2023-06-10T04:45:00+00:00", "order_time": "2023-06-10T17:08:00+00:00", "at": "2023-06-10T17:09:00+00:00", "price": 4.4583}
+{"event": "post", "pair": "ZEC/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T17:16:00+00:00", "price": 23.880000000000003, "close": 23.87, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "fill", "pair": "ZEC/USDT", "open": "2023-06-10T04:30:00+00:00", "order_time": "2023-06-10T17:16:00+00:00", "at": "2023-06-10T17:19:00+00:00", "price": 23.88}
+{"event": "post", "pair": "AAVE/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T17:42:00+00:00", "price": 52.97, "close": 52.96, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "fill", "pair": "AAVE/USDT", "open": "2023-06-10T04:30:00+00:00", "order_time": "2023-06-10T17:42:00+00:00", "at": "2023-06-10T17:43:00+00:00", "price": 52.97}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-10T08:45:00+00:00", "time": "2023-06-10T17:45:00+00:00", "price": 103.58000000000001, "close": 103.57, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "BCH/USDT", "open": "2023-06-10T08:45:00+00:00", "post_time": "2023-06-10T17:45:00+00:00", "at": "2023-06-10T17:50:00+00:00", "price": 103.58, "new": 102.87}
+{"event": "fallback_fill", "pair": "BCH/USDT", "open": "2023-06-10T08:45:00+00:00", "order_time": "2023-06-10T17:50:00+00:00", "at": "2023-06-10T17:50:00+00:00", "price": 102.87}
+{"event": "post", "pair": "LINK/USDT", "open": "2023-06-10T05:45:00+00:00", "time": "2023-06-10T20:49:00+00:00", "price": 5.22206, "close": 5.22205, "tick": 1e-05, "reason": "unclog_12h"}
+{"event": "fill", "pair": "LINK/USDT", "open": "2023-06-10T05:45:00+00:00", "order_time": "2023-06-10T20:49:00+00:00", "at": "2023-06-10T20:50:00+00:00", "price": 5.22206}
+{"event": "post", "pair": "LTC/USDT", "open": "2023-06-10T04:45:00+00:00", "time": "2023-06-11T09:33:00+00:00", "price": 78.76, "close": 78.75, "tick": 0.01, "reason": "unclog_1d"}
+{"event": "fill", "pair": "LTC/USDT", "open": "2023-06-10T04:45:00+00:00", "order_time": "2023-06-11T09:33:00+00:00", "at": "2023-06-11T09:34:00+00:00", "price": 78.76}
+{"event": "post", "pair": "NEAR/USDT", "open": "2023-06-10T08:45:00+00:00", "time": "2023-06-11T20:14:00+00:00", "price": 1.2409999999999999, "close": 1.24, "tick": 0.001, "reason": "unclog_1d"}
+{"event": "fallback", "pair": "NEAR/USDT", "open": "2023-06-10T08:45:00+00:00", "post_time": "2023-06-11T20:14:00+00:00", "at": "2023-06-11T20:19:00+00:00", "price": 1.241, "new": 1.228}
+{"event": "fallback_fill", "pair": "NEAR/USDT", "open": "2023-06-10T08:45:00+00:00", "order_time": "2023-06-11T20:19:00+00:00", "at": "2023-06-11T20:19:00+00:00", "price": 1.228}
+{"event": "post", "pair": "XRP/USDT", "open": "2023-06-13T16:00:00+00:00", "time": "2023-06-13T20:36:00+00:00", "price": 0.52081, "close": 0.5208, "tick": 1e-05, "reason": "take_profit"}
+{"event": "fill", "pair": "XRP/USDT", "open": "2023-06-13T16:00:00+00:00", "order_time": "2023-06-13T20:36:00+00:00", "at": "2023-06-13T20:38:00+00:00", "price": 0.52081}
+{"event": "post", "pair": "AAVE/USDT", "open": "2023-06-14T22:45:00+00:00", "time": "2023-06-17T05:53:00+00:00", "price": 52.089999999999996, "close": 52.08, "tick": 0.01, "reason": "unclog_1d"}
+{"event": "fallback", "pair": "AAVE/USDT", "open": "2023-06-14T22:45:00+00:00", "post_time": "2023-06-17T05:53:00+00:00", "at": "2023-06-17T05:58:00+00:00", "price": 52.09, "new": 52.08}
+{"event": "fallback_fill", "pair": "AAVE/USDT", "open": "2023-06-14T22:45:00+00:00", "order_time": "2023-06-17T05:58:00+00:00", "at": "2023-06-17T05:58:00+00:00", "price": 52.08}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-21T09:15:00+00:00", "time": "2023-06-21T14:25:00+00:00", "price": 133.66, "close": 133.65, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "BCH/USDT", "open": "2023-06-21T09:15:00+00:00", "order_time": "2023-06-21T14:25:00+00:00", "at": "2023-06-21T14:26:00+00:00", "price": 133.66}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-25T03:00:00+00:00", "time": "2023-06-25T03:14:00+00:00", "price": 210.6, "close": 210.59, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-25T03:00:00+00:00", "time": "2023-06-25T03:50:00+00:00", "price": 210.31, "close": 210.3, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-25T03:00:00+00:00", "time": "2023-06-25T03:51:00+00:00", "price": 210.29999999999998, "close": 210.29, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-25T03:00:00+00:00", "time": "2023-06-25T03:52:00+00:00", "price": 210.82, "close": 210.81, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-25T03:00:00+00:00", "time": "2023-06-25T03:53:00+00:00", "price": 210.42, "close": 210.41, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-25T03:00:00+00:00", "time": "2023-06-25T03:54:00+00:00", "price": 211.82999999999998, "close": 211.82, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-25T03:00:00+00:00", "time": "2023-06-25T03:55:00+00:00", "price": 211.46, "close": 211.45, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-25T03:00:00+00:00", "time": "2023-06-25T03:56:00+00:00", "price": 211.9, "close": 211.89, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-25T03:00:00+00:00", "time": "2023-06-25T03:57:00+00:00", "price": 211.88, "close": 211.87, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-25T03:00:00+00:00", "time": "2023-06-25T03:58:00+00:00", "price": 210.7, "close": 210.69, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-25T03:00:00+00:00", "time": "2023-06-25T03:59:00+00:00", "price": 210.65, "close": 210.64, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-25T03:00:00+00:00", "time": "2023-06-25T04:00:00+00:00", "price": 210.42, "close": 210.41, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "BCH/USDT", "open": "2023-06-25T03:00:00+00:00", "order_time": "2023-06-25T04:00:00+00:00", "at": "2023-06-25T04:02:00+00:00", "price": 210.42}
+{"event": "post", "pair": "AAVE/USDT", "open": "2023-06-25T18:15:00+00:00", "time": "2023-06-25T22:53:00+00:00", "price": 70.2, "close": 70.19, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "AAVE/USDT", "open": "2023-06-25T18:15:00+00:00", "order_time": "2023-06-25T22:53:00+00:00", "at": "2023-06-25T22:54:00+00:00", "price": 70.2}
+{"event": "post", "pair": "BCH/USDT", "open": "2023-06-26T17:15:00+00:00", "time": "2023-06-26T18:48:00+00:00", "price": 219.41, "close": 219.4, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "BCH/USDT", "open": "2023-06-26T17:15:00+00:00", "order_time": "2023-06-26T18:48:00+00:00", "at": "2023-06-26T18:49:00+00:00", "price": 219.41}

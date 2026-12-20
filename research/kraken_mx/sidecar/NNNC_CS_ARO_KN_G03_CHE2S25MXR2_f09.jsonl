@@ -1,0 +1,236 @@
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-03-21T10:00:00+00:00", "time": "2025-03-21T22:00:00+00:00", "price": 31.660000000000004, "close": 31.65, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "fallback", "pair": "ZEC/USDT", "open": "2025-03-21T10:00:00+00:00", "post_time": "2025-03-21T22:00:00+00:00", "at": "2025-03-21T22:02:00+00:00", "price": 31.66, "new": 31.65}
+{"event": "fallback_fill", "pair": "ZEC/USDT", "open": "2025-03-21T10:00:00+00:00", "order_time": "2025-03-21T22:02:00+00:00", "at": "2025-03-21T22:02:00+00:00", "price": 31.65}
+{"event": "post", "pair": "NEAR/USDT", "open": "2025-04-02T22:45:00+00:00", "time": "2025-04-03T00:07:00+00:00", "price": 2.4699999999999998, "close": 2.469, "tick": 0.001, "reason": "take_profit"}
+{"event": "fill", "pair": "NEAR/USDT", "open": "2025-04-02T22:45:00+00:00", "order_time": "2025-04-03T00:07:00+00:00", "at": "2025-04-03T00:08:00+00:00", "price": 2.47}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-02T23:00:00+00:00", "time": "2025-04-03T00:37:00+00:00", "price": 18.310000000000002, "close": 18.3, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "AVAX/USDT", "open": "2025-04-02T23:00:00+00:00", "order_time": "2025-04-03T00:37:00+00:00", "at": "2025-04-03T00:38:00+00:00", "price": 18.31}
+{"event": "post", "pair": "LINK/USDT", "open": "2025-04-02T22:45:00+00:00", "time": "2025-04-03T00:39:00+00:00", "price": 13.195260000000001, "close": 13.19525, "tick": 1e-05, "reason": "take_profit"}
+{"event": "fill", "pair": "LINK/USDT", "open": "2025-04-02T22:45:00+00:00", "order_time": "2025-04-03T00:39:00+00:00", "at": "2025-04-03T00:40:00+00:00", "price": 13.19526}
+{"event": "post", "pair": "AAVE/USDT", "open": "2025-04-02T22:45:00+00:00", "time": "2025-04-03T01:14:00+00:00", "price": 154.21, "close": 154.2, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "AAVE/USDT", "open": "2025-04-02T22:45:00+00:00", "order_time": "2025-04-03T01:14:00+00:00", "at": "2025-04-03T01:15:00+00:00", "price": 154.21}
+{"event": "post", "pair": "XRP/USDT", "open": "2025-04-02T23:00:00+00:00", "time": "2025-04-03T01:18:00+00:00", "price": 2.07208, "close": 2.07207, "tick": 1e-05, "reason": "take_profit"}
+{"event": "fallback", "pair": "XRP/USDT", "open": "2025-04-02T23:00:00+00:00", "post_time": "2025-04-03T01:18:00+00:00", "at": "2025-04-03T01:20:00+00:00", "price": 2.07208, "new": 2.06419}
+{"event": "fallback_fill", "pair": "XRP/USDT", "open": "2025-04-02T23:00:00+00:00", "order_time": "2025-04-03T01:20:00+00:00", "at": "2025-04-03T01:20:00+00:00", "price": 2.06419}
+{"event": "post", "pair": "BCH/USDT", "open": "2025-04-03T00:00:00+00:00", "time": "2025-04-03T01:45:00+00:00", "price": 300.52, "close": 300.51, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "BCH/USDT", "open": "2025-04-03T00:00:00+00:00", "order_time": "2025-04-03T01:45:00+00:00", "at": "2025-04-03T01:46:00+00:00", "price": 300.52}
+{"event": "post", "pair": "NEAR/USDT", "open": "2025-04-03T00:15:00+00:00", "time": "2025-04-03T01:51:00+00:00", "price": 2.541, "close": 2.54, "tick": 0.001, "reason": "take_profit"}
+{"event": "fill", "pair": "NEAR/USDT", "open": "2025-04-03T00:15:00+00:00", "order_time": "2025-04-03T01:51:00+00:00", "at": "2025-04-03T01:52:00+00:00", "price": 2.541}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-03T00:45:00+00:00", "time": "2025-04-03T02:43:00+00:00", "price": 18.750000000000004, "close": 18.74, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "AVAX/USDT", "open": "2025-04-03T00:45:00+00:00", "post_time": "2025-04-03T02:43:00+00:00", "at": "2025-04-03T02:45:00+00:00", "price": 18.75, "new": 18.74}
+{"event": "fallback_fill", "pair": "AVAX/USDT", "open": "2025-04-03T00:45:00+00:00", "order_time": "2025-04-03T02:45:00+00:00", "at": "2025-04-03T02:45:00+00:00", "price": 18.74}
+{"event": "post", "pair": "LTC/USDT", "open": "2025-04-02T23:30:00+00:00", "time": "2025-04-03T04:44:00+00:00", "price": 84.32000000000001, "close": 84.31, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "LTC/USDT", "open": "2025-04-02T23:30:00+00:00", "post_time": "2025-04-03T04:44:00+00:00", "at": "2025-04-03T04:46:00+00:00", "price": 84.32, "new": 84.26}
+{"event": "fallback_fill", "pair": "LTC/USDT", "open": "2025-04-02T23:30:00+00:00", "order_time": "2025-04-03T04:46:00+00:00", "at": "2025-04-03T04:46:00+00:00", "price": 84.26}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-03T16:00:00+00:00", "time": "2025-04-03T21:53:00+00:00", "price": 39.15, "close": 39.14, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "ZEC/USDT", "open": "2025-04-03T16:00:00+00:00", "order_time": "2025-04-03T21:53:00+00:00", "at": "2025-04-03T21:54:00+00:00", "price": 39.15}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-04T00:30:00+00:00", "time": "2025-04-04T11:56:00+00:00", "price": 40.68, "close": 40.67, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "ZEC/USDT", "open": "2025-04-04T00:30:00+00:00", "post_time": "2025-04-04T11:56:00+00:00", "at": "2025-04-04T11:58:00+00:00", "price": 40.68, "new": 40.67}
+{"event": "fallback_fill", "pair": "ZEC/USDT", "open": "2025-04-04T00:30:00+00:00", "order_time": "2025-04-04T11:58:00+00:00", "at": "2025-04-04T11:58:00+00:00", "price": 40.67}
+{"event": "post", "pair": "NEAR/USDT", "open": "2025-04-04T12:30:00+00:00", "time": "2025-04-04T15:16:00+00:00", "price": 2.511, "close": 2.51, "tick": 0.001, "reason": "take_profit"}
+{"event": "fallback", "pair": "NEAR/USDT", "open": "2025-04-04T12:30:00+00:00", "post_time": "2025-04-04T15:16:00+00:00", "at": "2025-04-04T15:18:00+00:00", "price": 2.511, "new": 2.509}
+{"event": "fallback_fill", "pair": "NEAR/USDT", "open": "2025-04-04T12:30:00+00:00", "order_time": "2025-04-04T15:18:00+00:00", "at": "2025-04-04T15:18:00+00:00", "price": 2.509}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-05T15:30:00+00:00", "time": "2025-04-05T22:35:00+00:00", "price": 40.39, "close": 40.38, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "ZEC/USDT", "open": "2025-04-05T15:30:00+00:00", "post_time": "2025-04-05T22:35:00+00:00", "at": "2025-04-05T22:37:00+00:00", "price": 40.39, "new": 40.13}
+{"event": "fallback_fill", "pair": "ZEC/USDT", "open": "2025-04-05T15:30:00+00:00", "order_time": "2025-04-05T22:37:00+00:00", "at": "2025-04-05T22:37:00+00:00", "price": 40.13}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-06T00:30:00+00:00", "time": "2025-04-06T12:21:00+00:00", "price": 39.46, "close": 39.45, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "ZEC/USDT", "open": "2025-04-06T00:30:00+00:00", "order_time": "2025-04-06T12:21:00+00:00", "at": "2025-04-06T12:22:00+00:00", "price": 39.46}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-07T00:00:00+00:00", "time": "2025-04-07T01:50:00+00:00", "price": 37.54, "close": 37.53, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "ZEC/USDT", "open": "2025-04-07T00:00:00+00:00", "order_time": "2025-04-07T01:50:00+00:00", "at": "2025-04-07T01:51:00+00:00", "price": 37.54}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-07T05:15:00+00:00", "time": "2025-04-07T07:42:00+00:00", "price": 33.39, "close": 33.38, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "ZEC/USDT", "open": "2025-04-07T05:15:00+00:00", "post_time": "2025-04-07T07:42:00+00:00", "at": "2025-04-07T07:44:00+00:00", "price": 33.39, "new": 33.38}
+{"event": "fallback_fill", "pair": "ZEC/USDT", "open": "2025-04-07T05:15:00+00:00", "order_time": "2025-04-07T07:44:00+00:00", "at": "2025-04-07T07:44:00+00:00", "price": 33.38}
+{"event": "post", "pair": "DOT/USDT", "open": "2025-04-07T06:30:00+00:00", "time": "2025-04-07T08:43:00+00:00", "price": 3.4368000000000003, "close": 3.4367, "tick": 0.0001, "reason": "take_profit"}
+{"event": "fill", "pair": "DOT/USDT", "open": "2025-04-07T06:30:00+00:00", "order_time": "2025-04-07T08:43:00+00:00", "at": "2025-04-07T08:44:00+00:00", "price": 3.4368}
+{"event": "post", "pair": "XRP/USDT", "open": "2025-04-07T04:45:00+00:00", "time": "2025-04-07T13:52:00+00:00", "price": 1.8550700000000002, "close": 1.85506, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "DOT/USDT", "open": "2025-04-07T08:45:00+00:00", "time": "2025-04-07T13:52:00+00:00", "price": 3.5405, "close": 3.5404, "tick": 0.0001, "reason": "take_profit"}
+{"event": "fill", "pair": "XRP/USDT", "open": "2025-04-07T04:45:00+00:00", "order_time": "2025-04-07T13:52:00+00:00", "at": "2025-04-07T13:53:00+00:00", "price": 1.85507}
+{"event": "fallback", "pair": "DOT/USDT", "open": "2025-04-07T08:45:00+00:00", "post_time": "2025-04-07T13:52:00+00:00", "at": "2025-04-07T13:54:00+00:00", "price": 3.5405, "new": 3.53}
+{"event": "fallback_fill", "pair": "DOT/USDT", "open": "2025-04-07T08:45:00+00:00", "order_time": "2025-04-07T13:54:00+00:00", "at": "2025-04-07T13:54:00+00:00", "price": 3.53}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-06T19:45:00+00:00", "time": "2025-04-07T14:11:00+00:00", "price": 16.490000000000002, "close": 16.48, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "fill", "pair": "AVAX/USDT", "open": "2025-04-06T19:45:00+00:00", "order_time": "2025-04-07T14:11:00+00:00", "at": "2025-04-07T14:12:00+00:00", "price": 16.49}
+{"event": "post", "pair": "SOL/USDT", "open": "2025-04-06T19:00:00+00:00", "time": "2025-04-07T14:14:00+00:00", "price": 108.57000000000001, "close": 108.56, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "fill", "pair": "SOL/USDT", "open": "2025-04-06T19:00:00+00:00", "order_time": "2025-04-07T14:14:00+00:00", "at": "2025-04-07T14:15:00+00:00", "price": 108.57}
+{"event": "post", "pair": "NEAR/USDT", "open": "2025-04-06T18:45:00+00:00", "time": "2025-04-07T14:16:00+00:00", "price": 2.203, "close": 2.202, "tick": 0.001, "reason": "unclog_12h"}
+{"event": "fill", "pair": "NEAR/USDT", "open": "2025-04-06T18:45:00+00:00", "order_time": "2025-04-07T14:16:00+00:00", "at": "2025-04-07T14:17:00+00:00", "price": 2.203}
+{"event": "post", "pair": "BCH/USDT", "open": "2025-04-06T19:15:00+00:00", "time": "2025-04-07T14:17:00+00:00", "price": 278.83, "close": 278.82, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "post", "pair": "AAVE/USDT", "open": "2025-04-06T19:00:00+00:00", "time": "2025-04-07T14:18:00+00:00", "price": 135.4, "close": 135.39, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "fill", "pair": "BCH/USDT", "open": "2025-04-06T19:15:00+00:00", "order_time": "2025-04-07T14:17:00+00:00", "at": "2025-04-07T14:18:00+00:00", "price": 278.83}
+{"event": "fallback", "pair": "AAVE/USDT", "open": "2025-04-06T19:00:00+00:00", "post_time": "2025-04-07T14:18:00+00:00", "at": "2025-04-07T14:20:00+00:00", "price": 135.4, "new": 133.51}
+{"event": "fallback_fill", "pair": "AAVE/USDT", "open": "2025-04-06T19:00:00+00:00", "order_time": "2025-04-07T14:20:00+00:00", "at": "2025-04-07T14:20:00+00:00", "price": 133.51}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T17:47:00+00:00", "price": 17.060000000000002, "close": 17.05, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T17:48:00+00:00", "price": 17.040000000000003, "close": 17.03, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T17:49:00+00:00", "price": 17.05, "close": 17.04, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T17:50:00+00:00", "price": 17.05, "close": 17.04, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T17:51:00+00:00", "price": 17.040000000000003, "close": 17.03, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T17:52:00+00:00", "price": 17.040000000000003, "close": 17.03, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T17:53:00+00:00", "price": 17.05, "close": 17.04, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T17:54:00+00:00", "price": 17.130000000000003, "close": 17.12, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T17:55:00+00:00", "price": 17.130000000000003, "close": 17.12, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T17:56:00+00:00", "price": 17.090000000000003, "close": 17.08, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T17:57:00+00:00", "price": 17.12, "close": 17.11, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T17:58:00+00:00", "price": 17.1, "close": 17.09, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T17:59:00+00:00", "price": 17.12, "close": 17.11, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T18:00:00+00:00", "price": 17.12, "close": 17.11, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "post_time": "2025-04-07T18:00:00+00:00", "at": "2025-04-07T18:02:00+00:00", "price": 17.12, "new": 17.03}
+{"event": "fallback_fill", "pair": "AVAX/USDT", "open": "2025-04-07T17:00:00+00:00", "order_time": "2025-04-07T18:02:00+00:00", "at": "2025-04-07T18:02:00+00:00", "price": 17.03}
+{"event": "post", "pair": "XRP/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T20:32:00+00:00", "price": 1.9280500000000003, "close": 1.92804, "tick": 1e-05, "reason": "take_profit"}
+{"event": "fill", "pair": "XRP/USDT", "open": "2025-04-07T17:00:00+00:00", "order_time": "2025-04-07T20:32:00+00:00", "at": "2025-04-07T20:33:00+00:00", "price": 1.92805}
+{"event": "post", "pair": "NEAR/USDT", "open": "2025-04-07T16:30:00+00:00", "time": "2025-04-07T20:41:00+00:00", "price": 2.144, "close": 2.143, "tick": 0.001, "reason": "take_profit"}
+{"event": "fill", "pair": "NEAR/USDT", "open": "2025-04-07T16:30:00+00:00", "order_time": "2025-04-07T20:41:00+00:00", "at": "2025-04-07T20:42:00+00:00", "price": 2.144}
+{"event": "post", "pair": "AAVE/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-07T21:56:00+00:00", "price": 134.10999999999999, "close": 134.1, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "AAVE/USDT", "open": "2025-04-07T17:00:00+00:00", "order_time": "2025-04-07T21:56:00+00:00", "at": "2025-04-07T21:57:00+00:00", "price": 134.11}
+{"event": "post", "pair": "DOT/USDT", "open": "2025-04-07T17:00:00+00:00", "time": "2025-04-08T01:51:00+00:00", "price": 3.6650000000000005, "close": 3.6649, "tick": 0.0001, "reason": "take_profit"}
+{"event": "fill", "pair": "DOT/USDT", "open": "2025-04-07T17:00:00+00:00", "order_time": "2025-04-08T01:51:00+00:00", "at": "2025-04-08T01:52:00+00:00", "price": 3.665}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-07T23:45:00+00:00", "time": "2025-04-08T07:57:00+00:00", "price": 36.71, "close": 36.7, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "ZEC/USDT", "open": "2025-04-07T23:45:00+00:00", "post_time": "2025-04-08T07:57:00+00:00", "at": "2025-04-08T07:59:00+00:00", "price": 36.71, "new": 36.14}
+{"event": "fallback_fill", "pair": "ZEC/USDT", "open": "2025-04-07T23:45:00+00:00", "order_time": "2025-04-08T07:59:00+00:00", "at": "2025-04-08T07:59:00+00:00", "price": 36.14}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:37:00+00:00", "price": 39.18, "close": 39.17, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:38:00+00:00", "price": 39.35, "close": 39.34, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:39:00+00:00", "price": 39.35, "close": 39.34, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:40:00+00:00", "price": 39.35, "close": 39.34, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:41:00+00:00", "price": 39.35, "close": 39.34, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:42:00+00:00", "price": 39.35, "close": 39.34, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:43:00+00:00", "price": 39.35, "close": 39.34, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:44:00+00:00", "price": 39.24, "close": 39.23, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:45:00+00:00", "price": 39.68, "close": 39.67, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:46:00+00:00", "price": 39.68, "close": 39.67, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:47:00+00:00", "price": 39.68, "close": 39.67, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:48:00+00:00", "price": 39.68, "close": 39.67, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:49:00+00:00", "price": 39.68, "close": 39.67, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:50:00+00:00", "price": 39.68, "close": 39.67, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:51:00+00:00", "price": 39.68, "close": 39.67, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:52:00+00:00", "price": 39.68, "close": 39.67, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:54:00+00:00", "price": 39.49, "close": 39.48, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:55:00+00:00", "price": 39.25, "close": 39.24, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:56:00+00:00", "price": 39.49, "close": 39.48, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:57:00+00:00", "price": 39.49, "close": 39.48, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:58:00+00:00", "price": 39.49, "close": 39.48, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T01:59:00+00:00", "price": 39.49, "close": 39.48, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:00:00+00:00", "price": 39.49, "close": 39.48, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:02:00+00:00", "price": 39.199999999999996, "close": 39.19, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:03:00+00:00", "price": 39.199999999999996, "close": 39.19, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:04:00+00:00", "price": 39.48, "close": 39.47, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:05:00+00:00", "price": 39.61, "close": 39.6, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:06:00+00:00", "price": 39.61, "close": 39.6, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:07:00+00:00", "price": 39.61, "close": 39.6, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:08:00+00:00", "price": 39.61, "close": 39.6, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:09:00+00:00", "price": 39.61, "close": 39.6, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:10:00+00:00", "price": 39.61, "close": 39.6, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:11:00+00:00", "price": 39.589999999999996, "close": 39.58, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:12:00+00:00", "price": 39.589999999999996, "close": 39.58, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:13:00+00:00", "price": 39.46, "close": 39.45, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:15:00+00:00", "price": 39.58, "close": 39.57, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:16:00+00:00", "price": 39.58, "close": 39.57, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:17:00+00:00", "price": 39.58, "close": 39.57, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:18:00+00:00", "price": 39.58, "close": 39.57, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:19:00+00:00", "price": 39.58, "close": 39.57, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:20:00+00:00", "price": 39.58, "close": 39.57, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:21:00+00:00", "price": 39.58, "close": 39.57, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:22:00+00:00", "price": 39.58, "close": 39.57, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:23:00+00:00", "price": 39.58, "close": 39.57, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:24:00+00:00", "price": 39.58, "close": 39.57, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "time": "2025-04-09T02:39:00+00:00", "price": 39.1, "close": 39.09, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "ZEC/USDT", "open": "2025-04-09T01:30:00+00:00", "order_time": "2025-04-09T02:39:00+00:00", "at": "2025-04-09T02:40:00+00:00", "price": 39.1}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-08T18:00:00+00:00", "time": "2025-04-09T06:01:00+00:00", "price": 16.62, "close": 16.61, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "fill", "pair": "AVAX/USDT", "open": "2025-04-08T18:00:00+00:00", "order_time": "2025-04-09T06:01:00+00:00", "at": "2025-04-09T06:02:00+00:00", "price": 16.62}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T06:00:00+00:00", "time": "2025-04-09T07:32:00+00:00", "price": 38.1, "close": 38.09, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "ZEC/USDT", "open": "2025-04-09T06:00:00+00:00", "post_time": "2025-04-09T07:32:00+00:00", "at": "2025-04-09T07:34:00+00:00", "price": 38.1, "new": 37.72}
+{"event": "fallback_fill", "pair": "ZEC/USDT", "open": "2025-04-09T06:00:00+00:00", "order_time": "2025-04-09T07:34:00+00:00", "at": "2025-04-09T07:34:00+00:00", "price": 37.72}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T07:45:00+00:00", "time": "2025-04-09T08:32:00+00:00", "price": 38.39, "close": 38.38, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T07:45:00+00:00", "time": "2025-04-09T08:33:00+00:00", "price": 38.39, "close": 38.38, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T07:45:00+00:00", "time": "2025-04-09T08:34:00+00:00", "price": 38.39, "close": 38.38, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T07:45:00+00:00", "time": "2025-04-09T08:35:00+00:00", "price": 38.39, "close": 38.38, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "LTC/USDT", "open": "2025-04-06T18:45:00+00:00", "time": "2025-04-09T17:24:00+00:00", "price": 73.65, "close": 73.64, "tick": 0.01, "reason": "unclog_1d"}
+{"event": "post", "pair": "NEAR/USDT", "open": "2025-04-08T17:30:00+00:00", "time": "2025-04-09T17:24:00+00:00", "price": 1.9869999999999999, "close": 1.986, "tick": 0.001, "reason": "unclog_12h"}
+{"event": "fill", "pair": "LTC/USDT", "open": "2025-04-06T18:45:00+00:00", "order_time": "2025-04-09T17:24:00+00:00", "at": "2025-04-09T17:25:00+00:00", "price": 73.65}
+{"event": "fill", "pair": "NEAR/USDT", "open": "2025-04-08T17:30:00+00:00", "order_time": "2025-04-09T17:24:00+00:00", "at": "2025-04-09T17:25:00+00:00", "price": 1.987}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T07:45:00+00:00", "time": "2025-04-09T17:36:00+00:00", "price": 38.519999999999996, "close": 38.51, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "ZEC/USDT", "open": "2025-04-09T07:45:00+00:00", "post_time": "2025-04-09T17:36:00+00:00", "at": "2025-04-09T17:38:00+00:00", "price": 38.52, "new": 38.54}
+{"event": "fallback_fill", "pair": "ZEC/USDT", "open": "2025-04-09T07:45:00+00:00", "order_time": "2025-04-09T17:38:00+00:00", "at": "2025-04-09T17:38:00+00:00", "price": 38.54}
+{"event": "post", "pair": "AAVE/USDT", "open": "2025-04-10T16:45:00+00:00", "time": "2025-04-10T20:37:00+00:00", "price": 132.28, "close": 132.27, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "AAVE/USDT", "open": "2025-04-10T16:45:00+00:00", "order_time": "2025-04-10T20:37:00+00:00", "at": "2025-04-10T20:38:00+00:00", "price": 132.28}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-04-09T21:45:00+00:00", "time": "2025-04-10T21:55:00+00:00", "price": 38.879999999999995, "close": 38.87, "tick": 0.01, "reason": "unclog_1d"}
+{"event": "fallback", "pair": "ZEC/USDT", "open": "2025-04-09T21:45:00+00:00", "post_time": "2025-04-10T21:55:00+00:00", "at": "2025-04-10T21:57:00+00:00", "price": 38.88, "new": 38.8}
+{"event": "fallback_fill", "pair": "ZEC/USDT", "open": "2025-04-09T21:45:00+00:00", "order_time": "2025-04-10T21:57:00+00:00", "at": "2025-04-10T21:57:00+00:00", "price": 38.8}
+{"event": "post", "pair": "LINK/USDT", "open": "2025-04-03T00:45:00+00:00", "time": "2025-04-12T14:33:00+00:00", "price": 13.255320000000001, "close": 13.25531, "tick": 1e-05, "reason": "unclog_1d"}
+{"event": "fallback", "pair": "LINK/USDT", "open": "2025-04-03T00:45:00+00:00", "post_time": "2025-04-12T14:33:00+00:00", "at": "2025-04-12T14:35:00+00:00", "price": 13.25532, "new": 13.21546}
+{"event": "fallback_fill", "pair": "LINK/USDT", "open": "2025-04-03T00:45:00+00:00", "order_time": "2025-04-12T14:35:00+00:00", "at": "2025-04-12T14:35:00+00:00", "price": 13.21546}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-04-12T17:45:00+00:00", "time": "2025-04-13T17:21:00+00:00", "price": 20.37, "close": 20.36, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "fallback", "pair": "AVAX/USDT", "open": "2025-04-12T17:45:00+00:00", "post_time": "2025-04-13T17:21:00+00:00", "at": "2025-04-13T17:23:00+00:00", "price": 20.37, "new": 20.22}
+{"event": "fallback_fill", "pair": "AVAX/USDT", "open": "2025-04-12T17:45:00+00:00", "order_time": "2025-04-13T17:23:00+00:00", "at": "2025-04-13T17:23:00+00:00", "price": 20.22}
+{"event": "post", "pair": "NEAR/USDT", "open": "2025-04-13T23:00:00+00:00", "time": "2025-04-14T00:21:00+00:00", "price": 2.138, "close": 2.137, "tick": 0.001, "reason": "take_profit"}
+{"event": "fill", "pair": "NEAR/USDT", "open": "2025-04-13T23:00:00+00:00", "order_time": "2025-04-14T00:21:00+00:00", "at": "2025-04-14T00:22:00+00:00", "price": 2.138}
+{"event": "post", "pair": "XRP/USDT", "open": "2025-05-12T15:15:00+00:00", "time": "2025-05-13T16:13:00+00:00", "price": 2.56679, "close": 2.56678, "tick": 1e-05, "reason": "unclog_1d"}
+{"event": "fill", "pair": "XRP/USDT", "open": "2025-05-12T15:15:00+00:00", "order_time": "2025-05-13T16:13:00+00:00", "at": "2025-05-13T16:14:00+00:00", "price": 2.56679}
+{"event": "post", "pair": "LINK/USDT", "open": "2025-05-18T20:15:00+00:00", "time": "2025-05-18T21:10:00+00:00", "price": 15.41652, "close": 15.41651, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2025-05-18T20:15:00+00:00", "time": "2025-05-18T21:11:00+00:00", "price": 15.41849, "close": 15.41848, "tick": 1e-05, "reason": "take_profit"}
+{"event": "post", "pair": "LINK/USDT", "open": "2025-05-18T20:15:00+00:00", "time": "2025-05-18T21:15:00+00:00", "price": 15.430010000000001, "close": 15.43, "tick": 1e-05, "reason": "take_profit"}
+{"event": "fallback", "pair": "LINK/USDT", "open": "2025-05-18T20:15:00+00:00", "post_time": "2025-05-18T21:15:00+00:00", "at": "2025-05-18T21:17:00+00:00", "price": 15.43001, "new": 15.43}
+{"event": "fallback_fill", "pair": "LINK/USDT", "open": "2025-05-18T20:15:00+00:00", "order_time": "2025-05-18T21:17:00+00:00", "at": "2025-05-18T21:17:00+00:00", "price": 15.43}
+{"event": "post", "pair": "DOT/USDT", "open": "2025-05-18T20:15:00+00:00", "time": "2025-05-18T21:30:00+00:00", "price": 4.6685, "close": 4.6684, "tick": 0.0001, "reason": "take_profit"}
+{"event": "fill", "pair": "DOT/USDT", "open": "2025-05-18T20:15:00+00:00", "order_time": "2025-05-18T21:30:00+00:00", "at": "2025-05-18T21:31:00+00:00", "price": 4.6685}
+{"event": "post", "pair": "NEAR/USDT", "open": "2025-05-18T19:45:00+00:00", "time": "2025-05-18T22:52:00+00:00", "price": 2.776, "close": 2.775, "tick": 0.001, "reason": "take_profit"}
+{"event": "fill", "pair": "NEAR/USDT", "open": "2025-05-18T19:45:00+00:00", "order_time": "2025-05-18T22:52:00+00:00", "at": "2025-05-18T22:53:00+00:00", "price": 2.776}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-05-18T20:00:00+00:00", "time": "2025-05-18T22:54:00+00:00", "price": 22.610000000000003, "close": 22.6, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "AVAX/USDT", "open": "2025-05-18T20:00:00+00:00", "order_time": "2025-05-18T22:54:00+00:00", "at": "2025-05-18T22:55:00+00:00", "price": 22.61}
+{"event": "post", "pair": "LINK/USDT", "open": "2025-05-18T21:30:00+00:00", "time": "2025-05-18T23:57:00+00:00", "price": 15.92552, "close": 15.92551, "tick": 1e-05, "reason": "take_profit"}
+{"event": "fill", "pair": "LINK/USDT", "open": "2025-05-18T21:30:00+00:00", "order_time": "2025-05-18T23:57:00+00:00", "at": "2025-05-18T23:58:00+00:00", "price": 15.92552}
+{"event": "post", "pair": "AAVE/USDT", "open": "2025-05-18T18:00:00+00:00", "time": "2025-05-19T17:07:00+00:00", "price": 236.53, "close": 236.52, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "fill", "pair": "AAVE/USDT", "open": "2025-05-18T18:00:00+00:00", "order_time": "2025-05-19T17:07:00+00:00", "at": "2025-05-19T17:08:00+00:00", "price": 236.53}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-05-23T12:45:00+00:00", "time": "2025-05-23T13:57:00+00:00", "price": 24.830000000000002, "close": 24.82, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "AVAX/USDT", "open": "2025-05-23T12:45:00+00:00", "order_time": "2025-05-23T13:57:00+00:00", "at": "2025-05-23T13:58:00+00:00", "price": 24.83}
+{"event": "post", "pair": "SOL/USDT", "open": "2025-05-23T13:15:00+00:00", "time": "2025-05-23T14:01:00+00:00", "price": 180.35999999999999, "close": 180.35, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2025-05-23T13:15:00+00:00", "time": "2025-05-23T14:03:00+00:00", "price": 180.38, "close": 180.37, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2025-05-23T13:15:00+00:00", "time": "2025-05-23T14:04:00+00:00", "price": 180.43, "close": 180.42, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2025-05-23T13:15:00+00:00", "time": "2025-05-23T14:05:00+00:00", "price": 180.82999999999998, "close": 180.82, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2025-05-23T13:15:00+00:00", "time": "2025-05-23T14:06:00+00:00", "price": 180.48999999999998, "close": 180.48, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2025-05-23T13:15:00+00:00", "time": "2025-05-23T14:13:00+00:00", "price": 180.32, "close": 180.31, "tick": 0.01, "reason": "take_profit"}
+{"event": "post", "pair": "SOL/USDT", "open": "2025-05-23T13:15:00+00:00", "time": "2025-05-23T14:17:00+00:00", "price": 180.31, "close": 180.3, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "SOL/USDT", "open": "2025-05-23T13:15:00+00:00", "post_time": "2025-05-23T14:17:00+00:00", "at": "2025-05-23T14:19:00+00:00", "price": 180.31, "new": 180.0}
+{"event": "fallback_fill", "pair": "SOL/USDT", "open": "2025-05-23T13:15:00+00:00", "order_time": "2025-05-23T14:19:00+00:00", "at": "2025-05-23T14:19:00+00:00", "price": 180.0}
+{"event": "post", "pair": "DOT/USDT", "open": "2025-05-23T13:00:00+00:00", "time": "2025-05-23T14:46:00+00:00", "price": 4.8061, "close": 4.806, "tick": 0.0001, "reason": "take_profit"}
+{"event": "post", "pair": "NEAR/USDT", "open": "2025-05-23T12:45:00+00:00", "time": "2025-05-23T14:47:00+00:00", "price": 2.9659999999999997, "close": 2.965, "tick": 0.001, "reason": "take_profit"}
+{"event": "fill", "pair": "DOT/USDT", "open": "2025-05-23T13:00:00+00:00", "order_time": "2025-05-23T14:46:00+00:00", "at": "2025-05-23T14:47:00+00:00", "price": 4.8061}
+{"event": "fallback", "pair": "NEAR/USDT", "open": "2025-05-23T12:45:00+00:00", "post_time": "2025-05-23T14:47:00+00:00", "at": "2025-05-23T14:49:00+00:00", "price": 2.966, "new": 2.965}
+{"event": "fallback_fill", "pair": "NEAR/USDT", "open": "2025-05-23T12:45:00+00:00", "order_time": "2025-05-23T14:49:00+00:00", "at": "2025-05-23T14:49:00+00:00", "price": 2.965}
+{"event": "post", "pair": "AAVE/USDT", "open": "2025-05-23T14:00:00+00:00", "time": "2025-05-24T10:31:00+00:00", "price": 262.68, "close": 262.67, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "fill", "pair": "AAVE/USDT", "open": "2025-05-23T14:00:00+00:00", "order_time": "2025-05-24T10:31:00+00:00", "at": "2025-05-24T10:32:00+00:00", "price": 262.68}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-05-26T03:15:00+00:00", "time": "2025-05-26T11:43:00+00:00", "price": 53.1, "close": 53.09, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "ZEC/USDT", "open": "2025-05-26T03:15:00+00:00", "order_time": "2025-05-26T11:43:00+00:00", "at": "2025-05-26T11:44:00+00:00", "price": 53.1}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-05-27T22:45:00+00:00", "time": "2025-05-28T05:26:00+00:00", "price": 53.54, "close": 53.53, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "ZEC/USDT", "open": "2025-05-27T22:45:00+00:00", "order_time": "2025-05-28T05:26:00+00:00", "at": "2025-05-28T05:27:00+00:00", "price": 53.54}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-05-28T10:15:00+00:00", "time": "2025-05-28T13:31:00+00:00", "price": 51.56, "close": 51.55, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "ZEC/USDT", "open": "2025-05-28T10:15:00+00:00", "order_time": "2025-05-28T13:31:00+00:00", "at": "2025-05-28T13:32:00+00:00", "price": 51.56}
+{"event": "post", "pair": "ZEC/USDT", "open": "2025-05-31T01:15:00+00:00", "time": "2025-05-31T06:46:00+00:00", "price": 46.85, "close": 46.84, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "ZEC/USDT", "open": "2025-05-31T01:15:00+00:00", "order_time": "2025-05-31T06:46:00+00:00", "at": "2025-05-31T06:47:00+00:00", "price": 46.85}
+{"event": "post", "pair": "LINK/USDT", "open": "2025-06-05T21:15:00+00:00", "time": "2025-06-06T03:18:00+00:00", "price": 13.11292, "close": 13.11291, "tick": 1e-05, "reason": "take_profit"}
+{"event": "fallback", "pair": "LINK/USDT", "open": "2025-06-05T21:15:00+00:00", "post_time": "2025-06-06T03:18:00+00:00", "at": "2025-06-06T03:20:00+00:00", "price": 13.11292, "new": 13.11291}
+{"event": "fallback_fill", "pair": "LINK/USDT", "open": "2025-06-05T21:15:00+00:00", "order_time": "2025-06-06T03:20:00+00:00", "at": "2025-06-06T03:20:00+00:00", "price": 13.11291}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-06-05T21:30:00+00:00", "time": "2025-06-06T04:35:00+00:00", "price": 19.310000000000002, "close": 19.3, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "AVAX/USDT", "open": "2025-06-05T21:30:00+00:00", "order_time": "2025-06-06T04:35:00+00:00", "at": "2025-06-06T04:36:00+00:00", "price": 19.31}
+{"event": "post", "pair": "NEAR/USDT", "open": "2025-05-30T01:45:00+00:00", "time": "2025-06-09T01:45:00+00:00", "price": 2.424, "close": 2.423, "tick": 0.001, "reason": "max_hold"}
+{"event": "fallback", "pair": "NEAR/USDT", "open": "2025-05-30T01:45:00+00:00", "post_time": "2025-06-09T01:45:00+00:00", "at": "2025-06-09T01:47:00+00:00", "price": 2.424, "new": 2.423}
+{"event": "fallback_fill", "pair": "NEAR/USDT", "open": "2025-05-30T01:45:00+00:00", "order_time": "2025-06-09T01:47:00+00:00", "at": "2025-06-09T01:47:00+00:00", "price": 2.423}
+{"event": "post", "pair": "LINK/USDT", "open": "2025-06-13T01:15:00+00:00", "time": "2025-06-13T03:55:00+00:00", "price": 13.289060000000001, "close": 13.28905, "tick": 1e-05, "reason": "take_profit"}
+{"event": "fill", "pair": "LINK/USDT", "open": "2025-06-13T01:15:00+00:00", "order_time": "2025-06-13T03:55:00+00:00", "at": "2025-06-13T03:56:00+00:00", "price": 13.28906}
+{"event": "post", "pair": "DOT/USDT", "open": "2025-06-13T01:45:00+00:00", "time": "2025-06-13T06:54:00+00:00", "price": 3.8200000000000003, "close": 3.8199, "tick": 0.0001, "reason": "take_profit"}
+{"event": "post", "pair": "AAVE/USDT", "open": "2025-06-13T01:15:00+00:00", "time": "2025-06-13T06:56:00+00:00", "price": 277.33, "close": 277.32, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "DOT/USDT", "open": "2025-06-13T01:45:00+00:00", "post_time": "2025-06-13T06:54:00+00:00", "at": "2025-06-13T06:56:00+00:00", "price": 3.82, "new": 3.8151}
+{"event": "fallback_fill", "pair": "DOT/USDT", "open": "2025-06-13T01:45:00+00:00", "order_time": "2025-06-13T06:56:00+00:00", "at": "2025-06-13T06:56:00+00:00", "price": 3.8151}
+{"event": "post", "pair": "BCH/USDT", "open": "2025-06-13T01:45:00+00:00", "time": "2025-06-13T06:57:00+00:00", "price": 417.95, "close": 417.94, "tick": 0.01, "reason": "take_profit"}
+{"event": "fallback", "pair": "AAVE/USDT", "open": "2025-06-13T01:15:00+00:00", "post_time": "2025-06-13T06:56:00+00:00", "at": "2025-06-13T06:58:00+00:00", "price": 277.33, "new": 277.54}
+{"event": "fallback_fill", "pair": "AAVE/USDT", "open": "2025-06-13T01:15:00+00:00", "order_time": "2025-06-13T06:58:00+00:00", "at": "2025-06-13T06:58:00+00:00", "price": 277.54}
+{"event": "fill", "pair": "BCH/USDT", "open": "2025-06-13T01:45:00+00:00", "order_time": "2025-06-13T06:57:00+00:00", "at": "2025-06-13T06:58:00+00:00", "price": 417.95}
+{"event": "post", "pair": "LTC/USDT", "open": "2025-06-13T02:15:00+00:00", "time": "2025-06-13T06:59:00+00:00", "price": 83.87, "close": 83.86, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "LTC/USDT", "open": "2025-06-13T02:15:00+00:00", "order_time": "2025-06-13T06:59:00+00:00", "at": "2025-06-13T07:00:00+00:00", "price": 83.87}
+{"event": "post", "pair": "NEAR/USDT", "open": "2025-06-13T01:15:00+00:00", "time": "2025-06-13T08:10:00+00:00", "price": 2.259, "close": 2.258, "tick": 0.001, "reason": "take_profit"}
+{"event": "fallback", "pair": "NEAR/USDT", "open": "2025-06-13T01:15:00+00:00", "post_time": "2025-06-13T08:10:00+00:00", "at": "2025-06-13T08:12:00+00:00", "price": 2.259, "new": 2.263}
+{"event": "fallback_fill", "pair": "NEAR/USDT", "open": "2025-06-13T01:15:00+00:00", "order_time": "2025-06-13T08:12:00+00:00", "at": "2025-06-13T08:12:00+00:00", "price": 2.263}
+{"event": "post", "pair": "AVAX/USDT", "open": "2025-06-13T01:15:00+00:00", "time": "2025-06-13T08:13:00+00:00", "price": 19.32, "close": 19.31, "tick": 0.01, "reason": "take_profit"}
+{"event": "fill", "pair": "AVAX/USDT", "open": "2025-06-13T01:15:00+00:00", "order_time": "2025-06-13T08:13:00+00:00", "at": "2025-06-13T08:14:00+00:00", "price": 19.32}
+{"event": "post", "pair": "SOL/USDT", "open": "2025-06-13T01:30:00+00:00", "time": "2025-06-13T13:30:00+00:00", "price": 144.98, "close": 144.97, "tick": 0.01, "reason": "unclog_12h"}
+{"event": "fill", "pair": "SOL/USDT", "open": "2025-06-13T01:30:00+00:00", "order_time": "2025-06-13T13:30:00+00:00", "at": "2025-06-13T13:31:00+00:00", "price": 144.98}
+{"event": "post", "pair": "LINK/USDT", "open": "2025-06-13T04:00:00+00:00", "time": "2025-06-13T16:00:00+00:00", "price": 13.415750000000001, "close": 13.41574, "tick": 1e-05, "reason": "unclog_12h"}
+{"event": "fallback", "pair": "LINK/USDT", "open": "2025-06-13T04:00:00+00:00", "post_time": "2025-06-13T16:00:00+00:00", "at": "2025-06-13T16:02:00+00:00", "price": 13.41575, "new": 13.40512}
+{"event": "fallback_fill", "pair": "LINK/USDT", "open": "2025-06-13T04:00:00+00:00", "order_time": "2025-06-13T16:02:00+00:00", "at": "2025-06-13T16:02:00+00:00", "price": 13.40512}
