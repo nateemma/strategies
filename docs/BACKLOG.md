@@ -21,7 +21,7 @@ None open.
 
 ## Digest
 
-- **2026-12-21** Backlog started. 090 arm runner (3 arms + 20 placebos) on placebo 7/20.
+- **2026-12-21** Backlog started. 090 arm runner (3 arms + 20 placebos) on placebo 7/20. Started B03 (look-back audit for HE2+S25+MX) and B07 (literature review), both read/write only. B07 done: build only after B05 shows information; B05 now includes a volatility-alone control.
 
 ## Items
 
@@ -29,11 +29,11 @@ None open.
 |---|---|---|---|---|---|---|
 | B01 | 1 | running | 090 exit-decision arm: verdict and record | `run_arm.sh` | CPU | When the runner ends: read the log; instrument fail → diagnose from trade keys, amend before P&L; else read `research/exit_dec/out/arm_verdict.json`, record (research log, memory, spec T010), secret scan, push |
 | B02 | 1 | blocked | 090 f16 amendment + live path note (spec T011, T012) | B01 KEPT | CPU | Only for a KEPT arm: amend `research/kraken_hold/preregistration.json` before 2027-02-15 with frozen model hashes; write `research/exit_dec/LIVE_PATH.md` + parity check |
-| B03 | 1 | ready | Kraken live readiness | — | CPU | Read `research/venue_kraken/LIVE_READINESS.md`; turn it into checked items; do the first one that needs no bot change |
+| B03 | 1 | running (claimed 2026-12-21 12:10) | Kraken live readiness | — | CPU | Checklist was written for g03; the bot still runs g03, the candidate is HE2+S25+MX. Look-back audit (item 3) for HE2+S25+MX in progress → add a status section + gap list to `research/venue_kraken/LIVE_READINESS.md` |
 | B04 | 2 | ready | Anomaly: training diagnostics | — | GPU | Per-phase loss and gradient-norm logging, NaN/divergence checks in the GAN phase of `Anomaly/NNGANomalyClassifierMLX.py`; count training failures over folds × seeds; rewrite `README_Anomaly.md` to describe the code |
-| B05 | 2 | blocked | Anomaly: value screen (spec) | B04 | CPU | Spec + pre-registration: anomaly score as one extra fact on the Kraken book (as 083/090), vs no-training baselines (rolling robust z-score, Mahalanobis, Isolation Forest) and placebos, both halves |
+| B05 | 2 | blocked | Anomaly: value screen (spec) | B04 | CPU | Spec + pre-registration: anomaly score as one extra fact on the Kraken book (as 083/090), vs no-training baselines (robust z-score, shrinkage Mahalanobis, kNN distance, Isolation Forest, matrix profile), a **realised-volatility-alone control** (most anomaly scores on price data are volatility proxies) and a random score, both halves; see `research/literature/anomaly_arch.md` |
 | B06 | 3 | blocked | Anomaly on today's harness | B05 PASS | GPU | Fold plans, model key, Kraken costs, vs HE2+S25+MX, both halves, placebos |
-| B07 | 3 | ready | Anomaly: architecture literature review | — | CPU | Ranked, cited shortlist for short multivariate windows (USAD, TranAD, Anomaly Transformer, Deep SVDD / flows, conv or patch encoder) → `research/literature/anomaly_arch.md`; build only after B05 PASS |
+| B07 | 3 | done | Anomaly: architecture literature review | — | CPU | Done 2026-12-21: `research/literature/anomaly_arch.md`. Build order if B05 shows information: conv/patch autoencoder → Deep SAD on that encoder → USAD with a conv encoder |
 | B08 | 2 | ready | Short side / BTC-perpetual hedge (Binance global) | — | CPU, DATA | Public Binance archive: perp klines + funding 2022–2026; screen a hedge or short sleeve in BTC 200-day bear days on the 085 Binance global book; 2022 risk goal + both halves |
 | B09 | 2 | ready | On-chain information screen | — | CPU, DATA | Find free daily on-chain history 2022–2026 (exchange flows, stablecoin supply); screen as regime/sizer facts on HE2+S25+MX as 083/084 did; truncation test |
 | B10 | 3 | ready | Order-book feature screen | — | CPU | Inventory the depth recordings (`research/live_pnl/depth_recorder*`, Kraken pairs file) — coverage vs trades; if enough, screen depth imbalance/spread at entry as facts |
