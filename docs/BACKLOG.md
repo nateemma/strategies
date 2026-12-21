@@ -17,7 +17,7 @@ a blind fold (f16 from 2027-02-15) confirms it.
 
 ## Questions for the owner
 
-- **Q1 (B18):** the dry-run bot runs plain g03, and HE2/S25/MX don't act live yet. When B18's checks pass, start a **second** dry-run bot for HE2+S25+MX beside g03 (port 8083, own database; g03 keeps running)? Script and runbook are ready: `scripts/kraken_dryrun_he2s25mx.sh`, `research/live_path/RUNBOOK.md`. *Default: yes, side by side — you run the start command.*
+- **Q1 (B18):** the dry-run bot runs plain g03, and HE2/S25/MX don't act live yet. B18's checks have passed. Start a **second** dry-run bot for HE2+S25+MX beside g03 (port 8083, own database; g03 keeps running)? Script and runbook are ready: `scripts/kraken_dryrun_he2s25mx.sh`, `research/live_path/RUNBOOK.md`. *Default: yes, side by side — you run the start command.*
 - **Q2 (B10):** the Kraken depth recorder records only 2 of the book's 10 traded pairs (XRP, SOL). To study order-book information on the book's own trades, the other 8 (ZEC, LINK, NEAR, AAVE, AVAX, LTC, BCH, DOT) need recording for a few weeks first. OK to start a **second** recorder process for those 8 (public books, same format, own folder; the running recorders untouched)? *Default: yes, start it now — the data takes weeks to build up.*
 
 ## Digest
@@ -25,6 +25,7 @@ a blind fold (f16 from 2027-02-15) confirms it.
 - **2026-12-21** Backlog started. 090 arm runner (3 arms + 20 placebos) on placebo 7/20. Started B03 (look-back audit for HE2+S25+MX) and B07 (literature review), both read/write only. B07 done: build only after B05 shows information; B05 now includes a volatility-alone control. B03 done: HE2/S25/MX are backtest-only and read stale files (also a risk for the f16 run → note on B12); new item B18; question Q1. B18 spec 091 written. Status page published (private); refreshed on every backlog update. 091 plan written: live inputs stored on each trade (restart-safe); maker exit as a plain limit one tick above (post-only would also block the fallback).
 - **2026-12-21 13:10** B18: live crash flag = research rule on all 10,700 recorded /USD bars; BTC/USD bear days = research regime on 439/439 days. The live BTC file shows 38 bear days after the research file ends (2026-09-30): anything reading the old file runs full stake on them.
 - **2026-12-21 14:45** B01 done — 090 arm: TPD KEPT (+1.55 / +1.30 pts/yr vs MX, placebos 10/10 and 8/10, f15 better than MX), TMD KEPT (+0.23 / +1.80, f15 worse), TTD DROPPED. B02 (f16 amendment) now ready.
+- **2026-12-21 15:45** B18 done: backtests unchanged by the live code (1,214 / 1,214 trades identical). Q1 is ready to answer: the runbook has the commands, including the daily BTC cron line.
 - **2026-12-21 15:20** B18: live branches written and tested (decisions stored on the trade; stale inputs → not held / quarter stake). Identity re-run started to prove backtests are unchanged.
 - **2026-12-21 15:00** B02 done: f16 amendment 11 (TPD, TMD secondary books; models frozen on all decisions known before f16, hashes recorded). Live-path note written.
 - **2026-12-21 13:45** B10 inventory: Kraken depth covers 2/10 traded pairs → parked as Q2 (start a second recorder?).
@@ -49,5 +50,5 @@ a blind fold (f16 from 2027-02-15) confirms it.
 | B14 | 3 | blocked | Monthly live-depth check (January) | 2027-01-14 | CPU | Check whether the monthly run needs a fresh OK; if so → needs-you; the December cron only covers Dec 14–20 |
 | B15 | 3 | ready | MX shadow outcomes refresh | — | CPU | Re-run `research/exit_pot/run_shadow.sh` weekly as the dry-run bot adds exits (reads a DB copy only) |
 | B16 | 4 | ready | TF GAN parity with MLX | — | CPU | Sync TF WGAN/CTAB/MT variants to the MLX fixes (memory: TF-MLX parity backlog) |
-| B18 | 2 | running (claimed 2026-12-21 12:40) | Live path for HE2 / S25 / MX | — | CPU | T005 done (1bb6a04f): live branches + 10 tests pass. SC-003 identity re-run of the HE2+S25+MX folds (seed 1) running (`research/live_path/run_identity.sh`, log `research/live_path/out/run_identity.log`, ~10 min). Next: on PASS, finalise the runbook (T008), SC-004 replay; Q1 then answerable |
+| B18 | 2 | done | Live path for HE2 / S25 / MX | — | CPU | Done 2026-12-21 (spec 091): live branches + tests; parity SC-001/002 PASS; backtests unchanged (SC-003 PASS, 1,214 / 1,214 trades). Starting the side-by-side bot is Q1 (`research/live_path/RUNBOOK.md`) |
 | B17 | 4 | done | Memory tidy | — | CPU | Done 2026-12-21: two superseded November STATUS lines moved to the status-history hub; index 10.3 KB |

@@ -5,7 +5,7 @@ running g03 dry-run (port 8082), the binance.us bots or the depth recorders.
 
 ## Before starting (all must hold)
 
-1. 091 tasks T005 (live branches) and T006 (backtests unchanged, SC-003) are done and committed.
+1. Done 2026-12-21: live branches (T005, 1bb6a04f) and backtests unchanged (SC-003 PASS, 1,214 / 1,214 trades, d7a6a422).
 2. Tests and parity pass:
    ```sh
    cd user_data/strategies
@@ -36,10 +36,11 @@ g03 keeps running on 8082, so its record continues and the two can be compared t
 
 ## C. Checks after start
 
-- First hour: `grep -E "live input|stale|crash flag|bear" user_data/logs/kraken_dryrun_he2s25mx.log | tail`
-  — both inputs reported fresh; no stale warnings.
-- `cat user_data/data/kraken_live/status.json` — per input: last update, fresh, default applied (written by T005).
-- After the first entry: the trade's custom data holds `ch_hold` and `bs_bear`; after the first custom exit a post
+- First hour: `grep -E "live input" user_data/logs/kraken_dryrun_he2s25mx.log | tail` — empty means no stale input
+  (a stale input logs "live input ... STALE ... using ...").
+- `cat user_data/data/kraken_live/status.json` — per input: last update, fresh, default applied (written at every crash-flag and regime check).
+- After the first entry: the trade's custom data holds `ch_hold`; the stake decision is in
+  `research/kraken_hold/sidecar/<class>_bs.jsonl` (`"live": true`); after the first custom exit a post
   one tick above the close, then a fill or, after 15 minutes, a re-price to the bid.
 - Weekly: compare with a backtest of the same days (as `research/kraken_dryrun/compare.py` does for g03).
 
