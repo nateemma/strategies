@@ -1,4 +1,6 @@
 """091: the live producers reproduce the research rules exactly (crash.py flag_series, _crash_hold.bear_sets)."""
+import json
+
 import numpy as np
 import pandas as pd
 
@@ -89,3 +91,139 @@ def test_proposed_config_diff():
     assert b["order_types.exit"] == "limit" and b["order_types.stoploss"] == "market"
     assert b["order_types.emergency_exit"] == "market"
     assert b["unfilledtimeout.entry"] > 15 and b["unfilledtimeout.exit"] > 15
+
+
+# ---- T005: live branches with a fake run mode (no exchange, no bot) ---------------------------------------------
+class _RM:
+    def __init__(self, v):
+        self.value = v
+
+
+class _DP:
+    def __init__(self, mode, frames=None):
+        self.runmode, self.frames = _RM(mode), frames or {}
+
+    def get_pair_dataframe(self, pair, tf):
+        return self.frames.get(pair)
+
+
+class _Trade:
+    def __init__(self, opened, pair="SOL/USD"):
+        self.open_date_utc, self.pair, self.cd = opened, pair, {}
+
+    def get_custom_data(self, k, default=None):
+        return self.cd.get(k, default)
+
+    def set_custom_data(self, k, v):
+        self.cd[k] = v
+
+
+def _frames(now, crash: bool):
+    idx = pd.date_range(now - pd.Timedelta(hours=30), now - pd.Timedelta(minutes=15), freq="15min")
+    out = {}
+    for s in ("ZEC", "XRP", "SOL", "LINK", "NEAR", "AAVE", "AVAX", "LTC", "BCH", "DOT"):
+        c = np.full(len(idx), 100.0)
+        if crash:
+            c[-10:] = 90.0
+        out[f"{s}/USD"] = pd.DataFrame({"date": idx, "close": c, "volume": 1.0})
+    return out
+
+
+def _hold_strategy(mode, frames):
+    import _crash_hold as ch
+
+    class Base:
+        def custom_stoploss(self, *a, **k):
+            return -0.05
+
+    class S(ch.CrashHoldMixin, Base):
+        CH_ON = True
+        timeframe = "15m"
+        config = {"stake_currency": "USD"}
+
+    s = S()
+    s.dp = _DP(mode, frames)
+    return s
+
+
+def test_crash_hold_live_decides_once_and_stores(monkeypatch, tmp_path):
+    import _live_inputs as li
+    monkeypatch.setattr(li, "LIVE_DIR", tmp_path)
+    monkeypatch.setattr(li, "STATUS", tmp_path / "status.json")
+    now = pd.Timestamp("2026-12-20 12:00", tz="UTC")
+    s = _hold_strategy("dry_run", _frames(now, crash=True))
+    t = _Trade(now - pd.Timedelta(minutes=1))           # entry candle 11:45 -> signal bar 11:30 (flagged)
+    assert s.custom_stoploss("SOL/USD", t, now, 1.0, 0.0, True) == -0.05      # at the fill: the book's backstop
+    assert t.cd["ch_hold"] is True
+    s.dp.frames = {}                                                         # data gone: decision must not change
+    assert s.custom_stoploss("SOL/USD", t, now + pd.Timedelta(days=2), 1.0, 0.0, False) == 1.0
+
+
+def test_crash_hold_live_stale_means_not_held(monkeypatch, tmp_path):
+    import _live_inputs as li
+    monkeypatch.setattr(li, "LIVE_DIR", tmp_path)
+    monkeypatch.setattr(li, "STATUS", tmp_path / "status.json")
+    now = pd.Timestamp("2026-12-20 12:00", tz="UTC")
+    s = _hold_strategy("live", _frames(now - pd.Timedelta(hours=2), crash=True))   # last bars 2 h old
+    t = _Trade(now - pd.Timedelta(minutes=1))
+    s.custom_stoploss("SOL/USD", t, now, 1.0, 0.0, True)
+    assert t.cd["ch_hold"] is False
+    assert json.loads((tmp_path / "status.json").read_text())["crash_flag"]["default_applied"] is True
+
+
+def test_backtest_branch_does_not_call_live_inputs(monkeypatch):
+    import _live_inputs as li
+    monkeypatch.setattr(li, "crash_flag_at", lambda *a, **k: (_ for _ in ()).throw(AssertionError("live called")))
+    s = _hold_strategy("backtest", {})
+    s.CH_ON = False                                   # backtest path, switch off: returns the book's stop untouched
+    assert s.custom_stoploss("SOL/USD", _Trade(pd.Timestamp("2026-12-20", tz="UTC")), None, 1, 0, True) == -0.05
+
+
+def test_bear_size_live_stale_is_quarter(monkeypatch, tmp_path):
+    import _bear_size as bs
+    import _live_inputs as li
+    monkeypatch.setattr(li, "LIVE_DIR", tmp_path)
+    monkeypatch.setattr(li, "STATUS", tmp_path / "status.json")
+    monkeypatch.setattr(li, "BTC_DAILY", tmp_path / "missing.feather")
+    monkeypatch.setattr(bs, "SIDECAR", tmp_path)
+
+    class Base:
+        def custom_stake_amount(self, *a, **k):
+            return 400.0
+
+    class S(bs.BearSizeMixin, Base):
+        BS_BEAR, BS_SCALE = "sma200", 0.25
+
+    s = S()
+    s.dp = _DP("dry_run")
+    out = s.custom_stake_amount("SOL/USD", pd.Timestamp("2026-12-20 12:00", tz="UTC"), 1.0, 400.0, 10.0, 1000.0,
+                                1.0, "", "long")
+    assert out == 100.0
+
+
+def test_maker_exit_live_post_and_fallback(monkeypatch, tmp_path):
+    import _mk_exit as mx
+    monkeypatch.setattr(mx, "SIDECAR", tmp_path)
+
+    class S(mx.MakerExitMixin):
+        MX_ON = True
+
+        def _mk_tick(self, pair, current_time=None):
+            return 0.01
+
+    class _Order:
+        def __init__(self, t):
+            self.order_date_utc = t
+
+    s = S()
+    s.dp = _DP("dry_run")
+    now = pd.Timestamp("2026-12-20 12:00", tz="UTC")
+    t = _Trade(now - pd.Timedelta(hours=3))
+    assert abs(s.custom_exit_price("SOL/USD", t, now, 100.004, 0.03, "take_profit") - 100.02) < 1e-9
+    o = _Order(now)
+    kw = dict(trade=t, order=o, pair="SOL/USD", proposed_rate=100.0, current_order_rate=100.02, entry_tag="",
+              side="long", is_entry=False)
+    assert s.adjust_order_price(current_time=now + pd.Timedelta(minutes=14), **kw) == 100.02   # still resting
+    assert s.adjust_order_price(current_time=now + pd.Timedelta(minutes=15), **kw) == 100.0    # taker fallback
+    kw["current_order_rate"] = 100.0
+    assert s.adjust_order_price(current_time=now + pd.Timedelta(minutes=30), **kw) == 100.0    # at the bid: left

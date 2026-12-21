@@ -28,6 +28,7 @@ from pathlib import Path
 import pandas as pd
 
 from _crash_timing import episode_age_h
+from _live_inputs import bear_on, crash_flag_at, live_mode, signal_bar
 
 STRAT = Path(__file__).resolve().parents[1]
 SIDECAR = STRAT / "research" / "kraken_hold" / "sidecar"
@@ -57,7 +58,7 @@ class CrashHoldMixin:
     CH_SHARE_MODULE = "NNNC_CS_ARO_KN_G03_CH_SHARE"
     CH_BEAR = None
     MODEL_KEY_IGNORED = ("CH_ON", "CH_PL_SEED", "CH_SHARE_MODULE", "CH_BEAR")
-    MODEL_KEY_METHODS_IGNORED = ("custom_stoploss", "_ch_log", "_ch_fold", "_ch_sel")
+    MODEL_KEY_METHODS_IGNORED = ("custom_stoploss", "_ch_log", "_ch_fold", "_ch_sel", "_ch_live")
 
     def _ch_log(self, rec: dict) -> None:
         SIDECAR.mkdir(parents=True, exist_ok=True)
@@ -92,6 +93,8 @@ class CrashHoldMixin:
 
     def custom_stoploss(self, pair, trade, current_time, current_rate, current_profit, after_fill, **kwargs):
         r = super().custom_stoploss(pair, trade, current_time, current_rate, current_profit, after_fill, **kwargs)
+        if self.CH_ON and self.CH_PL_SEED is None and live_mode(self):
+            return self._ch_live(pair, trade, current_time, after_fill, r)
         if not (self.CH_ON or self.CH_PL_SEED is not None) or self.dp.runmode.value != "backtest":
             return r
         opened = trade.open_date_utc
@@ -101,3 +104,24 @@ class CrashHoldMixin:
             self._ch_log({"event": "hold", "pair": pair, "open": opened.isoformat(), "backstop": r})
             return r  # the book's grace backstop, set at the fill
         return 1.0  # keep the backstop: no post-grace tightening
+
+    def _ch_live(self, pair, trade, current_time, after_fill, r):
+        """091 dry-run / live: decide once at the fill from the live crash flag and store it on the trade (a restart
+        cannot change it); stale input -> not held. Same stop logic as the backtest branch."""
+        hold = trade.get_custom_data("ch_hold")
+        if hold is None:
+            if not after_fill:
+                return r      # no decision yet (fill not seen): the book's own stop
+            flagged, rec = crash_flag_at(self, signal_bar(trade.open_date_utc), pd.Timestamp(current_time))
+            hold = bool(flagged)
+            if hold and self.CH_BEAR is not None:
+                if self.CH_BEAR != "sma200":
+                    raise ValueError("091 live path supports CH_BEAR = 'sma200' only")
+                bear, _ = bear_on(pd.Timestamp(trade.open_date_utc).date(), pd.Timestamp(current_time).date())
+                hold = not bear
+            trade.set_custom_data("ch_hold", hold)
+            self._ch_log({"event": "live_decide", "pair": pair, "open": trade.open_date_utc.isoformat(), "hold": hold,
+                          **{k: rec[k] for k in ("fresh", "flagged", "default_applied")}})
+        if not hold or after_fill:
+            return r
+        return 1.0

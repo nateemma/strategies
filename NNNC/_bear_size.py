@@ -15,6 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 from _crash_hold import bear_sets
+from _live_inputs import bear_on, live_mode
 
 SIDECAR = Path(__file__).resolve().parents[1] / "research" / "kraken_hold" / "sidecar"
 _STARTED: set = set()
@@ -24,7 +25,7 @@ class BearSizeMixin:
     BS_BEAR = None
     BS_SCALE = 1.0
     MODEL_KEY_IGNORED = ("BS_BEAR", "BS_SCALE")
-    MODEL_KEY_METHODS_IGNORED = ("custom_stake_amount", "_bs_log")
+    MODEL_KEY_METHODS_IGNORED = ("custom_stake_amount", "_bs_log", "_bs_live")
 
     def _bs_log(self, rec: dict) -> None:
         SIDECAR.mkdir(parents=True, exist_ok=True)
@@ -38,6 +39,8 @@ class BearSizeMixin:
                             max_stake, leverage, entry_tag, side, **kwargs):
         stake = super().custom_stake_amount(pair, current_time, current_rate, proposed_stake, min_stake,
                                             max_stake, leverage, entry_tag, side, **kwargs)
+        if self.BS_BEAR is not None and stake and live_mode(self):
+            return self._bs_live(pair, current_time, stake, min_stake)
         if self.BS_BEAR is None or self.dp.runmode.value != "backtest" or not stake:
             return stake
         t = pd.Timestamp(current_time)
@@ -48,4 +51,16 @@ class BearSizeMixin:
         out = max(stake * self.BS_SCALE, min_stake or 0.0) if bear else stake
         self._bs_log({"pair": pair, "time": t.isoformat(), "bear": bool(bear), "in": round(float(stake), 2),
                       "out": round(float(out), 2), "min": round(float(min_stake or 0.0), 2)})
+        return out
+
+    def _bs_live(self, pair, current_time, stake, min_stake):
+        """091 dry-run / live: the entry's UTC day from the daily BTC/USD file; stale -> BEAR (quarter stake)"""
+        if self.BS_BEAR != "sma200":
+            raise ValueError("091 live path supports BS_BEAR = 'sma200' only")
+        t = pd.Timestamp(current_time)
+        bear, rec = bear_on(t.date(), t.date())
+        out = max(stake * self.BS_SCALE, min_stake or 0.0) if bear else stake
+        self._bs_log({"pair": pair, "time": t.isoformat(), "bear": bool(bear), "in": round(float(stake), 2),
+                      "out": round(float(out), 2), "min": round(float(min_stake or 0.0), 2), "live": True,
+                      "fresh": rec["fresh"], "default_applied": rec["default_applied"]})
         return out

@@ -19,6 +19,8 @@ import math
 from datetime import timedelta
 from pathlib import Path
 
+from _live_inputs import live_mode
+
 SIDECAR = Path(__file__).resolve().parents[1] / "research" / "kraken_mx" / "sidecar"
 _STARTED: set = set()
 _POSTS: dict = {}        # (pair, order date) -> post price
@@ -30,7 +32,7 @@ class MakerExitMixin:
     MX_REST_MIN = 15
     MODEL_KEY_IGNORED = ("MX_ON", "MX_REST_MIN")
     MODEL_KEY_METHODS_IGNORED = ("custom_exit", "custom_exit_price", "adjust_order_price", "order_filled", "_mx_log",
-                                 "_mx_bt", "_mx_patch")
+                                 "_mx_bt", "_mx_patch", "_mx_live_reprice")
 
     def _mx_bt(self) -> bool:
         return self.MX_ON and self.dp.runmode.value == "backtest"
@@ -69,6 +71,13 @@ class MakerExitMixin:
         return super().custom_exit(pair, trade, current_time, current_rate, current_profit, **kwargs)
 
     def custom_exit_price(self, pair, trade, current_time, proposed_rate, current_profit, exit_tag, **kwargs):
+        if self.MX_ON and live_mode(self):
+            tk = self._mk_tick(pair)
+            p = math.ceil(proposed_rate / tk - 1e-9) * tk + tk
+            self._mx_log({"event": "post", "live": True, "pair": pair, "open": trade.open_date_utc.isoformat(),
+                          "time": current_time.isoformat(), "price": p, "bid": proposed_rate, "tick": tk,
+                          "reason": exit_tag})
+            return p
         if not self._mx_bt():
             return proposed_rate
         self._mx_patch()
@@ -81,6 +90,8 @@ class MakerExitMixin:
 
     def adjust_order_price(self, trade, order, pair, current_time, proposed_rate, current_order_rate, entry_tag, side,
                            is_entry, **kwargs):
+        if not is_entry and self.MX_ON and live_mode(self):
+            return self._mx_live_reprice(trade, order, pair, current_time, proposed_rate, current_order_rate)
         if is_entry or not self._mx_bt():
             return super().adjust_order_price(trade=trade, order=order, pair=pair, current_time=current_time,
                                               proposed_rate=proposed_rate, current_order_rate=current_order_rate,
@@ -107,3 +118,16 @@ class MakerExitMixin:
             self._mx_log({"event": ev, "pair": pair, "open": trade.open_date_utc.isoformat(),
                           "order_time": order.order_date_utc.isoformat(), "at": current_time.isoformat(),
                           "price": float(order.ft_price)})
+
+    def _mx_live_reprice(self, trade, order, pair, current_time, proposed_rate, current_order_rate):
+        """091 dry-run / live: a resting exit post is re-priced to the bid (a taker sale) once it has rested
+        MX_REST_MIN minutes; no in-memory state, so a restart keeps the same behaviour. A re-priced order that the bid
+        has since moved below is re-priced again to the new bid; one at or below the bid is left to fill."""
+        if current_time < order.order_date_utc + timedelta(minutes=self.MX_REST_MIN):
+            return current_order_rate
+        if current_order_rate <= proposed_rate:
+            return current_order_rate
+        self._mx_log({"event": "fallback", "live": True, "pair": pair, "open": trade.open_date_utc.isoformat(),
+                      "post_time": order.order_date_utc.isoformat(), "at": current_time.isoformat(),
+                      "price": current_order_rate, "new": proposed_rate})
+        return proposed_rate
