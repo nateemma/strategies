@@ -1,0 +1,78 @@
+=== keys Mon Dec 21 09:24:14 PST 2026
+model keys differing from MX's: none
+=== arms Mon Dec 21 09:24:19 PST 2026
+[09:35:05] DONE 15/15 folds in 10.8 min -> evaluation/folds/results_kn_he2s25mxtpd_1m_seed1.json
+[09:45:56] DONE 15/15 folds in 10.9 min -> evaluation/folds/results_kn_he2s25mxtpd_1m_2_seed2.json
+[09:46:45] DONE 1/1 folds in 0.8 min -> evaluation/folds/results_f15m_he2s25mxtpd_1_seed1.json
+[09:47:33] DONE 1/1 folds in 0.8 min -> evaluation/folds/results_f15m_he2s25mxtpd_2_seed2.json
+[09:59:20] DONE 15/15 folds in 11.8 min -> evaluation/folds/results_kn_he2s25mxtmd_1m_seed1.json
+[10:11:07] DONE 15/15 folds in 11.8 min -> evaluation/folds/results_kn_he2s25mxtmd_1m_2_seed2.json
+[10:11:56] DONE 1/1 folds in 0.8 min -> evaluation/folds/results_f15m_he2s25mxtmd_1_seed1.json
+[10:12:45] DONE 1/1 folds in 0.8 min -> evaluation/folds/results_f15m_he2s25mxtmd_2_seed2.json
+[10:26:20] DONE 15/15 folds in 13.6 min -> evaluation/folds/results_kn_he2s25mxttd_1m_seed1.json
+[10:39:55] DONE 15/15 folds in 13.6 min -> evaluation/folds/results_kn_he2s25mxttd_1m_2_seed2.json
+[10:40:54] DONE 1/1 folds in 1.0 min -> evaluation/folds/results_f15m_he2s25mxttd_1_seed1.json
+[10:41:55] DONE 1/1 folds in 1.0 min -> evaluation/folds/results_f15m_he2s25mxttd_2_seed2.json
+=== share Mon Dec 21 10:41:55 PST 2026
+{"TP": {"f00": 0.846154, "f01": 0.388889, "f02": 0.071429, "f03": 0.0, "f04": 0.106383, "f05": 0.571429, "f06": 0.666667, "f07": 0.733333, "f08": 0.705882, "f09": 0.645833, "f10": 0.5, "f11": 0.551471, "f12": 0.724138, "f13": 0.619048, "f14": 0.625}, "TIME": {"f00": 0.0, "f01": 1.0, "f02": 0.285714, "f03": 0.285714, "f04": 0.717949, "f05": 0.4, "f06": 0.526316, "f07": 0.428571, "f08": 0.390625, "f09": 0.647059, "f10": 1.0, "f11": 0.37037, "f12": 0.769231, "f13": 0.5, "f14": 0.25}}
+=== placebos Mon Dec 21 10:41:55 PST 2026
+[10:52:02] DONE 15/15 folds in 10.1 min -> evaluation/folds/results_kn_he2s25mxtpdp0_1m_seed1.json
+[11:02:04] DONE 15/15 folds in 10.0 min -> evaluation/folds/results_kn_he2s25mxtpdp1_1m_seed1.json
+[11:12:06] DONE 15/15 folds in 10.0 min -> evaluation/folds/results_kn_he2s25mxtpdp2_1m_seed1.json
+[11:22:12] DONE 15/15 folds in 10.1 min -> evaluation/folds/results_kn_he2s25mxtpdp3_1m_seed1.json
+[11:32:16] DONE 15/15 folds in 10.1 min -> evaluation/folds/results_kn_he2s25mxtpdp4_1m_seed1.json
+[11:42:30] DONE 15/15 folds in 10.2 min -> evaluation/folds/results_kn_he2s25mxtpdp5_1m_seed1.json
+[11:52:51] DONE 15/15 folds in 10.3 min -> evaluation/folds/results_kn_he2s25mxtpdp6_1m_seed1.json
+[12:03:09] DONE 15/15 folds in 10.3 min -> evaluation/folds/results_kn_he2s25mxtpdp7_1m_seed1.json
+[12:13:32] DONE 15/15 folds in 10.4 min -> evaluation/folds/results_kn_he2s25mxtpdp8_1m_seed1.json
+[12:24:18] DONE 15/15 folds in 10.8 min -> evaluation/folds/results_kn_he2s25mxtpdp9_1m_seed1.json
+[12:37:07] DONE 15/15 folds in 12.8 min -> evaluation/folds/results_kn_he2s25mxtmdp0_1m_seed1.json
+[12:49:11] DONE 15/15 folds in 12.1 min -> evaluation/folds/results_kn_he2s25mxtmdp1_1m_seed1.json
+[13:01:10] DONE 15/15 folds in 12.0 min -> evaluation/folds/results_kn_he2s25mxtmdp2_1m_seed1.json
+[13:13:19] DONE 15/15 folds in 12.1 min -> evaluation/folds/results_kn_he2s25mxtmdp3_1m_seed1.json
+[13:25:16] DONE 15/15 folds in 11.9 min -> evaluation/folds/results_kn_he2s25mxtmdp4_1m_seed1.json
+[13:36:54] DONE 15/15 folds in 11.6 min -> evaluation/folds/results_kn_he2s25mxtmdp5_1m_seed1.json
+[13:48:39] DONE 15/15 folds in 11.7 min -> evaluation/folds/results_kn_he2s25mxtmdp6_1m_seed1.json
+[14:00:31] DONE 15/15 folds in 11.9 min -> evaluation/folds/results_kn_he2s25mxtmdp7_1m_seed1.json
+[14:12:04] DONE 15/15 folds in 11.5 min -> evaluation/folds/results_kn_he2s25mxtmdp8_1m_seed1.json
+[14:23:40] DONE 15/15 folds in 11.6 min -> evaluation/folds/results_kn_he2s25mxtmdp9_1m_seed1.json
+=== check Mon Dec 21 14:23:41 PST 2026
+MXTPD1m_s1 {"trades": 1115, "pass": true, "entry_overlap_adj": 0.9975, "decisions": {"TP": 674}, "folds_bad_log": []} {"TP": {"arm_decisions": 674, "matched_to_screen": 469, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.5326}}
+MXTPD1m_s2 {"trades": 1116, "pass": true, "entry_overlap_adj": 0.9984, "decisions": {"TP": 676}, "folds_bad_log": []} {"TP": {"arm_decisions": 676, "matched_to_screen": 470, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.534}}
+MXTPD_f15m_s1 {"trades": 104, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TP": 62}, "folds_bad_log": []} {"TP": {"arm_decisions": 62, "matched_to_screen": 46, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.6613}}
+MXTPD_f15m_s2 {"trades": 104, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TP": 62}, "folds_bad_log": []} {"TP": {"arm_decisions": 62, "matched_to_screen": 46, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.6613}}
+MXTMD1m_s1 {"trades": 1199, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TIME": 316}, "folds_bad_log": []} {"TIME": {"arm_decisions": 302, "matched_to_screen": 302, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.4868}}
+MXTMD1m_s2 {"trades": 1199, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TIME": 316}, "folds_bad_log": []} {"TIME": {"arm_decisions": 302, "matched_to_screen": 302, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.4868}}
+MXTMD_f15m_s1 {"trades": 112, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TIME": 23}, "folds_bad_log": []} {"TIME": {"arm_decisions": 23, "matched_to_screen": 23, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.3043}}
+MXTMD_f15m_s2 {"trades": 112, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TIME": 23}, "folds_bad_log": []} {"TIME": {"arm_decisions": 23, "matched_to_screen": 23, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.3043}}
+MXTTD1m_s1 {"trades": 1084, "pass": true, "entry_overlap_adj": 0.9975, "decisions": {"TP": 755, "TIME": 423}, "folds_bad_log": []} {"TP": {"arm_decisions": 755, "matched_to_screen": 453, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.4715}, "TIME": {"arm_decisions": 404, "matched_to_screen": 272, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.448}}
+MXTTD1m_s2 {"trades": 1084, "pass": true, "entry_overlap_adj": 0.9992, "decisions": {"TP": 756, "TIME": 422}, "folds_bad_log": []} {"TP": {"arm_decisions": 756, "matched_to_screen": 454, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.4722}, "TIME": {"arm_decisions": 403, "matched_to_screen": 272, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.4516}}
+MXTTD_f15m_s1 {"trades": 103, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TP": 63, "TIME": 41}, "folds_bad_log": []} {"TP": {"arm_decisions": 63, "matched_to_screen": 46, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.6508}, "TIME": {"arm_decisions": 41, "matched_to_screen": 22, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.2195}}
+MXTTD_f15m_s2 {"trades": 103, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TP": 63, "TIME": 41}, "folds_bad_log": []} {"TP": {"arm_decisions": 63, "matched_to_screen": 46, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.6508}, "TIME": {"arm_decisions": 41, "matched_to_screen": 22, "hold_agree": 1.0, "facts_agree": 1.0, "hold_share": 0.2195}}
+MXTPDP01m_s1 {"trades": 1088, "pass": true, "entry_overlap_adj": 0.9984, "decisions": {"TP": 651}, "folds_bad_log": []} ""
+MXTPDP11m_s1 {"trades": 1095, "pass": true, "entry_overlap_adj": 0.9984, "decisions": {"TP": 659}, "folds_bad_log": []} ""
+MXTPDP21m_s1 {"trades": 1095, "pass": true, "entry_overlap_adj": 0.9984, "decisions": {"TP": 660}, "folds_bad_log": []} ""
+MXTPDP31m_s1 {"trades": 1100, "pass": true, "entry_overlap_adj": 0.9975, "decisions": {"TP": 664}, "folds_bad_log": []} ""
+MXTPDP41m_s1 {"trades": 1096, "pass": true, "entry_overlap_adj": 0.9984, "decisions": {"TP": 659}, "folds_bad_log": []} ""
+MXTPDP51m_s1 {"trades": 1095, "pass": true, "entry_overlap_adj": 0.9967, "decisions": {"TP": 665}, "folds_bad_log": []} ""
+MXTPDP61m_s1 {"trades": 1091, "pass": true, "entry_overlap_adj": 0.9967, "decisions": {"TP": 653}, "folds_bad_log": []} ""
+MXTPDP71m_s1 {"trades": 1097, "pass": true, "entry_overlap_adj": 0.9984, "decisions": {"TP": 662}, "folds_bad_log": []} ""
+MXTPDP81m_s1 {"trades": 1094, "pass": true, "entry_overlap_adj": 0.9984, "decisions": {"TP": 659}, "folds_bad_log": []} ""
+MXTPDP91m_s1 {"trades": 1094, "pass": true, "entry_overlap_adj": 0.9967, "decisions": {"TP": 662}, "folds_bad_log": []} ""
+MXTMDP01m_s1 {"trades": 1203, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TIME": 318}, "folds_bad_log": []} ""
+MXTMDP11m_s1 {"trades": 1205, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TIME": 317}, "folds_bad_log": []} ""
+MXTMDP21m_s1 {"trades": 1199, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TIME": 319}, "folds_bad_log": []} ""
+MXTMDP31m_s1 {"trades": 1201, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TIME": 315}, "folds_bad_log": []} ""
+MXTMDP41m_s1 {"trades": 1201, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TIME": 317}, "folds_bad_log": []} ""
+MXTMDP51m_s1 {"trades": 1201, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TIME": 317}, "folds_bad_log": []} ""
+MXTMDP61m_s1 {"trades": 1202, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TIME": 317}, "folds_bad_log": []} ""
+MXTMDP71m_s1 {"trades": 1205, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TIME": 319}, "folds_bad_log": []} ""
+MXTMDP81m_s1 {"trades": 1199, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TIME": 318}, "folds_bad_log": []} ""
+MXTMDP91m_s1 {"trades": 1200, "pass": true, "entry_overlap_adj": 1.0, "decisions": {"TIME": 317}, "folds_bad_log": []} ""
+share match {"TPD_early": {"arm": 0.4145, "placebo_mean": 0.4002, "ok": true}, "TPD_late": {"arm": 0.6297, "placebo_mean": 0.6375, "ok": true}, "TMD_early": {"arm": 0.5109, "placebo_mean": 0.5319, "ok": true}, "TMD_late": {"arm": 0.4302, "placebo_mean": 0.4124, "ok": true}}
+instrument PASS
+=== verdict Mon Dec 21 14:23:53 PST 2026
+MX seed mean {'early': 16.0, 'late': 3.63}
+TPD KEPT mean {'early': 17.55, 'late': 4.93} vs MX {'early': 1.55, 'late': 1.3} placebos {'early': 10, 'late': 8} f15 {'s1': {'total_pct': 0.94, 'max_dd': 3.9}, 's2': {'total_pct': 0.69, 'max_dd': 3.92}}
+TMD KEPT mean {'early': 16.23, 'late': 5.43} vs MX {'early': 0.23, 'late': 1.8} placebos {'early': 10, 'late': 7} f15 {'s1': {'total_pct': -1.27, 'max_dd': 4.94}, 's2': {'total_pct': -1.14, 'max_dd': 4.96}}
+TTD DROPPED mean {'early': 16.68, 'late': 6.21} vs MX {'early': 0.68, 'late': 2.58} placebos None f15 {'s1': {'total_pct': -0.48, 'max_dd': 4.86}, 's2': {'total_pct': -0.74, 'max_dd': 4.89}}

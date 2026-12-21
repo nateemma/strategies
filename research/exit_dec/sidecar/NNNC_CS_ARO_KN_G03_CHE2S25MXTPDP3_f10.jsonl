@@ -1,0 +1,2 @@
+{"event": "decide", "point": "TP", "pair": "XRP/USDT", "open": "2025-07-11T16:45:00+00:00", "time": "2025-07-11T18:16:00+00:00", "reason": "take_profit", "fold": "f10", "placebo": 3, "q": 0.5, "hold": true}
+{"event": "decide", "point": "TP", "pair": "LINK/USDT", "open": "2025-08-28T16:00:00+00:00", "time": "2025-08-28T22:40:00+00:00", "reason": "take_profit", "fold": "f10", "placebo": 3, "q": 0.5, "hold": false}

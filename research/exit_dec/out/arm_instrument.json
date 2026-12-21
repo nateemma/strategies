@@ -1,0 +1,778 @@
+{
+ "books": {
+  "MXTPD1m_s1": {
+   "trades": 1115,
+   "folds_bad_log": [],
+   "custom_exits": 762,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8136,
+   "posts_superseded_by_stop_or_roi": 8,
+   "entry_overlap_adj": 0.9975,
+   "decisions": {
+    "TP": 674
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "agreement": {
+    "TP": {
+     "arm_decisions": 674,
+     "matched_to_screen": 469,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.5326
+    }
+   },
+   "acting": {
+    "TP": 0.5326
+   },
+   "pass": true
+  },
+  "MXTPD1m_s2": {
+   "trades": 1116,
+   "folds_bad_log": [],
+   "custom_exits": 762,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8136,
+   "posts_superseded_by_stop_or_roi": 8,
+   "entry_overlap_adj": 0.9984,
+   "decisions": {
+    "TP": 676
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "agreement": {
+    "TP": {
+     "arm_decisions": 676,
+     "matched_to_screen": 470,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.534
+    }
+   },
+   "acting": {
+    "TP": 0.534
+   },
+   "pass": true
+  },
+  "MXTPD_f15m_s1": {
+   "trades": 104,
+   "folds_bad_log": [],
+   "custom_exits": 58,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8276,
+   "posts_superseded_by_stop_or_roi": 2,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TP": 62
+   },
+   "switch_ok": true,
+   "agreement": {
+    "TP": {
+     "arm_decisions": 62,
+     "matched_to_screen": 46,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.6613
+    }
+   },
+   "acting": {
+    "TP": 0.6613
+   },
+   "pass": true
+  },
+  "MXTPD_f15m_s2": {
+   "trades": 104,
+   "folds_bad_log": [],
+   "custom_exits": 58,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8276,
+   "posts_superseded_by_stop_or_roi": 2,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TP": 62
+   },
+   "switch_ok": true,
+   "agreement": {
+    "TP": {
+     "arm_decisions": 62,
+     "matched_to_screen": 46,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.6613
+    }
+   },
+   "acting": {
+    "TP": 0.6613
+   },
+   "pass": true
+  },
+  "MXTMD1m_s1": {
+   "trades": 1199,
+   "folds_bad_log": [],
+   "custom_exits": 1030,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8272,
+   "posts_superseded_by_stop_or_roi": 15,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TIME": 316
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "agreement": {
+    "TIME": {
+     "arm_decisions": 302,
+     "matched_to_screen": 302,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.4868
+    }
+   },
+   "acting": {
+    "TIME": 0.4868
+   },
+   "pass": true
+  },
+  "MXTMD1m_s2": {
+   "trades": 1199,
+   "folds_bad_log": [],
+   "custom_exits": 1030,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8272,
+   "posts_superseded_by_stop_or_roi": 15,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TIME": 316
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "agreement": {
+    "TIME": {
+     "arm_decisions": 302,
+     "matched_to_screen": 302,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.4868
+    }
+   },
+   "acting": {
+    "TIME": 0.4868
+   },
+   "pass": true
+  },
+  "MXTMD_f15m_s1": {
+   "trades": 112,
+   "folds_bad_log": [],
+   "custom_exits": 85,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.9176,
+   "posts_superseded_by_stop_or_roi": 1,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TIME": 23
+   },
+   "switch_ok": true,
+   "agreement": {
+    "TIME": {
+     "arm_decisions": 23,
+     "matched_to_screen": 23,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.3043
+    }
+   },
+   "acting": {
+    "TIME": 0.3043
+   },
+   "pass": true
+  },
+  "MXTMD_f15m_s2": {
+   "trades": 112,
+   "folds_bad_log": [],
+   "custom_exits": 85,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.9176,
+   "posts_superseded_by_stop_or_roi": 1,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TIME": 23
+   },
+   "switch_ok": true,
+   "agreement": {
+    "TIME": {
+     "arm_decisions": 23,
+     "matched_to_screen": 23,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.3043
+    }
+   },
+   "acting": {
+    "TIME": 0.3043
+   },
+   "pass": true
+  },
+  "MXTTD1m_s1": {
+   "trades": 1084,
+   "folds_bad_log": [],
+   "custom_exits": 675,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8133,
+   "posts_superseded_by_stop_or_roi": 9,
+   "entry_overlap_adj": 0.9975,
+   "decisions": {
+    "TP": 755,
+    "TIME": 423
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "agreement": {
+    "TP": {
+     "arm_decisions": 755,
+     "matched_to_screen": 453,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.4715
+    },
+    "TIME": {
+     "arm_decisions": 404,
+     "matched_to_screen": 272,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.448
+    }
+   },
+   "acting": {
+    "TP": 0.4715,
+    "TIME": 0.448
+   },
+   "pass": true
+  },
+  "MXTTD1m_s2": {
+   "trades": 1084,
+   "folds_bad_log": [],
+   "custom_exits": 673,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8128,
+   "posts_superseded_by_stop_or_roi": 9,
+   "entry_overlap_adj": 0.9992,
+   "decisions": {
+    "TP": 756,
+    "TIME": 422
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "agreement": {
+    "TP": {
+     "arm_decisions": 756,
+     "matched_to_screen": 454,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.4722
+    },
+    "TIME": {
+     "arm_decisions": 403,
+     "matched_to_screen": 272,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.4516
+    }
+   },
+   "acting": {
+    "TP": 0.4722,
+    "TIME": 0.4516
+   },
+   "pass": true
+  },
+  "MXTTD_f15m_s1": {
+   "trades": 103,
+   "folds_bad_log": [],
+   "custom_exits": 54,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8889,
+   "posts_superseded_by_stop_or_roi": 2,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TP": 63,
+    "TIME": 41
+   },
+   "switch_ok": true,
+   "agreement": {
+    "TP": {
+     "arm_decisions": 63,
+     "matched_to_screen": 46,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.6508
+    },
+    "TIME": {
+     "arm_decisions": 41,
+     "matched_to_screen": 22,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.2195
+    }
+   },
+   "acting": {
+    "TP": 0.6508,
+    "TIME": 0.2195
+   },
+   "pass": true
+  },
+  "MXTTD_f15m_s2": {
+   "trades": 103,
+   "folds_bad_log": [],
+   "custom_exits": 54,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8889,
+   "posts_superseded_by_stop_or_roi": 2,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TP": 63,
+    "TIME": 41
+   },
+   "switch_ok": true,
+   "agreement": {
+    "TP": {
+     "arm_decisions": 63,
+     "matched_to_screen": 46,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.6508
+    },
+    "TIME": {
+     "arm_decisions": 41,
+     "matched_to_screen": 22,
+     "hold_agree": 1.0,
+     "facts_agree": 1.0,
+     "hold_share": 0.2195
+    }
+   },
+   "acting": {
+    "TP": 0.6508,
+    "TIME": 0.2195
+   },
+   "pass": true
+  },
+  "MXTPDP01m_s1": {
+   "trades": 1088,
+   "folds_bad_log": [],
+   "custom_exits": 746,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.807,
+   "posts_superseded_by_stop_or_roi": 5,
+   "entry_overlap_adj": 0.9984,
+   "decisions": {
+    "TP": 651
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTPDP11m_s1": {
+   "trades": 1095,
+   "folds_bad_log": [],
+   "custom_exits": 749,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8091,
+   "posts_superseded_by_stop_or_roi": 10,
+   "entry_overlap_adj": 0.9984,
+   "decisions": {
+    "TP": 659
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTPDP21m_s1": {
+   "trades": 1095,
+   "folds_bad_log": [],
+   "custom_exits": 758,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8113,
+   "posts_superseded_by_stop_or_roi": 7,
+   "entry_overlap_adj": 0.9984,
+   "decisions": {
+    "TP": 660
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTPDP31m_s1": {
+   "trades": 1100,
+   "folds_bad_log": [],
+   "custom_exits": 761,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.816,
+   "posts_superseded_by_stop_or_roi": 6,
+   "entry_overlap_adj": 0.9975,
+   "decisions": {
+    "TP": 664
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTPDP41m_s1": {
+   "trades": 1096,
+   "folds_bad_log": [],
+   "custom_exits": 736,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8247,
+   "posts_superseded_by_stop_or_roi": 9,
+   "entry_overlap_adj": 0.9984,
+   "decisions": {
+    "TP": 659
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTPDP51m_s1": {
+   "trades": 1095,
+   "folds_bad_log": [],
+   "custom_exits": 757,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8164,
+   "posts_superseded_by_stop_or_roi": 7,
+   "entry_overlap_adj": 0.9967,
+   "decisions": {
+    "TP": 665
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTPDP61m_s1": {
+   "trades": 1091,
+   "folds_bad_log": [],
+   "custom_exits": 751,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8096,
+   "posts_superseded_by_stop_or_roi": 7,
+   "entry_overlap_adj": 0.9967,
+   "decisions": {
+    "TP": 653
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTPDP71m_s1": {
+   "trades": 1097,
+   "folds_bad_log": [],
+   "custom_exits": 767,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8227,
+   "posts_superseded_by_stop_or_roi": 4,
+   "entry_overlap_adj": 0.9984,
+   "decisions": {
+    "TP": 662
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTPDP81m_s1": {
+   "trades": 1094,
+   "folds_bad_log": [],
+   "custom_exits": 737,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8046,
+   "posts_superseded_by_stop_or_roi": 7,
+   "entry_overlap_adj": 0.9984,
+   "decisions": {
+    "TP": 659
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTPDP91m_s1": {
+   "trades": 1094,
+   "folds_bad_log": [],
+   "custom_exits": 747,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8126,
+   "posts_superseded_by_stop_or_roi": 6,
+   "entry_overlap_adj": 0.9967,
+   "decisions": {
+    "TP": 662
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTMDP01m_s1": {
+   "trades": 1203,
+   "folds_bad_log": [],
+   "custom_exits": 1030,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8291,
+   "posts_superseded_by_stop_or_roi": 14,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TIME": 318
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTMDP11m_s1": {
+   "trades": 1205,
+   "folds_bad_log": [],
+   "custom_exits": 1025,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.841,
+   "posts_superseded_by_stop_or_roi": 15,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TIME": 317
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTMDP21m_s1": {
+   "trades": 1199,
+   "folds_bad_log": [],
+   "custom_exits": 1028,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8288,
+   "posts_superseded_by_stop_or_roi": 16,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TIME": 319
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTMDP31m_s1": {
+   "trades": 1201,
+   "folds_bad_log": [],
+   "custom_exits": 1025,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8332,
+   "posts_superseded_by_stop_or_roi": 15,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TIME": 315
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTMDP41m_s1": {
+   "trades": 1201,
+   "folds_bad_log": [],
+   "custom_exits": 1026,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8285,
+   "posts_superseded_by_stop_or_roi": 15,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TIME": 317
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTMDP51m_s1": {
+   "trades": 1201,
+   "folds_bad_log": [],
+   "custom_exits": 1027,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8247,
+   "posts_superseded_by_stop_or_roi": 16,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TIME": 317
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTMDP61m_s1": {
+   "trades": 1202,
+   "folds_bad_log": [],
+   "custom_exits": 1029,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8299,
+   "posts_superseded_by_stop_or_roi": 14,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TIME": 317
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTMDP71m_s1": {
+   "trades": 1205,
+   "folds_bad_log": [],
+   "custom_exits": 1028,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8288,
+   "posts_superseded_by_stop_or_roi": 16,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TIME": 319
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTMDP81m_s1": {
+   "trades": 1199,
+   "folds_bad_log": [],
+   "custom_exits": 1020,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8333,
+   "posts_superseded_by_stop_or_roi": 14,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TIME": 318
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  },
+  "MXTMDP91m_s1": {
+   "trades": 1200,
+   "folds_bad_log": [],
+   "custom_exits": 1023,
+   "custom_no_post": 0,
+   "custom_unaccounted": 0,
+   "fills_at_or_before_post": 0,
+   "fills_off_post_price": 0,
+   "maker_share_of_custom": 0.8299,
+   "posts_superseded_by_stop_or_roi": 14,
+   "entry_overlap_adj": 1.0,
+   "decisions": {
+    "TIME": 317
+   },
+   "zero_trade_folds": [],
+   "switch_ok": true,
+   "pass": true
+  }
+ },
+ "share_match": {
+  "TPD_early": {
+   "arm": 0.4145,
+   "placebo_mean": 0.4002,
+   "ok": true
+  },
+  "TPD_late": {
+   "arm": 0.6297,
+   "placebo_mean": 0.6375,
+   "ok": true
+  },
+  "TMD_early": {
+   "arm": 0.5109,
+   "placebo_mean": 0.5319,
+   "ok": true
+  },
+  "TMD_late": {
+   "arm": 0.4302,
+   "placebo_mean": 0.4124,
+   "ok": true
+  }
+ },
+ "model_hashes_ok": true,
+ "pass": true
+}

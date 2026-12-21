@@ -1,0 +1,7 @@
+{"event": "decide", "point": "TIME", "pair": "LINK/USDT", "open": "2023-11-09T17:15:00+00:00", "time": "2023-11-10T10:47:00+00:00", "reason": "unclog_12h", "fold": "f03", "placebo": 3, "q": 0.285714, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "NEAR/USDT", "open": "2023-11-17T05:00:00+00:00", "time": "2023-11-17T23:10:00+00:00", "reason": "unclog_12h", "fold": "f03", "placebo": 3, "q": 0.285714, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "DOT/USDT", "open": "2023-12-11T04:15:00+00:00", "time": "2023-12-12T03:10:00+00:00", "reason": "unclog_12h", "fold": "f03", "placebo": 3, "q": 0.285714, "hold": false}
+{"event": "decide", "point": "TIME", "pair": "AAVE/USDT", "open": "2023-12-11T03:30:00+00:00", "time": "2023-12-12T03:30:00+00:00", "reason": "unclog_1d", "fold": "f03", "placebo": 3, "q": 0.285714, "hold": false}
+{"event": "decide", "point": "TIME", "pair": "BCH/USDT", "open": "2023-12-11T03:00:00+00:00", "time": "2023-12-12T07:54:00+00:00", "reason": "unclog_1d", "fold": "f03", "placebo": 3, "q": 0.285714, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "NEAR/USDT", "open": "2023-12-11T04:00:00+00:00", "time": "2023-12-12T11:29:00+00:00", "reason": "unclog_1d", "fold": "f03", "placebo": 3, "q": 0.285714, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "LINK/USDT", "open": "2023-12-11T04:00:00+00:00", "time": "2023-12-14T11:46:00+00:00", "reason": "unclog_1d", "fold": "f03", "placebo": 3, "q": 0.285714, "hold": true}

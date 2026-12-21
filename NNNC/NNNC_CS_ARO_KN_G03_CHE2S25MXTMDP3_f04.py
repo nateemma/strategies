@@ -1,0 +1,23 @@
+# pragma pylint: disable=C0103, C0114, C0115, C0116, C0301
+# type: ignore
+"""NNNC_CS_ARO_KN_G03_CHE2S25MXTMDP3_f04 — walk-forward fold f04 (feature 007). GENERATED, do not edit.
+
+Train 2021-01-01..2023-12-26   Test 2023-12-27..2024-03-26 (90d, OUT OF SAMPLE)
+
+Its own class identity gives it its own saved_data/ directory. Two folds sharing a class would
+overwrite each other's weights, and a class with no model of its own would train inside its own
+backtest. Its .json is generated from the run's params SNAPSHOT, never re-read from the live
+working file, so a mid-run edit cannot hand later folds a different entry gate.
+"""
+
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).parent))
+
+from NNNC_CS_ARO_KN_G03_CHE2S25MXTMDP3 import NNNC_CS_ARO_KN_G03_CHE2S25MXTMDP3
+
+
+class NNNC_CS_ARO_KN_G03_CHE2S25MXTMDP3_f04(NNNC_CS_ARO_KN_G03_CHE2S25MXTMDP3):
+    MODEL_TRAIN_TIMERANGE = "20210101-20231227"
+    MODEL_SEED = 1

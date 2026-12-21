@@ -416,6 +416,59 @@ def freeze_cut() -> int:
     return 0
 
 
+ARM_MODELS = HERE / "models" / "arm"
+
+
+def _logit_params(tr: pd.DataFrame) -> dict:
+    """the screen's primary model as plain numbers (refit; deterministic), or fitted False below the minimum"""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import StandardScaler
+
+    y = tr.label.to_numpy() / tr.stake.to_numpy()
+    pos = int((y > 0).sum())
+    info = {"train_n": int(len(tr)), "train_pos": pos}
+    if pos < MIN_EACH or len(tr) - pos < MIN_EACH:
+        return {"fitted": False, **info}
+    X = tr[FEATS].to_numpy()
+    sc = StandardScaler().fit(X)
+    lr = LogisticRegression(C=1.0, max_iter=2000).fit(sc.transform(X), y > 0)
+    return {"fitted": True, **info, "features": FEATS, "mean": sc.mean_.tolist(), "scale": sc.scale_.tolist(),
+            "coef": lr.coef_[0].tolist(), "intercept": float(lr.intercept_[0]), "mean_pos": float(y[y > 0].mean()),
+            "mean_neg": float(y[y <= 0].mean()), "train_last_known": tr.known_at.max().isoformat()}
+
+
+def hold_from(m: dict, x: np.ndarray) -> np.ndarray:
+    if not m.get("fitted"):
+        return np.zeros(len(x), bool)
+    z = m["intercept"] + ((x - np.array(m["mean"])) / np.array(m["scale"])) @ np.array(m["coef"])
+    p = 1 / (1 + np.exp(-z))
+    return p * m["mean_pos"] + (1 - p) * m["mean_neg"] > 0
+
+
+def freeze_arm() -> int:
+    """per point (TP, TIME) and test fold (f00-f14, f15): the screen's primary model, frozen for the arm; check that the
+    frozen numbers give exactly the screen's hold decisions (same gain per fold as out/screen.json)"""
+    d, st = _data(), _starts()
+    scr = json.loads((OUT / "screen.json").read_text())["points"]
+    ARM_MODELS.mkdir(parents=True, exist_ok=True)
+    ok, hashes = True, {}
+    for point in ("TP", "TIME"):
+        for f, _ in _test_folds():
+            tr = d[(d.point == point) & (d.seed == 1) & d.matched & train_mask(d.known_at, st[f])]
+            m = _logit_params(tr)
+            p = ARM_MODELS / f"{point}_{f}.json"
+            p.write_text(json.dumps(m, indent=1) + "\n")
+            hashes[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
+            for s in SEEDS:
+                te = _test_rows(d, point, f, s)
+                g = float(chooser_gain(te, hold_from(m, te[FEATS].to_numpy())).sum())
+                ref = scr[point]["models"]["logit"][f"s{s}"]["folds"][f]["gain_usd"]
+                ok &= abs(round(g, 2) - ref) <= 0.01
+    (ARM_MODELS / "hashes.json").write_text(json.dumps(hashes, indent=1) + "\n")
+    print("frozen", len(hashes), "models; reproduce the screen per fold:", "PASS" if ok else "FAIL")
+    return 0 if ok else 1
+
+
 if __name__ == "__main__":
     raise SystemExit({"labels": labels, "features": features, "check": check, "screen": screen,
-                      "freeze_cut": freeze_cut}[sys.argv[1]]())
+                      "freeze_cut": freeze_cut, "freeze_arm": freeze_arm}[sys.argv[1]]())

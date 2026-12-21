@@ -1,0 +1,13 @@
+{"event": "decide", "point": "TP", "pair": "SOL/USDT", "open": "2023-01-02T11:00:00+00:00", "time": "2023-01-02T19:47:00+00:00", "reason": "take_profit", "fold": "f00", "placebo": 7, "q": 0.846154, "hold": true}
+{"event": "decide", "point": "TP", "pair": "SOL/USDT", "open": "2023-01-03T18:00:00+00:00", "time": "2023-01-03T21:22:00+00:00", "reason": "take_profit", "fold": "f00", "placebo": 7, "q": 0.846154, "hold": true}
+{"event": "decide", "point": "TP", "pair": "NEAR/USDT", "open": "2023-01-14T09:30:00+00:00", "time": "2023-01-14T09:41:00+00:00", "reason": "take_profit", "fold": "f00", "placebo": 7, "q": 0.846154, "hold": true}
+{"event": "decide", "point": "TP", "pair": "DOT/USDT", "open": "2023-01-14T09:45:00+00:00", "time": "2023-01-14T14:29:00+00:00", "reason": "take_profit", "fold": "f00", "placebo": 7, "q": 0.846154, "hold": true}
+{"event": "decide", "point": "TP", "pair": "SOL/USDT", "open": "2023-01-14T09:15:00+00:00", "time": "2023-01-14T14:32:00+00:00", "reason": "take_profit", "fold": "f00", "placebo": 7, "q": 0.846154, "hold": true}
+{"event": "decide", "point": "TP", "pair": "NEAR/USDT", "open": "2023-01-18T16:45:00+00:00", "time": "2023-01-18T17:00:00+00:00", "reason": "take_profit", "fold": "f00", "placebo": 7, "q": 0.846154, "hold": true}
+{"event": "decide", "point": "TP", "pair": "SOL/USDT", "open": "2023-01-18T16:45:00+00:00", "time": "2023-01-18T17:06:00+00:00", "reason": "take_profit", "fold": "f00", "placebo": 7, "q": 0.846154, "hold": true}
+{"event": "decide", "point": "TP", "pair": "AAVE/USDT", "open": "2023-01-18T16:45:00+00:00", "time": "2023-01-18T17:08:00+00:00", "reason": "take_profit", "fold": "f00", "placebo": 7, "q": 0.846154, "hold": true}
+{"event": "decide", "point": "TP", "pair": "SOL/USDT", "open": "2023-01-25T00:30:00+00:00", "time": "2023-01-25T12:05:00+00:00", "reason": "take_profit", "fold": "f00", "placebo": 7, "q": 0.846154, "hold": true}
+{"event": "decide", "point": "TP", "pair": "ZEC/USDT", "open": "2023-03-03T02:00:00+00:00", "time": "2023-03-03T04:39:00+00:00", "reason": "take_profit", "fold": "f00", "placebo": 7, "q": 0.846154, "hold": false}
+{"event": "decide", "point": "TP", "pair": "AVAX/USDT", "open": "2023-03-03T02:15:00+00:00", "time": "2023-03-03T09:00:00+00:00", "reason": "take_profit", "fold": "f00", "placebo": 7, "q": 0.846154, "hold": true}
+{"event": "decide", "point": "TP", "pair": "AAVE/USDT", "open": "2023-03-03T03:00:00+00:00", "time": "2023-03-03T14:06:00+00:00", "reason": "take_profit", "fold": "f00", "placebo": 7, "q": 0.846154, "hold": true}
+{"event": "decide", "point": "TP", "pair": "SOL/USDT", "open": "2023-03-15T17:00:00+00:00", "time": "2023-03-15T19:34:00+00:00", "reason": "take_profit", "fold": "f00", "placebo": 7, "q": 0.846154, "hold": true}

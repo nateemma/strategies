@@ -1,0 +1,7 @@
+{"event": "decide", "point": "TIME", "pair": "LINK/USDT", "open": "2023-08-17T22:45:00+00:00", "time": "2023-08-18T10:45:00+00:00", "reason": "unclog_12h", "fold": "f02", "placebo": 5, "q": 0.285714, "hold": false}
+{"event": "decide", "point": "TIME", "pair": "BCH/USDT", "open": "2023-08-17T23:30:00+00:00", "time": "2023-08-18T11:43:00+00:00", "reason": "unclog_12h", "fold": "f02", "placebo": 5, "q": 0.285714, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "ZEC/USDT", "open": "2023-08-17T23:15:00+00:00", "time": "2023-08-19T02:23:00+00:00", "reason": "unclog_1d", "fold": "f02", "placebo": 5, "q": 0.285714, "hold": false}
+{"event": "decide", "point": "TIME", "pair": "XRP/USDT", "open": "2023-08-17T23:00:00+00:00", "time": "2023-08-19T15:08:00+00:00", "reason": "unclog_1d", "fold": "f02", "placebo": 5, "q": 0.285714, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "AAVE/USDT", "open": "2023-08-17T23:15:00+00:00", "time": "2023-08-19T15:10:00+00:00", "reason": "unclog_1d", "fold": "f02", "placebo": 5, "q": 0.285714, "hold": false}
+{"event": "decide", "point": "TIME", "pair": "LTC/USDT", "open": "2023-08-17T23:00:00+00:00", "time": "2023-08-20T21:00:00+00:00", "reason": "unclog_1d", "fold": "f02", "placebo": 5, "q": 0.285714, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "AAVE/USDT", "open": "2023-09-16T04:30:00+00:00", "time": "2023-09-17T04:30:00+00:00", "reason": "unclog_1d", "fold": "f02", "placebo": 5, "q": 0.285714, "hold": false}

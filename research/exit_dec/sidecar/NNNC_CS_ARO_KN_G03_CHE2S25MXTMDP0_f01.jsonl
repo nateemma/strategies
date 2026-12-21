@@ -1,0 +1,12 @@
+{"event": "decide", "point": "TIME", "pair": "SOL/USDT", "open": "2023-04-19T09:45:00+00:00", "time": "2023-04-20T13:41:00+00:00", "reason": "unclog_1d", "fold": "f01", "placebo": 0, "q": 1.0, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "ZEC/USDT", "open": "2023-04-19T10:15:00+00:00", "time": "2023-04-26T13:21:00+00:00", "reason": "unclog_1d", "fold": "f01", "placebo": 0, "q": 1.0, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "ZEC/USDT", "open": "2023-06-05T17:15:00+00:00", "time": "2023-06-06T05:15:00+00:00", "reason": "unclog_12h", "fold": "f01", "placebo": 0, "q": 1.0, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "SOL/USDT", "open": "2023-06-05T17:30:00+00:00", "time": "2023-06-06T08:00:00+00:00", "reason": "unclog_12h", "fold": "f01", "placebo": 0, "q": 1.0, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "NEAR/USDT", "open": "2023-06-05T16:30:00+00:00", "time": "2023-06-06T10:00:00+00:00", "reason": "unclog_12h", "fold": "f01", "placebo": 0, "q": 1.0, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "DOT/USDT", "open": "2023-06-10T04:45:00+00:00", "time": "2023-06-10T17:08:00+00:00", "reason": "unclog_12h", "fold": "f01", "placebo": 0, "q": 1.0, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "ZEC/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T17:16:00+00:00", "reason": "unclog_12h", "fold": "f01", "placebo": 0, "q": 1.0, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "AAVE/USDT", "open": "2023-06-10T04:30:00+00:00", "time": "2023-06-10T17:42:00+00:00", "reason": "unclog_12h", "fold": "f01", "placebo": 0, "q": 1.0, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "LINK/USDT", "open": "2023-06-10T06:00:00+00:00", "time": "2023-06-10T18:00:00+00:00", "reason": "unclog_12h", "fold": "f01", "placebo": 0, "q": 1.0, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "LTC/USDT", "open": "2023-06-10T04:45:00+00:00", "time": "2023-06-11T09:33:00+00:00", "reason": "unclog_1d", "fold": "f01", "placebo": 0, "q": 1.0, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "NEAR/USDT", "open": "2023-06-10T08:45:00+00:00", "time": "2023-06-11T20:14:00+00:00", "reason": "unclog_1d", "fold": "f01", "placebo": 0, "q": 1.0, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "AAVE/USDT", "open": "2023-06-14T22:45:00+00:00", "time": "2023-06-17T05:53:00+00:00", "reason": "unclog_1d", "fold": "f01", "placebo": 0, "q": 1.0, "hold": true}

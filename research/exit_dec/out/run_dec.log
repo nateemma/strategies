@@ -64,3 +64,4 @@ labels 3530 reproduce 089 PASS
   state      s2 {'early': (0.0, 0.0, None), 'late': (0.174, 0.3971, None), 'f15': (2.214, 0.3158, None)}
   logit_2fit s1 {'early': (0.0, 0.0, None), 'late': (0.0, 0.0, None), 'f15': (0.758, 0.5263, None)}
   logit_2fit s2 {'early': (0.0, 0.0, None), 'late': (0.0, 0.0, None), 'f15': (0.758, 0.5263, None)}
+=== done Mon Dec 21 09:14:18 PST 2026

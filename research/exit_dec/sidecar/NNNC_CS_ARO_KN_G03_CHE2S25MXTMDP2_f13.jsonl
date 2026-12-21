@@ -1,0 +1,10 @@
+{"event": "decide", "point": "TIME", "pair": "ZEC/USDT", "open": "2026-04-02T04:45:00+00:00", "time": "2026-04-02T17:27:00+00:00", "reason": "unclog_12h", "fold": "f13", "placebo": 2, "q": 0.5, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "AAVE/USDT", "open": "2026-04-08T01:15:00+00:00", "time": "2026-04-08T13:15:00+00:00", "reason": "unclog_12h", "fold": "f13", "placebo": 2, "q": 0.5, "hold": false}
+{"event": "decide", "point": "TIME", "pair": "AAVE/USDT", "open": "2026-04-14T01:15:00+00:00", "time": "2026-04-15T04:44:00+00:00", "reason": "unclog_1d", "fold": "f13", "placebo": 2, "q": 0.5, "hold": false}
+{"event": "decide", "point": "TIME", "pair": "ZEC/USDT", "open": "2026-04-19T17:45:00+00:00", "time": "2026-04-20T07:23:00+00:00", "reason": "unclog_12h", "fold": "f13", "placebo": 2, "q": 0.5, "hold": false}
+{"event": "decide", "point": "TIME", "pair": "ZEC/USDT", "open": "2026-05-23T22:45:00+00:00", "time": "2026-05-24T10:45:00+00:00", "reason": "unclog_12h", "fold": "f13", "placebo": 2, "q": 0.5, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "NEAR/USDT", "open": "2026-05-28T00:00:00+00:00", "time": "2026-05-29T00:44:00+00:00", "reason": "unclog_1d", "fold": "f13", "placebo": 2, "q": 0.5, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "BCH/USDT", "open": "2026-05-28T12:15:00+00:00", "time": "2026-05-29T04:56:00+00:00", "reason": "unclog_12h", "fold": "f13", "placebo": 2, "q": 0.5, "hold": false}
+{"event": "decide", "point": "TIME", "pair": "NEAR/USDT", "open": "2026-05-29T22:15:00+00:00", "time": "2026-05-30T10:15:00+00:00", "reason": "unclog_12h", "fold": "f13", "placebo": 2, "q": 0.5, "hold": true}
+{"event": "decide", "point": "TIME", "pair": "BCH/USDT", "open": "2026-06-06T10:15:00+00:00", "time": "2026-06-07T04:34:00+00:00", "reason": "unclog_12h", "fold": "f13", "placebo": 2, "q": 0.5, "hold": false}
+{"event": "decide", "point": "TIME", "pair": "NEAR/USDT", "open": "2026-06-05T08:15:00+00:00", "time": "2026-06-07T16:18:00+00:00", "reason": "unclog_1d", "fold": "f13", "placebo": 2, "q": 0.5, "hold": false}
