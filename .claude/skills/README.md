@@ -1,6 +1,6 @@
 # Claude Code skills for this research repo
 
-Three [Claude Code skills](https://docs.claude.com/en/docs/claude-code/skills) that encode the repo's research
+Four [Claude Code skills](https://docs.claude.com/en/docs/claude-code/skills) that encode the repo's research
 workflow, so every study is run the same way. Each skill is a folder with a `SKILL.md` (instructions Claude
 follows); there is no code in them — they point at the scripts and examples already in this repo.
 
@@ -9,6 +9,7 @@ follows); there is no code in them — they point at the scripts and examples al
 | `prereg-arm` | Pre-register and run a backtest arm (veto, sizer, filter, stack) against comparators and 10 random placebos, with an instrument check before any P&L is read and a tiered verdict | `/prereg-arm <what the arm changes, comparator, study folder>` |
 | `after-queue` | Start a job automatically after the running GPU/research queue finishes, then commit its outputs | `/after-queue <command, outputs, what to wait for>` |
 | `record-result` | Add a finished verdict to the shared research log (`docs/RESEARCH_LOG.md`) and to project memory, and check the outputs are committed | `/record-result` |
+| `backlog` | Work the backlog (`docs/BACKLOG.md`) unattended: record what finished, re-check blockers, take the next unblocked item, park questions for the owner | `/backlog`, or `/loop /backlog` |
 
 Claude also picks a skill up on its own when a request matches its description (e.g. "pre-register and run…",
 "run it after the current studies").
@@ -23,7 +24,7 @@ Claude Code loads project skills from `.claude/skills/` in the directory it is s
   ```sh
   cd <freqtrade root>
   mkdir -p .claude/skills
-  for s in prereg-arm after-queue record-result; do
+  for s in prereg-arm after-queue record-result backlog; do
     ln -sfn ../../user_data/strategies/.claude/skills/$s .claude/skills/$s
   done
   ```
