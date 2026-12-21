@@ -17,7 +17,7 @@ a blind fold (f16 from 2027-02-15) confirms it.
 
 ## Questions for the owner
 
-- **Q1 (B18):** the dry-run bot runs plain g03, and HE2/S25/MX don't act live yet. When B18's parity check passes, should the bot move to the f16 candidate class? *Default: yes — I prepare the config and the exact commands, you run the switch.*
+- **Q1 (B18):** the dry-run bot runs plain g03, and HE2/S25/MX don't act live yet. When B18's checks pass, start a **second** dry-run bot for HE2+S25+MX beside g03 (port 8083, own database; g03 keeps running)? Script and runbook are ready: `scripts/kraken_dryrun_he2s25mx.sh`, `research/live_path/RUNBOOK.md`. *Default: yes, side by side — you run the start command.*
 - **Q2 (B10):** the Kraken depth recorder records only 2 of the book's 10 traded pairs (XRP, SOL). To study order-book information on the book's own trades, the other 8 (ZEC, LINK, NEAR, AAVE, AVAX, LTC, BCH, DOT) need recording for a few weeks first. OK to start a **second** recorder process for those 8 (public books, same format, own folder; the running recorders untouched)? *Default: yes, start it now — the data takes weeks to build up.*
 
 ## Digest
