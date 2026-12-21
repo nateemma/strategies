@@ -1,0 +1,41 @@
+{
+ "title": "090 phase B arm: the 090 screen's frozen per-fold models deciding hold vs exit at take-profit (TPD), the time exits (TMD) and both (TTD), inside the 1-minute backtest of HE2+S25+MX",
+ "date": "2026-12-21",
+ "spec": "specs/090-exit-decision-models user story 2 (FR-009 to FR-011); screen research/exit_dec/preregistration.json, results ba5b364e",
+ "user": "2026-12-21: screen TP PASS, TIME PASS; Claude asked how large the arm should be; the user chose 'Lean placebos (Recommended): all 3 arms fully, plus 10 placebo backtests each for TP alone and TIME alone, walk-forward seed 1 only'.",
+ "label": "ARM (candidate if KEPT); tiers vs MX and placebos",
+ "arms": {
+  "TPD": "take-profit decision (XD_TP)",
+  "TMD": "time-exit decision (XD_TIME)",
+  "TTD": "both"
+ },
+ "mechanism": "NNNC/_exit_dec.py on the MX classes (model key unchanged, checked: none differ). At the first firing of a switched-on rule for a trade, the frozen model for that fold (research/exit_dec/models/arm/<POINT>_<fold>.json, hashes in hashes.json; the screen's primary logistic, refit deterministically and checked to reproduce the screen's per-fold gains exactly) scores the facts at that minute (research.exit_dec.dec.facts) and the choice is kept for the trade: hold = take-profit off for the trade (TP) / both time exits suppressed, max hold kept (TIME). No model for the fold (TIME f00: too few training decisions) -> the rule.",
+ "runs": "each arm on f00-f14 and f15, seeds 1 and 2 (12 runs). 2022 is not run: no model can be fitted before 2022 under forward-only fitting, so every arm equals MX in 2022 (2022 -13.8 % seed mean, risk goals met) - disclosed, not tested.",
+ "placebos": "TPDP0-9 and TMDP0-9 on f00-f14 seed 1 (20 runs): at the same first firings, hold iff sha256('090arm|<POINT>|k|pair|ISO open') / 2^256 < q, q = the arm's hold share in that fold (seed 1; research/exit_dec/out/arm_share.json, written after the arm runs and before the placebo runs); no model read. TTD has no placebos (lean scope).",
+ "metric": "086 readout: Kraken net (tiered fees, maker entries, MX maker exits), fixed 10k wallet, %/yr early (f00-f07) / late (f08-f14); f15 % over the fold.",
+ "instrument": [
+  "model keys equal MX's on every fold (done: none differ)",
+  "every fold ran with the MX config and datadir (log check), no zero-trade fold",
+  "switch acted: decisions logged for each switched-on point",
+  "choice agreement: on decisions the arm shares with the screen (same pair, open, reason, decision minute), the logged facts equal the screen's (1e-9) and the logged hold equals the frozen model applied offline, both >= 99 %, per arm, period and seed",
+  "acting: hold share 1-99 % per point on f00-f14",
+  "entry overlap with MX >= 0.85 after same-pair holds are explained (089 amendment 1)",
+  "MX mechanics as 086 (every custom exit posted and accounted, no fill at or before its post)",
+  "placebo share match: placebo mean hold share within 0.5-1.5 x the arm's, per half",
+  "model file hashes unchanged",
+  "smoke disclosed below"
+ ],
+ "rule": {
+  "KEPT (TPD, TMD)": "seed-mean %/yr above MX's in BOTH halves AND above MX on each seed in both halves, AND beats >= 6 of 10 placebos (seed 1) in at least one half",
+  "KEPT_STRONG": "KEPT and beats all 10 placebos in both halves",
+  "DROPPED": "otherwise",
+  "TTD": "KEPT only if TPD and TMD are both not DROPPED and TTD beats MX (as above) and both single arms' seed means in both halves; otherwise reported",
+  "reported": "f15 per seed, gains vs MX, sorted placebo results, hold shares, cash floor (T-bill + 3 points) per half"
+ },
+ "seen_before": [
+  "screen (seed 1, points/yr early / late): TP +0.10 / +1.53 (8 / 9 placebos), TIME +0.18 / +1.51 (10 / 10); seed 2 TP -0.01 / +0.72, TIME +0.29 / +1.68; f15 TP +1.64, TIME -0.99; CUT STOP",
+  "MX 16.0 / 3.6 %/yr seed mean; 089 rule-off variants: TP-off 13.0 / 4.9, TIME-off 13.6 / 4.9",
+  "smoke (TTD, f14 seed 1, in-sample of nothing: f14's model is fitted before f14; P&L not read; out/arm_smoke.json): 63 trades, 35 TP and 31 TIME decisions, hold share 54 % / 19 %, 100 % agreement on facts and holds with the screen on 24 / 20 shared decisions, MX mechanics intact"
+ ],
+ "errata": []
+}
