@@ -31,5 +31,16 @@
   "Study 11 / 073 A5b (older books): take-profit 3 % looked right and robust on binance.us; 073 tested 3 % and 4 % on Kraken g03 (taker)",
   "088: the post-or-take bound +1.43 / +3.86 points/yr (seed 1); 087 DROPPED"
  ],
+ "amendment_1": {
+  "date": "2026-12-20, after the instrument check failed and before any variant P&L was read (bound.json was never written)",
+  "failure": "entry overlap below 0.85 for TPX only: walk-forward 0.809 / 0.810 (seeds 1 / 2), 2022 0.796 / 0.796; f15 0.858 passed. Every other check passed on all 18 books (switch acted, model keys, logs, MX mechanics, no matched trade diverged before its decision). TMX 0.97-0.99, HAX 0.91-0.94.",
+  "diagnosis (trade keys only)": "of the base entries missing from TPX, 229 / 229 (walk-forward, seeds 1 / 2 of 232 / 231) and 122 / 122 (2022, of 122) are re-entries on a pair the TPX trade still holds (freqtrade opens one trade per pair); full slots explain 0-1, other causes 0-3 per book. Mean hold 16.8 h -> 21.6 h (walk-forward). The switch did what it claims; the overlap check measured its intended knock-on effect.",
+  "what it shows about the bound": "the pre-registered per-trade oracle credits both the held trade's outcome AND the base's later re-entry on the same pair, which could not both happen. The bound as written is too high by that amount.",
+  "changes": {
+   "instrument": "entry overlap is measured as 1 - (base entries missing from the variant for a reason OTHER than the variant holding that pair at that time) / base entries; bar unchanged (>= 0.85). The raw overlap stays reported.",
+   "rule metric": "SPEC_WORTHY is judged on a pair-consistent oracle: per book, per pair, base trades in time order; a base trade opening while the oracle is still holding an earlier trade on that pair is removed (net 0); at a matched decision trade the oracle holds iff variant net > base net + the base nets of the same-pair base trades that open before the variant's close (those it would block). Same bar (seed mean >= 1.0 point/yr, both halves). The pre-registered per-trade bound is reported as an upper figure, not the rule.",
+   "unchanged": "variants, runs, decision points, matching, bar, all other checks; no run is repeated (check and bound only)."
+  }
+ },
  "errata": []
 }
