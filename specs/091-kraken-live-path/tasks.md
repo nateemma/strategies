@@ -4,8 +4,8 @@
 - [x] T002 `research/live_path/test_live.py`: producers equal the research rules (crash.py flag_series,
   _crash_hold.bear_sets) on synthetic data with gaps; freshness rules. Note: the union of bar times is sorted
   explicitly (`sort=True`); pandas is changing its default, and `crash.py` relies on today's default too
-- [ ] T003 `research/live_path/btc_daily.py`: Kraken public daily OHLC for XBT/USD → `user_data/data/kraken_live/`
-- [ ] T004 `research/live_path/parity.py`: SC-001 (/USD forward bars since 2026-09-01, producer vs research rule;
+- [x] T003 `research/live_path/btc_daily.py`: Kraken public daily OHLC for XBT/USD → `user_data/data/kraken_live/`
+- [~] T004 `research/live_path/parity.py` (SC-001 PASS: 10,700 /USD bars, producer = rule on every bar; SC-002 PASS: 439 days, 100 %; SC-004 replay pending): SC-001 (/USD forward bars since 2026-09-01, producer vs research rule;
   /USD vs committed /USDT flags on the overlap), SC-002 (bear days), SC-004 (replay with producer-written files) →
   `out/parity.json`
 - [ ] T005 `NNNC/_live_inputs.py` + live branches in `_crash_hold.py`, `_bear_size.py`, `_mk_exit.py` (decisions

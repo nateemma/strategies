@@ -1,0 +1,26 @@
+{
+ "SC-001": {
+  "bars": 10700,
+  "from": "2026-09-01 00:00:00+00:00",
+  "to": "2026-12-21 11:15:00+00:00",
+  "flagged_bars": 171,
+  "producer_equals_research_rule": true,
+  "usd_vs_committed_usdt_overlap": {
+   "bars": 2864,
+   "flag_usd": 0,
+   "flag_usdt": 0,
+   "disagree": 0,
+   "disagree_bars": []
+  },
+  "pass": true
+ },
+ "SC-002": {
+  "common_days": 439,
+  "from": "2025-07-20",
+  "to": "2026-10-01",
+  "agree_share": 1.0,
+  "disagreements": [],
+  "pass": true,
+  "live_bear_days_after_research_end": 38
+ }
+}
