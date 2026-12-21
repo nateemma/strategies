@@ -18,11 +18,13 @@ a blind fold (f16 from 2027-02-15) confirms it.
 ## Questions for the owner
 
 - **Q1 (B18):** the dry-run bot runs plain g03, and HE2/S25/MX don't act live yet. When B18's parity check passes, should the bot move to the f16 candidate class? *Default: yes — I prepare the config and the exact commands, you run the switch.*
+- **Q2 (B10):** the Kraken depth recorder records only 2 of the book's 10 traded pairs (XRP, SOL). To study order-book information on the book's own trades, the other 8 (ZEC, LINK, NEAR, AAVE, AVAX, LTC, BCH, DOT) need recording for a few weeks first. OK to start a **second** recorder process for those 8 (public books, same format, own folder; the running recorders untouched)? *Default: yes, start it now — the data takes weeks to build up.*
 
 ## Digest
 
 - **2026-12-21** Backlog started. 090 arm runner (3 arms + 20 placebos) on placebo 7/20. Started B03 (look-back audit for HE2+S25+MX) and B07 (literature review), both read/write only. B07 done: build only after B05 shows information; B05 now includes a volatility-alone control. B03 done: HE2/S25/MX are backtest-only and read stale files (also a risk for the f16 run → note on B12); new item B18; question Q1. B18 spec 091 written. Status page published (private); refreshed on every backlog update. 091 plan written: live inputs stored on each trade (restart-safe); maker exit as a plain limit one tick above (post-only would also block the fallback).
 - **2026-12-21 13:10** B18: live crash flag = research rule on all 10,700 recorded /USD bars; BTC/USD bear days = research regime on 439/439 days. The live BTC file shows 38 bear days after the research file ends (2026-09-30): anything reading the old file runs full stake on them.
+- **2026-12-21 13:45** B10 inventory: Kraken depth covers 2/10 traded pairs → parked as Q2 (start a second recorder?).
 
 ## Items
 
@@ -37,7 +39,7 @@ a blind fold (f16 from 2027-02-15) confirms it.
 | B07 | 3 | done | Anomaly: architecture literature review | — | CPU | Done 2026-12-21: `research/literature/anomaly_arch.md`. Build order if B05 shows information: conv/patch autoencoder → Deep SAD on that encoder → USAD with a conv encoder |
 | B08 | 2 | ready | Short side / BTC-perpetual hedge (Binance global) | — | CPU, DATA | Public Binance archive: perp klines + funding 2022–2026; screen a hedge or short sleeve in BTC 200-day bear days on the 085 Binance global book; 2022 risk goal + both halves |
 | B09 | 2 | ready | On-chain information screen | — | CPU, DATA | Find free daily on-chain history 2022–2026 (exchange flows, stablecoin supply); screen as regime/sizer facts on HE2+S25+MX as 083/084 did; truncation test |
-| B10 | 3 | ready | Order-book feature screen | — | CPU | Inventory the depth recordings (`research/live_pnl/depth_recorder*`, Kraken pairs file) — coverage vs trades; if enough, screen depth imbalance/spread at entry as facts |
+| B10 | 3 | needs-you | Order-book feature screen | Q2 | CPU | Inventory done 2026-12-21: the Kraken depth recorder (since 2026-11-22, 20 levels every 15 min) covers only XRP and SOL of the 10 traded pairs (its list came from the 070 screen). A study needs weeks of books on all 10 → Q2 |
 | B11 | 3 | ready | Kraken pair universe | — | CPU | Re-run 070's method on Kraken: candidate pairs by Kraken liquidity and fees; selected vs current vs random, both halves |
 | B12 | 1 | blocked | f16 blind fold | 2027-02-15 | GPU, CPU | **Before running:** the pre-registration already requires f16 crash flags and BTC file via `FT_CRASH_FLAGS` / `FT_BEAR_BTC` for every f16 book; make the runner refuse unless both cover the fold — the defaults end 2026-08-22 / 2026-09-30 and fail silently (no crash, never bear); add a check that both cover the fold. Then run amendments 6–10 of `research/kraken_hold/preregistration.json` (incl. 090 CUT HAX); then T028 shadow outcomes |
 | B13 | 1 | blocked | 036 cost model + restate books | `research/live_pnl/gate.json` opens (~2027-01-08) | CPU | Fit the cost model; restate cs_aro / all3k / Kraken books at realistic cost |
