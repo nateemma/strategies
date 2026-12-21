@@ -21,7 +21,7 @@ a blind fold (f16 from 2027-02-15) confirms it.
 
 ## Digest
 
-- **2026-12-21** Backlog started. 090 arm runner (3 arms + 20 placebos) on placebo 7/20. Started B03 (look-back audit for HE2+S25+MX) and B07 (literature review), both read/write only. B07 done: build only after B05 shows information; B05 now includes a volatility-alone control. B03 done: HE2/S25/MX are backtest-only and read stale files (also a risk for the f16 run → note on B12); new item B18; question Q1.
+- **2026-12-21** Backlog started. 090 arm runner (3 arms + 20 placebos) on placebo 7/20. Started B03 (look-back audit for HE2+S25+MX) and B07 (literature review), both read/write only. B07 done: build only after B05 shows information; B05 now includes a volatility-alone control. B03 done: HE2/S25/MX are backtest-only and read stale files (also a risk for the f16 run → note on B12); new item B18; question Q1. B18 spec 091 written.
 
 ## Items
 
@@ -43,5 +43,5 @@ a blind fold (f16 from 2027-02-15) confirms it.
 | B14 | 3 | blocked | Monthly live-depth check (January) | 2027-01-14 | CPU | Check whether the monthly run needs a fresh OK; if so → needs-you; the December cron only covers Dec 14–20 |
 | B15 | 3 | ready | MX shadow outcomes refresh | — | CPU | Re-run `research/exit_pot/run_shadow.sh` weekly as the dry-run bot adds exits (reads a DB copy only) |
 | B16 | 4 | ready | TF GAN parity with MLX | — | CPU | Sync TF WGAN/CTAB/MT variants to the MLX fixes (memory: TF-MLX parity backlog) |
-| B18 | 2 | ready | Live path for HE2 / S25 / MX | — | CPU | Spec first. Live producers for crash flags and the BTC 200-day regime from `/USD` data (daily job), run-mode switches that leave backtests byte-identical (null-arm check), live MX order handling + config (limit exits, entry timeout > 1 bar), parity on recorded data. No bot change |
+| B18 | 2 | running (claimed 2026-12-21 12:40) | Live path for HE2 / S25 / MX | — | CPU | Spec written: `specs/091-kraken-live-path/spec.md`. Next: `/speckit-plan` (read `_crash_hold.py`, `_bear_size.py`, `_mk_exit.py`, `_mk_exec.py`, `research/kraken_crash/crash.py`; how freqtrade re-prices a resting exit), then tasks, then build. Backtests must stay byte-identical (SC-003). No bot change |
 | B17 | 4 | ready | Memory tidy | — | CPU | Mark superseded STATUS lines in project memory as history; keep MEMORY.md < 12 KB |
