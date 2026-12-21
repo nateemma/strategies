@@ -53,8 +53,8 @@ PASS / STOP verdict.
 2. **Given** a feature row for a decision at minute *t*, **When** all data after *t* is deleted and the row is rebuilt,
    **Then** the row is identical (truncation test), for every feature and a sample of at least 200 decisions per
    decision point.
-3. **Given** a model fitted only on decisions that closed before a test period begins (with a gap at least as long
-   as the longest possible hold, 10 days), **When** it is applied to that period, **Then** the result reports points
+3. **Given** a model fitted only on decisions whose outcomes were fully known at least 10 days (the longest
+   possible hold) before a test fold begins, **When** it is applied to that fold, **Then** the result reports points
    per year gained over the rule, the hold share against the training period's hold share, and the share of the 089
    ceiling captured.
 4. **Given** a decision point whose gain is not positive in both test periods, or that does not beat at least 6 of
@@ -122,9 +122,9 @@ the share of matching choices on recorded decisions.
   decision; "hold" suppresses both, as in 089.
 - A held trade later meets a different exit (the −27 % backstop, max hold, ROI): that outcome is the hold value, as in
   the rule-off run.
-- Training data with very few decisions (2022 has 48 cut decisions per seed): the screen reports the count and a
-  model with fewer than 30 training decisions of each outcome is not fitted; the point then gets STOP for that test
-  period (recorded as "too few", not as evidence against).
+- Training data with very few decisions (2022 has 48 cut decisions per seed): a model is fitted only when its training
+  set has at least 30 decisions of each outcome; otherwise that fold follows the rule (no hold; gain 0) and the count
+  is reported. Expanding fits (FR-005) make this rare after the first folds.
 - Hold share moves between training and test (088's failure): reported for every test period; not a rule, but shown
   beside the result.
 - Seeds 1 and 2 share most decisions: fitting uses seed 1; seed 2 is a check, not a second sample.
@@ -145,10 +145,11 @@ the share of matching choices on recorded decisions.
 - **FR-004**: The feature list, model types (logistic regression; a tree of depth 2 or 3), their settings, and the
   decision threshold rule MUST be fixed in a pre-registration committed before the screen runs. No feature or setting
   is chosen by looking at test results.
-- **FR-005**: Fits MUST be forward-only, per decision point: fit on 2022 → test 2023–24 (early); fit on 2022–24 →
-  test 2025–26 (late); fit on 2022–26 → f15 (reported). A gap of at least 10 days (the longest hold) MUST separate the
-  last training decision's close from the test period's start. Scalers and anything else fitted MUST be fitted on the
-  training decisions only (constitution XI).
+- **FR-005**: Fits MUST be forward-only and expanding, per decision point and per test fold: the model for fold
+  f_k is fitted on every decision (2022 and walk-forward folds before f_k) whose outcome is fully known — the decision,
+  its held path and any blocked trades all closed — at least 10 days (the longest hold) before f_k's test start. f00's
+  model therefore uses 2022 only; f08's uses 2022 and 2023–24; f15's uses everything before it. Early = f00–f07,
+  late = f08–f14. Scalers and anything else fitted MUST be fitted on the training decisions only (constitution XI).
 - **FR-006**: The screen's measure MUST be points per year gained over the rule in each test period, on the 086
   readout basis (fixed 10k wallet), with pair-consistent accounting. Accuracy or other classification scores are
   reported only.
