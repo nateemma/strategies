@@ -26,6 +26,9 @@ sessions, so keep it current. The repo is public: plain words, no pids, no perso
    with a watcher; never wait in the foreground.
 7. **Write back** before stopping: item state + `next` (one action a cold session can take), a digest line.
    Commit `docs/BACKLOG.md` with the work (path-limited, explicit staging).
+   Then refresh the owner's status page: `python3 scripts/backlog_page.py <scratchpad>/backlog_status.html` and
+   publish that file with the Artifact tool to the existing page (pass its `url`, kept in the project memory note
+   `project_backlog_workflow`, when this session did not publish it; never create a second page).
 8. **Stop rule.** If nothing is `ready` (all blocked, running or needs-you), add one digest line saying so and
    stop. Don't spin, don't invent work.
 
