@@ -12,7 +12,7 @@ new idea; waits for the owner's accept) · `done`.
 (public download; standing OK since 2026-12-21).
 **Limits:** at most 3 new runs started per day. Shorts and hedges only on Binance global (no US exchange allows them).
 
-**Studies judged on f00–f14 since this backlog started (multiple-testing count): 1** (090 arm, 3 arms). A KEPT stays provisional until
+**Studies judged on f00–f14 since this backlog started (multiple-testing count): 2** (090 arm, 3 arms; 092 on-chain screen, 5 features). A KEPT stays provisional until
 a blind fold (f16 from 2027-02-15) confirms it.
 
 ## Questions for the owner
@@ -26,6 +26,7 @@ a blind fold (f16 from 2027-02-15) confirms it.
 - **2026-12-21** Backlog started. 090 arm runner (3 arms + 20 placebos) on placebo 7/20. Started B03 (look-back audit for HE2+S25+MX) and B07 (literature review), both read/write only. B07 done: build only after B05 shows information; B05 now includes a volatility-alone control. B03 done: HE2/S25/MX are backtest-only and read stale files (also a risk for the f16 run → note on B12); new item B18; question Q1. B18 spec 091 written. Status page published (private); refreshed on every backlog update. 091 plan written: live inputs stored on each trade (restart-safe); maker exit as a plain limit one tick above (post-only would also block the fallback).
 - **2026-12-21 13:10** B18: live crash flag = research rule on all 10,700 recorded /USD bars; BTC/USD bear days = research regime on 439/439 days. The live BTC file shows 38 bear days after the research file ends (2026-09-30): anything reading the old file runs full stake on them.
 - **2026-12-21 14:45** B01 done — 090 arm: TPD KEPT (+1.55 / +1.30 pts/yr vs MX, placebos 10/10 and 8/10, f15 better than MX), TMD KEPT (+0.23 / +1.80, f15 worse), TTD DROPPED. B02 (f16 amendment) now ready.
+- **2026-12-21 16:50** B09 done — 092 on-chain screen: no feature passes (ETH activity closest: late +3 points over S25 but 2022 −16.9 %). HE2+S25 stays the candidate.
 - **2026-12-21 16:30** B09: on-chain sources checked; stablecoin supply and activity data downloaded; exchange flows set aside (history restated). Q3 added (daily snapshot job).
 - **2026-12-21 16:25** B15 refreshed (3 exits scored, PASS; weekly). B09 started: on-chain source inventory. GANomaly at epoch 20/100, no non-finite values so far.
 - **2026-12-21 15:50** B04 started: GANomaly GAN phase now logs losses and gradient norms and stops on a non-finite value; first measured training run launched (GPU).
@@ -46,7 +47,7 @@ a blind fold (f16 from 2027-02-15) confirms it.
 | B06 | 3 | blocked | Anomaly on today's harness | B05 PASS | GPU | Fold plans, model key, Kraken costs, vs HE2+S25+MX, both halves, placebos |
 | B07 | 3 | done | Anomaly: architecture literature review | — | CPU | Done 2026-12-21: `research/literature/anomaly_arch.md`. Build order if B05 shows information: conv/patch autoencoder → Deep SAD on that encoder → USAD with a conv encoder |
 | B08 | 2 | ready | Short side / BTC-perpetual hedge (Binance global) | — | CPU, DATA | Public Binance archive: perp klines + funding 2022–2026; screen a hedge or short sleeve in BTC 200-day bear days on the 085 Binance global book; 2022 risk goal + both halves |
-| B09 | 2 | ready | On-chain information screen | — | CPU, DATA | Sources chosen (`research/onchain/SOURCES.md`): DefiLlama stablecoin supply + CoinMetrics activity/supply/miner (BTC, ETH, 7 of 10 alts); exchange flows excluded (history restated 2026-04). Data downloaded (`research/onchain/fetch.py`, to 2026-12-20). Next: spec + pre-registration as 083/084 (facts lagged 1 day, both halves, placebos) on HE2+S25+MX |
+| B09 | 2 | done | On-chain information screen | — | CPU, DATA | Done 2026-12-21 (study 092): no feature passes 084's rule; closest ETH activity (late +3, 2022 misses by 1.6–1.9). Exchange flows untested until point-in-time snapshots exist (Q3) |
 | B10 | 3 | needs-you | Order-book feature screen | Q2 | CPU | Inventory done 2026-12-21: the Kraken depth recorder (since 2026-11-22, 20 levels every 15 min) covers only XRP and SOL of the 10 traded pairs (its list came from the 070 screen). A study needs weeks of books on all 10 → Q2 |
 | B11 | 3 | ready | Kraken pair universe | — | CPU | Re-run 070's method on Kraken: candidate pairs by Kraken liquidity and fees; selected vs current vs random, both halves |
 | B12 | 1 | blocked | f16 blind fold | 2027-02-15 | GPU, CPU | **Before running:** the pre-registration already requires f16 crash flags and BTC file via `FT_CRASH_FLAGS` / `FT_BEAR_BTC` for every f16 book; make the runner refuse unless both cover the fold — the defaults end 2026-08-22 / 2026-09-30 and fail silently (no crash, never bear); add a check that both cover the fold. Then run amendments 6–10 of `research/kraken_hold/preregistration.json` (incl. 090 CUT HAX); then T028 shadow outcomes |
