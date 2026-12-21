@@ -1,0 +1,52 @@
+{
+ "title": "090 exit-decision screen on HE2+S25+MX: can a simple model, fitted only on earlier data, choose 'hold' vs 'exit as the rule says' better than the rule at take-profit (TP), the 12 h / 24 h time exits (TIME) and the post-grace -5 % cut (CUT)?",
+ "date": "2026-12-21",
+ "spec": "specs/090-exit-decision-models (spec, plan, research.md R1-R7)",
+ "user": "2026-12-20: after 089 ('all three spec-worthy'), Claude asked whether to spec one point or all three; the user: 'commit the fold parameter files, then create a spec for all 3'; 2026-12-21: 'continue, and keep going unless you need input'.",
+ "label": "SCREEN (gate for a backtest arm, not a candidate): seed 1 decides; seed 2 reported",
+ "decisions": "exactly 089's decision trades (base exit reason TP: take_profit; TIME: unclog_12h, unclog_1d; CUT: trailing_stop_loss) in 2022 (4 quarters), f00-f14 and f15, seeds 1 and 2; only those matched to the rule-off run can be held (unmatched: TP 461, TIME 24, CUT 28 rows over both seeds and all periods, excluded and counted).",
+ "labels": "label = hold net - exit net - base nets of same-pair trades opening in [exit close, hold close) (089 amendment 1). Checked: holding exactly the label > 0 decisions reproduces 089's pair-consistent bound for every point, period and seed within 0.01 point/yr (out/labels_info.json).",
+ "decision_minute": "TP / TIME: the MX post's 1-minute bar (facts from bars opening at or before it). CUT: bars opening before the stop bar only.",
+ "facts": {
+  "candle": [
+   "pair 1-minute returns over 1, 5, 15, 60, 240 min",
+   "pair high/low range over 15, 60 min",
+   "BTC returns over 15, 60, 240 min from 15-minute bars closed by the decision"
+  ],
+  "state": [
+   "return since entry",
+   "age in hours",
+   "best close since entry (as return)",
+   "fall from that best",
+   "12 h vs 24 h time exit",
+   "crash entry (signal bar flagged by 079's A1 flags)",
+   "BTC previous daily close below its 200-day average"
+  ],
+  "no_lookahead": "truncation test on every decision: 0 changes (out/features_info.json)"
+ },
+ "splits": "expanding per fold: the model for test fold f_k (f00-f14, f15) is fitted on seed-1 decisions of the same point from 2022 and earlier folds whose whole outcome (exit close, hold close, blocked closes) is known more than 10 days before f_k's test start; scaler and model fitted per fold on those only. A model is fitted only with >= 30 decisions of label > 0 and >= 30 of label <= 0; otherwise that fold follows the rule (no hold). Early = f00-f07, late = f08-f14.",
+ "primary_model": "standardised logistic regression (C = 1) on all 17 facts predicting P(label > 0); hold iff P x mean(label/stake | label > 0) + (1 - P) x mean(label/stake | label <= 0) > 0, means from that fold's training decisions.",
+ "reported_models": {
+  "tree3": "regression tree depth 3, >= 30 per leaf, on label/stake; hold iff leaf mean > 0",
+  "tree2": "same, depth 2",
+  "candle": "primary form on the 10 candle facts only",
+  "state": "primary form on the 7 state facts only",
+  "logit_2fit": "primary form with two fixed fits (2022 -> every early fold; data known before the late start -> every late fold; before f15 -> f15)"
+ },
+ "gain": "per test fold, decisions taken in open order per (period, fold, pair); a decision opening while an earlier held trade on that pair is open is skipped; gain $ = sum of labels of held decisions; points/yr = 100 x $ / 10,000 / the half's years (f15: % over the fold).",
+ "placebos": "per fold, 10 random choosers holding the same share of that fold's decisions as the primary model: hold iff sha256('090|point|k|decision id') / 2^256 < share (k = 0-9); same gain accounting.",
+ "rule": {
+  "PASS (per decision point)": "seed 1, primary model, in BOTH early and late halves: gain > 0 AND beats >= 6 of 10 placebos AND hold share between 1 % and 99 %. Otherwise STOP for that point.",
+  "after PASS": "a pre-registered backtest arm on the MX class for that point (spec user story 2); STOP: recorded, no arm"
+ },
+ "reported_not_rules": "every model x seed x half: points/yr, hold share vs training hold share, folds fitted, share of 089's ceiling; f15; placebo gains sorted; seed 2 decisions scored with the seed-1 models; per-fold detail",
+ "seen_before": [
+  "089 bounds (pair-consistent ceilings, pts/yr early / late, seed means): TP +10.3 / +13.8, TIME +6.0 / +7.2, CUT +7.3 / +5.7; 2022 +10.5 / +4.6 / +2.1; f15 +3.2 / +2.1 / +4.3; holding better on 65 / 79 / 64 % of decisions; the rule-off variants' own results (TP-off 13.0 / 4.9, TIME-off 13.6 / 4.9, CUT-off 19.8 / 0.9)",
+  "088: post-or-take model fitted on 2022 took too often in 2023-24 (-0.55 early), +1.17 late; candle-only placebo beat the flow model",
+  "082: holding crash entries helped; random holds at the same share helped the early half about as much",
+  "while building: label totals (= the 089 bound), decision and unmatched counts, truncation result; no model was fitted and no fact's relation to labels was looked at"
+ ],
+ "disclosure": "the 2022 trades (training data for every fold) were chosen by signal models fitted on 2023-26; their exit outcomes are price paths, but the set of trades is shaped by later data (as in 088).",
+ "smoke": "none: the screen has no mechanics beyond the tested helpers (test_dec.py: truncation, pair-consistent gain, embargo).",
+ "errata": []
+}
