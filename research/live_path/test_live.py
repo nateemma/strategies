@@ -60,3 +60,32 @@ def test_freshness():
     assert btc_fresh(d, last + pd.Timedelta(days=2))[0]
     assert not btc_fresh(d, last + pd.Timedelta(days=3))[0]
     assert not btc_fresh(d.iloc[-150:], last)[0]
+
+
+def _load_cfg(p):
+    import json
+    import re
+    from pathlib import Path
+    t = Path(p).read_text()
+    t = re.sub(r'(?m)^\s*//.*$|(?<=[,{\[\s])//[^\n"]*$', "", t)
+    t = re.sub(r",(\s*[}\]])", r"\1", t)
+    return json.loads(t)
+
+
+def _flat(d, pre=""):
+    out = {}
+    for k, v in d.items():
+        out.update(_flat(v, f"{pre}{k}.") if isinstance(v, dict) else {f"{pre}{k}": v})
+    return out
+
+
+def test_proposed_config_diff():
+    from pathlib import Path
+    cfg = Path(__file__).resolve().parents[2] / "config"
+    a = _flat(_load_cfg(cfg / "config_kraken_dryrun.json"))
+    b = _flat(_load_cfg(cfg / "config_kraken_dryrun_he2s25mx.json"))
+    changed = {k for k in a.keys() | b.keys() if a.get(k) != b.get(k)}
+    assert changed == {"order_types.exit", "unfilledtimeout.entry", "unfilledtimeout.exit", "api_server.listen_port"}
+    assert b["order_types.exit"] == "limit" and b["order_types.stoploss"] == "market"
+    assert b["order_types.emergency_exit"] == "market"
+    assert b["unfilledtimeout.entry"] > 15 and b["unfilledtimeout.exit"] > 15

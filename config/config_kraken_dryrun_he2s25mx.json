@@ -1,0 +1,127 @@
+// 091 PROPOSED (specs/091-kraken-live-path), NOT APPLIED: the dry-run config for the HE2+S25+MX book.
+// Differs from config_kraken_dryrun.json only in: order_types.exit limit (maker exit post + taker fallback;
+// stops and emergency exits stay market), unfilledtimeout entry/exit 20 min (> one 15-minute bar and > the
+// 15-minute exit rest), api port 8083. Checked by research/live_path/test_live.py::test_proposed_config_diff.
+// 072: a Kraken config for a FUTURE dry-run (not used by the 072 backtest -- its /USD whitelist changes the model key).
+// config_wf.json with exchange kraken, the 10 pairs as /USD (all 10 list on Kraken USD), stake USD. Untested live.
+// WALK-FORWARD HARNESS CONFIG (feature 007). Identical to config.json except that
+// SUI/USDT is REMOVED. Training only fires once every whitelist pair has been seen
+// (TrainingEngine.maybe_train: pair_count == len(whitelist)), and SUI lists 2023-10-25,
+// so any fold training before that date sees 10 of 11 pairs and NEVER TRAINS.
+// Keeping SUI would force the first test fold to 2023-10-25: 11 folds / 2.87 yr /
+// ~284 trades / est floor 4.51pp. Dropping it gives 15 folds / 3.68 yr / ~335 trades /
+// est floor 4.15pp. Cost, measured on the W1 control: SUI is 8 of 99 trades (8.1%) and
+// 4.0% of P&L. This is a DOCUMENTED DEVIATION from the production 11-pair universe.
+{
+  "max_open_trades": 10,
+  "stake_currency": "USD",
+  "dry_run_wallet": 10000,
+  "stake_amount": 900,
+  "tradable_balance_ratio": 0.99,
+  "fiat_display_currency": "USD",
+  "timeframe": "15m",
+  "dry_run": true,
+  "cancel_open_orders_on_exit": false,
+  "unfilledtimeout": {
+    "entry": 20,
+    "exit": 20,
+    "exit_timeout_count": 0,
+    "unit": "minutes"
+  },
+  "entry_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1,
+    "price_last_balance": 0.0,
+    "check_depth_of_market": {
+        "enabled": false,
+        "bids_to_ask_delta": 1
+    }
+},
+"exit_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1
+},
+  "order_types": {
+    "entry": "limit",
+    "exit": "limit",
+    "emergency_exit": "market",
+    "force_exit": "market",
+    "force_entry": "market",
+    "stoploss": "market",
+    "stoploss_on_exchange": false,
+    "stoploss_price_type": "last",
+    "stoploss_on_exchange_interval": 60,
+    "stoploss_on_exchange_limit_ratio": 0.99
+  },
+  "exchange": {
+    "name": "kraken",
+    "key": "",
+    "secret": "",
+    "ccxt_config": {},
+    "ccxt_async_config": {
+    },
+    "pair_whitelist": [
+      // 13-pair training set — live VolumePairList output filtered to
+      // pairs with full 720d history. Matches live execution more closely
+      // than the curated 9-pair set; tradeoff vs the 9-pair "generalize
+      // well" approach is captured in memory.
+      "ZEC/USD",
+      "XRP/USD",
+      "SOL/USD",
+      "LINK/USD",
+      "NEAR/USD",
+      "AAVE/USD",
+      // "DASH/USDT",
+      "AVAX/USD",
+      "LTC/USD",
+      "BCH/USD",
+      "DOT/USD"
+      // "NEO/USDT"
+    ],
+    "pair_blacklist": [
+    ]
+  },
+  "pairlists": [
+    {
+      "method": "StaticPairList"
+    }
+  ],
+  "edge": {
+    "enabled": false,
+    "process_throttle_secs": 3600,
+    "calculate_since_number_of_days": 7,
+    "allowed_risk": 0.01,
+    "stoploss_range_min": -0.01,
+    "stoploss_range_max": -0.3,
+    "stoploss_range_step": -0.01,
+    "minimum_winrate": 0.60,
+    "minimum_expectancy": 0.20,
+    "min_trade_number": 10,
+    "max_trade_duration_minute": 1440,
+    "remove_pumps": false
+  },
+  "telegram": {
+    "enabled": false,
+    "token": "",
+    "chat_id": ""
+  },
+  "api_server": {
+    "enabled": true,
+    "listen_ip_address": "127.0.0.1",
+    "listen_port": 8083,
+    "verbosity": "error",
+    "enable_openapi": false,
+    "jwt_secret_key": "",
+    "CORS_origins": [],
+    "username": "",
+    "password": ""
+  },
+  "bot_name": "freqtrade",
+  "initial_state": "running",
+  "force_enter_enable": false,
+  "internals": {
+    "process_throttle_secs": 5
+  }
+}

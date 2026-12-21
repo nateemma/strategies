@@ -12,5 +12,5 @@
   stored on the trade; stale → safe default; status file); unit tests with a fake run mode
 - [ ] T006 SC-003: re-run `plan_kn_he2s25mx_1m` seed 1 after the change and diff every trade against the committed
   results (only when no other heavy job runs)
-- [ ] T007 `config/config_kraken_dryrun_he2s25mx.json` (proposed, not applied) + config diff test
+- [x] T007 `config/config_kraken_dryrun_he2s25mx.json` (proposed, not applied) + config diff test
 - [ ] T008 `research/live_path/RUNBOOK.md` (stop, config, class, cron line for btc_daily, start, checks, revert)
