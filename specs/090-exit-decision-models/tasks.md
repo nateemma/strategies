@@ -43,7 +43,7 @@
 
 ## Phase 4: User Story 2 — arm (P2) — GATED: only for points with PASS
 
-- [ ] T010 [US2] Pre-register `research/exit_dec/preregistration_arm.json`; mixin `NNNC/_exit_dec.py` on the MX class
+- [x] T010 [US2] Pre-register `research/exit_dec/preregistration_arm.json`; mixin `NNNC/_exit_dec.py` on the MX class
   (frozen per-fold models; facts from the backtest's own data; model key unchanged); `research/exit_dec/arm.py`
   (build, keys, check incl. choice agreement ≥ 99 % with the screen, verdict with tiers); `run_arm.sh`; run, record
 

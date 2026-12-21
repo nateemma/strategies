@@ -45,7 +45,7 @@ Defaults unless the user says otherwise:
 - `set -a; . $HOME/.freqtrade_env; set +a`; `FT_MLX_DEVICE=cpu` if it runs beside the GPU queue (backtests with existing models only; never train on CPU beside a GPU trainer).
 - loop `evaluation/run_folds.py --plan ...` per tag, grep DONE/failed/zero_trade
 - `check || { echo "*** instrument failed -- no P&L read"; exit 1; }` then `verdict`
-- commit path-limited: `git add <outputs>; git commit -q -m "..." -- <outputs>` ending with the attribution line your session requires
+- commit path-limited: `git add <outputs>; git commit -q -m "..." -- <outputs>`. If the output list uses glob patterns, put `setopt nullglob` first: in zsh one unmatched pattern is a fatal error and the runner dies before its commit (090 arm) ending with the attribution line your session requires
 - launch: `nohup zsh <runner> >> <runner>.log 2>&1 &` (run_in_background); never edit a running chain script in place.
 - If it must wait for the GPU queue, use the `after-queue` skill.
 
