@@ -11,6 +11,27 @@ Written 2026-11-27. Order is roughly the order to do it in.
 - 6 running since 2026-12-07 (scripts/kraken_dryrun.sh). **First trade-by-trade comparison 2026-12-19** (research/kraken_dryrun/compare.py, out/compare_1m.json): all 6 bot trades (8-19 Dec) are the backtest's, same bar, tag and stake, none extra either way, none since the 16 Dec cut change in either; at 1-minute detail all exit reasons agree (exits within 0.3-5 min), total -92.8 bot vs -87.2 backtest, the gap = entry slippage (bot buys at the ask ~15 s after the open, mean ~8 bp). A 15-minute backtest misses one intra-bar take-profit, so compare at 1-minute detail. Small sample: re-run as trades accumulate.
 - 7 not started (user's decision).
 
+**Status 2026-12-21 — audit for the current candidate HE2+S25+MX (and MXC)** (classes `NNNC_CS_ARO_KN_G03_CHE2S25MX`,
+`..._CHE2S25MXC`; the dry-run bot still runs plain g03):
+- Item 3 (warm-up) is fine for every 15-minute input: startup 64 bars, ARO window 16, longest indicator about 65 bars
+  (HT_TRENDMODE, MACD 26+9, ATR30 + mean 20), all well inside 720. Note: indicator NaNs are filled with 0
+  (`utils/DataframePopulator.py`), so a too-short warm-up would not fail loudly.
+- **HE2, S25 and MX switch themselves off outside backtests** (`_crash_hold.py` custom_stoploss, `_bear_size.py`
+  custom_stake_amount, `_mk_exit.py` `_mx_bt`; MXC through MX). Only the maker entry (`_mk_exec.py`) acts live.
+  Moving the bot to the HE2+S25+MX class today would change only entries.
+- **Their inputs are research files with no live producer:** crash flags `research/kraken_crash/flags_A1.json`
+  (last flag 2026-08-22; built by `crash.py` from the `kraken_priced` files), and the BTC 200-day regime from
+  `user_data/data/kraken_priced/BTC_USDT-15m.feather` (ends 2026-09-30; nothing refreshes it). Both fail silently:
+  no flag, and not-bear (full stake). S25 needs ~200 days of daily BTC closes, far beyond 720 bars, so it needs a
+  refreshed local file in any case.
+- Pair names: the bot trades `/USD`; these inputs were built from `*_USDT` files, so a live producer needs
+  `/USD` data (e.g. the daily Kraken forward bars) or a mapping.
+- Config: the maker entry rests one 15-minute bar, but the dry-run config cancels unfilled entries after
+  10 minutes; MX needs limit exits (the config uses market).
+- Work to do (backlog B18): live producers for the crash flags and the BTC regime, run-mode switches that keep
+  backtests byte-identical, live MX order handling, a parity check on recorded data. Switching the bot stays the
+  owner's decision.
+
 ## 1. Live candles = backtest candles
 - `research/venue_kraken/live_candles.py` compares Kraken's OHLC endpoint (what freqtrade reads live) with our
   trade-built forward bars on their overlap. Result in `live_candles.json`.
