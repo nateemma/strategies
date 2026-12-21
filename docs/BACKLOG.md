@@ -47,4 +47,4 @@ a blind fold (f16 from 2027-02-15) confirms it.
 | B15 | 3 | ready | MX shadow outcomes refresh | — | CPU | Re-run `research/exit_pot/run_shadow.sh` weekly as the dry-run bot adds exits (reads a DB copy only) |
 | B16 | 4 | ready | TF GAN parity with MLX | — | CPU | Sync TF WGAN/CTAB/MT variants to the MLX fixes (memory: TF-MLX parity backlog) |
 | B18 | 2 | running (claimed 2026-12-21 12:40) | Live path for HE2 / S25 / MX | — | CPU | Producers + tests done; parity SC-001 PASS (10,700 bars) and SC-002 PASS (439 days, 100 %). Next: T005 live branches in the mixins (decisions on the trade, stale → safe default), T007 config, T008 runbook; T006 byte-identity and SC-004 replay after the 090 runner ends |
-| B17 | 4 | ready | Memory tidy | — | CPU | Mark superseded STATUS lines in project memory as history; keep MEMORY.md < 12 KB |
+| B17 | 4 | done | Memory tidy | — | CPU | Done 2026-12-21: two superseded November STATUS lines moved to the status-history hub; index 10.3 KB |
