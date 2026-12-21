@@ -247,5 +247,25 @@
    "089 cut ceilings +7.3 / +5.7 points/yr, 2022 +2.1, f15 +4.3",
    "the frozen model's in-sample gains were not computed"
   ]
+ },
+ "amendment_11": {
+  "date": "2026-12-21",
+  "user": "2026-12-20/21: the user asked for a spec for all three 089 decision points (spec 090, 'create a spec for all 3'), then 'continue, and keep going unless you need input'; spec 090 task T011 says a KEPT arm gets an f16 amendment before 2027-02-15. On 2026-12-21 the user set up the backlog ('Go'); this is backlog item B02. Written by Claude from those instructions, without a new question.",
+  "written": "before any f16 book is run and before f16 data is read (f16 data is not read before 2027-02-15).",
+  "adds": "two secondary books on f16, the 090 arms that were KEPT (research/exit_dec/preregistration_arm.json, verdict research/exit_dec/out/arm_verdict.json): HE2+S25+MXTPD = HE2+S25+MX (amendment 7) with ExitDecMixin XD_TP (at a trade's first take-profit a frozen model decides hold = take-profit off for that trade, or exit); HE2+S25+MXTMD = the same with XD_TIME (at the first unclog_12h / unclog_1d: hold = both suppressed for that trade; max hold still applies). Models: research/exit_dec/models/arm/TP_f16.json sha256 d18712b4a9403176ed7622945c088c804ad07e47d00d3d6f65b58417526d5924 (848 seed-1 take-profit decisions, 503 where holding was better, last outcome known 2026-11-25) and TIME_f16.json sha256 bae15071d1446bdf486f9e7779d9fe15ad19c8c86d822c2a7503063bd27a8e87 (482 decisions, 380, last 2026-11-21): 090's primary form (standardised logistic, C = 1, the 17 facts), fitted ONCE on every seed-1 decision whose outcome was known 10 days before f16 (research/exit_dec/dec.py freeze_f16). Seeds 1+2, 1-minute detail, amendment 7's MX config, the f16 models / thresholds / cut of the primary books. The f16 classes are amendment 7's f16 MX class with ExitDecMixin first (as research/exit_dec/arm.py build); the mixin reads <POINT>_f16.json by the fold in the class name; the model files must not change (hash checked). TTD (both) was DROPPED and is not run.",
+  "rule": {
+   "secondary_TPD": "PASS_TPD: HE2+S25+MXTPD seed-mean %/yr > HE2+S25+MX's AND > on each seed (the arm is tested against the book it modifies).",
+   "secondary_TMD": "PASS_TMD: the same for HE2+S25+MXTMD.",
+   "reported_not_rules": "vs g03 and vs HE2+S25; hold share of decisions; gain per decision; vs the cash floor (T-bill + 3 points over f16).",
+   "caveat": "seeds share almost all trades, so 'each seed' is weak replication; f16 has roughly 60-70 take-profit and 30 time decisions per seed (f15 had similar counts).",
+   "one_shot": "as amendment 6: run once; nothing changed after any f16 result is read."
+  },
+  "instrument_adds": "for each: amendment 7's MX checks against HE2+S25+MX (trades within 5 %, entry overlap after same-pair holds >= 0.85 as 090's arm, MX posts accounted); every logged decision's facts re-computed offline from the f16 1-minute bars and the frozen model's choice reproduced with >= 99 % agreement (090 arm check); hold share 1-99 %; the switch acted (a held take-profit trade never exits by take_profit; a held time trade never exits by unclog); model file hashes as above; the f16 crash-flag / BTC overrides (FT_CRASH_FLAGS / FT_BEAR_BTC) set for every run. Failure -> INCONCLUSIVE, fix and amend before reading P&L.",
+  "seen_before": [
+   "090 arm (f00-f14, seed mean, points/yr vs MX 16.0 / 3.6): TPD +1.55 / +1.30 (placebos 10/10, 8/10), TMD +0.23 / +1.80 (10/10, 7/10), TTD +0.68 / +2.58 (DROPPED: below TPD early)",
+   "f15 (% over the fold, seeds 1 / 2): MX -0.27 / -0.15; TPD +0.94 / +0.69; TMD -1.27 / -1.14 (worse than MX)",
+   "090 screen: TP +0.10 / +1.53, TIME +0.18 / +1.51 points/yr (seed 1)",
+   "the f16 models' in-sample gains were not computed"
+  ]
  }
 }

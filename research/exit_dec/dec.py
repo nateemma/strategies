@@ -469,6 +469,24 @@ def freeze_arm() -> int:
     return 0 if ok else 1
 
 
+def freeze_f16() -> int:
+    """f16 amendment 11: the KEPT arms' (TPD, TMD) models for f16 -- the screen's primary form, fitted ONCE on every
+    seed-1 decision of the point whose outcome was known 10 days before f16. In-sample gains not computed."""
+    d = _data()
+    out = {}
+    for point in ("TP", "TIME"):
+        tr = d[(d.point == point) & (d.seed == 1) & d.matched & train_mask(d.known_at, F16_START)]
+        m = _logit_params(tr)
+        assert m["fitted"]
+        p = ARM_MODELS / f"{point}_f16.json"
+        p.write_text(json.dumps(m, indent=1) + "\n")
+        out[p.name] = {"sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "train_n": m["train_n"],
+                       "train_pos": m["train_pos"], "train_last_known": m["train_last_known"]}
+    (ARM_MODELS / "hashes_f16.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out, indent=1))
+    return 0
+
+
 if __name__ == "__main__":
     raise SystemExit({"labels": labels, "features": features, "check": check, "screen": screen,
-                      "freeze_cut": freeze_cut, "freeze_arm": freeze_arm}[sys.argv[1]]())
+                      "freeze_cut": freeze_cut, "freeze_arm": freeze_arm, "freeze_f16": freeze_f16}[sys.argv[1]]())

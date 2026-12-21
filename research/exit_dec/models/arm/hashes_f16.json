@@ -1,0 +1,14 @@
+{
+ "TP_f16.json": {
+  "sha256": "d18712b4a9403176ed7622945c088c804ad07e47d00d3d6f65b58417526d5924",
+  "train_n": 848,
+  "train_pos": 503,
+  "train_last_known": "2026-11-25T17:13:00+00:00"
+ },
+ "TIME_f16.json": {
+  "sha256": "bae15071d1446bdf486f9e7779d9fe15ad19c8c86d822c2a7503063bd27a8e87",
+  "train_n": 482,
+  "train_pos": 380,
+  "train_last_known": "2026-11-21T13:38:00+00:00"
+ }
+}
