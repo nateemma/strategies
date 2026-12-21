@@ -25,7 +25,8 @@
 
 - **Decision** (fixed list, all from 1-minute bars up to the last allowed bar, and the trade record):
   - pair candles: return over 1, 5, 15, 60, 240 min; high/low range over 15 and 60 min;
-  - BTC candles: return over 15, 60, 240 min;
+  - BTC candles: return over 15, 60, 240 min, from BTC 15-minute bars that closed by the decision (Kraken BTC has
+    no 1-minute file here; the live bot has 15-minute BTC too);
   - trade state: return since entry at the last bar's close, age in hours, best close since entry (as return), fall
     from that best, time-exit kind (12 h vs 24 h, TIME only), crash entry (signal bar flagged by 079's A1 flags),
     BTC regime (daily close of the previous day below its 200-day average).

@@ -1,0 +1,66 @@
+=== tests Mon Dec 21 09:11:39 PST 2026
+4 passed in 0.30s
+=== labels Mon Dec 21 09:11:39 PST 2026
+TP y22 1 {'decisions': 310, 'matched': 235, 'reproduced_bound_pts': 10.6, 'bound_089': 10.6, 'reproduces': True}
+TP y22 2 {'decisions': 310, 'matched': 235, 'reproduced_bound_pts': 10.32, 'bound_089': 10.32, 'reproduces': True}
+TP wf 1 {'decisions': 715, 'matched': 570, 'reproduced_bound_pts': {'early': 10.26, 'late': 13.47}, 'bound_089': {'early': 10.26, 'late': 13.47}, 'reproduces': True}
+TP wf 2 {'decisions': 715, 'matched': 571, 'reproduced_bound_pts': {'early': 10.24, 'late': 14.07}, 'bound_089': {'early': 10.24, 'late': 14.07}, 'reproduces': True}
+TP f15 1 {'decisions': 64, 'matched': 53, 'reproduced_bound_pts': 3.28, 'bound_089': 3.28, 'reproduces': True}
+TP f15 2 {'decisions': 64, 'matched': 53, 'reproduced_bound_pts': 3.14, 'bound_089': 3.14, 'reproduces': True}
+TIME y22 1 {'decisions': 155, 'matched': 149, 'reproduced_bound_pts': 4.53, 'bound_089': 4.54, 'reproduces': True}
+TIME y22 2 {'decisions': 155, 'matched': 149, 'reproduced_bound_pts': 4.57, 'bound_089': 4.56, 'reproduces': True}
+TIME wf 1 {'decisions': 320, 'matched': 314, 'reproduced_bound_pts': {'early': 5.93, 'late': 7.28}, 'bound_089': {'early': 5.93, 'late': 7.28}, 'reproduces': True}
+TIME wf 2 {'decisions': 320, 'matched': 314, 'reproduced_bound_pts': {'early': 5.95, 'late': 7.19}, 'bound_089': {'early': 5.96, 'late': 7.19}, 'reproduces': True}
+TIME f15 1 {'decisions': 23, 'matched': 23, 'reproduced_bound_pts': 2.08, 'bound_089': 2.08, 'reproduces': True}
+TIME f15 2 {'decisions': 23, 'matched': 23, 'reproduced_bound_pts': 2.08, 'bound_089': 2.08, 'reproduces': True}
+CUT y22 1 {'decisions': 48, 'matched': 41, 'reproduced_bound_pts': 2.18, 'bound_089': 2.19, 'reproduces': True}
+CUT y22 2 {'decisions': 48, 'matched': 41, 'reproduced_bound_pts': 1.94, 'bound_089': 1.94, 'reproduces': True}
+CUT wf 1 {'decisions': 111, 'matched': 104, 'reproduced_bound_pts': {'early': 7.22, 'late': 5.78}, 'bound_089': {'early': 7.22, 'late': 5.78}, 'reproduces': True}
+CUT wf 2 {'decisions': 111, 'matched': 104, 'reproduced_bound_pts': {'early': 7.4, 'late': 5.69}, 'bound_089': {'early': 7.4, 'late': 5.69}, 'reproduces': True}
+CUT f15 1 {'decisions': 19, 'matched': 19, 'reproduced_bound_pts': 4.32, 'bound_089': 4.31, 'reproduces': True}
+CUT f15 2 {'decisions': 19, 'matched': 19, 'reproduced_bound_pts': 4.32, 'bound_089': 4.32, 'reproduces': True}
+labels 3530 reproduce 089 PASS
+=== features Mon Dec 21 09:11:46 PST 2026
+{"rows": 1769, "truncation_tested": {"TP": 1092, "TIME": 499, "CUT": 178}, "truncation_changes": 0, "nan_counts": {}, "note": "NaN facts (history shorter than the window) are set to 0 when fitting and scoring"}
+=== check Mon Dec 21 09:14:13 PST 2026
+{"labels_reproduce_089": true, "feature_rows": 1769, "rows_without_features": 0, "truncation_tested": {"TP": 1092, "TIME": 499, "CUT": 178}, "truncation_changes": 0, "embargo_violations": 0, "unmatched_decisions": {"CUT": 28, "TIME": 24, "TP": 461}, "pass": true}
+=== screen Mon Dec 21 09:14:14 PST 2026
+== TP PASS
+  logit      s1 {'early': (0.104, 0.375, 8), 'late': (1.527, 0.6783, 9), 'f15': (1.635, 0.8113, 9)}
+  logit      s2 {'early': (-0.008, 0.375, 7), 'late': (0.72, 0.6762, 5), 'f15': (1.251, 0.8113, 8)}
+  tree3      s1 {'early': (-5.3, 0.7344, None), 'late': (1.469, 0.586, None), 'f15': (1.218, 0.8491, None)}
+  tree3      s2 {'early': (-4.401, 0.7344, None), 'late': (1.811, 0.5873, None), 'f15': (0.835, 0.8491, None)}
+  tree2      s1 {'early': (-3.894, 0.6953, None), 'late': (0.626, 0.6401, None), 'f15': (0.186, 0.2075, None)}
+  tree2      s2 {'early': (-3.003, 0.6953, None), 'late': (1.026, 0.6381, None), 'f15': (0.186, 0.2075, None)}
+  candle     s1 {'early': (-4.425, 0.6797, None), 'late': (0.496, 0.6656, None), 'f15': (1.723, 0.8679, None)}
+  candle     s2 {'early': (-4.447, 0.6797, None), 'late': (-0.185, 0.6635, None), 'f15': (1.339, 0.8679, None)}
+  state      s1 {'early': (-0.098, 0.2617, None), 'late': (-4.019, 0.6656, None), 'f15': (1.133, 0.9434, None)}
+  state      s2 {'early': (-0.26, 0.2617, None), 'late': (-1.39, 0.6667, None), 'f15': (0.75, 0.9434, None)}
+  logit_2fit s1 {'early': (-3.503, 0.7734, None), 'late': (-0.555, 0.7707, None), 'f15': (1.635, 0.8113, None)}
+  logit_2fit s2 {'early': (-3.484, 0.7734, None), 'late': (-0.911, 0.7683, None), 'f15': (1.251, 0.8113, None)}
+== TIME PASS
+  logit      s1 {'early': (0.176, 0.5147, 10), 'late': (1.508, 0.427, 10), 'f15': (-0.993, 0.3043, 1)}
+  logit      s2 {'early': (0.288, 0.5147, 10), 'late': (1.683, 0.427, 5), 'f15': (-0.993, 0.3043, 2)}
+  tree3      s1 {'early': (-0.323, 0.375, None), 'late': (1.362, 0.6011, None), 'f15': (-1.758, 0.4348, None)}
+  tree3      s2 {'early': (-0.368, 0.375, None), 'late': (1.304, 0.6011, None), 'f15': (-1.758, 0.4348, None)}
+  tree2      s1 {'early': (0.082, 0.3015, None), 'late': (0.212, 0.4832, None), 'f15': (-0.447, 1.0, None)}
+  tree2      s2 {'early': (0.037, 0.3015, None), 'late': (0.018, 0.4832, None), 'f15': (-0.447, 1.0, None)}
+  candle     s1 {'early': (-0.061, 0.4485, None), 'late': (1.18, 0.4438, None), 'f15': (1.134, 0.4348, None)}
+  candle     s2 {'early': (-0.033, 0.4485, None), 'late': (1.263, 0.4438, None), 'f15': (1.134, 0.4348, None)}
+  state      s1 {'early': (-2.472, 0.6324, None), 'late': (0.796, 0.3202, None), 'f15': (-1.838, 0.4348, None)}
+  state      s2 {'early': (-2.692, 0.6324, None), 'late': (0.822, 0.3202, None), 'f15': (-1.838, 0.4348, None)}
+  logit_2fit s1 {'early': (0.0, 0.0, None), 'late': (0.541, 0.4214, None), 'f15': (-0.993, 0.3043, None)}
+  logit_2fit s2 {'early': (0.0, 0.0, None), 'late': (0.703, 0.4214, None), 'f15': (-0.993, 0.3043, None)}
+== CUT STOP
+  logit      s1 {'early': (0.0, 0.0, 0), 'late': (1.563, 0.3971, 10), 'f15': (0.758, 0.5263, 6)}
+  logit      s2 {'early': (0.0, 0.0, 0), 'late': (1.523, 0.3971, 9), 'f15': (0.758, 0.5263, 7)}
+  tree3      s1 {'early': (0.0, 0.0, None), 'late': (1.847, 0.2941, None), 'f15': (0.625, 0.6316, None)}
+  tree3      s2 {'early': (0.0, 0.0, None), 'late': (1.823, 0.2941, None), 'f15': (0.646, 0.6316, None)}
+  tree2      s1 {'early': (0.0, 0.0, None), 'late': (1.847, 0.2941, None), 'f15': (0.625, 0.6316, None)}
+  tree2      s2 {'early': (0.0, 0.0, None), 'late': (1.823, 0.2941, None), 'f15': (0.646, 0.6316, None)}
+  candle     s1 {'early': (0.0, 0.0, None), 'late': (0.183, 0.3824, None), 'f15': (0.367, 0.6842, None)}
+  candle     s2 {'early': (0.0, 0.0, None), 'late': (0.211, 0.3824, None), 'f15': (0.387, 0.6842, None)}
+  state      s1 {'early': (0.0, 0.0, None), 'late': (0.229, 0.3971, None), 'f15': (2.214, 0.3158, None)}
+  state      s2 {'early': (0.0, 0.0, None), 'late': (0.174, 0.3971, None), 'f15': (2.214, 0.3158, None)}
+  logit_2fit s1 {'early': (0.0, 0.0, None), 'late': (0.0, 0.0, None), 'f15': (0.758, 0.5263, None)}
+  logit_2fit s2 {'early': (0.0, 0.0, None), 'late': (0.0, 0.0, None), 'f15': (0.758, 0.5263, None)}

@@ -51,8 +51,7 @@ PASS / STOP verdict.
    an exit value and the base trades on the same pair that holding would have blocked, or is listed as unmatched with
    a reason; label totals reproduce 089's pair-consistent bound for each period and seed.
 2. **Given** a feature row for a decision at minute *t*, **When** all data after *t* is deleted and the row is rebuilt,
-   **Then** the row is identical (truncation test), for every feature and a sample of at least 200 decisions per
-   decision point.
+   **Then** the row is identical (truncation test), for every feature and every decision.
 3. **Given** a model fitted only on decisions whose outcomes were fully known at least 10 days (the longest
    possible hold) before a test fold begins, **When** it is applied to that fold, **Then** the result reports points
    per year gained over the rule, the hold share against the training period's hold share, and the share of the 089
@@ -192,7 +191,8 @@ the share of matching choices on recorded decisions.
 
 - **SC-001**: Labels for all three decision points reproduce 089's pair-consistent bound within 0.01 point/yr in every
   period and seed.
-- **SC-002**: The truncation test finds 0 differing values on at least 200 decisions per decision point.
+- **SC-002**: The truncation test finds 0 differing values on every decision (the cut point has fewer than 200 in
+  all, so every decision is tested rather than a sample).
 - **SC-003**: Each decision point ends the screen with a written PASS or STOP verdict, both test periods reported, in
   one result file; the screen needs no new backtests.
 - **SC-004**: No model used for a test period was fitted on any decision closing less than 10 days before that period

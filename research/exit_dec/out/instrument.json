@@ -1,0 +1,18 @@
+{
+ "labels_reproduce_089": true,
+ "feature_rows": 1769,
+ "rows_without_features": 0,
+ "truncation_tested": {
+  "TP": 1092,
+  "TIME": 499,
+  "CUT": 178
+ },
+ "truncation_changes": 0,
+ "embargo_violations": 0,
+ "unmatched_decisions": {
+  "CUT": 28,
+  "TIME": 24,
+  "TP": 461
+ },
+ "pass": true
+}

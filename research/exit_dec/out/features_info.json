@@ -1,0 +1,11 @@
+{
+ "rows": 1769,
+ "truncation_tested": {
+  "TP": 1092,
+  "TIME": 499,
+  "CUT": 178
+ },
+ "truncation_changes": 0,
+ "nan_counts": {},
+ "note": "NaN facts (history shorter than the window) are set to 0 when fitting and scoring"
+}
