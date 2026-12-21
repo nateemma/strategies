@@ -21,7 +21,7 @@ a blind fold (f16 from 2027-02-15) confirms it.
 
 ## Digest
 
-- **2026-12-21** Backlog started. 090 arm runner (3 arms + 20 placebos) on placebo 7/20. Started B03 (look-back audit for HE2+S25+MX) and B07 (literature review), both read/write only. B07 done: build only after B05 shows information; B05 now includes a volatility-alone control. B03 done: HE2/S25/MX are backtest-only and read stale files (also a risk for the f16 run → note on B12); new item B18; question Q1. B18 spec 091 written. Status page published (private); refreshed on every backlog update.
+- **2026-12-21** Backlog started. 090 arm runner (3 arms + 20 placebos) on placebo 7/20. Started B03 (look-back audit for HE2+S25+MX) and B07 (literature review), both read/write only. B07 done: build only after B05 shows information; B05 now includes a volatility-alone control. B03 done: HE2/S25/MX are backtest-only and read stale files (also a risk for the f16 run → note on B12); new item B18; question Q1. B18 spec 091 written. Status page published (private); refreshed on every backlog update. 091 plan written: live inputs stored on each trade (restart-safe); maker exit as a plain limit one tick above (post-only would also block the fallback).
 
 ## Items
 
@@ -43,5 +43,5 @@ a blind fold (f16 from 2027-02-15) confirms it.
 | B14 | 3 | blocked | Monthly live-depth check (January) | 2027-01-14 | CPU | Check whether the monthly run needs a fresh OK; if so → needs-you; the December cron only covers Dec 14–20 |
 | B15 | 3 | ready | MX shadow outcomes refresh | — | CPU | Re-run `research/exit_pot/run_shadow.sh` weekly as the dry-run bot adds exits (reads a DB copy only) |
 | B16 | 4 | ready | TF GAN parity with MLX | — | CPU | Sync TF WGAN/CTAB/MT variants to the MLX fixes (memory: TF-MLX parity backlog) |
-| B18 | 2 | running (claimed 2026-12-21 12:40) | Live path for HE2 / S25 / MX | — | CPU | Spec written: `specs/091-kraken-live-path/spec.md`. Next: `/speckit-plan` (read `_crash_hold.py`, `_bear_size.py`, `_mk_exit.py`, `_mk_exec.py`, `research/kraken_crash/crash.py`; how freqtrade re-prices a resting exit), then tasks, then build. Backtests must stay byte-identical (SC-003). No bot change |
+| B18 | 2 | running (claimed 2026-12-21 12:40) | Live path for HE2 / S25 / MX | — | CPU | Spec + plan written (`specs/091-kraken-live-path/`). Next: tasks, then build producers + tests (R2–R7); SC-003 byte-identity re-run only after the 090 runner ends. No bot change; cron install is a runbook step for the owner |
 | B17 | 4 | ready | Memory tidy | — | CPU | Mark superseded STATUS lines in project memory as history; keep MEMORY.md < 12 KB |
