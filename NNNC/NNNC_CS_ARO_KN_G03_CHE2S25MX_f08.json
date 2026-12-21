@@ -34,7 +34,7 @@
             "entry_enable_guards": true,
             "entry_guard_threshold": 5.0,
             "entry_rvol_threshold": -1.0,
-            "prediction_threshold": 0.8
+            "prediction_threshold": 0.7552
         }
     },
     "ft_stratparam_v": 1,
