@@ -1,0 +1,4 @@
+=== identity run Mon Dec 21 14:32:14 PST 2026
+[14:41:58] DONE 15/15 folds in 9.7 min -> evaluation/folds/results_kn_he2s25mx_1m_id091_seed1.json
+{"ref": "kn_he2s25mx_1m", "new": "kn_he2s25mx_1m_id091", "trades_ref": 1214, "trades_new": 1214, "identical": true, "pass": true}
+=== compare rc=0 Mon Dec 21 14:42:00 PST 2026
