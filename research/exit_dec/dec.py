@@ -387,5 +387,35 @@ def screen() -> int:
     return 0
 
 
+F16_START = pd.Timestamp("2026-12-07", tz="UTC")
+CUT_MODEL = HERE / "models" / "cut_f16.json"
+
+
+def freeze_cut() -> int:
+    """f16 amendment 10: the primary form for CUT, minimum 15 per outcome, fitted ONCE on every seed-1 CUT decision
+    whose outcome was known 10 days before f16; judged only on f16 decisions after 2027-02-15. Gains not computed."""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import StandardScaler
+
+    d = _data()
+    tr = d[(d.point == "CUT") & (d.seed == 1) & d.matched & train_mask(d.known_at, F16_START)]
+    y = tr.label.to_numpy() / tr.stake.to_numpy()
+    assert (y > 0).sum() >= 15 and (y <= 0).sum() >= 15
+    X = tr[FEATS].to_numpy()
+    sc = StandardScaler().fit(X)
+    lr = LogisticRegression(C=1.0, max_iter=2000).fit(sc.transform(X), y > 0)
+    m = {"point": "CUT", "features": FEATS, "mean": sc.mean_.tolist(), "scale": sc.scale_.tolist(),
+         "coef": lr.coef_[0].tolist(), "intercept": float(lr.intercept_[0]), "mean_pos": float(y[y > 0].mean()),
+         "mean_neg": float(y[y <= 0].mean()), "train_n": int(len(tr)), "train_pos": int((y > 0).sum()),
+         "train_last_known": tr.known_at.max().isoformat(), "rule": "hold iff P x mean_pos + (1 - P) x mean_neg > 0",
+         "note": "090 primary form (standardised logistic, C = 1, 17 facts), fitted once before f16; in-sample gains not computed"}
+    CUT_MODEL.parent.mkdir(exist_ok=True)
+    CUT_MODEL.write_text(json.dumps(m, indent=1) + "\n")
+    print(json.dumps({k: m[k] for k in ("train_n", "train_pos", "train_last_known")}))
+    print("sha256", hashlib.sha256(CUT_MODEL.read_bytes()).hexdigest())
+    return 0
+
+
 if __name__ == "__main__":
-    raise SystemExit({"labels": labels, "features": features, "check": check, "screen": screen}[sys.argv[1]]())
+    raise SystemExit({"labels": labels, "features": features, "check": check, "screen": screen,
+                      "freeze_cut": freeze_cut}[sys.argv[1]]())

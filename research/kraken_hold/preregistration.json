@@ -230,5 +230,22 @@
   "user": "2026-12-20: 'yes, do 1 first' (shadow-score the Kraken dry-run bot's exits with the frozen MXC rule).",
   "kind": "disclosure only; no rule, book or instrument of amendments 6-8 changes.",
   "discloses": "research/exit_pot/preregistration_shadow.json scores the dry-run bot's custom exits (inside f16's test period) with the frozen candle-only rule. Before 2027-02-15 it fetches only Kraken prints in the 6 minutes before each exit and computes only features, P and the take decision; no post fill, price after the exit, or saving is fetched or computed. Those decisions are the bot's (g03, taker), not an f16 book's, and their profits were already disclosed in amendment 7."
+ },
+ "amendment_10": {
+  "date": "2026-12-21",
+  "user": "2026-12-21, after the 090 screen stopped the cut point for too little early training data: Claude offered 'Re-test on fresh data (Recommended): pre-register now a CUT model ..., fitted on all data before f16, and judge it on f16 ... decisions'; the user chose it.",
+  "written": "before any f16 book is run and before f16 data is read.",
+  "adds": "a descriptive decision-level test on f16 (not a book): the 090 cut model (research/exit_dec/models/cut_f16.json, sha256 045f5cfd18e842d1612e082b33fb729666aa6820885c4eefb634bd3d1c946543): 090's pre-registered primary form (standardised logistic, C = 1, the 17 facts of research/exit_dec/preregistration.json at the cut's decision minute), minimum lowered to 15 decisions per outcome, fitted ONCE on all 157 seed-1 cut decisions whose outcome was known 10 days before f16 (last 2026-11-26). The fact set is unchanged on purpose: any smaller set chosen now would be informed by the 090 screen's state-only / candle-only results.",
+  "f16_runs": "after 2027-02-15, beside amendment 7's HE2+S25+MX f16 runs (seeds 1, 2): the same book with the cut switched off (089's HAX: XV_HOLD_ALL), so every f16 cut decision gets a pair-consistent label exactly as 090 (research/exit_dec/dec.py labels, facts, truncation test).",
+  "rule": {
+   "CUT_F16": "seed 1: the model's gain over the rule on f16 cut decisions (pair-consistent $, % of the 10k wallet over f16) > 0 AND beats >= 6 of 10 random-hold placebos at the model's hold share (090's hash rule, 'cut_f16' in place of the point name). PASS -> a pre-registered cut arm may follow; otherwise the cut stays with the rule. Seed 2 reported.",
+   "caveat": "f16 has about 20 cut decisions per seed (f15 had 19): a weak test; the result is recorded with its count."
+  },
+  "instrument": "model file hash as above; labels' oracle reproduces the HAX bound on f16 by the 089 pair-consistent algorithm; truncation test 0 changes; the f16 crash-flag / BTC overrides set for both runs. Failure -> INCONCLUSIVE, fix and amend before reading gains.",
+  "seen_before": [
+   "090 screen (research/exit_dec/out/screen.json): cut logistic early not fitted (too few), late +1.56 points/yr (10 / 10 placebos), f15 +0.76 % of the wallet; state-only late +0.23, f15 +2.21; candle-only late +0.18, f15 +0.37",
+   "089 cut ceilings +7.3 / +5.7 points/yr, 2022 +2.1, f15 +4.3",
+   "the frozen model's in-sample gains were not computed"
+  ]
  }
 }
