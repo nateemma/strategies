@@ -1,0 +1,696 @@
+{
+ "basis": "086 readout (Kraken net, tiered fees, maker entries / exits, fixed 10k wallet, 1-minute detail)",
+ "points": {
+  "TP": {
+   "variant": "TPX",
+   "seeds": {
+    "1": {
+     "wf": {
+      "base": {
+       "early": 16.68,
+       "late": 5.39
+      },
+      "oracle_per_trade": {
+       "early": 30.23,
+       "late": 23.1
+      },
+      "oracle": {
+       "early": 26.94,
+       "late": 18.86
+      },
+      "variant_itself": {
+       "early": 13.23,
+       "late": 5.43
+      },
+      "decision_trades": 715,
+      "matched": 570,
+      "alt_better_share": 0.649,
+      "mean_gain_bp_per_decision": 142.4,
+      "bound_pts": {
+       "early": 10.26,
+       "late": 13.47
+      },
+      "bound_per_trade_pts": {
+       "early": 13.55,
+       "late": 17.71
+      }
+     },
+     "y22": {
+      "base": {
+       "quarters": {
+        "f00": -1.22,
+        "f01": -6.3,
+        "f02": -3.37,
+        "f03": -3.11
+       },
+       "y2022": -14.0,
+       "chained_dd": 14.57,
+       "risk_met": true
+      },
+      "oracle_per_trade": {
+       "quarters": {
+        "f00": 0.89,
+        "f01": -2.05,
+        "f02": -2.8,
+        "f03": -1.33
+       },
+       "y2022": -5.29,
+       "chained_dd": 7.77,
+       "risk_met": true
+      },
+      "oracle": {
+       "quarters": {
+        "f00": 0.72,
+        "f01": -0.37,
+        "f02": -2.82,
+        "f03": -0.93
+       },
+       "y2022": -3.4,
+       "chained_dd": 5.57,
+       "risk_met": true
+      },
+      "variant_itself": {
+       "quarters": {
+        "f00": 0.05,
+        "f01": -4.57,
+        "f02": -3.56,
+        "f03": -1.88
+       },
+       "y2022": -9.96,
+       "chained_dd": 10.48,
+       "risk_met": true
+      },
+      "decision_trades": 310,
+      "matched": 235,
+      "alt_better_share": 0.617,
+      "mean_gain_bp_per_decision": 158.9,
+      "bound_pts": 10.6,
+      "bound_per_trade_pts": 8.71
+     },
+     "f15": {
+      "base": {
+       "total_pct": -0.27,
+       "max_dd": 3.99
+      },
+      "oracle_per_trade": {
+       "total_pct": 3.91,
+       "max_dd": 3.3
+      },
+      "oracle": {
+       "total_pct": 3.01,
+       "max_dd": 3.41
+      },
+      "variant_itself": {
+       "total_pct": 1.16,
+       "max_dd": 3.89
+      },
+      "decision_trades": 64,
+      "matched": 53,
+      "alt_better_share": 0.698,
+      "mean_gain_bp_per_decision": 154.3,
+      "bound_pts": 3.28,
+      "bound_per_trade_pts": 4.18
+     }
+    },
+    "2": {
+     "wf": {
+      "base": {
+       "early": 15.32,
+       "late": 1.87
+      },
+      "oracle_per_trade": {
+       "early": 28.68,
+       "late": 19.25
+      },
+      "oracle": {
+       "early": 25.56,
+       "late": 15.94
+      },
+      "variant_itself": {
+       "early": 12.84,
+       "late": 4.29
+      },
+      "decision_trades": 715,
+      "matched": 571,
+      "alt_better_share": 0.65,
+      "mean_gain_bp_per_decision": 142.9,
+      "bound_pts": {
+       "early": 10.24,
+       "late": 14.07
+      },
+      "bound_per_trade_pts": {
+       "early": 13.36,
+       "late": 17.38
+      }
+     },
+     "y22": {
+      "base": {
+       "quarters": {
+        "f00": -0.83,
+        "f01": -6.52,
+        "f02": -3.28,
+        "f03": -2.89
+       },
+       "y2022": -13.52,
+       "chained_dd": 14.15,
+       "risk_met": true
+      },
+      "oracle_per_trade": {
+       "quarters": {
+        "f00": 1.2,
+        "f01": -2.42,
+        "f02": -2.74,
+        "f03": -1.1
+       },
+       "y2022": -5.06,
+       "chained_dd": 7.81,
+       "risk_met": true
+      },
+      "oracle": {
+       "quarters": {
+        "f00": 1.0,
+        "f01": -0.74,
+        "f02": -2.75,
+        "f03": -0.71
+       },
+       "y2022": -3.2,
+       "chained_dd": 5.59,
+       "risk_met": true
+      },
+      "variant_itself": {
+       "quarters": {
+        "f00": 0.34,
+        "f01": -5.17,
+        "f02": -3.41,
+        "f03": -1.72
+       },
+       "y2022": -9.96,
+       "chained_dd": 10.62,
+       "risk_met": true
+      },
+      "decision_trades": 310,
+      "matched": 235,
+      "alt_better_share": 0.617,
+      "mean_gain_bp_per_decision": 159.2,
+      "bound_pts": 10.32,
+      "bound_per_trade_pts": 8.46
+     },
+     "f15": {
+      "base": {
+       "total_pct": -0.15,
+       "max_dd": 4.0
+      },
+      "oracle_per_trade": {
+       "total_pct": 3.89,
+       "max_dd": 3.23
+      },
+      "oracle": {
+       "total_pct": 2.99,
+       "max_dd": 3.37
+      },
+      "variant_itself": {
+       "total_pct": 0.9,
+       "max_dd": 3.91
+      },
+      "decision_trades": 64,
+      "matched": 53,
+      "alt_better_share": 0.698,
+      "mean_gain_bp_per_decision": 154.3,
+      "bound_pts": 3.14,
+      "bound_per_trade_pts": 4.04
+     }
+    }
+   },
+   "seed_mean_bound_pts": {
+    "early": 10.25,
+    "late": 13.77
+   },
+   "seed_mean_bound_per_trade_pts": {
+    "early": 13.46,
+    "late": 17.55
+   },
+   "spec_worthy": true
+  },
+  "TIME": {
+   "variant": "TMX",
+   "seeds": {
+    "1": {
+     "wf": {
+      "base": {
+       "early": 16.68,
+       "late": 5.39
+      },
+      "oracle_per_trade": {
+       "early": 22.61,
+       "late": 11.9
+      },
+      "oracle": {
+       "early": 22.61,
+       "late": 12.67
+      },
+      "variant_itself": {
+       "early": 14.43,
+       "late": 6.7
+      },
+      "decision_trades": 320,
+      "matched": 314,
+      "alt_better_share": 0.787,
+      "mean_gain_bp_per_decision": 138.2,
+      "bound_pts": {
+       "early": 5.93,
+       "late": 7.28
+      },
+      "bound_per_trade_pts": {
+       "early": 5.93,
+       "late": 6.51
+      }
+     },
+     "y22": {
+      "base": {
+       "quarters": {
+        "f00": -1.22,
+        "f01": -6.3,
+        "f02": -3.37,
+        "f03": -3.11
+       },
+       "y2022": -14.0,
+       "chained_dd": 14.57,
+       "risk_met": true
+      },
+      "oracle_per_trade": {
+       "quarters": {
+        "f00": 0.23,
+        "f01": -4.96,
+        "f02": -2.54,
+        "f03": -2.87
+       },
+       "y2022": -10.14,
+       "chained_dd": 11.02,
+       "risk_met": true
+      },
+      "oracle": {
+       "quarters": {
+        "f00": 0.18,
+        "f01": -4.73,
+        "f02": -2.54,
+        "f03": -2.37
+       },
+       "y2022": -9.46,
+       "chained_dd": 10.41,
+       "risk_met": true
+      },
+      "variant_itself": {
+       "quarters": {
+        "f00": -0.49,
+        "f01": -7.7,
+        "f02": -3.22,
+        "f03": -3.81
+       },
+       "y2022": -15.22,
+       "chained_dd": 15.9,
+       "risk_met": false
+      },
+      "decision_trades": 155,
+      "matched": 149,
+      "alt_better_share": 0.819,
+      "mean_gain_bp_per_decision": 145.9,
+      "bound_pts": 4.54,
+      "bound_per_trade_pts": 3.86
+     },
+     "f15": {
+      "base": {
+       "total_pct": -0.27,
+       "max_dd": 3.99
+      },
+      "oracle_per_trade": {
+       "total_pct": 1.81,
+       "max_dd": 3.42
+      },
+      "oracle": {
+       "total_pct": 1.81,
+       "max_dd": 3.42
+      },
+      "variant_itself": {
+       "total_pct": -0.72,
+       "max_dd": 5.37
+      },
+      "decision_trades": 23,
+      "matched": 23,
+      "alt_better_share": 0.739,
+      "mean_gain_bp_per_decision": 160.0,
+      "bound_pts": 2.08,
+      "bound_per_trade_pts": 2.08
+     }
+    },
+    "2": {
+     "wf": {
+      "base": {
+       "early": 15.32,
+       "late": 1.87
+      },
+      "oracle_per_trade": {
+       "early": 21.09,
+       "late": 8.28
+      },
+      "oracle": {
+       "early": 21.28,
+       "late": 9.06
+      },
+      "variant_itself": {
+       "early": 12.83,
+       "late": 3.02
+      },
+      "decision_trades": 320,
+      "matched": 314,
+      "alt_better_share": 0.787,
+      "mean_gain_bp_per_decision": 138.2,
+      "bound_pts": {
+       "early": 5.96,
+       "late": 7.19
+      },
+      "bound_per_trade_pts": {
+       "early": 5.77,
+       "late": 6.41
+      }
+     },
+     "y22": {
+      "base": {
+       "quarters": {
+        "f00": -0.83,
+        "f01": -6.52,
+        "f02": -3.28,
+        "f03": -2.89
+       },
+       "y2022": -13.52,
+       "chained_dd": 14.15,
+       "risk_met": true
+      },
+      "oracle_per_trade": {
+       "quarters": {
+        "f00": 0.6,
+        "f01": -5.12,
+        "f02": -2.43,
+        "f03": -2.65
+       },
+       "y2022": -9.6,
+       "chained_dd": 10.88,
+       "risk_met": true
+      },
+      "oracle": {
+       "quarters": {
+        "f00": 0.54,
+        "f01": -4.92,
+        "f02": -2.43,
+        "f03": -2.15
+       },
+       "y2022": -8.96,
+       "chained_dd": 10.32,
+       "risk_met": true
+      },
+      "variant_itself": {
+       "quarters": {
+        "f00": -0.16,
+        "f01": -7.87,
+        "f02": -3.1,
+        "f03": -3.59
+       },
+       "y2022": -14.72,
+       "chained_dd": 15.48,
+       "risk_met": true
+      },
+      "decision_trades": 155,
+      "matched": 149,
+      "alt_better_share": 0.819,
+      "mean_gain_bp_per_decision": 145.7,
+      "bound_pts": 4.56,
+      "bound_per_trade_pts": 3.92
+     },
+     "f15": {
+      "base": {
+       "total_pct": -0.15,
+       "max_dd": 4.0
+      },
+      "oracle_per_trade": {
+       "total_pct": 1.93,
+       "max_dd": 3.43
+      },
+      "oracle": {
+       "total_pct": 1.93,
+       "max_dd": 3.43
+      },
+      "variant_itself": {
+       "total_pct": -0.6,
+       "max_dd": 5.39
+      },
+      "decision_trades": 23,
+      "matched": 23,
+      "alt_better_share": 0.739,
+      "mean_gain_bp_per_decision": 160.0,
+      "bound_pts": 2.08,
+      "bound_per_trade_pts": 2.08
+     }
+    }
+   },
+   "seed_mean_bound_pts": {
+    "early": 5.95,
+    "late": 7.24
+   },
+   "seed_mean_bound_per_trade_pts": {
+    "early": 5.85,
+    "late": 6.46
+   },
+   "spec_worthy": true
+  },
+  "CUT": {
+   "variant": "HAX",
+   "seeds": {
+    "1": {
+     "wf": {
+      "base": {
+       "early": 16.68,
+       "late": 5.39
+      },
+      "oracle_per_trade": {
+       "early": 24.1,
+       "late": 11.2
+      },
+      "oracle": {
+       "early": 23.9,
+       "late": 11.17
+      },
+      "variant_itself": {
+       "early": 20.3,
+       "late": 2.8
+      },
+      "decision_trades": 111,
+      "matched": 104,
+      "alt_better_share": 0.635,
+      "mean_gain_bp_per_decision": 371.1,
+      "bound_pts": {
+       "early": 7.22,
+       "late": 5.78
+      },
+      "bound_per_trade_pts": {
+       "early": 7.42,
+       "late": 5.81
+      }
+     },
+     "y22": {
+      "base": {
+       "quarters": {
+        "f00": -1.22,
+        "f01": -6.3,
+        "f02": -3.37,
+        "f03": -3.11
+       },
+       "y2022": -14.0,
+       "chained_dd": 14.57,
+       "risk_met": true
+      },
+      "oracle_per_trade": {
+       "quarters": {
+        "f00": -0.76,
+        "f01": -5.52,
+        "f02": -2.41,
+        "f03": -2.92
+       },
+       "y2022": -11.61,
+       "chained_dd": 12.39,
+       "risk_met": true
+      },
+      "oracle": {
+       "quarters": {
+        "f00": -0.77,
+        "f01": -5.65,
+        "f02": -2.41,
+        "f03": -2.98
+       },
+       "y2022": -11.81,
+       "chained_dd": 12.51,
+       "risk_met": true
+      },
+      "variant_itself": {
+       "quarters": {
+        "f00": -1.27,
+        "f01": -6.65,
+        "f02": -2.5,
+        "f03": -4.23
+       },
+       "y2022": -14.65,
+       "chained_dd": 15.17,
+       "risk_met": true
+      },
+      "decision_trades": 48,
+      "matched": 41,
+      "alt_better_share": 0.585,
+      "mean_gain_bp_per_decision": 383.8,
+      "bound_pts": 2.19,
+      "bound_per_trade_pts": 2.39
+     },
+     "f15": {
+      "base": {
+       "total_pct": -0.27,
+       "max_dd": 3.99
+      },
+      "oracle_per_trade": {
+       "total_pct": 4.28,
+       "max_dd": 2.23
+      },
+      "oracle": {
+       "total_pct": 4.04,
+       "max_dd": 2.3
+      },
+      "variant_itself": {
+       "total_pct": -0.08,
+       "max_dd": 6.2
+      },
+      "decision_trades": 19,
+      "matched": 19,
+      "alt_better_share": 0.737,
+      "mean_gain_bp_per_decision": 469.4,
+      "bound_pts": 4.31,
+      "bound_per_trade_pts": 4.55
+     }
+    },
+    "2": {
+     "wf": {
+      "base": {
+       "early": 15.32,
+       "late": 1.87
+      },
+      "oracle_per_trade": {
+       "early": 22.95,
+       "late": 7.66
+      },
+      "oracle": {
+       "early": 22.72,
+       "late": 7.56
+      },
+      "variant_itself": {
+       "early": 19.23,
+       "late": -1.08
+      },
+      "decision_trades": 111,
+      "matched": 104,
+      "alt_better_share": 0.635,
+      "mean_gain_bp_per_decision": 371.2,
+      "bound_pts": {
+       "early": 7.4,
+       "late": 5.69
+      },
+      "bound_per_trade_pts": {
+       "early": 7.63,
+       "late": 5.79
+      }
+     },
+     "y22": {
+      "base": {
+       "quarters": {
+        "f00": -0.83,
+        "f01": -6.52,
+        "f02": -3.28,
+        "f03": -2.89
+       },
+       "y2022": -13.52,
+       "chained_dd": 14.15,
+       "risk_met": true
+      },
+      "oracle_per_trade": {
+       "quarters": {
+        "f00": -0.42,
+        "f01": -5.75,
+        "f02": -2.53,
+        "f03": -2.71
+       },
+       "y2022": -11.41,
+       "chained_dd": 12.22,
+       "risk_met": true
+      },
+      "oracle": {
+       "quarters": {
+        "f00": -0.42,
+        "f01": -5.87,
+        "f02": -2.52,
+        "f03": -2.77
+       },
+       "y2022": -11.58,
+       "chained_dd": 12.32,
+       "risk_met": true
+      },
+      "variant_itself": {
+       "quarters": {
+        "f00": -0.81,
+        "f01": -6.89,
+        "f02": -2.56,
+        "f03": -3.76
+       },
+       "y2022": -14.02,
+       "chained_dd": 14.51,
+       "risk_met": true
+      },
+      "decision_trades": 48,
+      "matched": 41,
+      "alt_better_share": 0.585,
+      "mean_gain_bp_per_decision": 385.3,
+      "bound_pts": 1.94,
+      "bound_per_trade_pts": 2.11
+     },
+     "f15": {
+      "base": {
+       "total_pct": -0.15,
+       "max_dd": 4.0
+      },
+      "oracle_per_trade": {
+       "total_pct": 4.4,
+       "max_dd": 2.25
+      },
+      "oracle": {
+       "total_pct": 4.17,
+       "max_dd": 2.32
+      },
+      "variant_itself": {
+       "total_pct": 0.07,
+       "max_dd": 6.2
+      },
+      "decision_trades": 19,
+      "matched": 19,
+      "alt_better_share": 0.737,
+      "mean_gain_bp_per_decision": 469.4,
+      "bound_pts": 4.32,
+      "bound_per_trade_pts": 4.55
+     }
+    }
+   },
+   "seed_mean_bound_pts": {
+    "early": 7.31,
+    "late": 5.74
+   },
+   "seed_mean_bound_per_trade_pts": {
+    "early": 7.53,
+    "late": 5.8
+   },
+   "spec_worthy": true
+  }
+ },
+ "rule": "spec-worthy iff seed-mean bound >= 1.0 point/yr in both halves; bound = pair-consistent oracle (amendment 1); bound_per_trade_pts = the pre-registered per-trade figure, reported only"
+}

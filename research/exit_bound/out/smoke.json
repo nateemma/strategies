@@ -1,0 +1,38 @@
+{
+ "TPX": {
+  "trades": 58,
+  "folds_bad_log": [],
+  "exit_reasons": {
+   "unclog_12h": 30,
+   "roi": 14,
+   "trailing_stop_loss": 11,
+   "unclog_1d": 3
+  },
+  "disabled_reason_exits": 0,
+  "switch_ok": true
+ },
+ "TMX": {
+  "trades": 65,
+  "folds_bad_log": [],
+  "exit_reasons": {
+   "take_profit": 50,
+   "trailing_stop_loss": 14,
+   "metric_overbought": 1
+  },
+  "disabled_reason_exits": 0,
+  "switch_ok": true
+ },
+ "HAX": {
+  "trades": 59,
+  "folds_bad_log": [],
+  "exit_reasons": {
+   "take_profit": 27,
+   "unclog_12h": 19,
+   "unclog_1d": 10,
+   "max_hold": 3
+  },
+  "disabled_reason_exits": 0,
+  "holds_logged": 59,
+  "switch_ok": true
+ }
+}
