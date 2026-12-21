@@ -1,0 +1,31 @@
+{
+ "title": "092 on-chain regime switch screen (backlog B09): keep S25's quarter stakes on BTC 200-day bear days only when on-chain activity is weak; full size otherwise. Same estimator, comparator and PASS rule as 084 (research/regime_switch).",
+ "date": "2026-12-21",
+ "user": "2026-12-21: the owner set up the backlog ('Go') with an on-chain information screen as an accepted item (B09: 'screen as regime/sizer facts on HE2+S25+MX as 083/084 did'); public data downloads are a standing OK. Written by Claude without a new question.",
+ "label": "screen (estimate from existing trades; no backtest). PROVISIONAL: a PASS leads to its own pre-registered arm.",
+ "written": "before any on-chain feature value is joined to a trade or any estimate is computed. The data was downloaded (research/onchain/fetch.py) and only its row counts / date ranges were looked at.",
+ "candidate": "HE2 + S25 (S25 = quarter stake on BTC sma200 BEAR days), as 084.",
+ "switch": "S25 only when the entry day is sma200 BEAR AND the on-chain feature says WEAK; on BEAR days that are not WEAK, HE2 trades full size. Thresholds are conventional and fixed here (none fitted).",
+ "features": {
+  "O1_btc_addr": "BTC active addresses (CoinMetrics AdrActCnt): 30-day mean < 365-day mean",
+  "O2_hash_ribbon": "BTC hash rate (CoinMetrics HashRate): 30-day mean < 60-day mean (the 'hash ribbon' miner-capitulation signal)",
+  "O3_eth_addr": "ETH active addresses: 30-day mean < 365-day mean",
+  "O4_alt_breadth": "at least 4 of the 7 traded alts CoinMetrics covers (XRP, LINK, AAVE, LTC, BCH, DOT, ZEC) have active addresses 30-day mean < 365-day mean",
+  "O5_btc_transfers": "BTC transfer count (TxTfrCnt): 30-day mean < 365-day mean"
+ },
+ "timing": "for an entry on UTC day D, every window ends at day D-2 (CoinMetrics publishes day D-1 during day D; D-2 is known for certain at D's start). A window with fewer than 90 % of its days present gives no value; a missing value counts as WEAK (keeps S25's sizing, the conservative default, as 084).",
+ "data": "user_data/data/external/onchain/coinmetrics_activity.feather (CoinMetrics Community API v4, no key, CC BY-NC 4.0), fetched 2026-12-21, manifest with sha256. Exchange flows are NOT used: their history is restated when exchange addresses are relabelled (2022 values recomputed 2026-04-11; research/onchain/SOURCES.md). Revision of the activity metrics is not verified; a dated snapshot is kept for later comparison.",
+ "estimate": "084's estimator unchanged (research/regime_switch/screen.py _books / _scaled / _est on HE2's own trades: HE21m, HE2y22m, HE2_f15m, seeds 1 and 2), and 084's S25 comparator and calibration. Code: research/onchain/screen.py reuses 084's module with this feature list.",
+ "rule": {
+  "PASS (per feature, both seeds)": "084's rule: (a) 2022: sum of quarters >= -15 % and chained drawdown <= 25 %; (b) late %/yr >= S25's estimate + 1.0; (c) early >= S25's - 0.25; (d) f15 90-day total >= S25's - 0.25 points.",
+  "outcome": "a PASS feature gets its own pre-registered backtest arm (HE2+S25+MX with the switch, both seeds, 1 minute, placebos); no PASS: nothing changes."
+ },
+ "multiple_testing": "5 features with fixed thresholds; with 084's 6 this is 11 market-wide regime switches tried on the same trades. 2022 is the only hostile bear year; any PASS rests on it and f16 is the blind check.",
+ "reported": "per feature and seed: the four estimates, conditions, WEAK share of BEAR entry days per period, coverage (missing days); the S25 calibration.",
+ "seen_before": [
+  "084 (research/regime_switch/out/screen.json): no feature passed; stablecoin supply down over 30 days (H5) 2022 -19.3 / -17.6 %, late +2.4 / +2.3 over S25 — this is why stablecoin supply is NOT re-tested here",
+  "084 S25 estimates and HE2/HE2+S25 results (2022, halves, f15) as recorded in docs/RESEARCH_LOG.md",
+  "no on-chain activity value has been compared with any trade or return in this repo"
+ ],
+ "errata": []
+}
