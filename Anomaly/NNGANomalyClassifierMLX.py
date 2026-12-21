@@ -16,7 +16,9 @@ from __future__ import annotations
 # Variants differ ONLY in encoder body, decoder body, discriminator body.
 #
 # Float32 throughout (no mixed precision).
+import json
 import logging
+import math
 import sys
 from enum import Enum
 from pathlib import Path
@@ -47,6 +49,14 @@ def nearest_power_of_2(n: int) -> int:
 # -----------------------------------------------------------------------
 # Shared classifier head (z (B, L) -> (B, 3) softmax)
 # -----------------------------------------------------------------------
+
+
+def _global_norm(grads) -> float:
+    """global L2 norm of a gradient tree (diagnostics only; no RNG)"""
+    leaves = tree_flatten(grads)
+    if not leaves:
+        return 0.0
+    return math.sqrt(mx.sum(mx.stack([mx.sum(mx.square(v)) for _, v in leaves])).item())
 
 
 def _clip_grads_by_global_norm(grads, max_norm: float):
@@ -608,25 +618,54 @@ class GANomalyDetectorMLXBase(MLXBaseAnomalyDetector):
         n = len(normal_data)
         bs = min(self.ganomaly_batch_size, n)
         batches = max(1, n // bs)
+        # Diagnostics (B04): per-epoch losses and gradient norms from values the step already computes (no extra
+        # forward pass, so the dropout random stream and a healthy run are unchanged). A non-finite loss or gradient
+        # stops the phase and restores the last finished epoch's weights instead of training on poisoned weights.
+        diag = {"phase": "gan", "pair": getattr(self, "name", ""), "epochs_planned": self.gan_epochs,
+                "batches": batches, "adv": use_adv, "epochs": [], "failed": None}
+        good_g, good_d = self.model.parameters(), disc.parameters()
         for epoch in range(self.gan_epochs):
             perm = np.random.permutation(n)
             disc.train()
             self.model.train()
             d_acc, g_acc = 0.0, 0.0
+            g_gn_max, d_gn_max = 0.0, 0.0
             for bi in range(batches):
                 idx = perm[bi * bs : (bi + 1) * bs]
                 real = mx.array(normal_data[idx])
 
                 if use_adv:
                     ld, gd = d_grad(disc, real)
+                    d_gn = _global_norm(gd)
+                    if not (math.isfinite(ld.item()) and math.isfinite(d_gn)):
+                        diag["failed"] = {"epoch": epoch, "batch": bi, "where": "D", "loss": ld.item(), "grad_norm": d_gn}
+                        break
                     d_opt.update(disc, gd)
                     mx.eval(disc.parameters(), d_opt.state, ld)
                     d_acc += ld.item()
+                    d_gn_max = max(d_gn_max, d_gn)
 
                 lg, gg = g_grad(gen, real)
+                g_gn = _global_norm(gg)
+                if not (math.isfinite(lg.item()) and math.isfinite(g_gn)):
+                    diag["failed"] = {"epoch": epoch, "batch": bi, "where": "G", "loss": lg.item(), "grad_norm": g_gn}
+                    break
                 g_opt.update(gen, gg)
                 mx.eval(self.model.parameters(), g_opt.state, lg)
                 g_acc += lg.item()
+                g_gn_max = max(g_gn_max, g_gn)
+
+            if diag["failed"]:
+                self.model.update(good_g)
+                disc.update(good_d)
+                back = f"the weights of epoch {epoch - 1}" if epoch else "the initial weights"
+                print(f"      GAN phase stopped: non-finite {diag['failed']['where']} at epoch {epoch} batch "
+                      f"{diag['failed']['batch']}; restored {back}")
+                break
+            good_g, good_d = self.model.parameters(), disc.parameters()
+            diag["epochs"].append({"e": epoch, "d": round(d_acc / batches, 6) if use_adv else None,
+                                   "g": round(g_acc / batches, 6), "g_gn_max": round(g_gn_max, 4),
+                                   "d_gn_max": round(d_gn_max, 4) if use_adv else None})
 
             if epoch % 20 == 0 or epoch == self.gan_epochs - 1:
                 # D is only meaningful when it is actually updated; printing a constant
@@ -637,6 +676,15 @@ class GANomalyDetectorMLXBase(MLXBaseAnomalyDetector):
                     f"{d_part}G {g_acc / batches:.4f}"
                 )
             mx.clear_cache()
+        self.gan_diagnostics = diag
+        ep = diag["epochs"]
+        g0, g1 = (ep[0]["g"], ep[-1]["g"]) if ep else (None, None)
+        print("GANOMALY_DIAG " + json.dumps({
+            "pair": diag["pair"], "adv": use_adv, "epochs_done": len(ep), "epochs_planned": diag["epochs_planned"],
+            "failed": diag["failed"], "g_first": g0, "g_last": g1, "g_min": min((e["g"] for e in ep), default=None),
+            "g_gn_max": max((e["g_gn_max"] for e in ep), default=None),
+            "d_last": ep[-1]["d"] if ep else None,
+            "diverged": bool(ep and g0 and g1 is not None and g1 > 3 * min(e["g"] for e in ep))}))
 
     def _train_classifier_phase(self, data, labels):
         if len(data) == 0:
