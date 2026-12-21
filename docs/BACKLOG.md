@@ -25,6 +25,7 @@ a blind fold (f16 from 2027-02-15) confirms it.
 - **2026-12-21** Backlog started. 090 arm runner (3 arms + 20 placebos) on placebo 7/20. Started B03 (look-back audit for HE2+S25+MX) and B07 (literature review), both read/write only. B07 done: build only after B05 shows information; B05 now includes a volatility-alone control. B03 done: HE2/S25/MX are backtest-only and read stale files (also a risk for the f16 run → note on B12); new item B18; question Q1. B18 spec 091 written. Status page published (private); refreshed on every backlog update. 091 plan written: live inputs stored on each trade (restart-safe); maker exit as a plain limit one tick above (post-only would also block the fallback).
 - **2026-12-21 13:10** B18: live crash flag = research rule on all 10,700 recorded /USD bars; BTC/USD bear days = research regime on 439/439 days. The live BTC file shows 38 bear days after the research file ends (2026-09-30): anything reading the old file runs full stake on them.
 - **2026-12-21 14:45** B01 done — 090 arm: TPD KEPT (+1.55 / +1.30 pts/yr vs MX, placebos 10/10 and 8/10, f15 better than MX), TMD KEPT (+0.23 / +1.80, f15 worse), TTD DROPPED. B02 (f16 amendment) now ready.
+- **2026-12-21 15:00** B02 done: f16 amendment 11 (TPD, TMD secondary books; models frozen on all decisions known before f16, hashes recorded). Live-path note written.
 - **2026-12-21 13:45** B10 inventory: Kraken depth covers 2/10 traded pairs → parked as Q2 (start a second recorder?).
 
 ## Items
@@ -32,7 +33,7 @@ a blind fold (f16 from 2027-02-15) confirms it.
 | id | P | state | title | blocked_by | res | next |
 |---|---|---|---|---|---|---|
 | B01 | 1 | done | 090 exit-decision arm: verdict and record | — | CPU | Done 2026-12-21 (feaf1228): TPD KEPT +1.55 / +1.30, TMD KEPT +0.23 / +1.80, TTD DROPPED; instrument PASS |
-| B02 | 1 | ready | 090 f16 amendment + live path note (spec T011, T012) | — | CPU | Only for a KEPT arm: amend `research/kraken_hold/preregistration.json` before 2027-02-15 with frozen model hashes; write `research/exit_dec/LIVE_PATH.md` + parity check |
+| B02 | 1 | done | 090 f16 amendment + live path note (spec T011, T012) | — | CPU | Done 2026-12-21: amendment 11 (1a1045b9) adds TPD and TMD as secondary f16 books with frozen f16 models; live-path note `research/exit_dec/LIVE_PATH.md` (its parity joins B18) |
 | B03 | 1 | done | Kraken live readiness: audit for HE2+S25+MX | — | CPU | Done 2026-12-21: status section in `research/venue_kraken/LIVE_READINESS.md`. Warm-up fine; HE2/S25/MX are backtest-only and read stale research files → B18 |
 | B04 | 2 | ready | Anomaly: training diagnostics | — | GPU | Per-phase loss and gradient-norm logging, NaN/divergence checks in the GAN phase of `Anomaly/NNGANomalyClassifierMLX.py`; count training failures over folds × seeds; rewrite `README_Anomaly.md` to describe the code |
 | B05 | 2 | blocked | Anomaly: value screen (spec) | B04 | CPU | Spec + pre-registration: anomaly score as one extra fact on the Kraken book (as 083/090), vs no-training baselines (robust z-score, shrinkage Mahalanobis, kNN distance, Isolation Forest, matrix profile), a **realised-volatility-alone control** (most anomaly scores on price data are volatility proxies) and a random score, both halves; see `research/literature/anomaly_arch.md` |

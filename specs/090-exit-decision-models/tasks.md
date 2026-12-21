@@ -49,8 +49,8 @@
 
 ## Phase 5: User Story 3 — f16 and live path (P3) — GATED: only for a KEPT arm
 
-- [ ] T011 [US3] Amendment to `research/kraken_hold/preregistration.json` before 2027-02-15 (frozen model hashes)
-- [ ] T012 [US3] `research/exit_dec/LIVE_PATH.md` + `research/exit_dec/parity.py` (≥ 99 % choice agreement on
+- [x] T011 [US3] Amendment to `research/kraken_hold/preregistration.json` before 2027-02-15 (frozen model hashes)
+- [~] T012 [US3] (note written: research/exit_dec/LIVE_PATH.md; parity joins backlog B18) `research/exit_dec/LIVE_PATH.md` + `research/exit_dec/parity.py` (≥ 99 % choice agreement on
   recorded pre-f16 decisions; the running bot untouched)
 
 ## Dependencies
