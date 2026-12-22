@@ -42,9 +42,10 @@ run 2 on the same backtest.
 
 ## Run 3 — 2026-12-22, log-softmax loss
 
-- **GAN phase:** 100 / 100 epochs, clean (generator loss 11.34 → 6.10). It differs slightly from runs 1–2 because the
-  model was retrained from a fresh start after run 2's saved model was moved aside (same model key, so it would
-  otherwise have been loaded).
+- **GAN phase:** 100 / 100 epochs, clean (generator loss 11.34 → 6.10; runs 1–2: 11.36 → 6.01). The GAN phase does
+  not use the changed loss, yet its numbers differ slightly from runs 1–2, which matched each other exactly. Not
+  explained yet; run 4 vs run 3 tests whether training is still repeatable. (Run 2's saved model was moved to
+  `saved_data/_archive/` first: same model key, so it would otherwise have been loaded instead of retrained.)
 - **Fewer skipped batches, not zero:** 860 (run 2: 3,138), the first at epoch 67, batch 106 (run 2: epoch 47).
   Losses at the skipped batches were finite (0.107–0.136) and |z| ≤ 2.2 again. Best validation loss 0.1033 (run 2:
   0.1045), largest finite gradient norm 0.60.
@@ -60,5 +61,5 @@ bias 3), training-mode dropout scales them by 1 / 0.6, and fc2's weights reach 4
 88 in training (never in evaluation, where dropout is off, which is why validation stays finite).
 
 **Next (run 4):** the head uses an ELU with identical values (`exp` argument clamped to ≤ 0, checked equal to
-`nn.elu` on −50 … 200) and a finite gradient. Expected: 0 skipped batches; until the first batch run 3 skipped,
-run 4 should match run 3 exactly (same values, same seed).
+`nn.elu` on −50 … 200) and a finite gradient. Expected: 0 skipped batches; if training is repeatable, run 4's GAN phase
+equals run 3's and its classifier matches run 3 until the first batch run 3 skipped.
