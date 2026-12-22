@@ -29,6 +29,17 @@ def _plan_starts() -> dict:
     return y | _starts()
 
 
+def _bars(sym: str) -> pd.DataFrame:
+    """094's bars, continued with the f15 backtest's bars after they end (amendment 1)"""
+    b = _bars0(sym)
+    d = pd.read_feather(A.PRICES.parent / "kraken_f15" / f"{sym}_USDT-15m.feather")
+    d = d.set_index(pd.to_datetime(d["date"], utc=True)).sort_index()
+    return pd.concat([b, d[d.index > b.index[-1]]])
+
+
+_bars0, A._bars = A._bars, _bars
+
+
 def table() -> pd.DataFrame:
     """every trade (both seeds, 2022 / walk-forward / f15) with its percentiles in p_<score> and its liquidity cap"""
     bars, summ, rets, allref = A.load()
@@ -41,15 +52,16 @@ def table() -> pd.DataFrame:
             t["fold"] = ("y" if p == "y22" else "") + t.fold_id
             ts.append(t)
     d = A.trade_rows(pd.concat(ts, ignore_index=True), summ)
-    if d.late_bar.any():
-        raise SystemExit("signal bar after the signal time")
+    d["scored"] = d[A.FEATS].notna().all(axis=1)
+    if not (d.bar == d.sig)[d.scored].all():
+        raise SystemExit("a scored trade's bar is not its signal bar")
     d["cap"] = [float(qv[s].get(b, np.nan)) / 10 for s, b in zip(d.sym, d.sig)]
     d["start"] = d.fold.map(st)
     for k in ALL:
         d["p_" + k] = np.nan
     for f in sorted(d.fold.unique(), key=lambda x: st[x]):
         sc = A.Scorer(allref[allref.index < st[f] - A.EMBARGO], rets)
-        use = d[(d.fold == f) | (d.open_date < st[f])]
+        use = d[d.scored & ((d.fold == f) | (d.open_date < st[f]))]
         x = use.set_index("bar")
         S = sc.score(x.assign(pair=use.sym.to_numpy()), rets)
         S.index = use.index
@@ -105,7 +117,7 @@ def check() -> int:
     one = d[(d.seed == 1) & (d.period == "wf")]
     tr = A.truncation_test({s: A._bars(s) for s in A.TRADED}, one)
     ok_cap = float((d.stake_amount <= d.cap * 1.005).mean())
-    r = {"truncation": tr, "stake_within_cap": round(ok_cap, 4), "at_cap": round(float((d.stake_amount >= d.cap * 0.98).mean()), 4),
+    r = {"truncation": tr, "stake_within_cap": round(ok_cap, 4), "unscored": int((~d.scored).sum()), "at_cap": round(float((d.stake_amount >= d.cap * 0.98).mean()), 4),
          "trades": {f"{p}_s{s}": len(g) for (s, p), g in _parts(d).items()}, "tilt": {}}
     ok = tr["pass"] and ok_cap >= 0.98
     for k in ALL:

@@ -37,5 +37,14 @@
   "HE2+S25+MX 16.0 / 3.6 %/yr, 2022 about -13.8 %",
   "stake distribution (median 600, max 1200); no re-sized P&L has been computed"
  ],
- "errata": []
+ "errata": [],
+ "amendment_1": {
+  "date": "2026-12-22",
+  "written": "after the first instrument run stopped on missing inputs; no re-sized P&L computed.",
+  "changes": [
+   "Trades without a full 64-bar window (two 2022 NEAR trades within hours of its Kraken listing): multiplier 1, not in any pool.",
+   "kraken_priced ends in September 2026, so f15 trades would have been scored on stale bars. Bars after its end now come from user_data/data/kraken_f15 (the f15 backtest's prices). f15 is reported only and is in no other fold's reference or pool.",
+   "New instrument item: every scored trade's bar is exactly its signal bar; otherwise the run stops."
+  ]
+ }
 }
