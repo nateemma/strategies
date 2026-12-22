@@ -1,0 +1,29 @@
+{
+ "title": "093 BTC-perpetual hedge on the Binance global HE2+S25 book (backlog B08): a short BTCUSDT perpetual held against each BTC-200-day-bear entry for the trade's life, added to the existing book.",
+ "date": "2026-12-21",
+ "user": "2026-12-21: backlog item B08 ('Short side / BTC-perpetual hedge (Binance global) ... 2022 risk goal + both halves'), accepted with the backlog ('Go'); the owner noted that shorts are only possible on Binance global. Public data is a standing OK. Written by Claude without a new question.",
+ "label": "screen (estimate from existing trades; no backtest). PROVISIONAL.",
+ "written": "before any hedge P&L is computed. Seen: 085's book results (below) and the on-disk file ranges.",
+ "book": "085's HE2+S25 on Binance global prices (research/venue_global, books 'he2s25': walk-forward f00-f14, 2022 quarters, f15; seeds 1 and 2), its trades unchanged.",
+ "hedge": "for each trade whose entry UTC day is BTC sma200 BEAR (the book's own Binance-price bear days, as 085), open a short BTCUSDT perpetual of notional h x the trade's stake at its entry minute and close it at its exit minute. P&L = notional x (1 - BTC close at exit minute / BTC close at entry minute) + notional x the sum of funding rates settled in (entry, exit] (a short receives positive funding) - notional x 2 x 0.05 % (USD-M taker fee each side). BTC price = Binance global BTCUSDT spot 1-minute close (the perp's basis is not modelled; the premium index is reported over the hedged periods). Hedge margin is assumed separate from the spot wallet (no effect on the book's trades).",
+ "arms": {
+  "H50": "h = 0.5",
+  "H100": "h = 1.0"
+ },
+ "reported_only": {
+  "H100_all": "h = 1.0 on every entry (bear or not), to show the cost of hedging outside bears"
+ },
+ "data": "BTCUSDT 1-minute spot (user_data/data/external/global_spot_1m, 085 manifest); USD-M funding (user_data/data/external/um_funding/BTCUSDT, monthly files to 2026-11). December 2026 funding is not published yet: funding inside f15's last days (2026-12-01..06) counts as 0 and the amount of hedge-time affected is reported.",
+ "metric": "085's readout (research/venue_global readout: Binance costs 0.10 %/side, 1 bp spread, fixed 10k wallet), with the hedge P&L added to each trade's net on its exit day; %/yr per half, 2022 sum of quarters and chained drawdown, f15 total.",
+ "rule": {
+  "KEPT_screen (per arm, both seeds)": "(a) 2022 return better than the book's AND chained 2022 drawdown not worse; (b) early %/yr >= book - 0.25; (c) late %/yr >= book - 0.25. f15 reported.",
+  "outcome": "a KEPT_screen arm gets its own pre-registered check with perp prices (basis, funding to date) and the Binance global live-readiness question; none: the hedge is not pursued on this book."
+ },
+ "multiple_testing": "2 arms with fixed sizes. 2022 is the only hostile bear year; the f16 Binance period (if run) is the fresh check.",
+ "seen_before": [
+  "085 HE2+S25 on Binance global, seed means: early 32.6 / late 12.1 %/yr; 2022 -7.4 %, drawdown 10 %; f15 +1.1 %",
+  "BTC fell about 64 % in 2022 (common knowledge): a short on bear days earns in 2022 by construction; the question is the cost in the 2023-26 halves",
+  "084 / 092: no market-wide switch on the Kraken book kept 2022 within the risk goal while adding late"
+ ],
+ "errata": []
+}
