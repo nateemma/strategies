@@ -71,6 +71,13 @@ def _clip_grads_by_global_norm(grads, max_norm: float):
     return tree_map(lambda g: g * scale, grads)
 
 
+def _safe_elu(x: mx.array) -> mx.array:
+    """ELU with the same values as nn.elu but a finite gradient: nn.elu is where(x > 0, x, exp(x) - 1), and the
+    gradient of where() also differentiates the unused branch, so exp(x) = inf for x > ~88 gives inf * 0 = NaN
+    (B04 run 3: 860 skipped batches with a finite loss). Clamping the exp argument to <= 0 changes nothing else."""
+    return mx.where(x > 0, x, mx.exp(mx.minimum(x, 0.0)) - 1.0)
+
+
 class ClassifierHead(nn.Module):
     """Mirrors the TF classifier head: Dense(elu)->drop->Dense(elu)->drop->out."""
 
@@ -85,8 +92,8 @@ class ClassifierHead(nn.Module):
         self.out = nn.Linear(d2, 3)
 
     def logits(self, z: mx.array) -> mx.array:
-        x = self.drop1(nn.elu(self.fc1(z)))
-        x = self.drop2(nn.elu(self.fc2(x)))
+        x = self.drop1(_safe_elu(self.fc1(z)))
+        x = self.drop2(_safe_elu(self.fc2(x)))
         return self.out(x)
 
     def __call__(self, z: mx.array) -> mx.array:

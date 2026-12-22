@@ -39,3 +39,26 @@ the logits with a log-softmax (numerically stable) instead of taking the log of 
 **Next (run 3):** the head returns logits; the loss uses log-softmax; prediction applies softmax afterwards. Expected:
 0 skipped batches. A slightly different loss path changes the healthy numbers a little, so run 3 is compared with
 run 2 on the same backtest.
+
+## Run 3 — 2026-12-22, log-softmax loss
+
+- **GAN phase:** 100 / 100 epochs, clean (generator loss 11.34 → 6.10). It differs slightly from runs 1–2 because the
+  model was retrained from a fresh start after run 2's saved model was moved aside (same model key, so it would
+  otherwise have been loaded).
+- **Fewer skipped batches, not zero:** 860 (run 2: 3,138), the first at epoch 67, batch 106 (run 2: epoch 47).
+  Losses at the skipped batches were finite (0.107–0.136) and |z| ≤ 2.2 again. Best validation loss 0.1033 (run 2:
+  0.1045), largest finite gradient norm 0.60.
+- Backtest (same binance.us config and window as run 2): 821 trades, +8.92 % over two years (run 2: 852, +10.19 %),
+  win 56.3 %, largest drawdown 4.84 %, market +33.7 %.
+
+**Reading:** the log-softmax removed one source of non-finite gradients but not the main one. A finite loss with a
+non-finite gradient points to an operation whose backward pass is unsafe. MLX's `nn.elu` is
+`where(x > 0, x, exp(x) - 1)`; the gradient of `where` also differentiates the unused branch, so for x > ~88
+(float32) `exp(x)` is inf and the gradient is inf × 0 = NaN. Checked directly: `grad(elu)` at 89 and 200 is NaN.
+The head can reach such inputs: its saved weights bound fc1's outputs near 74 (largest row L1 norm 32 × |z| 2.2 +
+bias 3), training-mode dropout scales them by 1 / 0.6, and fc2's weights reach 4.7, so fc2's pre-activations pass
+88 in training (never in evaluation, where dropout is off, which is why validation stays finite).
+
+**Next (run 4):** the head uses an ELU with identical values (`exp` argument clamped to ≤ 0, checked equal to
+`nn.elu` on −50 … 200) and a finite gradient. Expected: 0 skipped batches; until the first batch run 3 skipped,
+run 4 should match run 3 exactly (same values, same seed).
