@@ -1,0 +1,5 @@
+post-hoc, not pre-registered: per-fold scale so peak deployed stake <= the book's own peak in that fold; gain in points/yr
+V s 1 equal-total {'early': 3.14, 'late': 6.22} peak-limited {'early': 1.35, 'late': 4.5} stake used 0.874
+V s 2 equal-total {'early': 3.15, 'late': 6.21} peak-limited {'early': 1.46, 'late': 4.91} stake used 0.864
+S4_isolation_forest s 1 equal-total {'early': 3.42, 'late': 5.53} peak-limited {'early': 1.83, 'late': 3.4} stake used 0.857
+S4_isolation_forest s 2 equal-total {'early': 3.6, 'late': 5.55} peak-limited {'early': 1.82, 'late': 4.07} stake used 0.841

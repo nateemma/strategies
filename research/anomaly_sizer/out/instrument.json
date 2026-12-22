@@ -1,0 +1,45 @@
+{
+ "truncation": {
+  "checked": 60,
+  "changed": 0,
+  "pass": true
+ },
+ "stake_within_cap": 1.0,
+ "unscored": 4,
+ "at_cap": 0.0637,
+ "trades": {
+  "f15_s1": 113,
+  "wf_s1": 1214,
+  "y22_s1": 597,
+  "f15_s2": 113,
+  "wf_s2": 1214,
+  "y22_s2": 597
+ },
+ "tilt": {
+  "S1_robust_z": {
+   "max_total_stake_dev": 0.0,
+   "min_rank_corr": 0.888
+  },
+  "S2_mahalanobis": {
+   "max_total_stake_dev": 0.0,
+   "min_rank_corr": 0.902
+  },
+  "S3_knn": {
+   "max_total_stake_dev": 0.0,
+   "min_rank_corr": 0.89
+  },
+  "S4_isolation_forest": {
+   "max_total_stake_dev": 0.0,
+   "min_rank_corr": 0.922
+  },
+  "S5_matrix_profile": {
+   "max_total_stake_dev": 0.0,
+   "min_rank_corr": 0.915
+  },
+  "V": {
+   "max_total_stake_dev": 0.0,
+   "min_rank_corr": 0.91
+  }
+ },
+ "pass": true
+}
