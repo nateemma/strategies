@@ -36,5 +36,7 @@
   "Anomaly family June 2026 single-window results (memory) — different book, venue and labels",
   "no anomaly score has been computed on these trades"
  ],
- "errata": []
+ "errata": [
+  "2026-12-21, before any score was computed: the first version of screen.py computes the walk-forward folds only; 2022 and f15 (reporting items, not part of the PASS rule) are added only if a score passes."
+ ]
 }
