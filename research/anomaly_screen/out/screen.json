@@ -1,0 +1,440 @@
+{
+ "basis": "points/yr of the 10k wallet removed by skipping the vetoed trades (removal estimate), Kraken net",
+ "seeds": {
+  "1": {
+   "S1_robust_z": {
+    "early": {
+     "skip_share": 0.5019,
+     "gain": -9.75,
+     "vol_gain": -14.64,
+     "placebo_gains": [
+      -10.77,
+      -10.12,
+      -8.87,
+      -8.55,
+      -8.41,
+      -7.91,
+      -7.49,
+      -7.18,
+      -6.75,
+      -6.69
+     ],
+     "beats_placebos": 2,
+     "partial_rho": 0.1282,
+     "rho_with_V": 0.164
+    },
+    "late": {
+     "skip_share": 0.598,
+     "gain": -4.75,
+     "vol_gain": -10.43,
+     "placebo_gains": [
+      -8.68,
+      -6.96,
+      -5.81,
+      -3.83,
+      -3.11,
+      -1.83,
+      -1.53,
+      -1.18,
+      -0.32,
+      1.39
+     ],
+     "beats_placebos": 3,
+     "partial_rho": 0.053,
+     "rho_with_V": 0.579
+    },
+    "PASS": false
+   },
+   "S2_mahalanobis": {
+    "early": {
+     "skip_share": 0.5321,
+     "gain": -14.27,
+     "vol_gain": -16.57,
+     "placebo_gains": [
+      -11.79,
+      -11.48,
+      -10.59,
+      -10.07,
+      -9.43,
+      -8.69,
+      -8.65,
+      -8.53,
+      -7.68,
+      -7.58
+     ],
+     "beats_placebos": 0,
+     "partial_rho": 0.1391,
+     "rho_with_V": 0.12
+    },
+    "late": {
+     "skip_share": 0.5789,
+     "gain": -5.98,
+     "vol_gain": -9.95,
+     "placebo_gains": [
+      -8.51,
+      -6.66,
+      -5.27,
+      -3.93,
+      -2.26,
+      -2.19,
+      -0.92,
+      -0.67,
+      -0.17,
+      0.92
+     ],
+     "beats_placebos": 2,
+     "partial_rho": 0.0481,
+     "rho_with_V": 0.592
+    },
+    "PASS": false
+   },
+   "S3_knn": {
+    "early": {
+     "skip_share": 0.5132,
+     "gain": -10.67,
+     "vol_gain": -15.26,
+     "placebo_gains": [
+      -11.0,
+      -10.2,
+      -9.26,
+      -8.75,
+      -8.15,
+      -8.05,
+      -7.95,
+      -7.85,
+      -7.71,
+      -7.36
+     ],
+     "beats_placebos": 1,
+     "partial_rho": 0.1229,
+     "rho_with_V": 0.171
+    },
+    "late": {
+     "skip_share": 0.576,
+     "gain": -5.11,
+     "vol_gain": -9.85,
+     "placebo_gains": [
+      -8.42,
+      -7.5,
+      -5.64,
+      -3.8,
+      -2.21,
+      -2.09,
+      -1.62,
+      -1.3,
+      -0.59,
+      0.69
+     ],
+     "beats_placebos": 3,
+     "partial_rho": 0.0462,
+     "rho_with_V": 0.576
+    },
+    "PASS": false
+   },
+   "S4_isolation_forest": {
+    "early": {
+     "skip_share": 0.6509,
+     "gain": -18.41,
+     "vol_gain": -18.14,
+     "placebo_gains": [
+      -13.7,
+      -12.63,
+      -12.56,
+      -12.33,
+      -12.01,
+      -11.95,
+      -11.74,
+      -11.44,
+      -11.41,
+      -10.08
+     ],
+     "beats_placebos": 0,
+     "partial_rho": 0.1165,
+     "rho_with_V": 0.816
+    },
+    "late": {
+     "skip_share": 0.5044,
+     "gain": -9.45,
+     "vol_gain": -8.46,
+     "placebo_gains": [
+      -7.5,
+      -7.22,
+      -4.07,
+      -3.94,
+      -3.62,
+      -1.81,
+      -1.5,
+      -1.48,
+      -1.36,
+      2.18
+     ],
+     "beats_placebos": 0,
+     "partial_rho": 0.0759,
+     "rho_with_V": 0.878
+    },
+    "PASS": false
+   },
+   "S5_matrix_profile": {
+    "early": {
+     "skip_share": 0.2,
+     "gain": -2.36,
+     "vol_gain": -8.44,
+     "placebo_gains": [
+      -3.83,
+      -3.83,
+      -3.66,
+      -3.46,
+      -3.24,
+      -3.16,
+      -2.99,
+      -2.86,
+      -1.94,
+      -0.73
+     ],
+     "beats_placebos": 8,
+     "partial_rho": 0.0895,
+     "rho_with_V": -0.286
+    },
+    "late": {
+     "skip_share": 0.2076,
+     "gain": 3.43,
+     "vol_gain": -11.25,
+     "placebo_gains": [
+      -4.65,
+      -4.1,
+      -3.57,
+      -2.29,
+      -1.91,
+      -1.64,
+      -1.17,
+      -0.93,
+      -0.91,
+      0.46
+     ],
+     "beats_placebos": 10,
+     "partial_rho": 0.0136,
+     "rho_with_V": -0.144
+    },
+    "PASS": false
+   }
+  },
+  "2": {
+   "S1_robust_z": {
+    "early": {
+     "skip_share": 0.5019,
+     "gain": -8.5,
+     "vol_gain": -13.93,
+     "placebo_gains": [
+      -10.09,
+      -10.05,
+      -8.77,
+      -8.03,
+      -7.63,
+      -7.28,
+      -6.96,
+      -6.32,
+      -6.22,
+      -6.11
+     ],
+     "beats_placebos": 3,
+     "partial_rho": 0.1232,
+     "rho_with_V": 0.164
+    },
+    "late": {
+     "skip_share": 0.598,
+     "gain": -2.87,
+     "vol_gain": -7.79,
+     "placebo_gains": [
+      -5.99,
+      -5.49,
+      -3.21,
+      -2.03,
+      -1.42,
+      -1.12,
+      0.59,
+      1.48,
+      2.58,
+      2.74
+     ],
+     "beats_placebos": 3,
+     "partial_rho": 0.0536,
+     "rho_with_V": 0.579
+    },
+    "PASS": false
+   },
+   "S2_mahalanobis": {
+    "early": {
+     "skip_share": 0.5321,
+     "gain": -13.24,
+     "vol_gain": -15.84,
+     "placebo_gains": [
+      -11.66,
+      -10.52,
+      -9.77,
+      -9.25,
+      -8.92,
+      -8.91,
+      -7.83,
+      -7.59,
+      -7.4,
+      -6.8
+     ],
+     "beats_placebos": 0,
+     "partial_rho": 0.1339,
+     "rho_with_V": 0.12
+    },
+    "late": {
+     "skip_share": 0.5789,
+     "gain": -4.03,
+     "vol_gain": -7.43,
+     "placebo_gains": [
+      -5.85,
+      -5.35,
+      -2.89,
+      -2.12,
+      -0.74,
+      -0.65,
+      0.78,
+      2.18,
+      2.23,
+      2.74
+     ],
+     "beats_placebos": 2,
+     "partial_rho": 0.0494,
+     "rho_with_V": 0.592
+    },
+    "PASS": false
+   },
+   "S3_knn": {
+    "early": {
+     "skip_share": 0.5132,
+     "gain": -9.65,
+     "vol_gain": -14.58,
+     "placebo_gains": [
+      -10.18,
+      -10.13,
+      -8.32,
+      -8.2,
+      -7.9,
+      -7.34,
+      -7.28,
+      -7.25,
+      -7.08,
+      -6.71
+     ],
+     "beats_placebos": 2,
+     "partial_rho": 0.118,
+     "rho_with_V": 0.171
+    },
+    "late": {
+     "skip_share": 0.576,
+     "gain": -3.08,
+     "vol_gain": -7.24,
+     "placebo_gains": [
+      -5.9,
+      -5.78,
+      -3.64,
+      -1.97,
+      -0.68,
+      -0.67,
+      0.92,
+      1.37,
+      1.44,
+      1.85
+     ],
+     "beats_placebos": 3,
+     "partial_rho": 0.0469,
+     "rho_with_V": 0.577
+    },
+    "PASS": false
+   },
+   "S4_isolation_forest": {
+    "early": {
+     "skip_share": 0.6509,
+     "gain": -18.07,
+     "vol_gain": -17.09,
+     "placebo_gains": [
+      -13.36,
+      -12.35,
+      -11.66,
+      -11.41,
+      -11.23,
+      -11.01,
+      -10.83,
+      -10.56,
+      -10.36,
+      -8.76
+     ],
+     "beats_placebos": 0,
+     "partial_rho": 0.1189,
+     "rho_with_V": 0.816
+    },
+    "late": {
+     "skip_share": 0.5044,
+     "gain": -6.8,
+     "vol_gain": -5.94,
+     "placebo_gains": [
+      -4.83,
+      -3.86,
+      -3.46,
+      -2.39,
+      -2.12,
+      0.05,
+      0.75,
+      1.88,
+      2.28,
+      2.91
+     ],
+     "beats_placebos": 0,
+     "partial_rho": 0.0775,
+     "rho_with_V": 0.878
+    },
+    "PASS": false
+   },
+   "S5_matrix_profile": {
+    "early": {
+     "skip_share": 0.2,
+     "gain": -2.03,
+     "vol_gain": -7.93,
+     "placebo_gains": [
+      -4.28,
+      -4.06,
+      -3.7,
+      -3.27,
+      -3.18,
+      -3.07,
+      -3.01,
+      -2.91,
+      -2.05,
+      0.06
+     ],
+     "beats_placebos": 9,
+     "partial_rho": 0.0896,
+     "rho_with_V": -0.286
+    },
+    "late": {
+     "skip_share": 0.2091,
+     "gain": 4.79,
+     "vol_gain": -10.32,
+     "placebo_gains": [
+      -3.97,
+      -1.56,
+      -1.49,
+      -1.18,
+      -1.11,
+      -0.47,
+      -0.46,
+      0.59,
+      1.65,
+      2.46
+     ],
+     "beats_placebos": 10,
+     "partial_rho": 0.0132,
+     "rho_with_V": -0.143
+    },
+    "PASS": false
+   }
+  }
+ },
+ "PASS_seed1": []
+}
