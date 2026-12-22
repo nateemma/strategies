@@ -84,10 +84,13 @@ class ClassifierHead(nn.Module):
         self.drop2 = nn.Dropout(0.4)
         self.out = nn.Linear(d2, 3)
 
-    def __call__(self, z: mx.array) -> mx.array:
+    def logits(self, z: mx.array) -> mx.array:
         x = self.drop1(nn.elu(self.fc1(z)))
         x = self.drop2(nn.elu(self.fc2(x)))
-        return mx.softmax(self.out(x), axis=-1)
+        return self.out(x)
+
+    def __call__(self, z: mx.array) -> mx.array:
+        return mx.softmax(self.logits(z), axis=-1)
 
 
 # -----------------------------------------------------------------------
@@ -725,8 +728,10 @@ class GANomalyDetectorMLXBase(MLXBaseAnomalyDetector):
 
         # Class-weighted cross-entropy; only the head is updated (encoder detached).
         def clf_loss_fn(head_model, z_detached, y):
-            probs = mx.clip(head_model(z_detached), 1e-7, 1.0)
-            ce = -mx.sum(y * mx.log(probs), axis=-1)
+            # B04 run 3: cross-entropy from the logits (log-softmax is numerically stable); the log of clipped
+            # softmax probabilities gave non-finite gradients once the over-fitting head saturated (run 2).
+            lg = head_model.logits(z_detached)          # one forward pass: one dropout mask
+            ce = -mx.sum(y * (lg - mx.logsumexp(lg, axis=-1, keepdims=True)), axis=-1)
             sw = mx.sum(y * w_vec, axis=-1)
             return mx.mean(sw * ce)
 
@@ -792,8 +797,8 @@ class GANomalyDetectorMLXBase(MLXBaseAnomalyDetector):
                     xb = mx.array(x_val[vs : vs + bs])
                     yb = mx.array(y_val[vs : vs + bs])
                     z = mx.stop_gradient(encoder(xb))
-                    probs = mx.clip(head(z), 1e-7, 1.0)
-                    ce = -mx.sum(yb * mx.log(probs), axis=-1)
+                    lg = head.logits(z)
+                    ce = -mx.sum(yb * (lg - mx.logsumexp(lg, axis=-1, keepdims=True)), axis=-1)
                     sw = mx.sum(yb * w_vec, axis=-1)
                     s = mx.sum(sw * ce)
                     mx.eval(s)
