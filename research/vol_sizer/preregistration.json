@@ -1,0 +1,38 @@
+{
+ "title": "096 volatility stake-up (VS, backlog B22): does putting more stake on more volatile entries improve HE2+S25+MX inside a real 10k-wallet backtest, in both halves, on both seeds, beyond placebos?",
+ "date": "2026-12-22",
+ "user": "2026-12-22: asked 'Do you want me to ... pre-register and run the volatility stake-up backtest with a real 10k wallet limit (B22)?' the user answered 'yes, go ahead with both'.",
+ "label": "ARM. PROVISIONAL and not independent: the idea comes from 095's control on the same trades; only a blind fold (f16) could confirm it.",
+ "written": "before any VS backtest exists.",
+ "arm": {
+  "tag": "VS",
+  "classes": "VolSizeMixin (NNNC/_vol_size.py, VS_ON) outermost on the MX classes for f00-f14, 2022 and f15; model key unchanged",
+  "rule": "stake before the liquidity cap, the bear quarter-stake and the wallet limit x m; m = 0.5 + p; p = percentile of V (std of the last 64 fifteen-minute log returns up to the signal bar) among the V of the same seed's MX entries opened before the fold (2022 entries, then earlier folds). Pools frozen in pools.json from 095's table. Fewer than 50 pool entries (2022 Q1): m = 1. No other scaling: no hindsight constant (095 used one per fold).",
+  "wallet": "the harness's 10,000 wallet and 10 slots: a stake larger than the free balance is cut to it, or the entry is lost"
+ },
+ "runs": "VS on f00-f14, 2022 and f15, seeds 1 and 2 (6 runs); placebos VSP0-9 on f00-f14 seed 1 (10 runs)",
+ "placebos": "m taken from the arm's own multipliers in that fold, rotated in time by a random offset (default_rng([k, fold])): same multipliers, same clustering, wrong trades.",
+ "comparator": "MX (086 books, recorded)",
+ "metric": "086 readout: Kraken net (tiered fees by the book's own volume, maker entries, MX maker exits), fixed 10k wallet, %/yr early (f00-f07) / late (f08-f14)",
+ "instrument": [
+  "model keys equal MX's on every fold; every fold's log shows the MX config, datadir and model; no zero-trade fold",
+  "logged V equals 095's V for entries shared with MX (relative 1e-6) on >= 99 %; logged m equals the pool percentile recomputed offline",
+  "entries shared with MX >= 0.85 of MX's per run",
+  "the tilt arrived: rank correlation of m with (stake / MX stake) on shared entries >= 0.5 on f00-f14",
+  "MX exit mechanics as 086 (no custom exit without a post, none unaccounted, no fill at or before its post or off its price)",
+  "placebos: stake-weighted mean m within 0.9-1.1 x the arm's per half, averaged over the 10; entries shared with MX >= 0.85",
+  "smoke run (f14 seed 1) for mechanics only; P&L not read"
+ ],
+ "rule": {
+  "KEPT": "(1) net above MX in BOTH halves on BOTH seeds; (2) the same after scaling the arm's net in each half by MX's total stake / the arm's total stake when the arm used more (so a win is not just more money at work); (3) beats >= 8 of 10 placebos in BOTH halves; (4) 2022 >= -15 % and chained drawdown <= 25 % on both seeds",
+  "KEPT_STRONG": "KEPT and beats all 10 placebos in both halves",
+  "DROPPED": "otherwise",
+  "why_stricter": "usual bar is 6 of 10 in one half; this idea was found on these trades",
+  "reported": "f15, seed means, total and peak stake vs MX, entries cut by the wallet, largest pair's share of the gain, gain without the best 5 trades, cash floor. A KEPT arm is a candidate only; adding it to the f16 plan needs the owner's decision."
+ },
+ "seen_before": [
+  "095: post-hoc re-sizing gave +3.1 / +6.2 points/yr at equal total stake (peak about 12.4k), about +1.4 / +4.7 held to the book's own peak per fold, f15 +0.02 %, 2022 -12.7 / -12.1 % vs -14.0 / -13.5 %",
+  "MX seed mean 16.0 / 3.6 %/yr"
+ ],
+ "errata": []
+}

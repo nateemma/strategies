@@ -1,0 +1,17 @@
+# pragma pylint: disable=C0103, C0114, C0115, C0116, C0301
+# type: ignore
+"""NNNC_CS_ARO_KN_G03_CHE2S25MXVSP1: 096 volatility stake-up {'VS_ON': True, 'VS_PL': 1} on NNNC_CS_ARO_KN_G03_CHE2S25MX (research/vol_sizer/vs.py; GENERATED)."""
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).parent))
+
+from _vol_size import VolSizeMixin  # noqa: E402
+from NNNC_CS_ARO_KN_G03_CHE2S25MX import NNNC_CS_ARO_KN_G03_CHE2S25MX  # noqa: E402
+
+
+class NNNC_CS_ARO_KN_G03_CHE2S25MXVSP1(VolSizeMixin, NNNC_CS_ARO_KN_G03_CHE2S25MX):
+    VS_ON = True
+    VS_PL = 1
+    MODEL_KEY_IGNORED = VolSizeMixin.MODEL_KEY_IGNORED + NNNC_CS_ARO_KN_G03_CHE2S25MX.MODEL_KEY_IGNORED
+    MODEL_KEY_METHODS_IGNORED = VolSizeMixin.MODEL_KEY_METHODS_IGNORED + NNNC_CS_ARO_KN_G03_CHE2S25MX.MODEL_KEY_METHODS_IGNORED

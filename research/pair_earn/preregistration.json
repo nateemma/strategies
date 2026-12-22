@@ -1,0 +1,30 @@
+{
+ "title": "097 Kraken pair universe, step 1 (backlog B11): do the liquid Kraken pairs we do not trade earn anything on the HE2+S25 book, in both halves?",
+ "date": "2026-12-22",
+ "user": "2026-12-22: asked 'Do you want me to go ahead with step 1 of the Kraken pair test (B11) ...?' the user answered 'yes, go ahead with both'.",
+ "label": "SCREEN by backtest. No selection rule is tested here; a pass only opens step 2 (trailing-year selection against the current list and 10 random universes, both halves).",
+ "written": "before any backtest on the new pairs with this book.",
+ "pairs": "per fold: the 20 pairs eligible at the fold start in research/venue_kraken/universe_stage1.json (top 20 by trailing 90-day median daily quote volume, at least 365 days of history; frozen) plus the current 10. New = eligible and not in the current 10 (11-14 per fold).",
+ "book": "HE2+S25 (NNNC_CS_ARO_KN_G03_CHE2S25: crash hold, quarter stake in a BTC bear, maker entry with taker fallback), each fold's existing weights, trained on the current 10; no training. 15-minute candles, NOT 1-minute, and no maker exits (MX) for any pair: the new pairs have no 1-minute data.",
+ "wallet": "no crowding: 30 slots, wallet 60,000, stake 900 before the book's own sizing and liquidity cap. Results are quoted per 10,000 of wallet so they read on the usual scale.",
+ "data": "user_data/data/kraken_universe candles (Kraken USD archive, filled bars zero volume) linked under <SYM>_USDT names; for the current 10 they are identical to kraken_priced (checked).",
+ "runs": "f00-f14, seeds 1 and 2 (2 runs)",
+ "metric": "Kraken net: maker fee on entries filled in their own bar, else taker; taker exits; 2 bp per taker leg. Fee tier per month from the CURRENT pairs' trades only, so the wider list does not buy cheaper fees. %/yr per half, new and current pairs separately.",
+ "instrument": [
+  "every fold's log shows its own config, the linked datadir and the expected g03 model; the result covers the fold's full pair list; no zero-trade fold",
+  "never 30 open trades at once (no entry lost to slots)",
+  "current pairs: >= 0.85 of the recorded 1-minute HE2+S25 book's entries reproduced per seed",
+  "P&L not read on failure"
+ ],
+ "rule": {
+  "EARNS": "new pairs' net > 0 in BOTH halves on BOTH seeds, and the seed-mean net still > 0 in both halves without the best single new pair -> step 2 is pre-registered separately",
+  "NOTHING_TO_SELECT": "otherwise -> stop at step 1; the current list stays",
+  "reported": "net per 1,000 staked for new and current pairs, trades and median stake (thin pairs are cut by the liquidity cap), week-block bootstrap share above zero, net by pair, share of new pairs above zero per half"
+ },
+ "limits": [
+  "candidates come from pairs binance.us lists today, so delisted pairs are missing; this flatters the new pairs, so a pass is an upper bound",
+  "the weights never saw the new pairs",
+  "070's trailing selection on binance.us failed the late half; an older study found liquid majors rarely trade under the production guards"
+ ],
+ "errata": []
+}
