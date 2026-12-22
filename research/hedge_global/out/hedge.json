@@ -1,0 +1,340 @@
+{
+ "basis": "085 readout (Binance global, 0.10 %/side, 1 bp spread, 10k wallet) + hedge P&L on each trade's net",
+ "seeds": {
+  "1": {
+   "book": {
+    "wf": {
+     "early": 32.56,
+     "late": 12.72,
+     "trades_early": 546,
+     "trades_late": 699
+    },
+    "y22": {
+     "y2022": -7.21,
+     "dd2022": 10.09,
+     "risk_met": true,
+     "trades_2022": 720
+    },
+    "f15": {
+     "f15_total": 1.07,
+     "trades_f15": 114
+    }
+   },
+   "H50": {
+    "wf": {
+     "early": 32.56,
+     "late": 12.16,
+     "trades_early": 546,
+     "trades_late": 699,
+     "hedge": {
+      "hedged_trades": 340,
+      "hedge_pnl_usd": -95.31,
+      "price_part_usd": -61.43,
+      "funding_part_usd": 2.17,
+      "fees_usd": 36.06,
+      "hedge_hours_without_funding_data": 0.0,
+      "missing_prices": 0
+     }
+    },
+    "y22": {
+     "y2022": -4.45,
+     "dd2022": 6.5,
+     "risk_met": true,
+     "trades_2022": 720,
+     "hedge": {
+      "hedged_trades": 720,
+      "hedge_pnl_usd": 276.68,
+      "price_part_usd": 361.18,
+      "funding_part_usd": 0.43,
+      "fees_usd": 84.93,
+      "hedge_hours_without_funding_data": 0.0,
+      "missing_prices": 0
+     }
+    },
+    "f15": {
+     "f15_total": 1.87,
+     "trades_f15": 114,
+     "hedge": {
+      "hedged_trades": 52,
+      "hedge_pnl_usd": 80.46,
+      "price_part_usd": 85.9,
+      "funding_part_usd": 0.18,
+      "fees_usd": 5.62,
+      "hedge_hours_without_funding_data": 268.4,
+      "missing_prices": 0
+     }
+    },
+    "conditions": {
+     "a_2022": true,
+     "b_early": true,
+     "c_late": false
+    },
+    "KEPT_screen": false
+   },
+   "H100": {
+    "wf": {
+     "early": 32.56,
+     "late": 11.61,
+     "trades_early": 546,
+     "trades_late": 699,
+     "hedge": {
+      "hedged_trades": 340,
+      "hedge_pnl_usd": -190.62,
+      "price_part_usd": -122.85,
+      "funding_part_usd": 4.34,
+      "fees_usd": 72.11,
+      "hedge_hours_without_funding_data": 0.0,
+      "missing_prices": 0
+     }
+    },
+    "y22": {
+     "y2022": -1.68,
+     "dd2022": 4.91,
+     "risk_met": true,
+     "trades_2022": 720,
+     "hedge": {
+      "hedged_trades": 720,
+      "hedge_pnl_usd": 553.36,
+      "price_part_usd": 722.37,
+      "funding_part_usd": 0.86,
+      "fees_usd": 169.86,
+      "hedge_hours_without_funding_data": 0.0,
+      "missing_prices": 0
+     }
+    },
+    "f15": {
+     "f15_total": 2.68,
+     "trades_f15": 114,
+     "hedge": {
+      "hedged_trades": 52,
+      "hedge_pnl_usd": 160.92,
+      "price_part_usd": 171.79,
+      "funding_part_usd": 0.37,
+      "fees_usd": 11.24,
+      "hedge_hours_without_funding_data": 268.4,
+      "missing_prices": 0
+     }
+    },
+    "conditions": {
+     "a_2022": true,
+     "b_early": true,
+     "c_late": false
+    },
+    "KEPT_screen": false
+   },
+   "H100_all": {
+    "wf": {
+     "early": 20.7,
+     "late": 11.08,
+     "trades_early": 546,
+     "trades_late": 699,
+     "hedge": {
+      "hedged_trades": 1245,
+      "hedge_pnl_usd": -2618.99,
+      "price_part_usd": -1875.22,
+      "funding_part_usd": 131.08,
+      "fees_usd": 874.85,
+      "hedge_hours_without_funding_data": 0.0,
+      "missing_prices": 0
+     }
+    },
+    "y22": {
+     "y2022": -1.68,
+     "dd2022": 4.91,
+     "risk_met": true,
+     "trades_2022": 720,
+     "hedge": {
+      "hedged_trades": 720,
+      "hedge_pnl_usd": 553.36,
+      "price_part_usd": 722.37,
+      "funding_part_usd": 0.86,
+      "fees_usd": 169.86,
+      "hedge_hours_without_funding_data": 0.0,
+      "missing_prices": 0
+     }
+    },
+    "f15": {
+     "f15_total": 1.61,
+     "trades_f15": 114,
+     "hedge": {
+      "hedged_trades": 114,
+      "hedge_pnl_usd": 53.99,
+      "price_part_usd": 112.12,
+      "funding_part_usd": 3.5,
+      "fees_usd": 61.63,
+      "hedge_hours_without_funding_data": 268.4,
+      "missing_prices": 0
+     }
+    }
+   }
+  },
+  "2": {
+   "book": {
+    "wf": {
+     "early": 32.62,
+     "late": 11.42,
+     "trades_early": 547,
+     "trades_late": 699
+    },
+    "y22": {
+     "y2022": -7.56,
+     "dd2022": 10.25,
+     "risk_met": true,
+     "trades_2022": 720
+    },
+    "f15": {
+     "f15_total": 1.13,
+     "trades_f15": 114
+    }
+   },
+   "H50": {
+    "wf": {
+     "early": 32.64,
+     "late": 10.84,
+     "trades_early": 547,
+     "trades_late": 699,
+     "hedge": {
+      "hedged_trades": 340,
+      "hedge_pnl_usd": -95.78,
+      "price_part_usd": -62.59,
+      "funding_part_usd": 2.12,
+      "fees_usd": 35.31,
+      "hedge_hours_without_funding_data": 0.0,
+      "missing_prices": 0
+     }
+    },
+    "y22": {
+     "y2022": -4.83,
+     "dd2022": 6.75,
+     "risk_met": true,
+     "trades_2022": 720,
+     "hedge": {
+      "hedged_trades": 720,
+      "hedge_pnl_usd": 272.33,
+      "price_part_usd": 356.6,
+      "funding_part_usd": 0.21,
+      "fees_usd": 84.48,
+      "hedge_hours_without_funding_data": 0.0,
+      "missing_prices": 0
+     }
+    },
+    "f15": {
+     "f15_total": 1.92,
+     "trades_f15": 114,
+     "hedge": {
+      "hedged_trades": 52,
+      "hedge_pnl_usd": 78.92,
+      "price_part_usd": 84.51,
+      "funding_part_usd": 0.19,
+      "fees_usd": 5.77,
+      "hedge_hours_without_funding_data": 268.4,
+      "missing_prices": 0
+     }
+    },
+    "conditions": {
+     "a_2022": true,
+     "b_early": true,
+     "c_late": false
+    },
+    "KEPT_screen": false
+   },
+   "H100": {
+    "wf": {
+     "early": 32.67,
+     "late": 10.25,
+     "trades_early": 547,
+     "trades_late": 699,
+     "hedge": {
+      "hedged_trades": 340,
+      "hedge_pnl_usd": -191.56,
+      "price_part_usd": -125.19,
+      "funding_part_usd": 4.24,
+      "fees_usd": 70.61,
+      "hedge_hours_without_funding_data": 0.0,
+      "missing_prices": 0
+     }
+    },
+    "y22": {
+     "y2022": -2.11,
+     "dd2022": 5.12,
+     "risk_met": true,
+     "trades_2022": 720,
+     "hedge": {
+      "hedged_trades": 720,
+      "hedge_pnl_usd": 544.67,
+      "price_part_usd": 713.21,
+      "funding_part_usd": 0.42,
+      "fees_usd": 168.96,
+      "hedge_hours_without_funding_data": 0.0,
+      "missing_prices": 0
+     }
+    },
+    "f15": {
+     "f15_total": 2.7,
+     "trades_f15": 114,
+     "hedge": {
+      "hedged_trades": 52,
+      "hedge_pnl_usd": 157.85,
+      "price_part_usd": 169.02,
+      "funding_part_usd": 0.37,
+      "fees_usd": 11.54,
+      "hedge_hours_without_funding_data": 268.4,
+      "missing_prices": 0
+     }
+    },
+    "conditions": {
+     "a_2022": true,
+     "b_early": true,
+     "c_late": false
+    },
+    "KEPT_screen": false
+   },
+   "H100_all": {
+    "wf": {
+     "early": 20.19,
+     "late": 9.58,
+     "trades_early": 547,
+     "trades_late": 699,
+     "hedge": {
+      "hedged_trades": 1246,
+      "hedge_pnl_usd": -2767.19,
+      "price_part_usd": -2042.77,
+      "funding_part_usd": 129.96,
+      "fees_usd": 854.39,
+      "hedge_hours_without_funding_data": 0.0,
+      "missing_prices": 0
+     }
+    },
+    "y22": {
+     "y2022": -2.11,
+     "dd2022": 5.12,
+     "risk_met": true,
+     "trades_2022": 720,
+     "hedge": {
+      "hedged_trades": 720,
+      "hedge_pnl_usd": 544.67,
+      "price_part_usd": 713.21,
+      "funding_part_usd": 0.42,
+      "fees_usd": 168.96,
+      "hedge_hours_without_funding_data": 0.0,
+      "missing_prices": 0
+     }
+    },
+    "f15": {
+     "f15_total": 1.61,
+     "trades_f15": 114,
+     "hedge": {
+      "hedged_trades": 114,
+      "hedge_pnl_usd": 48.76,
+      "price_part_usd": 107.15,
+      "funding_part_usd": 3.55,
+      "fees_usd": 61.93,
+      "hedge_hours_without_funding_data": 268.4,
+      "missing_prices": 0
+     }
+    }
+   }
+  }
+ },
+ "KEPT_screen": []
+}
