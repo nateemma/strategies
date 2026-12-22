@@ -741,6 +741,7 @@ class GANomalyDetectorMLXBase(MLXBaseAnomalyDetector):
         # (val 0.11996)" and then saves NaN weights. Observed 2026-09-11.
         best_state = None
         patience, bad = 10, 0
+        cdiag = {"phase": "clf", "pair": getattr(self, "name", ""), "skipped": [], "grad_norm_max": 0.0, "epochs_done": 0}
         encoder.eval()  # encoder frozen during phase 3
         for epoch in range(self.clf_epochs):
             p = np.random.permutation(len(x_tr))
@@ -752,6 +753,14 @@ class GANomalyDetectorMLXBase(MLXBaseAnomalyDetector):
                 y = mx.array(y_tr[idx])
                 z = mx.stop_gradient(encoder(x))
                 loss, grads = clf_grad(head, z, y)
+                # B04: a non-finite gradient would turn the clip scale (max_norm / total) into NaN and poison every
+                # weight in one step; skip that batch instead and count it (a healthy run never takes this branch).
+                gn = _global_norm(grads)
+                cdiag["grad_norm_max"] = max(cdiag["grad_norm_max"], gn if math.isfinite(gn) else 0.0)
+                if not math.isfinite(gn):
+                    cdiag["skipped"].append({"epoch": epoch, "batch": bi, "loss": loss.item(),
+                                             "z_absmax": float(mx.max(mx.abs(z)).item())})
+                    continue
                 # Clip before stepping. This loop had no clipping while the repo's other
                 # MLX classifier (Predictors/MLXClassifierNary) clips at global L2 norm
                 # 1.0, and an unclipped step is the most likely way these weights reached
@@ -764,6 +773,7 @@ class GANomalyDetectorMLXBase(MLXBaseAnomalyDetector):
                 # Never let a non-finite loss train on silently: the weights become NaN,
                 # get saved, and the strategy then reports 100% HOLD with no error.
                 if not np.isfinite(lv):
+                    print("CLF_DIAG " + json.dumps({**cdiag, "failed": {"epoch": epoch, "batch": bi, "loss": lv}}, default=str))
                     raise FloatingPointError(
                         f"classifier head loss went non-finite at epoch {epoch}, "
                         f"batch {bi}: {lv}. Refusing to train NaN weights."
@@ -809,6 +819,7 @@ class GANomalyDetectorMLXBase(MLXBaseAnomalyDetector):
                     f"train {tr_loss / batches:.5f}, val {v:.5f}"
                 )
             mx.clear_cache()
+            cdiag["epochs_done"] = epoch + 1
             if bad >= patience:
                 print(f"      CLF early stop at epoch {epoch} (val {best_val:.5f})")
                 break
@@ -818,6 +829,8 @@ class GANomalyDetectorMLXBase(MLXBaseAnomalyDetector):
         if best_state is not None:
             head.update(best_state)
             mx.eval(head.parameters())
+        print("CLF_DIAG " + json.dumps({**cdiag, "skipped_n": len(cdiag["skipped"]), "skipped": cdiag["skipped"][:20],
+                                       "best_val": best_val, "failed": None}, default=str))
         bad_leaves = [k for k, v in tree_flatten(head.parameters())
                       if bool(mx.isnan(v).any()) or bool(mx.isinf(v).any())]
         if bad_leaves:
