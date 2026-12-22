@@ -46,11 +46,27 @@ def coinmetrics() -> pd.DataFrame:
     return d.rename(columns={"time": "date"})
 
 
+def flows() -> pd.DataFrame:
+    """BTC / ETH exchange flows. History is restated when exchange addresses are relabelled, so only the dated
+    snapshots (one per run) are point-in-time; never backtest on the latest file alone."""
+    out, url = [], (f"{CM}?assets=btc,eth&metrics=FlowInExNtv,FlowOutExNtv,SplyExNtv&frequency=1d"
+                    f"&start_time=2021-01-01&page_size=10000")
+    while url:
+        doc = _get(url)
+        out += doc.get("data", [])
+        url = doc.get("next_page_url")
+    d = pd.DataFrame(out)
+    d["time"] = pd.to_datetime(d["time"], utc=True)
+    for m in ("FlowInExNtv", "FlowOutExNtv", "SplyExNtv"):
+        d[m] = pd.to_numeric(d[m], errors="coerce")
+    return d.rename(columns={"time": "date"})
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
     man = {"fetched_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "files": {}}
-    for name, fn in (("stablecoins", stablecoins), ("coinmetrics_activity", coinmetrics)):
+    for name, fn in (("stablecoins", stablecoins), ("coinmetrics_activity", coinmetrics), ("coinmetrics_flows", flows)):
         d = fn()
         for p in (OUT / f"{name}.feather", OUT / "snapshots" / f"{name}_{stamp}.feather"):
             p.parent.mkdir(exist_ok=True)

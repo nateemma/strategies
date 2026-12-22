@@ -11,6 +11,7 @@ depth_missing with the error and never stop the loop.
 
 073 (Kraken): `--venue kraken` records Kraken's public books for depth_recorder_pairs_kraken.json (USD quotes) to
 user_data/data/depth_recorder/kraken1, same format; `scripts/depth_recorder.sh start kraken`. Default venue unchanged.
+`--venue kraken_book` (B10): the Kraken book's 10 traded pairs -> kraken2; `scripts/depth_recorder.sh start kraken_book`.
 """
 from __future__ import annotations
 
@@ -26,6 +27,8 @@ STRAT = HERE.parents[1]
 VENUES = {   # venue -> (ccxt exchange id, run id / data dir name, pairs file)
     "binanceus": ("binanceus", "universe1", HERE / "depth_recorder_pairs.json"),
     "kraken": ("kraken", "kraken1", HERE / "depth_recorder_pairs_kraken.json"),
+    # backlog B10 (owner OK 2026-12-21): the Kraken book's 10 traded pairs, for an order-book information study
+    "kraken_book": ("kraken", "kraken2", HERE / "depth_recorder_pairs_kraken_book.json"),
 }
 EXCHANGE, RUN_ID, PAIRS = VENUES["binanceus"]
 ROOT = STRAT.parents[1] / "user_data" / "data" / "depth_recorder" / RUN_ID
