@@ -1,36 +1,64 @@
-# Anomaly Detection
+# Anomaly family
 
-Anomaly detection is the process of identifying data points that deviate significantly from the expected or normal
-behavior of a dataset. These data points are often referred to as anomalies, outliers, or novelties.
+Strategies in `Anomaly/` treat the book's buy and sell bars (5–10 % of bars, by the label) as departures from
+"normal" bars. A model learns what normal 15-minute windows look like; a small head then classifies each window as
+Hold / Buy / Sell from the model's summary of it.
 
-Anomaly detection is commonly used in various fields, such as fraud detection, intrusion detection, fault detection, and
-predictive maintenance, among others. The goal of anomaly detection is to identify unusual or suspicious events that
-could indicate a problem or opportunity.
+Status (2026-12-21): **not on the current research harness.** The family was last judged in June 2026 on a single
+720-day binance.us backtest with parameters tuned on the same window. It has not been run through the walk-forward
+folds, Kraken costs, 1-minute detail, the 2022 stress test or the cash floor. Backlog items B04–B07
+(`docs/BACKLOG.md`) bring it up to date.
 
-There are different methods for anomaly detection, including statistical methods, machine learning techniques, and
-rule-based approaches. Statistical methods typically rely on defining a threshold or range of expected behavior and
-flagging data points that fall outside of this range as anomalies. Machine learning methods can learn the expected
-behavior of a dataset and detect deviations from it. Rule-based approaches use predefined rules to identify anomalies
-based on specific criteria.
+## Classes
 
-Overall, anomaly detection is a useful technique for identifying unusual  events in a dataset and can help
-improve decision-making and prevent potential problems.
+| Strategy | Classifier | Backend | Notes |
+|---|---|---|---|
+| `NNAnomalyStrategy` | `NNAnomalyClassifier` (Dense / LSTM / Attention / Transformer autoencoder + head) | Keras | The original family base |
+| `NNGANomalyStrategy` | `NNGANomalyClassifier` | Keras | **Known broken** (2026-06): its three training phases do not share weights, the discriminator never couples, and mixed precision overflows. Use the MLX port |
+| `NNGANomaly_MLX` | `NNGANomalyClassifierMLX` (LSTM by default) | MLX | Working GANomaly: encoder → decoder → second encoder with adversarial feature matching |
+| `NNAnomaly_MLX` | `NNGANomalyClassifierMLX` with `adv_weight = 0` | MLX | The same model without the adversarial term (ablation) |
 
-In this context, an 'unusual' event is a buy or sell indication, which would typically occur only 1-2% of the time 
+## How the MLX GANomaly trains (`Anomaly/NNGANomalyClassifierMLX.py`)
 
-## References
+1. **GAN phase**, on normal (Hold) windows only: the generator (encoder, decoder, second encoder) learns to rebuild
+   the window (L1), keep its latent summary consistent (L2), and match the discriminator's features of real windows
+   (adversarial term, weight `adv_weight`). 100 epochs.
+2. **Classifier phase**, on all windows: the encoder is frozen; a small dense head learns Hold / Buy / Sell from the
+   encoder's latent vector, with inverse-frequency class weights (without them the head collapses to all-Hold), early
+   stopping on validation loss, and the best-validation weights restored.
 
-Towards Data Science - "Anomaly Detection: A Survey": 
-https://towardsdatascience.com/anomaly-detection-a-survey-7c7694035e6a
+How the windows are summarised matters: the Dense encoder flattens the window (no notion of order), and the LSTM
+encoder keeps only the last time step. The head sees only that latent vector.
 
-Machine Learning Mastery - "Anomaly Detection with Machine Learning in Python": 
-https://machinelearningmastery.com/model-based-outlier-detection-and-removal-in-python/
+## Diagnostics (B04, 2026-12-21)
 
-Anomaly Detection - Wikipedia: 
-https://en.wikipedia.org/wiki/Anomaly_detection
+Both phases print one machine-readable line per training:
+- `GANOMALY_DIAG {...}`: epochs done, generator loss first / last / lowest, largest gradient norm, discriminator loss,
+  a divergence flag, and where a non-finite value stopped the phase (the last good weights are restored).
+- `CLF_DIAG {...}`: batches skipped for a non-finite gradient (epoch, batch, loss, largest encoder output), largest
+  gradient norm, epochs, best validation loss.
 
-Anomaly Detection: A Comprehensive Review - Springer Link: 
-https://link.springer.com/article/10.1007/s10994-019-05855-5
+Count failures across runs with `grep -h "_DIAG" <logs>`.
 
-Anomaly Detection Techniques in Data Science - Analytics Vidhya: 
-https://www.analyticsvidhya.com/blog/2019/02/outlier-detection-python-pyod/
+**First finding** (`research/anomaly_diag/RESULTS.md`): the GAN phase trains cleanly; the failures come from the
+classifier head, where one non-finite gradient used to poison every weight through the gradient-clipping step.
+Such batches are now skipped and counted.
+
+## Running
+
+From the repository root, with the freqtrade environment loaded and the venv on the PATH:
+
+```sh
+set -a; . ~/.freqtrade_env; set +a; export PATH=$PWD/.venv/bin:$PATH
+zsh user_data/strategies/scripts/test_strat.sh -n 720 Anomaly NNGANomaly_MLX
+```
+
+`-f` (force retrain) does not work for these classes: they predate the model-key resolver, so the script cannot find
+their model path. A class with no saved model trains from scratch anyway.
+
+## What comes next (backlog)
+
+- **B05** value screen: does an anomaly score add information beyond simple baselines (robust z-score, Mahalanobis,
+  nearest-neighbour distance, Isolation Forest, matrix profile) and beyond realised volatility alone?
+- **B06** bring the family onto the walk-forward harness, only if B05 shows information.
+- Architecture options, ranked: `research/literature/anomaly_arch.md`.
