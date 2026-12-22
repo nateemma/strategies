@@ -758,7 +758,7 @@ class GANomalyDetectorMLXBase(MLXBaseAnomalyDetector):
         for epoch in range(self.clf_epochs):
             p = np.random.permutation(len(x_tr))
             head.train()
-            tr_loss = 0.0
+            tr_loss, n_skip = 0.0, 0
             for bi in range(batches):
                 idx = p[bi * bs : (bi + 1) * bs]
                 x = mx.array(x_tr[idx])
@@ -772,6 +772,7 @@ class GANomalyDetectorMLXBase(MLXBaseAnomalyDetector):
                 if not math.isfinite(gn):
                     cdiag["skipped"].append({"epoch": epoch, "batch": bi, "loss": loss.item(),
                                              "z_absmax": float(mx.max(mx.abs(z)).item())})
+                    n_skip += 1
                     continue
                 # Clip before stepping. This loop had no clipping while the repo's other
                 # MLX classifier (Predictors/MLXClassifierNary) clips at global L2 norm
@@ -814,7 +815,7 @@ class GANomalyDetectorMLXBase(MLXBaseAnomalyDetector):
                     mx.clear_cache()
                 v = num / max(1, cnt)
             else:
-                v = tr_loss / batches
+                v = tr_loss / max(1, batches - n_skip)
 
             # A NaN val never satisfies `<`, so it can never be recorded as the best —
             # which is the property that makes restoring the snapshot safe.
@@ -828,7 +829,7 @@ class GANomalyDetectorMLXBase(MLXBaseAnomalyDetector):
             if epoch % 20 == 0 or epoch == self.clf_epochs - 1:
                 print(
                     f"      CLF epoch {epoch}/{self.clf_epochs} - "
-                    f"train {tr_loss / batches:.5f}, val {v:.5f}"
+                    f"train {tr_loss / max(1, batches - n_skip):.5f}, val {v:.5f}"  # used batches only (B04)
                 )
             mx.clear_cache()
             cdiag["epochs_done"] = epoch + 1
