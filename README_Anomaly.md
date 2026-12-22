@@ -40,9 +40,11 @@ Both phases print one machine-readable line per training:
 
 Count failures across runs with `grep -h "_DIAG" <logs>`.
 
-**First finding** (`research/anomaly_diag/RESULTS.md`): the GAN phase trains cleanly; the failures come from the
-classifier head, where one non-finite gradient used to poison every weight through the gradient-clipping step.
-Such batches are now skipped and counted.
+**Finding** (`research/anomaly_diag/RESULTS.md`, runs 1–4): the GAN phase trains cleanly; the failures came from the
+classifier head. MLX's `nn.elu` has a NaN gradient for inputs above ~88 (the unused `exp` branch overflows), which
+training-mode dropout made reachable; one such gradient used to poison every weight through the gradient-clipping
+step. The head now uses an ELU with the same values and a finite gradient, and the loss is computed from the logits
+(log-softmax). Run 4: 0 skipped batches, repeatable to the last digit.
 
 ## Running
 

@@ -21,6 +21,7 @@ a blind fold (f16 from 2027-02-15) confirms it.
 
 ## Digest
 
+- **2026-12-22 04:30** B04 done: run 4 with the safe ELU skipped 0 batches and repeats run 3 exactly; backtest +9.06 % (820 trades), within noise of runs 2–3. The earlier "over-fitting" was a reporting artefact (skipped batches counted in the average). B06 stays blocked (094 found no value as a veto). Next ready: B11, B16.
 - **2026-12-22 02:20** B04 run 3: log-softmax cut skipped batches 3,138 → 860 (backtest +8.92 %, 821 trades). Remaining cause: the ELU gradient is NaN for large inputs (checked). Safe ELU committed; run 4 started (run 2 of 3 today).
 - **2026-12-22 00:05** B04 run 3 started (log-softmax loss; run 1 of 3 today). Run 2's model archived so run 3 retrains.
 
@@ -49,7 +50,7 @@ a blind fold (f16 from 2027-02-15) confirms it.
 | B01 | 1 | done | 090 exit-decision arm: verdict and record | — | CPU | Done 2026-12-21 (feaf1228): TPD KEPT +1.55 / +1.30, TMD KEPT +0.23 / +1.80, TTD DROPPED; instrument PASS |
 | B02 | 1 | done | 090 f16 amendment + live path note (spec T011, T012) | — | CPU | Done 2026-12-21: amendment 11 (1a1045b9) adds TPD and TMD as secondary f16 books with frozen f16 models; live-path note `research/exit_dec/LIVE_PATH.md` (its parity joins B18) |
 | B03 | 1 | done | Kraken live readiness: audit for HE2+S25+MX | — | CPU | Done 2026-12-21: status section in `research/venue_kraken/LIVE_READINESS.md`. Warm-up fine; HE2/S25/MX are backtest-only and read stale research files → B18 |
-| B04 | 2 | running (claimed 2026-12-21 14:50) | Anomaly: training diagnostics | — | GPU | Run 3 (log-softmax): skipped batches 3,138 → 860, +8.92 % / 821 trades (run 2 +10.19 % / 852). Remaining cause found: MLX `nn.elu` gradient is NaN for inputs > ~88 (where() differentiates the unused exp branch); safe ELU with identical values committed (6dddcc78). Run 4 launched 2026-12-22 02:20 (run 3's model archived first). Next: when `research/anomaly_diag/run4.raw.log` ends, check `CLF_DIAG` skipped_n = 0 and whether the GAN phase equals run 3's (repeatability); record in RESULTS.md; then B04 done → B06 decision |
+| B04 | 2 | done 2026-12-22 | Anomaly: training diagnostics | — | GPU | Run 4 (safe ELU): 0 skipped batches, repeatable (equals run 3 to the last digit), +9.06 % / 820 trades (runs 2–3: +10.19 %, +8.92 %). Cause: MLX `nn.elu` gradient NaN for inputs > ~88. Runs 2–3 'over-fitting' was the training-loss average counting skipped batches. `research/anomaly_diag/RESULTS.md` |
 | B05 | 2 | done | Anomaly: value screen (study 094) | — | CPU | Done 2026-12-21: no score passes as a veto; entries are themselves anomalous and the more anomalous ones did better (partial ρ +0.05 to +0.14, both halves). Per the rule no per-fold GANomaly is trained |
 | B06 | 3 | blocked | Anomaly on today's harness | B05 PASS | GPU | Fold plans, model key, Kraken costs, vs HE2+S25+MX, both halves, placebos |
 | B07 | 3 | done | Anomaly: architecture literature review | — | CPU | Done 2026-12-21: `research/literature/anomaly_arch.md`. Build order if B05 shows information: conv/patch autoencoder → Deep SAD on that encoder → USAD with a conv encoder |

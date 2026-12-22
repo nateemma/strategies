@@ -63,3 +63,25 @@ bias 3), training-mode dropout scales them by 1 / 0.6, and fc2's weights reach 4
 **Next (run 4):** the head uses an ELU with identical values (`exp` argument clamped to ≤ 0, checked equal to
 `nn.elu` on −50 … 200) and a finite gradient. Expected: 0 skipped batches; if training is repeatable, run 4's GAN phase
 equals run 3's and its classifier matches run 3 until the first batch run 3 skipped.
+
+## Run 4 — 2026-12-22, safe ELU
+
+- **Repeatable:** the GAN phase equals run 3's to the last printed digit (generator 11.340474 → 6.10138, largest
+  gradient norm 39.9891), and the classifier's printed losses equal run 3's through epoch 60.
+- **0 skipped batches**: the classifier trains all 100 epochs on every batch. Best validation loss 0.1032 (run 3:
+  0.1033), largest gradient norm 0.64.
+- Backtest (same config and window): 820 trades, +9.06 % over two years, win 56.3 %, largest drawdown 4.60 %,
+  market +33.7 %. Within noise of runs 2–3 (+10.19 %, +8.92 %): the fix makes training sound, it does not by itself
+  change what the model can do.
+
+**Correction to the run 2 and run 3 readings.** The printed training loss is the sum over the batches that were
+used divided by *all* batches, skipped ones included. As the share of skipped batches grew each epoch, the printed
+training loss fell (run 2: 0.051 at epoch 99; run 3: 0.082) — that was the reporting, not over-fitting. With nothing
+skipped, run 4's training loss at epoch 99 is 0.116 against a validation loss of 0.103. The single cause of the
+non-finite gradients was the ELU gradient (shown directly); the log-softmax loss (run 3) is still the better loss,
+but the saturated softmax was not the main cause.
+
+**B04 result:** the MLX GANomaly now trains cleanly in both phases with a deterministic, repeatable result. Fixes:
+non-finite guard and diagnostics (both phases), log-softmax loss, safe ELU in the classifier head. The value
+question (does the anomaly score carry information?) was answered by 094 (`research/anomaly_screen/`): no score
+passes as a veto. B06 (walk-forward harness) stays blocked on that.
