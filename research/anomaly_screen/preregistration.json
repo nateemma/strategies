@@ -1,0 +1,40 @@
+{
+ "title": "094 anomaly-score value screen (backlog B05): does an anomaly score of the entry's recent bars tell good HE2+S25+MX entries from bad ones, beyond realised volatility? Training-free scores first; a GANomaly score per fold only if one of them shows information.",
+ "date": "2026-12-21",
+ "user": "2026-12-21: the owner asked to review the Anomaly family ('concerns about the model ... is MLP good enough, are there better alternatives to GANomaly') and accepted the backlog ('Go') with B05 = 'anomaly score as one extra fact on the Kraken book (as 083/090), vs no-training baselines ... and placebos, both halves'; B07's literature review (research/literature/anomaly_arch.md) added a volatility-alone control. Written by Claude without a new question.",
+ "label": "screen (estimate from existing trades; no backtest). PROVISIONAL.",
+ "written": "before any score is computed or joined to a trade.",
+ "decisions": "every trade of HE2+S25+MX (086 maker exits, 1-minute detail; research/exit_bound xb._net on 090's books): walk-forward f00-f14, seeds 1 and 2; 2022 and f15 reported. Outcome y = the trade's Kraken net / stake.",
+ "window": "the pair's 64 fifteen-minute bars ending at the signal bar (entry candle - 15 minutes), from user_data/data/kraken_priced (the backtest's prices). Per bar: log return, log(high/low), log(volume / the window's median volume). Summary vector (15 numbers): mean, std, last, min, max of each. A truncation test (bars after the signal bar removed or replaced) must change no score.",
+ "reference": "per fold, the 'normal' set = summary vectors of all 10 traded pairs' windows ending before fold test_start - 10 days, every 4th bar (expanding: f00 uses 2021-01..2022-12; f14 up to 2026-05). Standardised by the reference median / MAD.",
+ "scores": {
+  "S1_robust_z": "max over the 15 standardised dimensions of |x|",
+  "S2_mahalanobis": "Mahalanobis distance with Ledoit-Wolf shrinkage covariance of the reference",
+  "S3_knn": "mean distance to the 10 nearest reference vectors (a fixed random 20,000 of them, seed 0)",
+  "S4_isolation_forest": "sklearn IsolationForest (200 trees, random_state 0) fitted on the same 20,000; score = - score_samples",
+  "S5_matrix_profile": "z-normalised Euclidean distance of the last 16 bars' returns to their nearest 16-bar subsequence in the pair's previous 30 days (excluding the last 16 bars)"
+ },
+ "controls": {
+  "V_volatility": "standard deviation of the window's 64 returns (the key control: most anomaly scores on price data track volatility)",
+  "placebo": "10 random scores per fold and trade: sha256('094|k|pair|ISO open') / 2^256"
+ },
+ "tests": {
+  "veto": "skip the trades whose score is above the reference's 80th percentile for that fold (threshold from the reference only, fixed before the fold); gain = minus the skipped trades' net, in points/yr of the 10k wallet per half (removal estimate: capital re-use ignored, as 090's labels did not need it).",
+  "vs_volatility": "the same veto with V at the same skip share per fold (its threshold = V's quantile matching the score's realised skip share in that fold)",
+  "vs_placebo": "the same veto with each random score at the same skip share per fold",
+  "rank": "Spearman of the score with y after removing V's rank effect (partial rank correlation), per half"
+ },
+ "rule": {
+  "PASS (per score, seed 1)": "in BOTH halves: veto gain > 0 AND > the volatility veto's gain AND beats >= 6 of 10 placebo vetoes; skip share between 2 % and 50 % in each half.",
+  "outcome": "a PASS score -> (a) a pre-registered backtest arm with that veto on HE2+S25+MX, and (b) the GANomaly score (trained per fold) gets this same test. No PASS: anomaly scores of the entry window carry no usable information here; the family's next step is its own harness run (B06) only if the owner asks.",
+  "reported": "seed 2; 2022 and f15 gains; partial rank correlations; skip shares; each score's rank correlation with V."
+ },
+ "multiple_testing": "5 scores; a PASS must hold in both halves, beat volatility and beat placebos. Seed 2 shares most trades with seed 1 (weak replication).",
+ "seen_before": [
+  "HE2+S25+MX results (MX 16.0 / 3.6 %/yr seed mean, early / late) and 090's exit screens on the same trades",
+  "083: per-pair derivatives / order-flow state at the entry bar did not rank crash entries",
+  "Anomaly family June 2026 single-window results (memory) — different book, venue and labels",
+  "no anomaly score has been computed on these trades"
+ ],
+ "errata": []
+}
