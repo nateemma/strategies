@@ -1,0 +1,41 @@
+{
+ "title": "095 anomaly score as a stake-up signal (backlog B21): does putting more stake on more anomalous entries, and less on ordinary ones, at the same total stake, improve HE2+S25+MX beyond doing the same with volatility?",
+ "date": "2026-12-22",
+ "user": "2026-12-22: Q4 (B21) 'yes' - pre-register a separate screen that tests anomaly as a stake-up signal, vs volatility and placebos, both halves, 2022 risk.",
+ "label": "screen (re-sizing of existing trades; no backtest). PROVISIONAL and NOT independent evidence: the direction comes from 094 on these same trades.",
+ "written": "before any re-sized P&L is computed.",
+ "decisions": "every trade of HE2+S25+MX (086, 1-minute detail; xb._net): f00-f14, seeds 1 and 2; 2022 (risk rule); f15 reported.",
+ "scores": "094's five scores and V (std of the window's 64 returns), code imported unchanged from research/anomaly_screen/screen.py; per-fold reference = bars ending before test_start - 10 days. 2022 quarters are scored the same way (reference 2021 onward).",
+ "sizing": {
+  "percentile": "p = share of the pool's scores below the trade's score (ties half), pool = the same seed's trades opened before the fold's start (2022 trades, then earlier folds), scored by the same fold's scorer. Fewer than 50 pool trades (2022 Q1): multiplier 1. The 2022 book's models were trained on later data; only its entry times and bars are used here, not its outcomes.",
+  "multiplier": "m = 0.5 + p (0.5 to 1.5)",
+  "stake": "stake' = min(c * m * booked stake, max(booked stake, signal-bar quote volume / 10)); c per fold by bisection so that the fold's total stake equals the book's (c <= 3). The liquidity cap is the framework's. c uses the whole fold (hindsight), the same way for scores, V and placebos.",
+  "net": "net' = net * stake' / booked stake (fees proportional, fee tier unchanged)"
+ },
+ "controls": {
+  "V": "the same sizing driven by V",
+  "placebo_shift": "200 circular shifts: in each fold the score's percentiles, in order of open time, are rotated by a random offset (numpy default_rng(k), k = 0..199, one offset per fold, never 0). Keeps the clustering of scores in time; decides the rule.",
+  "placebo_iid": "200 random permutations within the fold; reported only"
+ },
+ "metric": "gain = sum(net' - net) in points/yr of the 10k wallet, early (f00-f07) / late (f08-f14)",
+ "instrument": [
+  "094's truncation test passes again (60 trades, no score input changes)",
+  "no signal bar later than the trade's signal time",
+  "booked stake <= liquidity cap (0.5 % tolerance) on >= 98 % of trades, else the cap model is wrong",
+  "every fold's total stake' within 0.1 % of the book's, for every score and V",
+  "rank correlation of multiplier with realised stake ratio >= 0.8 for every score (the cap does not absorb the tilt)"
+ ],
+ "rule": {
+  "PASS (per score)": "on BOTH seeds and in BOTH halves: gain >= +1.0 point/yr AND gain > V's gain AND beats >= 90 % of the shift placebos; AND the re-sized 2022 book meets the risk goals on both seeds (sum >= -15 %, chained drawdown <= 25 %, realised by close date on one 10k wallet)",
+  "outcome": "PASS -> propose a pre-registered backtest arm (needs the owner's accept; f16 plans unchanged). No PASS -> the anomaly lead from 094 is closed on this book.",
+  "reported": "V against the placebos (V cannot PASS here; if it does well it is a new proposed item), f15, iid placebos, peak deployed stake vs the book's, share of trades at the cap"
+ },
+ "multiple_testing": "5 scores on trades already used to find the direction; hence the 90 % placebo bar on both halves and seeds. Seeds share most entries.",
+ "seen_before": [
+  "094: partial rank correlation with outcome after volatility +0.12-0.14 early, +0.05-0.08 late (scores 1-4), +0.09 / +0.01 (matrix profile); vetoing anomalous entries lost 5-18 points/yr",
+  "094: vetoing the most volatile entries lost more than random vetoes in both halves, so a volatility stake-up is expected to look good on these trades",
+  "HE2+S25+MX 16.0 / 3.6 %/yr, 2022 about -13.8 %",
+  "stake distribution (median 600, max 1200); no re-sized P&L has been computed"
+ ],
+ "errata": []
+}
