@@ -16,7 +16,8 @@ Do not backtest only in bull markets (e.g., 2020). Include periods of poor perfo
 > 1. **Not enough depth in the order books** — most of the volatility (and therefore the tradeable signal) is concentrated in altcoins with thin volume, so realistic fills erode any edge you find in a backtest.
 > 2. **Shorting is not allowed on US exchanges** — the approaches that do look promising rely on leverage/shorting, which I can't run in the USA.
 >
-> More details are in the [US spot-market study](us_spot_market_study.md).
+> More details are in the [US spot-market study](us_spot_market_study.md). For what does and does not move results, see
+> [What actually affects performance](#what-actually-affects-performance).
 
 Having said that, most of the strategies here are profitable, just nowhere near market returns (buy & hold). There is one strategy that is consisently profitable over long periods (years): MomentumRegimeBasket15mFast (in the Basket directory). However, it is a wild ride, since it really only trades during bull and sideways markets and can have a month with scary losses. Over the timeframe of years it is consistently above market returns.
 
@@ -263,6 +264,30 @@ Advanced each fail on a capability or on ZEC coverage. Every other Supported-tie
 US retail. Fees matter far more than they look at this turnover — the venue choice is worth several
 points of annual return on its own.
 
+
+### What actually affects performance
+
+A rough ranking of the things that can be changed, from the studies in this repo (December 2026). The figures come
+from different books, venues and periods, and most are backtests, so read them as sizes, not as a league table. The
+evidence for most rows is in the [research log](docs/RESEARCH_LOG.md). *Early* = 2023-24, *late* = 2025-26.
+
+| Factor | Effect here | Evidence |
+|---|---|---|
+| **Market regime** | Very large | The current Kraken candidate book makes 16.0 %/yr early, 3.6 %/yr late, and loses about 14 % in 2022 |
+| **Fees and fill type** | Very large | The same book earns about 14 %/yr late before costs; costs take about 10 of that |
+| **Entry gates** | Large | Keeping the quality guards (volume, ADX, ATR, band width) was worth +18.5 points in one study |
+| **Exit mechanics** | Large | Turning off a trailing stop that was applied twice: +4.5 points on NNNC, +12 on NNMT |
+| **Position sizing** | Medium to large, unconfirmed | Using the ARO model to set stakes: +8.5 points on the same entries, but only a tie on the first blind fold |
+| **Exchange data, liquidity** | Medium | Limits stake size; about half the 15m bars are filler on several binance.us pairs. Sizing on order-book depth: +12 points, not a blind test |
+| **Exit parameters** | Small to medium | Most stop tuning found nothing. A model that decides when to hold past the take-profit: +1.6 / +1.3 points a year (early / late), provisional |
+| **Pair choice** | Unsettled | On binance.us, newly selected pairs failed in the late half; a Kraken test is under way |
+| **Labels** | Usually small | A fix that added 77 % more labels left the trades identical in two of three windows. A higher label threshold helped the late half on Kraken (+2.6 to +3.7 points a year) |
+| **Indicators** | Small | Going from 24 to 17 features cost nothing in validation; 17 new inputs added nothing stable |
+| **Model architecture** | Very small | The top 13 model types tied |
+| **Normalization** | None if correct, costly if wrong | One mismatch between training and prediction cost about 1.5 points |
+
+How they fit together: data and labels set what can be learned; gates decide which trades happen; sizing and exits
+decide how much each trade earns; costs decide how much of it you keep; and the market regime sits over all of it.
 
 ## Neural Network Strategies
 
