@@ -277,10 +277,10 @@ evidence for most rows is in the [research log](docs/RESEARCH_LOG.md). *Early* =
 | **Fees and fill type** | Very large | The same book earns about 14 %/yr late before costs; costs take about 10 of that |
 | **Entry gates** | Large | Keeping the quality guards (volume, ADX, ATR, band width) was worth +18.5 points in one study |
 | **Exit mechanics** | Large | Turning off a trailing stop that was applied twice: +4.5 points on NNNC, +12 on NNMT |
-| **Position sizing** | Medium to large, unconfirmed | Using the ARO model to set stakes: +8.5 points on the same entries, but only a tie on the first blind fold |
+| **Position sizing** | Medium to large, unconfirmed | Using the ARO model to set stakes: +8.5 points on the same entries, but only a tie on the first blind fold. Larger stakes on more volatile entries: +4.9 / +3.9 points a year on Kraken (early / late), provisional |
 | **Exchange data, liquidity** | Medium | Limits stake size; about half the 15m bars are filler on several binance.us pairs. Sizing on order-book depth: +12 points, not a blind test |
 | **Exit parameters** | Small to medium | Most stop tuning found nothing. A model that decides when to hold past the take-profit: +1.6 / +1.3 points a year (early / late), provisional |
-| **Pair choice** | Unsettled | On binance.us, newly selected pairs failed in the late half; a Kraken test is under way |
+| **Pair choice** | No gain found | On binance.us, newly selected pairs failed in the late half; on Kraken, the liquid pairs not yet traded earned early (about +17 %/yr) and lost late (about −3.5) |
 | **Labels** | Usually small | A fix that added 77 % more labels left the trades identical in two of three windows. A higher label threshold helped the late half on Kraken (+2.6 to +3.7 points a year) |
 | **Indicators** | Small | Going from 24 to 17 features cost nothing in validation; 17 new inputs added nothing stable |
 | **Model architecture** | Very small | The top 13 model types tied |
