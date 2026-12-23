@@ -1,0 +1,270 @@
+{
+ "basis": "086 readout, fixed 10k wallet, 1-minute detail; f00-f14 %/yr per half",
+ "seeds": {
+  "s1": {
+   "VS": {
+    "wf": {
+     "early": 21.58,
+     "late": 9.09
+    },
+    "y22": {
+     "quarters": {
+      "f00": -1.22,
+      "f01": -4.92,
+      "f02": -2.95,
+      "f03": -4.07
+     },
+     "y2022": -13.16,
+     "chained_dd": 13.71,
+     "risk_met": true
+    },
+    "f15": {
+     "total_pct": 0.07,
+     "max_dd": 3.83
+    }
+   },
+   "MX": {
+    "wf": {
+     "early": 16.68,
+     "late": 5.39
+    },
+    "y22": {
+     "quarters": {
+      "f00": -1.22,
+      "f01": -6.3,
+      "f02": -3.37,
+      "f03": -3.11
+     },
+     "y2022": -14.0,
+     "chained_dd": 14.57,
+     "risk_met": true
+    },
+    "f15": {
+     "total_pct": -0.27,
+     "max_dd": 3.99
+    }
+   },
+   "gain": {
+    "early": 4.9,
+    "late": 3.7
+   },
+   "gain_equal_stake": {
+    "early": 3.66,
+    "late": 3.7
+   },
+   "stake_ratio": {
+    "early": 1.061,
+    "late": 0.992
+   },
+   "peak_stake": {
+    "VS": 10678,
+    "MX": 9926
+   },
+   "gain_by_pair": {
+    "early": {
+     "XRP/USDT": 1.47,
+     "AAVE/USDT": 0.6,
+     "SOL/USDT": 0.51,
+     "AVAX/USDT": 0.5,
+     "NEAR/USDT": 0.41,
+     "DOT/USDT": 0.39,
+     "LINK/USDT": 0.35,
+     "LTC/USDT": 0.24,
+     "ZEC/USDT": 0.24,
+     "BCH/USDT": 0.2
+    },
+    "late": {
+     "ZEC/USDT": 1.51,
+     "AAVE/USDT": 1.08,
+     "SOL/USDT": 0.5,
+     "AVAX/USDT": 0.46,
+     "LINK/USDT": 0.44,
+     "BCH/USDT": 0.4,
+     "XRP/USDT": 0.29,
+     "DOT/USDT": 0.25,
+     "NEAR/USDT": -0.17,
+     "LTC/USDT": -1.06
+    }
+   },
+   "gain_without_best_5": {
+    "early": 3.67,
+    "late": 1.26
+   }
+  },
+  "s2": {
+   "VS": {
+    "wf": {
+     "early": 20.15,
+     "late": 5.89
+    },
+    "y22": {
+     "quarters": {
+      "f00": -0.83,
+      "f01": -5.18,
+      "f02": -2.74,
+      "f03": -3.81
+     },
+     "y2022": -12.56,
+     "chained_dd": 13.18,
+     "risk_met": true
+    },
+    "f15": {
+     "total_pct": 0.18,
+     "max_dd": 3.86
+    }
+   },
+   "MX": {
+    "wf": {
+     "early": 15.32,
+     "late": 1.87
+    },
+    "y22": {
+     "quarters": {
+      "f00": -0.83,
+      "f01": -6.52,
+      "f02": -3.28,
+      "f03": -2.89
+     },
+     "y2022": -13.52,
+     "chained_dd": 14.15,
+     "risk_met": true
+    },
+    "f15": {
+     "total_pct": -0.15,
+     "max_dd": 4.0
+    }
+   },
+   "gain": {
+    "early": 4.83,
+    "late": 4.02
+   },
+   "gain_equal_stake": {
+    "early": 3.73,
+    "late": 4.02
+   },
+   "stake_ratio": {
+    "early": 1.058,
+    "late": 0.974
+   },
+   "peak_stake": {
+    "VS": 10703,
+    "MX": 10125
+   },
+   "gain_by_pair": {
+    "early": {
+     "XRP/USDT": 1.41,
+     "AAVE/USDT": 0.69,
+     "AVAX/USDT": 0.54,
+     "SOL/USDT": 0.48,
+     "NEAR/USDT": 0.47,
+     "LINK/USDT": 0.37,
+     "ZEC/USDT": 0.29,
+     "BCH/USDT": 0.22,
+     "LTC/USDT": 0.21,
+     "DOT/USDT": 0.14
+    },
+    "late": {
+     "ZEC/USDT": 1.35,
+     "AAVE/USDT": 1.12,
+     "AVAX/USDT": 0.58,
+     "SOL/USDT": 0.5,
+     "BCH/USDT": 0.39,
+     "LINK/USDT": 0.36,
+     "DOT/USDT": 0.23,
+     "XRP/USDT": 0.17,
+     "NEAR/USDT": 0.02,
+     "LTC/USDT": -0.71
+    }
+   },
+   "gain_without_best_5": {
+    "early": 3.63,
+    "late": 0.18
+   }
+  }
+ },
+ "placebos_s1": {
+  "early": [
+   16.92,
+   17.55,
+   17.58,
+   17.69,
+   17.78,
+   18.42,
+   18.94,
+   19.12,
+   19.49,
+   19.86
+  ],
+  "late": [
+   -1.44,
+   -1.28,
+   0.49,
+   2.0,
+   2.55,
+   3.72,
+   4.1,
+   4.47,
+   7.17,
+   9.15
+  ]
+ },
+ "beats_placebos": {
+  "early": 10,
+  "late": 9
+ },
+ "seed_mean": {
+  "VS": {
+   "early": 20.86,
+   "late": 7.49
+  },
+  "MX": {
+   "early": 16.0,
+   "late": 3.63
+  }
+ },
+ "tier": "KEPT",
+ "cash_floor": {
+  "VS": {
+   "margin_pts": 3.0,
+   "basis": "",
+   "halves": {
+    "early": {
+     "book_pct": 20.86,
+     "cash_pct": 5.03,
+     "excess_pts": 15.83,
+     "met": true
+    },
+    "late": {
+     "book_pct": 7.49,
+     "cash_pct": 3.9,
+     "excess_pts": 3.59,
+     "met": true
+    }
+   },
+   "met": true,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "MX": {
+   "margin_pts": 3.0,
+   "basis": "",
+   "halves": {
+    "early": {
+     "book_pct": 16.0,
+     "cash_pct": 5.03,
+     "excess_pts": 10.97,
+     "met": true
+    },
+    "late": {
+     "book_pct": 3.63,
+     "cash_pct": 3.9,
+     "excess_pts": -0.27,
+     "met": false
+    }
+   },
+   "met": false,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  }
+ }
+}
