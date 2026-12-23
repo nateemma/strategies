@@ -1,0 +1,144 @@
+{
+ "basis": "%/yr per 10,000 of wallet, Kraken net, 15-minute candles, no maker exits",
+ "seeds": {
+  "s1": {
+   "early": {
+    "new": {
+     "pct_per_year": 17.67,
+     "trades": 715,
+     "net_per_1000_staked": 6.29,
+     "median_stake": 600.0,
+     "boot_share_above_0": 0.999,
+     "pairs_above_0": "20/28"
+    },
+    "current": {
+     "pct_per_year": 13.94,
+     "trades": 498,
+     "net_per_1000_staked": 7.23,
+     "median_stake": 600.0,
+     "boot_share_above_0": 0.999,
+     "pairs_above_0": "9/10"
+    }
+   },
+   "late": {
+    "new": {
+     "pct_per_year": -4.91,
+     "trades": 823,
+     "net_per_1000_staked": -1.94,
+     "median_stake": 599.7,
+     "boot_share_above_0": 0.326,
+     "pairs_above_0": "11/24"
+    },
+    "current": {
+     "pct_per_year": 7.66,
+     "trades": 660,
+     "net_per_1000_staked": 3.66,
+     "median_stake": 561.9,
+     "boot_share_above_0": 0.853,
+     "pairs_above_0": "6/10"
+    }
+   }
+  },
+  "s2": {
+   "early": {
+    "new": {
+     "pct_per_year": 16.31,
+     "trades": 715,
+     "net_per_1000_staked": 5.94,
+     "median_stake": 600.0,
+     "boot_share_above_0": 0.998,
+     "pairs_above_0": "21/28"
+    },
+    "current": {
+     "pct_per_year": 12.77,
+     "trades": 498,
+     "net_per_1000_staked": 6.78,
+     "median_stake": 600.0,
+     "boot_share_above_0": 0.998,
+     "pairs_above_0": "9/10"
+    }
+   },
+   "late": {
+    "new": {
+     "pct_per_year": -2.07,
+     "trades": 823,
+     "net_per_1000_staked": -0.84,
+     "median_stake": 599.7,
+     "boot_share_above_0": 0.429,
+     "pairs_above_0": "13/24"
+    },
+    "current": {
+     "pct_per_year": 4.7,
+     "trades": 660,
+     "net_per_1000_staked": 2.32,
+     "median_stake": 561.9,
+     "boot_share_above_0": 0.733,
+     "pairs_above_0": "6/10"
+    }
+   }
+  }
+ },
+ "new_by_pair_seed_mean": {
+  "early": {
+   "FET/USDT": 4.45,
+   "DOGE/USDT": 2.4,
+   "INJ/USDT": 2.34,
+   "SEI/USDT": 1.96,
+   "GRT/USDT": 1.86,
+   "FIL/USDT": 1.58,
+   "GALA/USDT": 1.58,
+   "SUI/USDT": 1.2,
+   "SHIB/USDT": 0.91,
+   "ETH/USDT": 0.55,
+   "LDO/USDT": 0.37,
+   "ATOM/USDT": 0.33,
+   "BTC/USDT": 0.27,
+   "ADA/USDT": 0.22,
+   "UNI/USDT": 0.21,
+   "FLOW/USDT": 0.17,
+   "ARB/USDT": 0.12,
+   "XLM/USDT": 0.06,
+   "QNT/USDT": 0.05,
+   "KSM/USDT": 0.01,
+   "APE/USDT": 0.0,
+   "TRX/USDT": -0.11,
+   "OCEAN/USDT": -0.19,
+   "PEPE/USDT": -0.22,
+   "ALGO/USDT": -0.28,
+   "ICP/USDT": -0.55,
+   "KAVA/USDT": -0.63,
+   "MANA/USDT": -1.69
+  },
+  "late": {
+   "BONK/USDT": 1.94,
+   "XLM/USDT": 1.13,
+   "DASH/USDT": 0.46,
+   "UNI/USDT": 0.38,
+   "ETH/USDT": 0.32,
+   "ALGO/USDT": 0.23,
+   "SUI/USDT": 0.22,
+   "ADA/USDT": 0.1,
+   "SHIB/USDT": 0.08,
+   "BTC/USDT": 0.08,
+   "SPX/USDT": 0.05,
+   "PENGU/USDT": -0.02,
+   "SEI/USDT": -0.07,
+   "FARTCOIN/USDT": -0.08,
+   "DOGE/USDT": -0.14,
+   "ICP/USDT": -0.3,
+   "FET/USDT": -0.39,
+   "CRV/USDT": -0.51,
+   "PEPE/USDT": -0.64,
+   "ONDO/USDT": -0.7,
+   "ENA/USDT": -0.99,
+   "APT/USDT": -1.14,
+   "TIA/USDT": -1.48,
+   "WIF/USDT": -2.02
+  }
+ },
+ "new_without_best_pair": {
+  "early": 12.53,
+  "late": -5.43
+ },
+ "verdict": "NOTHING_TO_SELECT"
+}

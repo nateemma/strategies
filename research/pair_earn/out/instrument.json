@@ -1,0 +1,23 @@
+{
+ "s1": {
+  "trades": 2696,
+  "new_pair_trades": 1538,
+  "folds_bad_log": [],
+  "zero_trade_folds": [],
+  "peak_open": 23,
+  "current_entries_kept": 0.8704,
+  "off_list": 0,
+  "pass": true
+ },
+ "s2": {
+  "trades": 2696,
+  "new_pair_trades": 1538,
+  "folds_bad_log": [],
+  "zero_trade_folds": [],
+  "peak_open": 23,
+  "current_entries_kept": 0.8728,
+  "off_list": 0,
+  "pass": true
+ },
+ "pass": true
+}

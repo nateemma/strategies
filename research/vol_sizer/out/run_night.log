@@ -46,3 +46,49 @@ instrument PASS
 KEPT seed mean {'VS': {'early': 20.86, 'late': 7.49}, 'MX': {'early': 16.0, 'late': 3.63}} placebos beaten {'early': 10, 'late': 9}
 s1 {'gain': {'early': 4.9, 'late': 3.7}, 'gain_equal_stake': {'early': 3.66, 'late': 3.7}, 'stake_ratio': {'early': 1.061, 'late': 0.992}, 'peak_stake': {'VS': 10678, 'MX': 9926}, 'gain_without_best_5': {'early': 3.67, 'late': 1.26}} 2022 -13.16 vs -14.0 f15 {'total_pct': 0.07, 'max_dd': 3.83} vs {'total_pct': -0.27, 'max_dd': 3.99}
 s2 {'gain': {'early': 4.83, 'late': 4.02}, 'gain_equal_stake': {'early': 3.73, 'late': 4.02}, 'stake_ratio': {'early': 1.058, 'late': 0.974}, 'peak_stake': {'VS': 10703, 'MX': 10125}, 'gain_without_best_5': {'early': 3.63, 'late': 0.18}} 2022 -12.56 vs -13.52 f15 {'total_pct': 0.18, 'max_dd': 3.86} vs {'total_pct': -0.15, 'max_dd': 4.0}
+=== 097 keys Wed Dec 23 02:16:41 PST 2026
+folds whose weights are not g03's: none
+=== 097 seed 1 Wed Dec 23 02:16:45 PST 2026
+f00 trades 71
+f01 trades 73
+f02 trades 41
+f03 trades 56
+f04 trades 390
+f05 trades 206
+f06 trades 126
+f07 trades 250
+f08 trades 391
+f09 trades 202
+f10 trades 35
+f11 trades 458
+f12 trades 132
+f13 trades 98
+f14 trades 167
+=== 097 seed 2 Wed Dec 23 02:22:06 PST 2026
+f00 trades 71
+f01 trades 73
+f02 trades 41
+f03 trades 56
+f04 trades 390
+f05 trades 206
+f06 trades 126
+f07 trades 250
+f08 trades 391
+f09 trades 202
+f10 trades 35
+f11 trades 458
+f12 trades 132
+f13 trades 98
+f14 trades 167
+=== 097 check Wed Dec 23 02:27:28 PST 2026
+1 {"trades": 2696, "new_pair_trades": 1538, "folds_bad_log": [], "zero_trade_folds": [], "peak_open": 23, "current_entries_kept": 0.8704, "off_list": 0, "pass": true}
+2 {"trades": 2696, "new_pair_trades": 1538, "folds_bad_log": [], "zero_trade_folds": [], "peak_open": 23, "current_entries_kept": 0.8728, "off_list": 0, "pass": true}
+instrument PASS
+=== 097 verdict Wed Dec 23 02:27:33 PST 2026
+NOTHING_TO_SELECT without best pair {'early': 12.53, 'late': -5.43}
+s1 early {"new": {"pct_per_year": 17.67, "trades": 715, "net_per_1000_staked": 6.29, "median_stake": 600.0, "boot_share_above_0": 0.999, "pairs_above_0": "20/28"}, "current": {"pct_per_year": 13.94, "trades": 498, "net_per_1000_staked": 7.23, "median_stake": 600.0, "boot_share_above_0": 0.999, "pairs_above_0": "9/10"}}
+s1 late {"new": {"pct_per_year": -4.91, "trades": 823, "net_per_1000_staked": -1.94, "median_stake": 599.7, "boot_share_above_0": 0.326, "pairs_above_0": "11/24"}, "current": {"pct_per_year": 7.66, "trades": 660, "net_per_1000_staked": 3.66, "median_stake": 561.9, "boot_share_above_0": 0.853, "pairs_above_0": "6/10"}}
+s2 early {"new": {"pct_per_year": 16.31, "trades": 715, "net_per_1000_staked": 5.94, "median_stake": 600.0, "boot_share_above_0": 0.998, "pairs_above_0": "21/28"}, "current": {"pct_per_year": 12.77, "trades": 498, "net_per_1000_staked": 6.78, "median_stake": 600.0, "boot_share_above_0": 0.998, "pairs_above_0": "9/10"}}
+s2 late {"new": {"pct_per_year": -2.07, "trades": 823, "net_per_1000_staked": -0.84, "median_stake": 599.7, "boot_share_above_0": 0.429, "pairs_above_0": "13/24"}, "current": {"pct_per_year": 4.7, "trades": 660, "net_per_1000_staked": 2.32, "median_stake": 561.9, "boot_share_above_0": 0.733, "pairs_above_0": "6/10"}}
+fatal: pathspec 'NNNC/NNNC_CS_ARO_KN_G03_CHE2S25U_s2.py' did not match any files
+=== done (096 rc 0, 097 rc 0) Wed Dec 23 02:27:34 PST 2026
