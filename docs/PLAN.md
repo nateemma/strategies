@@ -39,7 +39,6 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 **Decisions coming up**
 
-- Add the volatility stake-up (096) to the f16 blind fold as one more secondary book? _(Backlog Q7)_
 - Cost gate: when the live-depth recording is long enough (about 8 Jan), fit the cost model and restate all3k at realistic costs. _(036 / 053)_
 - f16 blind fold data: Kraken f16 (7 Dec 2026 - 14 Feb 2027, pre-registered 19 Dec) built from Kraken trade prints, runnable from 15 Feb 2027; binance.us 057/056 f16 arms need data to 25 Jan. _(f16)_
 - Kraken real wallet size and whether to go live. _(Live readiness item 7)_
@@ -66,7 +65,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 | Candidate | Venue | Last verdict | Next check |
 |---|---|---|---|
-| HE2 + S25 + MX + volatility stake-up (096) | Kraken | KEPT, provisional: 20.9 / 7.5 %/yr vs 16.0 / 3.6 without it; 2022 -12.6 to -13.2 %. Kraken floor MET on seed means: excess +15.8 / +3.6 (1-minute); seed 2 alone misses it late | f16, if the owner adds it |
+| HE2 + S25 + MX + volatility stake-up (096) | Kraken | KEPT, provisional: 20.9 / 7.5 %/yr vs 16.0 / 3.6 without it; 2022 -12.6 to -13.2 %. Kraken floor MET on seed means: excess +15.8 / +3.6 (1-minute); seed 2 alone misses it late | f16 (amendment 12) |
 | all3k (cs_aro, stake up to the fillable cap) | binance.us | Top binance.us book (114 pp over f00-f14, both seeds); f15 PASS 9.99 pp vs cs_aro 2.34. binance.us floor MET (provisional): excess +34.9 / +16.6 | Cost gate restatement; f16 |
 | g03 (Kraken model, label threshold 0.03) | Kraken | KEPT_STRONG f00-f14 (early 13.7 / late -0.1 %/yr taker); f15 FAIL. Kraken floor NOT MET: excess +6.2 / -5.5 (1-minute) | Dry-run comparison; f16 |
 | E2 maker entries on g03 | Kraken | KEPT on 15m and at 1m: +2.04 / +1.96 (seed 1), +1.94 / +1.53 (seed 2) %/yr over g03, both simulated minute by minute. Kraken floor NOT MET: excess +8.2 / -3.8 (1-minute) | f16 |

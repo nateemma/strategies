@@ -3,7 +3,8 @@
 """Volatility stake-up (research/vol_sizer/preregistration.json, study 096): an entry's stake before the liquidity cap,
 the bear sizing and the wallet limit is multiplied by m = 0.5 + p, where p is the percentile of V among the V of the
 book's entries before the fold (research/vol_sizer/pools.json). V = standard deviation of the last 64 fifteen-minute log
-returns up to the signal bar. No pool (2022 Q1) -> m = 1.
+returns up to the signal bar. No pool (2022 Q1) -> m = 1. The blind fold f16 reads its own frozen files (pools_f16.json,
+arm_seq_f16.json) and refuses to run without them.
 
   VS_PL = k   placebo: m is taken from the arm's own sequence of multipliers in this fold, rotated by a random offset
               (research/vol_sizer/arm_seq.json, written after the arm runs)
@@ -35,7 +36,8 @@ def where(cls: str) -> tuple:
     m = re.search(r"_(f\d\d)(_s2)?$", cls)
     if not m:
         raise ValueError(f"{cls}: not a fold class")
-    return ("y22" if "_Y22_" in cls else "f15" if "_F15_" in cls else "wf"), m.group(1), (2 if m.group(2) else 1)
+    period = "f16" if m.group(1) == "f16" else "y22" if "_Y22_" in cls else "f15" if "_F15_" in cls else "wf"
+    return period, m.group(1), (2 if m.group(2) else 1)
 
 
 def percentile(pool: list, v: float) -> float:
@@ -82,12 +84,15 @@ class VolSizeMixin:
                 raise ValueError("volatility sizing is a backtest-only research class")
             t = pd.Timestamp(current_time)
             period, fold, seed = where(type(self).__name__)
+            x = "_f16" if period == "f16" else ""
             v = self._vs_v(pair, t)
             if self.VS_PL is None:
-                pool = _load("pools.json")[period][str(seed)].get(fold)
+                pool = _load(f"pools{x}.json")[period][str(seed)].get(fold)
+                if x and not pool:
+                    raise ValueError("volatility sizing: no frozen pool for f16")
                 m = 0.5 + percentile(pool, v) if pool else 1.0
             else:
-                m = rotated(_load("arm_seq.json")[fold], self.VS_PL, fold, pair, t.isoformat())
+                m = rotated(_load(f"arm_seq{x}.json")[fold], self.VS_PL, fold, pair, t.isoformat())
         out = super().custom_stake_amount(pair, current_time, current_rate, proposed_stake * m, min_stake,
                                           max_stake, leverage, entry_tag, side, **kwargs)
         if self.VS_ON:

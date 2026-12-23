@@ -1,6 +1,6 @@
 """096 volatility stake-up on HE2+S25+MX (research/vol_sizer/preregistration.json; NNNC/_vol_size.py).
 
-    PYTHONPATH=.:evaluation:NNNC ../../.venv/bin/python -m research.vol_sizer.vs pools|build|keys|smoke|seq|check|verdict
+    PYTHONPATH=.:evaluation:NNNC ../../.venv/bin/python -m research.vol_sizer.vs pools|build|keys|smoke|seq|check|verdict|freeze_f16
 """
 from __future__ import annotations
 
@@ -78,6 +78,25 @@ def pools() -> int:
                     out.setdefault(p, {}).setdefault(str(s), {})[f.lstrip("y")] = sorted(float(v) for v in x)
     (HERE / "pools.json").write_text(json.dumps(out) + "\n")
     print({p: {f: len(x) for f, x in out[p]["1"].items()} for p in out})
+    return 0
+
+
+def freeze_f16() -> int:
+    """the f16 pool: V of every MX entry of the same seed opened before f16 (2022, f00-f14, f15); entry bars only"""
+    from research.anomaly_sizer import sizer as Z
+
+    d = Z.get()
+    d = d[d.scored & (d.open_date < pd.Timestamp("2026-12-07", tz="UTC"))]
+    # the same recipe must give back 096's own f15 pool
+    old, st = json.loads((HERE / "pools.json").read_text())["f15"], Z._plan_starts()["f15"]
+    for s in (1, 2):
+        x = d[(d.seed == s) & (d.open_date < st) & (d.fold != "f15")].V
+        assert sorted(float(v) for v in x) == old[str(s)]["f15"], f"f15 pool not reproduced, seed {s}"
+    out = {str(s): {"f16": sorted(float(v) for v in d[d.seed == s].V)} for s in (1, 2)}
+    (HERE / "pools_f16.json").write_text(json.dumps({"f16": out}) + "\n")
+    for s in (1, 2):
+        g = d[d.seed == s]
+        print(s, len(g), g.groupby("period").size().to_dict(), "nan", int(g.V.isna().sum()), "last entry", g.open_date.max())
     return 0
 
 
@@ -290,4 +309,4 @@ def verdict() -> int:
 
 if __name__ == "__main__":
     raise SystemExit({"pools": pools, "build": build, "keys": keys, "smoke": smoke, "seq": seq, "check": check,
-                      "verdict": verdict}[sys.argv[1]]())
+                      "verdict": verdict, "freeze_f16": freeze_f16}[sys.argv[1]]())
