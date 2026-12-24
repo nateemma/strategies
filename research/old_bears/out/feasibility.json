@@ -1,0 +1,105 @@
+{
+ "trades": 2806,
+ "per_quarter": {
+  "2018-01-01": 252,
+  "2018-04-01": 87,
+  "2018-07-01": 53,
+  "2018-10-01": 119,
+  "2019-01-01": 21,
+  "2019-04-01": 80,
+  "2019-07-01": 55,
+  "2019-10-01": 29,
+  "2020-01-01": 158,
+  "2020-04-01": 42,
+  "2020-07-01": 109,
+  "2020-10-01": 137,
+  "2021-01-01": 318,
+  "2021-04-01": 445,
+  "2021-07-01": 138,
+  "2021-10-01": 100,
+  "2022-01-01": 160,
+  "2022-04-01": 279,
+  "2022-07-01": 109,
+  "2022-10-01": 115
+ },
+ "instrument": {
+  "wrong_datadir": [],
+  "exit_signal_on": [],
+  "trades_2022": 663
+ },
+ "bears": {
+  "A": {
+   "trades": 306,
+   "pairs": {
+    "BCH/USDT": 108,
+    "ZEC/USDT": 79,
+    "XRP/USDT": 73,
+    "LTC/USDT": 46
+   },
+   "days": 128,
+   "median_stake": 149.9,
+   "usable": true
+  },
+  "B": {
+   "trades": 51,
+   "pairs": {
+    "ZEC/USDT": 13,
+    "LINK/USDT": 13,
+    "BCH/USDT": 12,
+    "LTC/USDT": 8,
+    "XRP/USDT": 5
+   },
+   "days": 20,
+   "median_stake": 150.0,
+   "usable": true
+  },
+  "C": {
+   "trades": 110,
+   "pairs": {
+    "LINK/USDT": 38,
+    "ZEC/USDT": 24,
+    "BCH/USDT": 20,
+    "LTC/USDT": 18,
+    "XRP/USDT": 10
+   },
+   "days": 22,
+   "median_stake": 150.0,
+   "usable": true
+  },
+  "D": {
+   "trades": 215,
+   "pairs": {
+    "AAVE/USDT": 41,
+    "DOT/USDT": 38,
+    "LINK/USDT": 38,
+    "ZEC/USDT": 24,
+    "XRP/USDT": 20,
+    "BCH/USDT": 19,
+    "SOL/USDT": 19,
+    "LTC/USDT": 16
+   },
+   "days": 41,
+   "median_stake": 149.9,
+   "usable": true
+  },
+  "E": {
+   "trades": 666,
+   "pairs": {
+    "SOL/USDT": 107,
+    "AAVE/USDT": 97,
+    "AVAX/USDT": 94,
+    "LINK/USDT": 70,
+    "ZEC/USDT": 69,
+    "DOT/USDT": 60,
+    "LTC/USDT": 45,
+    "XRP/USDT": 43,
+    "BCH/USDT": 43,
+    "NEAR/USDT": 38
+   },
+   "days": 145,
+   "median_stake": 150.0,
+   "usable": true
+  }
+ },
+ "result": "GO"
+}

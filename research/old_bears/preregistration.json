@@ -12,5 +12,28 @@
   "GO": "A usable AND at least one of B, C, D usable; only usable bears are judged in step 2",
   "NO_GO": "otherwise: B23 is parked with the counts"
  },
- "instrument": ["the model key resolves to the existing 2022-test model (nothing is trained)", "every fold log shows the Kraken data directory", "2022 quarters trade", "the exit signal is off in every fold's parameters"]
+ "instrument": [
+  "the model key resolves to the existing 2022-test model (nothing is trained)",
+  "every fold log shows the Kraken data directory",
+  "2022 quarters trade",
+  "the exit signal is off in every fold's parameters"
+ ],
+ "step_1_result": "2026-12-24: GO. Bears A 306, B 51, C 110, D 215, E 666 trades on bear days; every instrument check passed (out/feasibility.json). No profit was read.",
+ "step_2": {
+  "written": "2026-12-24, after step 1's counts and before any profit of these runs is read",
+  "question": "S25 (quarter stakes on BTC 200-day bear days) and the two closest past near-misses were judged on one hostile bear, 2022. What do they do on bears A-D?",
+  "cost": "round trip 48 bp of the stake (what the Kraken candidate pays late); also shown at 0 and 80 bp",
+  "unit": "net return per trade (bp of stake); points = sum of net profit / 2,500 wallet",
+  "S25": "per bear: the bear-day trades' total net. HOSTILE if negative (S25 helps), BENIGN if positive (S25 costs). S25_SUPPORTED if A-D pooled is negative AND at least 2 of A-D are HOSTILE; S25_COSTLY if pooled is positive and at least 3 of A-D are BENIGN; else MIXED.",
+  "switches": {
+   "H3_dxy": "084's rule unchanged: hostile when the dollar index is up > 3 % over 63 trading days",
+   "O3_eth_addr": "092's rule unchanged: hostile when ETH active addresses' 30-day mean is below the 365-day mean, ending at day D-2",
+   "H5_stablecoins": "084's rule unchanged: hostile when stablecoin supply is down over 30 days. Judged on C and D only: the file shows about 60 million USD in 2018 against billions in reality, so it is not usable before 2020."
+  },
+  "switch_rule": "a switch frees bear-day trades (full size) when it is not hostile. HOLDS if (1) freed trades average more net than the trades it keeps at quarter size, pooled over its judged bears of A-D, with a one-sided 90 % interval above zero (bootstrap of whole days, 10,000 draws, seed 0), AND (2) the freed trades' own pooled net is positive. LEANS if both point estimates have the right sign but the interval spans zero. FAILS otherwise. Fewer than 20 trades on either side: UNTESTABLE.",
+  "missing_values": "count as hostile, as in 084 / 092",
+  "reported": "bear E (2022) for reference only: the switches and S25 were already judged there; trades on non-bear days; days concentration (net without the 3 worst and 3 best days)",
+  "limits": "plain width book, not the candidate; 15-minute fills; 4 to 8 pairs, no SOL / AVAX / NEAR in A-C; a wallet of 2,500; three switches tested",
+  "outcome": "nothing is adopted from this alone. HOLDS goes to the owner as a proposed backtest arm; f16 is unchanged."
+ }
 }
