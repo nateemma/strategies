@@ -255,14 +255,33 @@ mechanism fix, a corrected execution model, a different horizon — not on param
 is unfalsifiable at this sample size. Small consistent gains are not merely hard to *achieve*, they
 are hard to *verify*, and unverifiable gains have a habit of evaporating live.
 
-**Why not just switch venues?** Surveyed in `regime/EXCHANGE_VENUES.md`. The short version: the
-options are poor. Binance.US is the only Supported-tier venue that clears every requirement (order
-book, market orders, full history, all 11 pairs including ZEC) at 0.10/0.10 fees. Kraken has ~50x
-the depth but lacks OHLCV history and charges 0.25/0.40, which on ~9.7x annual turnover cuts the
-same year's return from +10.7% to +4.9–7.8%. Bitstamp, Crypto.com, Gemini, CEX.IO and Coinbase
-Advanced each fail on a capability or on ZEC coverage. Every other Supported-tier venue geoblocks
-US retail. Fees matter far more than they look at this turnover — the venue choice is worth several
-points of annual return on its own.
+**Which US venue?** (updated 24 December 2026) Binance.US used to be the default here because of its low fees. That
+ends on **15 January 2027**, when its near-zero promotion (0 % maker / 0.02 % taker) is replaced by
+[tiered fees](https://support.binance.us/en/articles/19013181-updates-to-advanced-spot-trading-fees-effective-january-15-2027).
+The backtests in this repo assume 0.10 % a side on Binance.US, so **their results are too optimistic from that date**.
+
+| 30-day volume | Binance.US, most altcoins | Binance.US, SOL / XRP / ETH | Kraken Pro |
+|---|---|---|---|
+| under $2.5k | 0.50 / 0.90 % | 0.25 / 0.40 % | 0.40 / 0.80 % |
+| $10k | 0.35 / 0.75 % | 0.18 / 0.35 % | 0.22 / 0.38 % |
+| $50k | 0.15 / 0.30 % | 0.12 / 0.30 % | 0.15 / 0.30 % |
+| $100k | 0.10 / 0.20 % | 0.10 / 0.15 % | 0.12 / 0.25 % |
+
+Fees are maker / taker, per side. Kraken also gives its lower tiers for assets held ($20k in the account gets the $10k row).
+
+**Kraken now looks like the better venue for these strategies**, mainly because its order books were about 50 times
+deeper when surveyed. Its fees are lower at small volumes on most altcoins; Binance.US is slightly cheaper from about
+$100k a month, but its thin books make trades of that size hard to fill. Backtests with a $10k wallet, in % a year
+(early 2023-24 / late 2025-26):
+
+- Best Binance.US book at the new fees: 24.6 / 6.7, *before* spread and price impact (it was 39.9 / 20.4 at 0.10 %).
+  The reference book falls to 9.0 / −1.0.
+- Best Kraken book, with fees, spread and fill limits included: 19.3 / 6.9, or 22.2 / 8.0 with a $25k wallet. This is
+  provisional until its blind test in 2027.
+
+So the late half is about level even before Binance.US's spread is counted, and neither venue is an easy win. Details:
+study 098 in the [research log](docs/RESEARCH_LOG.md). The other US venues each failed on a missing feature or on ZEC
+coverage when surveyed in September ([survey](regime/EXCHANGE_VENUES.md)).
 
 
 ### What actually affects performance
