@@ -1,0 +1,1232 @@
+{
+ "books": {
+  "MX": {
+   "10000": {
+    "s1": {
+     "L1_by_volume_only": {
+      "early": 16.68,
+      "late": 5.39
+     },
+     "L1": {
+      "early": 16.68,
+      "late": 5.39
+     },
+     "L2": {
+      "early": 16.68,
+      "late": 5.39
+     },
+     "L3": {
+      "early": 16.58,
+      "late": 5.31
+     },
+     "L4": {
+      "early": 15.42,
+      "late": 4.73
+     },
+     "L4_stress": {
+      "early": 15.18,
+      "late": 4.51
+     },
+     "stake_vs_full_scaling": {
+      "early": 1.0,
+      "late": 1.0
+     },
+     "round_trip_bp": {
+      "early": 61.8,
+      "late": 51.1
+     },
+     "maker_legs_kept": 0.901
+    },
+    "s2": {
+     "L1_by_volume_only": {
+      "early": 15.32,
+      "late": 1.87
+     },
+     "L1": {
+      "early": 15.32,
+      "late": 1.87
+     },
+     "L2": {
+      "early": 15.32,
+      "late": 1.87
+     },
+     "L3": {
+      "early": 15.22,
+      "late": 1.8
+     },
+     "L4": {
+      "early": 14.07,
+      "late": 1.23
+     },
+     "L4_stress": {
+      "early": 13.83,
+      "late": 1.0
+     },
+     "stake_vs_full_scaling": {
+      "early": 1.0,
+      "late": 1.0
+     },
+     "round_trip_bp": {
+      "early": 63.0,
+      "late": 51.7
+     },
+     "maker_legs_kept": 0.901
+    }
+   },
+   "25000": {
+    "s1": {
+     "L1_by_volume_only": {
+      "early": 18.72,
+      "late": 7.7
+     },
+     "L1": {
+      "early": 20.27,
+      "late": 8.3
+     },
+     "L2": {
+      "early": 19.55,
+      "late": 6.71
+     },
+     "L3": {
+      "early": 19.46,
+      "late": 6.61
+     },
+     "L4": {
+      "early": 18.35,
+      "late": 5.81
+     },
+     "L4_stress": {
+      "early": 18.09,
+      "late": 5.55
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.925,
+      "late": 0.939
+     },
+     "round_trip_bp": {
+      "early": 45.3,
+      "late": 42.3
+     },
+     "maker_legs_kept": 0.841
+    },
+    "s2": {
+     "L1_by_volume_only": {
+      "early": 17.52,
+      "late": 4.19
+     },
+     "L1": {
+      "early": 19.03,
+      "late": 4.8
+     },
+     "L2": {
+      "early": 18.47,
+      "late": 4.46
+     },
+     "L3": {
+      "early": 18.38,
+      "late": 4.36
+     },
+     "L4": {
+      "early": 17.3,
+      "late": 3.59
+     },
+     "L4_stress": {
+      "early": 17.04,
+      "late": 3.34
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.93,
+      "late": 0.939
+     },
+     "round_trip_bp": {
+      "early": 44.4,
+      "late": 42.7
+     },
+     "maker_legs_kept": 0.841
+    }
+   },
+   "50000": {
+    "s1": {
+     "L1_by_volume_only": {
+      "early": 19.48,
+      "late": 9.24
+     },
+     "L1": {
+      "early": 21.18,
+      "late": 9.42
+     },
+     "L2": {
+      "early": 18.99,
+      "late": 6.64
+     },
+     "L3": {
+      "early": 18.91,
+      "late": 6.52
+     },
+     "L4": {
+      "early": 17.66,
+      "late": 5.56
+     },
+     "L4_stress": {
+      "early": 17.39,
+      "late": 5.28
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.836,
+      "late": 0.873
+     },
+     "round_trip_bp": {
+      "early": 42.6,
+      "late": 37.8
+     },
+     "maker_legs_kept": 0.786
+    },
+    "s2": {
+     "L1_by_volume_only": {
+      "early": 18.26,
+      "late": 5.29
+     },
+     "L1": {
+      "early": 19.92,
+      "late": 5.87
+     },
+     "L2": {
+      "early": 17.92,
+      "late": 4.8
+     },
+     "L3": {
+      "early": 17.83,
+      "late": 4.69
+     },
+     "L4": {
+      "early": 16.55,
+      "late": 3.69
+     },
+     "L4_stress": {
+      "early": 16.27,
+      "late": 3.41
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.845,
+      "late": 0.871
+     },
+     "round_trip_bp": {
+      "early": 43.1,
+      "late": 38.5
+     },
+     "maker_legs_kept": 0.784
+    }
+   },
+   "100000": {
+    "s1": {
+     "L1_by_volume_only": {
+      "early": 20.44,
+      "late": 9.8
+     },
+     "L1": {
+      "early": 22.44,
+      "late": 10.2
+     },
+     "L2": {
+      "early": 18.11,
+      "late": 6.15
+     },
+     "L3": {
+      "early": 18.03,
+      "late": 6.01
+     },
+     "L4": {
+      "early": 16.63,
+      "late": 4.74
+     },
+     "L4_stress": {
+      "early": 16.35,
+      "late": 4.41
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.734,
+      "late": 0.78
+     },
+     "round_trip_bp": {
+      "early": 38.6,
+      "late": 34.9
+     },
+     "maker_legs_kept": 0.717
+    },
+    "s2": {
+     "L1_by_volume_only": {
+      "early": 19.02,
+      "late": 6.22
+     },
+     "L1": {
+      "early": 20.98,
+      "late": 6.64
+     },
+     "L2": {
+      "early": 17.17,
+      "late": 4.64
+     },
+     "L3": {
+      "early": 17.09,
+      "late": 4.51
+     },
+     "L4": {
+      "early": 15.66,
+      "late": 3.28
+     },
+     "L4_stress": {
+      "early": 15.38,
+      "late": 2.96
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.741,
+      "late": 0.775
+     },
+     "round_trip_bp": {
+      "early": 38.6,
+      "late": 35.0
+     },
+     "maker_legs_kept": 0.72
+    }
+   },
+   "200000": {
+    "s1": {
+     "L1_by_volume_only": {
+      "early": 21.12,
+      "late": 10.74
+     },
+     "L1": {
+      "early": 23.35,
+      "late": 11.12
+     },
+     "L2": {
+      "early": 17.19,
+      "late": 5.81
+     },
+     "L3": {
+      "early": 17.1,
+      "late": 5.69
+     },
+     "L4": {
+      "early": 15.71,
+      "late": 4.45
+     },
+     "L4_stress": {
+      "early": 15.44,
+      "late": 4.13
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.621,
+      "late": 0.65
+     },
+     "round_trip_bp": {
+      "early": 36.4,
+      "late": 33.6
+     },
+     "maker_legs_kept": 0.672
+    },
+    "s2": {
+     "L1_by_volume_only": {
+      "early": 19.71,
+      "late": 7.19
+     },
+     "L1": {
+      "early": 21.89,
+      "late": 7.6
+     },
+     "L2": {
+      "early": 16.58,
+      "late": 4.97
+     },
+     "L3": {
+      "early": 16.5,
+      "late": 4.85
+     },
+     "L4": {
+      "early": 15.09,
+      "late": 3.61
+     },
+     "L4_stress": {
+      "early": 14.82,
+      "late": 3.31
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.626,
+      "late": 0.654
+     },
+     "round_trip_bp": {
+      "early": 36.2,
+      "late": 33.7
+     },
+     "maker_legs_kept": 0.673
+    }
+   }
+  },
+  "MXVS": {
+   "10000": {
+    "s1": {
+     "L1_by_volume_only": {
+      "early": 21.58,
+      "late": 9.09
+     },
+     "L1": {
+      "early": 21.58,
+      "late": 9.09
+     },
+     "L2": {
+      "early": 21.58,
+      "late": 9.09
+     },
+     "L3": {
+      "early": 21.48,
+      "late": 9.01
+     },
+     "L4": {
+      "early": 20.05,
+      "late": 8.45
+     },
+     "L4_stress": {
+      "early": 19.78,
+      "late": 8.22
+     },
+     "stake_vs_full_scaling": {
+      "early": 1.0,
+      "late": 1.0
+     },
+     "round_trip_bp": {
+      "early": 64.1,
+      "late": 51.3
+     },
+     "maker_legs_kept": 0.897
+    },
+    "s2": {
+     "L1_by_volume_only": {
+      "early": 20.15,
+      "late": 5.89
+     },
+     "L1": {
+      "early": 20.15,
+      "late": 5.89
+     },
+     "L2": {
+      "early": 20.15,
+      "late": 5.89
+     },
+     "L3": {
+      "early": 20.05,
+      "late": 5.8
+     },
+     "L4": {
+      "early": 18.61,
+      "late": 5.3
+     },
+     "L4_stress": {
+      "early": 18.34,
+      "late": 5.08
+     },
+     "stake_vs_full_scaling": {
+      "early": 1.0,
+      "late": 1.0
+     },
+     "round_trip_bp": {
+      "early": 64.5,
+      "late": 52.0
+     },
+     "maker_legs_kept": 0.896
+    }
+   },
+   "25000": {
+    "s1": {
+     "L1_by_volume_only": {
+      "early": 23.92,
+      "late": 11.42
+     },
+     "L1": {
+      "early": 25.68,
+      "late": 12.02
+     },
+     "L2": {
+      "early": 24.1,
+      "late": 10.32
+     },
+     "L3": {
+      "early": 24.0,
+      "late": 10.22
+     },
+     "L4": {
+      "early": 22.86,
+      "late": 9.48
+     },
+     "L4_stress": {
+      "early": 22.58,
+      "late": 9.23
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.919,
+      "late": 0.95
+     },
+     "round_trip_bp": {
+      "early": 46.6,
+      "late": 42.5
+     },
+     "maker_legs_kept": 0.85
+    },
+    "s2": {
+     "L1_by_volume_only": {
+      "early": 22.45,
+      "late": 8.18
+     },
+     "L1": {
+      "early": 24.18,
+      "late": 8.78
+     },
+     "L2": {
+      "early": 22.76,
+      "late": 7.22
+     },
+     "L3": {
+      "early": 22.66,
+      "late": 7.11
+     },
+     "L4": {
+      "early": 21.49,
+      "late": 6.42
+     },
+     "L4_stress": {
+      "early": 21.22,
+      "late": 6.17
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.926,
+      "late": 0.949
+     },
+     "round_trip_bp": {
+      "early": 46.3,
+      "late": 42.7
+     },
+     "maker_legs_kept": 0.848
+    }
+   },
+   "50000": {
+    "s1": {
+     "L1_by_volume_only": {
+      "early": 24.56,
+      "late": 12.66
+     },
+     "L1": {
+      "early": 26.59,
+      "late": 13.14
+     },
+     "L2": {
+      "early": 23.85,
+      "late": 10.13
+     },
+     "L3": {
+      "early": 23.76,
+      "late": 9.99
+     },
+     "L4": {
+      "early": 22.43,
+      "late": 8.93
+     },
+     "L4_stress": {
+      "early": 22.15,
+      "late": 8.62
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.83,
+      "late": 0.891
+     },
+     "round_trip_bp": {
+      "early": 42.7,
+      "late": 38.4
+     },
+     "maker_legs_kept": 0.787
+    },
+    "s2": {
+     "L1_by_volume_only": {
+      "early": 23.07,
+      "late": 9.28
+     },
+     "L1": {
+      "early": 25.06,
+      "late": 9.84
+     },
+     "L2": {
+      "early": 22.32,
+      "late": 6.78
+     },
+     "L3": {
+      "early": 22.22,
+      "late": 6.65
+     },
+     "L4": {
+      "early": 20.85,
+      "late": 5.66
+     },
+     "L4_stress": {
+      "early": 20.56,
+      "late": 5.36
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.838,
+      "late": 0.885
+     },
+     "round_trip_bp": {
+      "early": 43.5,
+      "late": 38.9
+     },
+     "maker_legs_kept": 0.787
+    }
+   },
+   "100000": {
+    "s1": {
+     "L1_by_volume_only": {
+      "early": 25.3,
+      "late": 13.55
+     },
+     "L1": {
+      "early": 27.81,
+      "late": 13.88
+     },
+     "L2": {
+      "early": 22.4,
+      "late": 9.25
+     },
+     "L3": {
+      "early": 22.31,
+      "late": 9.1
+     },
+     "L4": {
+      "early": 20.83,
+      "late": 7.7
+     },
+     "L4_stress": {
+      "early": 20.54,
+      "late": 7.34
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.729,
+      "late": 0.796
+     },
+     "round_trip_bp": {
+      "early": 38.3,
+      "late": 35.6
+     },
+     "maker_legs_kept": 0.718
+    },
+    "s2": {
+     "L1_by_volume_only": {
+      "early": 23.78,
+      "late": 10.2
+     },
+     "L1": {
+      "early": 26.24,
+      "late": 10.58
+     },
+     "L2": {
+      "early": 20.96,
+      "late": 6.44
+     },
+     "L3": {
+      "early": 20.87,
+      "late": 6.29
+     },
+     "L4": {
+      "early": 19.36,
+      "late": 5.02
+     },
+     "L4_stress": {
+      "early": 19.06,
+      "late": 4.68
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.735,
+      "late": 0.796
+     },
+     "round_trip_bp": {
+      "early": 38.8,
+      "late": 35.5
+     },
+     "maker_legs_kept": 0.721
+    }
+   },
+   "200000": {
+    "s1": {
+     "L1_by_volume_only": {
+      "early": 26.2,
+      "late": 14.48
+     },
+     "L1": {
+      "early": 28.91,
+      "late": 14.82
+     },
+     "L2": {
+      "early": 20.49,
+      "late": 8.38
+     },
+     "L3": {
+      "early": 20.4,
+      "late": 8.24
+     },
+     "L4": {
+      "early": 18.88,
+      "late": 6.88
+     },
+     "L4_stress": {
+      "early": 18.6,
+      "late": 6.53
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.613,
+      "late": 0.666
+     },
+     "round_trip_bp": {
+      "early": 36.7,
+      "late": 34.3
+     },
+     "maker_legs_kept": 0.67
+    },
+    "s2": {
+     "L1_by_volume_only": {
+      "early": 24.64,
+      "late": 11.07
+     },
+     "L1": {
+      "early": 27.28,
+      "late": 11.47
+     },
+     "L2": {
+      "early": 19.51,
+      "late": 6.35
+     },
+     "L3": {
+      "early": 19.42,
+      "late": 6.2
+     },
+     "L4": {
+      "early": 17.89,
+      "late": 4.89
+     },
+     "L4_stress": {
+      "early": 17.6,
+      "late": 4.55
+     },
+     "stake_vs_full_scaling": {
+      "early": 0.617,
+      "late": 0.675
+     },
+     "round_trip_bp": {
+      "early": 37.5,
+      "late": 34.6
+     },
+     "maker_legs_kept": 0.671
+    }
+   }
+  }
+ },
+ "seed_mean": {
+  "MX": {
+   "10000": {
+    "L1_by_volume_only": {
+     "early": 16.0,
+     "late": 3.63
+    },
+    "L1": {
+     "early": 16.0,
+     "late": 3.63
+    },
+    "L2": {
+     "early": 16.0,
+     "late": 3.63
+    },
+    "L3": {
+     "early": 15.9,
+     "late": 3.55
+    },
+    "L4": {
+     "early": 14.75,
+     "late": 2.98
+    },
+    "L4_stress": {
+     "early": 14.5,
+     "late": 2.75
+    }
+   },
+   "25000": {
+    "L1_by_volume_only": {
+     "early": 18.12,
+     "late": 5.95
+    },
+    "L1": {
+     "early": 19.65,
+     "late": 6.55
+    },
+    "L2": {
+     "early": 19.01,
+     "late": 5.58
+    },
+    "L3": {
+     "early": 18.92,
+     "late": 5.49
+    },
+    "L4": {
+     "early": 17.83,
+     "late": 4.7
+    },
+    "L4_stress": {
+     "early": 17.56,
+     "late": 4.45
+    }
+   },
+   "50000": {
+    "L1_by_volume_only": {
+     "early": 18.87,
+     "late": 7.27
+    },
+    "L1": {
+     "early": 20.55,
+     "late": 7.64
+    },
+    "L2": {
+     "early": 18.45,
+     "late": 5.72
+    },
+    "L3": {
+     "early": 18.37,
+     "late": 5.61
+    },
+    "L4": {
+     "early": 17.11,
+     "late": 4.62
+    },
+    "L4_stress": {
+     "early": 16.83,
+     "late": 4.35
+    }
+   },
+   "100000": {
+    "L1_by_volume_only": {
+     "early": 19.73,
+     "late": 8.01
+    },
+    "L1": {
+     "early": 21.71,
+     "late": 8.42
+    },
+    "L2": {
+     "early": 17.64,
+     "late": 5.39
+    },
+    "L3": {
+     "early": 17.56,
+     "late": 5.26
+    },
+    "L4": {
+     "early": 16.14,
+     "late": 4.01
+    },
+    "L4_stress": {
+     "early": 15.87,
+     "late": 3.69
+    }
+   },
+   "200000": {
+    "L1_by_volume_only": {
+     "early": 20.41,
+     "late": 8.96
+    },
+    "L1": {
+     "early": 22.62,
+     "late": 9.36
+    },
+    "L2": {
+     "early": 16.88,
+     "late": 5.39
+    },
+    "L3": {
+     "early": 16.8,
+     "late": 5.27
+    },
+    "L4": {
+     "early": 15.4,
+     "late": 4.03
+    },
+    "L4_stress": {
+     "early": 15.13,
+     "late": 3.72
+    }
+   }
+  },
+  "MXVS": {
+   "10000": {
+    "L1_by_volume_only": {
+     "early": 20.86,
+     "late": 7.49
+    },
+    "L1": {
+     "early": 20.86,
+     "late": 7.49
+    },
+    "L2": {
+     "early": 20.86,
+     "late": 7.49
+    },
+    "L3": {
+     "early": 20.77,
+     "late": 7.4
+    },
+    "L4": {
+     "early": 19.33,
+     "late": 6.88
+    },
+    "L4_stress": {
+     "early": 19.06,
+     "late": 6.65
+    }
+   },
+   "25000": {
+    "L1_by_volume_only": {
+     "early": 23.19,
+     "late": 9.8
+    },
+    "L1": {
+     "early": 24.93,
+     "late": 10.4
+    },
+    "L2": {
+     "early": 23.43,
+     "late": 8.77
+    },
+    "L3": {
+     "early": 23.33,
+     "late": 8.67
+    },
+    "L4": {
+     "early": 22.17,
+     "late": 7.95
+    },
+    "L4_stress": {
+     "early": 21.9,
+     "late": 7.7
+    }
+   },
+   "50000": {
+    "L1_by_volume_only": {
+     "early": 23.81,
+     "late": 10.97
+    },
+    "L1": {
+     "early": 25.82,
+     "late": 11.49
+    },
+    "L2": {
+     "early": 23.09,
+     "late": 8.46
+    },
+    "L3": {
+     "early": 22.99,
+     "late": 8.32
+    },
+    "L4": {
+     "early": 21.64,
+     "late": 7.29
+    },
+    "L4_stress": {
+     "early": 21.35,
+     "late": 6.99
+    }
+   },
+   "100000": {
+    "L1_by_volume_only": {
+     "early": 24.54,
+     "late": 11.88
+    },
+    "L1": {
+     "early": 27.02,
+     "late": 12.23
+    },
+    "L2": {
+     "early": 21.68,
+     "late": 7.85
+    },
+    "L3": {
+     "early": 21.59,
+     "late": 7.7
+    },
+    "L4": {
+     "early": 20.09,
+     "late": 6.36
+    },
+    "L4_stress": {
+     "early": 19.8,
+     "late": 6.01
+    }
+   },
+   "200000": {
+    "L1_by_volume_only": {
+     "early": 25.42,
+     "late": 12.78
+    },
+    "L1": {
+     "early": 28.09,
+     "late": 13.14
+    },
+    "L2": {
+     "early": 20.0,
+     "late": 7.37
+    },
+    "L3": {
+     "early": 19.91,
+     "late": 7.22
+    },
+    "L4": {
+     "early": 18.38,
+     "late": 5.88
+    },
+    "L4_stress": {
+     "early": 18.1,
+     "late": 5.54
+    }
+   }
+  }
+ },
+ "reading": {
+  "MX": {
+   "10000": {
+    "scales": "base",
+    "floor_met_L4": false,
+    "stake": {
+     "early": 1.0,
+     "late": 1.0
+    },
+    "bp": {
+     "early": 61.8,
+     "late": 51.1
+    },
+    "maker_kept": 0.901
+   },
+   "25000": {
+    "scales": "SCALES",
+    "floor_met_L4": false,
+    "stake": {
+     "early": 0.925,
+     "late": 0.939
+    },
+    "bp": {
+     "early": 45.3,
+     "late": 42.3
+    },
+    "maker_kept": 0.841
+   },
+   "50000": {
+    "scales": "SCALES",
+    "floor_met_L4": false,
+    "stake": {
+     "early": 0.836,
+     "late": 0.873
+    },
+    "bp": {
+     "early": 42.6,
+     "late": 37.8
+    },
+    "maker_kept": 0.786
+   },
+   "100000": {
+    "scales": "SCALES",
+    "floor_met_L4": false,
+    "stake": {
+     "early": 0.734,
+     "late": 0.78
+    },
+    "bp": {
+     "early": 38.6,
+     "late": 34.9
+    },
+    "maker_kept": 0.717
+   },
+   "200000": {
+    "scales": "DOES_NOT_SCALE",
+    "floor_met_L4": false,
+    "stake": {
+     "early": 0.621,
+     "late": 0.65
+    },
+    "bp": {
+     "early": 36.4,
+     "late": 33.6
+    },
+    "maker_kept": 0.672
+   }
+  },
+  "MXVS": {
+   "10000": {
+    "scales": "base",
+    "floor_met_L4": false,
+    "stake": {
+     "early": 1.0,
+     "late": 1.0
+    },
+    "bp": {
+     "early": 64.1,
+     "late": 51.3
+    },
+    "maker_kept": 0.897
+   },
+   "25000": {
+    "scales": "SCALES",
+    "floor_met_L4": true,
+    "stake": {
+     "early": 0.919,
+     "late": 0.95
+    },
+    "bp": {
+     "early": 46.6,
+     "late": 42.5
+    },
+    "maker_kept": 0.85
+   },
+   "50000": {
+    "scales": "SCALES",
+    "floor_met_L4": true,
+    "stake": {
+     "early": 0.83,
+     "late": 0.891
+    },
+    "bp": {
+     "early": 42.7,
+     "late": 38.4
+    },
+    "maker_kept": 0.787
+   },
+   "100000": {
+    "scales": "DOES_NOT_SCALE",
+    "floor_met_L4": false,
+    "stake": {
+     "early": 0.729,
+     "late": 0.796
+    },
+    "bp": {
+     "early": 38.3,
+     "late": 35.6
+    },
+    "maker_kept": 0.718
+   },
+   "200000": {
+    "scales": "DOES_NOT_SCALE",
+    "floor_met_L4": false,
+    "stake": {
+     "early": 0.613,
+     "late": 0.666
+    },
+    "bp": {
+     "early": 36.7,
+     "late": 34.3
+    },
+    "maker_kept": 0.67
+   }
+  }
+ },
+ "binanceus_fees_only_upper_bound": {
+  "cs_aro": {
+   "trades": 930,
+   "wallet": 10000,
+   "recorded_0.10": {
+    "early": 20.65,
+    "late": 11.16
+   },
+   "promotion_0.02": {
+    "early": 22.41,
+    "late": 13.28
+   },
+   "from_2027-01-15": {
+    "early": 9.63,
+    "late": -0.68
+   },
+   "mean_taker_fee_2027_pct": {
+    "early": 0.601,
+    "late": 0.546
+   }
+  },
+  "cs_aro_r2": {
+   "trades": 930,
+   "wallet": 10000,
+   "recorded_0.10": {
+    "early": 19.68,
+    "late": 10.65
+   },
+   "promotion_0.02": {
+    "early": 21.45,
+    "late": 12.8
+   },
+   "from_2027-01-15": {
+    "early": 8.45,
+    "late": -1.3
+   },
+   "mean_taker_fee_2027_pct": {
+    "early": 0.608,
+    "late": 0.544
+   }
+  },
+  "cs_aro_all3k": {
+   "trades": 911,
+   "wallet": 10000,
+   "recorded_0.10": {
+    "early": 40.77,
+    "late": 19.6
+   },
+   "promotion_0.02": {
+    "early": 44.06,
+    "late": 23.2
+   },
+   "from_2027-01-15": {
+    "early": 25.37,
+    "late": 5.93
+   },
+   "mean_taker_fee_2027_pct": {
+    "early": 0.474,
+    "late": 0.404
+   }
+  },
+  "cs_aro_all3k_r2": {
+   "trades": 906,
+   "wallet": 10000,
+   "recorded_0.10": {
+    "early": 39.11,
+    "late": 21.3
+   },
+   "promotion_0.02": {
+    "early": 42.37,
+    "late": 24.93
+   },
+   "from_2027-01-15": {
+    "early": 23.76,
+    "late": 7.55
+   },
+   "mean_taker_fee_2027_pct": {
+    "early": 0.477,
+    "late": 0.403
+   }
+  },
+  "w_free_b150w": {
+   "trades": 982,
+   "wallet": 2500,
+   "recorded_0.10": {
+    "early": 21.21,
+    "late": 3.52
+   },
+   "promotion_0.02": {
+    "early": 23.59,
+    "late": 6.08
+   },
+   "from_2027-01-15": {
+    "early": 2.69,
+    "late": -17.56
+   },
+   "mean_taker_fee_2027_pct": {
+    "early": 0.724,
+    "late": 0.76
+   }
+  }
+ }
+}

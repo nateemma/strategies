@@ -1,0 +1,73 @@
+{
+ "MX_s1": {
+  "trades": 1214,
+  "no_log_or_bar": 0,
+  "within_cap": 1.0,
+  "at_cap": 0.134,
+  "bear": 0.286,
+  "net_max_abs_diff": 2.842170943040401e-14,
+  "pass": true
+ },
+ "MX_s2": {
+  "trades": 1214,
+  "no_log_or_bar": 0,
+  "within_cap": 1.0,
+  "at_cap": 0.132,
+  "bear": 0.286,
+  "net_max_abs_diff": 5.684341886080802e-14,
+  "pass": true
+ },
+ "MXVS_s1": {
+  "trades": 1202,
+  "no_log_or_bar": 0,
+  "within_cap": 1.0,
+  "at_cap": 0.126,
+  "bear": 0.289,
+  "net_max_abs_diff": 5.684341886080802e-14,
+  "pass": true
+ },
+ "MXVS_s2": {
+  "trades": 1199,
+  "no_log_or_bar": 0,
+  "within_cap": 1.0,
+  "at_cap": 0.119,
+  "bear": 0.289,
+  "net_max_abs_diff": 5.684341886080802e-14,
+  "pass": true
+ },
+ "depth": {
+  "SOL": {
+   "buy": [
+    0.86,
+    0.86
+   ],
+   "sell": [
+    0.87,
+    0.87
+   ]
+  },
+  "XRP": {
+   "buy": [
+    0.49,
+    0.45
+   ],
+   "sell": [
+    0.47,
+    0.51
+   ]
+  }
+ },
+ "snapshots": {
+  "ZEC": 245,
+  "XRP": 245,
+  "SOL": 245,
+  "LINK": 244,
+  "NEAR": 245,
+  "AAVE": 245,
+  "AVAX": 245,
+  "LTC": 245,
+  "BCH": 245,
+  "DOT": 245
+ },
+ "pass": true
+}

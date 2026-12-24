@@ -1,5 +1,9 @@
 # US exchange venues for this repository — survey 2026-09-06
 
+> **Fees below are out of date (2026-12-24).** Binance.US charges 0 / 0.02 % until 2027-01-15, then 0.50 / 0.90 %
+> (maker / taker, first tier; less for SOL, XRP and at higher volume); Kraken Pro starts at 0.40 / 0.80 %. Current
+> schedules with sources: `research/cost_levers/fees_20261224.json`; effect on the books: study 098.
+
 Measured, not recalled: freqtrade's own `list-exchanges` capability table, the
 `_ft_has` overrides in `freqtrade/exchange/*.py`, and live ccxt market/ticker
 data. Fee figures are ccxt's BASE tier; all venues tier down with 30-day volume.

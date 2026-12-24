@@ -1,6 +1,6 @@
 # Strategies Research Plan
 
-_Updated 23 Dec 2026. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
+_Updated 24 Dec 2026. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
 
 Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.
 
@@ -66,7 +66,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 | Candidate | Venue | Last verdict | Next check |
 |---|---|---|---|
 | HE2 + S25 + MX + volatility stake-up (096) | Kraken | KEPT, provisional: 20.9 / 7.5 %/yr vs 16.0 / 3.6 without it; 2022 -12.6 to -13.2 %. Kraken floor MET on seed means: excess +15.8 / +3.6 (1-minute); seed 2 alone misses it late | f16 (amendment 12) |
-| all3k (cs_aro, stake up to the fillable cap) | binance.us | Top binance.us book (114 pp over f00-f14, both seeds); f15 PASS 9.99 pp vs cs_aro 2.34. binance.us floor MET (provisional): excess +34.9 / +16.6 | Cost gate restatement; f16 |
+| all3k (cs_aro, stake up to the fillable cap) | binance.us | Top binance.us book (114 pp over f00-f14, both seeds); f15 PASS 9.99 pp vs cs_aro 2.34. binance.us floor MET (provisional) at 0.10 % fees: excess +34.9 / +16.6; NOT MET late at the Binance.US fees from 15 Jan 2027 (24.6 / 6.7 %/yr before spread) | Cost gate restatement; f16 |
 | g03 (Kraken model, label threshold 0.03) | Kraken | KEPT_STRONG f00-f14 (early 13.7 / late -0.1 %/yr taker); f15 FAIL. Kraken floor NOT MET: excess +6.2 / -5.5 (1-minute) | Dry-run comparison; f16 |
 | E2 maker entries on g03 | Kraken | KEPT on 15m and at 1m: +2.04 / +1.96 (seed 1), +1.94 / +1.53 (seed 2) %/yr over g03, both simulated minute by minute. Kraken floor NOT MET: excess +8.2 / -3.8 (1-minute) | f16 |
 | 057 q90 entry | binance.us | Late PASS, early not significant | f16 (pre-registered) |
@@ -94,6 +94,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 ## Recent results
 
+- **24 Dec:** Cost levers (098, re-pricing only): on Kraken a wallet of about 25k is the best size. With fill limits on, the volatility stake-up book makes 22.2 / 8.0 %/yr there against 19.3 / 6.9 at 10k; above that, thin trading volume undoes the fee saving. Binance.US ends its near-zero fees on 15 January 2027: most of our pairs then start at 0.50 % maker / 0.90 % taker, where our backtests assume 0.10 %. On fees alone all3k drops from 39.9 / 20.4 to 24.6 / 6.7 %/yr and cs_aro to 9.0 / -1.0, below the late cash floor.
 - **23 Dec:** Kraken volatility stake-up (096) KEPT, provisional: larger stakes on more volatile entries make 20.9 / 7.5 %/yr against 16.0 / 3.6, in both halves on both seeds, beating 10 of 10 and 9 of 10 random placebos; 2022 stays within the risk goals (-12.6 to -13.2 %). First book on Kraken candles over the cash floor in both halves on seed means. The late gain rests on a few trades and the idea came from the same data, so only f16 can confirm it.
 - **23 Dec:** Kraken pair test (097): the liquid Kraken pairs we do not trade earned early (+16 to +18 %/yr) and lost late (-2 to -5). Nothing to select; the current 10 pairs stay.
 - **19 Dec:** Kraken maker exits (086) KEPT on HE2 + S25: take-profit and time exits sell post-only one tick above the close, taker after 15 minutes if unfilled; 16.0 / 3.6 %/yr (was 13.5 / 3.4), 2022 still within the risk goals (-14.0 %), f15 -0.2 % (was -0.9 %). 85 % fill as maker; the 16 % that fall back sell 0.8 % below the close, which takes most of the late-half saving. The late half is still 3.3 points short of the cash floor. Candidate for f16: HE2 + S25 + MX. Kraken dry-run vs backtest: all 6 bot trades (8-19 Dec) match a 1-minute backtest, same entries, exits and reasons; the bot pays ~8 bp more on entry.
