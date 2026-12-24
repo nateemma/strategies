@@ -1,0 +1,16 @@
+{
+ "title": "099 existing regime switches on more bear markets (backlog B23). Step 1: does the model-free width book trade in the earlier bears at all?",
+ "date": "2026-12-24",
+ "user": "2026-12-22: 'yes, accept all four' (B23 among them); 2026-12-24: 'start on B23'.",
+ "label": "FEASIBILITY (step 1). No profit is read. Step 2 (S25 and past near-misses on these bears) gets its own section, written before any profit of these runs is read.",
+ "bears": "S25's own rule (Kraken BTC daily close of the day before below its 200-day average), spells split where 15+ days pass without a bear day: A 2018-03-11..2019-04-02 (385 bear days), B 2019-09-27..2020-01-28 (111), C 2020-02-27..2020-04-29 (56), D 2021-05-20..2021-08-19 (84); reference E 2021-12-14..2023-01-13 (386), the only hostile bear judged so far.",
+ "book": "w_free_b150w on Kraken 15-minute candles (NNNC_W_FREE, 150 stake, 2,500 wallet), 2018-01-01..2023-01-01 in 20 quarters. Width cut 0.0945 in every quarter (as the 2022 test). The loaded model (trained 2023-01..2026-09) does not choose entries and its exit signal is off. Pairs: the book's 10; those not yet listed are absent. ETH and BTC are left out because the model key fixes the pair list.",
+ "not_the_candidate": "This is the plain width book, not HE2+S25+MX: the crash flags need pairs that did not exist and the ARO sizer needs a model trained before 2018.",
+ "read_in_step_1": "trade counts, pairs, days, stakes; never profit, exit reason or return",
+ "gate": {
+  "bear usable": ">= 30 trades opened on its bear days, from >= 2 pairs, on >= 10 different days, median stake >= 75",
+  "GO": "A usable AND at least one of B, C, D usable; only usable bears are judged in step 2",
+  "NO_GO": "otherwise: B23 is parked with the counts"
+ },
+ "instrument": ["the model key resolves to the existing 2022-test model (nothing is trained)", "every fold log shows the Kraken data directory", "2022 quarters trade", "the exit signal is off in every fold's parameters"]
+}
