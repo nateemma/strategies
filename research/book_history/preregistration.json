@@ -20,5 +20,17 @@
   "COSTS_HIGHER / COSTS_LOWER": "otherwise, by the sign of the change in the late half",
   "reported": "cost per pair and year; cash floor and 2022 limits before and after; whether MXVS stays above MX in both halves on both seeds; whether our recordings since 2026-12-21 are typical of 2026 (median cost for 600 USD, ratio per pair)"
  },
- "limits": ["one day a month, always the 1st; month-ends and crashes are sampled by chance", "minute books cannot show how fast a book empties during a stop exit", "legs are priced against the mid at the candle's price; the backtest's fill price itself is not changed", "maker fills are not re-examined"]
+ "limits": [
+  "one day a month, always the 1st; month-ends and crashes are sampled by chance",
+  "minute books cannot show how fast a book empties during a stop exit",
+  "legs are priced against the mid at the candle's price; the backtest's fill price itself is not changed",
+  "maker fills are not re-examined"
+ ],
+ "amendment_1": {
+  "date": "2026-12-24",
+  "when": "after the download stopped and before any spread or cost was read",
+  "why": "the provider stopped the free downloads with 'data transfer limit reached', retry after 30 days (2027-01-23). Complete for all ten pairs: 2025-01..2026-12. Missing: 2022 to 2024.",
+  "part_1_now": "months from 2025-01 only, for the model, the checks and the restatement of the LATE half (f08-f14, 2024-12-21 on) and f15. Coverage is judged on these 24 months; leave-one-month-out on 2025-26. Reading: ASSUMPTION_HOLDS_LATE if the late half's seed mean moves by at most 0.5 points/yr for both books, else COSTS_HIGHER_LATE / COSTS_LOWER_LATE. Nothing is said about 2022 or the early half.",
+  "part_2_after_2027-01-23": "the missing months, from the smaller 5-level files where 5 levels hold 1,800 USD, within the provider's limit; then the original reading"
+ }
 }

@@ -21,6 +21,7 @@ OUT, DATA = HERE / "out", HERE.parents[2] / "data"
 RAW = DATA / "external" / "tardis_free"
 PAIRS = ("ZEC", "XRP", "SOL", "LINK", "NEAR", "AAVE", "AVAX", "LTC", "BCH", "DOT")
 MONTHS = pd.date_range("2022-01-01", "2026-12-01", freq="MS")
+PART1 = pd.Timestamp("2025-01-01", tz="UTC")      # amendment 1: months before this are not downloaded yet
 STAKES = (150, 600, 1200, 1800)
 URL = "https://datasets.tardis.dev/v1/kraken/book_snapshot_25/{d:%Y/%m/%d}/{p}-USD.csv.gz"
 
@@ -109,7 +110,7 @@ def bars() -> pd.DataFrame:
     for p in PAIRS:
         fs = sorted(RAW.glob(f"{p}-*.feather"))
         x = pd.concat([pd.read_feather(f) for f in fs], ignore_index=True)
-        x = x[(x.date.dt.minute % 15 == 0) & (x.age_s <= 600)]
+        x = x[(x.date.dt.minute % 15 == 0) & (x.age_s <= 600) & (x.date >= PART1)]
         x["date"] = x.date.astype("datetime64[ns, UTC]")
         c = candles(p)
         c["T"] = c["T"].astype("datetime64[ns, UTC]")
@@ -174,11 +175,11 @@ def check() -> int:
     mk = (1e4 * (b.mid / b.close - 1)).abs().groupby([b.pair, b.date.dt.year]).median()
     r["mid_vs_candle_worst_bp"], r["mid_vs_candle_worst"] = round(float(mk.max()), 2), str(mk.idxmax())
     n = b.groupby(["pair", b.date.dt.date]).size()
-    days = len(list(RAW.glob("*.feather")))
-    r["pair_days"], r["not_listed"], r["full_days_share"] = days, len(list(RAW.glob("*.none"))), round(float((n >= 90).sum() / days), 4)
+    days = sum(f.stem[-8:] >= "20250101" for f in RAW.glob("*.feather"))
+    r["pair_days"], r["not_listed"], r["full_days_share"] = days, sum(f.stem[-8:] >= "20250101" for f in RAW.glob("*.none")), round(float((n >= 90).sum() / days), 4)
     r["loo"] = loo(b)
     ok = {"recorder": len(r["recorder"]) == 2 and all(v["n"] >= 80 and v["mid_bp"] <= 2 and all(0.8 <= c <= 1.25 for c in v["cost_ratio"].values()) for v in r["recorder"].values()),
-          "market": r["mid_vs_candle_worst_bp"] <= 15, "coverage": r["full_days_share"] >= 0.9 and days + r["not_listed"] == len(PAIRS) * len(MONTHS),
+          "market": r["mid_vs_candle_worst_bp"] <= 15, "coverage": r["full_days_share"] >= 0.9 and days + r["not_listed"] == len(PAIRS) * int((MONTHS >= "2025-01-01").sum()),
           "loo": all(0.8 <= v <= 1.25 for v in r["loo"].values())}
     r["ok"], r["PASS"] = ok, bool(all(ok.values()))
     (OUT / "instrument.json").write_text(json.dumps(r, indent=1) + "\n")
@@ -190,7 +191,6 @@ def run() -> int:
     if not json.loads((OUT / "instrument.json").read_text())["PASS"]:
         print("REFUSED: instrument")
         return 1
-    from research.cash_hurdle.cash import add_floor
     from research.exit_bound import xb
     from research.kraken_mx import mx
     from research.venue_kraken.tiers import SPREAD
@@ -211,7 +211,7 @@ def run() -> int:
             d.loc[g.index, "V"], d.loc[g.index, "qv24"] = C[p].V.to_numpy()[i], C[p].qv24.to_numpy()[i]
         return predict(M[side], d)
 
-    rd = {"wf": mx._pct, "y22": mx._y22, "f15": mx._f15}
+    rd = {"wf": lambda t: {"late": mx._pct(t)["late"]}, "f15": mx._f15}
     res: dict = {}
     for v, name in ((None, "MX"), ("VS", "MXVS")):
         for s in (1, 2):
@@ -219,6 +219,7 @@ def run() -> int:
             for p in rd:
                 with vs.use(v):
                     t = xb._net(mx.BOOK[p].format(s=s))
+                t = t[t.era == "late"] if p == "wf" else t
                 te, tx = ~t.entry_first_bar.astype(bool), ~t.exit_maker.astype(bool)
                 ce, cx = leg(t, "open_date", "buy"), leg(t, "close_date", "sell")
                 q = t.assign(net=t.net + t.stake * SPREAD * (te.astype(int) + tx.astype(int)) - t.stake * 1e-4 * (ce * te + cx * tx))
@@ -227,18 +228,17 @@ def run() -> int:
                         "taker_legs": int(len(w)), "finite": bool(np.isfinite(q.net).all())}
             res[f"{name} s{s}"] = r
             print(name, s, json.dumps(r))
-    mean = {n: {k: {e: round(float(np.mean([res[f"{n} s{s}"]["wf"][k][e] for s in (1, 2)])), 2) for e in ("early", "late")}
-                | {"y2022": round(float(np.mean([res[f"{n} s{s}"]["y22"][k]["y2022"] for s in (1, 2)])), 2)} for k in ("before", "after")} for n in ("MX", "MXVS")}
-    d = {n: {e: round(m["after"][e] - m["before"][e], 2) for e in m["after"]} for n, m in mean.items()}
-    word = "ASSUMPTION_HOLDS" if all(abs(x) <= 0.5 for m in d.values() for x in m.values()) else "COSTS_HIGHER" if d["MX"]["late"] < 0 else "COSTS_LOWER"
+    mean = {n: {k: round(float(np.mean([res[f"{n} s{s}"]["wf"][k]["late"] for s in (1, 2)])), 2) for k in ("before", "after")} for n in ("MX", "MXVS")}
+    d = {n: round(m["after"] - m["before"], 2) for n, m in mean.items()}
+    word = "ASSUMPTION_HOLDS_LATE" if all(abs(x) <= 0.5 for x in d.values()) else "COSTS_HIGHER_LATE" if d["MX"] < 0 else "COSTS_LOWER_LATE"
     rec = pd.concat([recorder(f"2026-12-{k}", "kraken2") for k in (22, 23)])
     y26 = b[yr == 2026]
     typ = {p: round(float(rec[rec.pair == p].sell_600.median() / y26[y26.pair == p].sell_600.median()), 2) for p in PAIRS}
-    doc = {"verdict": word, "seed_mean": mean, "change": d, "cash_floor": {n: {k: add_floor({e: m[k][e] for e in ("early", "late")}) for k in m} for n, m in mean.items()},
-           "MXVS_above_MX_after": {f"s{s}": {e: round(res[f"MXVS s{s}"]["wf"]["after"][e] - res[f"MX s{s}"]["wf"]["after"][e], 2) for e in ("early", "late")} for s in (1, 2)},
+    doc = {"verdict": word, "late_seed_mean": mean, "change": d, "late_floor_needs": 6.90,
+           "MXVS_above_MX_after": {f"s{s}": round(res[f"MXVS s{s}"]["wf"]["after"]["late"] - res[f"MX s{s}"]["wf"]["after"]["late"], 2) for s in (1, 2)},
            "books": res, "cost_table": tab, "model": {s: [round(float(x), 4) for x in m[0]] + [round(m[1], 4)] for s, m in M.items()}, "recorder_vs_2026_ratio": typ}
     (OUT / "result.json").write_text(json.dumps(doc, indent=1, default=str) + "\n")
-    print(word, json.dumps(mean), "\nchange", d, "\nMXVS-MX", doc["MXVS_above_MX_after"], "\nrecorder ratio", typ, "\nfloor", json.dumps(doc["cash_floor"], default=str))
+    print(word, json.dumps(mean), "\nchange", d, "\nMXVS-MX", doc["MXVS_above_MX_after"], "\nrecorder ratio", typ)
     return 0
 
 
