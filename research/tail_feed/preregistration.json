@@ -1,0 +1,27 @@
+{
+ "title": "101 regime feed on loss size: can our own dip record foresee big losses? (backlog B28)",
+ "date": "2026-12-24",
+ "user": "2026-12-24: 'yes' to accepting B28 and running it before B25",
+ "label": "SCREEN (estimates from candles and existing trades; no backtest). A PASS leads to its own pre-registered arm. NOT BLIND: the idea comes from seeing in 100 that 2022's losers fell further.",
+ "written": "before any feed value, tail-by-feed split or estimate was computed",
+ "dips": "100's dips and outcome, unchanged (149 Kraken pairs, one dip per pair per 24 h, +2.2 % take-profit or the close after 24 h, minus 48 bp), plus V = std of the 64 fifteen-minute log returns up to the signal bar (096's volatility). BIG LOSS = outcome below -10 %.",
+ "feed": "for UTC day D and window w: mean of daily big-loss shares over dips entered in the w days before D and known at D 00:00 (100's timing). HIGH if above the median of the feed's own daily values from 2018-01-01 to D-1 (at least 180 values). Fewer than 5 dips, or too little history: HIGH for stakes (small stake), left out of step A.",
+ "step_A": {
+  "question": "after HIGH days, are big losses more common, also among dips of similar volatility?",
+  "raw": "mean daily big-loss share, HIGH minus LOW days",
+  "within_V": "the same difference inside each third of V (cut points from 2018-2021 dips), averaged over the three thirds with equal weight",
+  "choose": "w from 7, 30, 90: largest raw difference on 2018-2021 only",
+  "confirm": "for the chosen w: on 2022-01-01..2026-09-30 the one-sided 90 % lower bound (30-day block bootstrap, 5,000 draws, seed 0) is above zero for raw AND within_V, and raw is positive on 2023-2026 without 2022",
+  "beside": "the same for BTC below its 200-day average and for the trailing mean V of dips (HIGH by the same median rule, same w); the mean outcome in bp on HIGH and LOW days"
+ },
+ "step_B": {
+  "runs_only_if": "step A is confirmed. Otherwise the verdict is NOT_PREDICTABLE and no book estimate is computed.",
+  "ADD": "HE2+S25+MXVS (096) trades, stake x 0.5 on HIGH days on top of the book's own sizing. Rule, both seeds: net above MXVS in BOTH halves, 2022 no worse than MXVS, f15 no worse than MXVS - 0.25",
+  "SWITCH": "HE2 trades, quarter stakes when BTC is below its 200-day average AND the feed is HIGH (084's estimator). Rule, both seeds: 2022 >= -15 % after subtracting the estimator's own recorded S25 gap for that seed, drawdown <= 25 %; late >= S25 + 1.0; early >= S25 - 0.25; f15 >= S25 - 0.25",
+  "placebo": "the HIGH-day series shifted in time (circular, 200 random shifts of at least 60 days, seed 0): 2022 + early + late above 90 % of them, both seeds",
+  "PASS": "rule AND placebo"
+ },
+ "instrument": "recomputed dips equal 100's stored dips (same rows, outcomes to 1e-9); V finite on >= 99 %; the feed for 50 random days equals a direct recomputation that uses only dips entered at least 24 h before D",
+ "seen_before": "100: yearly share of dips worse than -10 %: 6.5 / 3.1 / 4.5 / 4.6 / 6.0 / 2.4 / 4.9 / 5.7 / 3.7 for 2018..2026. 2022 is not far above 2018 or 2025, so a slow feed is unlikely to separate it. 096: higher V earned more on this book, so a feed that only measures volatility would work against it.",
+ "limits": ["pairs still listed today only, so big losses are undercounted", "24-hour outcome; the book holds crash entries for up to 10 days", "trades judged many times before", "ADD keeps the fee tiers of the unscaled book"]
+}
