@@ -1,0 +1,19 @@
+{
+ "entries": 2806,
+ "dip_true_share": 1.0,
+ "s25_estimate_minus_backtest": {
+  "1": {
+   "y2022": -1.47,
+   "early": -0.05,
+   "late": 0.03,
+   "f15_total": 0.0
+  },
+  "2": {
+   "y2022": -1.6,
+   "early": -0.04,
+   "late": -0.05,
+   "f15_total": 0.0
+  }
+ },
+ "PASS": true
+}

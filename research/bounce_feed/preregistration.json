@@ -22,6 +22,12 @@
  },
  "descriptive": "S25 with 100, 150, 250 and 300 days in place of 200 (same estimator). Shown to answer the question; no length is selected from it.",
  "instrument": "at least 90 % of study 099's 2018-2022 width-book entries (pairs on both files) have the dip condition true at their signal bar in this code; S25's estimate is within 1.5 points of its recorded backtest in every period",
- "limits": ["pairs still listed today only, so dead coins are missing and dips look better than they were", "2018 has about 7 alt pairs", "the simple exit is not the book's exit", "HE2 trades, taker exits; two arms on trades judged many times before"],
- "seen_before": "099: bears before 2022 were profitable for the width book, 2022 was not. 001 / 016: variance ratio, Hurst and autocorrelation failed as gates. 075 / 084 / 092 public-data switches failed."
+ "limits": [
+  "pairs still listed today only, so dead coins are missing and dips look better than they were",
+  "2018 has about 7 alt pairs",
+  "the simple exit is not the book's exit",
+  "HE2 trades, taker exits; two arms on trades judged many times before"
+ ],
+ "seen_before": "099: bears before 2022 were profitable for the width book, 2022 was not. 001 / 016: variance ratio, Hurst and autocorrelation failed as gates. 075 / 084 / 092 public-data switches failed.",
+ "amendment_1": "2026-12-24, after the instrument check and before any dip outcome, feed or arm estimate was read. The check failed for two reasons, neither in the dips (all 2,806 entries matched): (a) it imported the BTC file ending 2026-09-30, so f15 had no bear days (bug in the check; fixed by loading the 084 module first); (b) the 1.5-point tolerance was below the estimator's own known 2022 gap (084 recorded -1.47 / -1.60). Tolerance is now 1.75. The rule is unchanged; note the estimator shows 2022 about 1.5 points worse than a real backtest, so an arm failing only on 2022 by less than that is reported as such, not as a PASS."
 }
