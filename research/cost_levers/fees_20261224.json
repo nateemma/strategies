@@ -1,0 +1,249 @@
+{
+ "retrieved": "2026-12-24",
+ "unit": "percent per side; min_usd = 30-day spot volume",
+ "kraken": {
+  "source": "https://www.kraken.com/pro/fees",
+  "note": "unchanged by volume since 2026-11-22. A tier is reached by 30-day volume OR assets held on the account (min_assets). 0.02 % off on listed discounted pairs: the list could not be read, so not applied.",
+  "tiers": [
+   {
+    "min_usd": 0,
+    "min_assets": null,
+    "maker": 0.4,
+    "taker": 0.8
+   },
+   {
+    "min_usd": 2500,
+    "min_assets": null,
+    "maker": 0.3,
+    "taker": 0.6
+   },
+   {
+    "min_usd": 10000,
+    "min_assets": 20000,
+    "maker": 0.22,
+    "taker": 0.38
+   },
+   {
+    "min_usd": 25000,
+    "min_assets": 50000,
+    "maker": 0.2,
+    "taker": 0.35
+   },
+   {
+    "min_usd": 50000,
+    "min_assets": 100000,
+    "maker": 0.15,
+    "taker": 0.3
+   },
+   {
+    "min_usd": 100000,
+    "min_assets": 200000,
+    "maker": 0.12,
+    "taker": 0.25
+   },
+   {
+    "min_usd": 250000,
+    "min_assets": 400000,
+    "maker": 0.1,
+    "taker": 0.22
+   },
+   {
+    "min_usd": 500000,
+    "min_assets": 600000,
+    "maker": 0.08,
+    "taker": 0.2
+   },
+   {
+    "min_usd": 1000000,
+    "min_assets": 1000000,
+    "maker": 0.06,
+    "taker": 0.18
+   },
+   {
+    "min_usd": 2500000,
+    "min_assets": 2500000,
+    "maker": 0.04,
+    "taker": 0.15
+   },
+   {
+    "min_usd": 5000000,
+    "min_assets": 5000000,
+    "maker": 0.02,
+    "taker": 0.12
+   },
+   {
+    "min_usd": 10000000,
+    "min_assets": 10000000,
+    "maker": 0.0,
+    "taker": 0.1
+   }
+  ]
+ },
+ "binanceus_now": {
+  "source": "https://www.binance.us/fees",
+  "note": "promotion, ends 2027-01-15 07:00 ET; all pairs except BNB/USD",
+  "maker": 0.0,
+  "taker": 0.02
+ },
+ "binanceus_2027": {
+  "source": "https://support.binance.us/en/articles/19013181-updates-to-advanced-spot-trading-fees-effective-january-15-2027",
+  "effective": "2027-01-15 07:00 ET",
+  "note": "cat2 = ETH, SOL, BNB, XRP; cat3 = every other pair the books trade; a further 5 % off when paying in BNB (not applied)",
+  "tiers": [
+   {
+    "min_usd": 0,
+    "cat2": {
+     "maker": 0.25,
+     "taker": 0.4
+    },
+    "cat3": {
+     "maker": 0.5,
+     "taker": 0.9
+    }
+   },
+   {
+    "min_usd": 10000,
+    "cat2": {
+     "maker": 0.18,
+     "taker": 0.35
+    },
+    "cat3": {
+     "maker": 0.35,
+     "taker": 0.75
+    }
+   },
+   {
+    "min_usd": 50000,
+    "cat2": {
+     "maker": 0.12,
+     "taker": 0.3
+    },
+    "cat3": {
+     "maker": 0.15,
+     "taker": 0.3
+    }
+   },
+   {
+    "min_usd": 100000,
+    "cat2": {
+     "maker": 0.1,
+     "taker": 0.15
+    },
+    "cat3": {
+     "maker": 0.1,
+     "taker": 0.2
+    }
+   },
+   {
+    "min_usd": 1000000,
+    "cat2": {
+     "maker": 0.05,
+     "taker": 0.1
+    },
+    "cat3": {
+     "maker": 0.06,
+     "taker": 0.1
+    }
+   },
+   {
+    "min_usd": 20000000,
+    "cat2": {
+     "maker": 0.01,
+     "taker": 0.05
+    },
+    "cat3": {
+     "maker": 0.015,
+     "taker": 0.06
+    }
+   },
+   {
+    "min_usd": 100000000,
+    "cat2": {
+     "maker": 0,
+     "taker": 0.03
+    },
+    "cat3": {
+     "maker": 0,
+     "taker": 0.035
+    }
+   },
+   {
+    "min_usd": 300000000,
+    "cat2": {
+     "maker": 0,
+     "taker": 0.02
+    },
+    "cat3": {
+     "maker": 0,
+     "taker": 0.025
+    }
+   },
+   {
+    "min_usd": 500000000,
+    "cat2": {
+     "maker": 0,
+     "taker": 0.015
+    },
+    "cat3": {
+     "maker": 0,
+     "taker": 0.015
+    }
+   }
+  ]
+ },
+ "gemini": {
+  "source": "https://www.gemini.com/fees/activetrader-fee-schedule",
+  "dated": "2026-09-01",
+  "note": "30-day volume or assets",
+  "tiers": [
+   {
+    "min_usd": 0,
+    "maker": 0.6,
+    "taker": 1.2
+   },
+   {
+    "min_usd": 10000,
+    "maker": 0.4,
+    "taker": 0.8
+   },
+   {
+    "min_usd": 25000,
+    "maker": 0.25,
+    "taker": 0.5
+   },
+   {
+    "min_usd": 75000,
+    "maker": 0.125,
+    "taker": 0.25
+   },
+   {
+    "min_usd": 250000,
+    "maker": 0.075,
+    "taker": 0.15
+   },
+   {
+    "min_usd": 500000,
+    "maker": 0.06,
+    "taker": 0.125
+   },
+   {
+    "min_usd": 1000000,
+    "maker": 0.05,
+    "taker": 0.1
+   }
+  ]
+ },
+ "coinbase_advanced": {
+  "source": "secondary: https://cryptodaily.co.uk/2026/09/coinbase-advanced-fees-usdc-vip-tiers (the official page refuses automated reads)",
+  "entry_tier_us": {
+   "maker": 0.5,
+   "taker": 0.9
+  }
+ },
+ "not_read": [
+  "Bitstamp (page empty)",
+  "Crypto.com Exchange (page empty)",
+  "OKX US (page empty)",
+  "Robinhood tier table (range 0.00-0.95 %)"
+ ]
+}

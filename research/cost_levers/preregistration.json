@@ -1,0 +1,42 @@
+{
+ "title": "098 cost levers (backlog B24): does a larger Kraken wallet really earn more per dollar once fills are limited, and what do the announced Binance.US fees do to the binance.us books?",
+ "date": "2026-12-24",
+ "label": "DESCRIPTIVE. Re-pricing of recorded trades; no backtest, no strategy change, no KEPT/DROPPED tier.",
+ "seen_before": [
+  "fees alone at a 50k wallet with perfect scaling: MX about 18.9 / 7.3 %/yr (backlog, 2026-12-22)",
+  "recorded 10k results of MX and MXVS",
+  "binance.us books at 0.10 % per side"
+ ],
+ "part_1_kraken_capacity": {
+  "books": "HE2+S25+MX and HE2+S25+MXVS, f00-f14, seeds 1 and 2, recorded trades at 1-minute detail",
+  "wallets": [
+   10000,
+   25000,
+   50000,
+   100000,
+   200000
+  ],
+  "stake": "b = 0.25 on S25 bear days else 1 (from the stake log). A trade already at its cap b x (signal bar quote volume / 10) cannot grow; any other grows with the wallet up to that cap. Gross profit scales with the stake.",
+  "layers": {
+   "L1": "fees only: every stake scales fully",
+   "L2": "+ the volume cap",
+   "L3": "+ taker legs pay the recorded order-book cost at their size instead of a flat 2 bp",
+   "L4": "+ a maker leg larger than 10 % of the quote volume of its 15-minute bar is charged as taker (pessimistic)"
+  },
+  "fee_tier": "best of the previous month's traded volume and assets held (= wallet); L1 is also shown by volume alone to match the backlog figure",
+  "depth": "Kraken 20-level books of the 10 pairs (recorder kraken2, from 2026-12-21); a stake is converted to today's market by the ratio of 24 h quote volume now / at the trade; cost = median over snapshots of the walk against the mid; stress = 90th percentile. SOL and XRP also have a month of recordings: used to check that these few days are typical.",
+  "instrument": [
+   "at 10k, L1 by volume alone reproduces the recorded net exactly",
+   "stakes at or below b x cap (1 % tolerance) on >= 99 % of trades",
+   "every trade has a stake log entry and a signal bar",
+   "SOL and XRP: median cost at 1,000 USD over the few days within a factor 2 of the month's"
+  ],
+  "reading": "SCALES at wallet W if L4 %/yr is at or above the same book's 10k L4 in BOTH halves on BOTH seeds; otherwise DOES_NOT_SCALE. The cash floor (late 6.90, early 8.03) is reported per wallet."
+ },
+ "part_2_binanceus_fees": {
+  "books": "cs_aro, cs_aro_all3k (10k wallet) and w_free_b150w (2.5k), recorded binance.us trades f00-f14",
+  "schedules": "as recorded (0.10 %), today's promotion (0.02 % taker), and the schedule from 2027-01-15 with the VIP level from the previous month's volume; all legs taker",
+  "limits": "fees only. Spread and price impact are NOT charged (that restatement waits for the 036 cost gate), so every figure is an upper bound."
+ },
+ "f16": "The depth recordings and the 24 h volumes used with them fall inside the f16 test window (from 2026-12-07). Only book sizes, spreads and volumes are read; no return, signal or trade of that window is computed or stored."
+}
