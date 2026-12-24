@@ -1,0 +1,27 @@
+{
+ "title": "100 our own regime feed: are dips still bouncing? (backlog B27)",
+ "date": "2026-12-24",
+ "user": "2026-12-24: 'yes' to accepting B27 and running it before B25; and 'why 200 days for BTC? Are there approaches to try and find the are-dips-still-bouncing indicator?'",
+ "label": "SCREEN (estimates from existing trades and candles; no backtest). A PASS leads to its own pre-registered arm.",
+ "written": "before any dip outcome, feed value or estimate was computed. Only file dates were looked at.",
+ "dips": "every Kraken pair on disk (kraken_universe USD pairs; kraken_f15 continues the ten book pairs after 2026-09-30), except BTC, ETH, PAXG and dollar coins. Dip = the width book's own entry: guard_metric < 0.3, bb_width >= 0.0945, signal bar quote volume >= 1,500 USD; one per pair per 24 h (first signal wins).",
+ "outcome": "buy at the next bar's open; +2.2 % if any high in the next 96 bars reaches it, else the close of the 96th bar; minus 48 bp. Known 24 hours after entry.",
+ "feed": "for UTC day D: the mean of daily mean outcomes over dips entered in the w days before D and already known at D 00:00. HOSTILE if <= 0. Fewer than 5 dips: missing = HOSTILE (keeps small stakes).",
+ "step_A": {
+  "question": "does the feed say anything about the next dips?",
+  "measure": "mean daily dip outcome on not-hostile days minus hostile days",
+  "choose": "w from 7, 30, 90 days: the largest difference on 2018-2021 only",
+  "confirm": "on 2022-01-01..2026-09-30 the chosen w has a one-sided 90 % interval above zero (30-day block bootstrap, 5,000 draws, seed 0) AND a positive difference in 2023-2026 without 2022",
+  "beside": "the same measure for BTC below its 200-day average"
+ },
+ "step_B": {
+  "arms": "with the chosen w only. FEED: quarter stakes on HOSTILE days, whatever BTC does. BOTH: quarter stakes when BTC is below its 200-day average AND the feed is HOSTILE.",
+  "estimate": "084's estimator, comparator (S25) and rule unchanged, both seeds: 2022 >= -15 % and drawdown <= 25 %; late >= S25 + 1.0; early >= S25 - 0.25; f15 >= S25 - 0.25",
+  "placebo": "the arm's hostile-day series shifted in time (circular, 200 random shifts of at least 60 days): the arm's 2022 + early + late must be above 90 % of them, both seeds",
+  "PASS": "step A confirmed AND the rule AND the placebo. Reported whatever step A says."
+ },
+ "descriptive": "S25 with 100, 150, 250 and 300 days in place of 200 (same estimator). Shown to answer the question; no length is selected from it.",
+ "instrument": "at least 90 % of study 099's 2018-2022 width-book entries (pairs on both files) have the dip condition true at their signal bar in this code; S25's estimate is within 1.5 points of its recorded backtest in every period",
+ "limits": ["pairs still listed today only, so dead coins are missing and dips look better than they were", "2018 has about 7 alt pairs", "the simple exit is not the book's exit", "HE2 trades, taker exits; two arms on trades judged many times before"],
+ "seen_before": "099: bears before 2022 were profitable for the width book, 2022 was not. 001 / 016: variance ratio, Hurst and autocorrelation failed as gates. 075 / 084 / 092 public-data switches failed."
+}
