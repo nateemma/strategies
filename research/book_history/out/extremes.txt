@@ -1,0 +1,6 @@
+V in the book sample: 90 %, 99 %, max = 0.0061 0.0104 0.0260
+measured sell 600 USD: all 2.9 bp, top 10 % V 7.3, top 1 % V 13.2
+MX 1 legs 276 beyond 99 % V: 30%, beyond max: 4% median bp 4.1 | change -0.66 with V capped at the sample's 99 % -0.19 | top 10 legs' share of cost 43% | by side {'buy': 37.0, 'sell': 104.0} | by pair % {'ZEC': 52.0, 'AVAX': 14.0, 'NEAR': 11.0}
+MX 2 legs 275 beyond 99 % V: 31%, beyond max: 4% median bp 4.1 | change -0.65 with V capped at the sample's 99 % -0.18 | top 10 legs' share of cost 43% | by side {'buy': 37.0, 'sell': 103.0} | by pair % {'ZEC': 50.0, 'AVAX': 14.0, 'NEAR': 12.0}
+MXVS 1 legs 271 beyond 99 % V: 30%, beyond max: 3% median bp 3.9 | change -0.77 with V capped at the sample's 99 % -0.2 | top 10 legs' share of cost 50% | by side {'buy': 45.0, 'sell': 114.0} | by pair % {'ZEC': 65.0, 'NEAR': 12.0, 'AAVE': 9.0}
+MXVS 2 legs 272 beyond 99 % V: 30%, beyond max: 3% median bp 3.9 | change -0.78 with V capped at the sample's 99 % -0.21 | top 10 legs' share of cost 49% | by side {'buy': 50.0, 'sell': 111.0} | by pair % {'ZEC': 61.0, 'NEAR': 14.0, 'AAVE': 9.0}

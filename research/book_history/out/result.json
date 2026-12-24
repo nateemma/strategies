@@ -1,0 +1,252 @@
+{
+ "verdict": "COSTS_HIGHER_LATE",
+ "late_seed_mean": {
+  "MX": {
+   "before": 3.63,
+   "after": 2.98
+  },
+  "MXVS": {
+   "before": 7.49,
+   "after": 6.71
+  }
+ },
+ "change": {
+  "MX": -0.65,
+  "MXVS": -0.78
+ },
+ "late_floor_needs": 6.9,
+ "MXVS_above_MX_after": {
+  "s1": 3.59,
+  "s2": 3.89
+ },
+ "books": {
+  "MX s1": {
+   "wf": {
+    "before": {
+     "late": 5.39
+    },
+    "after": {
+     "late": 4.73
+    },
+    "taker_leg_bp": 10.36,
+    "taker_legs": 276,
+    "finite": true
+   },
+   "f15": {
+    "before": {
+     "total_pct": -0.27,
+     "max_dd": 3.99
+    },
+    "after": {
+     "total_pct": -0.31,
+     "max_dd": 4.01
+    },
+    "taker_leg_bp": 3.89,
+    "taker_legs": 44,
+    "finite": true
+   }
+  },
+  "MX s2": {
+   "wf": {
+    "before": {
+     "late": 1.87
+    },
+    "after": {
+     "late": 1.22
+    },
+    "taker_leg_bp": 10.31,
+    "taker_legs": 275,
+    "finite": true
+   },
+   "f15": {
+    "before": {
+     "total_pct": -0.15,
+     "max_dd": 4.0
+    },
+    "after": {
+     "total_pct": -0.19,
+     "max_dd": 4.03
+    },
+    "taker_leg_bp": 3.9,
+    "taker_legs": 44,
+    "finite": true
+   }
+  },
+  "MXVS s1": {
+   "wf": {
+    "before": {
+     "late": 9.09
+    },
+    "after": {
+     "late": 8.32
+    },
+    "taker_leg_bp": 12.17,
+    "taker_legs": 271,
+    "finite": true
+   },
+   "f15": {
+    "before": {
+     "total_pct": 0.07,
+     "max_dd": 3.83
+    },
+    "after": {
+     "total_pct": 0.02,
+     "max_dd": 3.85
+    },
+    "taker_leg_bp": 4.25,
+    "taker_legs": 44,
+    "finite": true
+   }
+  },
+  "MXVS s2": {
+   "wf": {
+    "before": {
+     "late": 5.89
+    },
+    "after": {
+     "late": 5.11
+    },
+    "taker_leg_bp": 12.19,
+    "taker_legs": 272,
+    "finite": true
+   },
+   "f15": {
+    "before": {
+     "total_pct": 0.18,
+     "max_dd": 3.86
+    },
+    "after": {
+     "total_pct": 0.13,
+     "max_dd": 3.88
+    },
+    "taker_leg_bp": 4.26,
+    "taker_legs": 44,
+    "finite": true
+   }
+  }
+ },
+ "cost_table": {
+  "spread_bp": {
+   "AAVE 2025": 2.4,
+   "AAVE 2026": 5.0,
+   "AVAX 2025": 4.7,
+   "AVAX 2026": 7.4,
+   "BCH 2025": 2.6,
+   "BCH 2026": 5.0,
+   "DOT 2025": 1.5,
+   "DOT 2026": 4.1,
+   "LINK 2025": 2.2,
+   "LINK 2026": 2.8,
+   "LTC 2025": 1.2,
+   "LTC 2026": 2.3,
+   "NEAR 2025": 4.2,
+   "NEAR 2026": 6.6,
+   "SOL 2025": 0.7,
+   "SOL 2026": 1.2,
+   "XRP 2025": 0.0,
+   "XRP 2026": 0.5,
+   "ZEC 2025": 10.3,
+   "ZEC 2026": 5.0
+  },
+  "sell_600": {
+   "AAVE 2025": 2.0,
+   "AAVE 2026": 3.2,
+   "AVAX 2025": 2.5,
+   "AVAX 2026": 3.9,
+   "BCH 2025": 1.8,
+   "BCH 2026": 3.1,
+   "DOT 2025": 1.5,
+   "DOT 2026": 3.9,
+   "LINK 2025": 1.4,
+   "LINK 2026": 1.7,
+   "LTC 2025": 0.6,
+   "LTC 2026": 1.9,
+   "NEAR 2025": 2.9,
+   "NEAR 2026": 3.9,
+   "SOL 2025": 0.3,
+   "SOL 2026": 0.6,
+   "XRP 2025": 0.0,
+   "XRP 2026": 0.4,
+   "ZEC 2025": 7.5,
+   "ZEC 2026": 3.0
+  },
+  "sell_1800": {
+   "AAVE 2025": 2.5,
+   "AAVE 2026": 3.6,
+   "AVAX 2025": 2.7,
+   "AVAX 2026": 4.0,
+   "BCH 2025": 2.1,
+   "BCH 2026": 3.4,
+   "DOT 2025": 1.9,
+   "DOT 2026": 4.6,
+   "LINK 2025": 1.7,
+   "LINK 2026": 2.0,
+   "LTC 2025": 1.1,
+   "LTC 2026": 2.6,
+   "NEAR 2025": 3.6,
+   "NEAR 2026": 4.3,
+   "SOL 2025": 0.3,
+   "SOL 2026": 0.7,
+   "XRP 2025": 0.1,
+   "XRP 2026": 0.5,
+   "ZEC 2025": 8.9,
+   "ZEC 2026": 3.5
+  }
+ },
+ "model": {
+  "buy": [
+   0.7376,
+   -0.5365,
+   -0.0486,
+   -0.1048,
+   0.0519,
+   -0.1798,
+   0.3489,
+   -0.033,
+   -0.146,
+   -0.0895,
+   0.0,
+   0.0,
+   -0.1054,
+   0.1054,
+   0.9557,
+   0.3636,
+   -0.3577,
+   0.1386,
+   185.4198
+  ],
+  "sell": [
+   0.7092,
+   -0.5539,
+   -0.1321,
+   -0.1411,
+   0.1437,
+   -0.1352,
+   0.3498,
+   -0.0687,
+   -0.157,
+   -0.0147,
+   0.0,
+   0.0,
+   -0.1326,
+   0.1326,
+   0.817,
+   0.3919,
+   -0.3097,
+   0.1211,
+   99.0777
+  ]
+ },
+ "recorder_vs_2026_ratio": {
+  "ZEC": 1.05,
+  "XRP": 1.29,
+  "SOL": 1.39,
+  "LINK": 1.39,
+  "NEAR": 0.77,
+  "AAVE": 1.16,
+  "AVAX": 0.67,
+  "LTC": 1.24,
+  "BCH": 1.08,
+  "DOT": 1.17
+ }
+}

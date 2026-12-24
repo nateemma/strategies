@@ -1,0 +1,38 @@
+{
+ "recorder": {
+  "SOL": {
+   "n": 95,
+   "mid_bp": 1.97,
+   "cost_ratio": {
+    "buy": 1.0,
+    "sell": 0.999
+   }
+  },
+  "XRP": {
+   "n": 95,
+   "mid_bp": 2.16,
+   "cost_ratio": {
+    "buy": 1.004,
+    "sell": 0.981
+   }
+  }
+ },
+ "mid_vs_candle_worst_bp": 12.26,
+ "mid_vs_candle_worst": "('ZEC', 2025)",
+ "pair_days": 240,
+ "not_listed": 0,
+ "full_days_share": 0.9583,
+ "loo": {
+  "buy 2025-26 all": 1.069,
+  "buy 2025-26 high_V": 1.089,
+  "sell 2025-26 all": 1.027,
+  "sell 2025-26 high_V": 1.002
+ },
+ "ok": {
+  "recorder": true,
+  "market": true,
+  "coverage": true,
+  "loo": true
+ },
+ "PASS": true
+}
