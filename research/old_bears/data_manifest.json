@@ -1,0 +1,17 @@
+{
+ "folder": "user_data/data/external/daily_099 (not in git)",
+ "fetched": "2026-12-24",
+ "dxy.json": {
+  "source": "Yahoo chart API, DX-Y.NYB, daily",
+  "first": "2017-01-03",
+  "last": "2020-12-31",
+  "check": "identical to daily_084 on 253 common days",
+  "sha256": "82813c9b7748276b621f14a9fdf68f9d31283c7ce817e4f00941dbbd7c825625"
+ },
+ "eth_addr.json": {
+  "source": "CoinMetrics Community API v4, eth AdrActCnt, daily, CC BY-NC 4.0",
+  "asked": "2017-01-01 to 2021-06-30",
+  "check": "identical to the study 092 file on 181 common days",
+  "sha256": "23db32c570a2cf2d5793f6d092b354d4fc0fb6d841bd6f297e659e61da29b679"
+ }
+}

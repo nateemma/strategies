@@ -1,0 +1,443 @@
+{
+ "bears": {
+  "A": {
+   "gross": {
+    "trades": 306,
+    "mean_bp": 62.8,
+    "points": 11.53,
+    "points_without_3_worst_days": 17.98,
+    "points_without_3_best_days": 5.8
+   },
+   "net": {
+    "trades": 306,
+    "mean_bp": 14.8,
+    "points": 2.77,
+    "points_without_3_worst_days": 9.51,
+    "points_without_3_best_days": -2.21
+   },
+   "net80": {
+    "trades": 306,
+    "mean_bp": -17.2,
+    "points": -3.07,
+    "points_without_3_worst_days": 3.86,
+    "points_without_3_best_days": -7.55
+   }
+  },
+  "B": {
+   "gross": {
+    "trades": 51,
+    "mean_bp": 98.7,
+    "points": 2.91,
+    "points_without_3_worst_days": 5.23,
+    "points_without_3_best_days": 0.52
+   },
+   "net": {
+    "trades": 51,
+    "mean_bp": 50.7,
+    "points": 1.46,
+    "points_without_3_worst_days": 4.04,
+    "points_without_3_best_days": -0.54
+   },
+   "net80": {
+    "trades": 51,
+    "mean_bp": 18.7,
+    "points": 0.49,
+    "points_without_3_worst_days": 3.24,
+    "points_without_3_best_days": -1.24
+   }
+  },
+  "C": {
+   "gross": {
+    "trades": 110,
+    "mean_bp": 73.5,
+    "points": 4.82,
+    "points_without_3_worst_days": 15.76,
+    "points_without_3_best_days": -6.82
+   },
+   "net": {
+    "trades": 110,
+    "mean_bp": 25.5,
+    "points": 1.67,
+    "points_without_3_worst_days": 13.35,
+    "points_without_3_best_days": -8.74
+   },
+   "net80": {
+    "trades": 110,
+    "mean_bp": -6.5,
+    "points": -0.44,
+    "points_without_3_worst_days": 11.74,
+    "points_without_3_best_days": -10.02
+   }
+  },
+  "D": {
+   "gross": {
+    "trades": 215,
+    "mean_bp": 62.2,
+    "points": 7.9,
+    "points_without_3_worst_days": 16.57,
+    "points_without_3_best_days": 1.16
+   },
+   "net": {
+    "trades": 215,
+    "mean_bp": 14.2,
+    "points": 1.74,
+    "points_without_3_worst_days": 11.22,
+    "points_without_3_best_days": -4.0
+   },
+   "net80": {
+    "trades": 215,
+    "mean_bp": -17.8,
+    "points": -2.37,
+    "points_without_3_worst_days": 7.64,
+    "points_without_3_best_days": -7.44
+   }
+  },
+  "E": {
+   "gross": {
+    "trades": 666,
+    "mean_bp": 5.3,
+    "points": 2.37,
+    "points_without_3_worst_days": 23.92,
+    "points_without_3_best_days": -11.58
+   },
+   "net": {
+    "trades": 666,
+    "mean_bp": -42.7,
+    "points": -16.71,
+    "points_without_3_worst_days": 6.28,
+    "points_without_3_best_days": -28.74
+   },
+   "net80": {
+    "trades": 666,
+    "mean_bp": -74.7,
+    "points": -29.43,
+    "points_without_3_worst_days": -5.48,
+    "points_without_3_best_days": -40.17
+   }
+  }
+ },
+ "non_bear_days": {
+  "2018": {
+   "trades": 198,
+   "mean_bp": -67.3,
+   "points": -7.98,
+   "points_without_3_worst_days": 5.9,
+   "points_without_3_best_days": -15.68
+  },
+  "2019": {
+   "trades": 134,
+   "mean_bp": -14.8,
+   "points": -1.16,
+   "points_without_3_worst_days": 3.88,
+   "points_without_3_best_days": -4.19
+  },
+  "2020": {
+   "trades": 315,
+   "mean_bp": 36.4,
+   "points": 7.04,
+   "points_without_3_worst_days": 13.36,
+   "points_without_3_best_days": 2.24
+  },
+  "2021": {
+   "trades": 757,
+   "mean_bp": 17.3,
+   "points": 7.75,
+   "points_without_3_worst_days": 26.0,
+   "points_without_3_best_days": -1.99
+  }
+ },
+ "S25": {
+  "pooled_A_to_D": {
+   "trades": 682,
+   "mean_bp": 19.0,
+   "points": 7.63,
+   "points_without_3_worst_days": 25.78,
+   "points_without_3_best_days": -5.02
+  },
+  "hostile": [],
+  "result": "S25_COSTLY"
+ },
+ "switches": {
+  "H3_dxy": {
+   "judged_on": "ABCD",
+   "freed": {
+    "trades": 594,
+    "mean_bp": 10.1,
+    "points": 3.47,
+    "points_without_3_worst_days": 21.62,
+    "points_without_3_best_days": -9.18
+   },
+   "kept_small": {
+    "trades": 88,
+    "mean_bp": 79.1,
+    "points": 4.16,
+    "points_without_3_worst_days": 7.3,
+    "points_without_3_best_days": 1.75
+   },
+   "missing_days": 0,
+   "per_bear": {
+    "A": {
+     "freed": {
+      "trades": 245,
+      "mean_bp": 8.3,
+      "points": 1.19,
+      "points_without_3_worst_days": 7.8,
+      "points_without_3_best_days": -3.79
+     },
+     "kept_small": {
+      "trades": 61,
+      "mean_bp": 41.0,
+      "points": 1.58,
+      "points_without_3_worst_days": 4.72,
+      "points_without_3_best_days": -0.73
+     }
+    },
+    "B": {
+     "freed": {
+      "trades": 49,
+      "mean_bp": 37.4,
+      "points": 1.08,
+      "points_without_3_worst_days": 3.66,
+      "points_without_3_best_days": -0.91
+     },
+     "kept_small": {
+      "trades": 2,
+      "mean_bp": 376.8,
+      "points": 0.38,
+      "points_without_3_worst_days": 0.0,
+      "points_without_3_best_days": 0.0
+     }
+    },
+    "C": {
+     "freed": {
+      "trades": 88,
+      "mean_bp": -10.7,
+      "points": -0.56,
+      "points_without_3_worst_days": 11.12,
+      "points_without_3_best_days": -10.97
+     },
+     "kept_small": {
+      "trades": 22,
+      "mean_bp": 170.4,
+      "points": 2.23,
+      "points_without_3_worst_days": 2.0,
+      "points_without_3_best_days": 0.49
+     }
+    },
+    "D": {
+     "freed": {
+      "trades": 212,
+      "mean_bp": 14.6,
+      "points": 1.76,
+      "points_without_3_worst_days": 11.24,
+      "points_without_3_best_days": -3.97
+     },
+     "kept_small": {
+      "trades": 3,
+      "mean_bp": -13.2,
+      "points": -0.02,
+      "points_without_3_worst_days": 0.0,
+      "points_without_3_best_days": 0.0
+     }
+    },
+    "E": {
+     "freed": {
+      "trades": 208,
+      "mean_bp": -7.3,
+      "points": -0.54,
+      "points_without_3_worst_days": 9.86,
+      "points_without_3_best_days": -5.57
+     },
+     "kept_small": {
+      "trades": 458,
+      "mean_bp": -58.7,
+      "points": -16.17,
+      "points_without_3_worst_days": 3.68,
+      "points_without_3_best_days": -27.49
+     }
+    }
+   },
+   "diff_bp_10_50_90": [
+    -156.4,
+    -70.2,
+    22.6
+   ],
+   "result": "FAILS"
+  },
+  "O3_eth_addr": {
+   "judged_on": "ABCD",
+   "freed": {
+    "trades": 457,
+    "mean_bp": 22.7,
+    "points": 6.15,
+    "points_without_3_worst_days": 23.35,
+    "points_without_3_best_days": -6.47
+   },
+   "kept_small": {
+    "trades": 225,
+    "mean_bp": 11.6,
+    "points": 1.48,
+    "points_without_3_worst_days": 7.62,
+    "points_without_3_best_days": -3.5
+   },
+   "missing_days": 0,
+   "per_bear": {
+    "A": {
+     "freed": {
+      "trades": 135,
+      "mean_bp": 33.1,
+      "points": 2.73,
+      "points_without_3_worst_days": 7.24,
+      "points_without_3_best_days": 0.23
+     },
+     "kept_small": {
+      "trades": 171,
+      "mean_bp": 0.4,
+      "points": 0.04,
+      "points_without_3_worst_days": 6.19,
+      "points_without_3_best_days": -4.94
+     }
+    },
+    "B": {
+     "freed": {
+      "trades": 0,
+      "mean_bp": null,
+      "points": 0.0,
+      "points_without_3_worst_days": 0.0,
+      "points_without_3_best_days": 0.0
+     },
+     "kept_small": {
+      "trades": 51,
+      "mean_bp": 50.7,
+      "points": 1.46,
+      "points_without_3_worst_days": 4.04,
+      "points_without_3_best_days": -0.54
+     }
+    },
+    "C": {
+     "freed": {
+      "trades": 110,
+      "mean_bp": 25.5,
+      "points": 1.67,
+      "points_without_3_worst_days": 13.35,
+      "points_without_3_best_days": -8.74
+     },
+     "kept_small": {
+      "trades": 0,
+      "mean_bp": null,
+      "points": 0.0,
+      "points_without_3_worst_days": 0.0,
+      "points_without_3_best_days": 0.0
+     }
+    },
+    "D": {
+     "freed": {
+      "trades": 212,
+      "mean_bp": 14.6,
+      "points": 1.76,
+      "points_without_3_worst_days": 11.24,
+      "points_without_3_best_days": -3.97
+     },
+     "kept_small": {
+      "trades": 3,
+      "mean_bp": -13.2,
+      "points": -0.02,
+      "points_without_3_worst_days": 0.0,
+      "points_without_3_best_days": 0.0
+     }
+    },
+    "E": {
+     "freed": {
+      "trades": 37,
+      "mean_bp": -326.0,
+      "points": -6.87,
+      "points_without_3_worst_days": 0.27,
+      "points_without_3_best_days": -7.58
+     },
+     "kept_small": {
+      "trades": 629,
+      "mean_bp": -26.0,
+      "points": -9.84,
+      "points_without_3_worst_days": 13.15,
+      "points_without_3_best_days": -21.87
+     }
+    }
+   },
+   "diff_bp_10_50_90": [
+    -81.2,
+    12.2,
+    103.2
+   ],
+   "result": "LEANS"
+  },
+  "H5_stablecoins": {
+   "judged_on": "CD",
+   "freed": {
+    "trades": 325,
+    "mean_bp": 18.0,
+    "points": 3.4,
+    "points_without_3_worst_days": 20.6,
+    "points_without_3_best_days": -9.22
+   },
+   "kept_small": {
+    "trades": 0,
+    "mean_bp": null,
+    "points": 0.0,
+    "points_without_3_worst_days": 0.0,
+    "points_without_3_best_days": 0.0
+   },
+   "missing_days": 0,
+   "per_bear": {
+    "C": {
+     "freed": {
+      "trades": 110,
+      "mean_bp": 25.5,
+      "points": 1.67,
+      "points_without_3_worst_days": 13.35,
+      "points_without_3_best_days": -8.74
+     },
+     "kept_small": {
+      "trades": 0,
+      "mean_bp": null,
+      "points": 0.0,
+      "points_without_3_worst_days": 0.0,
+      "points_without_3_best_days": 0.0
+     }
+    },
+    "D": {
+     "freed": {
+      "trades": 215,
+      "mean_bp": 14.2,
+      "points": 1.74,
+      "points_without_3_worst_days": 11.22,
+      "points_without_3_best_days": -4.0
+     },
+     "kept_small": {
+      "trades": 0,
+      "mean_bp": null,
+      "points": 0.0,
+      "points_without_3_worst_days": 0.0,
+      "points_without_3_best_days": 0.0
+     }
+    },
+    "E": {
+     "freed": {
+      "trades": 192,
+      "mean_bp": -40.9,
+      "points": -4.77,
+      "points_without_3_worst_days": 7.68,
+      "points_without_3_best_days": -9.8
+     },
+     "kept_small": {
+      "trades": 474,
+      "mean_bp": -43.4,
+      "points": -11.94,
+      "points_without_3_worst_days": 7.31,
+      "points_without_3_best_days": -23.26
+     }
+    }
+   },
+   "result": "UNTESTABLE"
+  }
+ }
+}
