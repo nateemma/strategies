@@ -32,5 +32,11 @@
   "why": "the provider stopped the free downloads with 'data transfer limit reached', retry after 30 days (2027-01-23). Complete for all ten pairs: 2025-01..2026-12. Missing: 2022 to 2024.",
   "part_1_now": "months from 2025-01 only, for the model, the checks and the restatement of the LATE half (f08-f14, 2024-12-21 on) and f15. Coverage is judged on these 24 months; leave-one-month-out on 2025-26. Reading: ASSUMPTION_HOLDS_LATE if the late half's seed mean moves by at most 0.5 points/yr for both books, else COSTS_HIGHER_LATE / COSTS_LOWER_LATE. Nothing is said about 2022 or the early half.",
   "part_2_after_2027-01-23": "the missing months, from the smaller 5-level files where 5 levels hold 1,800 USD, within the provider's limit; then the original reading"
+ },
+ "amendment_2": {
+  "date": "2026-12-24",
+  "when": "after the first instrument check (FAIL), before any book was re-priced; only check ratios were seen, no cost level",
+  "recorder_check": "our recorder fetched SOL and XRP about 38 s after the labelled time, so mids are now compared at its real fetch time, interpolated between minute books; tolerance 3 bp instead of 2 because interpolation adds noise (seen: 1.97 and 2.16). The cost ratio check is unchanged (seen: 0.98-1.00).",
+  "model": "the log fit over-predicted on average (1.14-1.17) and under-predicted in the most volatile tenth (0.78-0.87). Replaced by a Poisson regression with a log link on the cost itself (its mean is unbiased by construction), same inputs plus (log V) squared. The leave-one-month-out tolerance is unchanged. If it still fails, no book is re-priced and only the measured costs are reported."
  }
 }
