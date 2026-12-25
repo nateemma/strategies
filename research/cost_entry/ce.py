@@ -99,14 +99,14 @@ def cost_model(start: pd.Timestamp):
     b = b[b.date < start.normalize()]
     if b.date.dt.date.nunique() < 3:
         return None
-    return {k: bh.fit(_blind(bh.long(b, k).dropna())) for k in ("buy", "sell")} | {"last": b.date.max()}
+    return {k: bh.fit(_blind(bh.long(b, k).dropna())) for k in ("buy", "sell")} | {"last": b.date.max(), "vmax": float(b.V.max())}
 
 
 def impact(g: pd.DataFrame, start) -> tuple:
     m = cost_model(start)
     if m is None:
         return np.full(len(g), SPREAD), np.full(len(g), SPREAD)
-    d = _blind(pd.DataFrame({"V": g.V, "qv24": g.qv24, "stake": g.stake}).fillna({"V": 0.004, "qv24": 1e6}))
+    d = _blind(pd.DataFrame({"V": g.V.clip(upper=m["vmax"]), "qv24": g.qv24, "stake": g.stake}).fillna({"V": 0.004, "qv24": 1e6}))
     return bh.predict(m["buy"], d) * 1e-4, bh.predict(m["sell"], d) * 1e-4
 
 
@@ -229,13 +229,15 @@ def check() -> int:
     cm = {f: cost_model(st[f]) for f in st}
     r["order_book_days_from"] = min((f for f, m in cm.items() if m), key=lambda f: st[f])
     r["order_book_leak"] = [f for f, m in cm.items() if m and m["last"] >= st[f]]
+    c = pd.concat([plan(B[s], B[s].gross.to_numpy(), X).cost for s in SEEDS])      # amendment 1; no outcome is printed
+    r["expected_cost_pct_range"] = [round(100 * float(c.min()), 3), round(100 * float(c.max()), 3)]
     r["pass_rate"] = {}
     for rho in (0.0, 0.15, 0.30):
         z = [screen(fake(rho, k), 50)["arms"] for k in range(40)]
         r["pass_rate"][str(rho)] = {a: round(float(np.mean([x[a]["pass123"] for x in z])), 3) for a in ARMS}
         print(rho, r["pass_rate"][str(rho)], flush=True)
     pr = r["pass_rate"]
-    r["ok"] = {"net": err < 1e-9, "inputs": bad == 0, "leak": not r["order_book_leak"], "null": max(pr["0.0"].values()) <= 0.10, "planted": max(pr["0.3"].values()) >= 0.5}
+    r["ok"] = {"net": err < 1e-9, "inputs": bad == 0, "leak": not r["order_book_leak"], "cost": 0.2 <= r["expected_cost_pct_range"][0] and r["expected_cost_pct_range"][1] <= 2, "null": max(pr["0.0"].values()) <= 0.10, "planted": max(pr["0.3"].values()) >= 0.5}
     r["PASS"] = all(r["ok"].values())
     (OUT / "instrument.json").write_text(json.dumps(r, indent=1) + "\n")
     print(json.dumps(r, indent=1))
@@ -254,6 +256,22 @@ def measured(t: pd.DataFrame, m: np.ndarray, M: dict) -> float:
     return round(100 * float(n[(t.era == "late").to_numpy()].sum()) / WALLET / YEARS["late"], 2)
 
 
+def within(t: pd.DataFrame, rhat: pd.Series) -> dict:
+    """post-hoc (amendment 1): rank correlations with the realised return inside each fold, weighted by trades"""
+    out = {}
+    for e in ERAS:
+        rows = []
+        for _, ix in t[(t.period == "wf") & (t.era == e) & rhat.notna()].groupby("fold").groups.items():
+            if len(ix) < 10 or rhat[ix].nunique() < 3:
+                continue
+            a, v, y = rhat[ix].rank(), t.V[ix].rank(), t.gross[ix].rank()
+            res = a - np.polyval(np.polyfit(v, a, 1), v)
+            rows.append((len(ix), a.corr(y), v.corr(y), res.corr(y)))
+        w = np.array(rows)
+        out[e] = dict(zip(("expected_move", "volatility", "expected_move_beyond_volatility"), map(float, np.average(w[:, 1:], axis=0, weights=w[:, 0]).round(3))), folds=len(w), trades=int(w[:, 0].sum()))
+    return out
+
+
 def run() -> int:
     if not json.loads((OUT / "instrument.json").read_text())["PASS"]:
         print("REFUSED: instrument failed, no P&L read")
@@ -267,6 +285,7 @@ def run() -> int:
         doc["forecast"][f"s{s}"] = {e: {"rank_corr": round(float(d.rhat[k].corr(t.gross[k], method="spearman")), 3), "expected_pct": round(100 * float(d.rhat[k].mean()), 2),
                                         "realised_pct": round(100 * float(t.gross[k].mean()), 2), "cost_pct": round(100 * float(d.cost[k].mean()), 2)}
                                     for e, k in {**{e: (t.period == "wf") & (t.era == e) & d.rhat.notna() for e in ERAS}, "f15": (t.period == "f15") & d.rhat.notna()}.items()}
+    doc["within_fold"] = {f"s{s}": within(B[s], S["D"][(s, "full")].rhat) for s in SEEDS}
     for a in (None, *ARMS):
         for s in SEEDS:
             m = np.ones(len(B[s])) if a is None else S["m"][(s, a)]

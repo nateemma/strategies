@@ -35,5 +35,12 @@
   "the backlog's note that late trades keep about a quarter of what they earn before costs",
   "101: big dip losses only slightly foreseeable; 095: no anomaly score beats plain volatility"
  ],
- "errata": []
+ "errata": [],
+ "amendment_1": {
+  "date": "2026-12-25",
+  "written": "AFTER the first result was read (kept in out/result_before_amendment1.json: NO_GO).",
+  "why": "The first run charged absurd expected costs in fold f11 (average far above 100 %): the cost model had 9 calm order-book days and extrapolated its squared volatility term into the October 2025 crash. 47 trades of seed 1 were cut only because of it. The instrument did not test the size of the expected cost.",
+  "change": "volatility is capped at the highest value in the sampled days when predicting the expected cost; the instrument also requires every expected cost to lie between 0.2 and 2 %. Nothing else changes. The early half uses the flat 2 bp and is not touched, so rule 1 still fails there and the verdict cannot turn into GO.",
+  "added_descriptive": "post-hoc, no verdict: rank correlation with realised return inside each fold (weighted by trades) of the expected move, of volatility alone, and of the expected move after removing volatility's rank"
+ }
 }
