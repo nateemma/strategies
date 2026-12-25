@@ -1,0 +1,418 @@
+{
+ "unit": "points of a 10k wallet per year",
+ "arms": {
+  "SKIP": {
+   "gain": {
+    "s1": {
+     "early": -8.87,
+     "late": 1.84
+    },
+    "s2": {
+     "early": -8.55,
+     "late": 2.24
+    }
+   },
+   "VO_gain": {
+    "early": -8.48,
+    "late": 4.24
+   },
+   "beats_placebos": {
+    "early": 1.0,
+    "late": 0.99
+   },
+   "placebo_p10_p50_p90": {
+    "early": [
+     -19.65,
+     -16.85,
+     -14.47
+    ],
+    "late": [
+     -9.95,
+     -6.03,
+     -2.16
+    ]
+   },
+   "rules": {
+    "1_gain": false,
+    "2_placebos": true,
+    "3_beyond_volatility": false,
+    "4_2022_risk": true,
+    "5_measured_cost": true
+   },
+   "pass123": false,
+   "books": {
+    "s1": {
+     "wf": {
+      "early": 12.71,
+      "late": 10.93
+     },
+     "late_measured_cost": 10.3,
+     "y22": {
+      "quarters": {
+       "f00": -1.22,
+       "f01": -2.83,
+       "f02": 0.0,
+       "f03": -0.73
+      },
+      "y2022": -4.78,
+      "chained_dd": 9.28,
+      "risk_met": true
+     },
+     "f15": {
+      "total_pct": 1.32,
+      "max_dd": 0.67
+     },
+     "trades_cut": {
+      "early": 0.794,
+      "late": 0.74
+     },
+     "stake_kept": {
+      "early": 0.259,
+      "late": 0.457
+     },
+     "gain_equal_stake": {
+      "early": 27.49,
+      "late": 14.83
+     },
+     "stake_kept_by_fold": {
+      "f00": 0.0,
+      "f01": 0.27,
+      "f02": 0.52,
+      "f03": 0.09,
+      "f04": 0.21,
+      "f05": 0.33,
+      "f06": 0.25,
+      "f07": 0.32,
+      "f08": 0.35,
+      "f09": 0.23,
+      "f10": 0.0,
+      "f11": 0.67,
+      "f12": 0.41,
+      "f13": 0.42,
+      "f14": 0.05
+     }
+    },
+    "s2": {
+     "wf": {
+      "early": 11.61,
+      "late": 8.12
+     },
+     "late_measured_cost": 7.5,
+     "y22": {
+      "quarters": {
+       "f00": -0.83,
+       "f01": -2.98,
+       "f02": 0.0,
+       "f03": -1.8
+      },
+      "y2022": -5.61,
+      "chained_dd": 8.92,
+      "risk_met": true
+     },
+     "f15": {
+      "total_pct": 1.25,
+      "max_dd": 0.72
+     },
+     "trades_cut": {
+      "early": 0.812,
+      "late": 0.746
+     },
+     "stake_kept": {
+      "early": 0.238,
+      "late": 0.436
+     },
+     "gain_equal_stake": {
+      "early": 28.63,
+      "late": 12.73
+     },
+     "stake_kept_by_fold": {
+      "f00": 0.0,
+      "f01": 0.16,
+      "f02": 0.55,
+      "f03": 0.09,
+      "f04": 0.2,
+      "f05": 0.31,
+      "f06": 0.24,
+      "f07": 0.3,
+      "f08": 0.33,
+      "f09": 0.17,
+      "f10": 0.0,
+      "f11": 0.65,
+      "f12": 0.43,
+      "f13": 0.41,
+      "f14": 0.05
+     }
+    }
+   },
+   "GO": false
+  },
+  "SHRINK": {
+   "gain": {
+    "s1": {
+     "early": -8.76,
+     "late": 0.73
+    },
+    "s2": {
+     "early": -7.96,
+     "late": 2.07
+    }
+   },
+   "VO_gain": {
+    "early": -8.56,
+    "late": 2.08
+   },
+   "beats_placebos": {
+    "early": 1.0,
+    "late": 0.99
+   },
+   "placebo_p10_p50_p90": {
+    "early": [
+     -19.43,
+     -16.8,
+     -14.41
+    ],
+    "late": [
+     -9.5,
+     -5.95,
+     -2.41
+    ]
+   },
+   "rules": {
+    "1_gain": false,
+    "2_placebos": true,
+    "3_beyond_volatility": false,
+    "4_2022_risk": true,
+    "5_measured_cost": true
+   },
+   "pass123": false,
+   "books": {
+    "s1": {
+     "wf": {
+      "early": 12.82,
+      "late": 9.82
+     },
+     "late_measured_cost": 9.23,
+     "y22": {
+      "quarters": {
+       "f00": -1.22,
+       "f01": -2.67,
+       "f02": -0.03,
+       "f03": -1.44
+      },
+      "y2022": -5.36,
+      "chained_dd": 9.03,
+      "risk_met": true
+     },
+     "f15": {
+      "total_pct": 0.22,
+      "max_dd": 0.98
+     },
+     "trades_cut": {
+      "early": 0.883,
+      "late": 0.858
+     },
+     "stake_kept": {
+      "early": 0.266,
+      "late": 0.445
+     },
+     "gain_equal_stake": {
+      "early": 26.62,
+      "late": 12.98
+     },
+     "stake_kept_by_fold": {
+      "f00": 0.0,
+      "f01": 0.26,
+      "f02": 0.52,
+      "f03": 0.16,
+      "f04": 0.22,
+      "f05": 0.33,
+      "f06": 0.26,
+      "f07": 0.32,
+      "f08": 0.35,
+      "f09": 0.2,
+      "f10": 0.13,
+      "f11": 0.63,
+      "f12": 0.4,
+      "f13": 0.45,
+      "f14": 0.1
+     }
+    },
+    "s2": {
+     "wf": {
+      "early": 12.19,
+      "late": 7.95
+     },
+     "late_measured_cost": 7.35,
+     "y22": {
+      "quarters": {
+       "f00": -0.83,
+       "f01": -2.75,
+       "f02": -0.05,
+       "f03": -1.38
+      },
+      "y2022": -5.01,
+      "chained_dd": 8.91,
+      "risk_met": true
+     },
+     "f15": {
+      "total_pct": 0.29,
+      "max_dd": 0.99
+     },
+     "trades_cut": {
+      "early": 0.894,
+      "late": 0.86
+     },
+     "stake_kept": {
+      "early": 0.254,
+      "late": 0.427
+     },
+     "gain_equal_stake": {
+      "early": 27.84,
+      "late": 12.73
+     },
+     "stake_kept_by_fold": {
+      "f00": 0.0,
+      "f01": 0.23,
+      "f02": 0.54,
+      "f03": 0.16,
+      "f04": 0.21,
+      "f05": 0.29,
+      "f06": 0.27,
+      "f07": 0.31,
+      "f08": 0.34,
+      "f09": 0.17,
+      "f10": 0.05,
+      "f11": 0.61,
+      "f12": 0.4,
+      "f13": 0.44,
+      "f14": 0.09
+     }
+    }
+   },
+   "GO": false
+  }
+ },
+ "base": {
+  "s1": {
+   "wf": {
+    "early": 21.58,
+    "late": 9.09
+   },
+   "late_measured_cost": 8.32,
+   "y22": {
+    "quarters": {
+     "f00": -1.22,
+     "f01": -4.92,
+     "f02": -2.95,
+     "f03": -4.07
+    },
+    "y2022": -13.16,
+    "chained_dd": 13.71,
+    "risk_met": true
+   },
+   "f15": {
+    "total_pct": 0.07,
+    "max_dd": 3.83
+   }
+  },
+  "s2": {
+   "wf": {
+    "early": 20.15,
+    "late": 5.89
+   },
+   "late_measured_cost": 5.11,
+   "y22": {
+    "quarters": {
+     "f00": -0.83,
+     "f01": -5.18,
+     "f02": -2.74,
+     "f03": -3.81
+    },
+    "y2022": -12.56,
+    "chained_dd": 13.18,
+    "risk_met": true
+   },
+   "f15": {
+    "total_pct": 0.18,
+    "max_dd": 3.86
+   }
+  }
+ },
+ "forecast": {
+  "s1": {
+   "early": {
+    "rank_corr": 0.216,
+    "expected_pct": -0.28,
+    "realised_pct": 1.14,
+    "cost_pct": 0.6
+   },
+   "late": {
+    "rank_corr": 0.318,
+    "expected_pct": -0.05,
+    "realised_pct": 0.46,
+    "cost_pct": 0.51
+   },
+   "f15": {
+    "rank_corr": 0.054,
+    "expected_pct": -0.1,
+    "realised_pct": 0.07,
+    "cost_pct": 0.45
+   }
+  },
+  "s2": {
+   "early": {
+    "rank_corr": 0.198,
+    "expected_pct": -0.29,
+    "realised_pct": 1.13,
+    "cost_pct": 0.6
+   },
+   "late": {
+    "rank_corr": 0.321,
+    "expected_pct": -0.05,
+    "realised_pct": 0.46,
+    "cost_pct": 0.51
+   },
+   "f15": {
+    "rank_corr": 0.084,
+    "expected_pct": -0.08,
+    "realised_pct": 0.07,
+    "cost_pct": 0.45
+   }
+  }
+ },
+ "within_fold": {
+  "s1": {
+   "early": {
+    "expected_move": 0.207,
+    "volatility": 0.221,
+    "expected_move_beyond_volatility": 0.069,
+    "folds": 8,
+    "trades": 528
+   },
+   "late": {
+    "expected_move": 0.307,
+    "volatility": 0.294,
+    "expected_move_beyond_volatility": 0.099,
+    "folds": 6,
+    "trades": 670
+   }
+  },
+  "s2": {
+   "early": {
+    "expected_move": 0.183,
+    "volatility": 0.212,
+    "expected_move_beyond_volatility": 0.051,
+    "folds": 8,
+    "trades": 527
+   },
+   "late": {
+    "expected_move": 0.308,
+    "volatility": 0.294,
+    "expected_move_beyond_volatility": 0.102,
+    "folds": 6,
+    "trades": 668
+   }
+  }
+ },
+ "verdict": "NO_GO"
+}

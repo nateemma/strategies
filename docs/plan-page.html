@@ -137,7 +137,7 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
 </div>
 
 <script id="plan-data" type="application/json">{
- "asOf": "24 Dec 2026",
+ "asOf": "25 Dec 2026",
  "commit": "352b9178",
  "lede": "Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.",
  "draft": "DRAFT PLAN, 16 Dec. The history, status and candidates are from the research log. The plan itself is a proposal until the owner settles three questions: (1) the end state (the cash floor, spec 077, is now the minimum): live trading with real money on Kraken, at what size and by when? (2) which track is the main line and which are side bets? (3) what result would stop or switch a track?",
@@ -409,6 +409,10 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
   }
  ],
  "recent": [
+  {
+   "date": "25 Dec",
+   "text": "Cost-aware entries (103): skipping trades whose expected move is smaller than their cost does not help (early 20.9 to 12.2 %/yr, late 7.5 to 9.5). The forecast learned from 2022 is too gloomy, and it ranks trades no better than plain volatility, which the volatility-sized book already uses."
+  },
   {
    "date": "24 Dec",
    "text": "Real order-book costs (102, part 1: 2025-26): market orders cost more than the 0.02 % we assume, because the book sends them in violent markets. Late half: 3.6 to 3.0 %/yr for the candidate, 7.5 to 6.7 with volatility sizing, just under the 6.9 floor. The size is uncertain (0.2 to 0.8 points). 2022 and the early half follow after 23 Jan."

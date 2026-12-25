@@ -1,6 +1,6 @@
 # Strategies Research Plan
 
-_Updated 24 Dec 2026. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
+_Updated 25 Dec 2026. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
 
 Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.
 
@@ -94,6 +94,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 ## Recent results
 
+- **25 Dec:** Cost-aware entries (103): skipping trades whose expected move is smaller than their cost does not help (early 20.9 to 12.2 %/yr, late 7.5 to 9.5). The forecast learned from 2022 is too gloomy, and it ranks trades no better than plain volatility, which the volatility-sized book already uses.
 - **24 Dec:** Real order-book costs (102, part 1: 2025-26): market orders cost more than the 0.02 % we assume, because the book sends them in violent markets. Late half: 3.6 to 3.0 %/yr for the candidate, 7.5 to 6.7 with volatility sizing, just under the 6.9 floor. The size is uncertain (0.2 to 0.8 points). 2022 and the early half follow after 23 Jan.
 - **24 Dec:** Loss-size feed (101): big dip losses are slightly foreseeable (4.7 % of dips after bad months, 3.7 % otherwise), but too weakly to size stakes with. Halving stakes on those days costs return in both halves, and as a bear switch 2022 falls to about -22 %. The candidate is unchanged.
 - **24 Dec:** Our own regime feed (100): scoring every recent dip on 149 Kraken pairs does not tell whether the next dips will bounce, so it fails as a switch (2022 stays at -35 to -37 %). The useful finding: the crash-hold book wins 77 % of its trades in good and bad periods alike; 2022 was bad because its losers fell 11.5 % on average, against 4.3 to 6.5 % in 2023-26. The BTC 200-day average is a convention; anything from 150 to 300 days gives similar results. The candidate is unchanged.
