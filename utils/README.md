@@ -37,6 +37,12 @@ Nothing in this directory is a strategy — it's all infrastructure.
 | `TradingSignals.py` | Future-aware label generators (peak detection variants).  Selected by `TRAINING_TYPE`. |
 | `MarketRegimes.py`, `Risk.py`, `Flow.py`, `Momentum.py`, `Profit.py` | Per-task label computation for the multi-task classifiers (NNMT family). |
 
+## Optional entry guard
+
+| File | What it does |
+|---|---|
+| `CrowdAttentionGuardMixin.py` | Live / dry-run only, off by default: refuses an entry while the coin's daily mention count ([AssetFeed API](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=strategies), `ASSETFEED_API_KEY`) is far above its usual level over 7 days (`ASSETFEED_DAYS` for longer). Not tested for any effect on returns; usage in the module docstring. |
+
 ## Time-series / wavelets
 
 | File | What it does |
