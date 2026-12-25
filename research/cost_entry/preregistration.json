@@ -1,0 +1,39 @@
+{
+ "title": "103 cost-aware entries (backlog B25), stage 1: does skipping or shrinking entries whose expected move is small next to their expected cost improve the volatility-sized book (HE2+S25+MXVS)?",
+ "date": "2026-12-25",
+ "user": "2026-12-25: asked 'Shall I start B25 now, using these measured costs?' the user answered 'yes'. B25 was accepted on 2026-12-22.",
+ "label": "SCREEN on recorded trades (re-sizing, no new backtest). Not blind: f00-f14 have been judged many times. A pass only earns a real backtest arm (stage 2).",
+ "written": "before any expected-move model is fitted to real outcomes.",
+ "definitions": {
+  "expected move": "the predicted SIGNED return of the trade before any cost (profit_abs / stake + the 0.2 % the backtest charged). The size of the move, whatever its sign, is volatility, which MXVS already uses.",
+  "model": "ridge regression (penalty 10 to 10000 picked by leave-one-out error inside the pool) on seven facts known at entry, standardised on the pool and clipped at 3: log volatility (64 bars), 16-hour return, last bar's return, last bar's volume against its 64-bar median, log 24-hour quote volume, mean 16-hour return of the ten pairs, whether model and trigger disagree. No pair identity.",
+  "pool": "same seed's MXVS trades (2022, then earlier folds) CLOSED before the fold starts; fewer than 50 (2022 Q1) or a missing input: stake unchanged",
+  "expected cost": "entry fee + exit fee at the tier known that month, each leg weighted by the pool's own maker / taker shares, plus the spread-and-impact cost of the taker share. That cost is 2 bp until at least 3 sampled order-book days (102) lie before the fold start, then 102's Poisson model refitted on those days only, without pair or year terms, from volatility, 24-hour volume and stake at entry."
+ },
+ "arms": {
+  "SKIP": "no trade when expected move < expected cost",
+  "SHRINK": "stake x clip(expected move / (2 x expected cost), 0, 1): full stake only when the expected move is at least twice the cost"
+ },
+ "control": "VO: the same arm with log volatility as the only input. Shows whether anything is added beyond volatility.",
+ "placebos": "200: the arm's own multipliers in each fold rotated in time by a random offset (same offset rule for both seeds): same shares and clustering, wrong trades. A fold treated all alike gives placebos equal to the arm, so a rule that only switches whole folds cannot pass.",
+ "metric": "086 readout with fees re-tiered on the resized volume, points of a fixed 10k wallet per year, early f00-f07 / late f08-f14; gain = arm - MXVS",
+ "instrument": [
+  "own net equals the recorded MXVS net (relative 1e-9) at unchanged stakes",
+  "inputs: every input at entry unchanged when all later candles are removed or altered (60 trades)",
+  "no trade in a pool closes at or after the fold start; no order-book day at or after it",
+  "positive control on made-up outcomes (real outcomes shuffled across trades, plus a planted linear signal in two inputs): the pass rate of rules 1-3 is <= 10 % with no signal and >= 50 % for at least one arm with a planted correlation of 0.30. The pass rate at 0.15 is reported as the resolution."
+ ],
+ "rule": {
+  "GO": "an arm goes to a real backtest if: (1) gain >= +0.5 points in BOTH halves on BOTH seeds; (2) the seed-mean gain beats >= 90 % of placebos in both halves; (3) seed-mean gain above VO's in both halves; (4) 2022 loss <= 15 % and drawdown <= 25 % on both seeds; (5) late gain still > 0 on both seeds when taker legs are charged 102's measured costs",
+  "NO_GO": "otherwise",
+  "reported": "share of trades and stake cut per half, f15, 2022, rank correlation of expected with realised return out of sample, gain at equal total stake, measured-cost late result against the 6.90 floor"
+ },
+ "limits": "skipped trades free wallet and slots that this screen ignores; stage 2 would show that. 102's cost model is extrapolated for the most violent bars.",
+ "seen_before": [
+  "MXVS 20.9 / 7.5 %/yr, 2022 -13.2 / -12.6 %; MX 16.0 / 3.6",
+  "102: taker legs cost 10-12 bp stake-weighted late; MXVS late 6.71 at measured costs",
+  "the backlog's note that late trades keep about a quarter of what they earn before costs",
+  "101: big dip losses only slightly foreseeable; 095: no anomaly score beats plain volatility"
+ ],
+ "errata": []
+}
