@@ -3,6 +3,7 @@
 from datetime import date, datetime, timedelta, timezone
 from types import SimpleNamespace
 
+import http.client
 import io
 import json
 import urllib.error
@@ -133,6 +134,30 @@ def test_a_refusal_is_explained(api, caplog, status, error, message):
     assert message in caplog.text
     assert f"HTTP {status}" in caplog.text
     assert "test-key" not in caplog.text
+
+
+def test_a_cut_off_error_body_is_still_explained(api, caplog):
+    class CutOff(io.BytesIO):
+        def read(self, *args):
+            raise http.client.IncompleteRead(b"{")
+
+    api.error = urllib.error.HTTPError("https://api.assetfeed.com", 401, "refused", {}, CutOff())
+    assert _enter(_strat()) is True
+    assert "did not accept the key" in caplog.text
+
+
+def test_a_cached_spike_is_dropped_once_its_day_is_too_old(api, monkeypatch):
+    api.series = _series(QUIET + [400], end=TODAY - timedelta(days=3))
+    strat = _strat()
+    assert _enter(strat) is False
+
+    class Tomorrow(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime.now(tz) + timedelta(days=1)
+
+    monkeypatch.setattr(guard_module, "datetime", Tomorrow)
+    assert _enter(strat) is True
 
 
 def test_the_coin_is_looked_up_once_and_the_series_kept_for_a_day(api, monkeypatch):

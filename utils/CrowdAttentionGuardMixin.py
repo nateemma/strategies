@@ -28,6 +28,7 @@ To see what the guard would say now, without freqtrade:
 
 from __future__ import annotations
 
+import http.client
 import json
 import logging
 import os
@@ -44,6 +45,7 @@ logger = logging.getLogger(__name__)
 API_URL = "https://api.assetfeed.com/api/v2/"
 CACHE_SECONDS = 24 * 3600  # the data is daily
 RETRY_SECONDS = 3600
+MAX_AGE_DAYS = 3  # a latest day older than this gives no answer
 ALLOWED_DAYS = (7, 14, 30, 90, 180, 365)  # 3 days are too few to compare
 
 
@@ -64,8 +66,8 @@ def explain(error: Exception) -> str:
     try:
         detail = json.load(error)["error"]
         code = detail["code"] if isinstance(detail, dict) else detail
-    except (ValueError, KeyError, TypeError):
-        code = None
+    except (ValueError, KeyError, TypeError, OSError, http.client.HTTPException):
+        code = None  # no readable body: go by the status
     if error.code == 401 or code == "too_many_invalid_keys":
         reason = "AssetFeed did not accept the key (ASSETFEED_API_KEY)"
     elif code == "rate_limited":
@@ -94,7 +96,7 @@ def attention(series: list, today: date, spike_ratio: float = 1.5, min_mentions:
         (date.fromisoformat(p["date"]), p["value"]) for p in series if p.get("value") is not None
     )
     days = [(d, v) for d, v in days if d < today]  # today is not a full day
-    if len(days) < 5 or (today - days[-1][0]).days > 3:
+    if len(days) < 5 or (today - days[-1][0]).days > MAX_AGE_DAYS:
         return None
     day, mentions = days[-1]
     usual = median(v for _, v in days[:-1])
@@ -134,7 +136,9 @@ class CrowdAttentionGuardMixin:
         cache = self.__dict__.setdefault("_crowd_cache", {})
         cached = cache.get(symbol)
         if cached and time.monotonic() < cached[0]:
-            return cached[1]
+            today = datetime.now(timezone.utc).date()
+            if not cached[1] or (today - date.fromisoformat(cached[1]["day"])).days <= MAX_AGE_DAYS:
+                return cached[1]
         state, ttl = None, RETRY_SECONDS
         key = os.environ.get("ASSETFEED_API_KEY")
         if not key:
