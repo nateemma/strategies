@@ -1,0 +1,40 @@
+{
+ "title": "106 short side, step 1 (backlog B33): do mirrored signals (rallies fading) earn money on Binance futures after fees and funding, in both halves and in 2022, alone and together with the long book?",
+ "date": "2026-12-26",
+ "user": "2026-12-26: 'is it possible for us to add code to support shorting (maybe as a separate family based on NNNC)?'; 'yes, add both to the backlog'; 'yes, replace the cap and start B33'.",
+ "label": "SCREEN by offline replay, no freqtrade backtest and no model. PROVISIONAL. Binance global only (no US exchange allows shorts for the owner).",
+ "written": "before any short trade is simulated. Only file availability was checked.",
+ "data": "Binance USD-M perpetual 15-minute candles and funding rates for the book's 10 coins from the public archive (2021-01 to 2026-11, each candle file checked against its published checksum). BTC bear days: BTC/USDT spot daily close of the day before below its 200-day average, as 085.",
+ "signal": "the long width book mirrored: RMI-based guard_metric > -0.3 (long: < 0.3), Bollinger width > 0.035 and >= the fold's recorded cut (NNNC_CS_ARO_KN_G03.WIDTH_CUTS; 2022 and f15 use 0.0944). Indicators from the repo's own populator on the futures candles. Signal on a closed bar, entry at the next bar's open.",
+ "exits": "the book's own, mirrored: 27 % stop for 24 hours, then the ATR stop (4x, 4 to 6 %) with volume confirmation, 2.2 % take-profit at the open, 5 % ROI, the 12-hour, 24-hour and 10-day rules, overbought mirrored to oversold. Each trade is replayed on prices reflected about its entry price (P -> 2 x entry - P), which makes a short's price gain exactly a long's; research/exit_coupling/paths.py is used unchanged.",
+ "not_mirrored": "no model sizing (the models are trained on longs), no crash hold, no maker entries or exits",
+ "account": "10 slots, 900 a trade, 10,000 wallet of its own, stake at most a tenth of the signal bar's futures volume",
+ "cost": "taker 0.05 % on both legs' notional, 1 bp spread per leg; funding at every settlement in (entry, exit], on the notional then (a short receives a positive rate). Reported too: 3 bp per leg; funding set to zero",
+ "arms": {
+  "M": "the plain mirror",
+  "M25": "the mirror with the regime rule mirrored: full stake on BTC bear days, quarter stake otherwise"
+ },
+ "placebos": "100 per arm: the fold's whole signal table shifted in time (circular, one random offset of at least 1 day for all coins, seeds 0 to 99), same exits, costs and stake rule. Keeps the number and clustering of signals, breaks their timing.",
+ "together": "the arm's trades added to the recorded HE2+S25 Binance global book (085, seeds 1 and 2) on the same 10,000 account. Futures margin is assumed available; the peak of long stake plus short notional is reported.",
+ "instrument": [
+  "every candle file verified; at most 0.5 % missing bars per coin; futures and spot closes differ by at most 0.5 % at the median",
+  "the same engine run long on Binance spot reproduces the recorded cs_aro Binance global run (seed 1, 1-minute detail): at least 85 % of its entries, exits within one bar on at least 80 % of those, correlation of trade returns at least 0.95",
+  "a short on reflected synthetic prices gives exactly the long's return",
+  "no look-ahead: signals recomputed on truncated data are identical at 3 cut points per coin",
+  "P&L not read on failure"
+ ],
+ "rule": {
+  "EDGE": "(a) net > 0 early (f00-f07), late (f08-f14) and in 2022; (b) at least 90 of 100 placebos beaten in each half; (c) together with the long book, on both seeds, 2022 return is higher and the 2022 drawdown not deeper, and the 2023-26 drawdown is at most 2 points deeper",
+  "LEANS": "net > 0 in both halves, but (a) for 2022, (b) or (c) fails",
+  "NO_EDGE": "otherwise",
+  "outcome": "EDGE on any arm: a separate short family based on NNNC is proposed to the owner. LEANS: reported with what would settle it. NO_EDGE: this mirrored rule is not built; other short ideas stay open"
+ },
+ "reported": "net, before costs, cost and funding parts; trades; per fold; by coin; without the 5 best trades; f15 to 2026-11-30 (not judged); cash floor; the same engine long on the same futures candles; signals eligible both ways; placebo that keeps the width rule but ignores the RMI side",
+ "seen_before": [
+  "093: a short BTC future against bear-day entries improved 2022 by about 5.5 points and cost 0.6 to 1.1 points a year late",
+  "BTC fell about 64 % in 2022, so shorts have a tailwind there by construction; 2023-24 rose strongly",
+  "the long book on Binance global: 32.6 / 12.1 %/yr, 2022 -7.4 %"
+ ],
+ "limits": "15-minute candles (stop before target when both are hit in a bar); exchange limits, liquidation and margin calls not modelled (stop at 27 % is inside a 3x liquidation distance); 10 coins that survived to 2026, which hurts shorts if anything; two arms tested; the long cuts were chosen for longs",
+ "errata": []
+}
