@@ -36,5 +36,13 @@
   "the long book on Binance global: 32.6 / 12.1 %/yr, 2022 -7.4 %"
  ],
  "limits": "15-minute candles (stop before target when both are hit in a bar); exchange limits, liquidation and margin calls not modelled (stop at 27 % is inside a 3x liquidation distance); 10 coins that survived to 2026, which hurts shorts if anything; two arms tested; the long cuts were chosen for longs",
- "errata": []
+ "errata": [],
+ "amendment_1": {
+  "date": "2026-12-26",
+  "written": "after the first instrument check failed and before any short P&L was computed (only the old long book's trades and short trade counts were read)",
+  "what_failed": "engine check: 86.9 % of entries kept (needs 85), exits within one bar 75.0 % (needs 80), correlation 0.960 (needs 0.95). Everything else passed.",
+  "cause": "the reference was the wrong kind of run. It checks exits every minute; the replay checks every 15 minutes, so the replay was later on 25 % of matched trades and earlier on 0.1 %. Against the recorded 15-minute cs_aro run on binance.us candles (empty bars filled as freqtrade does) the same engine keeps 99.6 % of entries, 97.7 % of exits within a bar, correlation 0.9992.",
+  "change": "the engine check uses that 15-minute run, with stricter limits: entries 95 %, exits 95 %, correlation 0.99. The comparison with the 1-minute run is still reported. Nothing about signals, exits, costs, placebos or the verdict rule changes.",
+  "consequence": "the shorts are replayed on 15-minute steps, while the long book in 'together' was run on 1-minute steps; short exits may be up to a bar late"
+ }
 }

@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 KL, FU = D.EXT / "um_klines_15m", D.EXT / "um_funding"
 SYMS = D.TRADED
-MONTHS = [f"{m:%Y-%m}" for m in pd.period_range("2021-01", "2026-11", freq="M")]
+MONTHS = [str(m) for m in pd.period_range("2021-01", "2026-11", freq="M")]
 END = pd.Timestamp("2026-12-01")
 TAKER, SPREAD, WALLET = 0.0005, 0.0001, 10000.0
 BAR = pd.Timedelta(minutes=15)
@@ -113,6 +113,12 @@ def perp(s: str) -> tuple:
 @lru_cache(maxsize=None)
 def spot(s: str) -> tuple:
     return _table(pd.read_feather(D.OUT_DIR / f"{s}_USDT-15m.feather"))
+
+
+@lru_cache(maxsize=None)
+def binanceus(s: str) -> tuple:
+    d = pd.read_feather(D.DATA / "binanceus" / f"{s}_USDT-15m.feather")
+    return _table(D._fill(d[d.date >= "2021-01-01"], "15min")[0])
 
 
 # ---------------------------------------------------------------------------------------------------- book
@@ -258,6 +264,18 @@ def _reflect_test() -> float:
     return worst
 
 
+def _engine(name: str, tab) -> dict:
+    """the engine run long against a recorded freqtrade run of cs_aro, seed 1"""
+    ref = RO.M1.trades(name)
+    ref["open_date"], ref["close_date"] = (pd.to_datetime(ref[c], utc=True).dt.tz_localize(None).dt.floor("15min") for c in ("open_date", "close_date"))
+    mine = pd.concat([run_fold(f, "long", tab=tab) for f in folds("cs_aro") if f["era"] in ("early", "late")])
+    mine["pair"] = mine.pair + "/USDT"
+    j = ref.merge(mine, on=["pair", "open_date"], suffixes=("", "_m"))
+    return {"recorded": len(ref), "mine": len(mine), "entries_kept": round(len(j) / len(ref), 4),
+            "exits_within_a_bar": round(float(((j.close_date - j.close_date_m).abs() <= BAR).mean()), 4),
+            "return_corr": round(float((j.profit_abs.astype(float) / j.stake_amount.astype(float)).corr(j.ratio)), 4)}
+
+
 def check() -> int:
     r: dict = {"data": {}, "lookahead": {}}
     for s in SYMS:
@@ -274,22 +292,15 @@ def check() -> int:
             ok &= bool(np.allclose(b.gm[-500:], full[0].gm[n - 500:n], atol=1e-9) and np.allclose(bw[-500:], full[3][n - 500:n], atol=1e-9)
                        and np.allclose(b.atr[-500:], full[0].atr[n - 500:n], atol=1e-9))
         r["lookahead"][s] = ok
-    ref = RO.M1.trades("gl_cs_aro_wf_1")
-    ref["open_date"], ref["close_date"] = (pd.to_datetime(ref[c], utc=True).dt.tz_localize(None).dt.floor("15min") for c in ("open_date", "close_date"))
-    mine = pd.concat([run_fold(f, "long", tab=spot) for f in folds("cs_aro") if f["era"] in ("early", "late")])
-    mine["pair"] = mine.pair + "/USDT"
-    j = ref.merge(mine, on=["pair", "open_date"], suffixes=("", "_m"))
-    gap = (j.close_date - j.close_date_m).abs()
-    r["engine"] = {"recorded": len(ref), "mine": len(mine), "entries_kept": round(len(j) / len(ref), 4),
-                   "exits_within_a_bar": round(float((gap <= BAR).mean()), 4),
-                   "return_corr": round(float(j.profit_ratio.astype(float).corr(j.ratio)), 4)}
+    r["engine"] = _engine("src_gl_cs_aro_wf_1", binanceus)              # like for like: a 15-minute run (amendment 1)
+    r["engine_vs_1m_run"] = _engine("gl_cs_aro_wf_1", spot)             # reported only
     r["reflection_max_error"] = _reflect_test()
     # counts only: no short P&L is read here
     r["short_trades"] = {f["id"]: len(run_fold(f, "short")) for f in folds()}
     e = r["engine"]
     r["pass"] = bool(all(v["missing_share"] <= .005 and v["median_gap_to_spot"] <= .005 for v in r["data"].values())
-                     and all(r["lookahead"].values()) and e["entries_kept"] >= .85 and e["exits_within_a_bar"] >= .80
-                     and e["return_corr"] >= .95 and r["reflection_max_error"] < 1e-9)
+                     and all(r["lookahead"].values()) and e["entries_kept"] >= .95 and e["exits_within_a_bar"] >= .95
+                     and e["return_corr"] >= .99 and r["reflection_max_error"] < 1e-9)
     (OUT / "instrument.json").write_text(json.dumps(r, indent=1) + "\n")
     print(json.dumps(r, indent=1))
     return 0 if r["pass"] else 1
