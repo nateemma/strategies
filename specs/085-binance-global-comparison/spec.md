@@ -142,5 +142,6 @@ Written before any of these runs. Descriptive only: no verdict, no book is kept,
 run is repeated. (1) The volatility check looked up the 15-minute bar at the exact entry minute; entries that open inside a bar
 (1-minute detail) found none (45 of 1,208 trades in `gl_mxvt_wf_1`, every mismatch of that run). It now floors the entry time to the
 bar, as the strategy does. (2) The stake check allowed 2 % + 1 cent; `mxvt` sizes some entries to a few dollars, where rounding
-down to the coin step is more than that (15 trades of 1 to 15 USD, off by less than 0.40 USD). It now allows the larger of that and
-1 USD. The thresholds are unchanged.
+down to the coin step is more than that (15 trades of 1 to 15 USD, off by less than 0.40 USD). It now allows the larger of 2 %
+and one coin step at the trade's price. (A first version allowed a flat 1 USD and still flagged one 2022 NEAR trade per seed:
+39.58 USD at 14.253 is 2.777 coins, rounded down to 2.7, 1.10 USD less.) The other thresholds are unchanged.

@@ -35,7 +35,6 @@ from research.venue_global import books as B  # noqa: E402
 
 OUT = HERE / "out"
 WALLET = 10000
-LOT = 1.0                           # USD: rounding down to the coin step, which matters only on near-zero stakes
 PCT = vt._pct0                       # 096's percentile (vt replaces vs.percentile)
 BT_FEE = 0.001
 FEE = {"base": 0.001, "bnb": 0.00075}
@@ -129,6 +128,13 @@ def _vol_check(book: str, period: str, r: str, s: int, t: pd.DataFrame) -> dict:
     return out
 
 
+def _coin_step_usd(t: pd.DataFrame) -> pd.Series:
+    """one coin step (the finest decimal seen in the pair's own trade amounts) at each trade's price: stakes round down to it"""
+    coins = t.stake_amount / t.open_rate
+    dec = {p: next((d for d in range(9) if np.allclose(c, c.round(d), rtol=0, atol=1e-7)), 8) for p, c in coins.groupby(t.pair)}
+    return t.open_rate * t.pair.map(lambda p: 10.0 ** -dec[p])
+
+
 def check(only: list) -> int:
     data = json.loads((OUT / "data.json").read_text())
     old = json.loads((OUT / "instrument.json").read_text())["books"] if set(only) != set(B.BOOKS) else {}
@@ -164,8 +170,8 @@ def check(only: list) -> int:
                                bear_entries=int(sum(bool(x and x["bear"]) for x in rr)),
                                log_scale_mismatch=int(sum(1 for x in lg.values() if abs(
                                    x["out"] - (max(round(x["in"] * 0.25, 2), x["min"]) if x["bear"] else x["in"])) > 0.011)),
-                               trades_unmatched_or_stake_mismatch=int(sum(1 for x, st in zip(rr, t.stake_amount, strict=True)
-                                                                          if x is None or abs(st - x["out"]) > max(0.02 * x["out"] + 0.01, LOT))),
+                               trades_unmatched_or_stake_mismatch=int(sum(1 for x, st, lot in zip(rr, t.stake_amount, _coin_step_usd(t), strict=True)
+                                                                          if x is None or abs(st - x["out"]) > max(0.02 * x["out"], lot) + 0.01)),
                                maker_fill_ratio_vs_E2_1m=round(float(t.entry_first_bar.mean() / e2ref[s]), 3))
                     ok &= not (rec["held_not_crash"] or rec["crash_not_held"] or rec["held_cut_after_grace"]
                                or rec["log_scale_mismatch"] or rec["trades_unmatched_or_stake_mismatch"])
