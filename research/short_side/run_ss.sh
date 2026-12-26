@@ -6,4 +6,5 @@ export PYTHONPATH=.:evaluation:NNNC:utils
 PY=../../.venv/bin/python
 $PY -W ignore -m research.short_side.ss check > research/short_side/out/check.log 2>&1 || { echo "*** instrument failed -- no P&L read"; exit 1; }
 echo "instrument PASS"
-$PY -W ignore -m research.short_side.ss verdict
+$PY -W ignore -m research.short_side.ss workers || { echo "*** worker test failed -- no P&L read"; exit 1; }
+$PY -W ignore -m research.short_side.ss verdict || { echo "*** verdict step failed"; exit 1; }

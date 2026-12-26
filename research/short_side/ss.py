@@ -1,6 +1,6 @@
 """106 short side, step 1 (research/short_side/preregistration.json).
 
-    PYTHONPATH=.:evaluation:NNNC:utils ../../.venv/bin/python -m research.short_side.ss fetch|check|verdict
+    PYTHONPATH=.:evaluation:NNNC:utils ../../.venv/bin/python -m research.short_side.ss fetch|check|workers|verdict
 """
 from __future__ import annotations
 
@@ -9,8 +9,9 @@ import io
 import json
 import sys
 import zipfile
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from functools import lru_cache
+from multiprocessing import get_context
 from pathlib import Path
 
 import numpy as np
@@ -329,6 +330,35 @@ def _summary(d: pd.DataFrame) -> dict:
             "by_reason": {e: g.groupby("reason").net.agg(["size", "sum"]).round(0).T.to_dict() for e, g in d.groupby("era")}}
 
 
+def _warm() -> None:
+    for s in SYMS:
+        perp(s)
+
+
+def _pool() -> ProcessPoolExecutor:
+    """fresh processes (macOS kills forked copies of a threaded parent); a worker that dies raises instead of hanging"""
+    return ProcessPoolExecutor(8, mp_context=get_context("spawn"), initializer=_warm)
+
+
+def _probe(k: int) -> tuple:
+    """what a worker sees: its price tables, fold cuts and bear days, and the made-up walks of _reflect_test; no P&L"""
+    h = hashlib.sha256()
+    for s in SYMS:
+        b, vol, dates, bw = perp(s)
+        for x in (b.open, b.high, b.low, b.close, b.atr, b.rvol, b.gm, vol, dates, bw):
+            h.update(np.ascontiguousarray(x).tobytes())
+    h.update(repr([(f["id"], f["cut"]) for f in folds()] + sorted(map(str, _bear()))).encode())
+    return h.hexdigest(), _reflect_test()
+
+
+def workers() -> int:
+    with _pool() as pool:
+        got = list(pool.map(_probe, range(16)))
+    ok = set(got) == {_probe(0)} and got[0][1] < 1e-9
+    print("workers", len(got), "jobs back, same tables and engine as the parent:", ok)
+    return 0 if ok else 1
+
+
 def _pl(a) -> dict:
     arm, seed, any_side = a
     return _pct(book("short", arm, ("early", "late", "y22"), seed=seed, any_side=any_side))
@@ -353,22 +383,18 @@ def verdict() -> int:
     if not json.loads((OUT / "instrument.json").read_text())["pass"]:
         print("REFUSED: instrument failed -- no P&L read")
         return 1
-    from multiprocessing import get_context
-
     from research.cash_hurdle.cash import add_floor
 
     res: dict = {"basis": "%/yr of a 10,000 wallet in the halves, totals for 2022 and f15 (to 2026-11-30); Binance USD-M, taker 0.05 %, 1 bp spread, funding",
                  "arms": {}}
-    with get_context("fork").Pool(8) as pool:
-        for s in SYMS:
-            perp(s)
+    with _pool() as pool:
         for arm in ARMS:
             d = book("short", arm)
             r = _summary(d)
-            pl = pd.DataFrame(pool.map(_pl, [(arm, k, False) for k in range(N_PL)]))
+            pl = pd.DataFrame(list(pool.map(_pl, [(arm, k, False) for k in range(N_PL)])))
             r["placebo_beaten"] = {e: int((pl[e] < r["net"][e]).sum()) for e in pl}
             r["placebo_10_50_90"] = {e: [round(float(q), 2) for q in pl[e].quantile([.1, .5, .9])] for e in pl}
-            ws = pd.DataFrame(pool.map(_pl, [(arm, k, True) for k in range(N_PL)]))
+            ws = pd.DataFrame(list(pool.map(_pl, [(arm, k, True) for k in range(N_PL)])))
             r["same_width_any_side"] = {"beaten": {e: int((ws[e] < r["net"][e]).sum()) for e in ws},
                                         "10_50_90": {e: [round(float(q), 2) for q in ws[e].quantile([.1, .5, .9])] for e in ws}}
             r["together"] = {}
@@ -403,4 +429,4 @@ def verdict() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit({"fetch": fetch, "check": check, "verdict": verdict}[sys.argv[1]]())
+    raise SystemExit({"fetch": fetch, "check": check, "workers": workers, "verdict": verdict}[sys.argv[1]]())

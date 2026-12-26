@@ -44,5 +44,12 @@
   "cause": "the reference was the wrong kind of run. It checks exits every minute; the replay checks every 15 minutes, so the replay was later on 25 % of matched trades and earlier on 0.1 %. Against the recorded 15-minute cs_aro run on binance.us candles (empty bars filled as freqtrade does) the same engine keeps 99.6 % of entries, 97.7 % of exits within a bar, correlation 0.9992.",
   "change": "the engine check uses that 15-minute run, with stricter limits: entries 95 %, exits 95 %, correlation 0.99. The comparison with the 1-minute run is still reported. Nothing about signals, exits, costs, placebos or the verdict rule changes.",
   "consequence": "the shorts are replayed on 15-minute steps, while the long book in 'together' was run on 1-minute steps; short exits may be up to a bar late"
+ },
+ "amendment_2": {
+  "date": "2026-12-26",
+  "written": "after the verdict step hung because its worker processes crashed on start; no short P&L was computed or read",
+  "owner": "\"yes, fix the workers and restart B33\"",
+  "cause": "the workers were forked copies of a process that already ran threads, which macOS kills; the pool then waited for them for ever",
+  "change": "workers start as fresh processes, and a dead worker now stops the run with an error. A worker test (same price tables, cuts and engine result as the parent, on made-up prices) must pass first. Signals, exits, costs, placebos and the verdict rule are unchanged."
  }
 }
