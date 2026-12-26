@@ -1,0 +1,19 @@
+{
+ "trades": 61,
+ "no_decision": 0,
+ "mx_entries_kept": 0.9231,
+ "v_agree": 1.0,
+ "tilt_rho": 0.961,
+ "wallet_cut": 0,
+ "stake_total": 28370,
+ "stake_total_mx": 34646,
+ "custom_exits": 50,
+ "custom_no_post": 0,
+ "custom_unaccounted": 0,
+ "fills_at_or_before_post": 0,
+ "fills_off_post_price": 0,
+ "maker_share_of_custom": 0.8,
+ "posts_superseded_by_stop_or_roi": 1,
+ "m_agree": 1.0,
+ "ok": true
+}

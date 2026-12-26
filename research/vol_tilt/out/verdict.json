@@ -1,0 +1,402 @@
+{
+ "basis": "086 readout, fixed 10k wallet, 1-minute detail; f00-f14 %/yr per half",
+ "seeds": {
+  "s1": {
+   "VT": {
+    "wf": {
+     "early": 25.7,
+     "late": 12.29
+    },
+    "y22": {
+     "quarters": {
+      "f00": -1.22,
+      "f01": -2.99,
+      "f02": -2.53,
+      "f03": -4.99
+     },
+     "y2022": -11.73,
+     "chained_dd": 12.28,
+     "risk_met": true
+    },
+    "f15": {
+     "total_pct": 0.05,
+     "max_dd": 3.66
+    },
+    "late_measured_cost": 11.48,
+    "late_measured_cost_V_capped": 11.68,
+    "peak_stake": 11161,
+    "trades": 1187
+   },
+   "MXVS": {
+    "wf": {
+     "early": 21.58,
+     "late": 9.09
+    },
+    "y22": {
+     "quarters": {
+      "f00": -1.22,
+      "f01": -4.92,
+      "f02": -2.95,
+      "f03": -4.07
+     },
+     "y2022": -13.16,
+     "chained_dd": 13.71,
+     "risk_met": true
+    },
+    "f15": {
+     "total_pct": 0.07,
+     "max_dd": 3.83
+    },
+    "late_measured_cost": 8.32,
+    "late_measured_cost_V_capped": 8.54,
+    "peak_stake": 10678,
+    "trades": 1202
+   },
+   "MX": {
+    "wf": {
+     "early": 16.68,
+     "late": 5.39
+    },
+    "y22": {
+     "quarters": {
+      "f00": -1.22,
+      "f01": -6.3,
+      "f02": -3.37,
+      "f03": -3.11
+     },
+     "y2022": -14.0,
+     "chained_dd": 14.57,
+     "risk_met": true
+    },
+    "f15": {
+     "total_pct": -0.27,
+     "max_dd": 3.99
+    },
+    "late_measured_cost": 4.73,
+    "late_measured_cost_V_capped": 4.94,
+    "peak_stake": 9926,
+    "trades": 1214
+   },
+   "stake_ratio": {
+    "early": 1.037,
+    "late": 0.966
+   },
+   "gain": {
+    "early": 4.12,
+    "late": 3.2
+   },
+   "gain_equal_stake": {
+    "early": 3.2,
+    "late": 3.2
+   },
+   "gain_by_pair": {
+    "early": {
+     "XRP/USDT": 1.6,
+     "AAVE/USDT": 0.68,
+     "BCH/USDT": 0.38,
+     "LINK/USDT": 0.36,
+     "SOL/USDT": 0.3,
+     "NEAR/USDT": 0.29,
+     "LTC/USDT": 0.23,
+     "ZEC/USDT": 0.19,
+     "DOT/USDT": 0.08,
+     "AVAX/USDT": 0.01
+    },
+    "late": {
+     "ZEC/USDT": 1.5,
+     "AAVE/USDT": 0.84,
+     "AVAX/USDT": 0.53,
+     "DOT/USDT": 0.52,
+     "SOL/USDT": 0.49,
+     "NEAR/USDT": 0.04,
+     "LTC/USDT": -0.11,
+     "LINK/USDT": -0.16,
+     "BCH/USDT": -0.18,
+     "XRP/USDT": -0.28
+    }
+   },
+   "gain_without_best_5": {
+    "early": 2.8,
+    "late": 0.25
+   },
+   "gain_by_fold": {
+    "f00": 0.12,
+    "f01": -0.28,
+    "f02": 1.27,
+    "f03": 0.12,
+    "f04": 0.62,
+    "f05": 0.86,
+    "f06": 0.15,
+    "f07": 1.25,
+    "f08": 0.76,
+    "f09": -0.3,
+    "f10": -0.07,
+    "f11": 3.19,
+    "f12": 0.14,
+    "f13": 0.14,
+    "f14": -0.65
+   }
+  },
+  "s2": {
+   "VT": {
+    "wf": {
+     "early": 24.52,
+     "late": 10.11
+    },
+    "y22": {
+     "quarters": {
+      "f00": -0.83,
+      "f01": -3.29,
+      "f02": -2.28,
+      "f03": -4.69
+     },
+     "y2022": -11.09,
+     "chained_dd": 12.02,
+     "risk_met": true
+    },
+    "f15": {
+     "total_pct": 0.15,
+     "max_dd": 3.69
+    },
+    "late_measured_cost": 9.31,
+    "late_measured_cost_V_capped": 9.51,
+    "peak_stake": 10939,
+    "trades": 1189
+   },
+   "MXVS": {
+    "wf": {
+     "early": 20.15,
+     "late": 5.89
+    },
+    "y22": {
+     "quarters": {
+      "f00": -0.83,
+      "f01": -5.18,
+      "f02": -2.74,
+      "f03": -3.81
+     },
+     "y2022": -12.56,
+     "chained_dd": 13.18,
+     "risk_met": true
+    },
+    "f15": {
+     "total_pct": 0.18,
+     "max_dd": 3.86
+    },
+    "late_measured_cost": 5.11,
+    "late_measured_cost_V_capped": 5.33,
+    "peak_stake": 10703,
+    "trades": 1199
+   },
+   "MX": {
+    "wf": {
+     "early": 15.32,
+     "late": 1.87
+    },
+    "y22": {
+     "quarters": {
+      "f00": -0.83,
+      "f01": -6.52,
+      "f02": -3.28,
+      "f03": -2.89
+     },
+     "y2022": -13.52,
+     "chained_dd": 14.15,
+     "risk_met": true
+    },
+    "f15": {
+     "total_pct": -0.15,
+     "max_dd": 4.0
+    },
+    "late_measured_cost": 1.22,
+    "late_measured_cost_V_capped": 1.43,
+    "peak_stake": 10125,
+    "trades": 1214
+   },
+   "stake_ratio": {
+    "early": 1.034,
+    "late": 0.972
+   },
+   "gain": {
+    "early": 4.37,
+    "late": 4.22
+   },
+   "gain_equal_stake": {
+    "early": 3.56,
+    "late": 4.22
+   },
+   "gain_by_pair": {
+    "early": {
+     "XRP/USDT": 1.46,
+     "AAVE/USDT": 0.79,
+     "SOL/USDT": 0.57,
+     "DOT/USDT": 0.43,
+     "LINK/USDT": 0.38,
+     "NEAR/USDT": 0.29,
+     "ZEC/USDT": 0.23,
+     "BCH/USDT": 0.23,
+     "LTC/USDT": 0.13,
+     "AVAX/USDT": -0.13
+    },
+    "late": {
+     "ZEC/USDT": 1.27,
+     "AAVE/USDT": 1.11,
+     "DOT/USDT": 0.76,
+     "SOL/USDT": 0.5,
+     "AVAX/USDT": 0.48,
+     "NEAR/USDT": 0.25,
+     "XRP/USDT": 0.22,
+     "LINK/USDT": -0.04,
+     "LTC/USDT": -0.16,
+     "BCH/USDT": -0.18
+    }
+   },
+   "gain_without_best_5": {
+    "early": 3.13,
+    "late": 1.1
+   },
+   "gain_by_fold": {
+    "f00": 0.1,
+    "f01": -0.01,
+    "f02": 1.06,
+    "f03": 0.2,
+    "f04": 0.86,
+    "f05": 0.92,
+    "f06": 0.14,
+    "f07": 1.1,
+    "f08": 1.1,
+    "f09": -0.29,
+    "f10": -0.08,
+    "f11": 3.62,
+    "f12": 0.09,
+    "f13": 0.14,
+    "f14": -0.37
+   }
+  }
+ },
+ "placebos_s1": {
+  "early": [
+   21.51,
+   22.17,
+   22.37,
+   22.67,
+   22.68,
+   23.0,
+   23.27,
+   23.56,
+   24.31,
+   25.09
+  ],
+  "late": [
+   1.55,
+   2.33,
+   5.07,
+   6.17,
+   9.06,
+   9.12,
+   9.83,
+   10.7,
+   11.31,
+   14.1
+  ]
+ },
+ "beats_placebos": {
+  "early": 10,
+  "late": 9
+ },
+ "late_gain_without_f11": 0.31,
+ "seed_mean": {
+  "VT": {
+   "early": 25.11,
+   "late": 11.2,
+   "late_measured_cost": 10.39,
+   "late_measured_cost_V_capped": 10.59
+  },
+  "MXVS": {
+   "early": 20.86,
+   "late": 7.49,
+   "late_measured_cost": 6.71,
+   "late_measured_cost_V_capped": 6.93
+  },
+  "MX": {
+   "early": 16.0,
+   "late": 3.63,
+   "late_measured_cost": 2.98,
+   "late_measured_cost_V_capped": 3.19
+  }
+ },
+ "rules": {
+  "1_gain": true,
+  "2_equal_stake": true,
+  "3_placebos": true,
+  "4_2022_risk": true,
+  "5_measured_cost": true,
+  "6_without_f11": true
+ },
+ "tier": "KEPT",
+ "cash_floor": {
+  "VT": {
+   "margin_pts": 3.0,
+   "basis": "",
+   "halves": {
+    "early": {
+     "book_pct": 25.11,
+     "cash_pct": 5.03,
+     "excess_pts": 20.08,
+     "met": true
+    },
+    "late": {
+     "book_pct": 11.2,
+     "cash_pct": 3.9,
+     "excess_pts": 7.3,
+     "met": true
+    }
+   },
+   "met": true,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "MXVS": {
+   "margin_pts": 3.0,
+   "basis": "",
+   "halves": {
+    "early": {
+     "book_pct": 20.86,
+     "cash_pct": 5.03,
+     "excess_pts": 15.83,
+     "met": true
+    },
+    "late": {
+     "book_pct": 7.49,
+     "cash_pct": 3.9,
+     "excess_pts": 3.59,
+     "met": true
+    }
+   },
+   "met": true,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "MX": {
+   "margin_pts": 3.0,
+   "basis": "",
+   "halves": {
+    "early": {
+     "book_pct": 16.0,
+     "cash_pct": 5.03,
+     "excess_pts": 10.97,
+     "met": true
+    },
+    "late": {
+     "book_pct": 3.63,
+     "cash_pct": 3.9,
+     "excess_pts": -0.27,
+     "met": false
+    }
+   },
+   "met": false,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  }
+ }
+}
