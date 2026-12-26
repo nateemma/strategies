@@ -1,0 +1,959 @@
+{
+ "basis": "%/yr of a 10,000 wallet in the halves, totals for 2022 and f15 (to 2026-11-30); Binance USD-M, taker 0.05 %, 1 bp spread, funding",
+ "arms": {
+  "M": {
+   "net": {
+    "early": -16.89,
+    "late": -30.64,
+    "y22": -7.4,
+    "f15": -0.5
+   },
+   "gross": {
+    "early": -14.13,
+    "late": -26.02,
+    "y22": 2.45,
+    "f15": 0.45
+   },
+   "cost": {
+    "early": 3.23,
+    "late": 4.1,
+    "y22": 7.09,
+    "f15": 1.0
+   },
+   "funding": {
+    "early": 0.46,
+    "late": -0.52,
+    "y22": -2.75,
+    "f15": 0.05
+   },
+   "net_3bp": {
+    "early": -17.97,
+    "late": -32.01,
+    "y22": -9.76,
+    "f15": -0.84
+   },
+   "net_no_funding": {
+    "early": -17.36,
+    "late": -30.12,
+    "y22": -4.64,
+    "f15": -0.55
+   },
+   "net_without_5_best": {
+    "early": -18.43,
+    "late": -32.53,
+    "y22": -14.14,
+    "f15": -2.39
+   },
+   "trades": {
+    "early": 588,
+    "f15": 93,
+    "late": 653,
+    "y22": 657
+   },
+   "win_share": {
+    "early": 0.723,
+    "f15": 0.796,
+    "late": 0.717,
+    "y22": 0.769
+   },
+   "dd_2022": 19.5,
+   "dd_2023_26": 86.26,
+   "by_fold_pct": {
+    "f15_f15": -0.5,
+    "wf_f00": -2.2,
+    "wf_f01": -1.95,
+    "wf_f02": -3.11,
+    "wf_f03": 6.21,
+    "wf_f04": -10.23,
+    "wf_f05": 4.04,
+    "wf_f06": -8.39,
+    "wf_f07": -17.66,
+    "wf_f08": -3.05,
+    "wf_f09": -3.6,
+    "wf_f10": -3.26,
+    "wf_f11": -22.16,
+    "wf_f12": -7.76,
+    "wf_f13": -3.57,
+    "wf_f14": -9.44,
+    "y22_f00": -7.98,
+    "y22_f01": 11.11,
+    "y22_f02": -5.83,
+    "y22_f03": -4.69
+   },
+   "by_coin_pct": {
+    "early": {
+     "AAVE": -6.7,
+     "AVAX": -3.67,
+     "BCH": 1.1,
+     "DOT": -2.22,
+     "LINK": -3.64,
+     "LTC": 2.73,
+     "NEAR": -2.0,
+     "SOL": -1.88,
+     "XRP": -9.18,
+     "ZEC": -7.84
+    },
+    "f15": {
+     "AAVE": 0.13,
+     "AVAX": -1.51,
+     "BCH": -1.32,
+     "DOT": -0.49,
+     "LINK": 1.03,
+     "LTC": -0.36,
+     "NEAR": 0.59,
+     "SOL": 0.51,
+     "XRP": 0.51,
+     "ZEC": 0.41
+    },
+    "late": {
+     "AAVE": -5.13,
+     "AVAX": -2.37,
+     "BCH": -3.62,
+     "DOT": -3.54,
+     "LINK": 1.13,
+     "LTC": -0.05,
+     "NEAR": -3.86,
+     "SOL": -0.65,
+     "XRP": -1.96,
+     "ZEC": -32.79
+    },
+    "y22": {
+     "AAVE": 2.78,
+     "AVAX": 1.91,
+     "BCH": -1.94,
+     "DOT": -1.89,
+     "LINK": -0.8,
+     "LTC": -1.56,
+     "NEAR": -0.66,
+     "SOL": -4.17,
+     "XRP": -1.92,
+     "ZEC": 0.84
+    }
+   },
+   "by_reason": {
+    "early": {
+     "force_exit": {
+      "size": 10.0,
+      "sum": -817.0
+     },
+     "metric_overbought": {
+      "size": 1.0,
+      "sum": 8.0
+     },
+     "roi": {
+      "size": 6.0,
+      "sum": 272.0
+     },
+     "stop": {
+      "size": 153.0,
+      "sum": -11467.0
+     },
+     "take_profit": {
+      "size": 308.0,
+      "sum": 7807.0
+     },
+     "unclog_12h": {
+      "size": 101.0,
+      "sum": 842.0
+     },
+     "unclog_1d": {
+      "size": 9.0,
+      "sum": 26.0
+     }
+    },
+    "f15": {
+     "force_exit": {
+      "size": 1.0,
+      "sum": -24.0
+     },
+     "stop": {
+      "size": 18.0,
+      "sum": -1434.0
+     },
+     "take_profit": {
+      "size": 49.0,
+      "sum": 1223.0
+     },
+     "unclog_12h": {
+      "size": 25.0,
+      "sum": 185.0
+     }
+    },
+    "late": {
+     "force_exit": {
+      "size": 3.0,
+      "sum": -218.0
+     },
+     "roi": {
+      "size": 9.0,
+      "sum": 404.0
+     },
+     "stop": {
+      "size": 180.0,
+      "sum": -14380.0
+     },
+     "take_profit": {
+      "size": 320.0,
+      "sum": 7850.0
+     },
+     "unclog_12h": {
+      "size": 129.0,
+      "sum": 1046.0
+     },
+     "unclog_1d": {
+      "size": 12.0,
+      "sum": 13.0
+     }
+    },
+    "y22": {
+     "roi": {
+      "size": 8.0,
+      "sum": 358.0
+     },
+     "stop": {
+      "size": 151.0,
+      "sum": -12350.0
+     },
+     "take_profit": {
+      "size": 377.0,
+      "sum": 10275.0
+     },
+     "unclog_12h": {
+      "size": 113.0,
+      "sum": 962.0
+     },
+     "unclog_1d": {
+      "size": 8.0,
+      "sum": 15.0
+     }
+    }
+   },
+   "placebo_beaten": {
+    "early": 0,
+    "late": 0,
+    "y22": 9
+   },
+   "placebo_10_50_90": {
+    "early": [
+     -10.79,
+     -4.83,
+     3.63
+    ],
+    "late": [
+     -18.5,
+     -7.54,
+     3.33
+    ],
+    "y22": [
+     -6.79,
+     10.23,
+     27.24
+    ]
+   },
+   "same_width_any_side": {
+    "beaten": {
+     "early": 100,
+     "late": 43,
+     "y22": 22
+    },
+    "10_50_90": {
+     "early": [
+      -34.63,
+      -31.54,
+      -28.55
+     ],
+     "late": [
+      -35.56,
+      -29.75,
+      -26.72
+     ],
+     "y22": [
+      -11.25,
+      -1.31,
+      7.52
+     ]
+    }
+   },
+   "together": {
+    "1": {
+     "long": {
+      "early": 32.56,
+      "late": 12.72,
+      "y22": -7.21
+     },
+     "both": {
+      "early": 15.67,
+      "late": -17.92,
+      "y22": -14.61
+     },
+     "dd22": [
+      10.09,
+      23.05
+     ],
+     "dd2326": [
+      10.04,
+      30.76
+     ],
+     "peak_usd": [
+      10799.0,
+      19199.0
+     ]
+    },
+    "2": {
+     "long": {
+      "early": 32.62,
+      "late": 11.42,
+      "y22": -7.56
+     },
+     "both": {
+      "early": 15.73,
+      "late": -19.22,
+      "y22": -14.95
+     },
+     "dd22": [
+      10.25,
+      23.32
+     ],
+     "dd2326": [
+      10.96,
+      31.91
+     ],
+     "peak_usd": [
+      10772.0,
+      19199.0
+     ]
+    }
+   },
+   "conditions": {
+    "a_halves": false,
+    "a_2022": false,
+    "b_placebos": false,
+    "c_together": false
+   },
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "%/yr of a 10,000 wallet in the halves, totals for 2022 and f15 (to 2026-11-30); Binance USD-M, taker 0.05 %, 1 bp spread, funding",
+    "halves": {
+     "early": {
+      "book_pct": -16.89,
+      "cash_pct": 5.03,
+      "excess_pts": -21.92,
+      "met": false
+     },
+     "late": {
+      "book_pct": -30.64,
+      "cash_pct": 3.9,
+      "excess_pts": -34.54,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   },
+   "verdict": "NO_EDGE"
+  },
+  "M25": {
+   "net": {
+    "early": -8.85,
+    "late": -19.12,
+    "y22": -7.4,
+    "f15": 1.85
+   },
+   "gross": {
+    "early": -7.73,
+    "late": -16.18,
+    "y22": 2.45,
+    "f15": 2.35
+   },
+   "cost": {
+    "early": 1.15,
+    "late": 2.44,
+    "y22": 7.09,
+    "f15": 0.52
+   },
+   "funding": {
+    "early": 0.04,
+    "late": -0.5,
+    "y22": -2.75,
+    "f15": 0.02
+   },
+   "net_3bp": {
+    "early": -9.23,
+    "late": -19.94,
+    "y22": -9.76,
+    "f15": 1.68
+   },
+   "net_no_funding": {
+    "early": -8.89,
+    "late": -18.62,
+    "y22": -4.64,
+    "f15": 1.84
+   },
+   "net_without_5_best": {
+    "early": -9.87,
+    "late": -20.64,
+    "y22": -14.14,
+    "f15": 0.45
+   },
+   "trades": {
+    "early": 588,
+    "f15": 93,
+    "late": 655,
+    "y22": 657
+   },
+   "win_share": {
+    "early": 0.723,
+    "f15": 0.796,
+    "late": 0.716,
+    "y22": 0.769
+   },
+   "dd_2022": 19.5,
+   "dd_2023_26": 50.86,
+   "by_fold_pct": {
+    "f15_f15": 1.85,
+    "wf_f00": -5.01,
+    "wf_f01": -0.49,
+    "wf_f02": -0.27,
+    "wf_f03": 1.71,
+    "wf_f04": -2.56,
+    "wf_f05": 1.01,
+    "wf_f06": -7.39,
+    "wf_f07": -4.44,
+    "wf_f08": -1.07,
+    "wf_f09": -3.66,
+    "wf_f10": -0.82,
+    "wf_f11": -10.18,
+    "wf_f12": -7.76,
+    "wf_f13": -3.57,
+    "wf_f14": -5.93,
+    "y22_f00": -7.98,
+    "y22_f01": 11.11,
+    "y22_f02": -5.83,
+    "y22_f03": -4.69
+   },
+   "by_coin_pct": {
+    "early": {
+     "AAVE": -2.87,
+     "AVAX": -3.13,
+     "BCH": 0.84,
+     "DOT": -1.39,
+     "LINK": -1.22,
+     "LTC": 0.98,
+     "NEAR": -1.31,
+     "SOL": -3.38,
+     "XRP": -2.84,
+     "ZEC": -3.13
+    },
+    "f15": {
+     "AAVE": 0.14,
+     "AVAX": -0.5,
+     "BCH": -0.17,
+     "DOT": 0.12,
+     "LINK": 0.44,
+     "LTC": 0.07,
+     "NEAR": 0.01,
+     "SOL": 0.51,
+     "XRP": 0.51,
+     "ZEC": 0.74
+    },
+    "late": {
+     "AAVE": -0.26,
+     "AVAX": -2.07,
+     "BCH": -2.04,
+     "DOT": -3.51,
+     "LINK": 0.95,
+     "LTC": -0.54,
+     "NEAR": -5.0,
+     "SOL": -0.19,
+     "XRP": -3.37,
+     "ZEC": -16.95
+    },
+    "y22": {
+     "AAVE": 2.78,
+     "AVAX": 1.91,
+     "BCH": -1.94,
+     "DOT": -1.89,
+     "LINK": -0.8,
+     "LTC": -1.56,
+     "NEAR": -0.66,
+     "SOL": -4.17,
+     "XRP": -1.92,
+     "ZEC": 0.84
+    }
+   },
+   "by_reason": {
+    "early": {
+     "force_exit": {
+      "size": 10.0,
+      "sum": -204.0
+     },
+     "metric_overbought": {
+      "size": 1.0,
+      "sum": 2.0
+     },
+     "roi": {
+      "size": 6.0,
+      "sum": 68.0
+     },
+     "stop": {
+      "size": 153.0,
+      "sum": -4547.0
+     },
+     "take_profit": {
+      "size": 308.0,
+      "sum": 2676.0
+     },
+     "unclog_12h": {
+      "size": 101.0,
+      "sum": 252.0
+     },
+     "unclog_1d": {
+      "size": 9.0,
+      "sum": 9.0
+     }
+    },
+    "f15": {
+     "force_exit": {
+      "size": 1.0,
+      "sum": -24.0
+     },
+     "stop": {
+      "size": 18.0,
+      "sum": -534.0
+     },
+     "take_profit": {
+      "size": 49.0,
+      "sum": 661.0
+     },
+     "unclog_12h": {
+      "size": 25.0,
+      "sum": 82.0
+     }
+    },
+    "late": {
+     "force_exit": {
+      "size": 3.0,
+      "sum": -55.0
+     },
+     "roi": {
+      "size": 9.0,
+      "sum": 202.0
+     },
+     "stop": {
+      "size": 181.0,
+      "sum": -8748.0
+     },
+     "take_profit": {
+      "size": 320.0,
+      "sum": 4690.0
+     },
+     "unclog_12h": {
+      "size": 130.0,
+      "sum": 602.0
+     },
+     "unclog_1d": {
+      "size": 12.0,
+      "sum": 10.0
+     }
+    },
+    "y22": {
+     "roi": {
+      "size": 8.0,
+      "sum": 358.0
+     },
+     "stop": {
+      "size": 151.0,
+      "sum": -12350.0
+     },
+     "take_profit": {
+      "size": 377.0,
+      "sum": 10275.0
+     },
+     "unclog_12h": {
+      "size": 113.0,
+      "sum": 962.0
+     },
+     "unclog_1d": {
+      "size": 8.0,
+      "sum": 15.0
+     }
+    }
+   },
+   "placebo_beaten": {
+    "early": 0,
+    "late": 1,
+    "y22": 9
+   },
+   "placebo_10_50_90": {
+    "early": [
+     -5.66,
+     -2.51,
+     0.26
+    ],
+    "late": [
+     -10.62,
+     -3.33,
+     2.09
+    ],
+    "y22": [
+     -6.79,
+     10.23,
+     27.24
+    ]
+   },
+   "same_width_any_side": {
+    "beaten": {
+     "early": 69,
+     "late": 43,
+     "y22": 22
+    },
+    "10_50_90": {
+     "early": [
+      -11.12,
+      -9.38,
+      -8.01
+     ],
+     "late": [
+      -21.88,
+      -18.8,
+      -16.14
+     ],
+     "y22": [
+      -11.25,
+      -1.31,
+      7.52
+     ]
+    }
+   },
+   "together": {
+    "1": {
+     "long": {
+      "early": 32.56,
+      "late": 12.72,
+      "y22": -7.21
+     },
+     "both": {
+      "early": 23.71,
+      "late": -6.41,
+      "y22": -14.61
+     },
+     "dd22": [
+      10.09,
+      23.05
+     ],
+     "dd2326": [
+      10.04,
+      14.2
+     ],
+     "peak_usd": [
+      10799.0,
+      13844.0
+     ]
+    },
+    "2": {
+     "long": {
+      "early": 32.62,
+      "late": 11.42,
+      "y22": -7.56
+     },
+     "both": {
+      "early": 23.77,
+      "late": -7.71,
+      "y22": -14.95
+     },
+     "dd22": [
+      10.25,
+      23.32
+     ],
+     "dd2326": [
+      10.96,
+      14.42
+     ],
+     "peak_usd": [
+      10772.0,
+      13844.0
+     ]
+    }
+   },
+   "conditions": {
+    "a_halves": false,
+    "a_2022": false,
+    "b_placebos": false,
+    "c_together": false
+   },
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "%/yr of a 10,000 wallet in the halves, totals for 2022 and f15 (to 2026-11-30); Binance USD-M, taker 0.05 %, 1 bp spread, funding",
+    "halves": {
+     "early": {
+      "book_pct": -8.85,
+      "cash_pct": 5.03,
+      "excess_pts": -13.88,
+      "met": false
+     },
+     "late": {
+      "book_pct": -19.12,
+      "cash_pct": 3.9,
+      "excess_pts": -23.02,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   },
+   "verdict": "NO_EDGE"
+  }
+ },
+ "long_same_engine_futures": {
+  "net": {
+   "early": 34.53,
+   "late": 9.6,
+   "y22": -4.09,
+   "f15": 0.33
+  },
+  "gross": {
+   "early": 37.8,
+   "late": 13.43,
+   "y22": 1.27,
+   "f15": 1.27
+  },
+  "cost": {
+   "early": 3.05,
+   "late": 4.44,
+   "y22": 8.1,
+   "f15": 0.94
+  },
+  "funding": {
+   "early": -0.22,
+   "late": 0.61,
+   "y22": 2.74,
+   "f15": 0.0
+  },
+  "net_3bp": {
+   "early": 33.51,
+   "late": 8.12,
+   "y22": -6.79,
+   "f15": 0.02
+  },
+  "net_no_funding": {
+   "early": 34.75,
+   "late": 8.99,
+   "y22": -6.83,
+   "f15": 0.33
+  },
+  "net_without_5_best": {
+   "early": 31.74,
+   "late": 3.95,
+   "y22": -14.4,
+   "f15": -1.45
+  },
+  "trades": {
+   "early": 553,
+   "f15": 87,
+   "late": 708,
+   "y22": 750
+  },
+  "win_share": {
+   "early": 0.852,
+   "f15": 0.747,
+   "late": 0.785,
+   "y22": 0.759
+  },
+  "dd_2022": 28.9,
+  "dd_2023_26": 12.48,
+  "by_fold_pct": {
+   "f15_f15": 0.33,
+   "wf_f00": 4.76,
+   "wf_f01": 8.13,
+   "wf_f02": 8.18,
+   "wf_f03": 3.36,
+   "wf_f04": 21.78,
+   "wf_f05": 7.2,
+   "wf_f06": 8.18,
+   "wf_f07": 6.47,
+   "wf_f08": -2.68,
+   "wf_f09": 6.89,
+   "wf_f10": -0.49,
+   "wf_f11": 2.41,
+   "wf_f12": 6.4,
+   "wf_f13": -0.36,
+   "wf_f14": 4.39,
+   "y22_f00": 1.87,
+   "y22_f01": -1.44,
+   "y22_f02": -6.99,
+   "y22_f03": 2.48
+  },
+  "by_coin_pct": {
+   "early": {
+    "AAVE": 4.05,
+    "AVAX": 8.04,
+    "BCH": 3.77,
+    "DOT": 3.21,
+    "LINK": 3.88,
+    "LTC": 3.02,
+    "NEAR": 13.01,
+    "SOL": 11.65,
+    "XRP": 9.91,
+    "ZEC": 7.53
+   },
+   "f15": {
+    "AAVE": 0.12,
+    "AVAX": 0.0,
+    "BCH": 0.09,
+    "DOT": 0.07,
+    "LINK": 1.16,
+    "LTC": 0.37,
+    "NEAR": 0.18,
+    "SOL": -0.95,
+    "XRP": -0.05,
+    "ZEC": -0.67
+   },
+   "late": {
+    "AAVE": 0.31,
+    "AVAX": 0.68,
+    "BCH": 0.83,
+    "DOT": -3.69,
+    "LINK": 2.66,
+    "LTC": -0.3,
+    "NEAR": -2.07,
+    "SOL": 0.17,
+    "XRP": 6.77,
+    "ZEC": 11.19
+   },
+   "y22": {
+    "AAVE": -0.47,
+    "AVAX": -2.87,
+    "BCH": -2.68,
+    "DOT": -0.87,
+    "LINK": -1.34,
+    "LTC": -1.54,
+    "NEAR": 0.03,
+    "SOL": 3.57,
+    "XRP": 3.35,
+    "ZEC": -1.28
+   }
+  },
+  "by_reason": {
+   "early": {
+    "roi": {
+     "size": 9.0,
+     "sum": 404.0
+    },
+    "stop": {
+     "size": 80.0,
+     "sum": -4525.0
+    },
+    "take_profit": {
+     "size": 342.0,
+     "sum": 10074.0
+    },
+    "unclog_12h": {
+     "size": 107.0,
+     "sum": 839.0
+    },
+    "unclog_1d": {
+     "size": 15.0,
+     "sum": 14.0
+    }
+   },
+   "f15": {
+    "roi": {
+     "size": 1.0,
+     "sum": 45.0
+    },
+    "stop": {
+     "size": 22.0,
+     "sum": -1218.0
+    },
+    "take_profit": {
+     "size": 46.0,
+     "sum": 1058.0
+    },
+    "unclog_12h": {
+     "size": 17.0,
+     "sum": 148.0
+    },
+    "unclog_1d": {
+     "size": 1.0,
+     "sum": 1.0
+    }
+   },
+   "late": {
+    "force_exit": {
+     "size": 7.0,
+     "sum": 31.0
+    },
+    "roi": {
+     "size": 18.0,
+     "sum": 809.0
+    },
+    "stop": {
+     "size": 151.0,
+     "sum": -11749.0
+    },
+    "take_profit": {
+     "size": 389.0,
+     "sum": 11429.0
+    },
+    "unclog_12h": {
+     "size": 125.0,
+     "sum": 1108.0
+    },
+    "unclog_1d": {
+     "size": 18.0,
+     "sum": 27.0
+    }
+   },
+   "y22": {
+    "force_exit": {
+     "size": 6.0,
+     "sum": -8.0
+    },
+    "roi": {
+     "size": 19.0,
+     "sum": 885.0
+    },
+    "stop": {
+     "size": 176.0,
+     "sum": -15012.0
+    },
+    "take_profit": {
+     "size": 410.0,
+     "sum": 12648.0
+    },
+    "unclog_12h": {
+     "size": 121.0,
+     "sum": 1054.0
+    },
+    "unclog_1d": {
+     "size": 18.0,
+     "sum": 24.0
+    }
+   }
+  }
+ },
+ "signal_bars_long_short_both": {
+  "y22": [
+   7583,
+   6615,
+   1487
+  ],
+  "early": [
+   4528,
+   5255,
+   1023
+  ],
+  "late": [
+   6687,
+   7242,
+   1317
+  ],
+  "f15": [
+   694,
+   830,
+   106
+  ]
+ }
+}
