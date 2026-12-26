@@ -1,7 +1,7 @@
 {
  "basis": {
   "binance.us": "binance.us prices (recorded runs, 15-minute), backtest fee 0.10 %/side, no spread: before live US costs",
-  "global": "Binance global prices, 1-minute detail, base fee 0.10 % both legs, 1 bp spread on taker legs (maker in-bar entries none), fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 and f15",
+  "global": "Binance global prices, 1-minute detail, base fee 0.10 % both legs, 1 bp spread on taker legs (maker in-bar entries and filled maker exit posts none), fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 and f15",
   "kraken": "Kraken prices, 1-minute detail, Kraken fee tiers by the book's volume, 2 bp spread on taker legs"
  },
  "books": {
@@ -1004,6 +1004,900 @@
      }
     }
    }
+  },
+  "mx": {
+   "1": {
+    "f15": {
+     "global": {
+      "bnb": {
+       "f15_total": 1.5,
+       "trades_f15": 113
+      },
+      "gross": {
+       "f15_total": 2.44,
+       "trades_f15": 113
+      },
+      "net": {
+       "f15_total": 1.19,
+       "trades_f15": 113
+      },
+      "spread3": {
+       "f15_total": 1.15,
+       "trades_f15": 113
+      }
+     },
+     "global_at_kraken_costs": {
+      "f15_total": 0.08,
+      "trades_f15": 113
+     },
+     "kraken": {
+      "at_global_costs": {
+       "f15_total": 1.32,
+       "trades_f15": 113
+      },
+      "gross": {
+       "f15_total": 2.56,
+       "trades_f15": 113
+      },
+      "net": {
+       "f15_total": -0.27,
+       "trades_f15": 113
+      }
+     }
+    },
+    "wf": {
+     "global": {
+      "bnb": {
+       "early": 32.9,
+       "late": 8.93,
+       "trades_early": 549,
+       "trades_late": 690
+      },
+      "gross": {
+       "early": 36.49,
+       "late": 12.53,
+       "trades_early": 549,
+       "trades_late": 690
+      },
+      "net": {
+       "early": 31.72,
+       "late": 7.75,
+       "trades_early": 549,
+       "trades_late": 690
+      },
+      "spread3": {
+       "early": 31.61,
+       "late": 7.61,
+       "trades_early": 549,
+       "trades_late": 690
+      }
+     },
+     "global_at_kraken_costs": {
+      "early": 24.22,
+      "late": 2.09,
+      "trades_early": 549,
+      "trades_late": 690
+     },
+     "kraken": {
+      "at_global_costs": {
+       "early": 23.92,
+       "late": 11.36,
+       "trades_early": 530,
+       "trades_late": 684
+      },
+      "gross": {
+       "early": 28.1,
+       "late": 15.75,
+       "trades_early": 530,
+       "trades_late": 684
+      },
+      "net": {
+       "early": 16.68,
+       "late": 5.39,
+       "trades_early": 530,
+       "trades_late": 684
+      }
+     }
+    },
+    "y22": {
+     "global": {
+      "bnb": {
+       "dd2022": 10.16,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -7.68
+      },
+      "gross": {
+       "dd2022": 8.4,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -5.09
+      },
+      "net": {
+       "dd2022": 10.88,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -8.53
+      },
+      "spread3": {
+       "dd2022": 10.98,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -8.64
+      }
+     },
+     "global_at_kraken_costs": {
+      "dd2022": 15.37,
+      "risk_met": true,
+      "trades_2022": 716,
+      "y2022": -14.34
+     },
+     "kraken": {
+      "at_global_costs": {
+       "dd2022": 9.59,
+       "risk_met": true,
+       "trades_2022": 597,
+       "y2022": -8.68
+      },
+      "gross": {
+       "dd2022": 7.59,
+       "risk_met": true,
+       "trades_2022": 597,
+       "y2022": -6.15
+      },
+      "net": {
+       "dd2022": 14.57,
+       "risk_met": true,
+       "trades_2022": 597,
+       "y2022": -13.99
+      }
+     }
+    }
+   },
+   "2": {
+    "f15": {
+     "global": {
+      "bnb": {
+       "f15_total": 1.54,
+       "trades_f15": 113
+      },
+      "gross": {
+       "f15_total": 2.49,
+       "trades_f15": 113
+      },
+      "net": {
+       "f15_total": 1.23,
+       "trades_f15": 113
+      },
+      "spread3": {
+       "f15_total": 1.19,
+       "trades_f15": 113
+      }
+     },
+     "global_at_kraken_costs": {
+      "f15_total": -0.34,
+      "trades_f15": 113
+     },
+     "kraken": {
+      "at_global_costs": {
+       "f15_total": 1.46,
+       "trades_f15": 113
+      },
+      "gross": {
+       "f15_total": 2.72,
+       "trades_f15": 113
+      },
+      "net": {
+       "f15_total": -0.15,
+       "trades_f15": 113
+      }
+     }
+    },
+    "wf": {
+     "global": {
+      "bnb": {
+       "early": 32.74,
+       "late": 7.94,
+       "trades_early": 549,
+       "trades_late": 691
+      },
+      "gross": {
+       "early": 36.26,
+       "late": 11.46,
+       "trades_early": 549,
+       "trades_late": 691
+      },
+      "net": {
+       "early": 31.59,
+       "late": 6.79,
+       "trades_early": 549,
+       "trades_late": 691
+      },
+      "spread3": {
+       "early": 31.48,
+       "late": 6.65,
+       "trades_early": 549,
+       "trades_late": 691
+      }
+     },
+     "global_at_kraken_costs": {
+      "early": 24.15,
+      "late": 1.0,
+      "trades_early": 549,
+      "trades_late": 691
+     },
+     "kraken": {
+      "at_global_costs": {
+       "early": 22.61,
+       "late": 7.8,
+       "trades_early": 530,
+       "trades_late": 684
+      },
+      "gross": {
+       "early": 26.7,
+       "late": 12.08,
+       "trades_early": 530,
+       "trades_late": 684
+      },
+      "net": {
+       "early": 15.32,
+       "late": 1.87,
+       "trades_early": 530,
+       "trades_late": 684
+      }
+     }
+    },
+    "y22": {
+     "global": {
+      "bnb": {
+       "dd2022": 10.55,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -8.2
+      },
+      "gross": {
+       "dd2022": 8.73,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -5.63
+      },
+      "net": {
+       "dd2022": 11.26,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -9.04
+      },
+      "spread3": {
+       "dd2022": 11.36,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -9.16
+      }
+     },
+     "global_at_kraken_costs": {
+      "dd2022": 15.85,
+      "risk_met": true,
+      "trades_2022": 716,
+      "y2022": -14.8
+     },
+     "kraken": {
+      "at_global_costs": {
+       "dd2022": 9.21,
+       "risk_met": true,
+       "trades_2022": 597,
+       "y2022": -8.19
+      },
+      "gross": {
+       "dd2022": 7.61,
+       "risk_met": true,
+       "trades_2022": 597,
+       "y2022": -5.68
+      },
+      "net": {
+       "dd2022": 14.15,
+       "risk_met": true,
+       "trades_2022": 597,
+       "y2022": -13.53
+      }
+     }
+    }
+   }
+  },
+  "mxvs": {
+   "1": {
+    "f15": {
+     "global": {
+      "bnb": {
+       "f15_total": 1.42,
+       "trades_f15": 113
+      },
+      "gross": {
+       "f15_total": 2.28,
+       "trades_f15": 113
+      },
+      "net": {
+       "f15_total": 1.14,
+       "trades_f15": 113
+      },
+      "spread3": {
+       "f15_total": 1.11,
+       "trades_f15": 113
+      }
+     },
+     "global_at_kraken_costs": {
+      "f15_total": 0.14,
+      "trades_f15": 113
+     },
+     "kraken": {
+      "at_global_costs": {
+       "f15_total": 1.13,
+       "trades_f15": 113
+      },
+      "gross": {
+       "f15_total": 2.26,
+       "trades_f15": 113
+      },
+      "net": {
+       "f15_total": 0.07,
+       "trades_f15": 113
+      }
+     }
+    },
+    "wf": {
+     "global": {
+      "bnb": {
+       "early": 39.55,
+       "late": 17.29,
+       "trades_early": 542,
+       "trades_late": 682
+      },
+      "gross": {
+       "early": 43.33,
+       "late": 20.8,
+       "trades_early": 542,
+       "trades_late": 682
+      },
+      "net": {
+       "early": 38.31,
+       "late": 16.14,
+       "trades_early": 542,
+       "trades_late": 682
+      },
+      "spread3": {
+       "early": 38.2,
+       "late": 16.01,
+       "trades_early": 542,
+       "trades_late": 682
+      }
+     },
+     "global_at_kraken_costs": {
+      "early": 30.27,
+      "late": 10.28,
+      "trades_early": 542,
+      "trades_late": 682
+     },
+     "kraken": {
+      "at_global_costs": {
+       "early": 29.56,
+       "late": 15.07,
+       "trades_early": 528,
+       "trades_late": 674
+      },
+      "gross": {
+       "early": 33.99,
+       "late": 19.42,
+       "trades_early": 528,
+       "trades_late": 674
+      },
+      "net": {
+       "early": 21.58,
+       "late": 9.09,
+       "trades_early": 528,
+       "trades_late": 674
+      }
+     }
+    },
+    "y22": {
+     "global": {
+      "bnb": {
+       "dd2022": 9.4,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -5.22
+      },
+      "gross": {
+       "dd2022": 8.96,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -2.36
+      },
+      "net": {
+       "dd2022": 9.96,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -6.15
+      },
+      "spread3": {
+       "dd2022": 10.04,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -6.28
+      }
+     },
+     "global_at_kraken_costs": {
+      "dd2022": 13.84,
+      "risk_met": true,
+      "trades_2022": 716,
+      "y2022": -12.42
+     },
+     "kraken": {
+      "at_global_costs": {
+       "dd2022": 8.92,
+       "risk_met": true,
+       "trades_2022": 598,
+       "y2022": -7.1
+      },
+      "gross": {
+       "dd2022": 8.59,
+       "risk_met": true,
+       "trades_2022": 598,
+       "y2022": -4.33
+      },
+      "net": {
+       "dd2022": 13.71,
+       "risk_met": true,
+       "trades_2022": 598,
+       "y2022": -13.15
+      }
+     }
+    }
+   },
+   "2": {
+    "f15": {
+     "global": {
+      "bnb": {
+       "f15_total": 1.43,
+       "trades_f15": 113
+      },
+      "gross": {
+       "f15_total": 2.29,
+       "trades_f15": 113
+      },
+      "net": {
+       "f15_total": 1.15,
+       "trades_f15": 113
+      },
+      "spread3": {
+       "f15_total": 1.11,
+       "trades_f15": 113
+      }
+     },
+     "global_at_kraken_costs": {
+      "f15_total": 0.13,
+      "trades_f15": 113
+     },
+     "kraken": {
+      "at_global_costs": {
+       "f15_total": 1.25,
+       "trades_f15": 113
+      },
+      "gross": {
+       "f15_total": 2.4,
+       "trades_f15": 113
+      },
+      "net": {
+       "f15_total": 0.18,
+       "trades_f15": 113
+      }
+     }
+    },
+    "wf": {
+     "global": {
+      "bnb": {
+       "early": 39.2,
+       "late": 16.36,
+       "trades_early": 542,
+       "trades_late": 682
+      },
+      "gross": {
+       "early": 42.89,
+       "late": 19.76,
+       "trades_early": 542,
+       "trades_late": 682
+      },
+      "net": {
+       "early": 37.99,
+       "late": 15.25,
+       "trades_early": 542,
+       "trades_late": 682
+      },
+      "spread3": {
+       "early": 37.89,
+       "late": 15.12,
+       "trades_early": 542,
+       "trades_late": 682
+      }
+     },
+     "global_at_kraken_costs": {
+      "early": 30.37,
+      "late": 9.59,
+      "trades_early": 542,
+      "trades_late": 682
+     },
+     "kraken": {
+      "at_global_costs": {
+       "early": 27.96,
+       "late": 11.77,
+       "trades_early": 527,
+       "trades_late": 672
+      },
+      "gross": {
+       "early": 32.28,
+       "late": 15.94,
+       "trades_early": 527,
+       "trades_late": 672
+      },
+      "net": {
+       "early": 20.15,
+       "late": 5.89,
+       "trades_early": 527,
+       "trades_late": 672
+      }
+     }
+    },
+    "y22": {
+     "global": {
+      "bnb": {
+       "dd2022": 9.66,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -5.76
+      },
+      "gross": {
+       "dd2022": 8.98,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -2.92
+      },
+      "net": {
+       "dd2022": 10.21,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -6.68
+      },
+      "spread3": {
+       "dd2022": 10.29,
+       "risk_met": true,
+       "trades_2022": 716,
+       "y2022": -6.81
+      }
+     },
+     "global_at_kraken_costs": {
+      "dd2022": 14.18,
+      "risk_met": true,
+      "trades_2022": 716,
+      "y2022": -12.87
+     },
+     "kraken": {
+      "at_global_costs": {
+       "dd2022": 8.9,
+       "risk_met": true,
+       "trades_2022": 598,
+       "y2022": -6.58
+      },
+      "gross": {
+       "dd2022": 8.57,
+       "risk_met": true,
+       "trades_2022": 598,
+       "y2022": -3.83
+      },
+      "net": {
+       "dd2022": 13.18,
+       "risk_met": true,
+       "trades_2022": 598,
+       "y2022": -12.56
+      }
+     }
+    }
+   }
+  },
+  "mxvt": {
+   "1": {
+    "f15": {
+     "global": {
+      "bnb": {
+       "f15_total": 1.35,
+       "trades_f15": 113
+      },
+      "gross": {
+       "f15_total": 2.12,
+       "trades_f15": 113
+      },
+      "net": {
+       "f15_total": 1.1,
+       "trades_f15": 113
+      },
+      "spread3": {
+       "f15_total": 1.07,
+       "trades_f15": 113
+      }
+     },
+     "global_at_kraken_costs": {
+      "f15_total": 0.18,
+      "trades_f15": 113
+     },
+     "kraken": {
+      "at_global_costs": {
+       "f15_total": 1.04,
+       "trades_f15": 113
+      },
+      "gross": {
+       "f15_total": 2.07,
+       "trades_f15": 113
+      },
+      "net": {
+       "f15_total": 0.05,
+       "trades_f15": 113
+      }
+     }
+    },
+    "wf": {
+     "global": {
+      "bnb": {
+       "early": 45.47,
+       "late": 25.06,
+       "trades_early": 533,
+       "trades_late": 675
+      },
+      "gross": {
+       "early": 49.38,
+       "late": 28.41,
+       "trades_early": 533,
+       "trades_late": 675
+      },
+      "net": {
+       "early": 44.19,
+       "late": 23.97,
+       "trades_early": 533,
+       "trades_late": 675
+      },
+      "spread3": {
+       "early": 44.08,
+       "late": 23.85,
+       "trades_early": 533,
+       "trades_late": 675
+      }
+     },
+     "global_at_kraken_costs": {
+      "early": 36.34,
+      "late": 18.38,
+      "trades_early": 533,
+      "trades_late": 675
+     },
+     "kraken": {
+      "at_global_costs": {
+       "early": 33.78,
+       "late": 18.08,
+       "trades_early": 526,
+       "trades_late": 661
+      },
+      "gross": {
+       "early": 38.38,
+       "late": 22.29,
+       "trades_early": 526,
+       "trades_late": 661
+      },
+      "net": {
+       "early": 25.7,
+       "late": 12.29,
+       "trades_early": 526,
+       "trades_late": 661
+      }
+     }
+    },
+    "y22": {
+     "global": {
+      "bnb": {
+       "dd2022": 9.93,
+       "risk_met": true,
+       "trades_2022": 713,
+       "y2022": -2.65
+      },
+      "gross": {
+       "dd2022": 9.57,
+       "risk_met": true,
+       "trades_2022": 713,
+       "y2022": 0.44
+      },
+      "net": {
+       "dd2022": 10.1,
+       "risk_met": true,
+       "trades_2022": 713,
+       "y2022": -3.66
+      },
+      "spread3": {
+       "dd2022": 10.14,
+       "risk_met": true,
+       "trades_2022": 713,
+       "y2022": -3.8
+      }
+     },
+     "global_at_kraken_costs": {
+      "dd2022": 13.42,
+      "risk_met": true,
+      "trades_2022": 713,
+      "y2022": -10.65
+     },
+     "kraken": {
+      "at_global_costs": {
+       "dd2022": 10.23,
+       "risk_met": true,
+       "trades_2022": 594,
+       "y2022": -5.21
+      },
+      "gross": {
+       "dd2022": 9.98,
+       "risk_met": true,
+       "trades_2022": 594,
+       "y2022": -2.26
+      },
+      "net": {
+       "dd2022": 12.28,
+       "risk_met": true,
+       "trades_2022": 594,
+       "y2022": -11.73
+      }
+     }
+    }
+   },
+   "2": {
+    "f15": {
+     "global": {
+      "bnb": {
+       "f15_total": 1.31,
+       "trades_f15": 113
+      },
+      "gross": {
+       "f15_total": 2.08,
+       "trades_f15": 113
+      },
+      "net": {
+       "f15_total": 1.06,
+       "trades_f15": 113
+      },
+      "spread3": {
+       "f15_total": 1.03,
+       "trades_f15": 113
+      }
+     },
+     "global_at_kraken_costs": {
+      "f15_total": 0.13,
+      "trades_f15": 113
+     },
+     "kraken": {
+      "at_global_costs": {
+       "f15_total": 1.16,
+       "trades_f15": 113
+      },
+      "gross": {
+       "f15_total": 2.2,
+       "trades_f15": 113
+      },
+      "net": {
+       "f15_total": 0.15,
+       "trades_f15": 113
+      }
+     }
+    },
+    "wf": {
+     "global": {
+      "bnb": {
+       "early": 44.88,
+       "late": 24.48,
+       "trades_early": 534,
+       "trades_late": 673
+      },
+      "gross": {
+       "early": 48.68,
+       "late": 27.72,
+       "trades_early": 534,
+       "trades_late": 673
+      },
+      "net": {
+       "early": 43.63,
+       "late": 23.42,
+       "trades_early": 534,
+       "trades_late": 673
+      },
+      "spread3": {
+       "early": 43.53,
+       "late": 23.3,
+       "trades_early": 534,
+       "trades_late": 673
+      }
+     },
+     "global_at_kraken_costs": {
+      "early": 35.8,
+      "late": 17.87,
+      "trades_early": 534,
+      "trades_late": 673
+     },
+     "kraken": {
+      "at_global_costs": {
+       "early": 32.28,
+       "late": 15.85,
+       "trades_early": 524,
+       "trades_late": 665
+      },
+      "gross": {
+       "early": 36.74,
+       "late": 19.91,
+       "trades_early": 524,
+       "trades_late": 665
+      },
+      "net": {
+       "early": 24.52,
+       "late": 10.11,
+       "trades_early": 524,
+       "trades_late": 665
+      }
+     }
+    },
+    "y22": {
+     "global": {
+      "bnb": {
+       "dd2022": 10.08,
+       "risk_met": true,
+       "trades_2022": 713,
+       "y2022": -3.23
+      },
+      "gross": {
+       "dd2022": 9.6,
+       "risk_met": true,
+       "trades_2022": 713,
+       "y2022": -0.18
+      },
+      "net": {
+       "dd2022": 10.29,
+       "risk_met": true,
+       "trades_2022": 713,
+       "y2022": -4.23
+      },
+      "spread3": {
+       "dd2022": 10.33,
+       "risk_met": true,
+       "trades_2022": 713,
+       "y2022": -4.37
+      }
+     },
+     "global_at_kraken_costs": {
+      "dd2022": 13.5,
+      "risk_met": true,
+      "trades_2022": 713,
+      "y2022": -11.0
+     },
+     "kraken": {
+      "at_global_costs": {
+       "dd2022": 10.2,
+       "risk_met": true,
+       "trades_2022": 594,
+       "y2022": -4.66
+      },
+      "gross": {
+       "dd2022": 9.96,
+       "risk_met": true,
+       "trades_2022": 594,
+       "y2022": -1.74
+      },
+      "net": {
+       "dd2022": 12.02,
+       "risk_met": true,
+       "trades_2022": 594,
+       "y2022": -11.1
+      }
+     }
+    }
+   }
   }
  },
  "cash": {
@@ -1054,7 +1948,7 @@
      "late": 17.82
     },
     "cash_floor": {
-     "basis": "Binance global prices, 1-minute detail, base fee 0.10 % both legs, 1 bp spread on taker legs (maker in-bar entries none), fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 and f15",
+     "basis": "Binance global prices, 1-minute detail, base fee 0.10 % both legs, 1 bp spread on taker legs (maker in-bar entries and filled maker exit posts none), fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 and f15",
      "halves": {
       "early": {
        "book_pct": 55.23,
@@ -1140,7 +2034,7 @@
      "late": 13.72
     },
     "cash_floor": {
-     "basis": "Binance global prices, 1-minute detail, base fee 0.10 % both legs, 1 bp spread on taker legs (maker in-bar entries none), fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 and f15",
+     "basis": "Binance global prices, 1-minute detail, base fee 0.10 % both legs, 1 bp spread on taker legs (maker in-bar entries and filled maker exit posts none), fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 and f15",
      "halves": {
       "early": {
        "book_pct": 31.6,
@@ -1229,7 +2123,7 @@
      "late": 16.32
     },
     "cash_floor": {
-     "basis": "Binance global prices, 1-minute detail, base fee 0.10 % both legs, 1 bp spread on taker legs (maker in-bar entries none), fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 and f15",
+     "basis": "Binance global prices, 1-minute detail, base fee 0.10 % both legs, 1 bp spread on taker legs (maker in-bar entries and filled maker exit posts none), fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 and f15",
      "halves": {
       "early": {
        "book_pct": 31.05,
@@ -1353,7 +2247,7 @@
      "late": 13.25
     },
     "cash_floor": {
-     "basis": "Binance global prices, 1-minute detail, base fee 0.10 % both legs, 1 bp spread on taker legs (maker in-bar entries none), fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 and f15",
+     "basis": "Binance global prices, 1-minute detail, base fee 0.10 % both legs, 1 bp spread on taker legs (maker in-bar entries and filled maker exit posts none), fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 and f15",
      "halves": {
       "early": {
        "book_pct": 32.59,
@@ -1430,6 +2324,378 @@
      "trades_late": 687
     },
     "y2022": -13.47
+   }
+  },
+  "mx": {
+   "cost_swap": {
+    "early": {
+     "cost_part": -7.27,
+     "gap": -15.66,
+     "global_at_global_costs": 31.66,
+     "global_at_kraken_costs": 24.18,
+     "kraken_at_global_costs": 23.27,
+     "kraken_at_kraken_costs": 16.0,
+     "price_part": -8.39
+    },
+    "f15_total": {
+     "cost_part": -1.6,
+     "gap": -1.42,
+     "global_at_global_costs": 1.21,
+     "global_at_kraken_costs": -0.13,
+     "kraken_at_global_costs": 1.39,
+     "kraken_at_kraken_costs": -0.21,
+     "price_part": 0.18
+    },
+    "late": {
+     "cost_part": -5.95,
+     "gap": -3.64,
+     "global_at_global_costs": 7.27,
+     "global_at_kraken_costs": 1.54,
+     "kraken_at_global_costs": 9.58,
+     "kraken_at_kraken_costs": 3.63,
+     "price_part": 2.31
+    },
+    "y2022": {
+     "cost_part": -5.33,
+     "gap": -4.97,
+     "global_at_global_costs": -8.79,
+     "global_at_kraken_costs": -14.57,
+     "kraken_at_global_costs": -8.43,
+     "kraken_at_kraken_costs": -13.76,
+     "price_part": 0.36
+    }
+   },
+   "global": {
+    "bnb": {
+     "early": 32.82,
+     "late": 8.44
+    },
+    "cash_floor": {
+     "basis": "Binance global prices, 1-minute detail, base fee 0.10 % both legs, 1 bp spread on taker legs (maker in-bar entries and filled maker exit posts none), fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 and f15",
+     "halves": {
+      "early": {
+       "book_pct": 31.66,
+       "cash_pct": 5.03,
+       "excess_pts": 26.63,
+       "met": true
+      },
+      "late": {
+       "book_pct": 7.27,
+       "cash_pct": 3.9,
+       "excess_pts": 3.37,
+       "met": true
+      }
+     },
+     "margin_pts": 3.0,
+     "met": true,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "dd2022": 11.07,
+    "early": 31.66,
+    "f15_total": 1.21,
+    "gross": {
+     "early": 36.38,
+     "f15_total": 2.46,
+     "late": 12.0,
+     "y2022": -5.36
+    },
+    "late": 7.27,
+    "risk_met_both_seeds": true,
+    "spread3": {
+     "early": 31.55,
+     "late": 7.13
+    },
+    "trades": {
+     "trades_2022": 716,
+     "trades_early": 549,
+     "trades_f15": 113,
+     "trades_late": 690
+    },
+    "y2022": -8.79
+   },
+   "kraken": {
+    "cash_floor": {
+     "basis": "Kraken prices, 1-minute detail, Kraken fee tiers by the book's volume, 2 bp spread on taker legs",
+     "halves": {
+      "early": {
+       "book_pct": 16.0,
+       "cash_pct": 5.03,
+       "excess_pts": 10.97,
+       "met": true
+      },
+      "late": {
+       "book_pct": 3.63,
+       "cash_pct": 3.9,
+       "excess_pts": -0.27,
+       "met": false
+      }
+     },
+     "margin_pts": 3.0,
+     "met": false,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "dd2022": 14.36,
+    "early": 16.0,
+    "f15_total": -0.21,
+    "late": 3.63,
+    "risk_met_both_seeds": true,
+    "trades": {
+     "trades_2022": 597,
+     "trades_early": 530,
+     "trades_f15": 113,
+     "trades_late": 684
+    },
+    "y2022": -13.76
+   }
+  },
+  "mxvs": {
+   "cost_swap": {
+    "early": {
+     "cost_part": -7.9,
+     "gap": -17.29,
+     "global_at_global_costs": 38.15,
+     "global_at_kraken_costs": 30.32,
+     "kraken_at_global_costs": 28.76,
+     "kraken_at_kraken_costs": 20.86,
+     "price_part": -9.39
+    },
+    "f15_total": {
+     "cost_part": -1.07,
+     "gap": -1.03,
+     "global_at_global_costs": 1.15,
+     "global_at_kraken_costs": 0.14,
+     "kraken_at_global_costs": 1.19,
+     "kraken_at_kraken_costs": 0.12,
+     "price_part": 0.04
+    },
+    "late": {
+     "cost_part": -5.93,
+     "gap": -8.21,
+     "global_at_global_costs": 15.7,
+     "global_at_kraken_costs": 9.93,
+     "kraken_at_global_costs": 13.42,
+     "kraken_at_kraken_costs": 7.49,
+     "price_part": -2.28
+    },
+    "y2022": {
+     "cost_part": -6.02,
+     "gap": -6.44,
+     "global_at_global_costs": -6.42,
+     "global_at_kraken_costs": -12.64,
+     "kraken_at_global_costs": -6.84,
+     "kraken_at_kraken_costs": -12.86,
+     "price_part": -0.42
+    }
+   },
+   "global": {
+    "bnb": {
+     "early": 39.38,
+     "late": 16.82
+    },
+    "cash_floor": {
+     "basis": "Binance global prices, 1-minute detail, base fee 0.10 % both legs, 1 bp spread on taker legs (maker in-bar entries and filled maker exit posts none), fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 and f15",
+     "halves": {
+      "early": {
+       "book_pct": 38.15,
+       "cash_pct": 5.03,
+       "excess_pts": 33.12,
+       "met": true
+      },
+      "late": {
+       "book_pct": 15.7,
+       "cash_pct": 3.9,
+       "excess_pts": 11.8,
+       "met": true
+      }
+     },
+     "margin_pts": 3.0,
+     "met": true,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "dd2022": 10.09,
+    "early": 38.15,
+    "f15_total": 1.15,
+    "gross": {
+     "early": 43.11,
+     "f15_total": 2.29,
+     "late": 20.28,
+     "y2022": -2.64
+    },
+    "late": 15.7,
+    "risk_met_both_seeds": true,
+    "spread3": {
+     "early": 38.05,
+     "late": 15.57
+    },
+    "trades": {
+     "trades_2022": 716,
+     "trades_early": 542,
+     "trades_f15": 113,
+     "trades_late": 682
+    },
+    "y2022": -6.42
+   },
+   "kraken": {
+    "cash_floor": {
+     "basis": "Kraken prices, 1-minute detail, Kraken fee tiers by the book's volume, 2 bp spread on taker legs",
+     "halves": {
+      "early": {
+       "book_pct": 20.86,
+       "cash_pct": 5.03,
+       "excess_pts": 15.83,
+       "met": true
+      },
+      "late": {
+       "book_pct": 7.49,
+       "cash_pct": 3.9,
+       "excess_pts": 3.59,
+       "met": true
+      }
+     },
+     "margin_pts": 3.0,
+     "met": true,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "dd2022": 13.45,
+    "early": 20.86,
+    "f15_total": 0.12,
+    "late": 7.49,
+    "risk_met_both_seeds": true,
+    "trades": {
+     "trades_2022": 598,
+     "trades_early": 527,
+     "trades_f15": 113,
+     "trades_late": 673
+    },
+    "y2022": -12.86
+   }
+  },
+  "mxvt": {
+   "cost_swap": {
+    "early": {
+     "cost_part": -7.92,
+     "gap": -18.8,
+     "global_at_global_costs": 43.91,
+     "global_at_kraken_costs": 36.07,
+     "kraken_at_global_costs": 33.03,
+     "kraken_at_kraken_costs": 25.11,
+     "price_part": -10.88
+    },
+    "f15_total": {
+     "cost_part": -1.0,
+     "gap": -0.98,
+     "global_at_global_costs": 1.08,
+     "global_at_kraken_costs": 0.15,
+     "kraken_at_global_costs": 1.1,
+     "kraken_at_kraken_costs": 0.1,
+     "price_part": 0.02
+    },
+    "late": {
+     "cost_part": -5.76,
+     "gap": -12.5,
+     "global_at_global_costs": 23.7,
+     "global_at_kraken_costs": 18.12,
+     "kraken_at_global_costs": 16.96,
+     "kraken_at_kraken_costs": 11.2,
+     "price_part": -6.74
+    },
+    "y2022": {
+     "cost_part": -6.47,
+     "gap": -7.46,
+     "global_at_global_costs": -3.95,
+     "global_at_kraken_costs": -10.82,
+     "kraken_at_global_costs": -4.94,
+     "kraken_at_kraken_costs": -11.41,
+     "price_part": -0.99
+    }
+   },
+   "global": {
+    "bnb": {
+     "early": 45.17,
+     "late": 24.77
+    },
+    "cash_floor": {
+     "basis": "Binance global prices, 1-minute detail, base fee 0.10 % both legs, 1 bp spread on taker legs (maker in-bar entries and filled maker exit posts none), fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 and f15",
+     "halves": {
+      "early": {
+       "book_pct": 43.91,
+       "cash_pct": 5.03,
+       "excess_pts": 38.88,
+       "met": true
+      },
+      "late": {
+       "book_pct": 23.7,
+       "cash_pct": 3.9,
+       "excess_pts": 19.8,
+       "met": true
+      }
+     },
+     "margin_pts": 3.0,
+     "met": true,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "dd2022": 10.2,
+    "early": 43.91,
+    "f15_total": 1.08,
+    "gross": {
+     "early": 49.03,
+     "f15_total": 2.1,
+     "late": 28.06,
+     "y2022": 0.13
+    },
+    "late": 23.7,
+    "risk_met_both_seeds": true,
+    "spread3": {
+     "early": 43.8,
+     "late": 23.58
+    },
+    "trades": {
+     "trades_2022": 713,
+     "trades_early": 533,
+     "trades_f15": 113,
+     "trades_late": 674
+    },
+    "y2022": -3.95
+   },
+   "kraken": {
+    "cash_floor": {
+     "basis": "Kraken prices, 1-minute detail, Kraken fee tiers by the book's volume, 2 bp spread on taker legs",
+     "halves": {
+      "early": {
+       "book_pct": 25.11,
+       "cash_pct": 5.03,
+       "excess_pts": 20.08,
+       "met": true
+      },
+      "late": {
+       "book_pct": 11.2,
+       "cash_pct": 3.9,
+       "excess_pts": 7.3,
+       "met": true
+      }
+     },
+     "margin_pts": 3.0,
+     "met": true,
+     "provisional": null,
+     "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+    },
+    "dd2022": 12.15,
+    "early": 25.11,
+    "f15_total": 0.1,
+    "late": 11.2,
+    "risk_met_both_seeds": true,
+    "trades": {
+     "trades_2022": 594,
+     "trades_early": 525,
+     "trades_f15": 113,
+     "trades_late": 663
+    },
+    "y2022": -11.41
    }
   }
  }

@@ -95,6 +95,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 ## Recent results
 
+- **26 Dec:** Binance global refresh (085, backtests only): the newer Kraken books now run on Binance global too. Volatility sizing carries over: the stronger version makes 43.9 / 23.7 %/yr there (25.1 / 11.2 on Kraken), with 2022 at -4.0 %. Maker exits do not help there, because Binance charges the same fee either way. Much of the recent half comes from the October 2025 crash.
 - **26 Dec:** Crowd attention (105): does a jump in a coin's Wikipedia page views help pick entries? No. Skipping those entries loses 1.4 points a year early and 2.4 late; staking more on them does nothing early and is no better than chance late. Social-media mentions themselves could not be tested, for lack of a long history.
 - **26 Dec:** Stronger volatility sizing (104) KEPT, provisional: stakes from 0 to 2 times normal instead of 0.5 to 1.5 make 25.1 / 11.2 %/yr against 20.9 / 7.5, on both seeds, beating 10 of 10 and 9 of 10 placebos; 10.4 late at measured order costs. 2022 loses 11 to 12 %, inside the risk goals. The early gain is broad, but nearly all of the late gain comes from the October 2025 crash, so only fresh data can confirm it.
 - **25 Dec:** Cost-aware entries (103): skipping trades whose expected move is smaller than their cost does not help (early 20.9 to 12.2 %/yr, late 7.5 to 9.5). The forecast learned from 2022 is too gloomy, and it ranks trades no better than plain volatility, which the volatility-sized book already uses.

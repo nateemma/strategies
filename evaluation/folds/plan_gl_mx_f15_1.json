@@ -1,0 +1,36 @@
+{
+ "run_id": "gl_mx_f15_1",
+ "family": "NNNC",
+ "base_strategy": "NNNC_CS_ARO_KN_G03_F15_CHE2S25MX_GL",
+ "anchored": true,
+ "min_train_days": 730,
+ "test_days": 90,
+ "data_start": "2021-01-01",
+ "data_end": "2026-12-06",
+ "config": "user_data/strategies/config/config_wf_global_mkx_1m.json",
+ "params_snapshot": "user_data/strategies/evaluation/folds/params_20261013-g24_NNNC_A_Raw_Open.json",
+ "params_sha": "10d203e2ad2ee9da",
+ "derived_from": "f15m_he2s25mx_1",
+ "note": "085 Binance global comparison: mx f15 seed 1 on Binance global prices, 1m detail",
+ "folds": [
+  {
+   "fold_id": "f15",
+   "train_start": "2021-01-01",
+   "train_end": "2026-09-06",
+   "test_start": "2026-09-07",
+   "test_end": "2026-12-06",
+   "train_timerange": "20210101-20260907",
+   "test_timerange": "20260907-20261206",
+   "test_days": 90,
+   "strategy_class": "NNNC_CS_ARO_KN_G03_F15_CHE2S25MX_GL_f15",
+   "model_dir": "user_data/strategies/saved_data/NNNC_CS_ARO_KN_G03_F15_CHE2S25MX_f15_GL",
+   "arm_tag": "gl_mx_f15_1_f15",
+   "status": "planned"
+  }
+ ],
+ "thresholds": {
+  "f15": 0.7671
+ },
+ "validated": true,
+ "validation_errors": []
+}

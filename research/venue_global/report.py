@@ -69,6 +69,12 @@ def main() -> int:
     for b in KTRACK:
         for v in ("global", "kraken"):
             L.append(_row(NAMES[b], v, s[b][v]))
+    L += ["", "Reading the newer rows (figures of 2026-12-26):", "",
+          "- **Maker exits do not help on Binance global.** They exist to save Kraken's higher taker fee; here they save only the "
+          "spread and give up some of the bounce. Late half: 12.1 without, 7.3 with, mostly from the October 2025 crash fold.",
+          "- **The late half depends on that one crash fold** (fold f11, 17 September to 16 December 2025). Without it, the late half "
+          "is 4.1 (HE2 + S25), 2.8 (maker exits), 6.2 (volatility sizing) and 8.5 %/yr (stronger sizing).",
+          "- **Volatility sizing was not run without maker exits**, so that combination is untested here."]
     L += ["", "## binance.us track", "",
           "The two binance.us books on Binance global and on binance.us (their recorded runs: 15-minute detail, the backtest's "
           "0.10 % per side, no spread, so before live US costs). These books were not run on Kraken for this comparison "
