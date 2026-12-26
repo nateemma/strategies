@@ -1,6 +1,6 @@
 # Strategies Research Plan
 
-_Updated 25 Dec 2026. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
+_Updated 26 Dec 2026. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
 
 Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.
 
@@ -25,7 +25,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 | Goal | State | Notes |
 |---|---|---|
-| FLOOR: beat cash by 3 points, each half | **in progress** | Must. Excess over the 3-month T-bill rate of the same days >= 3 points a year in each half, net of all costs at the most realistic simulation, and on the blind folds. Floor = 8.03 %/yr early, 6.90 late. Kraken books pass early and miss late, except the newest candidate (volatility stake-up, 096), which passes both halves on seed means, provisionally; binance.us books pass, before live US costs. |
+| FLOOR: beat cash by 3 points, each half | **in progress** | Must. Excess over the 3-month T-bill rate of the same days >= 3 points a year in each half, net of all costs at the most realistic simulation, and on the blind folds. Floor = 8.03 %/yr early, 6.90 late. Kraken books pass early and miss late, except the two volatility-sized books (096 and the stronger 104), which pass both halves on seed means, provisionally; binance.us books pass, before live US costs. |
 | RISK: 2022 loss <= 15 %, drawdown <= 25 % | **in progress** | Must. cs_aro 2022: -11.7 % (met), chained drawdown 27.1 % (misses by about 2 points). Fixing it needs new information, not more tuning. |
 | AIM: 10 %/yr or more | **in progress** | Reported, not required. Replaced as the pass/fail bar on 16 Dec 2026 (spec 077). |
 | CONSISTENCY: better in both halves | met | The rule for keeping any change: it beats its comparator in early (f00-f07) AND late (f08-f14). The floor judges whole books, not changes. |
@@ -65,6 +65,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 | Candidate | Venue | Last verdict | Next check |
 |---|---|---|---|
+| HE2 + S25 + MX + stronger volatility tilt (104) | Kraken | KEPT, provisional: 25.1 / 11.2 %/yr vs 20.9 / 7.5 for the mild tilt (096); 2022 -11.1 to -11.7 %. Kraken floor MET on both seeds: excess +20.1 / +7.3 (1-minute). Nearly all of the late gain over 096 is the October 2025 crash | Owner decides whether it joins f16 |
 | HE2 + S25 + MX + volatility stake-up (096) | Kraken | KEPT, provisional: 20.9 / 7.5 %/yr vs 16.0 / 3.6 without it; 2022 -12.6 to -13.2 %. Kraken floor MET on seed means: excess +15.8 / +3.6 (1-minute); seed 2 alone misses it late | f16 (amendment 12) |
 | all3k (cs_aro, stake up to the fillable cap) | binance.us | Top binance.us book (114 pp over f00-f14, both seeds); f15 PASS 9.99 pp vs cs_aro 2.34. binance.us floor MET (provisional) at 0.10 % fees: excess +34.9 / +16.6; NOT MET late at the Binance.US fees from 15 Jan 2027 (24.6 / 6.7 %/yr before spread) | Cost gate restatement; f16 |
 | g03 (Kraken model, label threshold 0.03) | Kraken | KEPT_STRONG f00-f14 (early 13.7 / late -0.1 %/yr taker); f15 FAIL. Kraken floor NOT MET: excess +6.2 / -5.5 (1-minute) | Dry-run comparison; f16 |
@@ -94,6 +95,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 ## Recent results
 
+- **26 Dec:** Stronger volatility sizing (104) KEPT, provisional: stakes from 0 to 2 times normal instead of 0.5 to 1.5 make 25.1 / 11.2 %/yr against 20.9 / 7.5, on both seeds, beating 10 of 10 and 9 of 10 placebos; 10.4 late at measured order costs. 2022 loses 11 to 12 %, inside the risk goals. The early gain is broad, but nearly all of the late gain comes from the October 2025 crash, so only fresh data can confirm it.
 - **25 Dec:** Cost-aware entries (103): skipping trades whose expected move is smaller than their cost does not help (early 20.9 to 12.2 %/yr, late 7.5 to 9.5). The forecast learned from 2022 is too gloomy, and it ranks trades no better than plain volatility, which the volatility-sized book already uses.
 - **24 Dec:** Real order-book costs (102, part 1: 2025-26): market orders cost more than the 0.02 % we assume, because the book sends them in violent markets. Late half: 3.6 to 3.0 %/yr for the candidate, 7.5 to 6.7 with volatility sizing, just under the 6.9 floor. The size is uncertain (0.2 to 0.8 points). 2022 and the early half follow after 23 Jan.
 - **24 Dec:** Loss-size feed (101): big dip losses are slightly foreseeable (4.7 % of dips after bad months, 3.7 % otherwise), but too weakly to size stakes with. Halving stakes on those days costs return in both halves, and as a bear switch 2022 falls to about -22 %. The candidate is unchanged.

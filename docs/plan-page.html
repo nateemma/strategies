@@ -137,7 +137,7 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
 </div>
 
 <script id="plan-data" type="application/json">{
- "asOf": "25 Dec 2026",
+ "asOf": "26 Dec 2026",
  "commit": "352b9178",
  "lede": "Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.",
  "draft": "DRAFT PLAN, 16 Dec. The history, status and candidates are from the research log. The plan itself is a proposal until the owner settles three questions: (1) the end state (the cash floor, spec 077, is now the minimum): live trading with real money on Kraken, at what size and by when? (2) which track is the main line and which are side bets? (3) what result would stop or switch a track?",
@@ -202,7 +202,7 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
   {
    "name": "FLOOR: beat cash by 3 points, each half",
    "state": "progress",
-   "note": "Must. Excess over the 3-month T-bill rate of the same days >= 3 points a year in each half, net of all costs at the most realistic simulation, and on the blind folds. Floor = 8.03 %/yr early, 6.90 late. Kraken books pass early and miss late, except the newest candidate (volatility stake-up, 096), which passes both halves on seed means, provisionally; binance.us books pass, before live US costs."
+   "note": "Must. Excess over the 3-month T-bill rate of the same days >= 3 points a year in each half, net of all costs at the most realistic simulation, and on the blind folds. Floor = 8.03 %/yr early, 6.90 late. Kraken books pass early and miss late, except the two volatility-sized books (096 and the stronger 104), which pass both halves on seed means, provisionally; binance.us books pass, before live US costs."
   },
   {
    "name": "RISK: 2022 loss <= 15 %, drawdown <= 25 %",
@@ -307,6 +307,12 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
  ],
  "candidates": [
   {
+   "name": "HE2 + S25 + MX + stronger volatility tilt (104)",
+   "venue": "Kraken",
+   "verdict": "KEPT, provisional: 25.1 / 11.2 %/yr vs 20.9 / 7.5 for the mild tilt (096); 2022 -11.1 to -11.7 %. Kraken floor MET on both seeds: excess +20.1 / +7.3 (1-minute). Nearly all of the late gain over 096 is the October 2025 crash",
+   "next": "Owner decides whether it joins f16"
+  },
+  {
    "name": "HE2 + S25 + MX + volatility stake-up (096)",
    "venue": "Kraken",
    "verdict": "KEPT, provisional: 20.9 / 7.5 %/yr vs 16.0 / 3.6 without it; 2022 -12.6 to -13.2 %. Kraken floor MET on seed means: excess +15.8 / +3.6 (1-minute); seed 2 alone misses it late",
@@ -409,6 +415,10 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
   }
  ],
  "recent": [
+  {
+   "date": "26 Dec",
+   "text": "Stronger volatility sizing (104) KEPT, provisional: stakes from 0 to 2 times normal instead of 0.5 to 1.5 make 25.1 / 11.2 %/yr against 20.9 / 7.5, on both seeds, beating 10 of 10 and 9 of 10 placebos; 10.4 late at measured order costs. 2022 loses 11 to 12 %, inside the risk goals. The early gain is broad, but nearly all of the late gain comes from the October 2025 crash, so only fresh data can confirm it."
+  },
   {
    "date": "25 Dec",
    "text": "Cost-aware entries (103): skipping trades whose expected move is smaller than their cost does not help (early 20.9 to 12.2 %/yr, late 7.5 to 9.5). The forecast learned from 2022 is too gloomy, and it ranks trades no better than plain volatility, which the volatility-sized book already uses."
