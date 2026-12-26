@@ -1,0 +1,41 @@
+{
+ "title": "105 crowd attention (backlog B31), stage 1: does a jump in a coin's Wikipedia page views tell good entries from bad ones on the volatility-sized Kraken book (HE2+S25+MXVS), beyond volatility?",
+ "date": "2026-12-26",
+ "user": "2026-12-26, after PR #63 (an entry guard on daily coin mentions, untested by its author) was closed: 'I want to give the idea some consideration, so can we test the concept somehow?'; asked 'Do you want me to add this to the backlog as an accepted item, then pre-register and run the screen using Wikipedia page views?' the user answered 'yes, add it and run the Wikipedia screen'.",
+ "label": "SCREEN on recorded trades (re-sizing, no new backtest). Not blind: f00-f14 have been judged many times. A pass only earns a real backtest arm (stage 2).",
+ "written": "before any page-view figure is joined to a trade. Only the availability and overall median of the page-view series had been looked at.",
+ "why_a_stand_in": "the PR's vendor sells at most 90 days of mention history on its listed plans; the folds need five years. Page views measure people looking a coin up, not posting about it, so a fail does not fully rule out mentions.",
+ "data": "Wikimedia page views API, English Wikipedia, daily, all access, agent 'user' (no known bots). Per coin: the sum over the article's current title and every redirect to it (so renames leave no gap), 2021-11-01 on. One article per pair, chosen by coin name only. A coin whose article is too new has no reading and keeps its stake.",
+ "definitions": {
+  "day used": "entry date (UTC) minus 2 days, i.e. a day is used from 24 hours after it ends (the API publishes within about a day)",
+  "attention": "views on that day / median of the 6 days before it; needs all 7 days with data and a median of at least 20, else no reading",
+  "spike": "attention > 1.5 (the PR's rule: ratio 1.5, at least 20 counts, one week)"
+ },
+ "arms": {
+  "SKIP": "no trade when spike (the PR's filter)",
+  "TILT": "the opposite use: stake x (0.5 + p), p = percentile of attention among entries of either seed opened before the fold; fewer than 50 readings: stake unchanged. Same form as 096, average about 1."
+ },
+ "placebos": {
+  "rotated": "200: multipliers of each fold rotated in time by a random offset (same for both seeds)",
+  "volatility_matched": "200: inside each fold, entries with a reading are sorted by volatility at entry and cut into groups of 8; multipliers are shuffled within each group. Beating these means attention adds something volatility does not."
+ },
+ "metric": "as 103: 086 readout with fees re-tiered on the resized volume, points of a fixed 10k wallet per year, early f00-f07 / late f08-f14; gain = arm - MXVS",
+ "instrument": [
+  "own net equals the recorded MXVS net (relative 1e-9) at unchanged stakes",
+  "attention at 200 random entries unchanged when every later page-view day (after entry date - 2) is altered",
+  "at least 60 % of f00-f14 entries have a reading in each half",
+  "positive control on made-up outcomes (real outcomes shuffled across trades, plus a planted signal in the rank of attention): pass rate of rules 1-3 <= 10 % with no signal, >= 50 % for at least one arm with a planted correlation of 0.30; 0.15 reported as the resolution. An arm below 50 % at 0.30 cannot be called a fail, only NOT_RESOLVED."
+ ],
+ "rule": {
+  "GO": "an arm goes to a real backtest if: (1) gain >= +0.5 points in BOTH halves on BOTH seeds; (2) the seed-mean gain beats >= 90 % of rotated placebos in both halves; (3) and >= 90 % of volatility-matched placebos in both halves; (4) 2022 loss <= 15 % and drawdown <= 25 % on both seeds; (5) late gain > 0 on both seeds with taker legs at 102's measured costs",
+  "NO_GO": "otherwise",
+  "reported": "share of entries that are spikes; mean return before costs of spike and other entries per half; rank correlation of attention with return inside folds, and after removing volatility's rank; correlation of attention with volatility; stake kept; gain by fold; f15; 2022"
+ },
+ "limits": "skipped trades free wallet and slots that this screen ignores; no wallet limit on raised stakes. English Wikipedia only.",
+ "seen_before": [
+  "MXVS 20.9 / 7.5 %/yr, 2022 -13.2 / -12.6 %",
+  "080, 096 and 104: entries in violent markets are the best ones, so SKIP is expected to lose and TILT to look good unless volatility is controlled for",
+  "103: volatility's rank correlation with return inside folds is 0.21 early / 0.29 late"
+ ],
+ "errata": []
+}
