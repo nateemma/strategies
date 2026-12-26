@@ -35,6 +35,7 @@ from research.venue_global import books as B  # noqa: E402
 
 OUT = HERE / "out"
 WALLET = 10000
+LOT = 1.0                           # USD: rounding down to the coin step, which matters only on near-zero stakes
 PCT = vt._pct0                       # 096's percentile (vt replaces vs.percentile)
 BT_FEE = 0.001
 FEE = {"base": 0.001, "bnb": 0.00075}
@@ -118,7 +119,7 @@ def _vol_check(book: str, period: str, r: str, s: int, t: pd.DataFrame) -> dict:
     for p, g in j.groupby("pair"):
         b = pd.read_feather(ROOT / B.DATADIR / f"{p.replace('/', '_')}-15m.feather")
         V = np.log(b.close).diff().rolling(64).std().set_axis(pd.DatetimeIndex(b.date) + pd.Timedelta(minutes=15))
-        v[g.index] = V.reindex(pd.DatetimeIndex(g.open_date)).to_numpy()
+        v[g.index] = V.reindex(pd.DatetimeIndex(g.open_date).floor("15min")).to_numpy()     # some entries open inside a bar
     sh = j[j.stake_mx.notna()]
     out = {"no_decision": int(j.m.isna().sum()), "m_agree": round(float(np.isclose(j.m, want, atol=1e-9).mean()), 4),
            "v_agree": round(float(np.isclose(j.v, v, rtol=1e-6, atol=0).mean()), 4), "mx_entries_kept": round(len(sh) / len(ref), 4),
@@ -164,7 +165,7 @@ def check(only: list) -> int:
                                log_scale_mismatch=int(sum(1 for x in lg.values() if abs(
                                    x["out"] - (max(round(x["in"] * 0.25, 2), x["min"]) if x["bear"] else x["in"])) > 0.011)),
                                trades_unmatched_or_stake_mismatch=int(sum(1 for x, st in zip(rr, t.stake_amount, strict=True)
-                                                                          if x is None or abs(st - x["out"]) > 0.02 * x["out"] + 0.01)),
+                                                                          if x is None or abs(st - x["out"]) > max(0.02 * x["out"] + 0.01, LOT))),
                                maker_fill_ratio_vs_E2_1m=round(float(t.entry_first_bar.mean() / e2ref[s]), 3))
                     ok &= not (rec["held_not_crash"] or rec["crash_not_held"] or rec["held_cut_after_grace"]
                                or rec["log_scale_mismatch"] or rec["trades_unmatched_or_stake_mismatch"])

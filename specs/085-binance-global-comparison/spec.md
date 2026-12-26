@@ -137,3 +137,10 @@ Written before any of these runs. Descriptive only: no verdict, no book is kept,
   before its post, none off its price, over 30 % filled as maker); plus, for the sized books, a logged decision for every trade,
   every multiplier equal to the one recomputed from the frozen list, volatility equal to the Binance bars' on at least 99 %,
   at least 85 % of `mx`'s entries kept, and (f00-f14) stake ratio to `mx` rank-correlated with the multiplier at 0.5 or more.
+
+**Amendment 1 (2026-12-26, after the instrument failed, before any P&L was read).** Two checks were wrong, not the runs, and no
+run is repeated. (1) The volatility check looked up the 15-minute bar at the exact entry minute; entries that open inside a bar
+(1-minute detail) found none (45 of 1,208 trades in `gl_mxvt_wf_1`, every mismatch of that run). It now floors the entry time to the
+bar, as the strategy does. (2) The stake check allowed 2 % + 1 cent; `mxvt` sizes some entries to a few dollars, where rounding
+down to the coin step is more than that (15 trades of 1 to 15 USD, off by less than 0.40 USD). It now allows the larger of that and
+1 USD. The thresholds are unchanged.
