@@ -17,8 +17,11 @@ README = STRAT / "README.md"
 LINK = ("**Binance global (backtest comparison, for readers outside the US):** [docs/BINANCE_GLOBAL.md](docs/BINANCE_GLOBAL.md) "
         "— the current books on Binance global prices and costs next to Kraken and binance.us. Backtests only.")
 FEES_AS_OF = "2026-12-19"
-NAMES = {"g03": "g03 (Kraken baseline)", "he2s25": "HE2 + S25 (Kraken candidate)", "cs_aro": "cs_aro (binance.us reference)",
+NAMES = {"g03": "g03 (Kraken baseline)", "he2s25": "HE2 + S25",
+         "mx": "HE2 + S25 + maker exits (Kraken candidate)", "mxvs": "+ volatility sizing (provisional)",
+         "mxvt": "+ stronger volatility sizing (provisional)", "cs_aro": "cs_aro (binance.us reference)",
          "all3k": "all3k (top binance.us book)"}
+KTRACK = ("g03", "he2s25", "mx", "mxvs", "mxvt")
 VENUE = {"global": "Binance global", "kraken": "Kraken", "binance.us": "binance.us (recorded, 15m, before live US costs)"}
 
 
@@ -58,9 +61,12 @@ def main() -> int:
          "**Goals** (see the [research log](RESEARCH_LOG.md)): beat cash (3-month T-bill) by at least 3 points a year in each half; "
          "in the 2022 stress year lose no more than 15 % with a drawdown of at most 25 %.", "",
          "## Kraken track", "",
-         "The two Kraken books on Binance global and on Kraken. HE2 + S25 holds crash entries through the crash, enters with "
-         "maker orders, and trades quarter stakes while BTC is below its 200-day average.", "", HEAD]
-    for b in ("g03", "he2s25"):
+         "The Kraken books on Binance global and on Kraken. HE2 + S25 holds crash entries through the crash, enters with "
+         "maker orders, and trades quarter stakes while BTC is below its 200-day average. The next rows add, one after the other, maker exits "
+         "(study 086), stakes of 0.5 to 1.5 times normal by the entry's volatility (096), and 0 to 2 times instead (104). "
+         "These steps were chosen on Kraken over the same periods, so this is not a blind test of them; the two volatility "
+         "versions are provisional until new data confirms them.", "", HEAD]
+    for b in KTRACK:
         for v in ("global", "kraken"):
             L.append(_row(NAMES[b], v, s[b][v]))
     L += ["", "## binance.us track", "",
@@ -76,13 +82,13 @@ def main() -> int:
           "Binance global costs. They add up to the gap (Kraken minus Binance global).", "",
           "| Book | Period | Kraken | Binance global | Gap | Price part | Cost part |", "|---|---|---|---|---|---|---|"]
     lab = {"early": "early %/yr", "late": "late %/yr", "y2022": "2022 %", "f15_total": "f15 %"}
-    for b in ("g03", "he2s25"):
+    for b in KTRACK:
         for k, w in s[b]["cost_swap"].items():
             L.append(f"| {NAMES[b]} | {lab[k]} | {_f(w['kraken_at_kraken_costs'])} | {_f(w['global_at_global_costs'])} | "
                      f"{_f(w['gap'])} | {_f(w['price_part'])} | {_f(w['cost_part'])} |")
     L += ["", "## Costs on Binance global", "",
           "| Book | Gross early / late %/yr (before costs) | Net base fees | With BNB fee discount | With 3 bp spread |", "|---|---|---|---|---|"]
-    for b in ("g03", "he2s25", "cs_aro", "all3k"):
+    for b in (*KTRACK, "cs_aro", "all3k"):
         g = s[b]["global"]
         L.append(f"| {NAMES[b]} | {_f(g['gross']['early'])} / {_f(g['gross']['late'])} | {_f(g['early'])} / {_f(g['late'])} | "
                  f"{_f(g['bnb']['early'])} / {_f(g['bnb']['late'])} | {_f(g['spread3']['early'])} / {_f(g['spread3']['late'])} |")
@@ -92,7 +98,7 @@ def main() -> int:
           "Missing intervals are filled at the previous close with zero volume.",
           f"- **Costs:** Binance spot fees as published on {FEES_AS_OF}: base tier 0.10 % maker and taker (0.075 % with the BNB "
           "discount, shown above); 1 basis point spread on taker trades (3 bp shown above); maker entries that fill inside their "
-          "15-minute bar pay no spread. Kraken: its fee tiers by the book's 30-day volume plus 2 bp. binance.us: as recorded.",
+          "15-minute bar and maker exits that fill pay no spread. Kraken: its fee tiers by the book's 30-day volume plus 2 bp. binance.us: as recorded.",
           "- **Returns:** a fixed 10,000 USD wallet; %/yr in the halves, totals for 2022 (four quarters, each on a fresh wallet; "
           "drawdown chained on one wallet) and f15 (2026-09-07 to 2026-12-06). Excess over cash uses the 3-month T-bill rate of the same days.",
           "- **Liquidity:** the books keep their volume limits. Binance global trades far more than binance.us, so those limits "
@@ -102,9 +108,12 @@ def main() -> int:
           + ", ".join(f"{k} {v:.0%}" for k, v in flags["sma200_bear_share"].items()) + " of days.",
           "- **Checks before any result was read:** every run's log shows the Binance global config, data directory and the source "
           "book's own model (same model key; no retraining); every fold traded; most matched trades opened at a different price than "
-          "on the source venue (so the Binance prices were really used); HE2 + S25 held every crash entry and logged its quarter stakes. "
+          "on the source venue (so the Binance prices were really used); HE2 + S25 held every crash entry and logged its quarter stakes; "
+          "every maker exit is accounted for in the exit log; every volatility multiplier was recomputed from the Binance global bars. "
           "One check was fixed during the first run: two books load their models through a link to an older folder, and the log "
           "check now accepts the linked path (same file).",
+          "- **Volatility sizing:** the multiplier ranks an entry's volatility on Binance global against the volatility of the "
+          "book's earlier entries on **Kraken** (the frozen lists of studies 096 and 104). They were not rebuilt on Binance global.",
           "- **Re-run:** `zsh research/venue_global/run_global.sh` (downloads new archive files, verifies, re-runs, rewrites this page).", "",
           "### Data coverage", "", "| Pair | First bar | Last bar | Filled 15m bars | 1m rebuilds 15m |", "|---|---|---|---|---|"]
     for p, d in data["pairs"].items():

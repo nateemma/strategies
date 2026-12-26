@@ -117,3 +117,23 @@ Every few months the author re-runs the comparison with newer data, for example 
 - **Cash floor** uses the project's existing 3-month T-bill series (077), the same for every venue.
 - **Downloads** from Binance's public archive are covered by the user's OK of 2026-12-18. No other new data source is needed.
 - **The report is a static generated markdown page**, refreshed by the re-run command and committed. No web hosting beyond GitHub's own rendering.
+
+## Addition 2026-12-26 (backlog B32): three newer Kraken books
+
+Written before any of these runs. Descriptive only: no verdict, no book is kept, dropped or changed because of it.
+
+- **Books:** HE2+S25 with maker exits (086, `mx`), with the volatility stake-up (096, `mxvs`, m = 0.5 + p) and with the stronger
+  tilt (104, `mxvt`, m = 2p). Seeds 1 and 2; f00-f14, 2022 and f15; 18 runs. Same trained models as the Kraken runs (model keys
+  must match), 1-minute detail, 086's exit order settings, 085's data and market-state switches unchanged. The four 085 books
+  are not run again.
+- **Volatility lists:** the frozen Kraken lists (`research/vol_sizer/pools.json`), not rebuilt on Binance global. The question is
+  how the same book does at another venue, and the lists are part of the book. A Binance entry's volatility is measured on
+  Binance bars. If the venues' volatility differs, the average stake differs too; the mean multiplier is reported.
+- **Costs:** as 085; a maker exit that fills pays no spread (the fee is the same 0.10 % at the base tier).
+- **Known before running:** on Kraken, seed means early / late %/yr: HE2+S25 13.5 / 3.4, mx 16.0 / 3.6, mxvs 20.9 / 7.5,
+  mxvt 25.1 / 11.2. HE2+S25 on Binance global 32.6 / 12.1. The three steps were chosen on Kraken over these same periods, so a gain
+  here is not independent evidence. Cheaper fees should shrink what maker exits add.
+- **Instrument (before any P&L):** 085's checks; plus 086's exit accounting (every custom exit posted and accounted for, no fill at or
+  before its post, none off its price, over 30 % filled as maker); plus, for the sized books, a logged decision for every trade,
+  every multiplier equal to the one recomputed from the frozen list, volatility equal to the Binance bars' on at least 99 %,
+  at least 85 % of `mx`'s entries kept, and (f00-f14) stake ratio to `mx` rank-correlated with the multiplier at 0.5 or more.

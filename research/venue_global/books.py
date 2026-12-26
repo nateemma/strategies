@@ -1,6 +1,7 @@
-"""085 books: configs, _GL classes and plans for g03, HE2+S25, cs_aro, all3k on Binance global prices (1m detail).
+"""085 books: configs, _GL classes and plans for g03, HE2+S25, cs_aro, all3k and (B32, 2026-12-26) HE2+S25+MX, +MXVS, +MXVT on
+Binance global prices (1m detail).
 
-    PYTHONPATH=.:evaluation:NNNC ../../.venv/bin/python -m research.venue_global.books build|keys
+    PYTHONPATH=.:evaluation:NNNC ../../.venv/bin/python -m research.venue_global.books build|keys [book ...]
 """
 from __future__ import annotations
 
@@ -21,8 +22,9 @@ NNNC = STRAT / "NNNC"
 DATADIR = "user_data/data/binance_global_priced"
 CFG = {"taker": "user_data/strategies/config/config_wf_global_1m.json",
        "maker": "user_data/strategies/config/config_wf_global_mk_1m.json",
+       "mkx": "user_data/strategies/config/config_wf_global_mkx_1m.json",
        "us": "user_data/strategies/config/config_wf_global_us_1m.json"}
-CFG_SRC = {"taker": "config_wf_krk_1m.json", "maker": "config_wf_krk_mk_1m.json", "us": "config_wf.json"}
+CFG_SRC = {"taker": "config_wf_krk_1m.json", "maker": "config_wf_krk_mk_1m.json", "mkx": "config_wf_krk_mkx_1m.json", "us": "config_wf.json"}
 PERIODS = ("wf", "y22", "f15")          # a new fold (e.g. f16) is added here once its models and source plans exist
 SEEDS = (1, 2)
 # book -> (config kind, {period: {seed: source run id}})
@@ -36,6 +38,10 @@ BOOKS = {
     "all3k": ("us", {"wf": {1: "cs_aro_all3k", 2: "cs_aro_all3k_r2"}, "y22": {1: "y22cs_aro", 2: "y22cs_aro_r2"},
                      "f15": {s: f"f15_all3k_{s}" for s in SEEDS}}),
 }
+# HE2+S25 with maker exits (086), then with the volatility stake-up (096) and the stronger tilt (104); 096's Kraken pools
+MXB = ("mx", "mxvs", "mxvt")
+BOOKS |= {b: ("mkx", {"wf": {1: f"kn_he2s25{b}_1m", 2: f"kn_he2s25{b}_1m_2"}, "y22": {s: f"y22m_he2s25{b}_{s}" for s in SEEDS},
+                      "f15": {s: f"f15m_he2s25{b}_{s}" for s in SEEDS}}) for b in MXB}
 ALL3K_Y22 = "NNNC_CS_ARO_ALL3K_Y22"
 
 
@@ -83,11 +89,12 @@ def _all3k_y22() -> None:
         f"class {ALL3K_Y22}(NNNC_CS_ARO_ALL3K):\n    WIDTH_CUTS = NNNC_CS_ARO_Y22.WIDTH_CUTS\n")
 
 
-def build() -> int:
+def build(only: list) -> int:
     _configs()
     _all3k_y22()
     made = {}
-    for book, (kind, src) in BOOKS.items():
+    for book in only:
+        kind, src = BOOKS[book]
         for period in PERIODS:
             for s in SEEDS:
                 sp = Y._plan(src[period][s])
@@ -101,17 +108,20 @@ def build() -> int:
                 p.update(run_id=r, base_strategy=gl, config=CFG[kind], derived_from=src[period][s],
                          note=f"085 Binance global comparison: {book} {period} seed {s} on Binance global prices, 1m detail")
                 for f in p["folds"]:
-                    f.update(strategy_class=f"{f['strategy_class']}_GL", arm_tag=f"{r}_{f['fold_id']}", status="planned")
+                    # the volatility sizing reads its fold from the end of the class name
+                    c = f"{gl}_{f['fold_id']}" if book in MXB else f"{f['strategy_class']}_GL"
+                    f.update(strategy_class=c, arm_tag=f"{r}_{f['fold_id']}", status="planned")
                     if "model_dir" in f:
                         f["model_dir"] = f"{f['model_dir']}_GL"
                 Y._write(r, p)
-    print("built", len(BOOKS) * len(PERIODS) * len(SEEDS), "plans;", len(made), "_GL classes")
+    print("built", len(only) * len(PERIODS) * len(SEEDS), "plans;", len(made), "_GL classes")
     return 0
 
 
-def keys() -> int:
+def keys(only: list) -> int:
     bad = []
-    for book, (_, src) in BOOKS.items():
+    for book in only:
+        src = BOOKS[book][1]
         for period in PERIODS:
             for s in SEEDS:
                 ref = src[period][s]
@@ -124,4 +134,4 @@ def keys() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit({"build": build, "keys": keys}[sys.argv[1]]())
+    raise SystemExit({"build": build, "keys": keys}[sys.argv[1]](sys.argv[2:] or list(BOOKS)))
