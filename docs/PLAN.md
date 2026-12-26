@@ -65,7 +65,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 | Candidate | Venue | Last verdict | Next check |
 |---|---|---|---|
-| HE2 + S25 + MX + stronger volatility tilt (104) | Kraken | KEPT, provisional: 25.1 / 11.2 %/yr vs 20.9 / 7.5 for the mild tilt (096); 2022 -11.1 to -11.7 %. Kraken floor MET on both seeds: excess +20.1 / +7.3 (1-minute). Nearly all of the late gain over 096 is the October 2025 crash | Owner decides whether it joins f16 |
+| HE2 + S25 + MX + stronger volatility tilt (104) | Kraken | KEPT, provisional: 25.1 / 11.2 %/yr vs 20.9 / 7.5 for the mild tilt (096); 2022 -11.1 to -11.7 %. Kraken floor MET on both seeds: excess +20.1 / +7.3 (1-minute). Nearly all of the late gain over 096 is the October 2025 crash | f16 (amendment 13) |
 | HE2 + S25 + MX + volatility stake-up (096) | Kraken | KEPT, provisional: 20.9 / 7.5 %/yr vs 16.0 / 3.6 without it; 2022 -12.6 to -13.2 %. Kraken floor MET on seed means: excess +15.8 / +3.6 (1-minute); seed 2 alone misses it late | f16 (amendment 12) |
 | all3k (cs_aro, stake up to the fillable cap) | binance.us | Top binance.us book (114 pp over f00-f14, both seeds); f15 PASS 9.99 pp vs cs_aro 2.34. binance.us floor MET (provisional) at 0.10 % fees: excess +34.9 / +16.6; NOT MET late at the Binance.US fees from 15 Jan 2027 (24.6 / 6.7 %/yr before spread) | Cost gate restatement; f16 |
 | g03 (Kraken model, label threshold 0.03) | Kraken | KEPT_STRONG f00-f14 (early 13.7 / late -0.1 %/yr taker); f15 FAIL. Kraken floor NOT MET: excess +6.2 / -5.5 (1-minute) | Dry-run comparison; f16 |

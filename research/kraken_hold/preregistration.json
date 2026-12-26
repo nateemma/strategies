@@ -287,5 +287,26 @@
    "f15 (% over the fold, seeds 1 / 2): MXVS +0.07 / +0.18, MX -0.27 / -0.15",
    "095: the idea was found on the f00-f15 and 2022 trades of the same book"
   ]
+ },
+ "amendment_13": {
+  "date": "2026-12-26",
+  "user": "2026-12-26, after 104 (stronger volatility tilt) was KEPT: asked 'Do you want me to write and push an f16 amendment that adds the stronger volatility sizing as a secondary book?' the user answered 'yes'.",
+  "written": "before any f16 model is trained, before any f16 book is run and before f16 data is read (not read before 2027-02-15). The f16 window has started (2026-12-07); amendment 7's disclosure of the dry-run comparison's data and 6 live trades to 2026-12-19 still applies.",
+  "adds": "a secondary book on f16: HE2+S25+MXVT = HE2+S25+MX (amendment 7) with 104's volatility tilt (NNNC/_vol_tilt.py, VS_ON; research/vol_tilt/preregistration.json): stake before the liquidity cap, the bear quarter-stake and the wallet limit x 2p, p = percentile of V in the SAME frozen pool as amendment 12 (research/vol_sizer/pools_f16.json, sha256 6785b5b010349a37b4f23ecdaa360be124bbbe2dbc1e6124a6fd8da3c0551746; not extended during f16). Seeds 1+2, 1-minute detail, amendment 7's MX config, the f16 models / thresholds / cut of the primary books. The f16 class is amendment 7's f16 MX class with VolTiltMixin first (as vt.py build).",
+  "code_change": "_vol_tilt.py refused f16; it now reads the frozen f16 files and refuses to run without them. Checked on 2026-12-26: on 2,899 logged decisions sampled from all 190 existing 104 classes the old and new code give identical results; model keys still equal MX's; on the f16 pool the average multiplier is 1 and the range 0 to 2.",
+  "rule": {
+   "primary": "unchanged (amendment 6)",
+   "secondary_VS": "unchanged (amendment 12)",
+   "secondary_VT": "PASS_VT: HE2+S25+MXVT seed-mean %/yr > HE2+S25+MXVS's AND > on each seed (the arm is tested against the mild tilt it would replace), AND the same after scaling the arm's net by MXVS's total stake / the arm's total stake on any seed where the arm used more (104's condition 2), AND seed-mean > HE2+S25+MX's (so that beating a mild tilt that itself lost to no tilt is not a pass).",
+   "reported_not_rules": "vs g03 and HE2+S25; vs the cash floor (T-bill + 3 points over f16); max drawdown; total and peak stake vs MXVS and MX; gain without the best 5 trades and by pair; the same comparison with taker legs at 102's measured costs, with and without the volatility cap; 10 placebos on seed 1 (104's VTP0-9: the mild tilt stays, the extra tilt is rotated in time; sequence research/vol_tilt/arm_seq_f16.json written after the arm runs) and how many the arm beats.",
+   "caveat": "one 70-day fold with roughly 100 trades and seeds that share almost all of them. In 104 nearly all of the late gain was one crash fold, so a calm f16 can say little about it and a violent one can decide it on a few trades. Each secondary book is judged by its own rule; the best of them is not picked as a winner on f16 alone. No combination with MXC, TPD or TMD is run.",
+   "one_shot": "as amendment 6: run once; nothing changed after any f16 result is read."
+  },
+  "instrument_adds": "amendment 12's checks with m = 2p, against HE2+S25+MX: entries shared with MX >= 0.85 (a stake under the exchange minimum is not placed); every trade has a logged decision; logged V equals V recomputed offline (relative 1e-6) on >= 99 %; logged m equals 2p recomputed from the frozen pool on every trade; rank correlation of m with (stake / MX stake) on shared entries >= 0.5 if the fold is not mostly BEAR days, otherwise reported; pool file hash as above; placebos' mean m and total stake reported against the arm's; FT_CRASH_FLAGS / FT_BEAR_BTC set for every run. MXVS itself must pass amendment 12's instrument first. Failure -> INCONCLUSIVE, fix and amend before reading P&L.",
+  "seen_before": [
+   "104 (2026-12-26), f00-f14 seed means: 25.1 / 11.2 %/yr vs MXVS 20.9 / 7.5 and MX 16.0 / 3.6; late at measured costs 10.4 vs 6.7; placebos 10/10 and 9/10; late gain without the crash fold f11 +0.3, without the best 5 trades +0.3 / +1.1 points; 2022 -11.7 / -11.1 %",
+   "f15 (% over the fold, seeds 1 / 2): MXVT +0.05 / +0.15, MXVS +0.07 / +0.18, MX -0.27 / -0.15",
+   "095, 096 and 104 all used the f00-f15 and 2022 trades of the same book"
+  ]
  }
 }
