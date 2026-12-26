@@ -129,10 +129,11 @@ def _vol_check(book: str, period: str, r: str, s: int, t: pd.DataFrame) -> dict:
 
 
 def _coin_step_usd(t: pd.DataFrame) -> pd.Series:
-    """one coin step (the finest decimal seen in the pair's own trade amounts) at each trade's price: stakes round down to it"""
+    """one coin step (the finest decimal seen in the pair's own trade amounts) at each trade's price: stakes round down to it,
+    twice if the maker entry did not fill and the order was placed again"""
     coins = t.stake_amount / t.open_rate
     dec = {p: next((d for d in range(9) if np.allclose(c, c.round(d), rtol=0, atol=1e-7)), 8) for p, c in coins.groupby(t.pair)}
-    return t.open_rate * t.pair.map(lambda p: 10.0 ** -dec[p])
+    return t.open_rate * t.pair.map(lambda p: 10.0 ** -dec[p]) * np.where(t.entry_first_bar.astype(bool), 1, 2)
 
 
 def check(only: list) -> int:

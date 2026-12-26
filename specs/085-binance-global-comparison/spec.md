@@ -144,4 +144,6 @@ run is repeated. (1) The volatility check looked up the 15-minute bar at the exa
 bar, as the strategy does. (2) The stake check allowed 2 % + 1 cent; `mxvt` sizes some entries to a few dollars, where rounding
 down to the coin step is more than that (15 trades of 1 to 15 USD, off by less than 0.40 USD). It now allows the larger of 2 %
 and one coin step at the trade's price. (A first version allowed a flat 1 USD and still flagged one 2022 NEAR trade per seed:
-39.58 USD at 14.253 is 2.777 coins, rounded down to 2.7, 1.10 USD less.) The other thresholds are unchanged.
+39.58 USD at 14.253 is 2.777 coins, rounded down to 2.7, 1.10 USD less.) Two
+coin steps are allowed when the maker entry did not fill and was placed again, because freqtrade then rounds twice (one 2022 BCH
+trade per seed: 2.08 USD, 0.007 coins, then 0.006). The other thresholds are unchanged.

@@ -611,7 +611,7 @@
    "held_cut_after_grace": 0,
    "bear_entries": 713,
    "log_scale_mismatch": 0,
-   "trades_unmatched_or_stake_mismatch": 1,
+   "trades_unmatched_or_stake_mismatch": 0,
    "maker_fill_ratio_vs_E2_1m": 1.089,
    "custom_exits": 605,
    "custom_no_post": 0,
@@ -625,7 +625,7 @@
    "v_agree": 1.0,
    "mx_entries_kept": 0.9804,
    "tilt_rho": 1.0,
-   "pass": false
+   "pass": true
   },
   "gl_mxvt_y22_2": {
    "trades": 713,
@@ -639,7 +639,7 @@
    "held_cut_after_grace": 0,
    "bear_entries": 713,
    "log_scale_mismatch": 0,
-   "trades_unmatched_or_stake_mismatch": 1,
+   "trades_unmatched_or_stake_mismatch": 0,
    "maker_fill_ratio_vs_E2_1m": 1.086,
    "custom_exits": 605,
    "custom_no_post": 0,
@@ -653,7 +653,7 @@
    "v_agree": 1.0,
    "mx_entries_kept": 0.9804,
    "tilt_rho": 1.0,
-   "pass": false
+   "pass": true
   },
   "gl_mxvt_f15_1": {
    "trades": 113,
@@ -712,5 +712,5 @@
    "pass": true
   }
  },
- "pass": false
+ "pass": true
 }
