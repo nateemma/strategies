@@ -1,0 +1,54 @@
+{
+ "net_error": 1.4428210823851187e-16,
+ "readings_changed": 0,
+ "entries_with_reading": {
+  "early": 0.746,
+  "late": 0.876
+ },
+ "reading_by_pair": {
+  "AAVE/USDT": 0.47,
+  "AVAX/USDT": 1.0,
+  "BCH/USDT": 1.0,
+  "DOT/USDT": 1.0,
+  "LINK/USDT": 1.0,
+  "LTC/USDT": 1.0,
+  "NEAR/USDT": 0.1,
+  "SOL/USDT": 1.0,
+  "XRP/USDT": 1.0,
+  "ZEC/USDT": 1.0
+ },
+ "spike_share": {
+  "early": 0.09,
+  "late": 0.118
+ },
+ "mean_multiplier": {
+  "SKIP": {
+   "early": 0.91,
+   "late": 0.882
+  },
+  "TILT": {
+   "early": 1.004,
+   "late": 0.978
+  }
+ },
+ "pass_rate": {
+  "SKIP 0.0": 0.025,
+  "SKIP 0.15": 0.25,
+  "SKIP 0.3": 1.0,
+  "TILT 0.0": 0.025,
+  "TILT 0.15": 0.85,
+  "TILT 0.3": 1.0
+ },
+ "resolved": {
+  "SKIP": true,
+  "TILT": true
+ },
+ "ok": {
+  "net": true,
+  "no_later_day_used": true,
+  "coverage": true,
+  "null": true,
+  "planted": true
+ },
+ "PASS": true
+}
