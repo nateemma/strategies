@@ -20,7 +20,8 @@ sessions, so keep it current. The repo is public: plain words, no pids, no perso
 5. **Pick.** The highest-priority `ready` item that fits the free resources:
    - GPU items only when no trainer is running (the Bash hook enforces one heavy job; CPU-only backtests beside it
      need `AGENT_ALLOW_PARALLEL=1`).
-   - At most 3 new runs started per day (count digest lines for today).
+   - No daily cap on runs: accepted items may run back to back. If the same item fails twice, stop it and report
+     instead of trying again.
    - Mark it `running`, `claimed: <date time>` before starting, so a second session leaves it alone.
 6. **Do it** to the next natural stop (a launched job, a written spec, a verdict). Long jobs run under `nohup`
    with a watcher; never wait in the foreground.
