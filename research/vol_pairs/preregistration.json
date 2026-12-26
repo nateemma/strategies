@@ -1,0 +1,53 @@
+{
+ "title": "107 most volatile liquid Kraken pairs, with models retrained on the wide list (backlog B34)",
+ "date": "2026-12-26",
+ "user": "2026-12-26: \"most of the volatility (and presumably edge) resides in altcoins, not the major pairs. Would a pairlist that included the most volatile pairs do better? Maybe only the ones that have sufficient volume?\"; then \"yes, accept B34 and start the retraining\".",
+ "label": "Backtest arm, PROVISIONAL: f00-f14 have been used many times.",
+ "question": "Does the book earn more on the 10 most volatile liquid pairs than on the current 10, once the models have been trained on those pairs too?",
+ "what_retraining_can_change": "In this book a pair-independent rule (wide Bollinger bands and a dip) picks the entries. The model only sets the stake: 1.33 x normal when it agrees, 0.67 x when not. So retraining moves money between trades but hardly changes which trades are taken; the list decides that. The books below separate the two.",
+ "lists": {
+  "wide": "per fold, 097's list: the current 10 plus the top-20 pairs by trailing 90-day median daily volume with at least 365 days of history that the book does not trade (21 to 24 pairs)",
+  "V10": "per fold, the 10 pairs of the wide list with the highest daily volatility over the 90 days before the test start",
+  "C10": "the current 10",
+  "R00-R09": "10 pairs drawn at random from the wide list, per fold; the same lists for both seeds",
+  "frozen": "research/vol_pairs/lists.json, committed with this file"
+ },
+ "training": "one model per fold and seed on the fold's wide list and usual training window; seeds 1 and 2 (30 models); everything else as the existing Kraken model (label threshold 0.03, same inputs, scaler, network). Agree threshold per fold: half of the entry-run starts in the wide list's own training tails.",
+ "books": {
+  "V10": "the arm: V10 list, retrained model",
+  "V10F": "V10 list, existing model",
+  "C10W": "current 10, retrained model",
+  "C10": "current 10, existing model (the present book)",
+  "R00-R09": "placebos: random lists, retrained model"
+ },
+ "book_rules": "HE2+S25 (crash hold, quarter stake in a BTC bear phase, maker entry with taker fallback), width cuts unchanged, 10 slots, 10,000 wallet, stake 900. 15-minute candles, no maker exits and no volatility sizing: the new pairs have no 1-minute data.",
+ "metric": "Kraken net %/yr of the 10,000 wallet, each book on its own monthly fee tier (research.kraken_mx.mx.net). Early = f00-f07, late = f08-f14.",
+ "instrument": [
+  "60 distinct model keys: no wide model shares weights with an existing one",
+  "every training and backtest log shows its own config, the Kraken data folder and the expected model",
+  "agree thresholds reach a share of 0.45 to 0.55 on all of the wide list's pairs",
+  "no trade outside its list, never more than 10 open, no zero-trade fold for V10, V10F, C10W, C10",
+  "C10 keeps at least 85 % of the recorded 1-minute book's entries",
+  "C10W and C10, and V10 and V10F, share at least 85 % of their entries",
+  "P&L is not read on failure"
+ ],
+ "rule": {
+  "KEPT": "V10 beats both C10 and C10W in both halves on both seeds, and its seed mean beats at least 8 of the 10 random lists in each half",
+  "KEPT_STRONG": "KEPT and beats 10 of 10 in each half",
+  "DROPPED": "otherwise: the current 10 stay",
+  "next": "KEPT only opens a second step (1-minute candles, 2022 stress, maker exits); the candidate and f16 do not change here"
+ },
+ "reported": "the effect of retraining on each list (V10 - V10F, C10W - C10), net per 1,000 staked, agree share, median stake, by pair, without the best pair, by fold, drawdown, cash floor",
+ "seen_before": [
+  "097's trades (HE2+S25, 15-minute, 30 slots, existing models), regrouped after the fact: the 10 most volatile made 19.9 early / 0.1 late against 13.4 / 6.2 %/yr for the current 10 (seed means)",
+  "within the current list more volatile pairs did better; WIF, TIA, APT and ENA caused much of the late loss on the volatile list",
+  "097: the new pairs together made +17.7 / +16.3 early and -4.9 / -2.1 late",
+  "070 on binance.us: a selected list beat the current one early and lost late"
+ ],
+ "limits": [
+  "candidates are pairs still listed today, which flatters every wide and random list, V10 most; the comparison with random lists shares this bias, the comparison with the current 10 does not",
+  "the width cuts were set on the current 10",
+  "late-listed pairs have shorter training histories, so their 20 % validation tail covers different dates"
+ ],
+ "errata": []
+}
