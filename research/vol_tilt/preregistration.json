@@ -1,0 +1,34 @@
+{
+ "title": "104 stronger volatility tilt (VT, backlog B30): does stake x 2p beat 096's stake x (0.5 + p) on HE2+S25+MX inside a real 10k-wallet backtest, in both halves, on both seeds, also at measured costs?",
+ "date": "2026-12-25",
+ "user": "2026-12-25: asked 'Do you want me to accept B30, then pre-register and run that backtest now?' the user answered 'yes'.",
+ "label": "ARM. PROVISIONAL and not independent: volatility sizing (095, 096) and the wish for a steeper tilt (103) both come from these trades. Only f16 or later data could confirm it.",
+ "written": "before any VT backtest or any re-sizing of the trades by 2p.",
+ "arm": {
+  "tag": "VT",
+  "rule": "exactly 096 (NNNC/_vol_size.py) with m = 2p in place of 0.5 + p; p = percentile of the entry's volatility among the same seed's MX entries opened before the fold, same frozen pools (research/vol_sizer/pools.json). Average multiplier 1 as before, range 0 to 2 instead of 0.5 to 1.5. No pool (2022 Q1): m = 1. A stake under the exchange minimum is not placed.",
+  "why_2p": "the steepest straight line in p that never goes negative and keeps the average at 1. One setting only, no search.",
+  "classes": "VolTiltMixin (NNNC/_vol_tilt.py) on the MX classes; model key unchanged; 096's files are not touched"
+ },
+ "comparator": "MXVS (096, recorded): the kept mild tilt. MX is reported.",
+ "runs": "VT on f00-f14, 2022 and f15, seeds 1 and 2 (6 runs); placebos VTP0-9 on f00-f14 seed 1 (10 runs)",
+ "placebos": "m = p + p', where p is the entry's own percentile and p' the arm's percentile sequence of that fold rotated in time by a random offset. This keeps 096's mild tilt (0.5 + p) and puts only the EXTRA tilt (p' - 0.5) on the wrong trades; the average m is the same.",
+ "metric": "086 readout: Kraken net (tiered fees, maker entries, MX exits), fixed 10k wallet, 1-minute detail, %/yr early (f00-f07) / late (f08-f14)",
+ "instrument": [
+  "as 096: model keys equal MX's; configs, datadir and model in every log; no zero-trade fold; logged V agrees with 095's (>= 99 %); logged m equals 2p recomputed offline; entries shared with MX >= 0.85; tilt arrived (rank correlation >= 0.5); MX exit mechanics clean",
+  "placebos: average m and total stake, mean of the 10, each within 0.9-1.1 x the arm's per half",
+  "smoke run (f14 seed 1) for mechanics only; P&L not read"
+ ],
+ "rule": {
+  "KEPT": "(1) net above MXVS in BOTH halves on BOTH seeds; (2) the same after scaling the arm down when it used more total stake; (3) beats >= 8 of 10 placebos in BOTH halves; (4) 2022 >= -15 % and chained drawdown <= 25 % on both seeds; (5) late gain over MXVS still > 0 on both seeds with taker legs at 102's measured costs; (6) seed-mean late gain without the crash fold f11 > 0",
+  "KEPT_STRONG": "KEPT and beats all 10 placebos in both halves",
+  "DROPPED": "otherwise; MXVS stays as it is",
+  "reported": "f15, MX, seed means, cash floor (also late at measured costs), gain by pair and by fold, gain without the best 5 trades, total and peak stake, entries lost or cut by the wallet, measured costs also with volatility capped at the sampled maximum. f16 is not changed whatever the result; adding an arm there is the owner's decision."
+ },
+ "seen_before": [
+  "096: MXVS 20.9 / 7.5 vs MX 16.0 / 3.6; its late gain without the best 5 trades is only +1.3 / +0.2",
+  "102: at measured costs MXVS late 6.71; the most violent bars cost most",
+  "103: rank correlation of volatility with return inside folds 0.21 early / 0.29 late; SKIP on a volatility-only forecast early -8.5, late +4.2 points, the late part mostly f11"
+ ],
+ "errata": []
+}
