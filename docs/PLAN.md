@@ -1,6 +1,6 @@
 # Strategies Research Plan
 
-_Updated 26 Dec 2026. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
+_Updated 27 Dec 2026. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
 
 Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.
 
@@ -95,6 +95,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 ## Recent results
 
+- **27 Dec:** Other shorting ideas (108, Binance futures screens): relative value, buying the 3 strongest of 10 coins and shorting the 3 weakest by 30-day return, LEANS: +25.9 / +35.5 %/yr early / late and +5.8 % in 2022 after costs. It is not enough yet: it deepens the long book's 2022 drawdown, a few months make most of the profit, and the latest 12 weeks lost 13 %. Slow trend shorts show NO_EDGE. Next, if accepted: the same rule on coins it has never seen.
 - **26 Dec:** Volatile pairs (107) DROPPED: the 10 most volatile liquid Kraken pairs, with models retrained on the wider list, make 23.6 %/yr early but only 0.4 late, against 13.4 / 5.6 for the current 10. They beat all 10 random lists early and 5 of 10 late. Retraining changed little, because the model only sets stake sizes. The current pair list stays.
 - **26 Dec:** Short side (106, Binance futures backtest) NO_EDGE: the main rules turned upside down, shorting sharp rallies, lose 16.9 % a year early and 30.6 % late, and 7.4 % in 2022. They lose before fees, and shorting at random times lost less: strong rallies in these coins tend to keep going. Other short ideas are still open.
 - **26 Dec:** Binance global refresh (085, backtests only): the newer Kraken books now run on Binance global too. Volatility sizing carries over: the stronger version makes 43.9 / 23.7 %/yr there (25.1 / 11.2 on Kraken), with 2022 at -4.0 %. Maker exits do not help there, because Binance charges the same fee either way. Much of the recent half comes from the October 2025 crash.

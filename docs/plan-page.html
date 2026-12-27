@@ -137,7 +137,7 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
 </div>
 
 <script id="plan-data" type="application/json">{
- "asOf": "26 Dec 2026",
+ "asOf": "27 Dec 2026",
  "commit": "352b9178",
  "lede": "Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.",
  "draft": "DRAFT PLAN, 16 Dec. The history, status and candidates are from the research log. The plan itself is a proposal until the owner settles three questions: (1) the end state (the cash floor, spec 077, is now the minimum): live trading with real money on Kraken, at what size and by when? (2) which track is the main line and which are side bets? (3) what result would stop or switch a track?",
@@ -415,6 +415,10 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
   }
  ],
  "recent": [
+  {
+   "date": "27 Dec",
+   "text": "Other shorting ideas (108, Binance futures screens): relative value, buying the 3 strongest of 10 coins and shorting the 3 weakest by 30-day return, LEANS: +25.9 / +35.5 %/yr early / late and +5.8 % in 2022 after costs. It is not enough yet: it deepens the long book's 2022 drawdown, a few months make most of the profit, and the latest 12 weeks lost 13 %. Slow trend shorts show NO_EDGE. Next, if accepted: the same rule on coins it has never seen."
+  },
   {
    "date": "26 Dec",
    "text": "Volatile pairs (107) DROPPED: the 10 most volatile liquid Kraken pairs, with models retrained on the wider list, make 23.6 %/yr early but only 0.4 late, against 13.4 / 5.6 for the current 10. They beat all 10 random lists early and 5 of 10 late. Retraining changed little, because the model only sets stake sizes. The current pair list stays."

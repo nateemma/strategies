@@ -1,0 +1,937 @@
+{
+ "basis": "%/yr of a 10,000 wallet in the halves, totals for 2022 and f15; Binance USD-M, taker 0.05 %, 1 bp spread, funding",
+ "arms": {
+  "RV30": {
+   "net": {
+    "early": 25.92,
+    "late": 35.46,
+    "y22": 5.82,
+    "f15": -12.99
+   },
+   "gross": {
+    "early": 28.44,
+    "late": 35.48,
+    "y22": 12.49,
+    "f15": -12.32
+   },
+   "cost": {
+    "early": 2.37,
+    "late": 2.28,
+    "y22": 2.45,
+    "f15": 0.72
+   },
+   "funding": {
+    "early": -0.16,
+    "late": 2.25,
+    "y22": -4.21,
+    "f15": 0.04
+   },
+   "net3": {
+    "early": 25.13,
+    "late": 34.7,
+    "y22": 5.01,
+    "f15": -13.23
+   },
+   "mean_held_usd": {
+    "early": 9778.0,
+    "f15": 9341.0,
+    "late": 9622.0,
+    "y22": 9565.0
+   },
+   "peak_held_usd": 11827,
+   "yearly_turnover_x_wallet": {
+    "early": 39.4,
+    "f15": 51.9,
+    "late": 38.2,
+    "y22": 40.9
+   },
+   "drawdown": {
+    "y22": 18.85,
+    "2023_26": 21.42
+   },
+   "beta_to_equal_weight": {
+    "early": 0.056,
+    "f15": 0.121,
+    "late": -0.035,
+    "y22": -0.037
+   },
+   "by_coin_pct": {
+    "y22": {
+     "NEAR": 20.52,
+     "AVAX": 11.41,
+     "XRP": 10.7,
+     "SOL": 7.22,
+     "LTC": 0.06,
+     "ZEC": -1.28,
+     "DOT": -1.35,
+     "LINK": -5.93,
+     "BCH": -10.98,
+     "AAVE": -24.55
+    },
+    "early": {
+     "BCH": 19.91,
+     "SOL": 17.29,
+     "LINK": 14.78,
+     "AVAX": 11.9,
+     "DOT": 10.54,
+     "XRP": 6.0,
+     "NEAR": 2.18,
+     "ZEC": -5.18,
+     "LTC": -7.8,
+     "AAVE": -18.51
+    },
+    "late": {
+     "ZEC": 54.84,
+     "LINK": 16.69,
+     "AAVE": 10.26,
+     "AVAX": 8.53,
+     "LTC": 5.79,
+     "SOL": 3.21,
+     "BCH": 1.02,
+     "XRP": 0.56,
+     "NEAR": -17.76,
+     "DOT": -22.0
+    },
+    "f15": {
+     "NEAR": 14.08,
+     "SOL": 2.94,
+     "DOT": 1.67,
+     "XRP": 0.08,
+     "AAVE": 0.04,
+     "LTC": -2.11,
+     "ZEC": -4.38,
+     "LINK": -4.87,
+     "AVAX": -10.01,
+     "BCH": -10.44
+    }
+   },
+   "by_quarter_pct": {
+    "2022Q1": -2.2,
+    "2022Q2": 2.8,
+    "2022Q3": -3.1,
+    "2022Q4": 8.3,
+    "2023Q1": -3.3,
+    "2023Q2": 18.7,
+    "2023Q3": -12.6,
+    "2023Q4": 52.2,
+    "2024Q1": -0.8,
+    "2024Q2": -4.9,
+    "2024Q3": 5.1,
+    "2024Q4": -5.2,
+    "2025Q1": 7.6,
+    "2025Q2": 8.9,
+    "2025Q3": 5.7,
+    "2025Q4": 32.3,
+    "2026Q1": -29.1,
+    "2026Q2": 36.2,
+    "2026Q3": 2.1,
+    "2026Q4": -13.3
+   },
+   "best_coin": "ZEC",
+   "net_without_best_coin": {
+    "early": 27.44,
+    "late": 2.93,
+    "y22": 3.53,
+    "f15": -9.75
+   },
+   "placebos_beaten_pct": {
+    "early": 96.5,
+    "late": 94.0,
+    "y22": 68.5,
+    "f15": 9.0
+   },
+   "placebo_10_50_90": {
+    "early": [
+     -21.65,
+     -2.06,
+     15.77
+    ],
+    "late": [
+     -27.79,
+     -3.85,
+     26.96
+    ],
+    "y22": [
+     -32.66,
+     -2.6,
+     20.47
+    ],
+    "f15": [
+     -12.62,
+     -0.29,
+     14.32
+    ]
+   },
+   "together": {
+    "1": {
+     "long": {
+      "early": 32.56,
+      "late": 12.72,
+      "y22": -7.21
+     },
+     "both": {
+      "early": 58.48,
+      "late": 48.17,
+      "y22": -1.39
+     },
+     "dd22": [
+      10.09,
+      21.43
+     ],
+     "dd2326": [
+      10.04,
+      15.49
+     ]
+    },
+    "2": {
+     "long": {
+      "early": 32.62,
+      "late": 11.42,
+      "y22": -7.56
+     },
+     "both": {
+      "early": 58.54,
+      "late": 46.87,
+      "y22": -1.73
+     },
+     "dd22": [
+      10.25,
+      21.59
+     ],
+     "dd2326": [
+      10.96,
+      15.64
+     ]
+    }
+   },
+   "conditions": {
+    "a_halves": true,
+    "a_2022": true,
+    "b_placebos": true,
+    "c_together": false,
+    "d_without_best_coin": true
+   },
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "%/yr of a 10,000 wallet in the halves, totals for 2022 and f15; Binance USD-M, taker 0.05 %, 1 bp spread, funding",
+    "halves": {
+     "early": {
+      "book_pct": 25.92,
+      "cash_pct": 5.03,
+      "excess_pts": 20.89,
+      "met": true
+     },
+     "late": {
+      "book_pct": 35.46,
+      "cash_pct": 3.9,
+      "excess_pts": 31.56,
+      "met": true
+     }
+    },
+    "met": true,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   },
+   "verdict": "LEANS"
+  },
+  "RV90": {
+   "net": {
+    "early": 30.41,
+    "late": 28.99,
+    "y22": -23.29,
+    "f15": -20.66
+   },
+   "gross": {
+    "early": 31.99,
+    "late": 28.72,
+    "y22": -17.14,
+    "f15": -20.03
+   },
+   "cost": {
+    "early": 1.52,
+    "late": 1.44,
+    "y22": 1.8,
+    "f15": 0.5
+   },
+   "funding": {
+    "early": -0.06,
+    "late": 1.7,
+    "y22": -4.35,
+    "f15": -0.14
+   },
+   "net3": {
+    "early": 29.9,
+    "late": 28.5,
+    "y22": -23.89,
+    "f15": -20.83
+   },
+   "mean_held_usd": {
+    "early": 10034.0,
+    "f15": 9759.0,
+    "late": 9917.0,
+    "y22": 9809.0
+   },
+   "peak_held_usd": 12074,
+   "yearly_turnover_x_wallet": {
+    "early": 25.4,
+    "f15": 35.9,
+    "late": 24.2,
+    "y22": 29.9
+   },
+   "drawdown": {
+    "y22": 46.18,
+    "2023_26": 29.62
+   },
+   "beta_to_equal_weight": {
+    "early": 0.038,
+    "f15": 0.106,
+    "late": -0.021,
+    "y22": -0.035
+   },
+   "by_coin_pct": {
+    "y22": {
+     "DOT": 15.06,
+     "LTC": 9.46,
+     "SOL": 8.46,
+     "LINK": -0.45,
+     "XRP": -1.95,
+     "AVAX": -2.46,
+     "NEAR": -3.92,
+     "BCH": -9.79,
+     "ZEC": -12.0,
+     "AAVE": -25.71
+    },
+    "early": {
+     "BCH": 23.11,
+     "SOL": 21.51,
+     "AVAX": 17.33,
+     "ZEC": 14.55,
+     "LINK": 8.0,
+     "NEAR": 2.46,
+     "AAVE": 0.7,
+     "LTC": -6.29,
+     "DOT": -8.12,
+     "XRP": -13.3
+    },
+    "late": {
+     "ZEC": 40.82,
+     "BCH": 21.55,
+     "DOT": 3.24,
+     "AAVE": 2.8,
+     "NEAR": 2.35,
+     "LTC": -2.56,
+     "XRP": -2.57,
+     "SOL": -2.96,
+     "AVAX": -4.21,
+     "LINK": -8.45
+    },
+    "f15": {
+     "XRP": 6.66,
+     "LTC": 3.15,
+     "SOL": 2.4,
+     "DOT": 1.27,
+     "AVAX": -0.85,
+     "LINK": -1.5,
+     "ZEC": -6.39,
+     "AAVE": -6.85,
+     "BCH": -6.86,
+     "NEAR": -11.7
+    }
+   },
+   "by_quarter_pct": {
+    "2022Q1": -15.1,
+    "2022Q2": -4.6,
+    "2022Q3": -20.7,
+    "2022Q4": 17.1,
+    "2023Q1": -27.9,
+    "2023Q2": 26.7,
+    "2023Q3": 4.8,
+    "2023Q4": 43.8,
+    "2024Q1": 22.2,
+    "2024Q2": -9.1,
+    "2024Q3": 7.7,
+    "2024Q4": -11.1,
+    "2025Q1": 1.0,
+    "2025Q2": 4.9,
+    "2025Q3": -11.3,
+    "2025Q4": 47.7,
+    "2026Q1": -20.0,
+    "2026Q2": 21.1,
+    "2026Q3": -0.6,
+    "2026Q4": -10.8
+   },
+   "best_coin": "ZEC",
+   "net_without_best_coin": {
+    "early": 24.16,
+    "late": 1.8,
+    "y22": -27.57,
+    "f15": -20.39
+   },
+   "placebos_beaten_pct": {
+    "early": 95.0,
+    "late": 84.0,
+    "y22": 16.0,
+    "f15": 1.0
+   },
+   "placebo_10_50_90": {
+    "early": [
+     -26.72,
+     -0.59,
+     23.65
+    ],
+    "late": [
+     -46.18,
+     0.7,
+     36.23
+    ],
+    "y22": [
+     -27.62,
+     -2.08,
+     19.61
+    ],
+    "f15": [
+     -12.48,
+     0.88,
+     12.93
+    ]
+   },
+   "together": {
+    "1": {
+     "long": {
+      "early": 32.56,
+      "late": 12.72,
+      "y22": -7.21
+     },
+     "both": {
+      "early": 62.97,
+      "late": 41.7,
+      "y22": -30.5
+     },
+     "dd22": [
+      10.09,
+      50.58
+     ],
+     "dd2326": [
+      10.04,
+      24.92
+     ]
+    },
+    "2": {
+     "long": {
+      "early": 32.62,
+      "late": 11.42,
+      "y22": -7.56
+     },
+     "both": {
+      "early": 63.03,
+      "late": 40.4,
+      "y22": -30.85
+     },
+     "dd22": [
+      10.25,
+      50.89
+     ],
+     "dd2326": [
+      10.96,
+      25.56
+     ]
+    }
+   },
+   "conditions": {
+    "a_halves": true,
+    "a_2022": false,
+    "b_placebos": false,
+    "c_together": false,
+    "d_without_best_coin": true
+   },
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "%/yr of a 10,000 wallet in the halves, totals for 2022 and f15; Binance USD-M, taker 0.05 %, 1 bp spread, funding",
+    "halves": {
+     "early": {
+      "book_pct": 30.41,
+      "cash_pct": 5.03,
+      "excess_pts": 25.38,
+      "met": true
+     },
+     "late": {
+      "book_pct": 28.99,
+      "cash_pct": 3.9,
+      "excess_pts": 25.09,
+      "met": true
+     }
+    },
+    "met": true,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   },
+   "verdict": "LEANS"
+  },
+  "TS": {
+   "net": {
+    "early": -27.16,
+    "late": -0.02,
+    "y22": 66.81,
+    "f15": 15.1
+   },
+   "gross": {
+    "early": -26.26,
+    "late": 1.87,
+    "y22": 70.88,
+    "f15": 15.22
+   },
+   "cost": {
+    "early": 0.56,
+    "late": 1.35,
+    "y22": 1.24,
+    "f15": 0.11
+   },
+   "funding": {
+    "early": -0.34,
+    "late": -0.54,
+    "y22": -2.82,
+    "f15": -0.01
+   },
+   "net3": {
+    "early": -27.34,
+    "late": -0.47,
+    "y22": 66.4,
+    "f15": 15.06
+   },
+   "mean_held_usd": {
+    "early": 1369.0,
+    "f15": 1791.0,
+    "late": 3326.0,
+    "y22": 5451.0
+   },
+   "peak_held_usd": 10813,
+   "yearly_turnover_x_wallet": {
+    "early": 9.3,
+    "f15": 8.0,
+    "late": 22.7,
+    "y22": 20.7
+   },
+   "drawdown": {
+    "y22": 22.15,
+    "2023_26": 85.64
+   },
+   "beta_to_equal_weight": {
+    "early": -0.083,
+    "f15": -0.222,
+    "late": -0.306,
+    "y22": -0.557
+   },
+   "by_coin_pct": {
+    "y22": {
+     "SOL": 13.91,
+     "NEAR": 13.66,
+     "DOT": 11.32,
+     "AVAX": 8.85,
+     "AAVE": 8.75,
+     "ZEC": 3.53,
+     "BCH": 2.31,
+     "XRP": 2.22,
+     "LINK": 1.86,
+     "LTC": 0.41
+    },
+    "early": {
+     "DOT": -2.95,
+     "LTC": -3.5,
+     "AVAX": -4.01,
+     "LINK": -4.19,
+     "NEAR": -4.7,
+     "AAVE": -5.35,
+     "XRP": -6.29,
+     "ZEC": -6.97,
+     "BCH": -7.49,
+     "SOL": -8.09
+    },
+    "late": {
+     "DOT": 3.95,
+     "BCH": 2.23,
+     "XRP": 1.28,
+     "LTC": 0.65,
+     "AVAX": -0.31,
+     "LINK": -0.39,
+     "AAVE": -0.72,
+     "SOL": -0.93,
+     "NEAR": -2.13,
+     "ZEC": -3.66
+    },
+    "f15": {
+     "DOT": 2.41,
+     "AVAX": 2.31,
+     "ZEC": 2.08,
+     "AAVE": 1.95,
+     "NEAR": 1.31,
+     "LTC": 1.25,
+     "SOL": 1.22,
+     "LINK": 0.97,
+     "XRP": 0.96,
+     "BCH": 0.63
+    }
+   },
+   "by_quarter_pct": {
+    "2022Q1": 6.6,
+    "2022Q2": 58.6,
+    "2022Q3": -12.7,
+    "2022Q4": 14.4,
+    "2023Q1": -17.1,
+    "2023Q2": 0.0,
+    "2023Q3": -6.1,
+    "2023Q4": -0.1,
+    "2024Q1": 0.0,
+    "2024Q2": 0.0,
+    "2024Q3": -23.0,
+    "2024Q4": -7.2,
+    "2025Q1": -6.5,
+    "2025Q2": -4.6,
+    "2025Q3": 0.0,
+    "2025Q4": 2.1,
+    "2026Q1": 10.7,
+    "2026Q2": 8.5,
+    "2026Q3": -10.3,
+    "2026Q4": 15.1
+   },
+   "best_coin": "DOT",
+   "net_without_best_coin": {
+    "early": -25.66,
+    "late": -2.31,
+    "y22": 55.5,
+    "f15": 12.69
+   },
+   "placebos_beaten_pct": {
+    "early": 35.0,
+    "late": 70.0,
+    "y22": 31.5,
+    "f15": 100.0
+   },
+   "placebo_10_50_90": {
+    "early": [
+     -50.25,
+     -13.46,
+     9.87
+    ],
+    "late": [
+     -24.07,
+     -7.19,
+     11.29
+    ],
+    "y22": [
+     48.5,
+     79.2,
+     108.53
+    ],
+    "f15": [
+     -2.11,
+     8.98,
+     12.7
+    ]
+   },
+   "together": {
+    "1": {
+     "long": {
+      "early": 32.56,
+      "late": 12.72,
+      "y22": -7.21
+     },
+     "both": {
+      "early": 5.4,
+      "late": 12.7,
+      "y22": 59.6
+     },
+     "dd22": [
+      10.09,
+      21.81
+     ],
+     "dd2326": [
+      10.04,
+      24.97
+     ]
+    },
+    "2": {
+     "long": {
+      "early": 32.62,
+      "late": 11.42,
+      "y22": -7.56
+     },
+     "both": {
+      "early": 5.46,
+      "late": 11.4,
+      "y22": 59.26
+     },
+     "dd22": [
+      10.25,
+      21.58
+     ],
+     "dd2326": [
+      10.96,
+      25.88
+     ]
+    }
+   },
+   "conditions": {
+    "a_halves": false,
+    "a_2022": true,
+    "b_placebos": false,
+    "c_together": false,
+    "d_without_best_coin": false
+   },
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "%/yr of a 10,000 wallet in the halves, totals for 2022 and f15; Binance USD-M, taker 0.05 %, 1 bp spread, funding",
+    "halves": {
+     "early": {
+      "book_pct": -27.16,
+      "cash_pct": 5.03,
+      "excess_pts": -32.19,
+      "met": false
+     },
+     "late": {
+      "book_pct": -0.02,
+      "cash_pct": 3.9,
+      "excess_pts": -3.92,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   },
+   "verdict": "NO_EDGE"
+  },
+  "TSALL": {
+   "net": {
+    "early": -43.1,
+    "late": 8.97,
+    "y22": 77.75,
+    "f15": 15.1
+   },
+   "gross": {
+    "early": -42.32,
+    "late": 11.04,
+    "y22": 77.53,
+    "f15": 15.22
+   },
+   "cost": {
+    "early": 0.51,
+    "late": 0.62,
+    "y22": 0.07,
+    "f15": 0.11
+   },
+   "funding": {
+    "early": -0.26,
+    "late": -1.44,
+    "y22": 0.3,
+    "f15": -0.01
+   },
+   "net3": {
+    "early": -43.27,
+    "late": 8.77,
+    "y22": 77.73,
+    "f15": 15.06
+   },
+   "mean_held_usd": {
+    "early": 1992.0,
+    "f15": 1791.0,
+    "late": 3859.0,
+    "y22": 4801.0
+   },
+   "peak_held_usd": 12981,
+   "yearly_turnover_x_wallet": {
+    "early": 8.5,
+    "f15": 8.0,
+    "late": 10.4,
+    "y22": 1.2
+   },
+   "drawdown": {
+    "y22": 22.52,
+    "2023_26": 125.24
+   },
+   "beta_to_equal_weight": {
+    "early": -0.13,
+    "f15": -0.222,
+    "late": -0.344,
+    "y22": -0.461
+   },
+   "by_coin_pct": {
+    "y22": {
+     "SOL": 9.16,
+     "NEAR": 9.02,
+     "AVAX": 9.0,
+     "AAVE": 8.22,
+     "DOT": 7.84,
+     "ZEC": 7.8,
+     "BCH": 7.73,
+     "LINK": 7.53,
+     "XRP": 6.04,
+     "LTC": 5.39
+    },
+    "early": {
+     "DOT": -3.2,
+     "XRP": -3.68,
+     "LTC": -4.38,
+     "LINK": -5.53,
+     "AVAX": -8.61,
+     "NEAR": -9.16,
+     "BCH": -9.31,
+     "ZEC": -12.58,
+     "SOL": -13.28,
+     "AAVE": -15.22
+    },
+    "late": {
+     "DOT": 5.46,
+     "LTC": 4.31,
+     "BCH": 3.39,
+     "AAVE": 2.98,
+     "AVAX": 2.73,
+     "XRP": 2.42,
+     "LINK": 1.19,
+     "SOL": 0.44,
+     "NEAR": 0.22,
+     "ZEC": -7.66
+    },
+    "f15": {
+     "DOT": 2.41,
+     "AVAX": 2.31,
+     "ZEC": 2.08,
+     "AAVE": 1.95,
+     "NEAR": 1.31,
+     "LTC": 1.25,
+     "SOL": 1.22,
+     "LINK": 0.97,
+     "XRP": 0.96,
+     "BCH": 0.63
+    }
+   },
+   "by_quarter_pct": {
+    "2022Q1": 11.5,
+    "2022Q2": 61.7,
+    "2022Q3": -3.7,
+    "2022Q4": 8.3,
+    "2023Q1": -37.2,
+    "2023Q2": 0.0,
+    "2023Q3": -10.4,
+    "2023Q4": 3.3,
+    "2024Q1": 0.0,
+    "2024Q2": 0.0,
+    "2024Q3": -38.0,
+    "2024Q4": -2.7,
+    "2025Q1": -7.3,
+    "2025Q2": -5.5,
+    "2025Q3": 0.0,
+    "2025Q4": 3.5,
+    "2026Q1": 26.5,
+    "2026Q2": 6.2,
+    "2026Q3": -7.9,
+    "2026Q4": 15.1
+   },
+   "best_coin": "DOT",
+   "net_without_best_coin": {
+    "early": -41.47,
+    "late": 5.81,
+    "y22": 69.91,
+    "f15": 12.69
+   },
+   "placebos_beaten_pct": {
+    "early": 29.0,
+    "late": 93.5,
+    "y22": 0.0,
+    "f15": 100.0
+   },
+   "placebo_10_50_90": {
+    "early": [
+     -69.94,
+     -18.37,
+     8.81
+    ],
+    "late": [
+     -62.88,
+     -17.25,
+     7.2
+    ],
+    "y22": [
+     77.75,
+     77.75,
+     77.75
+    ],
+    "f15": [
+     -2.11,
+     8.98,
+     12.7
+    ]
+   },
+   "together": {
+    "1": {
+     "long": {
+      "early": 32.56,
+      "late": 12.72,
+      "y22": -7.21
+     },
+     "both": {
+      "early": -10.54,
+      "late": 21.69,
+      "y22": 70.54
+     },
+     "dd22": [
+      10.09,
+      21.77
+     ],
+     "dd2326": [
+      10.04,
+      43.91
+     ]
+    },
+    "2": {
+     "long": {
+      "early": 32.62,
+      "late": 11.42,
+      "y22": -7.56
+     },
+     "both": {
+      "early": -10.48,
+      "late": 20.39,
+      "y22": 70.2
+     },
+     "dd22": [
+      10.25,
+      21.77
+     ],
+     "dd2326": [
+      10.96,
+      46.32
+     ]
+    }
+   },
+   "conditions": {
+    "a_halves": false,
+    "a_2022": true,
+    "b_placebos": false,
+    "c_together": false,
+    "d_without_best_coin": false
+   },
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "%/yr of a 10,000 wallet in the halves, totals for 2022 and f15; Binance USD-M, taker 0.05 %, 1 bp spread, funding",
+    "halves": {
+     "early": {
+      "book_pct": -43.1,
+      "cash_pct": 5.03,
+      "excess_pts": -48.13,
+      "met": false
+     },
+     "late": {
+      "book_pct": 8.97,
+      "cash_pct": 3.9,
+      "excess_pts": 5.07,
+      "met": true
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   },
+   "verdict": "not judged (comparison)"
+  }
+ }
+}
