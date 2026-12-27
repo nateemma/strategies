@@ -1,0 +1,482 @@
+{
+ "basis": "mean % per short after costs (taker 0.05 % and 3 bp per side, funding), Binance USD-M",
+ "sets": {
+  "DAILY": {
+   "verdict": "NOT_LEARNABLE",
+   "conditions": {
+    "a_picks_earn": false,
+    "b_better_than_random": false,
+    "c_without_best_coin": false,
+    "d_ranks": true
+   },
+   "eras": {
+    "early": {
+     "candidates": 21581,
+     "picked": 5435,
+     "picked_share": 0.252,
+     "rank_corr": 0.0597,
+     "picked_mean_pct": -0.325,
+     "all_mean_pct": -0.305,
+     "not_picked_mean_pct": -0.298,
+     "random_beaten_pct": 46.0,
+     "random_10_50_90": [
+      -0.721,
+      -0.254,
+      0.06
+     ],
+     "picked_mean_without_best_coin_pct": -0.345,
+     "best_coin": "TIA",
+     "picked_win_share": 0.508
+    },
+    "late": {
+     "candidates": 18740,
+     "picked": 2571,
+     "picked_share": 0.137,
+     "rank_corr": 0.0373,
+     "picked_mean_pct": 0.095,
+     "all_mean_pct": 0.015,
+     "not_picked_mean_pct": 0.003,
+     "random_beaten_pct": 61.5,
+     "random_10_50_90": [
+      -0.353,
+      0.013,
+      0.36
+     ],
+     "picked_mean_without_best_coin_pct": 0.07,
+     "best_coin": "NEIRO",
+     "picked_win_share": 0.542
+    },
+    "f15": {
+     "candidates": 2520,
+     "picked": 691,
+     "picked_share": 0.274,
+     "rank_corr": -0.0503,
+     "picked_mean_pct": -0.112,
+     "all_mean_pct": 0.307,
+     "not_picked_mean_pct": 0.465,
+     "random_beaten_pct": 21.0,
+     "random_10_50_90": [
+      -0.514,
+      0.487,
+      0.843
+     ],
+     "picked_mean_without_best_coin_pct": -0.159,
+     "best_coin": "COTI",
+     "picked_win_share": 0.482
+    }
+   },
+   "single_facts_rank_corr": {
+    "r1": {
+     "early": 0.046,
+     "late": 0.01,
+     "f15": 0.092
+    },
+    "r3": {
+     "early": 0.039,
+     "late": 0.063,
+     "f15": 0.101
+    },
+    "r7": {
+     "early": 0.044,
+     "late": 0.058,
+     "f15": 0.061
+    },
+    "r30": {
+     "early": 0.062,
+     "late": 0.063,
+     "f15": 0.067
+    },
+    "r90": {
+     "early": 0.05,
+     "late": 0.044,
+     "f15": 0.067
+    },
+    "v7": {
+     "early": 0.023,
+     "late": 0.073,
+     "f15": 0.029
+    },
+    "v30": {
+     "early": 0.041,
+     "late": 0.037,
+     "f15": 0.022
+    },
+    "volume": {
+     "early": -0.011,
+     "late": 0.005,
+     "f15": 0.038
+    },
+    "size": {
+     "early": 0.023,
+     "late": -0.001,
+     "f15": -0.013
+    },
+    "from_high": {
+     "early": 0.053,
+     "late": 0.047,
+     "f15": 0.063
+    },
+    "from_low": {
+     "early": 0.066,
+     "late": 0.106,
+     "f15": 0.138
+    },
+    "fund7": {
+     "early": 0.056,
+     "late": 0.035,
+     "f15": 0.034
+    },
+    "fundz": {
+     "early": 0.014,
+     "late": 0.043,
+     "f15": 0.017
+    },
+    "score": {
+     "early": 0.06,
+     "late": 0.037,
+     "f15": -0.05
+    },
+    "pick": {
+     "early": 0.049,
+     "late": 0.021,
+     "f15": -0.045
+    },
+    "q": {
+     "early": NaN,
+     "late": NaN,
+     "f15": NaN
+    }
+   },
+   "by_quarter_picked_mean_pct": {
+    "2023-01-01": [
+     2221,
+     -0.53
+    ],
+    "2023-04-01": [
+     34,
+     1.54
+    ],
+    "2023-07-01": [
+     31,
+     -1.85
+    ],
+    "2023-10-01": [
+     1096,
+     -0.79
+    ],
+    "2024-01-01": [
+     852,
+     -0.06
+    ],
+    "2024-04-01": [
+     207,
+     0.82
+    ],
+    "2024-07-01": [
+     505,
+     0.04
+    ],
+    "2024-10-01": [
+     641,
+     0.39
+    ],
+    "2025-01-01": [
+     377,
+     2.28
+    ],
+    "2025-04-01": [
+     399,
+     -0.72
+    ],
+    "2025-07-01": [
+     515,
+     -0.56
+    ],
+    "2025-10-01": [
+     356,
+     0.35
+    ],
+    "2026-01-01": [
+     282,
+     0.11
+    ],
+    "2026-04-01": [
+     274,
+     0.21
+    ],
+    "2026-07-01": [
+     484,
+     -1.43
+    ],
+    "2026-10-01": [
+     423,
+     0.59
+    ]
+   }
+  },
+  "RALLY": {
+   "verdict": "NOT_LEARNABLE",
+   "conditions": {
+    "a_picks_earn": false,
+    "b_better_than_random": false,
+    "c_without_best_coin": false,
+    "d_ranks": true
+   },
+   "eras": {
+    "y22": {
+     "candidates": 5860,
+     "picked": 1748,
+     "picked_share": 0.298,
+     "rank_corr": 0.0964,
+     "picked_mean_pct": 0.332,
+     "all_mean_pct": -0.023,
+     "not_picked_mean_pct": -0.174,
+     "random_beaten_pct": 96.0,
+     "random_10_50_90": [
+      -0.302,
+      -0.02,
+      0.277
+     ],
+     "picked_mean_without_best_coin_pct": 0.301,
+     "best_coin": "AVAX",
+     "picked_win_share": 0.787
+    },
+    "early": {
+     "candidates": 8022,
+     "picked": 2171,
+     "picked_share": 0.271,
+     "rank_corr": 0.0829,
+     "picked_mean_pct": -0.117,
+     "all_mean_pct": -0.356,
+     "not_picked_mean_pct": -0.445,
+     "random_beaten_pct": 93.0,
+     "random_10_50_90": [
+      -0.508,
+      -0.315,
+      -0.171
+     ],
+     "picked_mean_without_best_coin_pct": -0.15,
+     "best_coin": "SOL",
+     "picked_win_share": 0.769
+    },
+    "late": {
+     "candidates": 7419,
+     "picked": 1342,
+     "picked_share": 0.181,
+     "rank_corr": 0.0164,
+     "picked_mean_pct": -0.38,
+     "all_mean_pct": -0.128,
+     "not_picked_mean_pct": -0.072,
+     "random_beaten_pct": 10.0,
+     "random_10_50_90": [
+      -0.375,
+      -0.13,
+      0.115
+     ],
+     "picked_mean_without_best_coin_pct": -0.424,
+     "best_coin": "SOL",
+     "picked_win_share": 0.747
+    },
+    "f15": {
+     "candidates": 1031,
+     "picked": 190,
+     "picked_share": 0.184,
+     "rank_corr": 0.1066,
+     "picked_mean_pct": -0.125,
+     "all_mean_pct": -0.086,
+     "not_picked_mean_pct": -0.077,
+     "random_beaten_pct": 35.0,
+     "random_10_50_90": [
+      -0.758,
+      0.123,
+      0.721
+     ],
+     "picked_mean_without_best_coin_pct": -0.543,
+     "best_coin": "ZEC",
+     "picked_win_share": 0.753
+    }
+   },
+   "single_facts_rank_corr": {
+    "r1h": {
+     "y22": 0.051,
+     "early": 0.032,
+     "late": 0.025,
+     "f15": -0.007
+    },
+    "r4h": {
+     "y22": -0.036,
+     "early": 0.019,
+     "late": -0.014,
+     "f15": 0.009
+    },
+    "r24h": {
+     "y22": 0.017,
+     "early": 0.075,
+     "late": 0.001,
+     "f15": 0.117
+    },
+    "r7": {
+     "y22": 0.012,
+     "early": 0.084,
+     "late": 0.065,
+     "f15": 0.137
+    },
+    "r30": {
+     "y22": 0.036,
+     "early": 0.116,
+     "late": 0.1,
+     "f15": 0.134
+    },
+    "width": {
+     "y22": 0.096,
+     "early": 0.025,
+     "late": 0.044,
+     "f15": -0.01
+    },
+    "guard": {
+     "y22": -0.042,
+     "early": -0.018,
+     "late": -0.039,
+     "f15": -0.009
+    },
+    "atr": {
+     "y22": 0.111,
+     "early": 0.113,
+     "late": 0.113,
+     "f15": 0.091
+    },
+    "rvol": {
+     "y22": 0.001,
+     "early": 0.032,
+     "late": 0.004,
+     "f15": 0.015
+    },
+    "burst": {
+     "y22": 0.025,
+     "early": 0.013,
+     "late": -0.025,
+     "f15": 0.002
+    },
+    "from_low": {
+     "y22": 0.111,
+     "early": 0.115,
+     "late": 0.083,
+     "f15": 0.175
+    },
+    "from_high": {
+     "y22": -0.016,
+     "early": 0.021,
+     "late": -0.044,
+     "f15": 0.077
+    },
+    "fund7": {
+     "y22": 0.009,
+     "early": 0.096,
+     "late": 0.046,
+     "f15": 0.092
+    },
+    "score": {
+     "y22": 0.096,
+     "early": 0.083,
+     "late": 0.016,
+     "f15": 0.107
+    },
+    "pick": {
+     "y22": 0.06,
+     "early": 0.079,
+     "late": 0.02,
+     "f15": 0.091
+    },
+    "q": {
+     "y22": NaN,
+     "early": NaN,
+     "late": NaN,
+     "f15": NaN
+    }
+   },
+   "by_quarter_picked_mean_pct": {
+    "2022-01-01": [
+     560,
+     -0.11
+    ],
+    "2022-04-01": [
+     640,
+     0.85
+    ],
+    "2022-07-01": [
+     76,
+     1.08
+    ],
+    "2022-10-01": [
+     472,
+     0.03
+    ],
+    "2023-01-01": [
+     511,
+     -0.14
+    ],
+    "2023-04-01": [
+     167,
+     -0.56
+    ],
+    "2023-07-01": [
+     88,
+     0.86
+    ],
+    "2023-10-01": [
+     421,
+     -0.52
+    ],
+    "2024-01-01": [
+     306,
+     0.29
+    ],
+    "2024-04-01": [
+     84,
+     0.87
+    ],
+    "2024-07-01": [
+     113,
+     -0.49
+    ],
+    "2024-10-01": [
+     548,
+     -0.3
+    ],
+    "2025-01-01": [
+     236,
+     0.57
+    ],
+    "2025-04-01": [
+     140,
+     -0.37
+    ],
+    "2025-07-01": [
+     73,
+     -0.18
+    ],
+    "2025-10-01": [
+     220,
+     -0.45
+    ],
+    "2026-01-01": [
+     307,
+     -0.77
+    ],
+    "2026-04-01": [
+     151,
+     0.35
+    ],
+    "2026-07-01": [
+     277,
+     -0.95
+    ],
+    "2026-10-01": [
+     61,
+     0.88
+    ]
+   }
+  }
+ },
+ "verdict": "NO_GO"
+}
