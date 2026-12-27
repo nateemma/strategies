@@ -1,0 +1,38 @@
+{
+ "title": "113 the one-day funding signal with fewer trades (backlog B41)",
+ "date": "2026-12-27",
+ "user": "2026-12-27: 'yes' to accepting and running B41.",
+ "label": "SCREEN by offline replay, no freqtrade backtest and no model. Binance global only.",
+ "written": "before any P&L of these rules is computed",
+ "question": "111's CZ1 made about +8.7 / +7.2 / +9.6 % (early, late, 2022) before costs and lost about 30 points a year to trading. Does enough survive if a coin is kept until its rank clearly changes?",
+ "signal": "unchanged from 111's CZ1: yesterday's funding against the coin's own previous 30 days (z-score), known at 00:00 UTC, traded at the 00:15 UTC open; 109's coin lists, three panels of 10",
+ "arms": {
+  "KH5": "short the 3 highest, buy the 3 lowest; a short stays while it is among the 5 highest and a long while it is among the 5 lowest; empty places are filled from the 3 most extreme",
+  "KH7": "the same, but a coin stays until it reaches the opposite 3 (first 7 on its side)"
+ },
+ "size": "a sixth of the wallet per coin; units stay fixed while a coin is held, reset on the first of each month",
+ "cost": "taker 0.05 % and 3 bp spread per dollar traded, funding at every settlement; 1 and 10 bp reported",
+ "placebos": "200 per arm: coins in a panel swap signals by two fixed random orderings",
+ "together": "half size added to the recorded HE2+S25 Binance global book (085, seeds 1 and 2)",
+ "instrument": [
+  "111's checks passed",
+  "positions follow the rule on every day",
+  "three shorts and three longs on at least 97 % of days",
+  "placebo trading cost within 0.8 to 1.25 of the arm's (10 seeds)",
+  "only trading cost, not P&L, is printed; P&L not read on failure"
+ ],
+ "rule": {
+  "EDGE": "(a) net > 0 early, late and in 2022; (b) at least 90 % of placebos beaten in each half; (c) at half size next to the long book on both seeds: 2022 return higher, 2022 drawdown not deeper, 2023-26 drawdown at most 2 points deeper; (d) net > 0 in both halves without the best coin; (e) at least 2 of 3 panels positive in each half",
+  "LEANS": "net > 0 in both halves, another condition fails",
+  "NO_EDGE": "otherwise",
+  "outcome": "EDGE: unseen coins next, then a build proposal. Otherwise not built"
+ },
+ "seen_before": [
+  "all of 111 on the same coins and dates, including CZ1's result before and after costs; these arms were designed because of it"
+ ],
+ "limits": "two arms on dates and coins used before; spread assumed; no stops, margin calls or liquidation",
+ "errata": [
+  "2026-12-27, first check failed, before any P&L: position rows were out of date order (placebo cost up to 1.5 times the arm's); fixed and a check added.",
+  "2026-12-27, same check: on 8 panel-days with fewer than 10 scored coins the two sides overlapped. K is now at most the number of scored coins less 3, which changes nothing on days with all 10 (KH7) or at least 8 (KH5)."
+ ]
+}

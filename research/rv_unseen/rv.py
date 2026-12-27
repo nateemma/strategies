@@ -238,7 +238,7 @@ def _uni(drop: tuple) -> dict:
     return {m: ([s for s in [*v, *x] if s not in drop])[:PANELS * SIZE] for (m, v), x in zip(u.items(), _extra().values())} if drop else u
 
 
-def run(p: int, era: str, old: bool = False, sig: pd.DataFrame | None = None, man: Path = MAN, hold: int = 7, **k) -> pd.DataFrame:
+def run(p: int, era: str, old: bool = False, sig: pd.DataFrame | None = None, man: Path = MAN, hold=7, **k) -> pd.DataFrame:
     D = market(old, man)
     w = signals(p, era, old=old, **k) if sig is None else sig
     di = w.index.append(pd.DatetimeIndex([w.index[-1] + DAY]))
@@ -248,7 +248,7 @@ def run(p: int, era: str, old: bool = False, sig: pd.DataFrame | None = None, ma
     if (px.iloc[:-1].isna() & (w != 0)).any().any():
         raise SystemExit(f"REFUSED: no price for a held coin in {era}")
     px = px.fillna(1.0).to_numpy()                              # before a coin is needed; nothing is held then
-    u = si.units("RV30", w.to_numpy(), px) if hold == 7 else w.to_numpy() * W / px[:-1]
+    u = hold(w, px) if callable(hold) else si.units("RV30", w.to_numpy(), px) if hold == 7 else w.to_numpy() * W / px[:-1]
     r = si.simulate(u, px, fund.to_numpy())
     d = pd.DataFrame({x: v.sum(axis=1) for x, v in r.items()}, index=w.index)
     d["net1"], d["net"] = d.gross + d.funding - d.cost, d.gross + d.funding - d.cost3

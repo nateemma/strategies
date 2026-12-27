@@ -1,0 +1,38 @@
+{
+ "111_instrument": true,
+ "arms": {
+  "KH5": {
+   "mean_days_held": 3.4,
+   "full_days_pct": 100.0,
+   "cost_pct_per_year": {
+    "early": 16.66,
+    "late": 18.38,
+    "y22": 16.33,
+    "f15": 4.03
+   },
+   "placebo_cost_over_arm": {
+    "early": 1.02,
+    "late": 1.01,
+    "y22": 1.02
+   }
+  },
+  "KH7": {
+   "mean_days_held": 5.7,
+   "full_days_pct": 100.0,
+   "cost_pct_per_year": {
+    "early": 10.27,
+    "late": 10.62,
+    "y22": 9.31,
+    "f15": 2.32
+   },
+   "placebo_cost_over_arm": {
+    "early": 1.04,
+    "late": 1.04,
+    "y22": 1.05
+   }
+  }
+ },
+ "rule_broken_days": 0,
+ "days_in_order": true,
+ "pass": true
+}
