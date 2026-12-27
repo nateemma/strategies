@@ -1,0 +1,39 @@
+{
+ "title": "109 relative value on unseen coins (backlog B36): does 108's 30-day rule hold on Binance futures coins it was never tested on, delisted ones included?",
+ "date": "2026-12-27",
+ "user": "2026-12-27: 'yes' to accepting B36 and running it now: the same 30-day rule, unchanged, on unseen Binance futures coins including delisted ones, plus a half-size version next to the long book.",
+ "label": "SCREEN by offline replay, no freqtrade backtest and no model. Binance global only (no US exchange allows shorts for the owner).",
+ "written": "before any P&L of these coins is computed",
+ "rule_tested": "108's RV30, unchanged: rank 10 coins by 30-day return each day, buy the top 3, short the bottom 3, equal amounts, seven sleeves held 7 days, half the wallet each side, decided at 00:00 and traded at the 00:15 UTC open",
+ "coins": "For each month, using only earlier data: USDT perpetuals whose coin already had a Binance spot market (this leaves out tokenised stocks and futures-only coins), without stablecoins, gold tokens, wrapped BTC and index contracts, without 108's 10 coins; 90 days of unbroken trading; the 30 with the highest median dollar volume over the last 30 days. By volume rank they form three panels of 10 (1-10, 11-20, 21-30). Each panel runs the rule on its own; the result is their mean.",
+ "delisted": "Coins that stopped trading are included. One that disappears while held is closed at its last traded price.",
+ "cost": "judged at taker 0.05 % and 3 bp spread per dollar traded (108 used 1 bp; these coins are thinner), funding at every settlement. Reported too: 1 bp and 10 bp",
+ "placebos": "200: within each panel every coin gets another member's signal, by two fixed random orderings of the coins, so pace, dates and costs stay similar and only the match of coin and signal is broken",
+ "together": "half size added to the recorded HE2+S25 Binance global book (085, seeds 1 and 2) on the same 10,000 account. Reported too: full size, and 108's 10 coins at half size",
+ "instrument": [
+  "on 108's 10 coins the new code gives 108's daily results",
+  "no price missing for a held coin before it stops trading",
+  "funding missing on at most 2 % of held days",
+  "coin lists and signals do not change when later data is removed (3 dates)",
+  "none of 108's coins in the lists",
+  "P&L not read on failure; large daily moves are listed and looked at for data errors"
+ ],
+ "rule": {
+  "CONFIRMED": "(a) net > 0 early (f00-f07), late (f08-f14) and in 2022; (b) at least 90 % of placebos beaten in each half; (c) at half size next to the long book, on both seeds, 2022 return higher, 2022 drawdown not deeper, 2023-26 drawdown at most 2 points deeper; (d) net > 0 in both halves without the best coin; (e) at least 2 of 3 panels positive in each half",
+  "LEANS": "net > 0 in both halves, but another condition fails",
+  "NOT_CONFIRMED": "otherwise",
+  "outcome": "CONFIRMED: a build for Binance global backtests is proposed to the owner. LEANS: reported with what would settle it. NOT_CONFIRMED: 108's result is treated as particular to its 10 coins"
+ },
+ "reported": "gross, funding, cost, long and short legs, quarters, panels, best and worst coins, share of the best 3 months, worst day, f15 to 2026-11-29 (not judged), cash floor",
+ "seen_before": [
+  "108: RV30 on the 10 old coins +25.9 / +35.5 %/yr, 2022 +5.8 %, f15 -13.0 %; without ZEC late +2.9",
+  "after-the-fact look-back sweep on the old coins: 7 to 120 days all positive in both halves",
+  "momentum basket (2026-07) on 75 binance.us survivors: positive, long only",
+  "crypto rose broadly in 2023-24, so the old and new coins share market periods: this tests new coins, not new dates"
+ ],
+ "limits": "same calendar as 108; no stops, margin calls or liquidation modelled, so a short that multiplies is carried to its weekly reset; coins that got a spot market are better known than those that never did; spread assumed, not measured",
+ "errata": [
+  "2026-12-27, before any P&L was computed or read, from the instrument check and data listing only: (1) the archive's monthly files miss 26-28 Feb and 1-2 Apr 2022 for about 50 coins; these days are filled from its one-day files, otherwise the 90-day rule would drop those coins for months. (2) A code error that put the signal days in the wrong order when coin lists changed was fixed. (3) A coin that stops trading and returns later (BNX, token split, Feb 2023) is closed at its last traded price, as a delisted one."
+ ],
+ "checked": "Daily moves above +150 % or below -70 % among member coins: only LUNA on 11 and 12 May 2022, which is its real collapse."
+}

@@ -1,0 +1,31 @@
+{
+ "files": 4560,
+ "absent_files": 13,
+ "coins": 185,
+ "old_coins_in_universe": 0,
+ "old_coins_same_daily_result_as_108_usd": 1.7053025658242404e-13,
+ "held_days_without_price": [],
+ "coins_gone_while_held": [
+  "BNX",
+  "EOS",
+  "LUNA",
+  "MATIC"
+ ],
+ "held_days_without_funding_pct": 1.42,
+ "open_0015_vs_last_close_median_pct": 0.31,
+ "same_over_30pct": [],
+ "daily_moves_over_150pct_or_under_-70pct": [
+  [
+   "LUNA",
+   "2022-05-11",
+   -0.94
+  ],
+  [
+   "LUNA",
+   "2022-05-12",
+   -0.99
+  ]
+ ],
+ "universe_or_signal_uses_later_data": 0,
+ "pass": true
+}
