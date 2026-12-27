@@ -1,0 +1,267 @@
+{
+ "basis": "%/yr of a 10,000 wallet in the halves, totals for 2022 and f15; Binance USD-M, taker 0.05 %, 5 bp spread, funding",
+ "net": {
+  "early": 25.27,
+  "late": -0.38,
+  "y22": -3.4,
+  "f15": -17.99
+ },
+ "net1": {
+  "early": 27.55,
+  "late": 1.67,
+  "y22": -1.25,
+  "f15": -17.35
+ },
+ "net10": {
+  "early": 22.42,
+  "late": -2.94,
+  "y22": -6.08,
+  "f15": -18.78
+ },
+ "gross": {
+  "early": 28.09,
+  "late": 3.89,
+  "y22": 2.77,
+  "f15": -18.36
+ },
+ "funding": {
+  "early": 2.89,
+  "late": 0.84,
+  "y22": -0.8,
+  "f15": 1.96
+ },
+ "cost3": {
+  "early": 4.56,
+  "late": 4.09,
+  "y22": 4.29,
+  "f15": 1.27
+ },
+ "long_leg": {
+  "early": 29.09,
+  "late": -52.42,
+  "y22": -55.98,
+  "f15": -28.54
+ },
+ "short_leg": {
+  "early": 1.88,
+  "late": 57.15,
+  "y22": 57.95,
+  "f15": 12.13
+ },
+ "drawdown": {
+  "y22": 26.32,
+  "2023_26": 31.31
+ },
+ "worst_day_pct": {
+  "early": -9.2,
+  "f15": -3.9,
+  "late": -13.3,
+  "y22": -4.8
+ },
+ "by_quarter_pct": {
+  "2022Q1": -12.9,
+  "2022Q2": -8.0,
+  "2022Q3": 16.4,
+  "2022Q4": 1.1,
+  "2023Q1": -27.5,
+  "2023Q2": 19.2,
+  "2023Q3": -0.2,
+  "2023Q4": 42.3,
+  "2024Q1": -17.0,
+  "2024Q2": -2.5,
+  "2024Q3": 12.9,
+  "2024Q4": 21.3,
+  "2025Q1": 23.0,
+  "2025Q2": -16.1,
+  "2025Q3": 6.2,
+  "2025Q4": -3.8,
+  "2026Q1": 15.0,
+  "2026Q2": -21.5,
+  "2026Q3": -3.3,
+  "2026Q4": -16.8
+ },
+ "months_positive": [
+  27,
+  45
+ ],
+ "best3_months_share": 1.51,
+ "best_coin": "BAKE",
+ "comparisons": {
+  "volatile": {
+   "early": -1.31,
+   "late": -5.73,
+   "y22": -13.11,
+   "f15": -6.91
+  },
+  "calm": {
+   "early": -11.33,
+   "late": -14.68,
+   "y22": 5.05,
+   "f15": -20.22
+  },
+  "inverted": {
+   "early": -39.42,
+   "late": -20.65,
+   "y22": -5.63,
+   "f15": -9.35
+  }
+ },
+ "net_without_best_coin": {
+  "early": 14.75,
+  "late": -0.48,
+  "y22": -3.73,
+  "f15": -17.99
+ },
+ "beaten_pct": {
+  "random_lists": {
+   "early": 95.5,
+   "late": 40.5,
+   "y22": 49.5,
+   "2022_26": 87.0
+  },
+  "shifted_regime": {
+   "early": 99.0,
+   "late": 82.5,
+   "y22": 48.0,
+   "2022_26": 99.5
+  },
+  "coin_swap": {
+   "early": 93.0,
+   "late": 63.0,
+   "y22": 54.0,
+   "2022_26": 91.0
+  }
+ },
+ "medians": {
+  "random_lists": {
+   "early": -6.7,
+   "late": 3.9,
+   "y22": -2.9
+  },
+  "shifted_regime": {
+   "early": -6.0,
+   "late": -9.6,
+   "y22": -3.2
+  },
+  "coin_swap": {
+   "early": -3.1,
+   "late": -6.6,
+   "y22": -6.6
+  }
+ },
+ "together_half": {
+  "1": {
+   "long": {
+    "early": 32.56,
+    "late": 12.72,
+    "y22": -7.21
+   },
+   "both": {
+    "early": 45.2,
+    "late": 12.53,
+    "y22": -8.91
+   },
+   "dd22": [
+    10.09,
+    15.2
+   ],
+   "dd2326": [
+    10.04,
+    11.01
+   ]
+  },
+  "2": {
+   "long": {
+    "early": 32.62,
+    "late": 11.42,
+    "y22": -7.56
+   },
+   "both": {
+    "early": 45.26,
+    "late": 11.23,
+    "y22": -9.26
+   },
+   "dd22": [
+    10.25,
+    15.23
+   ],
+   "dd2326": [
+    10.96,
+    11.55
+   ]
+  }
+ },
+ "together_full": {
+  "1": {
+   "long": {
+    "early": 32.56,
+    "late": 12.72,
+    "y22": -7.21
+   },
+   "both": {
+    "early": 57.83,
+    "late": 12.34,
+    "y22": -10.61
+   },
+   "dd22": [
+    10.09,
+    28.15
+   ],
+   "dd2326": [
+    10.04,
+    26.57
+   ]
+  },
+  "2": {
+   "long": {
+    "early": 32.62,
+    "late": 11.42,
+    "y22": -7.56
+   },
+   "both": {
+    "early": 57.89,
+    "late": 11.04,
+    "y22": -10.96
+   },
+   "dd22": [
+    10.25,
+    28.2
+   ],
+   "dd2326": [
+    10.96,
+    27.21
+   ]
+  }
+ },
+ "conditions": {
+  "a_halves": false,
+  "a_2022": false,
+  "b_random_lists": false,
+  "c_switching_helps": true,
+  "d_coin_swap": false,
+  "e_half_size_together": false,
+  "f_without_best_coin": false
+ },
+ "cash_floor": {
+  "margin_pts": 3.0,
+  "basis": "%/yr of a 10,000 wallet in the halves, totals for 2022 and f15; Binance USD-M, taker 0.05 %, 5 bp spread, funding",
+  "halves": {
+   "early": {
+    "book_pct": 25.27,
+    "cash_pct": 5.03,
+    "excess_pts": 20.24,
+    "met": true
+   },
+   "late": {
+    "book_pct": -0.38,
+    "cash_pct": 3.9,
+    "excess_pts": -4.28,
+    "met": false
+   }
+  },
+  "met": false,
+  "provisional": null,
+  "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+ },
+ "verdict": "NOT_CONFIRMED"
+}

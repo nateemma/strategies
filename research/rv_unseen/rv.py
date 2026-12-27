@@ -248,7 +248,7 @@ def run(p: int, era: str, old: bool = False, sig: pd.DataFrame | None = None, ma
     if (px.iloc[:-1].isna() & (w != 0)).any().any():
         raise SystemExit(f"REFUSED: no price for a held coin in {era}")
     px = px.fillna(1.0).to_numpy()                              # before a coin is needed; nothing is held then
-    u = si.units("RV30", w.to_numpy(), px) if hold == 7 else w.to_numpy() * W / px
+    u = si.units("RV30", w.to_numpy(), px) if hold == 7 else w.to_numpy() * W / px[:-1]
     r = si.simulate(u, px, fund.to_numpy())
     d = pd.DataFrame({x: v.sum(axis=1) for x, v in r.items()}, index=w.index)
     d["net1"], d["net"] = d.gross + d.funding - d.cost, d.gross + d.funding - d.cost3

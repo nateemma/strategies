@@ -33,7 +33,9 @@
   "109 and the later looks used the same coins and dates with a price-ranking rule"
  ],
  "limits": "three arms on dates used before; spread assumed; no stops, margin calls or liquidation",
- "errata": [],
+ "errata": [
+  "2026-12-27: the first run printed CN7's result, then stopped in CZ1 before any CZ1 or CX7 P&L: the one-day branch divided by one price row too many (the last day's close). Fixed to use each day's opening price; no rule changed. CN7 does not use that branch and must reproduce."
+ ],
  "amendment_1": {
   "date": "2026-12-27",
   "written": "after the first instrument check, before any P&L",
