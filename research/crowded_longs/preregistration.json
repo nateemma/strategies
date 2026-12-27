@@ -1,0 +1,42 @@
+{
+ "title": "111 crowded longs (backlog B37): do coins with high funding rates fall enough to be worth shorting?",
+ "date": "2026-12-27",
+ "user": "2026-12-27: 'yes' to logging the coin-trait and regime looks, freezing the 10-coin forward test, and accepting and running B37's crowded-longs screen, then B38.",
+ "label": "SCREEN by offline replay, no freqtrade backtest and no model. Binance global only.",
+ "written": "before any P&L of these rules is computed",
+ "coins": "109's monthly lists: 30 coins by past dollar volume outside the book's 10, three panels of 10, delisted coins included",
+ "timing": "funding settled up to 00:00 UTC; trades at the 00:15 UTC open",
+ "arms": {
+  "CN7": "in each panel short the 3 coins with the highest funding summed over 7 days and buy the 3 with the lowest (ties by the 14-day sum); half the wallet each side; seven sleeves held 7 days",
+  "CZ1": "the same with yesterday's funding measured against the coin's own previous 30 days (z-score); held one day",
+  "CX7": "short up to 3 coins per panel whose funding averaged more than 0.03 % per 8 hours over 7 days (three times the default rate), a sixth of the wallet each, and buy the same amount spread evenly over the panel; seven sleeves held 7 days"
+ },
+ "cost": "taker 0.05 % and 3 bp spread per dollar traded, funding at every settlement; 1 and 10 bp reported",
+ "placebos": "200 per arm: coins in a panel swap signals by two fixed random orderings",
+ "together": "half size added to the recorded HE2+S25 Binance global book (085, seeds 1 and 2)",
+ "instrument": [
+  "109's checks passed",
+  "weekly funding equals the raw files cut at the date (9 cases)",
+  "long and short dollars equal in every signal",
+  "7-day funding known on at least 97 % of member days",
+  "CN7 and CZ1 active on over 90 % of days, CX7 on over 2 % in each half",
+  "P&L not read on failure"
+ ],
+ "rule": {
+  "EDGE": "(a) net > 0 early, late and in 2022; (b) at least 90 % of placebos beaten in each half; (c) at half size next to the long book on both seeds: 2022 return higher, 2022 drawdown not deeper, 2023-26 drawdown at most 2 points deeper; (d) net > 0 in both halves without the best coin; (e) at least 2 of 3 panels positive in each half",
+  "LEANS": "net > 0 in both halves, another condition fails",
+  "NO_EDGE": "otherwise",
+  "outcome": "EDGE: next step is unseen coins, then a build proposal. LEANS: reported with what would settle it. NO_EDGE: that arm is not built; the model for shorts (B39) stays open"
+ },
+ "seen_before": [
+  "2026-07 funding study, 11 coins, 2024-26: coins in the top tenth of funding against their own past fell 0.6 to 0.8 points more over 24 hours than those in the bottom tenth, in every year; long-only use of it was marginal after realistic fills",
+  "109 and the later looks used the same coins and dates with a price-ranking rule"
+ ],
+ "limits": "three arms on dates used before; spread assumed; no stops, margin calls or liquidation",
+ "errata": [],
+ "amendment_1": {
+  "date": "2026-12-27",
+  "written": "after the first instrument check, before any P&L",
+  "what": "CX7's condition held on 0 % of days in 2022, 14.6 % early, 1.6 % late: too rare to judge (the plan needed 2 % in each half). It is run and reported but gets no verdict; the threshold is not loosened. CN7 and CZ1 unchanged. Two arms are judged."
+ }
+}

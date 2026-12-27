@@ -1,0 +1,37 @@
+{
+ "title": "112 coin type by regime (backlog B38): volatile coins while BTC is rising, calm coins while it is falling, for the 30-day relative-value rule",
+ "date": "2026-12-27",
+ "user": "2026-12-27: 'yes' to logging the coin-trait and regime looks, freezing the 10-coin forward test, and accepting and running B37's crowded-longs screen, then B38. The idea is the owner's: 'what about choosing coin types based on the current regime (if we can identify that)?'",
+ "label": "SCREEN by offline replay, no freqtrade backtest and no model. Binance global only.",
+ "written": "before any P&L of these coins is computed",
+ "coins": "each month the coins ranked 31 to 60 by past dollar volume under 109's eligibility rules. No coin is in 109's list or the book's 10 in the same month; some were in 109's lists in other months",
+ "rule_tested": "each month order the 30 by volatility over the 90 days before. Each day, if BTC's close is above its close 90 days earlier, run 108's RV30 (buy the 3 strongest, short the 3 weakest by 30-day return, seven sleeves held 7 days, half the wallet each side) on the 10 most volatile, otherwise on the 10 calmest. Switching costs are paid",
+ "why_calm": "in the look on 109's coins, learning from 2022-24 picked calm and learning from 2025-26 picked the weakest recent coins for falling BTC; calm also matched the dip-buying trades. One is fixed here",
+ "cost": "taker 0.05 % and 5 bp spread per dollar traded (thinner coins), funding; 1, 3 and 10 bp reported (net1, by part, net10)",
+ "comparisons": [
+  "always volatile; always calm; the rule inverted",
+  "200 random 10-coin lists from the same 30",
+  "200 copies of the rule with BTC's up/down days shifted in time by at least 60 days",
+  "200 copies with coins swapping signals"
+ ],
+ "instrument": [
+  "no price missing for a held coin while it trades",
+  "funding missing on at most 2 % of held days",
+  "volatility order and BTC direction equal a recomputation from data cut at the date (3 dates)",
+  "no overlap with 109's list or the 10 in any month",
+  "P&L not read on failure; large daily moves looked at"
+ ],
+ "rule": {
+  "CONFIRMED": "(a) net > 0 early, late and in 2022; (b) at least 90 % of random lists beaten in each half; (c) over 2022-26 better than always volatile and always calm, and than 90 % of the shifted copies; (d) at least 90 % of the coin-swap copies beaten in each half; (e) at half size next to the long book, as 109; (f) net > 0 in both halves without the best coin",
+  "LEANS": "net > 0 in both halves and (c) holds, another fails",
+  "NOT_CONFIRMED": "otherwise",
+  "outcome": "CONFIRMED: forward test and build proposal to the owner. Otherwise no build"
+ },
+ "seen_before": [
+  "109's coins, after the fact: 4 regime signals and 14 coin types tried; BTC's 90-day direction was the only signal that worked learned either way (+16.5 and +21.4 %/yr against +6.7 and -9.7 for random lists), without switching costs"
+ ],
+ "limits": "same dates as the look that suggested it: new coins, not new market periods; spread assumed",
+ "errata": [
+  "2026-12-27, before any P&L: a coin with no funding files at all for its months stopped the loader; its funding is taken as zero and those days count as missing in the 2 % check."
+ ]
+}

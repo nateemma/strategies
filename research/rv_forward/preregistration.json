@@ -1,0 +1,28 @@
+{
+ "title": "110 forward test: 108's 30-day relative-value rule on the book's 10 coins, frozen",
+ "date": "2026-12-27",
+ "user": "2026-12-27: 'yes' to logging the coin-trait and regime looks, freezing the 10-coin forward test, and accepting and running B37's crowded-longs screen, then B38.",
+ "why": "The rule made +25.9 / +35.5 %/yr on these 10 coins and about nothing on 185 others (109). The list was made with knowledge of the past, so only days after today can tell whether these coins are special.",
+ "rule_tested": "RV30 in research/short_ideas/si.py, coins ZEC, XRP, SOL, LINK, NEAR, AAVE, AVAX, LTC, BCH, DOT: no change to coins, look-back, sleeves or size",
+ "code_sha256_16": {
+  "research/short_ideas/si.py": "8f5d06d01ed56ee3",
+  "research/short_side/ss.py": "762d8ee0a9bbb9b3"
+ },
+ "data": "Binance USD-M 15-minute candles and funding from the public archive, from 2026-12-28 on. December 2026 is downloaded with the rest. Days from 2026-12-01 to 2026-12-27 are only used for the ranking, never scored",
+ "no_trading": "paper only, no bot, no orders",
+ "cost": "taker 0.05 %, 1 bp spread, funding, as 108; 3 bp reported",
+ "readings": {
+  "first": "on or after 2027-07-05, days 2026-12-28 to 2027-06-30",
+  "final": "on or after 2028-01-05, days 2026-12-28 to 2027-12-31"
+ },
+ "not_before": "no P&L of these days is computed before the first reading",
+ "comparisons": "200 coin-swap copies on the same coins, and 300 random 10-coin lists from the 30 most traded other coins (109's monthly rule)",
+ "rule": {
+  "HOLDS": "final reading: net > 0, at least 90 % of coin-swap copies and of random lists beaten, and net > 0 without the best coin",
+  "FADED": "final reading: net <= 0 or fewer than half of the random lists beaten",
+  "UNCLEAR": "otherwise",
+  "first_reading": "reported with the same numbers, decides nothing"
+ },
+ "limits": "one year is short: 108 made most of its profit in a few months, so a real edge can miss and luck can pass",
+ "errata": []
+}

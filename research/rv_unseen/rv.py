@@ -100,7 +100,7 @@ def days() -> tuple[pd.DataFrame, pd.DataFrame]:
     return f[0].reindex(idx), f[1].reindex(idx)
 
 
-def members(m: str, drop: tuple = ()) -> list:
+def members(m: str, drop: tuple = (), skip: int = 0) -> list:
     """the 30 unseen coins with the highest median dollar volume over the 30 days before the month; 90 days of unbroken trading"""
     C, Q = days()
     spot = json.loads(META.read_text())["spot_from"]
@@ -108,7 +108,7 @@ def members(m: str, drop: tuple = ()) -> list:
     ok = (q.fillna(0) > 0).all() & C[C.index < m].iloc[-AGE:].notna().all()
     med = q.iloc[-30:].median()
     el = [s for s in q if ok[s] and s not in OLD and s not in drop and spot.get(s, "9") < m]
-    return sorted(el, key=lambda s: (-med[s], s))[:PANELS * SIZE]
+    return sorted(el, key=lambda s: (-med[s], s))[skip:skip + PANELS * SIZE]
 
 
 def universe() -> int:
@@ -131,39 +131,44 @@ def _extra() -> dict:
     return {m: members(m, tuple(v))[:1] for m, v in json.loads(UNI.read_text()).items()}
 
 
-def fetch() -> int:
-    u, x = json.loads(UNI.read_text()), _extra()
-    need = set()
-    for i, m in enumerate(MONTHS):
-        for s in [*u[m], *x[m]]:
-            need |= {(s, m)} | ({(s, MONTHS[i + 1])} if i + 1 < len(MONTHS) else set())
-    coins = sorted({s for s, _ in need})
+def download(need: set, funding_only: set, man: Path) -> None:
+    coins = sorted({s for s, _ in need | funding_only})
     with ThreadPoolExecutor(16) as ex:
         have = dict(zip(coins, ex.map(lambda s: set(_ls(f"data/futures/um/monthly/klines/{s}USDT/15m/")), coins)))
         fh = dict(zip(coins, ex.map(lambda s: _ls(f"data/futures/um/monthly/fundingRate/{s}USDT/"), coins)))
         jobs, absent = [], []
-        for s, m in sorted(need):
+        for s, m in sorted(need | funding_only):
             n = f"{s}USDT-15m-{m}.zip"
-            jobs.append((f"{GET}data/futures/um/monthly/klines/{s}USDT/15m/{n}", ss.KL / f"{s}USDT" / n)) if n in have[s] else absent.append(n)
+            if (s, m) in need:
+                jobs.append((f"{GET}data/futures/um/monthly/klines/{s}USDT/15m/{n}", ss.KL / f"{s}USDT" / n)) if n in have[s] else absent.append(n)
             n = f"{s}USDT-fundingRate-{m}.zip"
             jobs.append((f"{GET}data/futures/um/monthly/fundingRate/{s}USDT/{n}", ss.FU / f"{s}USDT" / n)) if n in fh[s] else absent.append(n)
         got = list(ex.map(lambda j: _file(*j), jobs))
         files = {f.name: h for (_, f), h in zip(jobs, got)}
         early = sorted({s for s, m in need if m in ("2022-02", "2022-04")})
         files |= dict(x for y in ex.map(lambda s: _holes(s, "15m", K1D.parent / "um_klines_15m_days" / s), early) for x in y)
-    MAN.write_text(json.dumps({"files": files, "absent": absent}, indent=0) + "\n")
+    man.write_text(json.dumps({"files": files, "absent": absent}, indent=0) + "\n")
     print("files", len(jobs), "absent (coin gone)", len(absent), absent)
+
+
+def fetch() -> int:
+    u, x = json.loads(UNI.read_text()), _extra()
+    need = set()
+    for i, m in enumerate(MONTHS):
+        for s in [*u[m], *x[m]]:
+            need |= {(s, m)} | ({(s, MONTHS[i + 1])} if i + 1 < len(MONTHS) else set())
+    download(need, set(), MAN)
     return 0
 
 
 @lru_cache(maxsize=None)
-def market(old: bool = False) -> dict:
+def market(old: bool = False, man: Path = MAN) -> dict:
     """execution prices at 00:15, funding per unit and day, for each coin while it is needed"""
     if old:
         D = si.data()
         return {"ex": D["ex"], "fund": D["fund"], "last": {}, "raw": D["ex"].notna()}
     by: dict = {}
-    for n, h in json.loads(MAN.read_text())["files"].items():
+    for n, h in json.loads(man.read_text())["files"].items():
         by.setdefault(n.split("USDT-")[0], []).append(n)
     idx = pd.date_range("2022-01-01", "2026-11-30")
     ex, fund, last, stop = {}, {}, {}, {}
@@ -177,7 +182,11 @@ def market(old: bool = False) -> dict:
         e.index = e.index.normalize()
         ex[s], last[s] = e.reindex(idx), (d.index[-1], float(d.close.iloc[-1]))
         stop[s] = pd.Series(d.close.astype(float).reindex(idx + pd.Timedelta("14min"), method="ffill").to_numpy(), idx)
-        f = pd.concat([ss._zip_csv(ss.FU / f"{s}USDT" / n, header=0, skiprows=0) for n in sorted(names) if "fundingRate" in n])
+        fn = [n for n in sorted(names) if "fundingRate" in n]
+        if not fn:                                              # none in the archive: zero, and counted as missing by the checks
+            fund[s] = pd.Series(0.0, idx)
+            continue
+        f = pd.concat([ss._zip_csv(ss.FU / f"{s}USDT" / n, header=0, skiprows=0) for n in fn])
         t = pd.to_datetime(f.calc_time, unit="ms").dt.floor("1min")
         p = o.reindex(pd.DatetimeIndex(t), method="ffill", tolerance=pd.Timedelta("1h")).fillna(0).to_numpy()
         day = pd.DatetimeIndex(t - pd.Timedelta("15min")).normalize()
@@ -229,8 +238,9 @@ def _uni(drop: tuple) -> dict:
     return {m: ([s for s in [*v, *x] if s not in drop])[:PANELS * SIZE] for (m, v), x in zip(u.items(), _extra().values())} if drop else u
 
 
-def run(p: int, era: str, old: bool = False, **k) -> pd.DataFrame:
-    D, w = market(old), signals(p, era, old=old, **k)
+def run(p: int, era: str, old: bool = False, sig: pd.DataFrame | None = None, man: Path = MAN, hold: int = 7, **k) -> pd.DataFrame:
+    D = market(old, man)
+    w = signals(p, era, old=old, **k) if sig is None else sig
     di = w.index.append(pd.DatetimeIndex([w.index[-1] + DAY]))
     px = D["ex"].reindex(di)
     use = (w != 0).any()
@@ -238,7 +248,7 @@ def run(p: int, era: str, old: bool = False, **k) -> pd.DataFrame:
     if (px.iloc[:-1].isna() & (w != 0)).any().any():
         raise SystemExit(f"REFUSED: no price for a held coin in {era}")
     px = px.fillna(1.0).to_numpy()                              # before a coin is needed; nothing is held then
-    u = si.units("RV30", w.to_numpy(), px)
+    u = si.units("RV30", w.to_numpy(), px) if hold == 7 else w.to_numpy() * W / px
     r = si.simulate(u, px, fund.to_numpy())
     d = pd.DataFrame({x: v.sum(axis=1) for x, v in r.items()}, index=w.index)
     d["net1"], d["net"] = d.gross + d.funding - d.cost, d.gross + d.funding - d.cost3

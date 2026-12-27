@@ -1,0 +1,31 @@
+{
+ "109_instrument": true,
+ "share_of_days_active": {
+  "CN7": {
+   "y22": 1.0,
+   "early": 1.0,
+   "late": 1.0,
+   "f15": 1.0
+  },
+  "CZ1": {
+   "y22": 1.0,
+   "early": 1.0,
+   "late": 1.0,
+   "f15": 1.0
+  },
+  "CX7": {
+   "y22": 0.0,
+   "early": 0.146,
+   "late": 0.016,
+   "f15": 0.044
+  }
+ },
+ "largest_net_exposure": {
+  "CN7": 5.551115123125783e-17,
+  "CZ1": 5.551115123125783e-17,
+  "CX7": 1.1102230246251565e-16
+ },
+ "member_days_with_7d_funding_pct": 99.62,
+ "weekly_funding_differs_from_raw": 0,
+ "pass": true
+}

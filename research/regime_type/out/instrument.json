@@ -1,0 +1,32 @@
+{
+ "coins": 278,
+ "overlap_with_109_or_old_ten_any_month": 0,
+ "btc_up_share_of_days": {
+  "y22": 0.068,
+  "early": 0.771,
+  "late": 0.424,
+  "f15": 0.857
+ },
+ "switches": 66,
+ "held_days_without_price": [],
+ "held_days_without_funding_pct": 0.77,
+ "daily_moves_over_150pct_or_under_-70pct": [
+  [
+   "OM",
+   "2025-04-13",
+   -0.84
+  ],
+  [
+   "DEXE",
+   "2026-07-21",
+   -0.84
+  ],
+  [
+   "DEXE",
+   "2026-07-24",
+   1.6
+  ]
+ ],
+ "uses_later_data": 0,
+ "pass": true
+}
