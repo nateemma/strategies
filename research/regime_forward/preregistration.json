@@ -1,0 +1,29 @@
+{
+ "title": "114 forward test: 112's coin-type-by-regime rule, frozen",
+ "date": "2026-12-27",
+ "user": "2026-12-27: 'yes, freeze the regime rule and start B39's cheap check'",
+ "why": "In 112 the switch on BTC's 90-day direction beat always volatile, always calm and 99.5 % of time-shifted copies over 2022-26, but the rule made nothing late (-0.4 %/yr). Both looks used the same dates, so only days after today can tell whether the switch means anything.",
+ "rule_tested": "112 unchanged (research/regime_type/preregistration.json): each month the coins ranked 31 to 60 by past dollar volume under 109's eligibility rules, ordered by volatility over the 90 days before; each day, if BTC's close is above its close 90 days earlier, RV30 on the 10 most volatile, otherwise on the 10 calmest; seven sleeves held 7 days, half the wallet each side. Only the list of months to download may be extended",
+ "code_sha256_16": {
+  "research/regime_type/rt.py": "ff664b57de0f7e1b",
+  "research/rv_unseen/rv.py": "5cb0fa1483cc9f83",
+  "research/short_ideas/si.py": "8f5d06d01ed56ee3",
+  "research/short_side/ss.py": "762d8ee0a9bbb9b3"
+ },
+ "data": "Binance USD-M 15-minute candles and funding and daily candles from the public archive. Positions start empty on 2026-12-28; earlier days are used only for ranking, never scored",
+ "no_trading": "paper only, no bot, no orders",
+ "cost": "taker 0.05 %, 5 bp spread, funding, as 112",
+ "readings": {
+  "first": "on or after 2027-07-05, days 2026-12-28 to 2027-06-30",
+  "final": "on or after 2028-01-05, days 2026-12-28 to 2027-12-31"
+ },
+ "not_before": "no P&L of these days is computed before the first reading",
+ "comparisons": "always volatile, always calm, the rule inverted, 200 random 10-coin lists from the same 30, 200 copies with BTC's up/down days shifted in time by at least 60 days",
+ "rule": {
+  "SWITCH": "final reading: HELPS if the rule beats always volatile, always calm and at least 90 % of the shifted copies; DOES_NOT_HELP if it loses to either always volatile or always calm; UNCLEAR otherwise, and also if BTC's 90-day direction held one value on more than 90 % of days",
+  "BOOK": "final reading: HOLDS if net > 0 and at least 90 % of random lists beaten, otherwise FADED if net <= 0, else UNCLEAR",
+  "first_reading": "reported with the same numbers, decides nothing"
+ },
+ "limits": "one year holds only a few changes of BTC's direction, so an UNCLEAR answer is likely",
+ "errata": []
+}
