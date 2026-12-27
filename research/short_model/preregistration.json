@@ -1,0 +1,37 @@
+{
+ "title": "115 can good and bad shorts be told apart in advance? The cheap check before training a model on shorts (backlog B39)",
+ "date": "2026-12-27",
+ "user": "2026-12-27: 'yes, freeze the regime rule and start B39's cheap check'",
+ "label": "SCREEN: small models on tables, CPU only. No neural training, no freqtrade backtest, no wallet. Binance global only.",
+ "written": "before any real outcome is paired with a score",
+ "sets": {
+  "RALLY": "106's mirrored entries on the book's 10 coins from 2021: the first bar of each run of wide-band rallies, 106's exits (stop, take-profit, time limits), each trade scored on its own. Tested 2022 to 2026",
+  "DAILY": "a 24-hour short from 00:15 UTC on every day in each of 109's 30 coins, delisted coins included. Data from 2022, so tested 2023 to 2026; 2022 is training only"
+ },
+ "outcome": "return of the short after taker 0.05 % and 3 bp per side and funding",
+ "facts": "known before entry: the coin's returns over several spans, volatility, volume, distance from recent high and low, funding, for RALLY also band width, guard metric, ATR and relative volume; BTC's returns and volatility; the median coin's return",
+ "model": "one score per set: the sum of a ridge regression and a small boosted-tree model (150 trees, depth 3), each scaled to its own spread, fixed settings, refitted every quarter on trades closed before the quarter. A short is picked when its score is above the top-20 % line of the newest fifth of the past, which that fit did not see",
+ "random_comparison": "200 copies per half with the picks shifted in time by whole days, coins moving together",
+ "instrument": [
+  "111's and 106's checks passed",
+  "daily facts equal those computed from data cut at the date (3 dates)",
+  "no missing outcome, rows in date order",
+  "with outcomes shuffled and an edge of 1 % planted on about a quarter of trades, the picks beat at least 90 % of random copies in both halves; with nothing planted the rank correlation stays under 0.05",
+  "real results not read on failure"
+ ],
+ "rule": {
+  "LEARNABLE": "in both halves: (a) picked shorts earn more than 0 after costs, (b) they beat at least 90 % of random copies, (c) they still earn without the best coin, (d) score and outcome have positive rank correlation",
+  "WEAK": "(b) and (d) hold but the picks do not earn, or live on one coin",
+  "NOT_LEARNABLE": "otherwise",
+  "outcome": "GO if either set is LEARNABLE: propose training the neural models on that set, as its own pre-registered study. Otherwise NO_GO: no training"
+ },
+ "seen_before": [
+  "106: these rally shorts lose as a group in both halves, before costs",
+  "108, 109, 111, 112, 113 on the same coins and dates: rankings by past return and by funding give no lasting edge after costs",
+  "falling coins were common in 2025-26, so shorts in general did better late: (b) is there to remove that"
+ ],
+ "limits": "two sets, so one passing by luck is likelier than with one; dates seen before; small models could miss what a sequence model finds, though in this repo's long-side studies better models rarely found what simple ones missed; RALLY trades can overlap",
+ "errata": [
+  "2026-12-27, while building, before any real result: trades still open at the end of the data close one bar before the last (as 106); a fact with fewer than 100 past values is left out of that fit (BTC's 90-day return in RALLY's first quarters)."
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "111_instrument": true,
+ "106_instrument": true,
+ "sets": {
+  "DAILY": {
+   "rows": {
+    "early": 21581,
+    "f15": 2520,
+    "late": 18740,
+    "y22": 10932
+   },
+   "coins": 185,
+   "facts": 21,
+   "worst_missing_fact_pct": [
+    "fundz",
+    0.6
+   ],
+   "missing_outcomes": 0,
+   "ends_after_start": true,
+   "in_order": true,
+   "planted_1pct": {
+    "early": {
+     "rank_corr": 0.0637,
+     "random_beaten_pct": 100.0,
+     "picked_share": 0.265
+    },
+    "late": {
+     "rank_corr": 0.0394,
+     "random_beaten_pct": 100.0,
+     "picked_share": 0.152
+    },
+    "f15": {
+     "rank_corr": 0.0923,
+     "random_beaten_pct": 100.0,
+     "picked_share": 0.258
+    }
+   },
+   "nothing_planted": {
+    "early": {
+     "rank_corr": 0.0005,
+     "random_beaten_pct": 50.5,
+     "picked_share": 0.205
+    },
+    "late": {
+     "rank_corr": -0.0171,
+     "random_beaten_pct": 21.0,
+     "picked_share": 0.215
+    },
+    "f15": {
+     "rank_corr": 0.0058,
+     "random_beaten_pct": 31.5,
+     "picked_share": 0.204
+    }
+   },
+   "ok": true
+  },
+  "RALLY": {
+   "rows": {
+    "": 8563,
+    "early": 8022,
+    "f15": 1031,
+    "late": 7419,
+    "y22": 5860
+   },
+   "coins": 10,
+   "facts": 19,
+   "worst_missing_fact_pct": [
+    "btc90",
+    23.7
+   ],
+   "missing_outcomes": 0,
+   "ends_after_start": true,
+   "in_order": true,
+   "planted_1pct": {
+    "y22": {
+     "rank_corr": 0.0794,
+     "random_beaten_pct": 100.0,
+     "picked_share": 0.134
+    },
+    "early": {
+     "rank_corr": 0.1559,
+     "random_beaten_pct": 100.0,
+     "picked_share": 0.302
+    },
+    "late": {
+     "rank_corr": 0.0609,
+     "random_beaten_pct": 100.0,
+     "picked_share": 0.09
+    },
+    "f15": {
+     "rank_corr": 0.0861,
+     "random_beaten_pct": 75.5,
+     "picked_share": 0.235
+    }
+   },
+   "nothing_planted": {
+    "y22": {
+     "rank_corr": 0.0091,
+     "random_beaten_pct": 76.0,
+     "picked_share": 0.126
+    },
+    "early": {
+     "rank_corr": 0.0153,
+     "random_beaten_pct": 61.0,
+     "picked_share": 0.195
+    },
+    "late": {
+     "rank_corr": -0.019,
+     "random_beaten_pct": 65.0,
+     "picked_share": 0.155
+    },
+    "f15": {
+     "rank_corr": 0.019,
+     "random_beaten_pct": 48.5,
+     "picked_share": 0.155
+    }
+   },
+   "ok": true
+  }
+ },
+ "daily_facts_using_later_data": 0,
+ "pass": true
+}
