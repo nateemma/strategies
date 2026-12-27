@@ -1,0 +1,242 @@
+{
+ "books": {
+  "V10_s1": {
+   "trades": 1583,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "V10_s2": {
+   "trades": 1583,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "V10F_s1": {
+   "trades": 1582,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "V10F_s2": {
+   "trades": 1585,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "C10W_s1": {
+   "trades": 1152,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "C10W_s2": {
+   "trades": 1154,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "C10_s1": {
+   "trades": 1152,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "C10_s2": {
+   "trades": 1155,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R00_s1": {
+   "trades": 1125,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R00_s2": {
+   "trades": 1125,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R01_s1": {
+   "trades": 1179,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R01_s2": {
+   "trades": 1181,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R02_s1": {
+   "trades": 1059,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R02_s2": {
+   "trades": 1060,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R03_s1": {
+   "trades": 1267,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R03_s2": {
+   "trades": 1270,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R04_s1": {
+   "trades": 1233,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R04_s2": {
+   "trades": 1235,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R05_s1": {
+   "trades": 1156,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R05_s2": {
+   "trades": 1159,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R06_s1": {
+   "trades": 1152,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R06_s2": {
+   "trades": 1152,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R07_s1": {
+   "trades": 1110,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R07_s2": {
+   "trades": 1111,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R08_s1": {
+   "trades": 1184,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R08_s2": {
+   "trades": 1184,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R09_s1": {
+   "trades": 1072,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  },
+  "R09_s2": {
+   "trades": 1072,
+   "bad_logs": [],
+   "zero_trade_folds": [],
+   "off_list": 0,
+   "peak_open": 10,
+   "pass": true
+  }
+ },
+ "wide_keys_distinct": true,
+ "bad_training_logs": [],
+ "thresholds_ok": true,
+ "entries_s1": {
+  "C10_keeps_recorded_book": 0.8712,
+  "C10W_vs_C10": 0.9845,
+  "V10_vs_V10F": 0.9818
+ },
+ "entries_s2": {
+  "C10_keeps_recorded_book": 0.872,
+  "C10W_vs_C10": 0.9974,
+  "V10_vs_V10F": 0.9899
+ },
+ "pass": true
+}

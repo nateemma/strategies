@@ -1,0 +1,611 @@
+{
+ "basis": "%/yr of a 10,000 wallet, Kraken net, 15-minute candles, HE2+S25, no maker exits",
+ "verdict": "DROPPED",
+ "per_seed": {
+  "V10": {
+   "early": [
+    23.48,
+    23.8
+   ],
+   "late": [
+    -0.4,
+    1.1
+   ]
+  },
+  "V10F": {
+   "early": [
+    24.14,
+    23.35
+   ],
+   "late": [
+    -3.63,
+    1.87
+   ]
+  },
+  "C10W": {
+   "early": [
+    12.52,
+    12.99
+   ],
+   "late": [
+    6.51,
+    4.92
+   ]
+  },
+  "C10": {
+   "early": [
+    13.94,
+    12.77
+   ],
+   "late": [
+    6.97,
+    4.18
+   ]
+  },
+  "R00": {
+   "early": [
+    15.11,
+    14.93
+   ],
+   "late": [
+    8.06,
+    7.91
+   ]
+  },
+  "R01": {
+   "early": [
+    13.57,
+    13.43
+   ],
+   "late": [
+    1.65,
+    3.15
+   ]
+  },
+  "R02": {
+   "early": [
+    13.28,
+    14.36
+   ],
+   "late": [
+    3.29,
+    2.25
+   ]
+  },
+  "R03": {
+   "early": [
+    18.94,
+    18.63
+   ],
+   "late": [
+    -9.43,
+    -9.03
+   ]
+  },
+  "R04": {
+   "early": [
+    17.86,
+    18.72
+   ],
+   "late": [
+    11.07,
+    11.3
+   ]
+  },
+  "R05": {
+   "early": [
+    13.82,
+    14.48
+   ],
+   "late": [
+    -4.52,
+    -3.91
+   ]
+  },
+  "R06": {
+   "early": [
+    16.26,
+    17.36
+   ],
+   "late": [
+    1.17,
+    -1.11
+   ]
+  },
+  "R07": {
+   "early": [
+    17.8,
+    17.91
+   ],
+   "late": [
+    -6.49,
+    -6.34
+   ]
+  },
+  "R08": {
+   "early": [
+    6.78,
+    5.97
+   ],
+   "late": [
+    1.89,
+    0.2
+   ]
+  },
+  "R09": {
+   "early": [
+    16.49,
+    16.61
+   ],
+   "late": [
+    -0.1,
+    -0.03
+   ]
+  }
+ },
+ "seed_mean": {
+  "V10": {
+   "early": 23.64,
+   "late": 0.35
+  },
+  "V10F": {
+   "early": 23.75,
+   "late": -0.88
+  },
+  "C10W": {
+   "early": 12.75,
+   "late": 5.71
+  },
+  "C10": {
+   "early": 13.36,
+   "late": 5.57
+  },
+  "R00": {
+   "early": 15.02,
+   "late": 7.99
+  },
+  "R01": {
+   "early": 13.5,
+   "late": 2.4
+  },
+  "R02": {
+   "early": 13.82,
+   "late": 2.77
+  },
+  "R03": {
+   "early": 18.79,
+   "late": -9.23
+  },
+  "R04": {
+   "early": 18.29,
+   "late": 11.19
+  },
+  "R05": {
+   "early": 14.15,
+   "late": -4.21
+  },
+  "R06": {
+   "early": 16.81,
+   "late": 0.03
+  },
+  "R07": {
+   "early": 17.86,
+   "late": -6.42
+  },
+  "R08": {
+   "early": 6.38,
+   "late": 1.04
+  },
+  "R09": {
+   "early": 16.55,
+   "late": -0.07
+  }
+ },
+ "V10_beats_both_current_books_everywhere": false,
+ "random_lists_beaten_of_10": {
+  "early": 10,
+  "late": 5
+ },
+ "random_sorted": {
+  "early": [
+   6.38,
+   13.5,
+   13.82,
+   14.15,
+   15.02,
+   16.55,
+   16.81,
+   17.86,
+   18.29,
+   18.79
+  ],
+  "late": [
+   -9.23,
+   -6.42,
+   -4.21,
+   -0.07,
+   0.03,
+   1.04,
+   2.4,
+   2.77,
+   7.99,
+   11.19
+  ]
+ },
+ "retraining_effect": {
+  "early": {
+   "V10": -0.11,
+   "C10": -0.61
+  },
+  "late": {
+   "V10": 1.23,
+   "C10": 0.14
+  }
+ },
+ "cash_floor": {
+  "V10": {
+   "margin_pts": 3.0,
+   "basis": "seed mean, 10,000 wallet",
+   "halves": {
+    "early": {
+     "book_pct": 23.64,
+     "cash_pct": 5.03,
+     "excess_pts": 18.61,
+     "met": true
+    },
+    "late": {
+     "book_pct": 0.35,
+     "cash_pct": 3.9,
+     "excess_pts": -3.55,
+     "met": false
+    }
+   },
+   "met": false,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "C10": {
+   "margin_pts": 3.0,
+   "basis": "seed mean, 10,000 wallet",
+   "halves": {
+    "early": {
+     "book_pct": 13.36,
+     "cash_pct": 5.03,
+     "excess_pts": 8.33,
+     "met": true
+    },
+    "late": {
+     "book_pct": 5.57,
+     "cash_pct": 3.9,
+     "excess_pts": 1.67,
+     "met": false
+    }
+   },
+   "met": false,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  }
+ },
+ "detail": {
+  "V10": {
+   "early": {
+    "trades_per_seed": 756,
+    "net_per_1000_staked": 8.4,
+    "median_stake": 600,
+    "agree_share": 0.478,
+    "without_best_pair": 18.58,
+    "by_pair": {
+     "FET/USDT": 5.05,
+     "SOL/USDT": 3.83,
+     "NEAR/USDT": 3.71,
+     "INJ/USDT": 2.34,
+     "SEI/USDT": 2.13,
+     "GALA/USDT": 2.07,
+     "GRT/USDT": 1.85,
+     "AAVE/USDT": 1.45,
+     "AVAX/USDT": 1.39,
+     "SUI/USDT": 1.31,
+     "BCH/USDT": 0.4,
+     "FIL/USDT": 0.39,
+     "DOGE/USDT": 0.29,
+     "LDO/USDT": 0.27,
+     "UNI/USDT": 0.24,
+     "FLOW/USDT": 0.23,
+     "DOT/USDT": 0.09,
+     "APE/USDT": 0.02,
+     "XLM/USDT": 0.02,
+     "ADA/USDT": -0.02,
+     "ZEC/USDT": -0.1,
+     "PEPE/USDT": -0.12,
+     "OCEAN/USDT": -0.14,
+     "ALGO/USDT": -0.27,
+     "LINK/USDT": -0.35,
+     "ICP/USDT": -0.36,
+     "KAVA/USDT": -0.4,
+     "MANA/USDT": -1.68
+    }
+   },
+   "late": {
+    "trades_per_seed": 828,
+    "net_per_1000_staked": 0.15,
+    "median_stake": 376,
+    "agree_share": 0.384,
+    "without_best_pair": -1.36,
+    "by_pair": {
+     "LINK/USDT": 1.71,
+     "BONK/USDT": 1.59,
+     "ZEC/USDT": 1.32,
+     "XRP/USDT": 1.24,
+     "SUI/USDT": 0.52,
+     "DASH/USDT": 0.45,
+     "SEI/USDT": 0.41,
+     "UNI/USDT": 0.3,
+     "AAVE/USDT": 0.29,
+     "ALGO/USDT": 0.25,
+     "SHIB/USDT": 0.12,
+     "SPX/USDT": 0.09,
+     "DOT/USDT": 0.08,
+     "FARTCOIN/USDT": 0.07,
+     "PENGU/USDT": 0.07,
+     "AVAX/USDT": 0.07,
+     "SOL/USDT": 0.05,
+     "ADA/USDT": 0.05,
+     "BCH/USDT": -0.09,
+     "FET/USDT": -0.17,
+     "PEPE/USDT": -0.17,
+     "ICP/USDT": -0.25,
+     "ONDO/USDT": -0.29,
+     "DOGE/USDT": -0.31,
+     "CRV/USDT": -0.34,
+     "NEAR/USDT": -0.46,
+     "XLM/USDT": -1.03,
+     "ENA/USDT": -1.07,
+     "TIA/USDT": -1.54,
+     "WIF/USDT": -2.6
+    }
+   },
+   "by_fold_pct": {
+    "f00": 3.2,
+    "f01": -2.53,
+    "f02": 2.84,
+    "f03": 3.53,
+    "f04": 24.48,
+    "f05": 7.01,
+    "f06": 0.01,
+    "f07": 8.05,
+    "f08": -1.16,
+    "f09": -0.07,
+    "f10": 1.89,
+    "f11": -0.05,
+    "f12": 2.39,
+    "f13": -2.16,
+    "f14": -0.24
+   },
+   "drawdown_pct": [
+    17.2,
+    16.5
+   ]
+  },
+  "V10F": {
+   "early": {
+    "trades_per_seed": 756,
+    "net_per_1000_staked": 8.24,
+    "median_stake": 600,
+    "agree_share": 0.517,
+    "without_best_pair": 18.67,
+    "by_pair": {
+     "FET/USDT": 5.07,
+     "NEAR/USDT": 3.83,
+     "SOL/USDT": 3.72,
+     "SEI/USDT": 2.16,
+     "INJ/USDT": 2.04,
+     "GRT/USDT": 1.92,
+     "GALA/USDT": 1.82,
+     "AAVE/USDT": 1.62,
+     "AVAX/USDT": 1.33,
+     "SUI/USDT": 1.33,
+     "FIL/USDT": 0.54,
+     "BCH/USDT": 0.37,
+     "LDO/USDT": 0.37,
+     "DOGE/USDT": 0.32,
+     "UNI/USDT": 0.24,
+     "FLOW/USDT": 0.2,
+     "PEPE/USDT": 0.14,
+     "DOT/USDT": 0.12,
+     "XLM/USDT": 0.02,
+     "APE/USDT": 0.02,
+     "ADA/USDT": -0.02,
+     "ZEC/USDT": -0.1,
+     "OCEAN/USDT": -0.14,
+     "LINK/USDT": -0.22,
+     "ALGO/USDT": -0.26,
+     "ICP/USDT": -0.52,
+     "KAVA/USDT": -0.54,
+     "MANA/USDT": -1.65
+    }
+   },
+   "late": {
+    "trades_per_seed": 828,
+    "net_per_1000_staked": -0.36,
+    "median_stake": 376,
+    "agree_share": 0.416,
+    "without_best_pair": -2.81,
+    "by_pair": {
+     "BONK/USDT": 1.93,
+     "LINK/USDT": 1.69,
+     "ZEC/USDT": 1.46,
+     "DASH/USDT": 0.47,
+     "UNI/USDT": 0.38,
+     "AAVE/USDT": 0.36,
+     "SUI/USDT": 0.26,
+     "ALGO/USDT": 0.25,
+     "PENGU/USDT": 0.13,
+     "SPX/USDT": 0.12,
+     "SHIB/USDT": 0.08,
+     "DOT/USDT": 0.08,
+     "AVAX/USDT": 0.08,
+     "SOL/USDT": 0.05,
+     "ADA/USDT": 0.05,
+     "FARTCOIN/USDT": 0.01,
+     "XRP/USDT": -0.02,
+     "BCH/USDT": -0.09,
+     "FET/USDT": -0.17,
+     "SEI/USDT": -0.19,
+     "ICP/USDT": -0.27,
+     "ONDO/USDT": -0.3,
+     "DOGE/USDT": -0.31,
+     "NEAR/USDT": -0.49,
+     "XLM/USDT": -0.61,
+     "PEPE/USDT": -0.62,
+     "CRV/USDT": -0.73,
+     "ENA/USDT": -1.17,
+     "TIA/USDT": -1.46,
+     "WIF/USDT": -1.83
+    }
+   },
+   "by_fold_pct": {
+    "f00": 3.5,
+    "f01": -2.48,
+    "f02": 3.11,
+    "f03": 3.55,
+    "f04": 22.2,
+    "f05": 8.01,
+    "f06": -0.02,
+    "f07": 8.94,
+    "f08": -3.19,
+    "f09": 0.29,
+    "f10": 2.26,
+    "f11": -1.01,
+    "f12": 2.47,
+    "f13": -1.99,
+    "f14": -0.34
+   },
+   "drawdown_pct": [
+    15.8,
+    17.1
+   ]
+  },
+  "C10W": {
+   "early": {
+    "trades_per_seed": 498,
+    "net_per_1000_staked": 6.86,
+    "median_stake": 600,
+    "agree_share": 0.448,
+    "without_best_pair": 8.92,
+    "by_pair": {
+     "NEAR/USDT": 3.84,
+     "SOL/USDT": 3.72,
+     "XRP/USDT": 3.3,
+     "AVAX/USDT": 1.04,
+     "DOT/USDT": 0.79,
+     "AAVE/USDT": 0.52,
+     "LTC/USDT": 0.33,
+     "LINK/USDT": 0.24,
+     "ZEC/USDT": 0.02,
+     "BCH/USDT": -1.02
+    }
+   },
+   "late": {
+    "trades_per_seed": 655,
+    "net_per_1000_staked": 2.84,
+    "median_stake": 530,
+    "agree_share": 0.412,
+    "without_best_pair": -1.18,
+    "by_pair": {
+     "ZEC/USDT": 6.9,
+     "XRP/USDT": 2.12,
+     "LINK/USDT": 1.2,
+     "LTC/USDT": 1.17,
+     "AAVE/USDT": 0.91,
+     "AVAX/USDT": 0.42,
+     "BCH/USDT": -0.16,
+     "SOL/USDT": -1.25,
+     "DOT/USDT": -2.25,
+     "NEAR/USDT": -3.33
+    }
+   },
+   "by_fold_pct": {
+    "f00": 2.33,
+    "f01": 1.79,
+    "f02": 4.6,
+    "f03": 1.36,
+    "f04": 6.09,
+    "f05": 2.23,
+    "f06": -0.24,
+    "f07": 6.98,
+    "f08": 5.89,
+    "f09": 2.0,
+    "f10": -0.78,
+    "f11": 5.3,
+    "f12": 0.79,
+    "f13": -0.83,
+    "f14": -2.52
+   },
+   "drawdown_pct": [
+    10.9,
+    10.9
+   ]
+  },
+  "C10": {
+   "early": {
+    "trades_per_seed": 498,
+    "net_per_1000_staked": 7.01,
+    "median_stake": 600,
+    "agree_share": 0.482,
+    "without_best_pair": 9.35,
+    "by_pair": {
+     "NEAR/USDT": 4.0,
+     "SOL/USDT": 3.6,
+     "XRP/USDT": 3.56,
+     "DOT/USDT": 0.94,
+     "AVAX/USDT": 0.88,
+     "AAVE/USDT": 0.76,
+     "LINK/USDT": 0.39,
+     "LTC/USDT": 0.36,
+     "ZEC/USDT": 0.07,
+     "BCH/USDT": -1.2
+    }
+   },
+   "late": {
+    "trades_per_seed": 656,
+    "net_per_1000_staked": 2.74,
+    "median_stake": 530,
+    "agree_share": 0.432,
+    "without_best_pair": -1.49,
+    "by_pair": {
+     "ZEC/USDT": 7.07,
+     "LTC/USDT": 1.13,
+     "AAVE/USDT": 0.97,
+     "LINK/USDT": 0.92,
+     "XRP/USDT": 0.86,
+     "AVAX/USDT": 0.49,
+     "BCH/USDT": -0.17,
+     "SOL/USDT": -1.16,
+     "DOT/USDT": -1.67,
+     "NEAR/USDT": -2.87
+    }
+   },
+   "by_fold_pct": {
+    "f00": 2.77,
+    "f01": 1.88,
+    "f02": 5.13,
+    "f03": 1.17,
+    "f04": 6.0,
+    "f05": 2.38,
+    "f06": -0.22,
+    "f07": 7.22,
+    "f08": 5.57,
+    "f09": 2.27,
+    "f10": -1.13,
+    "f11": 5.46,
+    "f12": 0.77,
+    "f13": -0.79,
+    "f14": -2.54
+   },
+   "drawdown_pct": [
+    10.6,
+    11.1
+   ]
+  }
+ }
+}

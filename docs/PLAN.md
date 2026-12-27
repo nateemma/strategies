@@ -95,6 +95,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 ## Recent results
 
+- **26 Dec:** Volatile pairs (107) DROPPED: the 10 most volatile liquid Kraken pairs, with models retrained on the wider list, make 23.6 %/yr early but only 0.4 late, against 13.4 / 5.6 for the current 10. They beat all 10 random lists early and 5 of 10 late. Retraining changed little, because the model only sets stake sizes. The current pair list stays.
 - **26 Dec:** Short side (106, Binance futures backtest) NO_EDGE: the main rules turned upside down, shorting sharp rallies, lose 16.9 % a year early and 30.6 % late, and 7.4 % in 2022. They lose before fees, and shorting at random times lost less: strong rallies in these coins tend to keep going. Other short ideas are still open.
 - **26 Dec:** Binance global refresh (085, backtests only): the newer Kraken books now run on Binance global too. Volatility sizing carries over: the stronger version makes 43.9 / 23.7 %/yr there (25.1 / 11.2 on Kraken), with 2022 at -4.0 %. Maker exits do not help there, because Binance charges the same fee either way. Much of the recent half comes from the October 2025 crash.
 - **26 Dec:** Crowd attention (105): does a jump in a coin's Wikipedia page views help pick entries? No. Skipping those entries loses 1.4 points a year early and 2.4 late; staking more on them does nothing early and is no better than chance late. Social-media mentions themselves could not be tested, for lack of a long history.
