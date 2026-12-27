@@ -1,0 +1,51 @@
+{
+ "eras": {
+  "y22": [
+   "2022-01-01 00:00:00",
+   "2023-01-01 00:00:00"
+  ],
+  "early": [
+   "2023-01-01 00:00:00",
+   "2024-12-21 00:00:00"
+  ],
+  "late": [
+   "2024-12-21 00:00:00",
+   "2026-09-07 00:00:00"
+  ],
+  "f15": [
+   "2026-09-07 00:00:00",
+   "2026-12-01 00:00:00"
+  ]
+ },
+ "missing_bars_pct": {
+  "ZEC": 0.231,
+  "XRP": 0.231,
+  "SOL": 0.231,
+  "LINK": 0.0,
+  "NEAR": 0.231,
+  "AAVE": 0.0,
+  "AVAX": 0.0,
+  "LTC": 0.231,
+  "BCH": 0.0,
+  "DOT": 0.0
+ },
+ "ledger_error_usd": 2.0463630789890885e-12,
+ "short_receives_positive_funding": true,
+ "signals_changed_by_future_data": 0,
+ "candle_files": 710,
+ "neutral_at_reset": true,
+ "bear_day_share": {
+  "y22": 1.0,
+  "early": 0.201,
+  "late": 0.525,
+  "f15": 0.212
+ },
+ "days_with_a_trend_short": {
+  "y22": 0.901,
+  "early": 0.201,
+  "late": 0.522,
+  "f15": 0.212
+ },
+ "daily_close_vs_next_0015_open_max_median_pct": 0.4,
+ "pass": true
+}

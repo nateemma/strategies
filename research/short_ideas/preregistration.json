@@ -1,0 +1,44 @@
+{
+ "title": "108 other shorting approaches, screens 1 and 2 (backlog B35): relative value (short the weakest coins, buy the strongest) and slow trend shorts while BTC is below its 200-day average",
+ "date": "2026-12-27",
+ "user": "2026-12-26: 'Is there a future task to look into shorting approaches?'; 2026-12-27: 'yes' to accepting B35 and running its first two screens on Binance global data.",
+ "label": "SCREEN by offline replay, no freqtrade backtest and no model. PROVISIONAL. Binance global only (no US exchange allows shorts for the owner).",
+ "written": "before any P&L of these rules is computed",
+ "data": "106's Binance USD-M 15-minute candles and funding for the book's 10 coins (2021-01 to 2026-11, checksums checked). BTC bear day: BTC spot daily close of the day before below its 200-day average, as 085 and 106.",
+ "timing": "decisions use daily candles closed at 00:00 UTC; trades fill at the open of the 00:15 UTC bar",
+ "arms": {
+  "RV30": "each day rank the 10 coins by their return over the last 30 days; buy the top 3, short the bottom 3, equal amounts; seven sleeves, one reset each day and held 7 days; 50 % of the wallet long and 50 % short",
+  "RV90": "the same with 90 days",
+  "TS": "on BTC bear days, short every coin whose last daily close is below its own 50-day average, 10 % of the wallet each; closed when either condition ends; no resizing in between"
+ },
+ "comparison_not_judged": {
+  "TSALL": "on BTC bear days, short all 10 coins"
+ },
+ "cost": "taker 0.05 % and 1 bp spread on every dollar traded, funding at every settlement (longs pay a positive rate, shorts receive it). Reported too: 3 bp spread",
+ "placebos": "200 per arm. RV: the coins swap signals under one random permutation for the whole period (same pace, costs and calendar, wrong coins). TS: the signal table shifted in time within the period, at least 30 days (same amount and clustering, wrong dates)",
+ "together": "daily P&L added to the recorded HE2+S25 Binance global book (085, seeds 1 and 2) on the same 10,000 account; margin assumed available",
+ "instrument": [
+  "at most 0.5 % missing bars per coin",
+  "the engine equals a plain cash ledger on made-up prices to a millionth of a dollar",
+  "a short receives a positive funding rate",
+  "signals do not change when later data is removed (3 dates per arm)",
+  "RV is dollar neutral at each reset",
+  "P&L not read on failure"
+ ],
+ "rule": {
+  "EDGE": "(a) net > 0 early (f00-f07), late (f08-f14) and in 2022; (b) at least 90 % of placebos beaten in each half; (c) together with the long book, on both seeds, 2022 return higher, 2022 drawdown not deeper, 2023-26 drawdown at most 2 points deeper; (d) net > 0 in both halves when the best coin is left out and the rule rerun",
+  "LEANS": "net > 0 in both halves, but (a) for 2022, (b), (c) or (d) fails",
+  "NO_EDGE": "otherwise",
+  "outcome": "EDGE on any arm: a build is proposed to the owner. LEANS: reported with what would settle it. NO_EDGE: that arm is not built; B35's other ideas (crowded funding, a model for shorts) stay open"
+ },
+ "reported": "gross, cost, funding, 3 bp cost, turnover, by coin and quarter, market exposure, f15 to 2026-11-30 (not judged), cash floor",
+ "seen_before": [
+  "106: shorting sharp rallies lost 17 / 31 %/yr",
+  "xsec screen (2026-10): on these 10 coins, 1 to 3 day returns reverse and the 90-day ranking had almost no forecasting value",
+  "momentum basket (2026-07, spot, long only): profits mostly from ZEC in October 2025 and June 2026",
+  "093: a short BTC future against bear-day entries improved 2022 by about 5.5 points and cost 0.6 to 1.2 points a year late",
+  "ZEC rose about 21-fold between 2024-12 and 2026-09; most coins fell in 2022 by more than half, so TS has a tailwind there by construction"
+ ],
+ "limits": "10 coins that survived to 2026, which hurts shorts if anything; no stops, margin calls or liquidation modelled; the two look-backs and the 50-day average are common choices, not tuned; three arms on one history",
+ "errata": []
+}
