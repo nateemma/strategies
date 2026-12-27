@@ -1,0 +1,363 @@
+{
+ "basis": "%/yr of a 10,000 wallet in the halves, totals for 2022 and f15; Binance USD-M, taker 0.05 %, 3 bp spread, funding; mean of three 10-coin panels",
+ "net": {
+  "early": -6.45,
+  "late": 5.54,
+  "y22": -4.32,
+  "f15": -8.51
+ },
+ "panels_by_volume": {
+  "y22": [
+   -17.76,
+   21.23,
+   -16.43
+  ],
+  "early": [
+   14.21,
+   -26.85,
+   -6.71
+  ],
+  "late": [
+   2.12,
+   13.94,
+   0.55
+  ],
+  "f15": [
+   4.88,
+   -10.0,
+   -20.43
+  ]
+ },
+ "net1": {
+  "early": -5.42,
+  "late": 6.47,
+  "y22": -3.32,
+  "f15": -8.27
+ },
+ "net10": {
+  "early": -10.04,
+  "late": 2.27,
+  "y22": -7.82,
+  "f15": -9.37
+ },
+ "gross": {
+  "early": -8.37,
+  "late": 11.41,
+  "y22": 0.53,
+  "f15": -7.3
+ },
+ "funding": {
+  "early": 6.03,
+  "late": -2.14,
+  "y22": -0.85,
+  "f15": -0.24
+ },
+ "cost3": {
+  "early": 4.11,
+  "late": 3.73,
+  "y22": 4.0,
+  "f15": 0.98
+ },
+ "long_leg": {
+  "early": 25.83,
+  "late": -31.29,
+  "y22": -68.32,
+  "f15": -27.23
+ },
+ "short_leg": {
+  "early": -28.17,
+  "late": 40.56,
+  "y22": 68.01,
+  "f15": 19.69
+ },
+ "drawdown": {
+  "y22": 23.44,
+  "2023_26": 35.16
+ },
+ "worst_day_pct": {
+  "early": -5.6,
+  "f15": -3.6,
+  "late": -5.0,
+  "y22": -5.3
+ },
+ "by_quarter_pct": {
+  "2022Q1": -8.7,
+  "2022Q2": -2.7,
+  "2022Q3": -4.3,
+  "2022Q4": 11.4,
+  "2023Q1": -5.4,
+  "2023Q2": 3.1,
+  "2023Q3": -8.5,
+  "2023Q4": -6.2,
+  "2024Q1": 10.8,
+  "2024Q2": -11.9,
+  "2024Q3": -11.0,
+  "2024Q4": 14.5,
+  "2025Q1": 15.3,
+  "2025Q2": 16.9,
+  "2025Q3": -5.8,
+  "2025Q4": 1.7,
+  "2026Q1": -19.5,
+  "2026Q2": -5.5,
+  "2026Q3": 5.0,
+  "2026Q4": -5.3
+ },
+ "top_and_bottom_coins": {
+  "y22": {
+   "top": {
+    "FTM": 6.1,
+    "DYDX": 5.8,
+    "MANA": 4.8,
+    "ONE": 4.0,
+    "ATOM": 3.5
+   },
+   "bottom": {
+    "CRV": -3.5,
+    "KAVA": -4.6,
+    "MATIC": -4.9,
+    "SUSHI": -7.3,
+    "1000SHIB": -8.7
+   }
+  },
+  "early": {
+   "top": {
+    "ADA": 9.2,
+    "SUI": 8.9,
+    "TRB": 8.8,
+    "APE": 7.4,
+    "BTC": 5.8
+   },
+   "bottom": {
+    "1000BONK": -4.6,
+    "WIF": -4.9,
+    "DYDX": -6.5,
+    "GMT": -7.3,
+    "PEOPLE": -8.1
+   }
+  },
+  "late": {
+   "top": {
+    "ENA": 8.5,
+    "WIF": 5.7,
+    "BNX": 5.3,
+    "ARB": 5.1,
+    "NEIRO": 4.4
+   },
+   "bottom": {
+    "ZEN": -4.3,
+    "DOGE": -5.0,
+    "ADA": -5.1,
+    "TAO": -6.5,
+    "DASH": -8.9
+   }
+  },
+  "f15": {
+   "top": {
+    "ENA": 4.7,
+    "TRUMP": 3.2,
+    "FIL": 2.0,
+    "STRK": 1.1,
+    "SAND": 0.7
+   },
+   "bottom": {
+    "PUMP": -1.5,
+    "INJ": -1.7,
+    "HEMI": -1.9,
+    "LSK": -2.4,
+    "XMR": -2.5
+   }
+  }
+ },
+ "best_coin": "ENA",
+ "net_without_best_coin": {
+  "early": -10.34,
+  "late": 6.51,
+  "y22": -4.32,
+  "f15": -10.21
+ },
+ "months_2023_26": {
+  "n": 45,
+  "positive": 21,
+  "best3_share_of_profit": -10.04
+ },
+ "placebos_beaten_pct": {
+  "early": 44.5,
+  "late": 80.5,
+  "y22": 44.0,
+  "f15": 9.0
+ },
+ "placebo_10_50_90": {
+  "early": [
+   -19.17,
+   -5.18,
+   8.97
+  ],
+  "late": [
+   -18.21,
+   -2.91,
+   9.73
+  ],
+  "y22": [
+   -19.49,
+   -3.23,
+   14.76
+  ],
+  "f15": [
+   -8.36,
+   -1.44,
+   5.49
+  ]
+ },
+ "together": {
+  "unseen_half_s1": {
+   "long": {
+    "early": 32.56,
+    "late": 12.72,
+    "y22": -7.21
+   },
+   "both": {
+    "early": 29.34,
+    "late": 15.48,
+    "y22": -9.37
+   },
+   "dd22": [
+    10.09,
+    18.64
+   ],
+   "dd2326": [
+    10.04,
+    9.05
+   ]
+  },
+  "unseen_half_s2": {
+   "long": {
+    "early": 32.62,
+    "late": 11.42,
+    "y22": -7.56
+   },
+   "both": {
+    "early": 29.4,
+    "late": 14.19,
+    "y22": -9.72
+   },
+   "dd22": [
+    10.25,
+    18.88
+   ],
+   "dd2326": [
+    10.96,
+    10.01
+   ]
+  },
+  "unseen_full_s1": {
+   "long": {
+    "early": 32.56,
+    "late": 12.72,
+    "y22": -7.21
+   },
+   "both": {
+    "early": 26.11,
+    "late": 18.25,
+    "y22": -11.53
+   },
+   "dd22": [
+    10.09,
+    26.85
+   ],
+   "dd2326": [
+    10.04,
+    17.23
+   ]
+  },
+  "unseen_full_s2": {
+   "long": {
+    "early": 32.62,
+    "late": 11.42,
+    "y22": -7.56
+   },
+   "both": {
+    "early": 26.17,
+    "late": 16.96,
+    "y22": -11.88
+   },
+   "dd22": [
+    10.25,
+    27.07
+   ],
+   "dd2326": [
+    10.96,
+    17.46
+   ]
+  },
+  "old_ten_half_s1": {
+   "long": {
+    "early": 32.56,
+    "late": 12.72,
+    "y22": -7.21
+   },
+   "both": {
+    "early": 45.52,
+    "late": 30.44,
+    "y22": -4.3
+   },
+   "dd22": [
+    10.09,
+    14.15
+   ],
+   "dd2326": [
+    10.04,
+    9.62
+   ]
+  },
+  "old_ten_half_s2": {
+   "long": {
+    "early": 32.62,
+    "late": 11.42,
+    "y22": -7.56
+   },
+   "both": {
+    "early": 45.58,
+    "late": 29.15,
+    "y22": -4.64
+   },
+   "dd22": [
+    10.25,
+    14.28
+   ],
+   "dd2326": [
+    10.96,
+    9.76
+   ]
+  }
+ },
+ "conditions": {
+  "a_halves": false,
+  "a_2022": false,
+  "b_placebos": false,
+  "c_half_size_together": false,
+  "d_without_best_coin": false,
+  "e_panels": false
+ },
+ "cash_floor": {
+  "margin_pts": 3.0,
+  "basis": "%/yr of a 10,000 wallet in the halves, totals for 2022 and f15; Binance USD-M, taker 0.05 %, 3 bp spread, funding; mean of three 10-coin panels",
+  "halves": {
+   "early": {
+    "book_pct": -6.45,
+    "cash_pct": 5.03,
+    "excess_pts": -11.48,
+    "met": false
+   },
+   "late": {
+    "book_pct": 5.54,
+    "cash_pct": 3.9,
+    "excess_pts": 1.64,
+    "met": false
+   }
+  },
+  "met": false,
+  "provisional": null,
+  "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+ },
+ "verdict": "NOT_CONFIRMED"
+}
