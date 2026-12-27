@@ -49,5 +49,7 @@
   "the width cuts were set on the current 10",
   "late-listed pairs have shorter training histories, so their 20 % validation tail covers different dates"
  ],
- "errata": []
+ "errata": [
+  "2026-12-26, before any backtest result existed: the first run trained all 30 models, then the first book stopped because the helper that reads the training pair list (NNNC/_uni_model.py) did not accept a comment at the end of a line in the training config. It now reads configs the way freqtrade does. All 30 models are found by the trading class under the same keys they were trained under. Method, lists, models and rule unchanged; no P&L read."
+ ]
 }

@@ -5,15 +5,17 @@
 The model key includes the pairs the weights were trained on. This class looks the weights up under the training pair
 list (UM_TRAINED_CONFIG) while the run trades its own list. It never trains: missing weights stop the run.
 """
-import json
 from pathlib import Path
+
+import rapidjson
+from freqtrade.configuration.load_config import CONFIG_PARSE_MODE
 
 ROOT = Path(__file__).resolve().parents[3]
 
 
 def trained_pairs(config: str) -> list:
-    txt = "\n".join(x for x in (ROOT / config).read_text().splitlines() if not x.lstrip().startswith("//"))
-    return json.loads(txt)["exchange"]["pair_whitelist"]
+    txt = (ROOT / config).read_text()
+    return rapidjson.loads(txt, parse_mode=CONFIG_PARSE_MODE)["exchange"]["pair_whitelist"]
 
 
 class UniverseModelMixin:
