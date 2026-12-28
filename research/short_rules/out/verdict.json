@@ -1,0 +1,1152 @@
+{
+ "basis": "%/yr of a 10,000 wallet, 900 a short, one per coin; Binance USD-M, taker 0.05 % + 3 bp per side, stops 10 bp worse, funding",
+ "gate": {
+  "chosen": [
+   "LOW",
+   "T8S4",
+   "none"
+  ],
+  "yr_pct": {
+   "y22": 52.37,
+   "early": 23.59
+  },
+  "trades": {
+   "y22": 685,
+   "early": 857
+  },
+  "without_best_coin": {
+   "y22": 43.82,
+   "early": 19.81
+  },
+  "best_coin": "AVAX",
+  "random_searches_beaten_pct": 98.5,
+  "random_best_10_50_90": [
+   1.35,
+   7.3,
+   14.43
+  ],
+  "conditions": {
+   "a_earns": true,
+   "b_beats_random_searches": true,
+   "c_without_best_coin": true
+  },
+  "pass": true
+ },
+ "spread": {
+  "share_of_spread_pct": {
+   "guard": 36.5,
+   "exit": 2.7,
+   "model": 24.5
+  },
+  "mean_by_guard": {
+   "ANY": {
+    "y22": 4.21,
+    "early": -49.91
+   },
+   "BTC_DOWN": {
+    "y22": -14.28,
+    "early": -22.58
+   },
+   "BTC_DOWN_HIGH": {
+    "y22": -9.93,
+    "early": -23.85
+   },
+   "CALM": {
+    "y22": 21.4,
+    "early": -3.77
+   },
+   "CALM_HIGH": {
+    "y22": 5.43,
+    "early": -4.08
+   },
+   "HIGH": {
+    "y22": -6.03,
+    "early": -36.6
+   },
+   "LOW": {
+    "y22": 29.62,
+    "early": 7.67
+   },
+   "RALLY": {
+    "y22": -11.35,
+    "early": -25.61
+   }
+  },
+  "mean_by_exit": {
+   "ATR6": {
+    "y22": 4.97,
+    "early": -20.23
+   },
+   "T2S4": {
+    "y22": -7.31,
+    "early": -20.21
+   },
+   "T4S2": {
+    "y22": -21.57,
+    "early": -21.8
+   },
+   "T4S4": {
+    "y22": 8.9,
+    "early": -18.42
+   },
+   "T8S4": {
+    "y22": 26.93,
+    "early": -18.55
+   }
+  },
+  "mean_by_model": {
+   "label": {
+    "y22": 16.6,
+    "early": -12.91
+   },
+   "none": {
+    "y22": -27.91,
+    "early": -34.67
+   },
+   "return": {
+    "y22": 18.46,
+    "early": -11.94
+   }
+  }
+ },
+ "versions_earning_in_both": "20",
+ "grid": {
+  "LOW/T8S4/none": {
+   "y22": 52.37,
+   "early": 23.59,
+   "trades": [
+    685,
+    857
+   ]
+  },
+  "LOW/T4S4/none": {
+   "y22": 43.9,
+   "early": 16.42,
+   "trades": [
+    1008,
+    1343
+   ]
+  },
+  "LOW/T2S4/none": {
+   "y22": 28.46,
+   "early": 14.95,
+   "trades": [
+    1387,
+    1921
+   ]
+  },
+  "CALM/T8S4/none": {
+   "y22": 57.51,
+   "early": 10.83,
+   "trades": [
+    1439,
+    1783
+   ]
+  },
+  "LOW/T8S4/label": {
+   "y22": 52.07,
+   "early": 10.36,
+   "trades": [
+    263,
+    255
+   ]
+  },
+  "LOW/ATR6/none": {
+   "y22": 18.73,
+   "early": 9.6,
+   "trades": [
+    1075,
+    1654
+   ]
+  },
+  "LOW/T8S4/return": {
+   "y22": 54.73,
+   "early": 7.83,
+   "trades": [
+    257,
+    215
+   ]
+  },
+  "LOW/ATR6/label": {
+   "y22": 11.13,
+   "early": 6.25,
+   "trades": [
+    369,
+    454
+   ]
+  },
+  "CALM/T4S4/none": {
+   "y22": 22.2,
+   "early": 6.16,
+   "trades": [
+    2562,
+    3233
+   ]
+  },
+  "LOW/T4S2/none": {
+   "y22": 19.75,
+   "early": 5.95,
+   "trades": [
+    1225,
+    1610
+   ]
+  },
+  "LOW/T4S4/return": {
+   "y22": 39.08,
+   "early": 5.33,
+   "trades": [
+    268,
+    330
+   ]
+  },
+  "LOW/T4S2/return": {
+   "y22": 16.72,
+   "early": 5.21,
+   "trades": [
+    323,
+    362
+   ]
+  },
+  "LOW/T4S4/label": {
+   "y22": 38.27,
+   "early": 4.52,
+   "trades": [
+    261,
+    368
+   ]
+  },
+  "LOW/ATR6/return": {
+   "y22": 28.65,
+   "early": 4.43,
+   "trades": [
+    349,
+    417
+   ]
+  },
+  "CALM/T8S4/return": {
+   "y22": 57.07,
+   "early": 3.38,
+   "trades": [
+    455,
+    571
+   ]
+  },
+  "LOW/T2S4/label": {
+   "y22": 6.73,
+   "early": 1.38,
+   "trades": [
+    337,
+    657
+   ]
+  },
+  "CALM_HIGH/T4S4/label": {
+   "y22": 9.77,
+   "early": 1.34,
+   "trades": [
+    159,
+    383
+   ]
+  },
+  "LOW/T4S2/label": {
+   "y22": 23.19,
+   "early": 1.08,
+   "trades": [
+    335,
+    341
+   ]
+  },
+  "CALM/T8S4/label": {
+   "y22": 58.17,
+   "early": 0.91,
+   "trades": [
+    451,
+    734
+   ]
+  },
+  "CALM_HIGH/ATR6/return": {
+   "y22": 4.85,
+   "early": 0.54,
+   "trades": [
+    204,
+    497
+   ]
+  },
+  "CALM_HIGH/T8S4/return": {
+   "y22": 6.1,
+   "early": -0.08,
+   "trades": [
+    125,
+    200
+   ]
+  },
+  "CALM_HIGH/T8S4/label": {
+   "y22": 6.62,
+   "early": -0.53,
+   "trades": [
+    118,
+    256
+   ]
+  },
+  "CALM_HIGH/T2S4/return": {
+   "y22": 10.09,
+   "early": -0.67,
+   "trades": [
+    288,
+    496
+   ]
+  },
+  "CALM_HIGH/T2S4/label": {
+   "y22": 10.79,
+   "early": -1.41,
+   "trades": [
+    334,
+    509
+   ]
+  },
+  "LOW/T2S4/return": {
+   "y22": 10.53,
+   "early": -1.85,
+   "trades": [
+    380,
+    471
+   ]
+  },
+  "CALM_HIGH/ATR6/label": {
+   "y22": 1.06,
+   "early": -1.94,
+   "trades": [
+    184,
+    446
+   ]
+  },
+  "CALM_HIGH/T4S4/return": {
+   "y22": 9.15,
+   "early": -2.31,
+   "trades": [
+    139,
+    320
+   ]
+  },
+  "CALM_HIGH/T4S2/label": {
+   "y22": -0.17,
+   "early": -3.5,
+   "trades": [
+    189,
+    483
+   ]
+  },
+  "CALM/T4S4/label": {
+   "y22": 32.79,
+   "early": -3.53,
+   "trades": [
+    613,
+    1249
+   ]
+  },
+  "CALM/ATR6/return": {
+   "y22": 20.19,
+   "early": -3.68,
+   "trades": [
+    972,
+    1906
+   ]
+  },
+  "CALM/T2S4/return": {
+   "y22": 27.15,
+   "early": -3.73,
+   "trades": [
+    1184,
+    1809
+   ]
+  },
+  "BTC_DOWN/ATR6/label": {
+   "y22": 13.11,
+   "early": -3.8,
+   "trades": [
+    1783,
+    964
+   ]
+  },
+  "CALM_HIGH/T4S2/return": {
+   "y22": 1.68,
+   "early": -3.98,
+   "trades": [
+    201,
+    440
+   ]
+  },
+  "CALM_HIGH/T4S4/none": {
+   "y22": 9.75,
+   "early": -5.53,
+   "trades": [
+    734,
+    849
+   ]
+  },
+  "ANY/ATR6/label": {
+   "y22": 25.27,
+   "early": -5.65,
+   "trades": [
+    1707,
+    2933
+   ]
+  },
+  "RALLY/T2S4/label": {
+   "y22": 0.61,
+   "early": -6.71,
+   "trades": [
+    815,
+    1391
+   ]
+  },
+  "RALLY/ATR6/label": {
+   "y22": 19.2,
+   "early": -6.85,
+   "trades": [
+    668,
+    890
+   ]
+  },
+  "CALM/T4S2/return": {
+   "y22": 17.4,
+   "early": -6.94,
+   "trades": [
+    896,
+    1524
+   ]
+  },
+  "CALM/T4S4/return": {
+   "y22": 22.16,
+   "early": -7.52,
+   "trades": [
+    579,
+    1034
+   ]
+  },
+  "HIGH/ATR6/label": {
+   "y22": 11.09,
+   "early": -7.92,
+   "trades": [
+    553,
+    1162
+   ]
+  },
+  "RALLY/T2S4/return": {
+   "y22": 8.94,
+   "early": -8.11,
+   "trades": [
+    769,
+    1164
+   ]
+  },
+  "CALM/T2S4/label": {
+   "y22": 11.53,
+   "early": -8.31,
+   "trades": [
+    1137,
+    1948
+   ]
+  },
+  "CALM/ATR6/none": {
+   "y22": 1.74,
+   "early": -8.39,
+   "trades": [
+    3387,
+    5593
+   ]
+  },
+  "CALM/ATR6/label": {
+   "y22": 25.88,
+   "early": -8.66,
+   "trades": [
+    1076,
+    1800
+   ]
+  },
+  "RALLY/T4S4/label": {
+   "y22": 0.34,
+   "early": -9.14,
+   "trades": [
+    599,
+    1219
+   ]
+  },
+  "CALM_HIGH/ATR6/none": {
+   "y22": 2.77,
+   "early": -9.63,
+   "trades": [
+    813,
+    1246
+   ]
+  },
+  "CALM_HIGH/T4S2/none": {
+   "y22": -3.18,
+   "early": -9.93,
+   "trades": [
+    1053,
+    1154
+   ]
+  },
+  "HIGH/T2S4/return": {
+   "y22": 2.87,
+   "early": -9.94,
+   "trades": [
+    714,
+    2070
+   ]
+  },
+  "CALM/T4S2/label": {
+   "y22": 7.89,
+   "early": -10.11,
+   "trades": [
+    881,
+    1631
+   ]
+  },
+  "CALM_HIGH/T8S4/none": {
+   "y22": 10.75,
+   "early": -10.78,
+   "trades": [
+    518,
+    643
+   ]
+  },
+  "RALLY/T4S2/return": {
+   "y22": -6.35,
+   "early": -10.96,
+   "trades": [
+    680,
+    1218
+   ]
+  },
+  "BTC_DOWN/T8S4/return": {
+   "y22": 42.3,
+   "early": -11.39,
+   "trades": [
+    854,
+    378
+   ]
+  },
+  "CALM_HIGH/T2S4/none": {
+   "y22": 1.43,
+   "early": -12.8,
+   "trades": [
+    1051,
+    1203
+   ]
+  },
+  "HIGH/T4S2/return": {
+   "y22": 0.44,
+   "early": -13.86,
+   "trades": [
+    632,
+    1577
+   ]
+  },
+  "HIGH/T4S4/return": {
+   "y22": 5.44,
+   "early": -14.1,
+   "trades": [
+    469,
+    1143
+   ]
+  },
+  "BTC_DOWN/T4S2/return": {
+   "y22": 0.53,
+   "early": -14.24,
+   "trades": [
+    1523,
+    838
+   ]
+  },
+  "HIGH/T4S4/label": {
+   "y22": 10.46,
+   "early": -14.51,
+   "trades": [
+    503,
+    1829
+   ]
+  },
+  "BTC_DOWN/T2S4/return": {
+   "y22": 10.59,
+   "early": -15.56,
+   "trades": [
+    1961,
+    996
+   ]
+  },
+  "BTC_DOWN/T2S4/label": {
+   "y22": 2.4,
+   "early": -15.69,
+   "trades": [
+    2226,
+    1536
+   ]
+  },
+  "HIGH/T4S2/label": {
+   "y22": -1.06,
+   "early": -15.99,
+   "trades": [
+    582,
+    1910
+   ]
+  },
+  "RALLY/T4S2/label": {
+   "y22": -12.56,
+   "early": -15.99,
+   "trades": [
+    677,
+    1217
+   ]
+  },
+  "BTC_DOWN_HIGH/ATR6/label": {
+   "y22": 11.17,
+   "early": -16.6,
+   "trades": [
+    611,
+    547
+   ]
+  },
+  "CALM/T4S2/none": {
+   "y22": -16.64,
+   "early": -5.04,
+   "trades": [
+    3874,
+    4484
+   ]
+  },
+  "BTC_DOWN_HIGH/T2S4/label": {
+   "y22": -3.0,
+   "early": -17.75,
+   "trades": [
+    881,
+    793
+   ]
+  },
+  "ANY/T8S4/return": {
+   "y22": 66.93,
+   "early": -17.81,
+   "trades": [
+    862,
+    1184
+   ]
+  },
+  "RALLY/T8S4/return": {
+   "y22": 46.11,
+   "early": -17.96,
+   "trades": [
+    644,
+    744
+   ]
+  },
+  "BTC_DOWN_HIGH/T2S4/return": {
+   "y22": 1.84,
+   "early": -18.23,
+   "trades": [
+    709,
+    633
+   ]
+  },
+  "BTC_DOWN_HIGH/ATR6/return": {
+   "y22": -5.69,
+   "early": -18.25,
+   "trades": [
+    486,
+    506
+   ]
+  },
+  "RALLY/T4S4/return": {
+   "y22": 13.95,
+   "early": -18.29,
+   "trades": [
+    619,
+    945
+   ]
+  },
+  "ANY/T4S2/return": {
+   "y22": 5.74,
+   "early": -18.74,
+   "trades": [
+    1789,
+    3220
+   ]
+  },
+  "HIGH/T8S4/return": {
+   "y22": 22.22,
+   "early": -19.13,
+   "trades": [
+    373,
+    616
+   ]
+  },
+  "BTC_DOWN/T4S4/return": {
+   "y22": 35.51,
+   "early": -19.39,
+   "trades": [
+    1103,
+    627
+   ]
+  },
+  "BTC_DOWN_HIGH/T8S4/return": {
+   "y22": 14.14,
+   "early": -19.56,
+   "trades": [
+    412,
+    251
+   ]
+  },
+  "BTC_DOWN/T8S4/label": {
+   "y22": 55.13,
+   "early": -19.81,
+   "trades": [
+    962,
+    571
+   ]
+  },
+  "HIGH/T8S4/label": {
+   "y22": 22.97,
+   "early": -19.98,
+   "trades": [
+    372,
+    896
+   ]
+  },
+  "BTC_DOWN/T4S4/label": {
+   "y22": 46.84,
+   "early": -21.4,
+   "trades": [
+    1149,
+    833
+   ]
+  },
+  "BTC_DOWN/T4S2/label": {
+   "y22": -11.24,
+   "early": -21.76,
+   "trades": [
+    1590,
+    1309
+   ]
+  },
+  "BTC_DOWN_HIGH/T4S2/return": {
+   "y22": -0.41,
+   "early": -21.91,
+   "trades": [
+    690,
+    675
+   ]
+  },
+  "HIGH/ATR6/return": {
+   "y22": -4.65,
+   "early": -22.17,
+   "trades": [
+    432,
+    1276
+   ]
+  },
+  "ANY/T2S4/return": {
+   "y22": 21.14,
+   "early": -22.28,
+   "trades": [
+    2224,
+    4313
+   ]
+  },
+  "BTC_DOWN/ATR6/return": {
+   "y22": 24.74,
+   "early": -22.46,
+   "trades": [
+    1558,
+    969
+   ]
+  },
+  "BTC_DOWN_HIGH/T4S4/return": {
+   "y22": 8.86,
+   "early": -23.19,
+   "trades": [
+    528,
+    478
+   ]
+  },
+  "RALLY/ATR6/return": {
+   "y22": 25.8,
+   "early": -23.55,
+   "trades": [
+    551,
+    885
+   ]
+  },
+  "CALM/T2S4/none": {
+   "y22": -24.08,
+   "early": -11.96,
+   "trades": [
+    4129,
+    5400
+   ]
+  },
+  "ANY/T4S4/return": {
+   "y22": 40.45,
+   "early": -24.39,
+   "trades": [
+    1136,
+    2259
+   ]
+  },
+  "BTC_DOWN_HIGH/T4S2/label": {
+   "y22": -0.21,
+   "early": -24.69,
+   "trades": [
+    594,
+    779
+   ]
+  },
+  "RALLY/T8S4/label": {
+   "y22": 35.84,
+   "early": -25.03,
+   "trades": [
+    658,
+    764
+   ]
+  },
+  "HIGH/T2S4/label": {
+   "y22": 3.55,
+   "early": -26.08,
+   "trades": [
+    837,
+    2822
+   ]
+  },
+  "BTC_DOWN_HIGH/T4S4/label": {
+   "y22": 9.95,
+   "early": -26.16,
+   "trades": [
+    550,
+    537
+   ]
+  },
+  "BTC_DOWN_HIGH/T8S4/label": {
+   "y22": 12.53,
+   "early": -26.43,
+   "trades": [
+    422,
+    319
+   ]
+  },
+  "ANY/T4S2/label": {
+   "y22": 1.14,
+   "early": -27.28,
+   "trades": [
+    1820,
+    3614
+   ]
+  },
+  "ANY/T8S4/label": {
+   "y22": 73.53,
+   "early": -28.48,
+   "trades": [
+    887,
+    1756
+   ]
+  },
+  "BTC_DOWN_HIGH/ATR6/none": {
+   "y22": -23.59,
+   "early": -28.68,
+   "trades": [
+    1593,
+    923
+   ]
+  },
+  "BTC_DOWN_HIGH/T4S4/none": {
+   "y22": -30.32,
+   "early": -29.79,
+   "trades": [
+    2024,
+    717
+   ]
+  },
+  "ANY/T4S4/label": {
+   "y22": 38.27,
+   "early": -31.91,
+   "trades": [
+    1251,
+    3503
+   ]
+  },
+  "BTC_DOWN_HIGH/T8S4/none": {
+   "y22": -31.24,
+   "early": -31.96,
+   "trades": [
+    1283,
+    482
+   ]
+  },
+  "BTC_DOWN/T8S4/none": {
+   "y22": -29.25,
+   "early": -36.74,
+   "trades": [
+    2783,
+    935
+   ]
+  },
+  "BTC_DOWN_HIGH/T2S4/none": {
+   "y22": -39.07,
+   "early": -26.07,
+   "trades": [
+    2985,
+    1096
+   ]
+  },
+  "RALLY/T8S4/none": {
+   "y22": -38.01,
+   "early": -42.22,
+   "trades": [
+    2101,
+    3014
+   ]
+  },
+  "ANY/ATR6/return": {
+   "y22": 31.47,
+   "early": -48.26,
+   "trades": [
+    1535,
+    3144
+   ]
+  },
+  "BTC_DOWN/ATR6/none": {
+   "y22": -51.77,
+   "early": -35.74,
+   "trades": [
+    4637,
+    2384
+   ]
+  },
+  "RALLY/T4S4/none": {
+   "y22": -55.53,
+   "early": -48.79,
+   "trades": [
+    2827,
+    4054
+   ]
+  },
+  "RALLY/ATR6/none": {
+   "y22": -43.05,
+   "early": -56.82,
+   "trades": [
+    2116,
+    3395
+   ]
+  },
+  "HIGH/T4S4/none": {
+   "y22": -23.98,
+   "early": -65.33,
+   "trades": [
+    2076,
+    3975
+   ]
+  },
+  "HIGH/T2S4/none": {
+   "y22": -34.7,
+   "early": -66.2,
+   "trades": [
+    3059,
+    5988
+   ]
+  },
+  "RALLY/T2S4/none": {
+   "y22": -68.02,
+   "early": -42.07,
+   "trades": [
+    3324,
+    4676
+   ]
+  },
+  "ANY/T2S4/label": {
+   "y22": 2.84,
+   "early": -68.84,
+   "trades": [
+    2440,
+    5769
+   ]
+  },
+  "BTC_DOWN_HIGH/T4S2/none": {
+   "y22": -73.95,
+   "early": -28.49,
+   "trades": [
+    3094,
+    1079
+   ]
+  },
+  "BTC_DOWN/T4S4/none": {
+   "y22": -76.27,
+   "early": -32.45,
+   "trades": [
+    4951,
+    1600
+   ]
+  },
+  "ANY/T4S4/none": {
+   "y22": -37.4,
+   "early": -78.21,
+   "trades": [
+    5237,
+    8013
+   ]
+  },
+  "HIGH/ATR6/none": {
+   "y22": -17.4,
+   "early": -81.37,
+   "trades": [
+    1626,
+    3877
+   ]
+  },
+  "HIGH/T4S2/none": {
+   "y22": -67.1,
+   "early": -85.7,
+   "trades": [
+    3163,
+    5965
+   ]
+  },
+  "ANY/T2S4/none": {
+   "y22": -69.8,
+   "early": -86.53,
+   "trades": [
+    8284,
+    13138
+   ]
+  },
+  "HIGH/T8S4/none": {
+   "y22": -20.6,
+   "early": -86.71,
+   "trades": [
+    1312,
+    2462
+   ]
+  },
+  "ANY/T8S4/none": {
+   "y22": 18.26,
+   "early": -87.39,
+   "trades": [
+    2908,
+    4327
+   ]
+  },
+  "ANY/ATR6/none": {
+   "y22": -11.35,
+   "early": -96.0,
+   "trades": [
+    4947,
+    9759
+   ]
+  },
+  "RALLY/T4S2/none": {
+   "y22": -97.47,
+   "early": -51.61,
+   "trades": [
+    3548,
+    4979
+   ]
+  },
+  "BTC_DOWN/T2S4/none": {
+   "y22": -98.36,
+   "early": -30.52,
+   "trades": [
+    7778,
+    2613
+   ]
+  },
+  "ANY/T4S2/none": {
+   "y22": -143.42,
+   "early": -106.91,
+   "trades": [
+    8053,
+    12132
+   ]
+  },
+  "BTC_DOWN/T4S2/none": {
+   "y22": -178.4,
+   "early": -37.76,
+   "trades": [
+    7633,
+    2387
+   ]
+  }
+ },
+ "late": {
+  "yr_pct": {
+   "y22": 52.37,
+   "early": 23.59,
+   "late": 16.35
+  },
+  "trades": {
+   "y22": 685,
+   "early": 857,
+   "late": 886
+  },
+  "random_beaten_pct": 92.5,
+  "random_10_50_90": [
+   -18.29,
+   -3.96,
+   13.52
+  ],
+  "without_best_coin": {
+   "y22": 43.82,
+   "early": 19.81,
+   "late": 12.68
+  },
+  "by_coin_late_pct": {
+   "ZEC": 4.56,
+   "XRP": 5.22,
+   "SOL": 5.99,
+   "LINK": 4.04,
+   "NEAR": 3.61,
+   "AAVE": -1.03,
+   "AVAX": 6.33,
+   "LTC": -0.66,
+   "BCH": -3.45,
+   "DOT": 3.6
+  },
+  "same_without_model": {
+   "y22": 52.37,
+   "early": 23.59,
+   "late": 16.35
+  },
+  "long_book_2022": {
+   "1": -7.21,
+   "2": -7.56
+  },
+  "with_long_book_2022": {
+   "1": 45.16,
+   "2": 44.81
+  },
+  "cash_floor": {
+   "margin_pts": 3.0,
+   "basis": "%/yr of 10,000",
+   "halves": {
+    "early": {
+     "book_pct": 23.59,
+     "cash_pct": 5.03,
+     "excess_pts": 18.56,
+     "met": true
+    },
+    "late": {
+     "book_pct": 16.35,
+     "cash_pct": 3.9,
+     "excess_pts": 12.45,
+     "met": true
+    }
+   },
+   "met": true,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "conditions": {
+   "earns": true,
+   "beats_random": true,
+   "without_best_coin": true,
+   "helps_2022": true
+  },
+  "verdict": "EDGE"
+ },
+ "verdict": "EDGE"
+}
