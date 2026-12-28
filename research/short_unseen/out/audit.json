@@ -1,0 +1,246 @@
+{
+ "unseen": {
+  "y22": {
+   "y": {
+    "yr_pct": 49.3,
+    "weeks_resampled_5_95": [
+     1.6,
+     101.4
+    ]
+   },
+   "drift": {
+    "yr_pct": 35.8,
+    "weeks_resampled_5_95": [
+     29.9,
+     42.0
+    ]
+   },
+   "moment": {
+    "yr_pct": -2.0,
+    "weeks_resampled_5_95": [
+     -45.7,
+     45.5
+    ]
+   },
+   "coin_pick": {
+    "yr_pct": 15.6,
+    "weeks_resampled_5_95": [
+     7.7,
+     24.0
+    ]
+   }
+  },
+  "early": {
+   "y": {
+    "yr_pct": 21.0,
+    "weeks_resampled_5_95": [
+     -4.5,
+     48.1
+    ]
+   },
+   "drift": {
+    "yr_pct": 0.8,
+    "weeks_resampled_5_95": [
+     0.7,
+     0.9
+    ]
+   },
+   "moment": {
+    "yr_pct": 17.8,
+    "weeks_resampled_5_95": [
+     -6.4,
+     44.8
+    ]
+   },
+   "coin_pick": {
+    "yr_pct": 2.4,
+    "weeks_resampled_5_95": [
+     -2.1,
+     6.8
+    ]
+   }
+  },
+  "late": {
+   "y": {
+    "yr_pct": 9.4,
+    "weeks_resampled_5_95": [
+     -15.0,
+     35.8
+    ]
+   },
+   "drift": {
+    "yr_pct": 6.8,
+    "weeks_resampled_5_95": [
+     6.1,
+     7.6
+    ]
+   },
+   "moment": {
+    "yr_pct": -2.5,
+    "weeks_resampled_5_95": [
+     -26.7,
+     23.4
+    ]
+   },
+   "coin_pick": {
+    "yr_pct": 5.1,
+    "weeks_resampled_5_95": [
+     0.4,
+     10.1
+    ]
+   }
+  },
+  "f15": {
+   "y": {
+    "yr_pct": 1.1,
+    "weeks_resampled_5_95": [
+     -13.8,
+     19.1
+    ]
+   },
+   "drift": {
+    "yr_pct": 13.8,
+    "weeks_resampled_5_95": [
+     10.3,
+     17.7
+    ]
+   },
+   "moment": {
+    "yr_pct": -7.3,
+    "weeks_resampled_5_95": [
+     -20.4,
+     7.7
+    ]
+   },
+   "coin_pick": {
+    "yr_pct": -5.4,
+    "weeks_resampled_5_95": [
+     -8.0,
+     -2.9
+    ]
+   }
+  }
+ },
+ "old_ten": {
+  "y22": {
+   "y": {
+    "yr_pct": 49.3,
+    "weeks_resampled_5_95": [
+     -0.1,
+     104.1
+    ]
+   },
+   "drift": {
+    "yr_pct": 23.4,
+    "weeks_resampled_5_95": [
+     19.1,
+     27.8
+    ]
+   },
+   "moment": {
+    "yr_pct": 19.2,
+    "weeks_resampled_5_95": [
+     -29.5,
+     74.2
+    ]
+   },
+   "coin_pick": {
+    "yr_pct": 6.7,
+    "weeks_resampled_5_95": [
+     -0.7,
+     13.8
+    ]
+   }
+  },
+  "early": {
+   "y": {
+    "yr_pct": 25.4,
+    "weeks_resampled_5_95": [
+     2.9,
+     50.6
+    ]
+   },
+   "drift": {
+    "yr_pct": -3.6,
+    "weeks_resampled_5_95": [
+     -4.1,
+     -3.2
+    ]
+   },
+   "moment": {
+    "yr_pct": 22.2,
+    "weeks_resampled_5_95": [
+     0.5,
+     46.6
+    ]
+   },
+   "coin_pick": {
+    "yr_pct": 6.9,
+    "weeks_resampled_5_95": [
+     2.6,
+     11.4
+    ]
+   }
+  },
+  "late": {
+   "y": {
+    "yr_pct": 7.5,
+    "weeks_resampled_5_95": [
+     -19.6,
+     36.6
+    ]
+   },
+   "drift": {
+    "yr_pct": -1.8,
+    "weeks_resampled_5_95": [
+     -2.0,
+     -1.6
+    ]
+   },
+   "moment": {
+    "yr_pct": 6.9,
+    "weeks_resampled_5_95": [
+     -19.5,
+     35.3
+    ]
+   },
+   "coin_pick": {
+    "yr_pct": 2.4,
+    "weeks_resampled_5_95": [
+     -3.9,
+     9.2
+    ]
+   }
+  },
+  "f15": {
+   "y": {
+    "yr_pct": 2.8,
+    "weeks_resampled_5_95": [
+     -15.7,
+     24.3
+    ]
+   },
+   "drift": {
+    "yr_pct": 13.0,
+    "weeks_resampled_5_95": [
+     10.6,
+     16.2
+    ]
+   },
+   "moment": {
+    "yr_pct": -11.1,
+    "weeks_resampled_5_95": [
+     -24.3,
+     4.2
+    ]
+   },
+   "coin_pick": {
+    "yr_pct": 0.8,
+    "weeks_resampled_5_95": [
+     -4.5,
+     6.4
+    ]
+   }
+  }
+ }
+}
