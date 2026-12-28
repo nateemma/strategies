@@ -1,0 +1,35 @@
+{
+ "title": "118 117's short rule on coins it has never seen (backlog B45)",
+ "date": "2026-12-28",
+ "user": "2026-12-28: 'yes, accept B45 and run it on the unseen coins'",
+ "label": "SCREEN by offline replay on Binance USD-M 15-minute candles. No model, no freqtrade backtest. Binance global only.",
+ "written": "before any of these shorts is simulated on the unseen coins",
+ "rule_tested": "117's chosen version, unchanged: short when the height above the 7-day low is in the lowest tenth of the coin's own last 90 days (540 four-hourly readings, at least 360) and the last 24 hours fell; entry at the next bar's open; target 8 %, stop 4 %, at most 5 days; one open short per coin; no model",
+ "coins": "109's point-in-time lists, unchanged (research/rv_unseen/universe.json): each month the 30 most traded futures coins outside 117's ten, chosen from earlier data only, coins that later stopped trading included. A short may open only in a month when its coin is on the list, and is then held to its own exit",
+ "clock": "the four-hour clock starts at 00:00, 01:00, 02:00 or 03:00 UTC; each is run as its own book and the result is the mean of the four",
+ "stake": "three panels of 10 coins by volume, 900 a short on 10,000 each, as in 117; the result is the mean of the three",
+ "gaps": "a coin's history is cut wherever trading stops for more than a day (or its candles are not needed). No signal or trade crosses a cut. A short still open there is closed at the last traded price",
+ "cost": "as 117: taker 0.05 % and 3 bp per side, stops filled 10 bp worse than their level or the bar's open, funding at every settlement (zero where the archive has none, counted by the check)",
+ "placebos": "200: all signals of the 30 list places moved together by the same number of whole days inside each period, the same for the four clocks, then traded on the coins listed at the new date",
+ "rule": {
+  "CONFIRMED": "(a) net > 0 in 2022, early and late; (b) at least 90 % of placebos beaten in each half; (c) net > 0 in both halves without the best coin; (d) at least 2 of 3 panels positive in each half; (e) at least 3 of 4 clocks positive in each half",
+  "LEANS": "net > 0 in both halves, but another condition fails",
+  "NOT_CONFIRMED": "otherwise",
+  "outcome": "CONFIRMED: the rule is frozen as a forward test and the short family (B44 step 4) is unblocked. LEANS: reported with what would settle it, nothing built. NOT_CONFIRMED: 117's result is treated as particular to its 10 coins"
+ },
+ "reported_not_judged": "each clock and panel, years, trades, win share, exits by reason, drawdown, best days, best and worst coins, costs of 15 and 25 bp per side, stops filled 1 % worse, weekly correlation with BTC and the long book, f15 to 2026-11-25, cash floor",
+ "instrument": [
+  "on 117's 10 coins the new code gives 117's audited results on all four clocks (2022, early, late) to 0.02 points",
+  "signals recomputed from data cut at three dates are the same",
+  "none of 117's coins in the lists; at most 1 % of listed coin-times without a usable candle or signal history while the coin still trades",
+  "funding missing on at most 2 % of listed coin-months",
+  "no result read on failure"
+ ],
+ "seen_before": [
+  "117 on its 10 coins: +23.6 / +16.4 %/yr, 2022 +52.4 %; other clocks late +6.9 / +7.5 / -0.6",
+  "109, 111, 112, 113, 115 used the same coin lists for other rules (rankings by return and funding, one-day shorts); 115's daily shorts on them lost on average",
+  "altcoins fell in 2022 and in 2025-26, which helps shorts; the placebos carry the same tailwind"
+ ],
+ "limits": "new coins, not new dates: the same calendar as 117; thinner coins, spread assumed and not measured; no liquidation, margin or order-book modelling; delisting settlement is approximated by the last traded price",
+ "errata": []
+}
