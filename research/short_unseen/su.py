@@ -88,21 +88,25 @@ def _exits(o, h, l, c, E, slip):  # noqa: E741
         e = E[i]
         up, dn = o[e] * (1 + STP), o[e] * (1 - TGT)
         n = min(e + HOLD, len(o))
-        out[i] = (e + HOLD, o[e + HOLD], 2) if n < len(o) else (len(o) - 1, c[-1], 3)
+        if n < len(o):
+            q, x, w = e + HOLD, o[e + HOLD], 2
+        else:
+            q, x, w = len(o) - 1, c[-1], 3
         for k in range(e, n):
             if h[k] >= up:
-                out[i] = (k, max(up, o[k]) * (1 + slip), 1)
+                q, x, w = k, max(up, o[k]) * (1 + slip), 1
                 break
             if l[k] <= dn:
-                out[i] = (k, dn, 0)
+                q, x, w = k, dn, 0
                 break
+        out[i, 0], out[i, 1], out[i, 2] = q, x, w
     return out
 
 
 @lru_cache(maxsize=None)
 def coin(s: str, clock: int, side: float = SIDE, slip: float = SLIP) -> pd.DataFrame:
     """every possible entry of a coin: signal, outcome, steps until the coin is free again"""
-    d, F = raw(s)
+    d, F = (x.set_axis(x.index.as_unit("ns")) for x in raw(s))
     rows = []
     for g in pieces(d):
         o, h, l, c = (g[k].to_numpy() for k in ("open", "high", "low", "close"))  # noqa: E741

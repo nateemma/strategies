@@ -31,5 +31,7 @@
   "altcoins fell in 2022 and in 2025-26, which helps shorts; the placebos carry the same tailwind"
  ],
  "limits": "new coins, not new dates: the same calendar as 117; thinner coins, spread assumed and not measured; no liquidation, margin or order-book modelling; delisting settlement is approximated by the last traded price",
- "errata": []
+ "errata": [
+  "2026-12-28, before any result: the first two check runs stopped on code errors (a compile error in the fast exits, a date-unit mismatch in the funding times); fixed, nothing in the method changed. The check then passed."
+ ]
 }
