@@ -1,0 +1,53 @@
+{
+ "106_instrument": true,
+ "rows": 8112,
+ "first": "2021-04-09 00:00:00",
+ "last": "2024-12-20 20:00:00",
+ "replay_same": {
+  "T2S4": 1.0,
+  "T4S4": 1.0,
+  "T4S2": 1.0,
+  "T8S4": 1.0,
+  "ATR6": 1.0
+ },
+ "guards_using_later_data": 0,
+ "guard_share": {
+  "ANY": 1.0,
+  "RALLY": 0.176,
+  "CALM": 0.531,
+  "HIGH": 0.33,
+  "CALM_HIGH": 0.098,
+  "LOW": 0.103,
+  "BTC_DOWN": 0.444,
+  "BTC_DOWN_HIGH": 0.143
+ },
+ "null_passes_of_20": 1,
+ "planted_no_model": {
+  "chosen": [
+   "CALM",
+   "T2S4",
+   "none"
+  ],
+  "random_searches_beaten_pct": 100.0,
+  "pass": true
+ },
+ "planted_all": {
+  "chosen": [
+   "CALM_HIGH",
+   "T4S2",
+   "none"
+  ],
+  "random_searches_beaten_pct": 100.0,
+  "pass": true
+ },
+ "nothing_all": {
+  "chosen": [
+   "HIGH",
+   "T4S2",
+   "label"
+  ],
+  "random_searches_beaten_pct": 23.0,
+  "pass": false
+ },
+ "pass": true
+}

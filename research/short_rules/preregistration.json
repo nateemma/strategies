@@ -1,0 +1,63 @@
+{
+ "title": "117 a short's own label, guards and exits, with simple models (backlog B44, step 2)",
+ "date": "2026-12-28",
+ "user": "2026-12-28: 'my expectation is that the label, guards, custom exit etc will be the real test. It also implies a relatively simple linear or tree model is likely sufficient for initial testing'; 'yes' (write and commit this plan, then run it)",
+ "label": "SCREEN by offline replay on Binance USD-M 15-minute candles. No neural model, no freqtrade backtest. PROVISIONAL: every date here has been used by earlier studies. Binance global only.",
+ "written": "before any of these shorts is simulated on real prices",
+ "candidates": "106's 10 coins; a possible short every four hours (signal bar closes at 00, 04, 08, 12, 16 or 20 UTC, entry at the next bar's open). One open short per coin; 900 a trade on a 10,000 wallet, no compounding",
+ "guards": {
+  "ANY": "no condition",
+  "RALLY": "106's mirror: guard_metric > -0.3 and band width > 0.035",
+  "CALM": "ATR in the lower half of the coin's own last 90 days",
+  "HIGH": "height above the 7-day low in the top third of the coin's own last 90 days",
+  "CALM_HIGH": "both",
+  "LOW": "height above the 7-day low in the bottom tenth of the last 90 days, and a falling last 24 hours (joining a fall)",
+  "BTC_DOWN": "BTC lower than 90 days ago (last closed day)",
+  "BTC_DOWN_HIGH": "BTC_DOWN and HIGH"
+ },
+ "exits": {
+  "T2S4": "target 2.2 %, stop 4 %, at most 24 hours",
+  "T4S4": "target 4 %, stop 4 %, at most 48 hours",
+  "T4S2": "target 4 %, stop 2 %, at most 48 hours",
+  "T8S4": "target 8 %, stop 4 %, at most 5 days",
+  "ATR6": "target and stop both 6 x ATR of the signal bar, at most 24 hours"
+ },
+ "exit_rules": "no waiting period before the stop. If target and stop fall in one bar the stop counts. A stop fills at the worse of its level and the bar's open, plus 10 bp; a target fills at its level",
+ "cost": "taker 0.05 % and 3 bp per side, funding received or paid at every settlement",
+ "models": {
+  "none": "every candidate that passes the guard",
+  "label": "the short's own label: 1 if the target is hit before the stop and before the time limit. Ridge plus small boosted trees on 115's 19 facts (sm._fit, unchanged), fitted for each exit on all candidates, refitted every quarter on closed trades; taken when the score is above the top-20 % line of the newest fifth of the past inside the same guard",
+  "return": "the same with the trade's net return as the thing to learn"
+ },
+ "grid": "8 guards x 5 exits x 3 models = 120 versions",
+ "selection": "on 2022 and the early half only (to 2024-12-21). The version with the highest worse-of-the-two result (%/yr) is chosen, among those with at least 50 trades in each",
+ "gate": {
+  "a": "the chosen version makes money in 2022 and in the early half",
+  "b": "its worse-of-the-two result beats at least 90 % of 200 random copies of the WHOLE search: all 120 versions' choices shifted in time by whole days, coins together, and the best one picked the same way",
+  "c": "it still makes money in both without its best coin",
+  "fails": "the late half is NOT read, for any version. Verdict NOT_SELECTED"
+ },
+ "late_reading": "only if the gate passes, only for the chosen version, once",
+ "rule": {
+  "EDGE": "late > 0, beats at least 90 % of 200 time-shifted copies of itself late, late > 0 without its best coin, and added to the long book (HE2+S25, both seeds) it makes 2022 better",
+  "LEANS": "late > 0 but one of the others fails",
+  "NO_EDGE": "late <= 0",
+  "outcome": "EDGE: step 3's comparison with the same shorts without a model is reported with it and a short family in freqtrade is proposed. Otherwise nothing is built on this grid; what would be needed is reported"
+ },
+ "reported_not_judged": "the whole grid on 2022 and early; how much of the spread between versions comes from guard, exit and model (the owner's expectation); trades, win share, worst trade; cash floor if the late half is read",
+ "instrument": [
+  "the fast replay equals a plain bar-by-bar replay on 400 random real entries per exit (exit bar and reason only are compared, no returns printed)",
+  "guards and facts recomputed from data cut at three dates are the same",
+  "with outcomes shuffled by day: over 20 shuffles of the versions without a model, the gate passes at most 5 times; a planted gain of 0.7 % a trade on CALM_HIGH passes it. Models are run once each way: planted found, unplanted not passing",
+  "no result read on failure"
+ ],
+ "seen_before": [
+  "106: mirrored rallies lose in both halves; 115: small models on those and on daily shorts do not earn",
+  "115 and 116, after the fact and on ALL dates including late: height above the recent low ranks shorts a little; high volatility marks the worse rally shorts. HIGH and CALM come from those looks, so the late half is not blind for them",
+  "BTC fell about 64 % in 2022; 2023-24 rose strongly; altcoins fell in 2025-26, which helps shorts late"
+ ],
+ "limits": "10 coins that survived to 2026; a four-hour clock; no liquidation, margin or order-book modelling; 15-minute bars hide the order of moves inside a bar",
+ "errata": [
+  "2026-12-28, before any real result: the first check stopped on a compile error in the fast replay, fixed. 'Makes 2022 better next to the long book' is measured as the short's own 2022 profit added to the long book's, so it holds whenever gate (a) does."
+ ]
+}
