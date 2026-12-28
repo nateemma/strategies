@@ -1,0 +1,534 @@
+{
+ "basis": "mean % per long after costs (taker 0.05 % and 3 bp per side, funding), Binance USD-M",
+ "sets": {
+  "DIP": {
+   "seen": true,
+   "eras": {
+    "y22": {
+     "candidates": 5832,
+     "picked": 1188,
+     "picked_share": 0.204,
+     "rank_corr": 0.1551,
+     "picked_mean_pct": 0.268,
+     "all_mean_pct": -0.182,
+     "not_picked_mean_pct": -0.298,
+     "random_beaten_pct": 93.0,
+     "random_10_50_90": [
+      -0.781,
+      -0.288,
+      0.204
+     ],
+     "picked_mean_without_best_coin_pct": 0.219,
+     "best_coin": "ZEC",
+     "picked_win_share": 0.814
+    },
+    "early": {
+     "candidates": 7877,
+     "picked": 1494,
+     "picked_share": 0.19,
+     "rank_corr": 0.1351,
+     "picked_mean_pct": 0.624,
+     "all_mean_pct": 0.279,
+     "not_picked_mean_pct": 0.198,
+     "random_beaten_pct": 96.5,
+     "random_10_50_90": [
+      -0.014,
+      0.185,
+      0.437
+     ],
+     "picked_mean_without_best_coin_pct": 0.571,
+     "best_coin": "SOL",
+     "picked_win_share": 0.819
+    },
+    "late": {
+     "candidates": 7450,
+     "picked": 703,
+     "picked_share": 0.094,
+     "rank_corr": 0.227,
+     "picked_mean_pct": 0.979,
+     "all_mean_pct": -0.131,
+     "not_picked_mean_pct": -0.247,
+     "random_beaten_pct": 100.0,
+     "random_10_50_90": [
+      -0.641,
+      -0.151,
+      0.173
+     ],
+     "picked_mean_without_best_coin_pct": 1.143,
+     "best_coin": "ZEC",
+     "picked_win_share": 0.853
+    },
+    "f15": {
+     "candidates": 1083,
+     "picked": 248,
+     "picked_share": 0.229,
+     "rank_corr": 0.1242,
+     "picked_mean_pct": 0.536,
+     "all_mean_pct": -0.155,
+     "not_picked_mean_pct": -0.36,
+     "random_beaten_pct": 96.5,
+     "random_10_50_90": [
+      -0.701,
+      -0.252,
+      0.21
+     ],
+     "picked_mean_without_best_coin_pct": 0.217,
+     "best_coin": "NEAR",
+     "picked_win_share": 0.758
+    }
+   },
+   "single_facts_rank_corr": {
+    "r1h": {
+     "y22": -0.023,
+     "early": -0.09,
+     "late": -0.062,
+     "f15": -0.028
+    },
+    "r4h": {
+     "y22": 0.043,
+     "early": 0.006,
+     "late": 0.023,
+     "f15": 0.01
+    },
+    "r24h": {
+     "y22": -0.023,
+     "early": -0.011,
+     "late": -0.02,
+     "f15": -0.093
+    },
+    "r7": {
+     "y22": -0.079,
+     "early": 0.018,
+     "late": -0.066,
+     "f15": -0.02
+    },
+    "r30": {
+     "y22": -0.047,
+     "early": 0.025,
+     "late": -0.018,
+     "f15": 0.008
+    },
+    "width": {
+     "y22": 0.076,
+     "early": 0.094,
+     "late": 0.079,
+     "f15": 0.053
+    },
+    "guard": {
+     "y22": 0.068,
+     "early": 0.059,
+     "late": 0.067,
+     "f15": 0.053
+    },
+    "atr": {
+     "y22": 0.207,
+     "early": 0.185,
+     "late": 0.203,
+     "f15": 0.167
+    },
+    "rvol": {
+     "y22": -0.014,
+     "early": 0.031,
+     "late": 0.029,
+     "f15": 0.033
+    },
+    "burst": {
+     "y22": -0.046,
+     "early": 0.0,
+     "late": -0.014,
+     "f15": -0.041
+    },
+    "from_low": {
+     "y22": 0.072,
+     "early": 0.11,
+     "late": 0.05,
+     "f15": 0.015
+    },
+    "from_high": {
+     "y22": -0.106,
+     "early": -0.07,
+     "late": -0.131,
+     "f15": -0.127
+    },
+    "all24h": {
+     "y22": -0.04,
+     "early": -0.054,
+     "late": -0.055,
+     "f15": -0.144
+    },
+    "fund7": {
+     "y22": -0.056,
+     "early": -0.022,
+     "late": -0.04,
+     "f15": 0.006
+    },
+    "btc1": {
+     "y22": -0.048,
+     "early": -0.055,
+     "late": -0.035,
+     "f15": -0.045
+    },
+    "btc7": {
+     "y22": -0.155,
+     "early": -0.033,
+     "late": -0.103,
+     "f15": 0.049
+    },
+    "btc30": {
+     "y22": -0.117,
+     "early": 0.029,
+     "late": -0.093,
+     "f15": -0.053
+    },
+    "btc90": {
+     "y22": -0.144,
+     "early": -0.043,
+     "late": -0.019,
+     "f15": -0.012
+    },
+    "btcv30": {
+     "y22": 0.072,
+     "early": 0.096,
+     "late": 0.053,
+     "f15": 0.038
+    }
+   }
+  },
+  "WIDE": {
+   "seen": true,
+   "eras": {
+    "y22": {
+     "candidates": 6991,
+     "picked": 1471,
+     "picked_share": 0.21,
+     "rank_corr": 0.1524,
+     "picked_mean_pct": 0.397,
+     "all_mean_pct": -0.065,
+     "not_picked_mean_pct": -0.188,
+     "random_beaten_pct": 97.0,
+     "random_10_50_90": [
+      -0.713,
+      -0.118,
+      0.252
+     ],
+     "picked_mean_without_best_coin_pct": 0.369,
+     "best_coin": "SOL",
+     "picked_win_share": 0.814
+    },
+    "early": {
+     "candidates": 9042,
+     "picked": 1518,
+     "picked_share": 0.168,
+     "rank_corr": 0.1366,
+     "picked_mean_pct": 0.84,
+     "all_mean_pct": 0.24,
+     "not_picked_mean_pct": 0.118,
+     "random_beaten_pct": 100.0,
+     "random_10_50_90": [
+      -0.048,
+      0.134,
+      0.453
+     ],
+     "picked_mean_without_best_coin_pct": 0.775,
+     "best_coin": "XRP",
+     "picked_win_share": 0.836
+    },
+    "late": {
+     "candidates": 8563,
+     "picked": 1171,
+     "picked_share": 0.137,
+     "rank_corr": 0.1641,
+     "picked_mean_pct": 0.595,
+     "all_mean_pct": -0.089,
+     "not_picked_mean_pct": -0.198,
+     "random_beaten_pct": 100.0,
+     "random_10_50_90": [
+      -0.33,
+      -0.077,
+      0.184
+     ],
+     "picked_mean_without_best_coin_pct": 0.719,
+     "best_coin": "ZEC",
+     "picked_win_share": 0.822
+    },
+    "f15": {
+     "candidates": 1238,
+     "picked": 215,
+     "picked_share": 0.174,
+     "rank_corr": 0.1808,
+     "picked_mean_pct": 0.883,
+     "all_mean_pct": -0.0,
+     "not_picked_mean_pct": -0.186,
+     "random_beaten_pct": 98.0,
+     "random_10_50_90": [
+      -0.694,
+      -0.04,
+      0.558
+     ],
+     "picked_mean_without_best_coin_pct": 0.935,
+     "best_coin": "NEAR",
+     "picked_win_share": 0.823
+    }
+   },
+   "single_facts_rank_corr": {
+    "r1h": {
+     "y22": 0.01,
+     "early": -0.011,
+     "late": 0.018,
+     "f15": -0.023
+    },
+    "r4h": {
+     "y22": -0.003,
+     "early": -0.018,
+     "late": -0.01,
+     "f15": -0.035
+    },
+    "r24h": {
+     "y22": -0.064,
+     "early": -0.021,
+     "late": -0.03,
+     "f15": -0.141
+    },
+    "r7": {
+     "y22": -0.104,
+     "early": 0.021,
+     "late": -0.024,
+     "f15": -0.057
+    },
+    "r30": {
+     "y22": -0.082,
+     "early": 0.024,
+     "late": -0.008,
+     "f15": 0.001
+    },
+    "width": {
+     "y22": 0.081,
+     "early": 0.103,
+     "late": 0.075,
+     "f15": 0.044
+    },
+    "guard": {
+     "y22": -0.019,
+     "early": -0.016,
+     "late": -0.022,
+     "f15": -0.009
+    },
+    "atr": {
+     "y22": 0.213,
+     "early": 0.195,
+     "late": 0.208,
+     "f15": 0.205
+    },
+    "rvol": {
+     "y22": 0.038,
+     "early": 0.024,
+     "late": 0.016,
+     "f15": -0.029
+    },
+    "burst": {
+     "y22": -0.019,
+     "early": 0.034,
+     "late": 0.035,
+     "f15": 0.008
+    },
+    "from_low": {
+     "y22": 0.045,
+     "early": 0.084,
+     "late": 0.07,
+     "f15": -0.027
+    },
+    "from_high": {
+     "y22": -0.142,
+     "early": -0.06,
+     "late": -0.098,
+     "f15": -0.131
+    },
+    "all24h": {
+     "y22": -0.067,
+     "early": -0.061,
+     "late": -0.065,
+     "f15": -0.186
+    },
+    "fund7": {
+     "y22": -0.073,
+     "early": -0.026,
+     "late": -0.045,
+     "f15": 0.05
+    },
+    "btc1": {
+     "y22": -0.061,
+     "early": -0.049,
+     "late": -0.062,
+     "f15": -0.064
+    },
+    "btc7": {
+     "y22": -0.142,
+     "early": -0.015,
+     "late": -0.085,
+     "f15": 0.053
+    },
+    "btc30": {
+     "y22": -0.12,
+     "early": 0.029,
+     "late": -0.071,
+     "f15": -0.046
+    },
+    "btc90": {
+     "y22": -0.142,
+     "early": -0.057,
+     "late": -0.026,
+     "f15": 0.012
+    },
+    "btcv30": {
+     "y22": 0.061,
+     "early": 0.079,
+     "late": 0.042,
+     "f15": -0.002
+    }
+   }
+  }
+ },
+ "dip_rule_on_WIDE": {
+  "y22": {
+   "candidates": 6991,
+   "picked": 4436,
+   "picked_share": 0.635,
+   "rank_corr": 0.0194,
+   "picked_mean_pct": -0.021,
+   "all_mean_pct": -0.065,
+   "not_picked_mean_pct": -0.142,
+   "random_beaten_pct": 70.0,
+   "random_10_50_90": [
+    -0.163,
+    -0.065,
+    0.039
+   ],
+   "picked_mean_without_best_coin_pct": -0.045,
+   "best_coin": "LTC",
+   "picked_win_share": 0.766
+  },
+  "early": {
+   "candidates": 9042,
+   "picked": 5264,
+   "picked_share": 0.582,
+   "rank_corr": 0.0159,
+   "picked_mean_pct": 0.299,
+   "all_mean_pct": 0.24,
+   "not_picked_mean_pct": 0.157,
+   "random_beaten_pct": 89.5,
+   "random_10_50_90": [
+    0.174,
+    0.243,
+    0.301
+   ],
+   "picked_mean_without_best_coin_pct": 0.267,
+   "best_coin": "SOL",
+   "picked_win_share": 0.767
+  },
+  "late": {
+   "candidates": 8563,
+   "picked": 5001,
+   "picked_share": 0.584,
+   "rank_corr": 0.0225,
+   "picked_mean_pct": -0.06,
+   "all_mean_pct": -0.089,
+   "not_picked_mean_pct": -0.131,
+   "random_beaten_pct": 67.5,
+   "random_10_50_90": [
+    -0.179,
+    -0.096,
+    0.006
+   ],
+   "picked_mean_without_best_coin_pct": -0.087,
+   "best_coin": "BCH",
+   "picked_win_share": 0.75
+  },
+  "f15": {
+   "candidates": 1238,
+   "picked": 743,
+   "picked_share": 0.6,
+   "rank_corr": 0.0092,
+   "picked_mean_pct": 0.102,
+   "all_mean_pct": -0.0,
+   "not_picked_mean_pct": -0.153,
+   "random_beaten_pct": 75.0,
+   "random_10_50_90": [
+    -0.236,
+    0.011,
+    0.207
+   ],
+   "picked_mean_without_best_coin_pct": 0.055,
+   "best_coin": "AVAX",
+   "picked_win_share": 0.736
+  }
+ },
+ "verdict": "CHECK_WORKS",
+ "simple_against_neural": {
+  "y22": {
+   "trades": 1084,
+   "chosen": 525,
+   "mean_pct": -0.463,
+   "neural_gap": [
+    0.619,
+    0.004,
+    1.284
+   ],
+   "small_gap": [
+    1.631,
+    0.64,
+    2.692
+   ],
+   "width_gap": [
+    -0.519,
+    -1.184,
+    0.226
+   ],
+   "both_choose_share": 0.592,
+   "share_chosen": 0.484
+  },
+  "early": {
+   "trades": 560,
+   "chosen": 232,
+   "mean_pct": 1.096,
+   "neural_gap": [
+    1.023,
+    0.32,
+    1.698
+   ],
+   "small_gap": [
+    1.206,
+    0.389,
+    2.074
+   ],
+   "width_gap": [
+    1.232,
+    0.565,
+    1.849
+   ],
+   "both_choose_share": 0.595,
+   "share_chosen": 0.414
+  },
+  "late": {
+   "trades": 722,
+   "chosen": 323,
+   "mean_pct": 0.183,
+   "neural_gap": [
+    0.897,
+    -0.094,
+    1.83
+   ],
+   "small_gap": [
+    0.626,
+    -0.789,
+    2.147
+   ],
+   "width_gap": [
+    1.311,
+    0.191,
+    2.546
+   ],
+   "both_choose_share": 0.604,
+   "share_chosen": 0.447
+  }
+ }
+}

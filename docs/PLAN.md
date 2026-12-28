@@ -1,6 +1,6 @@
 # Strategies Research Plan
 
-_Updated 27 Dec 2026. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
+_Updated 28 Dec 2026. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
 
 Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.
 
@@ -95,6 +95,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 ## Recent results
 
+- **28 Dec:** A long and short version of NNNC (B44), step 1 (116): the cheap check that said no to shorts does find the long edge we know exists, so its no stands. Picked long dips earn +0.62 / +0.98 % a trade early / late, against +0.28 / -0.13 % for all of them. Small linear and tree models sort long trades about as well as the neural one, so testing a short's own label, guards and exits can start with simple models.
 - **27 Dec:** A model trained on short trades (115): the cheap check says NO_GO, so nothing is trained. Small models put shorts in slightly the right order, but the ones they pick do not earn after costs in both halves: rare losses of around 30 % cancel many small wins. The coin-type-by-regime rule (112) is frozen as a second paper forward test (114), first reading July 2027.
 - **27 Dec:** One-day funding signal with fewer trades (113) NO_EDGE: keeping coins longer cut trading costs to a third, but the better version still made -3.3 / -0.5 %/yr early / late and +2.4 % in 2022. Of the shorting ideas only a model trained on short trades is left.
 - **27 Dec:** Two more shorting screens on Binance futures. Coin type by regime (112), volatile coins while BTC is rising over 90 days and calm ones while it falls, is NOT_CONFIRMED: +25.3 / -0.4 %/yr early / late and -3.4 % in 2022 on coins ranked 31 to 60. Shorting crowded longs by funding rate (111): the weekly version LEANS but is flat late (+18.5 / +0.1 %/yr) and lost 13.8 % in 2022; the one-day version loses to its trading costs. Neither is built. 108's rule on its 10 coins is frozen as a forward test (110), first reading July 2027.

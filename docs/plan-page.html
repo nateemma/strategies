@@ -137,7 +137,7 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
 </div>
 
 <script id="plan-data" type="application/json">{
- "asOf": "27 Dec 2026",
+ "asOf": "28 Dec 2026",
  "commit": "352b9178",
  "lede": "Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.",
  "draft": "DRAFT PLAN, 16 Dec. The history, status and candidates are from the research log. The plan itself is a proposal until the owner settles three questions: (1) the end state (the cash floor, spec 077, is now the minimum): live trading with real money on Kraken, at what size and by when? (2) which track is the main line and which are side bets? (3) what result would stop or switch a track?",
@@ -415,6 +415,10 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
   }
  ],
  "recent": [
+  {
+   "date": "28 Dec",
+   "text": "A long and short version of NNNC (B44), step 1 (116): the cheap check that said no to shorts does find the long edge we know exists, so its no stands. Picked long dips earn +0.62 / +0.98 % a trade early / late, against +0.28 / -0.13 % for all of them. Small linear and tree models sort long trades about as well as the neural one, so testing a short's own label, guards and exits can start with simple models."
+  },
   {
    "date": "27 Dec",
    "text": "A model trained on short trades (115): the cheap check says NO_GO, so nothing is trained. Small models put shorts in slightly the right order, but the ones they pick do not earn after costs in both halves: rare losses of around 30 % cancel many small wins. The coin-type-by-regime rule (112) is frozen as a second paper forward test (114), first reading July 2027."
