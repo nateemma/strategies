@@ -56,34 +56,43 @@ def daily() -> pd.DataFrame:
 
 
 @lru_cache(maxsize=None)
+def _clock() -> tuple:
+    """BTC and market facts by day, log closes, the median coin's 24-hour return"""
+    lc = {s: pd.Series(np.log(ss.perp(s)[0].close), ss.perp(s)[2]) for s in ss.SYMS}
+    return _daily(*rv.days())["market"], lc, pd.concat([v.diff(96) for v in lc.values()], axis=1).median(axis=1)
+
+
+def facts(s: str, at: np.ndarray) -> pd.DataFrame:
+    """what is known at the close of bars `at` of coin s"""
+    M, lc, mkt = _clock()
+    b, vol, dates, bw = ss.perp(s)
+    q = pd.Series(vol * b.close, dates)
+    x = pd.DataFrame({"r1h": lc[s].diff(4), "r4h": lc[s].diff(16), "r24h": lc[s].diff(96), "r7": lc[s].diff(672), "r30": lc[s].diff(2880),
+                      "width": bw, "guard": b.gm, "atr": b.atr, "rvol": b.rvol, "burst": np.log(q.rolling(4).mean().clip(lower=1) / q.rolling(672).mean()),
+                      "from_low": lc[s] - lc[s].rolling(672).min(), "from_high": lc[s] - lc[s].rolling(672).max(), "all24h": mkt}).iloc[at]
+    x["fund7"] = ss.funding(s).rolling("7D").sum().reindex(x.index + ss.BAR, method="ffill").to_numpy()
+    day = pd.DatetimeIndex(x.index + ss.BAR).normalize()
+    for c in ("btc1", "btc7", "btc30", "btc90", "btcv30"):
+        x[c] = M[c].reindex(day).to_numpy()
+    return x.reset_index(drop=True)
+
+
+@lru_cache(maxsize=None)
 def rally() -> pd.DataFrame:
     """106's mirrored entries: the first signal bar of each run of wide-band rallies, 106's exits, each trade on its own"""
     params, roi = ss.exit_params(ss.TAKER)
-    M, R, rows = _daily(*rv.days())["market"], {}, []
-    T = {s: ss.perp(s) for s in ss.SYMS}
-    lc = {s: pd.Series(np.log(t[0].close), t[2]) for s, t in T.items()}
-    mkt = pd.concat([v.diff(96) for v in lc.values()], axis=1).median(axis=1)
-    for s, t in T.items():
-        b, vol, dates, bw = t
+    rows = []
+    for s in ss.SYMS:
+        t = ss.perp(s)
+        b, _, dates, _ = t
         sig = np.flatnonzero(ss.signals(t, ss.WIDTH, "short"))
         first = sig[(np.diff(sig, prepend=-99) > 1) & (sig > 3000) & (sig + 1 < len(dates) - 2)]
         ex = ss.Exits({s: b}, {s: frozenset((sig + 1).tolist())}, {s: len(dates) - 2}, params, roi)
         E = [ex.get((s, int(i) + 1)) for i in first]
-        q = pd.Series(vol * b.close, dates)
-        x = pd.DataFrame({"r1h": lc[s].diff(4), "r4h": lc[s].diff(16), "r24h": lc[s].diff(96), "r7": lc[s].diff(672), "r30": lc[s].diff(2880),
-                          "width": bw, "guard": b.gm, "atr": b.atr, "rvol": b.rvol, "burst": np.log(q.rolling(4).mean().clip(lower=1) / q.rolling(672).mean()),
-                          "from_low": lc[s] - lc[s].rolling(672).min(), "from_high": lc[s] - lc[s].rolling(672).max(), "all24h": mkt}).iloc[first]
-        F = ss.funding(s)
-        f7 = F.rolling("7D").sum()
-        x["fund7"] = f7.reindex(x.index + ss.BAR, method="ffill").to_numpy()
-        day = pd.DatetimeIndex(x.index + ss.BAR).normalize()
-        for c in ("btc1", "btc7", "btc30", "btc90", "btcv30"):
-            x[c] = M[c].reindex(day).to_numpy()
         o = b.open[first + 1]
         d = pd.DataFrame({"pair": s, "open_date": dates[first + 1], "close_date": [dates[e.idx] for e in E], "open_rate": o,
                           "close_rate": [2 * p - e.price for p, e in zip(o, E)], "stake": 1.0})
-        x["y"] = ss.price(d, "short").net3.to_numpy()
-        rows.append(x.reset_index(drop=True).assign(coin=s, t=dates[first + 1], end=pd.DatetimeIndex(d.close_date) + ss.BAR))
+        rows.append(facts(s, first).assign(y=ss.price(d, "short").net3.to_numpy(), coin=s, t=dates[first + 1], end=pd.DatetimeIndex(d.close_date) + ss.BAR))
     return pd.concat(rows, ignore_index=True).sort_values(["t", "coin"], ignore_index=True)
 
 

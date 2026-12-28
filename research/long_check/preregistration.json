@@ -1,0 +1,39 @@
+{
+ "title": "116 can B39's cheap check see an edge we know exists? The same small models on our long trades (backlog B44, step 1)",
+ "date": "2026-12-28",
+ "user": "2026-12-28: 'what about an NNNC derivative that has a long and short model - and long and short labels'; 'yes, add B44 and run step 1. Also, given that the model makes little difference in the long cases, my expectation is that the label, guards, custom exit etc will be the real test. It also implies a relatively simple linear or tree model is likely sufficient for initial testing'",
+ "label": "SCREEN of an instrument: small models on tables, CPU only. No training of neural models, no book, no wallet.",
+ "written": "before any long outcome is paired with a small model's score",
+ "why": "115 found that small models could not pick shorts that earn. That says little if the same models also miss the long edge.",
+ "sets": {
+  "DIP": "the long book's entries on 106's futures candles (guard_metric < 0.3, band width > 0.035), first bar of each run, the book's own long exits: the exact opposite side of 115's RALLY. Asks: can the small models improve on the dip rule?",
+  "WIDE": "a long at every fourth hour (bar closing at 00, 04, 08, 12, 16 or 20 UTC) at which the band is wide (> 0.035), whatever the guard says, same exits. Asks: can the small models find the known dip edge by themselves?"
+ },
+ "outcome": "return of the long after taker 0.05 % and 3 bp per side and funding, each trade on its own",
+ "facts_model_and_picks": "unchanged from 115 (research/short_model/sm.py): the 19 RALLY facts, ridge plus small boosted trees, refitted quarterly on closed trades, picks above the top-20 % line, 200 whole-day time-shifted copies per half",
+ "reference": "the dip rule itself on WIDE: longs with guard_metric < 0.3 against time-shifted copies of that choice",
+ "instrument": [
+  "115's instrument passed, and 115's RALLY table is unchanged by the shared code",
+  "every long the 106 engine takes on the same candles has the same exit time and return here when it starts on a DIP bar",
+  "no missing outcome, rows in date order",
+  "planted 1 % edge found and nothing found when nothing is planted, as 115",
+  "real results not read on failure"
+ ],
+ "rule": {
+  "seen": "a set is SEEN if in both halves the picks beat at least 90 % of random copies and score and outcome have positive rank correlation. Earning more than 0 is reported but is not evidence here, since the whole set may earn",
+  "CHECK_WORKS": "DIP or WIDE is SEEN: the check can find a long edge, so 115's no for shorts stands",
+  "CHECK_BLIND": "neither is SEEN while the dip rule itself beats at least 90 % of its random copies in both halves: 115's no says little about shorts",
+  "UNCLEAR": "neither is SEEN and the dip rule does not register on these single trades either",
+  "outcome": "nothing is trained or built on this result. It sets how much weight 115 and any later use of the check (B43) get, and step 2 waits for the owner"
+ },
+ "reported_not_judged": "simple against neural: on the recorded long trades of cs_aro on Binance global (seed 1, 2022 to 2026-09), the neural model's agree-minus-disagree gap in mean return per trade, against the gap when the small models (trained on DIP) choose the same number of trades each quarter; 90 % ranges by resampling weeks; overlap of the two choices. Also each half of the small model alone (ridge, trees)",
+ "seen_before": [
+  "106: the same rules long on these candles make +34.5 / +9.6 %/yr as a book",
+  "the neural sizer improved the binance.us long book by 8.5 points over 15 folds, but not on its first blind window",
+  "115's result for shorts on the same dates"
+ ],
+ "limits": "the dates are not new; 10 coins; WIDE trades overlap; the neural model was trained on binance.us candles and the small models on futures candles; two sets give two chances to be SEEN",
+ "errata": [
+  "2026-12-28, after the first check failed and before any real result: 98.3 % of exits matched the 106 engine, 99 % needed. All 8 of 473 mismatches are 5 % ROI exits, which the book holds back only while its own stricter width signal is on; these tables use the plain 0.035 signal, as 115 did. With the book's own signal the same replay matches 473 of 473. The check now compares with that signal; sets, model, rule and limits are unchanged."
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "115_instrument": true,
+ "115_rally_reproduced": true,
+ "sets": {
+  "DIP": {
+   "rows": {
+    "": 8623,
+    "early": 7877,
+    "f15": 1083,
+    "late": 7450,
+    "y22": 5832
+   },
+   "facts": 19,
+   "worst_missing_fact_pct": [
+    "btc90",
+    23.6
+   ],
+   "missing_outcomes": 0,
+   "in_order": true,
+   "planted_1pct": {
+    "y22": {
+     "rank_corr": 0.0327,
+     "random_beaten_pct": 76.5,
+     "picked_share": 0.158
+    },
+    "early": {
+     "rank_corr": 0.1209,
+     "random_beaten_pct": 100.0,
+     "picked_share": 0.314
+    },
+    "late": {
+     "rank_corr": 0.0448,
+     "random_beaten_pct": 98.0,
+     "picked_share": 0.109
+    },
+    "f15": {
+     "rank_corr": 0.0842,
+     "random_beaten_pct": 92.0,
+     "picked_share": 0.244
+    }
+   },
+   "nothing_planted": {
+    "y22": {
+     "rank_corr": -0.022,
+     "random_beaten_pct": 29.5,
+     "picked_share": 0.198
+    },
+    "early": {
+     "rank_corr": 0.001,
+     "random_beaten_pct": 49.5,
+     "picked_share": 0.188
+    },
+    "late": {
+     "rank_corr": -0.003,
+     "random_beaten_pct": 4.0,
+     "picked_share": 0.225
+    },
+    "f15": {
+     "rank_corr": -0.0295,
+     "random_beaten_pct": 80.0,
+     "picked_share": 0.147
+    }
+   },
+   "ok": true
+  },
+  "WIDE": {
+   "rows": {
+    "": 10673,
+    "early": 9042,
+    "f15": 1238,
+    "late": 8563,
+    "y22": 6991
+   },
+   "facts": 19,
+   "worst_missing_fact_pct": [
+    "btc90",
+    25.1
+   ],
+   "missing_outcomes": 0,
+   "in_order": true,
+   "planted_1pct": {
+    "y22": {
+     "rank_corr": 0.0346,
+     "random_beaten_pct": 78.0,
+     "picked_share": 0.097
+    },
+    "early": {
+     "rank_corr": 0.1034,
+     "random_beaten_pct": 100.0,
+     "picked_share": 0.253
+    },
+    "late": {
+     "rank_corr": 0.0437,
+     "random_beaten_pct": 100.0,
+     "picked_share": 0.111
+    },
+    "f15": {
+     "rank_corr": 0.1356,
+     "random_beaten_pct": 100.0,
+     "picked_share": 0.231
+    }
+   },
+   "nothing_planted": {
+    "y22": {
+     "rank_corr": 0.0053,
+     "random_beaten_pct": 36.5,
+     "picked_share": 0.199
+    },
+    "early": {
+     "rank_corr": -0.0093,
+     "random_beaten_pct": 55.5,
+     "picked_share": 0.142
+    },
+    "late": {
+     "rank_corr": -0.009,
+     "random_beaten_pct": 17.5,
+     "picked_share": 0.247
+    },
+    "f15": {
+     "rank_corr": 0.0202,
+     "random_beaten_pct": 67.0,
+     "picked_share": 0.102
+    }
+   },
+   "ok": true
+  }
+ },
+ "engine": {
+  "book_trades": 2098,
+  "on_a_dip_bar": 473,
+  "same_exit_share": 1.0,
+  "same_exit_share_with_the_wider_signal": 0.9831,
+  "largest_return_difference": 5.551115123125783e-17
+ },
+ "pass": true
+}
