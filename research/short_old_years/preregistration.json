@@ -1,0 +1,35 @@
+{
+ "title": "119 117's short rule in years it has never seen: 2020 and 2021 (backlog B46)",
+ "date": "2026-12-28",
+ "user": "2026-12-28: 'yes' to accepting B46, downloading the free 2020 and 2021 futures candles and running the unchanged short rule on them. Same day: 'if everything looks good, it seems like we should create a combined long/short strategy class'",
+ "label": "SCREEN by offline replay on Binance USD-M 15-minute candles. No model, no freqtrade backtest. Binance global only.",
+ "written": "before any short is simulated on 2020 or 2021; only the coin lists (volumes, listing dates) had been built",
+ "rule_tested": "117's chosen version, unchanged: short when the height above the 7-day low is in the lowest tenth of the coin's own last 90 days (540 four-hourly readings, at least 360) and the last 24 hours fell; entry at the next bar's open; target 8 %, stop 4 %, at most 5 days; one open short per coin; no model",
+ "period": "2020-06-01 to 2021-12-31 (19 months). June 2020 is the first month with ten eligible coins outside 117's ten. Read as one period and as two parts, 2020 (June to December) and 2021",
+ "coins": "109's list rule, unchanged: each month the most traded futures coins outside 117's ten, by median dollar volume of the last 30 days, with 90 days of unbroken trading and an older spot market, chosen from earlier data only. 30 places, but only full panels of ten: 10 coins June to August 2020, 20 in September and October, 30 from November 2020; 70 different coins (universe.json)",
+ "clock": "four-hour clock starting at 00:00, 01:00, 02:00 or 03:00 UTC, each its own book; the result is their mean",
+ "stake": "900 a short on 10,000 per ten-coin panel, as in 117 and 118; the result is the mean of the panels that exist in the month a short opens",
+ "gaps": "as 118: history cut where trading stops for more than a day; a short open there closes at the last traded price",
+ "cost": "as 117 and 118: taker 0.05 % and 3 bp per side, stops filled 10 bp worse than their level or the bar's open, funding at every settlement",
+ "placebos": "200: as 118, all signals of the list places moved together by the same number of whole days inside each part, the same for the four clocks, traded on the coins listed at the new date",
+ "rule": {
+  "CONFIRMED": "all of: (a) beats at least 90 % of placebos over the whole period; (b) beats more than half of the placebos in each part; (c) net > 0 over the whole period; (d) net > 0 without the best coin; (e) at least 3 of 4 clocks net > 0; (f) neither part loses more than 15 % of the wallet",
+  "TIMING_HOLDS": "(a) and (b) hold, another fails",
+  "NOT_CONFIRMED": "otherwise",
+  "outcome": "CONFIRMED: the rule is frozen as a forward test, and the combined long/short class (B44 step 4) is built. TIMING_HOLDS: the rule is frozen as a forward test, and the loss and the build go to the owner. NOT_CONFIRMED: nothing is built; 117's and 118's gains are treated as belonging to 2022 and later"
+ },
+ "reported_not_judged": "each clock and panel, months, trades, win share, exits, drawdown, best days, best and worst coins, costs of 15 and 25 bp per side, stops filled 1 % worse, weekly correlation with BTC, cash floor, 117's own ten coins in the same dates (each from the month it passes the age test), and 118's split into falling market, moment and choice of coin",
+ "instrument": [
+  "on 118's lists and dates this code gives 118's published figures for all four clocks to 0.02 points",
+  "lists rebuilt from files of earlier months only are the same at three dates; none of 117's coins in them",
+  "signals recomputed from data cut at four dates are the same",
+  "at most 1 % of listed coin-times without a usable candle or signal history while the coin still trades; funding missing on at most 2 % of listed coin-months",
+  "no result read on failure"
+ ],
+ "seen_before": [
+  "117: +23.6 / +16.4 %/yr early / late, 2022 +52.4 %, ten coins; 118: +21.0 / +9.4 %/yr, 2022 +49.3 %, 185 other coins",
+  "general knowledge: altcoins rose several-fold from late 2020 to May 2021, crashed on 2021-05-19, rose again to November 2021. Random shorts are expected to lose, so (c) is a hard condition and (a) the fair one",
+  "2021's futures candles were loaded by 106 to 118 only as warm-up; no short was simulated on them"
+ ],
+ "limits": "19 months and one bull market: few independent episodes; the 2020 archive has few and young coins; spreads were wider in 2020 than the 3 bp assumed, taker fees slightly lower than the 0.05 % used; no liquidation, margin or order-book modelling"
+}
