@@ -8,6 +8,10 @@
 
 **Input**: User description: "Combined long/short strategy class (backlog B44 step 4): longs on the current ten coins with models, guards and exits unchanged; shorts by study 117's frozen rule on a fixed list of other liquid Binance USD-M futures coins with their own exits and stop; optional switch, off by default, to sell an open long on a short signal; backtests on Binance global futures only"
 
+**Added 2026-12-29** (owner): "is this going to create a new strategy family derived from NNNC? If so, can you make the base class use the
+'best' configurations that we are testing? This is just so that someone else (with access to binance global) can just train and
+run the base strategy"
+
 ## Why
 
 Studies 117 to 119 found a shorting rule that needs no model: short a coin that is already falling near its 7-day low.
@@ -76,7 +80,26 @@ The owner sees one result for long and short sharing one wallet, next to each si
 
 ---
 
-### User Story 4 - Test selling a long on a short signal (Priority: P3)
+### User Story 4 - Someone else trains and runs the base strategy (Priority: P2)
+
+A person with Binance global access, who knows nothing of our studies, downloads the data, trains the base strategy and runs it.
+
+**Why this priority**: the best configuration exists today only as a tall stack of research classes. Some parts work only in
+backtests, and some numbers were worked out by hand for each test period. Nobody else could use it.
+
+**Independent Test**: in a clean copy of the repo without our saved models or research outputs, follow the written steps from
+data download to a finished backtest and a started dry run.
+
+**Acceptance Scenarios**:
+
+1. **Given** a clean copy and the supplied settings file, **When** the person follows the steps, **Then** the models train, everything the long
+   side needs to size its trades is worked out from the same training data and saved beside the model, and both sides trade.
+2. **Given** no trained model, **When** a dry or live run starts, **Then** it refuses and says how to train.
+3. **Given** the base strategy, **When** its settings are read, **Then** the best configuration is the default and nothing needs switching on.
+
+---
+
+### User Story 5 - Test selling a long on a short signal (Priority: P3)
 
 The owner can turn on a switch that closes an open long when that coin's own short signal appears, as crash insurance.
 
@@ -127,18 +150,32 @@ A replay cannot show a freed coin taking a new long, so only a backtest can pric
 
 **Long side**
 
-- **FR-008**: Long entries, models, stakes, guards, stops and exits MUST be those of the existing long book (HE2 + S25), inherited, not copied.
-- **FR-009**: The long side's models MUST NOT be retrained, and MUST NOT use the short coins.
+- **FR-008**: Long entries, models, stakes, guards, stops and exits MUST be those of the existing long book (HE2 + S25), inherited, not copied, for the
+  judged comparison. The base strategy's default is FR-018's configuration.
+- **FR-009**: Our tests MUST reuse the existing models. Anyone else trains their own. Either way, training MUST use the long coins only.
 
 **Both**
 
 - **FR-010**: Each side MUST be switchable off, so that either can be tested alone.
 - **FR-011**: A switch, off by default, MUST close an open long when its coin's short signal appears after the long opened.
 - **FR-012**: Both sides MUST share one wallet, with first come, first served, and every refused trade counted by side.
-- **FR-013**: The strategy MUST refuse to start in dry-run or live mode. Backtests are on Binance global futures only.
+- **FR-013**: The strategy MUST be able to run in backtest, dry-run and live mode on Binance global futures, and refuse any other market.
+  We ourselves run backtests only; its description MUST say that the results are provisional and name the short side's weak points.
 - **FR-014**: No result may be computed for shorts opened from 2026-12-28 on before the forward test's first reading on 2027-07-05.
 - **FR-015**: Fees, spread, worse stop fills and funding on both sides MUST be in every judged result.
 - **FR-016**: Changes to shared code MUST leave every existing strategy's results identical, and MUST NOT add strategy-specific code there.
+
+**A base others can use**
+
+- **FR-017**: The feature MUST be a new family derived from NNNC, with one base strategy; variants change the base, not the reverse.
+- **FR-018**: The base's defaults MUST be the best configuration we have for Binance global: crash hold and maker entries (HE2), quarter
+  stakes in BTC bear phases (S25) and the stronger volatility sizing (104). Maker exits are chosen by one test (see Assumptions).
+- **FR-019**: Every number now frozen by hand for each test period (the band-width cut and the volatility reference) MUST be worked out from the
+  training data when the model is trained, saved with it, and used the same way in every mode.
+- **FR-020**: The base MUST NOT need anything from the research folders or our saved files.
+- **FR-021**: A settings file with both coin lists, a command that rebuilds the short list from recent data, and short written steps MUST
+  be supplied.
+- **FR-022**: When a better configuration is confirmed, changing the base MUST be a recorded decision, not a side effect.
 
 ### Key Entities
 
@@ -158,6 +195,9 @@ A replay cannot show a freed coin taking a new long, so only a backtest can pric
 - **SC-002**: Existing strategies give identical trades before and after (100 %), and so does the new strategy with shorts off on the same
   candles.
 - **SC-003**: Signals worked out from data cut off at a given moment equal those from the full data in every case tested (at least 300).
+- **SC-009**: Following only the written steps in a clean copy, the base trains, backtests and starts a dry run without edits.
+- **SC-010**: With our frozen numbers put in, the base's long side gives the same trades as the research version of the same configuration;
+  with its own learned numbers, the difference in yearly return is reported.
 - **SC-004**: Every switch and setting is shown to change trades when turned.
 
 **The strategy is worth keeping as a candidate when, with rules committed before the run, both sides together:**
@@ -172,6 +212,9 @@ Any result stays provisional: every period has been studied before. The forward 
 ## Assumptions
 
 - **Long book**: HE2 + S25, because the short studies were measured beside it. The newer exit and volatility versions come later.
+- **Maker exits**: on Binance global they cost the late half (12.1 %/yr without, 7.3 with), but volatility sizing has only been tested with
+  them (43.9 / 23.7 %/yr early / late, 2022 -4.0 %). One backtest without them decides the default, by a rule set beforehand.
+- **"Best" is provisional**: these settings were chosen on years already studied; the blind fold from February 2027 checks them.
 - **30 short coins, not 10**: the studies averaged three lists of ten; one list of 30 at a third of the size holds the same
   total and avoids choosing a panel.
 - **One list per test period**: the replay renewed its lists every month. A list held for a whole period is closer to a fixed live
@@ -184,5 +227,5 @@ Any result stays provisional: every period has been studied before. The forward 
 
 ## Out of scope
 
-- Dry or live trading, Kraken and Binance.US (no shorting there), leverage, a model for shorts, tuning any number of 117's rule,
+- Our own dry or live trading, Kraken and Binance.US (no shorting there), leverage, a model for shorts, tuning any number of 117's rule,
   hedging, and changes to running bots or the blind test.

@@ -32,4 +32,4 @@
 ## Notes
 
 - Readers know trading terms; those are domain language, not implementation detail.
-- Open to the owner's change before planning: 30 short coins, one list per test period, first come first served.
+- Open to the owner's change before planning: 30 short coins, one list per test period, first come first served, maker exits decided by a test.

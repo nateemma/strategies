@@ -17,7 +17,7 @@ a blind fold (f16 from 2027-02-15) confirms it.
 
 ## Questions for the owner
 
-- **B44 step 4:** is the draft spec for the combined long/short class (`specs/122-long-short-class/spec.md`) right, in particular 30 short coins at 300 each, one list per test period, and first come, first served for the shared wallet? Recommended: yes, then plan and build.
+- **B44 step 4:** is the draft spec for the combined long/short class (`specs/122-long-short-class/spec.md`) right, in particular 30 short coins at 300 each, one list per test period, first come, first served for the shared wallet, and a base strategy that others can train and run with our best settings? Recommended: yes, then plan and build.
 
 
 ## Digest
