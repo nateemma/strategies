@@ -1,0 +1,39 @@
+{
+ "title": "122: one strategy that buys ten coins and shorts thirty others, Binance global futures",
+ "date": "2026-12-29",
+ "user": "yes, push the spec, write the plan and build it (2026-12-29)",
+ "label": "PROVISIONAL whatever the outcome: every period has been studied before; the forward test (120) and the blind fold from February 2027 decide",
+ "question": "Do both sides in one 10,000 wallet meet the goals, and do they do better than the long side alone?",
+ "books": {
+  "both": "judged: long side HE2+S25 (the book the short studies were measured beside) with our frozen numbers and existing models, short side 117's rule on 30 coins at 300",
+  "long": "the same with the short side off (the check hour does not matter to it: run once)",
+  "shorts": "short side alone (also the build check SC-001)",
+  "both_d, long_d": "reported: the same two with the base's default long side (stronger volatility sizing; maker exits as decided by plan R9)",
+  "both_x": "reported: both, with an open long sold when its own coin gives a short signal"
+ },
+ "runs": "20 periods (four quarters of 2022, f00 to f14, f15 to 2026-11-25), model seeds 1 and 2, four check hours; every period starts with 10,000 and no positions; positions open at a period's end are closed at the last price",
+ "metric": "profit in % of 10,000: per year for early (2023-01-01 to 2024-12-21) and late (to 2026-09-07), total for 2022 and f15; mean of the seeds and check hours",
+ "costs": "both sides: taker 0.05 % and 3 bp slippage per taker leg, stops 10 bp worse, funding as paid; a long filled as a resting order in its entry bar pays 0.02 % and no slippage. 1-minute candles for the long coins, 15-minute for the short coins (stop first when a bar reaches both)",
+ "instrument_before_any_result": [
+  "all runs present; no period without trades on a side that is on",
+  "SC-001 passed for the short side; SC-010 passed for the long side",
+  "no short on a long coin or the reverse; no short opened from 2026-11-25 on; stakes of shorts 300 or below",
+  "every model used is the existing one of that period and seed (refused otherwise)"
+ ],
+ "rule": {
+  "SC-005": "both beats cash by at least 3 points a year in early and in late",
+  "SC-006": "both loses at most 15 % in 2022, and its largest fall from a peak is at most 25 % over 2022 to f15 (closed trades, profits added in order; the worst of the eight seed and hour combinations)",
+  "SC-007": "both is better than long in 2022 and in at least one half, and at most 1 point a year worse in the other half",
+  "SC-008": "the short side beats at least 90 % of 200 copies in which every period's short signals are moved by the same random number of whole days (at least 5) within the period; mean of early and late",
+  "verdict": "CANDIDATE if all four hold, otherwise NOT_KEPT with the failing ones named"
+ },
+ "sc008_method": "by replay, not backtest: the copies change only the shorts, and the build check shows that replay and backtest agree. Money clashes between the sides are left out of the copies and of the real rule alike in this one comparison",
+ "reported": ["refused trades by side", "share of shorts and longs lost to a full wallet against each side alone", "by check hour and seed", "without the best short coin", "correlation of the two sides' weekly results", "f15"],
+ "seen_before": [
+  "117/118: the short rule on these years, with monthly lists: 49.3 (2022 total) / 21.0 / 9.4 %/yr; replayed on one list per period: 48.3 / 21.8 / 8.2, f15 2.9",
+  "085: HE2+S25 on Binance global spot 2022 -7.4, early 32.6, late 12.1; with maker exits and volatility sizing -4.0 / 43.9 / 23.7",
+  "121: both sides added on separate coins 41.9 (2022) / 53.6 / 21.5, largest fall 21.1",
+  "The outcome of the rule is therefore largely expected. What this run can still show is what one shared wallet, futures prices, funding on longs and freqtrade's own order handling take away"
+ ],
+ "not_allowed": "no day from 2026-11-25 on is used, so no result of 110, 114 or 120 is touched"
+}

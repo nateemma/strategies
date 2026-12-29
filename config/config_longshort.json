@@ -1,0 +1,148 @@
+{
+    "max_open_trades": 40,
+    "stake_currency": "USDT",
+    "stake_amount": 300,
+    "dry_run_wallet": 10000,
+    "tradable_balance_ratio": 0.99,
+    "fiat_display_currency": "USD",
+    "timeframe": "15m",
+    "dry_run": true,
+    "trading_mode": "futures",
+    "margin_mode": "isolated",
+    "cancel_open_orders_on_exit": false,
+    "unfilledtimeout": {
+        "entry": 20,
+        "exit": 10,
+        "exit_timeout_count": 0,
+        "unit": "minutes"
+    },
+    "entry_pricing": {
+        "price_side": "other",
+        "use_order_book": true,
+        "order_book_top": 1,
+        "price_last_balance": 0.0,
+        "check_depth_of_market": {
+            "enabled": false,
+            "bids_to_ask_delta": 1
+        }
+    },
+    "exit_pricing": {
+        "price_side": "other",
+        "use_order_book": true,
+        "order_book_top": 1
+    },
+    "order_types": {
+        "entry": "limit",
+        "exit": "market",
+        "emergency_exit": "market",
+        "force_exit": "market",
+        "force_entry": "market",
+        "stoploss": "market",
+        "stoploss_on_exchange": false
+    },
+    "exchange": {
+        "name": "binance",
+        "key": "",
+        "secret": "",
+        "ccxt_config": {},
+        "ccxt_async_config": {},
+        "pair_whitelist": [
+            "ZEC/USDT:USDT",
+            "XRP/USDT:USDT",
+            "SOL/USDT:USDT",
+            "LINK/USDT:USDT",
+            "NEAR/USDT:USDT",
+            "AAVE/USDT:USDT",
+            "AVAX/USDT:USDT",
+            "LTC/USDT:USDT",
+            "BCH/USDT:USDT",
+            "DOT/USDT:USDT",
+            "BTC/USDT:USDT",
+            "ETH/USDT:USDT",
+            "HYPE/USDT:USDT",
+            "DOGE/USDT:USDT",
+            "BNB/USDT:USDT",
+            "ENA/USDT:USDT",
+            "WLD/USDT:USDT",
+            "1000PEPE/USDT:USDT",
+            "SUI/USDT:USDT",
+            "PUMP/USDT:USDT",
+            "UNI/USDT:USDT",
+            "ADA/USDT:USDT",
+            "FIL/USDT:USDT",
+            "TAO/USDT:USDT",
+            "QNT/USDT:USDT",
+            "STRK/USDT:USDT",
+            "INJ/USDT:USDT",
+            "ARB/USDT:USDT",
+            "ONDO/USDT:USDT",
+            "TIA/USDT:USDT",
+            "GTC/USDT:USDT",
+            "ZRO/USDT:USDT",
+            "TRUMP/USDT:USDT",
+            "LIT/USDT:USDT",
+            "FET/USDT:USDT",
+            "PENGU/USDT:USDT",
+            "APT/USDT:USDT",
+            "XMR/USDT:USDT",
+            "XLM/USDT:USDT",
+            "SAND/USDT:USDT"
+        ],
+        "pair_blacklist": []
+    },
+    "pairlists": [
+        {
+            "method": "StaticPairList"
+        }
+    ],
+    "longshort": {
+        "long_pairs": [
+            "ZEC/USDT:USDT",
+            "XRP/USDT:USDT",
+            "SOL/USDT:USDT",
+            "LINK/USDT:USDT",
+            "NEAR/USDT:USDT",
+            "AAVE/USDT:USDT",
+            "AVAX/USDT:USDT",
+            "LTC/USDT:USDT",
+            "BCH/USDT:USDT",
+            "DOT/USDT:USDT"
+        ],
+        "short_pairs": [
+            "BTC/USDT:USDT",
+            "ETH/USDT:USDT",
+            "HYPE/USDT:USDT",
+            "DOGE/USDT:USDT",
+            "BNB/USDT:USDT",
+            "ENA/USDT:USDT",
+            "WLD/USDT:USDT",
+            "1000PEPE/USDT:USDT",
+            "SUI/USDT:USDT",
+            "PUMP/USDT:USDT",
+            "UNI/USDT:USDT",
+            "ADA/USDT:USDT",
+            "FIL/USDT:USDT",
+            "TAO/USDT:USDT",
+            "QNT/USDT:USDT",
+            "STRK/USDT:USDT",
+            "INJ/USDT:USDT",
+            "ARB/USDT:USDT",
+            "ONDO/USDT:USDT",
+            "TIA/USDT:USDT",
+            "GTC/USDT:USDT",
+            "ZRO/USDT:USDT",
+            "TRUMP/USDT:USDT",
+            "LIT/USDT:USDT",
+            "FET/USDT:USDT",
+            "PENGU/USDT:USDT",
+            "APT/USDT:USDT",
+            "XMR/USDT:USDT",
+            "XLM/USDT:USDT",
+            "SAND/USDT:USDT"
+        ],
+        "short_list_month": "2026-11"
+    },
+    "internals": {
+        "process_throttle_secs": 5
+    }
+}

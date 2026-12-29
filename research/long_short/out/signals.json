@@ -1,0 +1,9 @@
+{
+ "checks": 2879583,
+ "signals": 255487,
+ "differing": 0,
+ "cut_tested": 2340,
+ "cut_signals": 1560,
+ "cut_differing": 0,
+ "pass": true
+}

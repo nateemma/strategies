@@ -1,0 +1,48 @@
+{
+ "basis": "%/yr of a 10,000 wallet at 300 a short, up to 30 at once; totals for 2022 and f15; 118's costs",
+ "one_list_per_period": {
+  "y22": 48.27,
+  "early": 21.79,
+  "late": 8.21,
+  "f15": 2.89
+ },
+ "by_clock": {
+  "0": {
+   "y22": 51.69,
+   "early": 24.08,
+   "late": 11.89,
+   "f15": 0.81
+  },
+  "1": {
+   "y22": 42.96,
+   "early": 23.82,
+   "late": 7.55,
+   "f15": 2.35
+  },
+  "2": {
+   "y22": 43.1,
+   "early": 25.4,
+   "late": 11.55,
+   "f15": 2.59
+  },
+  "3": {
+   "y22": 55.32,
+   "early": 13.86,
+   "late": 1.83,
+   "f15": 5.83
+  }
+ },
+ "monthly_lists_as_118": {
+  "y22": 49.3,
+  "early": 20.97,
+  "late": 9.38,
+  "f15": 1.07
+ },
+ "trades": {
+  "early": 3074.0,
+  "f15": 472.0,
+  "late": 3130.0,
+  "y22": 2264.0
+ },
+ "coins_stopped_while_listed": []
+}

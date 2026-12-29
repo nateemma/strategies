@@ -1,0 +1,39 @@
+{
+ "coins": 195,
+ "candles_differ_from_118": [],
+ "funding_not_joined": {
+  "ZEC": 3,
+  "SOL": 2,
+  "NEAR": 2,
+  "AVAX": 2,
+  "DOT": 6,
+  "1000PEPE": 1,
+  "AGIX": 3,
+  "APT": 2,
+  "ARB": 1,
+  "BOME": 2,
+  "CFX": 1,
+  "DYDX": 2,
+  "EOS": 121,
+  "FRONT": 151,
+  "GALA": 2,
+  "MATIC": 427,
+  "OP": 1,
+  "PEOPLE": 2,
+  "RNDR": 49,
+  "SEI": 2
+ },
+ "1m_vs_15m_bars_differing_pct": {
+  "ZEC": 0.0046,
+  "XRP": 0.0017,
+  "SOL": 0.0023,
+  "LINK": 0.0029,
+  "NEAR": 0.004,
+  "AAVE": 0.0034,
+  "AVAX": 0.004,
+  "LTC": 0.0011,
+  "BCH": 0.0029,
+  "DOT": 0.0011
+ },
+ "pass": true
+}
