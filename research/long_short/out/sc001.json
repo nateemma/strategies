@@ -1,0 +1,39 @@
+{
+ "backtest_shorts": 35805,
+ "replay_shorts": 35763,
+ "same_coin_and_time": 35690,
+ "share_same_entry": 0.9948,
+ "share_same_exit_reason": 0.9988,
+ "cut_at_period_end": 576,
+ "eras": {
+  "early": {
+   "backtest_pct_yr": 23.25,
+   "replay_pct_yr": 21.94,
+   "difference": 1.31,
+   "of_which_cut_at_period_end": 1.58,
+   "trades": 12264
+  },
+  "f15": {
+   "backtest_pct_yr": 2.98,
+   "replay_pct_yr": 2.84,
+   "difference": 0.15,
+   "of_which_cut_at_period_end": 0.09,
+   "trades": 1888
+  },
+  "late": {
+   "backtest_pct_yr": 6.12,
+   "replay_pct_yr": 8.16,
+   "difference": -2.04,
+   "of_which_cut_at_period_end": -1.78,
+   "trades": 12500
+  },
+  "y22": {
+   "backtest_pct_yr": 49.29,
+   "replay_pct_yr": 48.15,
+   "difference": 1.14,
+   "of_which_cut_at_period_end": 1.81,
+   "trades": 9038
+  }
+ },
+ "gate_pass": true
+}

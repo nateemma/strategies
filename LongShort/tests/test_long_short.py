@@ -11,7 +11,8 @@ import pytest
 
 import _short_side
 from _calibration import CalibrationMixin, learn
-from _long_book import bear_days, crash_flags, percentile, volatility
+from _history import HistoryMixin
+from _long_book import LongBookMixin, bear_days, crash_flags, percentile, volatility
 from _short_side import ShortSideMixin, short_signal
 
 T0 = datetime(2026, 1, 1, tzinfo=timezone.utc)
@@ -147,3 +148,79 @@ def test_a_model_without_its_numbers_is_refused(tmp_path):
 
     with pytest.raises(ValueError, match="calibration.json is missing"):
         C().learned()
+
+
+# ---------------------------------------------------------------------------------- dry and live runs, with a pretend exchange
+
+class Exchange:
+    def __init__(self, minutes, bars, fail=False):
+        self.calls, self.minutes, self.bars, self.fail = 0, minutes, bars, fail
+
+    def get_historic_ohlcv(self, pair, timeframe, since_ms, candle_type):
+        self.calls += 1
+        if self.fail:
+            raise ConnectionError("no answer")
+        end = pd.Timestamp.now(tz="UTC").floor(f"{self.minutes}min")
+        t = pd.date_range(end=end, periods=self.bars, freq=f"{self.minutes}min")          # the last candle is still open
+        return frame(t)
+
+
+def frame(t, price=100.0):
+    return pd.DataFrame({"date": t, "open": price, "high": price, "low": price, "close": price, "volume": 1.0})
+
+
+class Live(HistoryMixin):
+    def __init__(self, ex):
+        self.config, self.dp = {"candle_type_def": "futures"}, NS(runmode=NS(value="dry_run"), _exchange=ex)
+
+
+def test_live_history_is_fetched_once_and_extended():
+    ex = Exchange(15, 5000)
+    s = Live(ex)
+    now = pd.Timestamp.now(tz="UTC").floor("15min")
+    recent = frame(pd.date_range(end=now - pd.Timedelta("15min"), periods=200, freq="15min"), 90.0)
+    h = s.history("B", "15m", 40, recent)
+    assert h.index[-1] == now - pd.Timedelta("15min") and h.close.iloc[-1] == 90 and h.close.iloc[-300] == 100 and h.index.is_unique
+    s.history("B", "15m", 40, recent)
+    assert ex.calls == 1
+    s._history[("B", "15m")] = h[h.index < now - pd.Timedelta("5D")]              # the bot was off for longer than its own candles reach
+    s.history("B", "15m", 40, recent)
+    assert ex.calls == 2
+
+
+class Bear(LongBookMixin, Live):
+    pass
+
+
+def test_missing_bitcoin_candles_mean_bear_stakes_in_a_live_run():
+    t = pd.Timestamp.now(tz="UTC")
+    assert Bear(Exchange(1440, 300, fail=True))._bear_on(t) is True
+    assert Bear(Exchange(1440, 150))._bear_on(t) is True
+    assert Bear(Exchange(1440, 262))._bear_on(t) is False                        # a flat price is not below its average
+
+
+def test_old_candles_mean_no_crash_hold_in_a_live_run():
+    s = Bear(Exchange(15, 1))
+    s.timeframe, s.training_whitelist = "15m", lambda: list("abcd")
+    now = pd.Timestamp.now(tz="UTC").floor("15min")
+    bar = now - pd.Timedelta("15min")
+
+    def candles(end):
+        d = frame(pd.date_range(end=end, periods=100, freq="15min"))
+        d.loc[95:, "close"] = 90.0
+        return lambda p, tf: d
+
+    s.dp.get_pair_dataframe = candles(bar)
+    assert s._crash_at(bar) is True
+    s.dp.get_pair_dataframe = candles(bar - pd.Timedelta("2h"))
+    assert s._crash_at(bar) is False
+
+
+def test_the_crash_decision_is_kept_with_the_trade():
+    s, kept = Bear(Exchange(15, 1)), {}
+    trade = NS(pair="A", open_date_utc=T0, get_custom_data=kept.get, set_custom_data=kept.__setitem__)
+    s._crash_at = lambda bar: True
+    assert s._held(trade) is True and kept == {"crash_hold": True}
+    again = Bear(Exchange(15, 1))
+    again._crash_at = lambda bar: False
+    assert again._held(trade) is True
