@@ -1,6 +1,6 @@
 # Strategies Research Plan
 
-_Updated 28 Dec 2026. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
+_Updated 29 Dec 2026. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
 
 Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.
 
@@ -95,6 +95,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 ## Recent results
 
+- **29 Dec:** Should a short signal sell an open long? (121) Not as a general rule: it adds 8.2 points in 2022, costs 3.5 %/yr early and adds 1.2 late. It works like crash insurance, cutting the long book's drawdown from 17.7 to about 11 points, but 70 to 75 % of the longs it sells would have ended in profit. For the combined long/short class, separate coins for each side earn about the same as switching from long to short on one coin, with a smaller drawdown (21 against 25 points).
 - **28 Dec:** The short rule in years it has never seen (119) passes its pre-set test, only just: +2.3 %/yr from June 2020 to December 2021, a bull market where random shorts typically lost 17 %/yr. It beats 90.5 % of random timings (90 needed). It is fragile: drawdown 29.5 points, and a loss if costs double. It is frozen as a paper forward test (120, first reading July 2027). Next: one combined long/short strategy class, backtests on Binance global only. Longs and shorts should trade different coins, because sharing coins takes away most of the shorts' recent profit.
 - **28 Dec:** The short rule on coins it has never seen (118) LEANS: +21.0 / +9.4 %/yr early / late and +49.3 % in 2022 on 185 futures coins, delisted ones included, almost the same as on its original ten. It is not confirmed: in the late half, shorting at random moments did nearly as well, because these coins fell. Next, if accepted: the same rule on 2020 and 2021, dates it has never seen (B46). Nothing is built yet.
 - **28 Dec:** A short's own label, guards and exits (117): the first shorting rule to pass its pre-set test (EDGE, provisional). Shorting coins that are already falling near their 7-day low, target 8 %, stop 4 %, no model, made +23.6 / +16.4 %/yr early / late and +52.4 % in 2022 on Binance futures. The late half is fragile: checking at other hours averages about 7.5 %/yr. Next, if accepted: the same rule on coins it has never seen (B45). Nothing is built yet.

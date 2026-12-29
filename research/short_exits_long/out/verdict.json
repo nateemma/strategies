@@ -1,0 +1,348 @@
+{
+ "basis": "%/yr of a 10,000 wallet (total for 2022), mean of two seeds and four clocks; fees, spread and short funding in",
+ "net": {
+  "long": {
+   "y22": -7.38,
+   "early": 32.59,
+   "late": 12.07
+  },
+  "exit": {
+   "y22": 0.86,
+   "early": 29.05,
+   "late": 13.27
+  },
+  "fresh": {
+   "y22": -0.21,
+   "early": 30.6,
+   "late": 8.58
+  },
+  "exit_0.2pct_worse": {
+   "y22": -0.01,
+   "early": 28.35,
+   "late": 12.41
+  },
+  "wait": {
+   "y22": 21.63,
+   "early": 52.44,
+   "late": 19.75
+  },
+  "flip": {
+   "y22": 49.91,
+   "early": 53.31,
+   "late": 21.22
+  },
+  "apart": {
+   "y22": 41.91,
+   "early": 53.56,
+   "late": 21.45
+  }
+ },
+ "drawdown_pts": {
+  "long": {
+   "y22": 10.3,
+   "2022_to_late": 17.7
+  },
+  "exit": {
+   "y22": 4.8,
+   "2022_to_late": 9.9
+  },
+  "fresh": {
+   "y22": 6.1,
+   "2022_to_late": 18.7
+  },
+  "exit_0.2pct_worse": {
+   "y22": 5.1,
+   "2022_to_late": 10.3
+  },
+  "wait": {
+   "y22": 14.6,
+   "2022_to_late": 21.7
+  },
+  "flip": {
+   "y22": 12.3,
+   "2022_to_late": 24.7
+  },
+  "apart": {
+   "y22": 13.2,
+   "2022_to_late": 17.3
+  }
+ },
+ "by_side": {
+  "wait": {
+   "long": {
+    "y22": -5.58,
+    "early": 30.75,
+    "late": 16.16
+   },
+   "short": {
+    "y22": 27.21,
+    "early": 21.69,
+    "late": 3.59
+   }
+  },
+  "flip": {
+   "long": {
+    "y22": 0.08,
+    "early": 27.82,
+    "late": 14.39
+   },
+   "short": {
+    "y22": 49.82,
+    "early": 25.5,
+    "late": 6.83
+   }
+  }
+ },
+ "gain_by_clock": {
+  "exit": {
+   "0": {
+    "y22": 10.95,
+    "early": -4.84,
+    "late": -0.96
+   },
+   "1": {
+    "y22": 7.84,
+    "early": -2.99,
+    "late": 1.59
+   },
+   "2": {
+    "y22": 3.83,
+    "early": -2.47,
+    "late": 3.45
+   },
+   "3": {
+    "y22": 10.36,
+    "early": -3.83,
+    "late": 0.71
+   }
+  },
+  "flip": {
+   "0": {
+    "y22": 37.32,
+    "early": -1.23,
+    "late": 1.55
+   },
+   "1": {
+    "y22": 33.79,
+    "early": 2.38,
+    "late": -3.67
+   },
+   "2": {
+    "y22": 5.19,
+    "early": 6.66,
+    "late": 8.39
+   },
+   "3": {
+    "y22": 36.81,
+    "early": -4.32,
+    "late": -0.39
+   }
+  }
+ },
+ "exit_gain": {
+  "y22": 8.24,
+  "early": -3.54,
+  "late": 1.2
+ },
+ "same_age": {
+  "y22": {
+   "beaten_pct": 100.0,
+   "gain_10_50_90": [
+    1.98,
+    2.93,
+    3.95
+   ]
+  },
+  "early": {
+   "beaten_pct": 99.0,
+   "gain_10_50_90": [
+    -5.59,
+    -4.99,
+    -4.17
+   ]
+  },
+  "late": {
+   "beaten_pct": 100.0,
+   "gain_10_50_90": [
+    -5.88,
+    -4.75,
+    -3.58
+   ]
+  }
+ },
+ "same_age_and_loss": {
+  "y22": {
+   "beaten_pct": 100.0,
+   "gain_10_50_90": [
+    1.96,
+    2.79,
+    3.75
+   ]
+  },
+  "early": {
+   "beaten_pct": 100.0,
+   "gain_10_50_90": [
+    -7.92,
+    -7.18,
+    -6.53
+   ]
+  },
+  "late": {
+   "beaten_pct": 100.0,
+   "gain_10_50_90": [
+    -8.03,
+    -6.95,
+    -5.83
+   ]
+  }
+ },
+ "closed_longs": {
+  "early": {
+   "a_book": 105,
+   "share_pct": 19.3,
+   "mean_result_at_close_pct": -2.98,
+   "mean_result_if_kept_pct": -2.04,
+   "better_kept_pct": 76.2,
+   "won_if_kept_pct": 70.3,
+   "in_profit_at_close_pct": 14.5,
+   "median_hours_open": 2.5
+  },
+  "late": {
+   "a_book": 180,
+   "share_pct": 25.7,
+   "mean_result_at_close_pct": -2.63,
+   "mean_result_if_kept_pct": -2.53,
+   "better_kept_pct": 77.7,
+   "won_if_kept_pct": 74.5,
+   "in_profit_at_close_pct": 13.6,
+   "median_hours_open": 2.8
+  },
+  "y22": {
+   "a_book": 202,
+   "share_pct": 28.1,
+   "mean_result_at_close_pct": -4.12,
+   "mean_result_if_kept_pct": -6.53,
+   "better_kept_pct": 61.1,
+   "won_if_kept_pct": 59.4,
+   "in_profit_at_close_pct": 12.6,
+   "median_hours_open": 3.2
+  }
+ },
+ "conditions": {
+  "gain_every_period": false,
+  "clocks": false,
+  "random": true,
+  "flip_beats_wait": true,
+  "flip_as_good_as_apart": false,
+  "flip_drawdown": false
+ },
+ "exit_verdict": "EXIT_NO",
+ "design_verdict": "APART",
+ "cash_floor": {
+  "long": {
+   "margin_pts": 3.0,
+   "basis": "%/yr of a 10,000 wallet (total for 2022), mean of two seeds and four clocks; fees, spread and short funding in",
+   "halves": {
+    "early": {
+     "book_pct": 32.59,
+     "cash_pct": 5.03,
+     "excess_pts": 27.56,
+     "met": true
+    },
+    "late": {
+     "book_pct": 12.07,
+     "cash_pct": 3.9,
+     "excess_pts": 8.17,
+     "met": true
+    }
+   },
+   "met": true,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "exit": {
+   "margin_pts": 3.0,
+   "basis": "%/yr of a 10,000 wallet (total for 2022), mean of two seeds and four clocks; fees, spread and short funding in",
+   "halves": {
+    "early": {
+     "book_pct": 29.05,
+     "cash_pct": 5.03,
+     "excess_pts": 24.02,
+     "met": true
+    },
+    "late": {
+     "book_pct": 13.27,
+     "cash_pct": 3.9,
+     "excess_pts": 9.37,
+     "met": true
+    }
+   },
+   "met": true,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "wait": {
+   "margin_pts": 3.0,
+   "basis": "%/yr of a 10,000 wallet (total for 2022), mean of two seeds and four clocks; fees, spread and short funding in",
+   "halves": {
+    "early": {
+     "book_pct": 52.44,
+     "cash_pct": 5.03,
+     "excess_pts": 47.41,
+     "met": true
+    },
+    "late": {
+     "book_pct": 19.75,
+     "cash_pct": 3.9,
+     "excess_pts": 15.85,
+     "met": true
+    }
+   },
+   "met": true,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "flip": {
+   "margin_pts": 3.0,
+   "basis": "%/yr of a 10,000 wallet (total for 2022), mean of two seeds and four clocks; fees, spread and short funding in",
+   "halves": {
+    "early": {
+     "book_pct": 53.31,
+     "cash_pct": 5.03,
+     "excess_pts": 48.28,
+     "met": true
+    },
+    "late": {
+     "book_pct": 21.22,
+     "cash_pct": 3.9,
+     "excess_pts": 17.32,
+     "met": true
+    }
+   },
+   "met": true,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "apart": {
+   "margin_pts": 3.0,
+   "basis": "%/yr of a 10,000 wallet (total for 2022), mean of two seeds and four clocks; fees, spread and short funding in",
+   "halves": {
+    "early": {
+     "book_pct": 53.56,
+     "cash_pct": 5.03,
+     "excess_pts": 48.53,
+     "met": true
+    },
+    "late": {
+     "book_pct": 21.45,
+     "cash_pct": 3.9,
+     "excess_pts": 17.55,
+     "met": true
+    }
+   },
+   "met": true,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  }
+ }
+}

@@ -137,7 +137,7 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
 </div>
 
 <script id="plan-data" type="application/json">{
- "asOf": "28 Dec 2026",
+ "asOf": "29 Dec 2026",
  "commit": "352b9178",
  "lede": "Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.",
  "draft": "DRAFT PLAN, 16 Dec. The history, status and candidates are from the research log. The plan itself is a proposal until the owner settles three questions: (1) the end state (the cash floor, spec 077, is now the minimum): live trading with real money on Kraken, at what size and by when? (2) which track is the main line and which are side bets? (3) what result would stop or switch a track?",
@@ -415,6 +415,10 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
   }
  ],
  "recent": [
+  {
+   "date": "29 Dec",
+   "text": "Should a short signal sell an open long? (121) Not as a general rule: it adds 8.2 points in 2022, costs 3.5 %/yr early and adds 1.2 late. It works like crash insurance, cutting the long book's drawdown from 17.7 to about 11 points, but 70 to 75 % of the longs it sells would have ended in profit. For the combined long/short class, separate coins for each side earn about the same as switching from long to short on one coin, with a smaller drawdown (21 against 25 points)."
+  },
   {
    "date": "28 Dec",
    "text": "The short rule in years it has never seen (119) passes its pre-set test, only just: +2.3 %/yr from June 2020 to December 2021, a bull market where random shorts typically lost 17 %/yr. It beats 90.5 % of random timings (90 needed). It is fragile: drawdown 29.5 points, and a loss if costs double. It is frozen as a paper forward test (120, first reading July 2027). Next: one combined long/short strategy class, backtests on Binance global only. Longs and shorts should trade different coins, because sharing coins takes away most of the shorts' recent profit."
