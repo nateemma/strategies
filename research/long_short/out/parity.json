@@ -1,0 +1,417 @@
+{
+ "total": {
+  "mine": 4111,
+  "recorded": 4111,
+  "same_entry": 4111,
+  "same_exit_time_and_reason": 4111,
+  "same_price": 4111,
+  "same_stake": 4078,
+  "profit_mine": 16019.0,
+  "profit_recorded": 16019.199999999999
+ },
+ "share_same_entry": 1.0,
+ "share_same_exit": 1.0,
+ "share_same_stake": 0.992,
+ "runs": {
+  "y22_f00_s1": {
+   "mine": 177,
+   "recorded": 177,
+   "same_entry": 177,
+   "same_exit_time_and_reason": 177,
+   "same_price": 177,
+   "same_stake": 165,
+   "profit_mine": 89.1,
+   "profit_recorded": 89.3
+  },
+  "y22_f00_s2": {
+   "mine": 177,
+   "recorded": 177,
+   "same_entry": 177,
+   "same_exit_time_and_reason": 177,
+   "same_price": 177,
+   "same_stake": 166,
+   "profit_mine": 70.5,
+   "profit_recorded": 70.7
+  },
+  "y22_f01_s1": {
+   "mine": 324,
+   "recorded": 324,
+   "same_entry": 324,
+   "same_exit_time_and_reason": 324,
+   "same_price": 324,
+   "same_stake": 321,
+   "profit_mine": -254.1,
+   "profit_recorded": -253.6
+  },
+  "y22_f01_s2": {
+   "mine": 324,
+   "recorded": 324,
+   "same_entry": 324,
+   "same_exit_time_and_reason": 324,
+   "same_price": 324,
+   "same_stake": 321,
+   "profit_mine": -264.1,
+   "profit_recorded": -263.6
+  },
+  "y22_f02_s1": {
+   "mine": 104,
+   "recorded": 104,
+   "same_entry": 104,
+   "same_exit_time_and_reason": 104,
+   "same_price": 104,
+   "same_stake": 104,
+   "profit_mine": -233.2,
+   "profit_recorded": -233.1
+  },
+  "y22_f02_s2": {
+   "mine": 104,
+   "recorded": 104,
+   "same_entry": 104,
+   "same_exit_time_and_reason": 104,
+   "same_price": 104,
+   "same_stake": 104,
+   "profit_mine": -239.2,
+   "profit_recorded": -239.1
+  },
+  "y22_f03_s1": {
+   "mine": 115,
+   "recorded": 115,
+   "same_entry": 115,
+   "same_exit_time_and_reason": 115,
+   "same_price": 115,
+   "same_stake": 115,
+   "profit_mine": -306.1,
+   "profit_recorded": -306.1
+  },
+  "y22_f03_s2": {
+   "mine": 115,
+   "recorded": 115,
+   "same_entry": 115,
+   "same_exit_time_and_reason": 115,
+   "same_price": 115,
+   "same_stake": 115,
+   "profit_mine": -305.8,
+   "profit_recorded": -305.8
+  },
+  "f00_s1": {
+   "mine": 34,
+   "recorded": 34,
+   "same_entry": 34,
+   "same_exit_time_and_reason": 34,
+   "same_price": 34,
+   "same_stake": 34,
+   "profit_mine": 477.2,
+   "profit_recorded": 477.2
+  },
+  "f00_s2": {
+   "mine": 34,
+   "recorded": 34,
+   "same_entry": 34,
+   "same_exit_time_and_reason": 34,
+   "same_price": 34,
+   "same_stake": 34,
+   "profit_mine": 412.9,
+   "profit_recorded": 412.9
+  },
+  "f01_s1": {
+   "mine": 38,
+   "recorded": 38,
+   "same_entry": 38,
+   "same_exit_time_and_reason": 38,
+   "same_price": 38,
+   "same_stake": 38,
+   "profit_mine": 537.1,
+   "profit_recorded": 537.1
+  },
+  "f01_s2": {
+   "mine": 38,
+   "recorded": 38,
+   "same_entry": 38,
+   "same_exit_time_and_reason": 38,
+   "same_price": 38,
+   "same_stake": 38,
+   "profit_mine": 522.5,
+   "profit_recorded": 522.5
+  },
+  "f02_s1": {
+   "mine": 24,
+   "recorded": 24,
+   "same_entry": 24,
+   "same_exit_time_and_reason": 24,
+   "same_price": 24,
+   "same_stake": 24,
+   "profit_mine": 902.3,
+   "profit_recorded": 902.2
+  },
+  "f02_s2": {
+   "mine": 24,
+   "recorded": 24,
+   "same_entry": 24,
+   "same_exit_time_and_reason": 24,
+   "same_price": 24,
+   "same_stake": 24,
+   "profit_mine": 902.3,
+   "profit_recorded": 902.2
+  },
+  "f03_s1": {
+   "mine": 28,
+   "recorded": 28,
+   "same_entry": 28,
+   "same_exit_time_and_reason": 28,
+   "same_price": 28,
+   "same_stake": 28,
+   "profit_mine": 592.1,
+   "profit_recorded": 592.1
+  },
+  "f03_s2": {
+   "mine": 28,
+   "recorded": 28,
+   "same_entry": 28,
+   "same_exit_time_and_reason": 28,
+   "same_price": 28,
+   "same_stake": 28,
+   "profit_mine": 615.9,
+   "profit_recorded": 615.8
+  },
+  "f04_s1": {
+   "mine": 172,
+   "recorded": 172,
+   "same_entry": 172,
+   "same_exit_time_and_reason": 172,
+   "same_price": 172,
+   "same_stake": 172,
+   "profit_mine": 1742.9,
+   "profit_recorded": 1742.8
+  },
+  "f04_s2": {
+   "mine": 173,
+   "recorded": 173,
+   "same_entry": 173,
+   "same_exit_time_and_reason": 173,
+   "same_price": 173,
+   "same_stake": 173,
+   "profit_mine": 1837.2,
+   "profit_recorded": 1837.2
+  },
+  "f05_s1": {
+   "mine": 86,
+   "recorded": 86,
+   "same_entry": 86,
+   "same_exit_time_and_reason": 86,
+   "same_price": 86,
+   "same_stake": 86,
+   "profit_mine": 629.3,
+   "profit_recorded": 629.2
+  },
+  "f05_s2": {
+   "mine": 86,
+   "recorded": 86,
+   "same_entry": 86,
+   "same_exit_time_and_reason": 86,
+   "same_price": 86,
+   "same_stake": 86,
+   "profit_mine": 716.5,
+   "profit_recorded": 716.4
+  },
+  "f06_s1": {
+   "mine": 50,
+   "recorded": 50,
+   "same_entry": 50,
+   "same_exit_time_and_reason": 50,
+   "same_price": 50,
+   "same_stake": 50,
+   "profit_mine": 150.4,
+   "profit_recorded": 150.3
+  },
+  "f06_s2": {
+   "mine": 50,
+   "recorded": 50,
+   "same_entry": 50,
+   "same_exit_time_and_reason": 50,
+   "same_price": 50,
+   "same_stake": 50,
+   "profit_mine": 122.7,
+   "profit_recorded": 122.7
+  },
+  "f07_s1": {
+   "mine": 114,
+   "recorded": 114,
+   "same_entry": 114,
+   "same_exit_time_and_reason": 114,
+   "same_price": 114,
+   "same_stake": 114,
+   "profit_mine": 1435.9,
+   "profit_recorded": 1435.8
+  },
+  "f07_s2": {
+   "mine": 114,
+   "recorded": 114,
+   "same_entry": 114,
+   "same_exit_time_and_reason": 114,
+   "same_price": 114,
+   "same_stake": 114,
+   "profit_mine": 1348.4,
+   "profit_recorded": 1348.3
+  },
+  "f08_s1": {
+   "mine": 198,
+   "recorded": 198,
+   "same_entry": 198,
+   "same_exit_time_and_reason": 198,
+   "same_price": 198,
+   "same_stake": 198,
+   "profit_mine": 196.2,
+   "profit_recorded": 196.2
+  },
+  "f08_s2": {
+   "mine": 198,
+   "recorded": 198,
+   "same_entry": 198,
+   "same_exit_time_and_reason": 198,
+   "same_price": 198,
+   "same_stake": 198,
+   "profit_mine": 81.6,
+   "profit_recorded": 81.6
+  },
+  "f09_s1": {
+   "mine": 77,
+   "recorded": 77,
+   "same_entry": 77,
+   "same_exit_time_and_reason": 77,
+   "same_price": 77,
+   "same_stake": 77,
+   "profit_mine": 301.8,
+   "profit_recorded": 301.7
+  },
+  "f09_s2": {
+   "mine": 77,
+   "recorded": 77,
+   "same_entry": 77,
+   "same_exit_time_and_reason": 77,
+   "same_price": 77,
+   "same_stake": 77,
+   "profit_mine": 286.3,
+   "profit_recorded": 286.2
+  },
+  "f10_s1": {
+   "mine": 4,
+   "recorded": 4,
+   "same_entry": 4,
+   "same_exit_time_and_reason": 4,
+   "same_price": 4,
+   "same_stake": 4,
+   "profit_mine": -100.0,
+   "profit_recorded": -100.0
+  },
+  "f10_s2": {
+   "mine": 4,
+   "recorded": 4,
+   "same_entry": 4,
+   "same_exit_time_and_reason": 4,
+   "same_price": 4,
+   "same_stake": 4,
+   "profit_mine": -113.7,
+   "profit_recorded": -113.7
+  },
+  "f11_s1": {
+   "mine": 262,
+   "recorded": 262,
+   "same_entry": 262,
+   "same_exit_time_and_reason": 262,
+   "same_price": 262,
+   "same_stake": 261,
+   "profit_mine": 1426.2,
+   "profit_recorded": 1426.1
+  },
+  "f11_s2": {
+   "mine": 262,
+   "recorded": 262,
+   "same_entry": 262,
+   "same_exit_time_and_reason": 262,
+   "same_price": 262,
+   "same_stake": 261,
+   "profit_mine": 1340.2,
+   "profit_recorded": 1340.1
+  },
+  "f12_s1": {
+   "mine": 50,
+   "recorded": 50,
+   "same_entry": 50,
+   "same_exit_time_and_reason": 50,
+   "same_price": 50,
+   "same_stake": 50,
+   "profit_mine": 133.9,
+   "profit_recorded": 133.9
+  },
+  "f12_s2": {
+   "mine": 50,
+   "recorded": 50,
+   "same_entry": 50,
+   "same_exit_time_and_reason": 50,
+   "same_price": 50,
+   "same_stake": 50,
+   "profit_mine": 145.1,
+   "profit_recorded": 145.0
+  },
+  "f13_s1": {
+   "mine": 43,
+   "recorded": 43,
+   "same_entry": 43,
+   "same_exit_time_and_reason": 43,
+   "same_price": 43,
+   "same_stake": 43,
+   "profit_mine": 35.6,
+   "profit_recorded": 35.7
+  },
+  "f13_s2": {
+   "mine": 43,
+   "recorded": 43,
+   "same_entry": 43,
+   "same_exit_time_and_reason": 43,
+   "same_price": 43,
+   "same_stake": 43,
+   "profit_mine": 34.7,
+   "profit_recorded": 34.7
+  },
+  "f14_s1": {
+   "mine": 65,
+   "recorded": 65,
+   "same_entry": 65,
+   "same_exit_time_and_reason": 65,
+   "same_price": 65,
+   "same_stake": 65,
+   "profit_mine": 242.8,
+   "profit_recorded": 242.8
+  },
+  "f14_s2": {
+   "mine": 65,
+   "recorded": 65,
+   "same_entry": 65,
+   "same_exit_time_and_reason": 65,
+   "same_price": 65,
+   "same_stake": 65,
+   "profit_mine": 237.3,
+   "profit_recorded": 237.2
+  },
+  "f15_s1": {
+   "mine": 90,
+   "recorded": 90,
+   "same_entry": 90,
+   "same_exit_time_and_reason": 90,
+   "same_price": 90,
+   "same_stake": 89,
+   "profit_mine": 129.5,
+   "profit_recorded": 129.5
+  },
+  "f15_s2": {
+   "mine": 90,
+   "recorded": 90,
+   "same_entry": 90,
+   "same_exit_time_and_reason": 90,
+   "same_price": 90,
+   "same_stake": 89,
+   "profit_mine": 138.8,
+   "profit_recorded": 138.8
+  }
+ }
+}

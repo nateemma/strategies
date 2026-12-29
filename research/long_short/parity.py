@@ -28,6 +28,7 @@ def recorded(period: str, seed: int, book: str = "gl_he2s25") -> pd.DataFrame:
 def compare(period: str, seed: int, name: str = "par_he2s25") -> tuple[dict, pd.DataFrame]:
     a = pd.read_feather(RUNS / name / f"{period}_s{seed}_c0.feather")
     b = recorded(period, seed)
+    b = b[b.open_date < pd.Timestamp(L.periods()[period][1], tz="UTC")]        # f15 was recorded to 2026-12-06; this study's data ends on 11-25
     a["coin"], b["coin"] = a.pair.str.split("/").str[0], b.pair.str.split("/").str[0]
     m = a.merge(b, on=["coin", "open_date"], how="outer", suffixes=("", "_r"), indicator=True)
     x = m[m._merge == "both"]
