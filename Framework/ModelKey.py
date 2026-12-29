@@ -256,7 +256,10 @@ def _key_whitelist(config: dict):
     """The whitelist the key uses: the run's, except in a read-only mode that narrows it (READONLY_MODES).
     There the narrowed whitelist would key a model nobody trained; when every pair in it is in the
     configured whitelist (kept in `original_config`), the run keys on that whitelist. Every other run
-    mode keys on the run's whitelist, unchanged."""
+    mode keys on the run's whitelist, unchanged. A config that sets `model_whitelist` states the pairs its model was
+    trained on, for a run that also trades pairs the model never sees (feature 122)."""
+    if config.get("model_whitelist"):
+        return config["model_whitelist"]
     wl = (config.get("exchange") or {}).get("pair_whitelist")
     mode = config.get("runmode")
     if getattr(mode, "value", mode) in READONLY_MODES:

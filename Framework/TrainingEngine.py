@@ -502,6 +502,11 @@ class TrainingEngine:
                     json.dumps(pooled_report, indent=1, default=str) + "\n")
             self._model_location = None  # re-resolve: now indexed as keyed
 
+    def training_whitelist(self) -> list:
+        """The run's pairs the model is trained on: all of them, unless a strategy also trades pairs its model
+        never sees (feature 122) and overrides this."""
+        return self.dp.current_whitelist()
+
     def maybe_train(self, dataframe: DataFrame, labels, curr_pair: str) -> DataFrame:
         """Lazily build the classifier and run the training trigger.
 
@@ -524,7 +529,7 @@ class TrainingEngine:
             self._check_model_manifest()
 
         if self.aggregate_pairs:
-            whitelist = self.dp.current_whitelist()
+            whitelist = self.training_whitelist()
 
             self.df_array.append(dataframe)
             self.label_array.append(labels)
