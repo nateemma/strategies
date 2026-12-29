@@ -1,0 +1,67 @@
+{
+ "largest_difference_from_118": 0.005,
+ "files": 2291,
+ "absent": [
+  "BALUSDT-15m-2020-08.zip",
+  "BALUSDT-fundingRate-2020-08.zip",
+  "CRVUSDT-15m-2020-08.zip",
+  "CRVUSDT-fundingRate-2020-08.zip",
+  "ICPUSDT-fundingRate-2021-05.zip",
+  "ICPUSDT-fundingRate-2021-06.zip",
+  "ICPUSDT-fundingRate-2021-07.zip",
+  "ICPUSDT-fundingRate-2021-08.zip",
+  "ICPUSDT-fundingRate-2021-09.zip",
+  "ICPUSDT-fundingRate-2021-10.zip",
+  "ICPUSDT-fundingRate-2021-11.zip",
+  "ICPUSDT-fundingRate-2021-12.zip",
+  "ICPUSDT-fundingRate-2022-01.zip",
+  "OMGUSDT-15m-2020-06.zip",
+  "OMGUSDT-fundingRate-2020-06.zip",
+  "TLMUSDT-fundingRate-2021-08.zip",
+  "TLMUSDT-fundingRate-2021-09.zip",
+  "TLMUSDT-fundingRate-2021-10.zip",
+  "TLMUSDT-fundingRate-2021-11.zip",
+  "TLMUSDT-fundingRate-2021-12.zip",
+  "TLMUSDT-fundingRate-2022-01.zip"
+ ],
+ "coins": 70,
+ "old_coins_in_lists": 0,
+ "lists_different_from_earlier_files_only": 0,
+ "listed_times_not_usable_pct": 0.0,
+ "by_coin": {},
+ "stopped_while_listed": [],
+ "listed_months_without_funding": [
+  [
+   "ICP",
+   "2021-09"
+  ],
+  [
+   "ICP",
+   "2021-10"
+  ],
+  [
+   "ICP",
+   "2021-11"
+  ],
+  [
+   "ICP",
+   "2021-12"
+  ],
+  [
+   "TLM",
+   "2021-12"
+  ]
+ ],
+ "same_pct": 1.02,
+ "signals_tested_from_cut_data": 400,
+ "signals_using_later_data": 0,
+ "cuts_inside_history": {
+  "EGLD": [
+   "2021-06-01 00:00"
+  ],
+  "OMG": [
+   "2021-06-01 00:00"
+  ]
+ },
+ "pass": true
+}
