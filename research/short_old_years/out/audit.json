@@ -1,0 +1,62 @@
+{
+ "2020": {
+  "y": {
+   "yr_pct": -4.1,
+   "weeks_resampled_5_95": [
+    -36.7,
+    31.0
+   ]
+  },
+  "drift": {
+   "yr_pct": -13.6,
+   "weeks_resampled_5_95": [
+    -16.6,
+    -11.0
+   ]
+  },
+  "moment": {
+   "yr_pct": -0.4,
+   "weeks_resampled_5_95": [
+    -32.0,
+    36.1
+   ]
+  },
+  "coin_pick": {
+   "yr_pct": 9.8,
+   "weeks_resampled_5_95": [
+    0.4,
+    18.6
+   ]
+  }
+ },
+ "2021": {
+  "y": {
+   "yr_pct": 6.0,
+   "weeks_resampled_5_95": [
+    -33.7,
+    48.1
+   ]
+  },
+  "drift": {
+   "yr_pct": -8.9,
+   "weeks_resampled_5_95": [
+    -10.7,
+    -7.2
+   ]
+  },
+  "moment": {
+   "yr_pct": 7.4,
+   "weeks_resampled_5_95": [
+    -32.1,
+    48.3
+   ]
+  },
+  "coin_pick": {
+   "yr_pct": 7.6,
+   "weeks_resampled_5_95": [
+    0.3,
+    14.8
+   ]
+  }
+ }
+}

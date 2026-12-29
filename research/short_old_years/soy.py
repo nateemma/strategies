@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import json
 import sys
-from functools import lru_cache
 
 import numpy as np
 import pandas as pd
@@ -185,7 +184,7 @@ def verdict() -> int:
          "d_without_best_coin": r["without_best_coin"]["both"] > 0, "e_clocks": sum(v["both"] > 0 for v in r["by_clock"].values()) >= 3, "f_loss_limit": min(n[e] * ERA[e][2] for e in ERA) >= -15}
     r["conditions"] = {k: bool(v) for k, v in c.items()}
     r["verdict"] = "CONFIRMED" if all(c.values()) else "TIMING_HOLDS" if c["a_random_timing"] and c["b_each_year_better_than_median_random"] else "NOT_CONFIRMED"
-    r["cash_floor"] = add_floor({e: n[e] for e in ERA}, periods={e: v[:2] for e, v in ERA.items()}, basis=r["basis"])
+    r["cash_floor"] = add_floor({"2021": n["2021"]}, periods={"2021": ("2021-01-04", "2022-01-01")}, basis=r["basis"])  # no cash rates on file before that day
     why = d.why.map({0: "target", 1: "stop", 2: "time", 3: "trading stopped"})
     r["trades_per_clock"], r["win_share"] = (d.groupby("era").size() / 4).round(0).to_dict(), d.groupby("era").y.apply(lambda v: round(float((v > 0).mean()), 3)).to_dict()
     r["mean_trade_pct"] = (100 * d.groupby("era").y.mean()).round(3).to_dict()

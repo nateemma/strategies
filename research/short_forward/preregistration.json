@@ -1,0 +1,29 @@
+{
+ "title": "120 forward test: 117's short rule, frozen",
+ "date": "2026-12-28",
+ "user": "2026-12-28: 'yes' to B46, whose plan says: if the rule beats random timing on 2020 and 2021, freeze it as a forward test",
+ "why": "119 passed its pre-set test on 2020 and 2021 with nothing to spare (90.5 % of random timings beaten, 90 needed), and 118's late half did not beat random timing. Only new days can add evidence.",
+ "rule_tested": "117's rule as run in 118 (research/short_unseen/preregistration.json): the same guard, target 8 %, stop 4 %, at most 5 days, four clock times, 30 coins a month in three panels of ten by 109's list rule. 117's own ten coins are reported beside it, not judged. Only the months to download may be extended",
+ "code_sha256_16": {
+  "research/short_unseen/su.py": "888a7c7827af472c",
+  "research/rv_unseen/rv.py": "5cb0fa1483cc9f83",
+  "research/short_side/ss.py": "762d8ee0a9bbb9b3"
+ },
+ "data": "Binance USD-M 15-minute candles, funding and daily candles from the public archive. Shorts opened from 2026-12-28 on; earlier days are warm-up only",
+ "no_trading": "paper only, no bot, no orders",
+ "cost": "as 117 to 119",
+ "readings": {
+  "first": "on or after 2027-07-05, shorts opened 2026-12-28 to 2027-06-24",
+  "final": "on or after 2028-01-05, shorts opened 2026-12-28 to 2027-12-24"
+ },
+ "not_before": "no result of this rule on shorts opened from 2026-12-28 on is computed before the first reading, including inside backtests of a combined long/short class",
+ "comparisons": "every whole-day shift of all signals inside the period, as 119",
+ "rule": {
+  "HOLDS": "final reading: net > 0, at least 90 % of random timings beaten, at least 3 of 4 clocks positive",
+  "FADED": "net <= 0 and at most half of the random timings beaten",
+  "UNCLEAR": "otherwise",
+  "first_reading": "the same numbers, decides nothing"
+ },
+ "limits": "shorts win and lose together, so a year holds few independent episodes; UNCLEAR is likely",
+ "errata": []
+}

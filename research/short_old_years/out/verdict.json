@@ -1,0 +1,216 @@
+{
+ "basis": "%/yr of a 10,000 wallet, 900 a short; mean of the month's 10-coin panels and four clocks; Binance USD-M, taker 0.05 % + 3 bp per side, stops 10 bp worse, funding; 2020 is June to December",
+ "net": {
+  "2020": -4.13,
+  "2021": 6.0,
+  "both": 2.25
+ },
+ "by_clock": {
+  "0": {
+   "2020": -8.03,
+   "2021": 7.91,
+   "both": 2.02
+  },
+  "1": {
+   "2020": -18.36,
+   "2021": -14.38,
+   "both": -15.85
+  },
+  "2": {
+   "2020": 5.02,
+   "2021": 23.36,
+   "both": 16.58
+  },
+  "3": {
+   "2020": 4.84,
+   "2021": 7.11,
+   "both": 6.27
+  }
+ },
+ "by_panel_while_it_exists": {
+  "0": {
+   "2020": -5.18,
+   "2021": 11.11,
+   "both": 5.09
+  },
+  "1": {
+   "2020": 9.02,
+   "2021": 3.76,
+   "both": 5.7
+  },
+  "2": {
+   "2020": -0.36,
+   "2021": 3.12,
+   "both": 1.84
+  }
+ },
+ "best_coin": "QTUM",
+ "without_best_coin": {
+  "2020": -4.69,
+  "2021": 3.36,
+  "both": 0.39
+ },
+ "placebos_beaten_pct": {
+  "2020": 65.0,
+  "2021": 90.5,
+  "both": 90.5
+ },
+ "placebo_10_50_90": {
+  "2020": [
+   -38.76,
+   -11.6,
+   8.47
+  ],
+  "2021": [
+   -47.5,
+   -20.03,
+   5.94
+  ],
+  "both": [
+   -36.4,
+   -16.96,
+   1.69
+  ]
+ },
+ "conditions": {
+  "a_random_timing": true,
+  "b_each_year_better_than_median_random": true,
+  "c_earns": true,
+  "d_without_best_coin": true,
+  "e_clocks": true,
+  "f_loss_limit": true
+ },
+ "verdict": "CONFIRMED",
+ "cash_floor": {
+  "margin_pts": 3.0,
+  "basis": "%/yr of a 10,000 wallet, 900 a short; mean of the month's 10-coin panels and four clocks; Binance USD-M, taker 0.05 % + 3 bp per side, stops 10 bp worse, funding; 2020 is June to December",
+  "halves": {
+   "2021": {
+    "book_pct": 6.0,
+    "cash_pct": 0.04,
+    "excess_pts": 5.96,
+    "met": true
+   }
+  },
+  "met": true,
+  "provisional": null,
+  "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+ },
+ "trades_per_clock": {
+  "2020": 591.0,
+  "2021": 2475.0
+ },
+ "win_share": {
+  "2020": 0.367,
+  "2021": 0.359
+ },
+ "mean_trade_pct": {
+  "2020": 0.038,
+  "2021": 0.081
+ },
+ "exits_share": {
+  "2020": {
+   "stop": 0.612,
+   "target": 0.326,
+   "time": 0.062
+  },
+  "2021": {
+   "stop": 0.638,
+   "target": 0.349,
+   "time": 0.013
+  }
+ },
+ "funding": {
+  "2020": 2.49,
+  "2021": 3.3,
+  "both": 3.0
+ },
+ "worst_trade_pct": -6.7,
+ "by_month": {
+  "2020-06": 3.1,
+  "2020-07": -5.6,
+  "2020-08": -4.6,
+  "2020-09": 5.5,
+  "2020-10": -0.6,
+  "2020-11": -5.3,
+  "2020-12": 5.1,
+  "2021-01": 0.9,
+  "2021-02": 3.8,
+  "2021-03": -7.3,
+  "2021-04": -11.4,
+  "2021-05": 6.6,
+  "2021-06": 18.0,
+  "2021-07": 6.5,
+  "2021-08": -8.7,
+  "2021-09": 3.8,
+  "2021-10": -8.7,
+  "2021-11": -1.0,
+  "2021-12": 3.7
+ },
+ "coins_positive": "37 of 70",
+ "coins": {
+  "best": {
+   "QTUM": 3.0,
+   "ONT": 2.2,
+   "FIL": 2.0,
+   "ETC": 1.8,
+   "YFI": 1.5
+  },
+  "worst": {
+   "BTC": -1.6,
+   "THETA": -1.6,
+   "AXS": -1.5,
+   "XMR": -1.4,
+   "ETH": -1.4
+  }
+ },
+ "risk": {
+  "drawdown_pts": 29.5,
+  "total": 3.6,
+  "without_5_best_days": -41.4
+ },
+ "cost_15bp": {
+  "2020": -11.13,
+  "2021": -4.39,
+  "both": -6.88
+ },
+ "cost_25bp": {
+  "2020": -21.12,
+  "2021": -19.24,
+  "both": -19.93
+ },
+ "stops_1pct_worse": {
+  "2020": -32.69,
+  "2021": -38.41,
+  "both": -36.29
+ },
+ "original_ten_not_judged": {
+  "net": {
+   "2020": 1.99,
+   "2021": 6.92,
+   "both": 5.1
+  },
+  "coins_by_month": {
+   "2020-06": 5,
+   "2020-07": 5,
+   "2020-08": 5,
+   "2020-09": 5,
+   "2020-10": 5,
+   "2020-11": 5,
+   "2020-12": 6,
+   "2021-01": 8,
+   "2021-02": 10,
+   "2021-03": 10,
+   "2021-04": 10,
+   "2021-05": 10,
+   "2021-06": 10,
+   "2021-07": 10,
+   "2021-08": 10,
+   "2021-09": 10,
+   "2021-10": 10,
+   "2021-11": 10,
+   "2021-12": 10
+  }
+ },
+ "weekly_corr_BTC": -0.363
+}

@@ -1,0 +1,57 @@
+{
+ "clash": {
+  "seed_1": {
+   "y22": {
+    "shorts_alone_pct_yr": 49.3,
+    "shorts_waiting_for_longs_pct_yr": 22.3,
+    "shorts_with_a_long_open_pct": 46.8,
+    "longs": 720,
+    "longs_opening_while_a_short_alone_is_held_pct": 10.8
+   },
+   "early": {
+    "shorts_alone_pct_yr": 25.4,
+    "shorts_waiting_for_longs_pct_yr": 22.5,
+    "shorts_with_a_long_open_pct": 15.5,
+    "longs": 546,
+    "longs_opening_while_a_short_alone_is_held_pct": 8.9
+   },
+   "late": {
+    "shorts_alone_pct_yr": 7.5,
+    "shorts_waiting_for_longs_pct_yr": 2.1,
+    "shorts_with_a_long_open_pct": 24.0,
+    "longs": 699,
+    "longs_opening_while_a_short_alone_is_held_pct": 12.1
+   }
+  },
+  "seed_2": {
+   "y22": {
+    "shorts_alone_pct_yr": 49.3,
+    "shorts_waiting_for_longs_pct_yr": 22.3,
+    "shorts_with_a_long_open_pct": 46.8,
+    "longs": 720,
+    "longs_opening_while_a_short_alone_is_held_pct": 10.8
+   },
+   "early": {
+    "shorts_alone_pct_yr": 25.4,
+    "shorts_waiting_for_longs_pct_yr": 22.5,
+    "shorts_with_a_long_open_pct": 15.5,
+    "longs": 547,
+    "longs_opening_while_a_short_alone_is_held_pct": 8.9
+   },
+   "late": {
+    "shorts_alone_pct_yr": 7.5,
+    "shorts_waiting_for_longs_pct_yr": 2.1,
+    "shorts_with_a_long_open_pct": 24.0,
+    "longs": 699,
+    "longs_opening_while_a_short_alone_is_held_pct": 12.1
+   }
+  }
+ },
+ "every_shift": {
+  "2020": 70.1,
+  "2021": 88.4,
+  "both": 90.9,
+  "pairs_of_shifts": 63826,
+  "median_both": -18.1
+ }
+}

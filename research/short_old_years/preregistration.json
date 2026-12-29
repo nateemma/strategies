@@ -31,5 +31,8 @@
   "general knowledge: altcoins rose several-fold from late 2020 to May 2021, crashed on 2021-05-19, rose again to November 2021. Random shorts are expected to lose, so (c) is a hard condition and (a) the fair one",
   "2021's futures candles were loaded by 106 to 118 only as warm-up; no short was simulated on them"
  ],
- "limits": "19 months and one bull market: few independent episodes; the 2020 archive has few and young coins; spreads were wider in 2020 than the 3 bp assumed, taker fees slightly lower than the 0.05 % used; no liquidation, margin or order-book modelling"
+ "limits": "19 months and one bull market: few independent episodes; the 2020 archive has few and young coins; spreads were wider in 2020 than the 3 bp assumed, taker fees slightly lower than the 0.05 % used; no liquidation, margin or order-book modelling",
+ "errata": [
+  "2026-12-28: the first verdict run stopped at the cash floor, which is reported and not judged: the repo's cash rates start on 2021-01-04. The floor is now given for 2021 only. The profit split (audit) had been chained after it and so was read before the verdict; no rule, condition or trade changed."
+ ]
 }
