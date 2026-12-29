@@ -1,0 +1,69 @@
+{
+ "rule": "without maker exits is the default if its mean of early and late is at least as high and its 2022 is within the goals",
+ "seeds": {
+  "1": {
+   "wf": {
+    "entries_shared": 0.943,
+    "stakes_changed": 0.981,
+    "early": 46.15,
+    "late": 28.16,
+    "trades_early": 534,
+    "trades_late": 679
+   },
+   "y22": {
+    "entries_shared": 0.982,
+    "stakes_changed": 0.738,
+    "y2022": -2.21,
+    "dd2022": 10.36,
+    "risk_met": true,
+    "trades_2022": 718
+   },
+   "f15": {
+    "entries_shared": 1.0,
+    "stakes_changed": 0.982,
+    "f15_total": 0.92,
+    "trades_f15": 114
+   }
+  },
+  "2": {
+   "wf": {
+    "entries_shared": 0.941,
+    "stakes_changed": 0.983,
+    "early": 45.86,
+    "late": 28.75,
+    "trades_early": 534,
+    "trades_late": 682
+   },
+   "y22": {
+    "entries_shared": 0.982,
+    "stakes_changed": 0.738,
+    "y2022": -2.45,
+    "dd2022": 10.39,
+    "risk_met": true,
+    "trades_2022": 718
+   },
+   "f15": {
+    "entries_shared": 1.0,
+    "stakes_changed": 0.982,
+    "f15_total": 0.89,
+    "trades_f15": 114
+   }
+  }
+ },
+ "without": {
+  "early": 46.0,
+  "late": 28.45,
+  "y2022": -2.33,
+  "dd2022": 10.38,
+  "f15_total": 0.91
+ },
+ "with": {
+  "early": 43.91,
+  "late": 23.7,
+  "y2022": -3.95,
+  "dd2022": 10.2,
+  "f15_total": 1.08
+ },
+ "instrument_pass": true,
+ "default": "without"
+}

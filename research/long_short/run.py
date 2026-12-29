@@ -82,6 +82,8 @@ def one(j: dict) -> int:
     names = [*longs, *shorts]
     _exchange_offline([D.pair(s) for s in {*names, "BTC"}], {s: info[s]["tick"] for s in {*names, "BTC"}})
     x = _numbers(j["period"], j["seed"], j.get("long", "vt"))
+    if j.get("learned"):                     # the numbers a training run would have saved ("learn"), instead of our frozen ones
+        x["learned"] = {k: v for k, v in json.loads((RUNS / "learn" / f"{j['period']}_s{j['seed']}_c0.json").read_text()).items() if k in ("cut", "threshold", "volatility")}
     out = RUNS / j["name"]
     out.mkdir(parents=True, exist_ok=True)
     stem = f"{j['period']}_s{j['seed']}_c{j['clock']}"
@@ -164,6 +166,12 @@ PLANS = {
     "long_d": [{"name": "long_d", "shorts": False, "attrs": OFF_S, "clocks": (0,)}],
     "parity_vt": [{"name": "par_vt", "attrs": OFF_S, "shorts": False, "spot": True, "fee": .001, "clocks": (0,)}],
     "learn": [{"name": "learn", "learn": True, "shorts": False, "attrs": OFF_S, "clocks": (0,)}],
+    "long_l": [{"name": "long_l", "learned": True, "shorts": False, "attrs": OFF_S, "clocks": (0,)}],
+    "switch": [{"name": f"sw_{n}", "attrs": a, "clocks": (0,), "seeds": (1,), "periods": ("y22_f01",)} for n, a in {
+        "base": {}, "crash": {"CRASH_HOLD": False}, "bear": {"BEAR_SCALE": 1.0}, "vol": {"VOL_TILT": False}, "maker": {"MK_ENTRY": False},
+        "long_stake": {"LONG_STAKE": 450.0}, "short_stake": {"SHORT_STAKE": 150.0}, "low": {"SHORT_LOW": .05}, "target": {"SHORT_TARGET": .06},
+        "stop": {"SHORT_STOP": .03}, "hours": {"SHORT_MAX_HOURS": 48}, "clock": {"SHORT_CLOCK": 2}, "sell": {"SELL_LONG_ON_SHORT_SIGNAL": True},
+        "no_long": OFF_L, "no_short": OFF_S}.items()],
     "shorts": [{"name": "shorts", "attrs": OFF_L, "clocks": ALL4, "seeds": (1,)}],
     "parity": [{"name": "par_he2s25", "attrs": OFF_S, "shorts": False, "spot": True, "fee": .001, "long": "he2s25", "clocks": (0,)}],
 }
