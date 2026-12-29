@@ -1,0 +1,32 @@
+{
+ "title": "121 does a short signal make a good exit for an open long?",
+ "date": "2026-12-29",
+ "user": "2026-12-29: 'would it be quick to study what happens if we sell an open long trade if there is a short buy signal? Isn't a short buy signal also an exit signal for the long?' and 'run it befor you start the spec'",
+ "label": "SCREEN on years already used; a good result is provisional",
+ "longs": "the long book he2s25 on Binance global spot candles, seeds 1 and 2, trades as backtested (2022, early, late), net by readout.net_global",
+ "shorts": "117's rule unchanged on the same ten coins (research/short_unseen/su.py): checks every four hours, clock times 0 to 3 averaged, 900 a short on 10,000",
+ "exit_rule": "at the first check strictly after a long opened, and before it closed, where the short signal is on, the long is sold at the open of that 15-minute spot bar, taker fee and spread paid",
+ "arms": {
+  "long": "longs as they are",
+  "exit": "longs with the exit rule, no shorts",
+  "wait": "both sides, one open trade per coin, first come first served: a short waits while a long is open, a long is skipped while a short is held",
+  "flip": "as wait, but a short signal sells the open long and opens the short",
+  "apart": "longs as they are plus the same short rule on 118's other coins (mean of its three ten-coin panels): the separate-coins design"
+ },
+ "comparisons": {
+  "same_age": "200 draws: for every long the exit rule closes, another random long of the same half, still open at the same age, is closed at that age instead",
+  "same_age_and_loss": "reported, not judged: the same, choosing among the ten longs nearest in open profit at that age, never itself. Shows whether the signal says more than 'this long is losing'"
+ },
+ "judged": {
+  "EXIT_HELPS": "exit beats long in 2022, early and late, in at least 3 of 4 clocks in early and in late, and beats at least 90 % of same_age draws in early and in late",
+  "EXIT_LEANS": "exit beats long in early and late, but another condition fails",
+  "EXIT_NO": "otherwise",
+  "design_SHARE": "EXIT_HELPS, flip beats wait in 2022, early and late, and flip is at least as good as apart in early and in late with a largest drawdown over 2022 to late no more than 2 points worse",
+  "design_APART": "otherwise"
+ },
+ "reported": "longs closed, their results at the close and if kept, first-check-after-a-change version (signal off at the last check before the long opened), by clock, drawdowns, cost at 0.2 % extra on the early close",
+ "instrument": "shorts alone and shorts waiting (no longs skipped) reproduce 119's published figures within 0.1; the rebuilt long result is within 5 bp of stake of the backtest for every trade; the spot bar exists for every early close; median gap between spot and futures open at early closes at most 0.2 %; at least 30 longs closed per clock in each period",
+ "seen_before": "117 to 119's figures; the clash table (shorts alone 49.3 / 25.4 / 7.5, waiting 22.3 / 22.5 / 2.1; 47 / 16 / 24 % of shorts open while a long is open). So the short half of flip against wait is largely known in advance; the effect on the longs is not. The model's own sell signal as an exit cost about 5 points (2026-09)",
+ "limits": "a long closed early frees its coin for another long, which this cannot show; longs are spot trades without funding, which would slightly favour closing early; shorts opened up to 2026-09-06 only, nothing from 2026-12-28 on is touched",
+ "errata": []
+}

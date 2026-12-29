@@ -1,0 +1,43 @@
+{
+ "alone": {
+  "y22": 49.26,
+  "early": 25.43,
+  "late": 7.52
+ },
+ "waits": {
+  "y22": 22.28,
+  "early": 22.5,
+  "late": 2.13
+ },
+ "largest_difference": 0.04,
+ "long_rebuild_worst_bp": 3.03,
+ "missing_spot_bars": 0,
+ "median_spot_futures_gap_pct": 0.07,
+ "longs_closed": {
+  "y22_seed1_clock0": 190,
+  "late_seed1_clock0": 163,
+  "early_seed1_clock0": 104,
+  "y22_seed1_clock1": 203,
+  "late_seed1_clock1": 183,
+  "early_seed1_clock1": 105,
+  "y22_seed1_clock2": 223,
+  "late_seed1_clock2": 182,
+  "early_seed1_clock2": 105,
+  "y22_seed1_clock3": 194,
+  "late_seed1_clock3": 191,
+  "early_seed1_clock3": 107,
+  "y22_seed2_clock0": 190,
+  "late_seed2_clock0": 163,
+  "early_seed2_clock0": 104,
+  "y22_seed2_clock1": 203,
+  "late_seed2_clock1": 183,
+  "early_seed2_clock1": 105,
+  "y22_seed2_clock2": 223,
+  "late_seed2_clock2": 182,
+  "early_seed2_clock2": 105,
+  "y22_seed2_clock3": 194,
+  "late_seed2_clock3": 191,
+  "early_seed2_clock3": 107
+ },
+ "pass": true
+}
