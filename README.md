@@ -16,6 +16,8 @@ Do not backtest only in bull markets (e.g., 2020). Include periods of poor perfo
 > 1. **Not enough depth in the order books** — most of the volatility (and therefore the tradeable signal) is concentrated in altcoins with thin volume, so realistic fills erode any edge you find in a backtest.
 > 2. **Shorting is not allowed on US exchanges** — the approaches that do look promising rely on leverage/shorting, which I can't run in the USA.
 >
+> If you live outside the US, see [Outside the US: Binance global](#outside-the-us-binance-global), where both walls are lower.
+>
 > More details are in the [US spot-market study](us_spot_market_study.md). For what does and does not move results, see
 > [What actually affects performance](#what-actually-affects-performance).
 
@@ -26,11 +28,11 @@ All strategies share a common framework for entry/exit processing, custom exits,
 
 Many of the strategies use Neural Networks (Machine Learning), which requires training the underlying models on lots of data. Even then, I had to implement Generative Adversarial Network (GAN) models to artificially enhance the data because there are simply not enough buy/sell signals to train the stategy models. Even then, many GAN variants do not result in realised improvements. Look in the GANs directory for more info.
 
-I have done a lot of satistical studies on indicators, coins, timeframes, order books, filling problems etc. Those findings are summarised [here](us_spot_market_study.md). The quick summary is that it is unlikely that I can do any better through improved algorithms/models because there just isn't any more information to extract from the data. However, there are approaches using leverage (shorting) that might work, but I can't run those in the USA (more info in the study).
+I have done a lot of satistical studies on indicators, coins, timeframes, order books, filling problems etc. Those findings are summarised [here](us_spot_market_study.md). The quick summary is that it is unlikely that I can do any better through improved algorithms/models because there just isn't any more information to extract from the data. However, adding shorts does look promising in backtests. I can't run those in the USA, but there is now a strategy for people who can: see [LongShort Family](#longshort-family).
 
 **Current plan and status:** [docs/PLAN.md](docs/PLAN.md) — what is being worked on now, the candidates waiting for fresh data, and how the project got here. Every study's verdict is in the [research log](docs/RESEARCH_LOG.md).
 
-**Binance global (backtest comparison, for readers outside the US):** [docs/BINANCE_GLOBAL.md](docs/BINANCE_GLOBAL.md) — the current books on Binance global prices and costs next to Kraken and binance.us. Backtests only.
+**Outside the US?** See [Outside the US: Binance global](#outside-the-us-binance-global) for how these strategies compare on Binance global, and for a strategy that both buys and shorts there. Backtests only.
 
 Note that, like the rest of the software world, I have been playing with agent-assisted coding, so some of the code might look a little strange. I added a file [AGENT_GUIDE.md](AGENT_GUIDE.md) that should be useful for agents (or humans) looking at the code.
 
@@ -97,6 +99,7 @@ tree -d -L 1
 ├── Funding
 ├── GANs
 ├── hyperopts
+├── LongShort
 ├── MLX
 ├── NNMT
 ├── NNNC
@@ -124,6 +127,7 @@ tree -d -L 1
 - _Basket_ — slow portfolio-rebalancing strategies that hold a basket of coins rather than trading signals (incl. `MomentumRegimeBasket15mFast`); see [Basket/README.md](Basket/README.md)
 - _Debug_ — debug/visualisation strategies (all begin with `Debug`)
 - _Funding_ — funding-rate carry strategy (`FundingCarry`)
+- _LongShort_ — one strategy that buys ten coins and shorts thirty others, for Binance global futures (`NNNC_LongShort`, derived from the NNNC family); see [LongShort Family](#longshort-family) and [LongShort/README.md](LongShort/README.md)
 - _NNMT_ — Neural Network Multi-Task classification strategies
 - _NNNC_ — Neural Network N-ary (trinary) classification strategies
 - _NNPredict_ — Neural Network regression strategies (the model predicts a future gain instead of a class); see [NNPredict Family](#nnpredict-family) and [NNPredict/README.md](NNPredict/README.md)
@@ -149,7 +153,7 @@ tree -d -L 1
 **Configuration, tooling and research**
 
 - _config_ — exchange-specific config files (replaces old per-exchange subdirectories)
-- _docs_ — study write-ups and guides (e.g. [docs/MODEL_CHECK.md](docs/MODEL_CHECK.md), [docs/EXIT_AND_BACKTEST_MECHANICS.md](docs/EXIT_AND_BACKTEST_MECHANICS.md))
+- _docs_ — study write-ups and guides (e.g. [docs/BINANCE_GLOBAL.md](docs/BINANCE_GLOBAL.md), [docs/MODEL_CHECK.md](docs/MODEL_CHECK.md), [docs/EXIT_AND_BACKTEST_MECHANICS.md](docs/EXIT_AND_BACKTEST_MECHANICS.md))
 - _evaluation_ — the walk-forward fold harness every experiment runs on (`run_folds.py`, fold plans in `evaluation/folds/`); see [evaluation/README.md](evaluation/README.md)
 - _hyperopts_ — custom hyperopt loss functions (copy to `user_data/hyperopts` to use)
 - _regime_ — the market-phase / regime studies and their entry gate; see [regime/README.md](regime/README.md)
@@ -177,6 +181,7 @@ _NOTES_:
 BaseStrategy(StrategyDiagnostics, IStrategy)                       (Framework/)
 ├── BaseNNStrategy(TrainingEngine, FeatureNormalizer, BaseStrategy)  (Framework/)
 │   ├── NNNCStrategy (NNNC/)        – N-ary (trinary) classifiers
+│   │   └── NNNC_LongShort (LongShort/) – NNNC longs plus rule-based shorts (futures)
 │   ├── NNMTStrategy (NNMT/)        – Multi-task classifiers
 │   ├── NNPredictStrategy (NNPredict/) – Regressors (predicted future gain); also mixes in EntryFrameworkMixin
 │   ├── NNAnomalyStrategy (Anomaly/) – Anomaly detection
@@ -207,13 +212,15 @@ I currently focus on strategies that revolve around one of several approaches:
 
 1. **Time-series prediction** — model expected price behaviour and compare to actual. Buy when the model projects a higher price (above a threshold), sell when it projects lower. Variants use Discrete Wavelet Transforms (DWT), FFTs, and Kalman filters. The DWT variants tend to perform best.
 
-2. **Neural network classification** — trinary classifiers (sell/hold/buy) based on technical indicators. Base class is `BaseNNStrategy` (`Framework/`); per-family subclasses live in `NNNC/` (N-ary), `NNMT/` (multi-task), `Anomaly/`, and `Sklearn/`. Models are trained over long periods and saved to `saved_data/<StrategyName>/`.
+2. **Neural network classification** — trinary classifiers (sell/hold/buy) based on technical indicators. Base class is `BaseNNStrategy` (`Framework/`); per-family subclasses live in `NNNC/` (N-ary), `NNMT/` (multi-task), `Anomaly/`, and `Sklearn/`. Models are trained over long periods and saved under `saved_data/` (see [Model Management](#model-management)).
 
 3. **Neural network regression** — predict the future gain itself (a continuous value) rather than a class, and enter when the prediction is strong and a trigger agrees. Lives in `NNPredict/` (`NNPredictStrategy`, also on `BaseNNStrategy`).
 
 4. **Anomaly detection** — train on historical "normal" (hold) data, then flag anomalous points (unusually high reconstruction error) as buy/sell candidates. Variants use `NNAnomalyClassifier` (autoencoder) and `NNGANomalyClassifier` (GANomaly).
 
-5. **Simple indicator strategies** — single-indicator or small-combination strategies in `SimpleStrategies/`. Each file is self-contained. I implemented these mostly to get a baseline for expected performance, but also to be able to visualise (through plots) how the various indicators behave so that I can use them in more complex strategies. Do not trade using these strategies!
+5. **Long and short together** — the neural-network longs plus a fixed shorting rule (no model) on other coins, in one wallet. Lives in `LongShort/`; needs a futures account outside the US.
+
+6. **Simple indicator strategies** — single-indicator or small-combination strategies in `SimpleStrategies/`. Each file is self-contained. I implemented these mostly to get a baseline for expected performance, but also to be able to visualise (through plots) how the various indicators behave so that I can use them in more complex strategies. Do not trade using these strategies!
 
 
 ## Why consistent gains are so hard on a US exchange
@@ -223,7 +230,7 @@ pessimism — it is the summary of a long, mostly-negative research program, wri
 [`us_spot_market_study.md`](us_spot_market_study.md), with the venue survey in
 [`regime/EXCHANGE_VENUES.md`](regime/EXCHANGE_VENUES.md).
 
-A real edge does exist here and is deployed. But four walls cap how much of it you can keep, and
+A real edge does exist here and runs in dry-run bots (no real money). But four walls cap how much of it you can keep, and
 they are made of constraints rather than randomness:
 
 **1. There is only so much signal in price data.** Hand-crafted indicators, an 85-indicator battery,
@@ -240,7 +247,9 @@ current acceptance window. Backtests that ignore fill realism flatter every thin
 **3. No shorting.** The genuinely attractive edges are market-neutral — long/short spreads whose
 alpha is hidden behind market beta. On long-only spot you inherit the beta and the thin alpha
 drowns in it. This is the single biggest structural difference between a US spot venue and the
-offshore leverage venues most published crypto research assumes.
+offshore leverage venues most published crypto research assumes. Shorting is not easy money either: of
+the shorting ideas tested here on Binance global data, most failed, and the one that passed is what
+[`LongShort/`](#longshort-family) uses.
 
 **4. You cannot measure small improvements, so you cannot reliably accumulate them.** This is the
 subtlest wall and the one that most often fools people. Because walls 2 and 3 force tight entry
@@ -276,13 +285,38 @@ $100k a month, but its thin books make trades of that size hard to fill. Backtes
 
 - Best Binance.US book at the new fees: 24.6 / 6.7, *before* spread and price impact (it was 39.9 / 20.4 at 0.10 %).
   The reference book falls to 9.0 / −1.0.
-- Best Kraken book, with fees, spread and fill limits included: 19.3 / 6.9, or 22.2 / 8.0 with a $25k wallet. This is
-  provisional until its blind test in 2027.
+- Kraken book with volatility sizing, with fees, spread and fill limits included: 19.3 / 6.9, or 22.2 / 8.0 with a $25k
+  wallet. A version with stronger sizing (study 104) has since done better, 25.1 / 11.2 against 20.9 / 7.5 before fill
+  limits. Both are provisional until their blind test in 2027.
 
 So the late half is about level even before Binance.US's spread is counted, and neither venue is an easy win. Details:
 study 098 in the [research log](docs/RESEARCH_LOG.md). The other US venues each failed on a missing feature or on ZEC
 coverage when surveyed in September ([survey](regime/EXCHANGE_VENUES.md)).
 
+
+### Outside the US: Binance global
+
+I can't trade Binance global from the US, so everything here is a backtest on its public price data. I will not have live results.
+
+**The Kraken books do better there**, mostly because fees are lower ([full report](docs/BINANCE_GLOBAL.md), spot prices).
+The two binance.us books do not carry over as well: they lost 31 % and 55 % there in 2022. In % a year on a $10k wallet, after costs, *early* = 2023-24, *late* = 2025-26:
+
+| Book | Binance global, early / late | Kraken, early / late | 2022, Binance global / Kraken |
+|---|---|---|---|
+| Kraken baseline (`g03`) | 31.1 / 14.5 | 11.3 / −1.6 | −14.5 % / −46.9 % |
+| + crash hold, maker entries, smaller stakes in a bear market | 32.6 / 12.1 | 13.5 / 3.4 | −7.4 % / −13.5 % |
+| + maker exits and stronger volatility sizing | 43.9 / 23.7 | 25.1 / 11.2 | −4.0 % / −11.4 % |
+
+**Adding shorts does better again.** On Binance global futures, without leverage (study 122):
+
+| | 2022 | Early | Late | Largest fall |
+|---|---|---|---|---|
+| Longs and shorts together | +46.5 % | +57.0 | +19.5 | 12.2 % |
+| Longs alone | −3.0 % | +33.3 | +12.3 | 11.1 % |
+
+Treat these as provisional. All of these years had been studied before, and the late half leans on one month: without
+October 2025, longs and shorts together make 6.8 % a year. A paper test on new days started on 28 December 2026, with a
+preliminary look in April 2027 and the first full reading in July. To run it yourself, see [LongShort Family](#longshort-family).
 
 ### What actually affects performance
 
@@ -292,14 +326,15 @@ evidence for most rows is in the [research log](docs/RESEARCH_LOG.md). *Early* =
 
 | Factor | Effect here | Evidence |
 |---|---|---|
-| **Market regime** | Very large | The current Kraken candidate book makes 16.0 %/yr early, 3.6 %/yr late, and loses about 14 % in 2022 |
+| **Market regime** | Very large | The Kraken book with maker entries and exits, before volatility sizing, makes 16.0 %/yr early, 3.6 %/yr late, and loses about 14 % in 2022 |
 | **Fees and fill type** | Very large | The same book earns about 14 %/yr late before costs; costs take about 10 of that |
 | **Entry gates** | Large | Keeping the quality guards (volume, ADX, ATR, band width) was worth +18.5 points in one study |
 | **Exit mechanics** | Large | Turning off a trailing stop that was applied twice: +4.5 points on NNNC, +12 on NNMT |
-| **Position sizing** | Medium to large, unconfirmed | Using the ARO model to set stakes: +8.5 points on the same entries, but only a tie on the first blind fold. Larger stakes on more volatile entries: +4.9 / +3.9 points a year on Kraken (early / late), provisional |
+| **Position sizing** | Medium to large, unconfirmed | Using the ARO model to set stakes: +8.5 points on the same entries, but only a tie on the first blind fold. Larger stakes on more volatile entries: +4.9 / +3.9 points a year on Kraken (early / late), and a stronger version +4.2 / +3.7 more, provisional |
+| **Adding shorts** (Binance global only) | Large, unconfirmed | Next to the longs: +49.6 points in 2022, +23.8 / +7.3 points a year (early / late). Other shorting ideas mostly failed |
 | **Exchange data, liquidity** | Medium | Limits stake size; about half the 15m bars are filler on several binance.us pairs. Sizing on order-book depth: +12 points, not a blind test |
 | **Exit parameters** | Small to medium | Most stop tuning found nothing. A model that decides when to hold past the take-profit: +1.6 / +1.3 points a year (early / late), provisional |
-| **Pair choice** | No gain found | On binance.us, newly selected pairs failed in the late half; on Kraken, the liquid pairs not yet traded earned early (about +17 %/yr) and lost late (about −3.5) |
+| **Pair choice** | No gain found | On binance.us, newly selected pairs failed in the late half; on Kraken, the liquid pairs not yet traded earned early (about +17 %/yr) and lost late (about −3.5). The most volatile liquid pairs, with retrained models: 23.6 early but only 0.4 late |
 | **Labels** | Usually small | A fix that added 77 % more labels left the trades identical in two of three windows. A higher label threshold helped the late half on Kraken (+2.6 to +3.7 points a year) |
 | **Indicators** | Small | Going from 24 to 17 features cost nothing in validation; 17 new inputs added nothing stable |
 | **Model architecture** | Very small | The top 13 model types tied |
@@ -341,7 +376,7 @@ zsh user_data/strategies/scripts/test_strat.sh -n 720 -o 30 Framework CreateScal
 
 Scaler files are stored in `saved_data/`.
 
-It turns out that normalization of data is very, very important for any kind of model-based strategy. The data passed to the models cannot have pair-specific data (like price or volume), and the data must be consistently scaled across pairs. Because of this, I spent a lot of time tweaking which indicators are passed into the models. Also, using several indicators which essentially have the same information confuses the models, so I have trimmed down redundant indicators where possible. If you are interested, look at DebugAnalyseDf to see how I assess the indicators.
+It turns out that normalization of data is very, very important for any kind of model-based strategy. The data passed to the models cannot have pair-specific data (like price or volume), and the data must be consistently scaled across pairs. Because of this, I spent a lot of time tweaking which indicators are passed into the models. Also, using several indicators which essentially have the same information confuses the models, so I have trimmed down redundant indicators where possible. If you are interested, look at `Debug/DebugDfAnalyse.py` to see how I assess the indicators.
 
 So, do *not* just blindly throw indicators into the dataframe, it will mess up the models. Also, if you do add anytghing, you will need to update the notrmalization code, regenerate the scalers and retrain the GAN and strategy models.
 
@@ -355,7 +390,7 @@ Strategies consume a GAN by setting `gan_type = GANType.X` on the class.  The ba
 
 Internally, every GAN type is wrapped by a `GANBackend` subclass (in `GANs/backends/`) so the `fit / generate / save / load` lifecycle is uniform across types and across MLX/TF backends.  Adding a new variant of an existing type is a one-class change in `GANs/`; adding a genuinely new GAN type means a new `GANBackend` in `GANs/backends/`.  See `GANs/README.md` for backend details and `GANs/tests/` for the contract tests.
 
-**Multi-task caveat:** extensive testing found that GAN augmentation does *not* improve the multi-task (NNMT) strategies — it ties or loses in every configuration I tried (fidelity fixes, entropy selection, moment-matching, conditioning cleanup). It's a utility problem, not a fidelity one. Single-task (NNNC) augmentation still helps. The mechanistic write-up is in `GANs/README.md`.
+**Multi-task caveat:** extensive testing found that GAN augmentation does *not* improve the multi-task (NNMT) strategies — it ties or loses in every configuration I tried (fidelity fixes, entropy selection, moment-matching, conditioning cleanup). It's a utility problem, not a fidelity one. For single-task (NNNC) models, the later re-tests found no clear difference either way. The mechanistic write-up is in `GANs/README.md`.
 
 ### NNNC Family
 
@@ -363,7 +398,7 @@ Internally, every GAN type is wrapped by a `GANBackend` subclass (in `GANs/backe
 
 | Variant             | Architecture            |
 |---------------------|-------------------------|
-| `NNNC_Strategy`     | Base (MLP)              |
+| `NNNCStrategy`      | Base (MLP)              |
 | `NNNC_CGP`          | Base, with CTAB-GAN+ enhancement |
 | `NNNC_CGP_LSTM2`    | LSTM                    |
 | `NNNC_CGP_GRU`      | GRU                     |
@@ -383,6 +418,21 @@ It beats the width book by +8.5 pp on the same trades (provisional). New NNNC ex
 against it, and `research/live_pnl/live_fold.py` builds a cs_aro live fold by default (`--book aro`
 for the plain model book). The larger-stake variant `cs_aro_all3k` scores higher in backtests but is
 not the default until slippage is measured (feature 036). See `AGENT_GUIDE.md`, "Current state".
+
+### LongShort Family
+
+`LongShort/` holds one strategy, `NNNC_LongShort`, built on the NNNC reference book. It trades **Binance global USDT
+futures** without leverage, so it can't be used from the US.
+
+- **Longs:** ten coins, with the NNNC entry rules, model and exits, using the best settings found so far.
+- **Shorts:** thirty other coins, by a fixed rule without a model: short a coin that is near its 7-day low and still
+  falling, then close it 8 % lower, 4 % higher, or after five days.
+- **One wallet:** each coin belongs to one side only, and whichever trade comes first gets the money.
+
+It learns its own thresholds when you train it, so you can download data, train and run it by following
+[LongShort/README.md](LongShort/README.md). Expect less than the backtest figures above: on the long side alone, learned
+thresholds made 20.7 % a year in the late half where my hand-set ones made 30.4 %. I could not test a dry run, because
+Binance global blocks access from here. The design is in `specs/122-long-short-class/`.
 
 ### NNMT Family
 
@@ -414,8 +464,8 @@ units, clipped and scaled to ±1) over a horizon `H`, not a sell/hold/buy class.
     in both eras (rank IC ≈ 0.06–0.07 vs the realised 16-bar return; the top prediction decile clears 10 bp in both)
     but a linear model and a small tree on the same inputs match it (`MODEL_FAIL` by the pre-registered bar). A
     follow-up diagnosis found the entry's rolling-z buy rule keeps the *weaker* half of the model's best bars and the
-    exits give back ~18 bp/trade versus a 16-bar hold; arms testing a fixed-cut entry and a 16-bar exit are running
-    (`research/entry_q90/`).
+    exits give back ~18 bp/trade versus a 16-bar hold. A fixed-cut entry (q90) then passed in the late half but was not
+    significant early, and waits for a blind test in 2027 (`research/entry_q90/`).
 
 ### Model check (any family)
 
@@ -456,7 +506,8 @@ Do **not** put API keys or passwords in any of these files. Keep those in a sepa
 
 ### Configuration for Short Strategies
 
-*_Note_*: I can no longer access short data from the US, so I can no longer verify these work. Sorry!
+*_Note_*: I can't trade futures from the US, so I can't verify the older short configs. Sorry! The maintained option is
+`NNNC_LongShort` with `config/config_longshort.json` (see [LongShort Family](#longshort-family)), which I can only backtest.
 
 Short trading requires futures mode. Add to your config:
 
@@ -474,7 +525,7 @@ freqtrade list-pairs --exchange <directory> --trading-mode futures
 Filter to USDT pairs with leverage > 1:
 
 ```
-freqtrade list-pairs --exchange binanceus --trading-mode futures | grep USDT | awk '$16>1 {print "\""$4"\","}'
+freqtrade list-pairs --exchange binance --trading-mode futures | grep USDT | awk '$16>1 {print "\""$4"\","}'
 ```
 
 ## Downloading Test Data
@@ -589,6 +640,7 @@ Custom loss functions are in the `hyperopts/` directory. Copy them to `<freqtrad
 | `WinHyperOptLoss`             | Optimises primarily on Win/Loss ratio                                        |
 | `MarketHyperOptLoss`          | Win/Loss-based loss adjusted for market conditions                           |
 | `MedianProfitHyperOptLoss`    | Optimises on median profit per trade (more robust to outliers)               |
+| `WalletCalmarHyperOptLoss`    | Return against drawdown of the whole wallet; for the basket strategies       |
 
 All functions require a minimum number of trades and a minimum win/loss ratio. I generally use `ExpectancyHyperOptLoss`.
 

@@ -442,6 +442,8 @@ user_data/strategies/
 ├── NNPredict/           ← Regression strategies (continuous future_gain
 │                          target → rolling-quantile signal). Keras / MLX /
 │                          Ridge regressor backends.
+├── LongShort/           ← NNNC_LongShort: NNNC longs plus rule-based shorts, Binance
+│                          global futures (study 122; LongShort/README.md)
 ├── Anomaly/             ← Anomaly Detection strategies (autoencoder + GANomaly)
 ├── Sklearn/             ← sklearn classifier strategies (RandomForest, XGBoost, …)
 │                          inherit from BaseNNStrategy via SklearnStrategy
