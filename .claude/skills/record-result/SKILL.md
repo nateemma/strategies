@@ -51,11 +51,21 @@ If the result taught something portable (an instrument trap, a placebo design fl
 - republish the artifact from `docs/plan-page.html` (the same artifact URL as in `scripts/plan_md.py` PAGE_URL).
 The repo is public: plain words, no pids, account or personal details, the same rules as the research log.
 
-## 7. Push (owner's standing approval, 2026-12-16)
+## 7. README and agent guide check
+The README and `AGENT_GUIDE.md` are not generated, so their claims go stale. After every verdict:
+- search both for the study's book, family and topic (`grep -n`), and correct any claim, figure, "best book", or "is running" note
+  that the result overtakes. Quote numbers from the verdict file and keep the word provisional where it applies;
+- README: "What actually affects performance", "Outside the US: Binance global", the venue comparison, and the family's own section.
+  A new family or top-level folder also goes in the directory list, class hierarchy and family sections;
+- `AGENT_GUIDE.md`: "Current state" and its date: candidates, blind-test dates, bots, and what not to repeat;
+- check that links and `#anchors` still resolve. Commit both by path: `git commit -m "README: <study>" -- README.md AGENT_GUIDE.md`.
+If nothing in either file is affected, change nothing and say so in the report.
+
+## 8. Push (owner's standing approval, 2026-12-16)
 After the research log, plan page and outputs are committed: check `git log --oneline origin/master..master` lists
 only what you expect, scan the outgoing diff for secrets (`git diff origin/master master | grep -iE "secret|api[_-]?key|password|PRIVATE KEY|@gmail"`;
 empty `jwt_secret_key` fields are fine), then `git push origin master`. Do not push if the scan finds anything or the
 outgoing commits include something unexpected; tell the owner instead. The repo is public.
 
-## 8. Report
+## 9. Report
 Tell the user the result in plain terms (both halves, tier, the cash floor per half, what's next), the commit hash and that it was pushed.

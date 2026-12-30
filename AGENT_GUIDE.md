@@ -26,7 +26,8 @@ gap, add a pointer to this file.
 
 | Question | Look in |
 |---|---|
-| What has been tried, and what was the verdict? | `specs/NNN-*/report.md` (features 021–031); `research/<study>/report.md` or `findings.md` (studies, and features 032 onward); `regime/*.md` and `regime/VERDICT.md` (single-window studies, Sept 2026: the method is superseded, the mechanism findings still hold) |
+| What has been tried, and what was the verdict? | **`docs/RESEARCH_LOG.md`** (one line per study, newest first). Older detail: `specs/NNN-*/report.md` (features 021–031); `research/<study>/report.md` or `findings.md` (studies, and features 032 onward); `regime/*.md` and `regime/VERDICT.md` (single-window studies, Sept 2026: the method is superseded, the mechanism findings still hold) |
+| What is planned, waiting or next? | `docs/PLAN.md`; `docs/BACKLOG.md` |
 | Why was it designed that way? | `specs/NNN-*/spec.md`, `plan.md`, `research.md` (decisions and rejected alternatives), `tasks.md` |
 | What exactly was pre-registered for a study? | `research/<study>/preregistration.json` / `.md` (rules, cutoffs, amendments) |
 | How do entries, exits, stops and freqtrade's backtester really behave? | `docs/EXIT_AND_BACKTEST_MECHANICS.md` |
@@ -39,42 +40,55 @@ gap, add a pointer to this file.
 | Which entry triggers exist? | `research/outcomes/triggers.py` (the registry) |
 | Market depth, liquidity, venues | `us_spot_market_study.md`; `regime/LIQUIDITY_STUDY.md`; `regime/EXCHANGE_VENUES.md` |
 | GAN augmentation results | `docs/GAN_SCORECARD.md`; `GANs/` |
+| Binance global, and trading both long and short | `docs/BINANCE_GLOBAL.md`; `LongShort/README.md` |
 | Human-facing overview | `README.md` |
 
 ---
 
-## Current state (2026-11-10)
+## Current state (2026-12-29)
 
-- **2026-11-10: 051 (non-price regime gate) is NO_CANDIDATE.** It tested 12 pre-registered positioning, order-flow,
-  sentiment, liquidity and macro gates plus a composite on the width book. Every gate that avoids 2022 losses forgoes as
-  much in 2023–26. 2022 is the only hostile bear: in B25 (2025-10..2026-07, BTC −54%) the book made +328.
-  `research/nonprice_gate/dataset.py` is a reusable causal market-regime table.
-- **2026-11-10: the offline indicator studies (045–050) are done.** 050 (Koopman / DMD) found nothing either. 049 (state-space filters) found nothing, and its
-  decile-stratified test also flags 046's burst as partly a return proxy.
-- **045–048 detail:** (rows in the table below).
-  - **No live lead.** The burst sizer (046) is weakened: it failed the forward window (048) and 049's decile-stratified test.
-  - **Detail:** the dymi_period burst sizer (046) passed in-sample: +12 pp over w_free at base 150 / wallet 2500,
-    both halves, beats the placebo, 2022 +9.8. It is PROVISIONAL: its blind forward window (048, 2026-09-07..11-10)
-    was INCONCLUSIVE, and the burst advantage did not show there.
-  - **Nothing else:** crossing events (047) and indicator futures (045) found nothing beyond the trade's own return.
-  - **Don't repeat these screens on the same inputs;** new leads need new information.
-  - **Suspension:** the user lifted the suspension for 046 and its follow-ups only. Everything else below still holds.
-- **2026-11-08: NNNC and NNMT work is SUSPENDED until the 036 cost gate opens** (`research/live_pnl/gate.json`).
-  - **Recording continues:** the live bot and the daily cron keep running.
-  - **Post-model stake rules on `cs_aro` are exhausted:** the rules sandbox rounds 1–11 are in `research/rules_sandbox/nnnc_first_uses.md`, with 43 rules tried and nothing adopted. The best is the breadth guard `NNNC_CS_ARO_RVB`, at about 0.7%/yr, PROVISIONAL.
-  - **2022 can't be fixed through stake size:** cs_aro loses 11.7% there, about half its trades sit at the fillable cap, and the breadth guard is on at 72–92% of entries.
-  - **The lead:** `cs_aro_all3k` makes about 105 pp net (~29%/yr) under a rough, descriptive cost check against 114 gross (`research/live_pnl/report.md`).
-  - **On return:** fit the pre-registered cost model, re-state `cs_aro` / `all3k` / the liquidity arms, run capacity; then an entry-side bear fix from new information.
-- **Live (two dry-run bots, no real money):**
-  - the momentum basket (`Basket/`, `config/config_mom_dryrun_15m.json`, port 8080). Never kill
-    it (see Operational rules);
-  - **since 2026-10-16, the NNNC control (feature 036):** class `NNNC_LIVE_live1_REC` (ARO trained
-    to 2026-10-16, threshold applied as 0.78), `config/config_live_nnnc.json`, port 8081, database
-    `tradesv3.live_nnnc.sqlite`. Control it only through
-    `zsh user_data/strategies/scripts/live_nnnc.sh start|stop|status` (repo root), which signals
-    only its own pid. It records orders, fills, exits, signals and order-book depth to
-    `user_data/data/live_nnnc/<run_id>/` (never committed). The model's record and the retrain
-    procedure are in `research/live_pnl/live_models.json` and `report.md`.
+**For anything newer than this section, read `docs/RESEARCH_LOG.md` (every verdict, newest first), `docs/PLAN.md` (plan and
+candidates) and `docs/BACKLOG.md` (what is next and what is waiting).** Figures are % a year on a 10,000 wallet, early
+(2023-24) / late (2025-26), from backtests after costs unless stated.
+
+- **Goals for a book (spec 077):** beat cash by at least 3 points a year in each half (floor 8.03 / 6.90); lose at most 15 % in
+  2022 with a drawdown of at most 25 %. A change is kept only if it beats its comparator in both halves.
+- **Main line: Kraken.** US order books on binance.us proved too thin, and its fees rise on 2027-01-15. The Kraken book is built
+  in steps, all on model `g03` (label threshold 0.03):
+
+  | Book | Early / late | 2022 | Status |
+  |---|---|---|---|
+  | `g03` | 11.3 / −1.6 | −46.9 % | baseline |
+  | HE2 + S25: crash hold (082), maker entries, quarter stakes while BTC is below its 200-day average | 13.5 / 3.4 | −13.5 % | kept |
+  | + maker exits (086) | 16.0 / 3.6 | −13.8 % | kept |
+  | + volatility sizing (096) | 20.9 / 7.5 | −12.9 % | kept, provisional |
+  | + stronger volatility sizing (104) instead | 25.1 / 11.2 | −11.4 % | best Kraken book, provisional; nearly all of its late gain over 096 is the October 2025 crash |
+
+- **Binance global (backtests only; the owner is in the US and cannot trade it):** the Kraken books do better there, mostly through
+  lower fees (085, `docs/BINANCE_GLOBAL.md`).
+- **Long and short in one strategy (122, `LongShort/`, `NNNC_LongShort`):** Binance global futures, ten coins bought with the NNNC
+  book, thirty others shorted by a fixed rule. CANDIDATE, provisional: 57.0 / 19.5, 2022 +46.5 %; without October 2025 the late half
+  is 6.8. The short rule came from 117 to 119; other shorting ideas (106, 108 to 113, 115) failed or were not confirmed. Shorts
+  only ever on Binance global.
+- **Blind tests. Do not compute any profit or loss on these days before the date given:**
+  - Kraken fold f16 (2026-12-07 to 2027-02-14): not before 2027-02-15 (`research/kraken_hold/preregistration.json`, amendments 6 to 13).
+  - Paper forward tests on days from 2026-12-28: 110, 114 and 120 not before 2027-07-05; 123 (the long/short strategy) has a
+    preliminary reading on 2027-04-05 that decides nothing, then 2027-07-05. Final readings 2028-01-05.
+- **binance.us NNNC and NNMT work is SUSPENDED until the 036 cost gate opens** (`research/live_pnl/gate.json`, about 2027-01-08).
+  `cs_aro_all3k` is the best book there; its results at the new fees are in study 098.
+- **What not to repeat on the same inputs:** indicator, crossing, state-space and Koopman screens (045 to 050), regime gates (051, 075,
+  076, 084, 092, 100, 101), crash-entry limits (079 to 081), anomaly scores (094, 095), cost-aware entries (103), crowd
+  attention (105), other pair lists (097, 107). New leads need new information.
+- **Dry-run bots (no real money). Never stop, restart or reconfigure them; each script signals only its own process:**
+  - the momentum basket (`Basket/`, `config/config_mom_dryrun_15m.json`, port 8080);
+  - the binance.us NNNC control (036): `NNNC_LIVE_live1_REC`, `config/config_live_nnnc.json`, port 8081,
+    `scripts/live_nnnc.sh start|stop|status`. It records orders, signals and order-book depth to
+    `user_data/data/live_nnnc/<run_id>/` (never committed); details in `research/live_pnl/report.md`;
+  - Kraken `g03`: `config/config_kraken_dryrun.json`, port 8082, `scripts/kraken_dryrun.sh`;
+  - Kraken HE2 + S25 + maker exits: `config/config_kraken_dryrun_he2s25mx.json`, port 8083, `scripts/kraken_dryrun_he2s25mx.sh`.
+
+**The NNNC model and its defaults** (from October and November; still in force):
+
 - **NNNC defaults adopted by experiment:** stop-loss grace 24 h (was 6.5 h); the in-profit
   held-pair add (`HELD_PAIR_ADD = {"in_profit_only": True}`, feature 031). The ATR take-profit
   (`take_profit_atr_mult`, feature 028) exists as a default-off switch.
@@ -101,9 +115,9 @@ gap, add a pointer to this file.
   `wf_aro_g24`). GBR (`NNNC_GbbRaw_Open`, control `fs_gbr_gr`) is the usual replication.
 - **NNMT (feature 040, 2026-10-24):** framework-parity port done, no default changed; candidates for the user are the 24 h grace on NNMT and `tr_scale` (regime-transition exposure scaling) on `cs_aro` (`research/nnmt/report.md` §12).
 - **Results are PROVISIONAL.** The data has no distant era (see Walk-forward folds), so nothing
-  has been recorded as a finding; confirmation routes are folds after 2026-09-07 or dry-run.
+  has been recorded as a finding; confirmation routes are the blind tests above and the dry-run bots.
 
-Recent features, newest first (each `specs/NNN-*` or the named `research/` directory):
+Features 021 to 053, newest first (each `specs/NNN-*` or the named `research/` directory). Later studies are in `docs/RESEARCH_LOG.md`:
 
 | # | topic | outcome |
 |---|---|---|

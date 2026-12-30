@@ -21,7 +21,9 @@ Do not backtest only in bull markets (e.g., 2020). Include periods of poor perfo
 > More details are in the [US spot-market study](us_spot_market_study.md). For what does and does not move results, see
 > [What actually affects performance](#what-actually-affects-performance).
 
-Having said that, most of the strategies here are profitable, just nowhere near market returns (buy & hold). There is one strategy that is consisently profitable over long periods (years): MomentumRegimeBasket15mFast (in the Basket directory). However, it is a wild ride, since it really only trades during bull and sideways markets and can have a month with scary losses. Over the timeframe of years it is consistently above market returns.
+Having said that, the better strategies here are actually fairly good, just not great. In backtests after costs, the best one for a US exchange (Kraken) makes about 25 % a year in 2023-24 and 11 % a year in 2025-26, where cash paid 4 to 5 %. It lost about 11 % in 2022, when Bitcoin lost 64 %. These figures are provisional until new data confirms them.
+
+Don't expect to beat simply holding coins in a bull market: Bitcoin rose almost sixfold from January 2023 to December 2024. The advantage shows when the market falls. Many of the other strategies here are experiments, and some of them lose money, so check a family's status notes before using it.
 
 
 All strategies share a common framework for entry/exit processing, custom exits, and stop-loss logic. There is also a consistent approach to normalization of data. The base framework lives in the _Framework_ directory.
@@ -124,7 +126,7 @@ tree -d -L 1
 **Strategies**
 
 - _Anomaly_ — anomaly-detection strategies (autoencoder + GANomaly variants)
-- _Basket_ — slow portfolio-rebalancing strategies that hold a basket of coins rather than trading signals (incl. `MomentumRegimeBasket15mFast`); see [Basket/README.md](Basket/README.md)
+- _Basket_ — slow portfolio-rebalancing strategies that hold a basket of coins rather than trading signals; see [Basket/README.md](Basket/README.md)
 - _Debug_ — debug/visualisation strategies (all begin with `Debug`)
 - _Funding_ — funding-rate carry strategy (`FundingCarry`)
 - _LongShort_ — one strategy that buys ten coins and shorts thirty others, for Binance global futures (`NNNC_LongShort`, derived from the NNNC family); see [LongShort Family](#longshort-family) and [LongShort/README.md](LongShort/README.md)
