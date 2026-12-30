@@ -55,10 +55,12 @@ The repo is public: plain words, no pids, account or personal details, the same 
 The README and `AGENT_GUIDE.md` are not generated, so their claims go stale. After every verdict:
 - search both for the study's book, family and topic (`grep -n`), and correct any claim, figure, "best book", or "is running" note
   that the result overtakes. Quote numbers from the verdict file and keep the word provisional where it applies;
-- README: "What actually affects performance", "Outside the US: Binance global", the venue comparison, and the family's own section.
-  A new family or top-level folder also goes in the directory list, class hierarchy and family sections;
+- README: "Highlights" (it repeats figures from below), "How good are the strategies?", "What actually affects performance", "Outside
+  the US: Binance global", "Which US venue?" and the family table. A new family also goes in that table and in
+  `docs/ARCHITECTURE.md` (class hierarchy, and the status notes of the neural families). Keep the README short: how-to goes in
+  `docs/USAGE.md`, detail in `docs/ARCHITECTURE.md` or the family's own README;
 - `AGENT_GUIDE.md`: "Current state" and its date: candidates, blind-test dates, bots, and what not to repeat;
-- check that links and `#anchors` still resolve. Commit both by path: `git commit -m "README: <study>" -- README.md AGENT_GUIDE.md`.
+- check that links and `#anchors` still resolve. Commit both by path: `git commit -m "README: <study>" -- README.md AGENT_GUIDE.md docs/USAGE.md docs/ARCHITECTURE.md`.
 If nothing in either file is affected, change nothing and say so in the report.
 
 ## 8. Push (owner's standing approval, 2026-12-16)

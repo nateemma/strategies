@@ -41,7 +41,7 @@ gap, add a pointer to this file.
 | Market depth, liquidity, venues | `us_spot_market_study.md`; `regime/LIQUIDITY_STUDY.md`; `regime/EXCHANGE_VENUES.md` |
 | GAN augmentation results | `docs/GAN_SCORECARD.md`; `GANs/` |
 | Binance global, and trading both long and short | `docs/BINANCE_GLOBAL.md`; `LongShort/README.md` |
-| Human-facing overview | `README.md` |
+| Human-facing overview | `README.md` (highlights and findings); `docs/USAGE.md` (how to run things); `docs/ARCHITECTURE.md` (classes, models, scalers, GANs, neural families) |
 
 ---
 
