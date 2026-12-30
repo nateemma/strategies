@@ -137,7 +137,7 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
 </div>
 
 <script id="plan-data" type="application/json">{
- "asOf": "29 Dec 2026",
+ "asOf": "30 Dec 2026",
  "commit": "352b9178",
  "lede": "Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.",
  "draft": "DRAFT PLAN, 16 Dec. The history, status and candidates are from the research log. The plan itself is a proposal until the owner settles three questions: (1) the end state (the cash floor, spec 077, is now the minimum): live trading with real money on Kraken, at what size and by when? (2) which track is the main line and which are side bets? (3) what result would stop or switch a track?",
@@ -421,6 +421,10 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
   }
  ],
  "recent": [
+  {
+   "date": "30 Dec",
+   "text": "The Binance.US, NNMT and NNPredict width books are now one strategy each that anyone can train and run (125). They repeat all 76 recorded runs. With the numbers they learn themselves they make 51.3 / 20.0, 22.8 / 11.1 and 17.2 / 6.8 %/yr early / late at 0.1 % a side. That is too optimistic from 15 January 2027, when Binance.US raises its fees: the hand-set NNNC book then makes 24.6 / 6.7, just under the cash floor. It also lost 29.4 % in 2022, twice our limit. Kraken stays the main line."
+  },
   {
    "date": "29 Dec",
    "text": "The best Kraken book is now one strategy that anyone can train and run (124, NNNC_Kraken). It repeats 3,784 of 3,790 recorded trades. With the numbers it learns itself it makes 24.6 / 8.6 %/yr early / late, against 25.1 / 11.2 with hand-set ones, and loses 10.4 % in 2022. The cash floor is met, but without October 2025 the late half is 6.0 %/yr, just under it. Building it uncovered a bug: a running dry-run bot read today's Bitcoin regime as not bear. Fixed; backtests are not affected."

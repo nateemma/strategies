@@ -67,6 +67,8 @@ candidates) and `docs/BACKLOG.md` (what is next and what is waiting).** Figures 
 - **The best Kraken book as one strategy (124, `NNNC/NNNC_Kraken.py`, `config/config_kraken_book.json`):** learns its own cut, threshold
   and volatility reference at training and runs in a dry run. 24.6 / 8.6, 2022 −10.4 %; without October 2025 the late half is 6.0. Steps
   in `NNNC/README.md`. The running bots do not use it.
+- **The binance.us width books as strategies (125):** `NNNC_BinanceUS` 51.3 / 20.0 (2022 −29.4 %), `NNMT_Width` 22.8 / 11.1, `NNPredict_Width`
+  17.2 / 6.8, all with learned numbers at 0.1 % a side. Too optimistic once Binance.US raises its fees on 2027-01-15 (098). Steps in the family READMEs.
 - **Binance global (backtests only; the owner is in the US and cannot trade it):** the Kraken books do better there, mostly through
   lower fees (085, `docs/BINANCE_GLOBAL.md`).
 - **Long and short in one strategy (122, `LongShort/`, `NNNC_LongShort`):** Binance global futures, ten coins bought with the NNNC

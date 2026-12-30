@@ -230,10 +230,10 @@ Many of the strategies use Neural Networks (Machine Learning), which requires tr
 
 | Family | What it does | More |
 |---|---|---|
-| _NNNC_ | Neural network that classifies each candle as sell, hold or buy, from technical indicators. The main line of work: the Kraken and Binance.US books are built on it. `NNNC_Kraken` is the best Kraken book in one strategy, ready to train and run | [README](NNNC/README.md), [details](docs/ARCHITECTURE.md#nnnc-family) |
+| _NNNC_ | Neural network that classifies each candle as sell, hold or buy, from technical indicators. The main line of work: the Kraken and Binance.US books are built on it. `NNNC_Kraken` is the best Kraken book in one strategy, ready to train and run; `NNNC_BinanceUS` is the Binance.US one | [README](NNNC/README.md), [details](docs/ARCHITECTURE.md#nnnc-family) |
 | _LongShort_ | NNNC longs plus rule-based shorts in one wallet, for Binance global futures | [below](#longshort-family), [README](LongShort/README.md) |
-| _NNMT_ | Multi-task neural network that predicts several things at once. Trails NNNC | [README](NNMT/README.md), [details](docs/ARCHITECTURE.md#nnmt-family) |
-| _NNPredict_ | Neural network that predicts the future gain itself instead of a class. Loses money on its own | [README](NNPredict/README.md), [details](docs/ARCHITECTURE.md#nnpredict-family) |
+| _NNMT_ | Multi-task neural network that predicts several things at once. Trails NNNC. `NNMT_Width` is ready to train and run | [README](NNMT/README.md), [details](docs/ARCHITECTURE.md#nnmt-family) |
+| _NNPredict_ | Neural network that predicts the future gain itself instead of a class. Loses money on its own, except in backtests that trade only wide price swings (`NNPredict_Width`, before Binance.US's fee rise) | [README](NNPredict/README.md), [details](docs/ARCHITECTURE.md#nnpredict-family) |
 | _Anomaly_ | Learns what "normal" looks like, then flags unusual points as buy or sell candidates | [README](Anomaly/README.md), [details](docs/ARCHITECTURE.md#anomaly-family) |
 | _SimpleTrigger_ | Trigger rules without a model (e.g. the `gbb` Bollinger reversion trigger) on the shared entry framework. The baseline every model strategy must beat | [README](SimpleTrigger/README.txt) |
 | _SimpleStrategies_ | One or a few indicators per file. Written as a baseline and to see how indicators behave. Do not trade these! | [README](SimpleStrategies/README.md) |

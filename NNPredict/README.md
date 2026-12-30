@@ -101,6 +101,49 @@ do not change the model key, and changing them reuses the trained weights (039 f
 - **Prediction spread is not a quality measure.** An adaptive floor based on it removed winning pairs.
 - **Joint multi-horizon training fails,** and label smoothing backfires with z-score or quantile gates.
 
+## NNPredict_Width: the filter book, ready to train and run
+
+`NNPredict_Width` is the band-width filter book (`NNP_TGT_RAW16_BWF_B150`: the model's entries, only where the bands are wide) with its cut learned in training,
+so it can be trained on any dates. Backtests on a 2,500 wallet with 150 a trade, one training seed:
+
+| | June 2023 to 2024, a year | 2025 to September 2026, a year | 7 September to 6 December 2026, total |
+|---|---|---|---|
+| Learned | +17.2 % | +6.8 % | −0.6 % |
+| Hand-set | +17.4 % | +7.4 % | −0.7 % |
+| Cash (3-month US T-bills) | 5.0 % | 3.9 % | |
+
+- With learned numbers it just misses our floor of cash + 3 points a year in the recent half (2.9 points).
+- **Binance.US raises its fees on 15 January 2027.** These figures use 0.10 % a side. This book makes about 800 small trades a year, so
+  the new fees (0.50 / 0.90 % maker / taker for most altcoins at small volumes) would hit it hard; not worked out.
+- 2022 was not tested. Provisional.
+
+Run everything from the freqtrade folder, with this repository in `user_data/strategies`. The model needs an Apple Silicon Mac (MLX). `no_api.json` turns
+off freqtrade's web interface, whose login is empty in the settings file; leave it out once you have set your own.
+
+```
+export PYTHONPATH=user_data/strategies
+
+# 1. candles
+freqtrade download-data -c user_data/strategies/config/config_wf_b150w.json -c user_data/strategies/config/no_api.json --timeframes 15m --timerange 20210101-
+
+# 2. scalers, once; keep an existing saved_data/main_scaler.pkl, as replacing it invalidates every model trained with it
+freqtrade backtesting -c user_data/strategies/config/config_wf_b150w.json -c user_data/strategies/config/no_api.json --strategy-path user_data/strategies/Framework --strategy CreateScalers --timerange 20210101-20260101
+
+# 3. train: the first backtest trains the model and saves calibration.json beside it. Its printed profit means nothing
+freqtrade backtesting -c user_data/strategies/config/config_wf_b150w.json -c user_data/strategies/config/no_api.json --strategy-path user_data/strategies/NNPredict --strategy NNPredict_Width --timerange 20210101-20260101
+
+# 4. test on later candles
+freqtrade backtesting -c user_data/strategies/config/config_wf_b150w.json -c user_data/strategies/config/no_api.json --strategy-path user_data/strategies/NNPredict --strategy NNPredict_Width --timerange 20260101-
+
+# 5. dry run (never trains)
+freqtrade trade --dry-run -c user_data/strategies/config/config_wf_b150w.json -c user_data/strategies/config/no_api.json --strategy-path user_data/strategies/NNPredict --strategy NNPredict_Width --db-url sqlite:///tradesv3.nnpredict_width.sqlite
+```
+
+We ran all steps but the download in a clean copy (trained on 2023 to 2025), and the dry run for a few minutes only.
+
+Study 125 (`specs/125-learned-width-numbers/`, `research/width_learned/`). The volatility sizer (`_atr_sizer.py`) now
+also logs a warning when it has no cut for its training dates; before, it silently used plain stakes.
+
 ## Adding a variant
 
 1. Create `NNPredict_<Name>.py`, inheriting `NNPredictStrategy` (or a concrete class).

@@ -129,3 +129,48 @@ so in the log.
 | `MX_ON` | on | planned sells are first offered as resting orders |
 
 Design and test rules: `specs/124-kraken-book-live/`. Tests: `NNNC/tests/test_kraken.py`.
+
+## NNNC_BinanceUS: the best Binance.US book, ready to train and run
+
+The same idea as `NNNC_Kraken` in a simpler form: it buys dips on wide price swings in ten coins on Binance.US, with larger stakes where the model
+agrees, up to what the coin's trading volume can fill. It learns its band-width cut and agree threshold in training.
+
+| | 2023-24, a year | 2025 to September 2026, a year | 2022, total | 7 September to 6 December 2026, total |
+|---|---|---|---|---|
+| Learned | +51.3 % | +20.0 % | −29.4 % | +7.9 % |
+| Hand-set | +39.9 % | +20.6 % | −35.4 % | +10.0 % |
+| Cash (3-month US T-bills) | 5.0 % | 3.9 % | | |
+
+Backtests on a fixed 10,000 wallet, mean of two training seeds. Provisional: every setting was chosen on years already studied.
+
+- **Binance.US raises its fees on 15 January 2027.** These figures use 0.10 % a side. At the new fees the hand-set version makes 24.6 / 6.7 % a year, before
+  spread and price impact, just under our floor of cash + 3 points in the recent half (study 098). The learned version was not worked out at the new
+  fees; it trades more in 2023-24, so it would lose more there. `NNNC_Kraken` is the main line.
+- **It loses about twice as much in 2022 as our limit of 15 % allows.** It has none of the Kraken book's protection for bear markets.
+- US order books are thin, and these backtests do not include price impact.
+
+Run everything from the freqtrade folder, with this repository in `user_data/strategies`. The model needs an Apple Silicon Mac (MLX). `no_api.json` turns
+off freqtrade's web interface, whose login is empty in the settings file; leave it out once you have set your own.
+
+```
+export PYTHONPATH=user_data/strategies
+
+# 1. candles
+freqtrade download-data -c user_data/strategies/config/config_wf.json -c user_data/strategies/config/no_api.json --timeframes 15m --timerange 20210101-
+
+# 2. scalers, once; keep an existing saved_data/main_scaler.pkl, as replacing it invalidates every model trained with it
+freqtrade backtesting -c user_data/strategies/config/config_wf.json -c user_data/strategies/config/no_api.json --strategy-path user_data/strategies/Framework --strategy CreateScalers --timerange 20210101-20260101
+
+# 3. train: the first backtest trains the model and saves calibration.json beside it. Its printed profit means nothing
+freqtrade backtesting -c user_data/strategies/config/config_wf.json -c user_data/strategies/config/no_api.json --strategy-path user_data/strategies/NNNC --strategy NNNC_BinanceUS --timerange 20210101-20260101
+
+# 4. test on later candles
+freqtrade backtesting -c user_data/strategies/config/config_wf.json -c user_data/strategies/config/no_api.json --strategy-path user_data/strategies/NNNC --strategy NNNC_BinanceUS --timerange 20260101-
+
+# 5. dry run (never trains)
+freqtrade trade --dry-run -c user_data/strategies/config/config_wf.json -c user_data/strategies/config/no_api.json --strategy-path user_data/strategies/NNNC --strategy NNNC_BinanceUS --db-url sqlite:///tradesv3.nnnc_binanceus.sqlite
+```
+
+We ran all steps but the download in a clean copy (trained on 2023 to 2025), and the dry run for a few minutes only.
+
+Study 125 (`specs/125-learned-width-numbers/`, `research/width_learned/`).

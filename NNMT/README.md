@@ -334,6 +334,53 @@ and tested on the four 2022 quarters. The models have seen the future, so this i
 
 ---
 
+## NNMT_Width: the width book, ready to train and run
+
+`NNMT_Width` is `NNMT_LR_RI_CS` (the width book sized by NNMT's own p(buy)) with its band-width cut and agree threshold learned in training, so it can be
+trained on any dates. Backtests on a fixed 10,000 wallet, mean of two training seeds:
+
+| | Early (2023-24), a year | Late (2025 to September 2026), a year |
+|---|---|---|
+| Learned | +22.8 % | +11.1 % |
+| Hand-set | +18.4 % | +12.0 % |
+| Cash (3-month US T-bills) | 5.0 % | 3.9 % |
+
+- **Binance.US raises its fees on 15 January 2027.** These figures use 0.10 % a side. We have not worked this book out at the new ones (0.50 / 0.90 %
+  maker / taker for most altcoins at small volumes); the NNNC book lost about 15 / 14 points a year to them, and this one starts lower.
+- 2022 was not tested: no models of this book exist for it. Provisional, like everything on this page.
+
+Run everything from the freqtrade folder, with this repository in `user_data/strategies`. The model needs an Apple Silicon Mac (MLX). `no_api.json` turns
+off freqtrade's web interface, whose login is empty in the settings file; leave it out once you have set your own.
+
+```
+export PYTHONPATH=user_data/strategies
+
+# 1. candles (BTC/USDT is needed by the stake scaler, although it is not traded)
+freqtrade download-data -c user_data/strategies/config/config_wf.json -c user_data/strategies/config/no_api.json -p BTC/USDT ZEC/USDT XRP/USDT SOL/USDT LINK/USDT NEAR/USDT AAVE/USDT AVAX/USDT LTC/USDT BCH/USDT DOT/USDT --timeframes 15m --timerange 20210101-
+
+# 2. scalers, once; keep an existing saved_data/main_scaler.pkl, as replacing it invalidates every model trained with it
+freqtrade backtesting -c user_data/strategies/config/config_wf.json -c user_data/strategies/config/no_api.json --strategy-path user_data/strategies/Framework --strategy CreateScalers --timerange 20210101-20260101
+
+# 3. train: the first backtest trains the model and saves calibration.json beside it. Its printed profit means nothing
+freqtrade backtesting -c user_data/strategies/config/config_wf.json -c user_data/strategies/config/no_api.json --strategy-path user_data/strategies/NNMT --strategy NNMT_Width --timerange 20210101-20260101
+
+# 4. fit the stake scaler's small model. The date must be at least a day before the first candle you test or trade
+(cd user_data/strategies && PYTHONPATH=.:evaluation:NNNC:utils python -m research.nnmt.transition fit --cutoff 20251231 --root transition_v2 --source history)
+
+# 5. test on later candles
+freqtrade backtesting -c user_data/strategies/config/config_wf.json -c user_data/strategies/config/no_api.json --strategy-path user_data/strategies/NNMT --strategy NNMT_Width --timerange 20260101-
+
+# 6. dry run (never trains)
+freqtrade trade --dry-run -c user_data/strategies/config/config_wf.json -c user_data/strategies/config/no_api.json --strategy-path user_data/strategies/NNMT --strategy NNMT_Width --db-url sqlite:///tradesv3.nnmt_width.sqlite
+```
+
+We ran all steps but the download in a clean copy (trained on 2023 to 2025), and the dry run for a few minutes only.
+
+Step 4 is particular to NNMT: its stakes also follow a small "regime transition" model, which must be older than the candles it scores. The training run goes
+without it, as it does not affect the learned numbers. Without step 4 the test stops with an error that names the command. Study 125 (`specs/125-learned-width-numbers/`, `research/width_learned/`).
+
+---
+
 ## Key to the main classes
 
 There are about 770 files here. About 650 of them are **generated fold classes** (`<TAG>_fNN.py`, e.g.

@@ -1,6 +1,7 @@
 # What still runs only in backtests (T008)
 
-Read from the code on 2026-12-29. "Learned" means: worked out by a training run and saved beside the model, as `NNNC_Kraken` and
+Read from the code on 2026-12-29; updated 2026-12-30 after feature 125, which gave the width books learned numbers (`NNNC_BinanceUS`, `NNMT_Width`,
+`NNPredict_Width`). "Learned" means: worked out by a training run and saved beside the model, as `NNNC_Kraken` and
 `NNNC_LongShort` now do (`LongShort/_calibration.py`). None of the settings below is changed by feature 124.
 
 ## Needs only its numbers learned at training
@@ -9,10 +10,9 @@ These read nothing a running bot lacks. Their numbers were set by hand for each 
 
 | Family | Setting | Where | With new training dates today |
 |---|---|---|---|
-| NNNC (binance.us), NNMT, NNPredict | band-width cut of the width books | `NNNC/_width_book.py` | stops with an error |
 | NNNC | burst sizer's share | `NNNC/_burst_sizer.py` | stops with an error |
-| NNMT | agree threshold of the CS sizers; signal-head sizer and vetoes | `NNMT/NNMT_LR_RI_CS*.py`, `_signal_sizer.py`, `_head_veto.py` | not tried |
-| NNPredict | volatility (ATR) sizer's cut | `NNPredict/_atr_sizer.py` | **silent: every stake is the plain stake** |
+| NNMT | signal-head sizer and vetoes | `_signal_sizer.py`, `_head_veto.py` | not tried |
+| NNPredict | volatility (ATR) sizer's cut, other than the band-width filter | `NNPredict/_atr_sizer.py` | plain stakes, with a warning in the log |
 
 ## Needs an input that no running bot produces
 
@@ -32,4 +32,5 @@ Crash guard, crash exposure, crash timing, exit variants, exit decisions and pos
 ## Already works in a dry run
 
 The base strategy of every family, crash hold, bear stakes, maker entries and maker exits, and (with feature 124) the Kraken book's
-volatility sizing and learned numbers.
+volatility sizing and learned numbers. With feature 125, the width books of NNNC (binance.us), NNMT and NNPredict; NNMT's also needs its stake
+scaler's model fitted first (`NNMT/README.md`).

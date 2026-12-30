@@ -1,0 +1,8 @@
+{
+  "api_server": {
+    "enabled": false,
+    "username": "unused",
+    "password": "unused",
+    "jwt_secret_key": "unused-unused-unused-unused-unused-unused"
+  }
+}

@@ -16,3 +16,9 @@ from NNMT_LR_RI_CS import NNMT_LR_RI_CS  # noqa: E402
 
 class NNMT_Width(CalibrationMixin, NNMT_LR_RI_CS):
     SIZER_THRESHOLDS = {}                 # the parent would put its hand-set threshold over the learned one
+
+    def _learn_now(self) -> None:
+        """The regime-transition stake scaler needs a stand-in fitted before the first candle: none exists before the training data.
+        It changes stakes only, not the learned numbers, so the run that trains the model goes without it."""
+        self.TR_UP_CELL = self.TR_DOWN_CELL = None
+        super()._learn_now()
