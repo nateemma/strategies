@@ -10,6 +10,7 @@ How the code fits together: the classes, the saved models and scalers, GAN augme
 BaseStrategy(StrategyDiagnostics, IStrategy)                       (Framework/)
 ├── BaseNNStrategy(TrainingEngine, FeatureNormalizer, BaseStrategy)  (Framework/)
 │   ├── NNNCStrategy (NNNC/)        – N-ary (trinary) classifiers
+│   │   ├── NNNC_Kraken (NNNC/)      – the best Kraken book, with numbers learned at training
 │   │   └── NNNC_LongShort (LongShort/) – NNNC longs plus rule-based shorts (futures)
 │   ├── NNMTStrategy (NNMT/)        – Multi-task classifiers
 │   ├── NNPredictStrategy (NNPredict/) – Regressors (predicted future gain); also mixes in EntryFrameworkMixin

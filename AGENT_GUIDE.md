@@ -64,6 +64,9 @@ candidates) and `docs/BACKLOG.md` (what is next and what is waiting).** Figures 
   | + volatility sizing (096) | 20.9 / 7.5 | −12.9 % | kept, provisional |
   | + stronger volatility sizing (104) instead | 25.1 / 11.2 | −11.4 % | best Kraken book, provisional; nearly all of its late gain over 096 is the October 2025 crash |
 
+- **The best Kraken book as one strategy (124, `NNNC/NNNC_Kraken.py`, `config/config_kraken_book.json`):** learns its own cut, threshold
+  and volatility reference at training and runs in a dry run. 24.6 / 8.6, 2022 −10.4 %; without October 2025 the late half is 6.0. Steps
+  in `NNNC/README.md`. The running bots do not use it.
 - **Binance global (backtests only; the owner is in the US and cannot trade it):** the Kraken books do better there, mostly through
   lower fees (085, `docs/BINANCE_GLOBAL.md`).
 - **Long and short in one strategy (122, `LongShort/`, `NNNC_LongShort`):** Binance global futures, ten coins bought with the NNNC

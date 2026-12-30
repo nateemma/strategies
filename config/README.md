@@ -46,5 +46,5 @@ Currently configured for BinanceUS:
 
 `VolumePairlist` doesn't work for backtesting / hyperopt.  Generate a
 static pairlist with `freqtrade test-pairlist` and paste the output
-into the config's `pair_whitelist`.  See top-level `README.md` for
+into the config's `pair_whitelist`.  See `docs/USAGE.md` for
 details.

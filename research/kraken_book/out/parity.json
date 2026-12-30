@@ -1,0 +1,377 @@
+{
+ "runs": 40,
+ "total": {
+  "mine": 3794,
+  "recorded": 3790,
+  "same_entry": 3790,
+  "same_exit": 3784,
+  "same_stake": 3790,
+  "same_price": 3784,
+  "same_all": 3784
+ },
+ "share_entry": 0.99895,
+ "share_exit_and_stake": 0.99842,
+ "pass": true,
+ "by_run": {
+  "f15_f15_s1": {
+   "mine": 113,
+   "recorded": 113,
+   "same_entry": 113,
+   "same_exit": 113,
+   "same_stake": 113,
+   "same_price": 113,
+   "same_all": 113
+  },
+  "f15_f15_s2": {
+   "mine": 113,
+   "recorded": 113,
+   "same_entry": 113,
+   "same_exit": 113,
+   "same_stake": 113,
+   "same_price": 113,
+   "same_all": 113
+  },
+  "wf_f00_s1": {
+   "mine": 30,
+   "recorded": 30,
+   "same_entry": 30,
+   "same_exit": 30,
+   "same_stake": 30,
+   "same_price": 30,
+   "same_all": 30
+  },
+  "wf_f00_s2": {
+   "mine": 30,
+   "recorded": 30,
+   "same_entry": 30,
+   "same_exit": 30,
+   "same_stake": 30,
+   "same_price": 30,
+   "same_all": 30
+  },
+  "wf_f01_s1": {
+   "mine": 34,
+   "recorded": 34,
+   "same_entry": 34,
+   "same_exit": 34,
+   "same_stake": 34,
+   "same_price": 34,
+   "same_all": 34
+  },
+  "wf_f01_s2": {
+   "mine": 34,
+   "recorded": 34,
+   "same_entry": 34,
+   "same_exit": 34,
+   "same_stake": 34,
+   "same_price": 34,
+   "same_all": 34
+  },
+  "wf_f02_s1": {
+   "mine": 20,
+   "recorded": 20,
+   "same_entry": 20,
+   "same_exit": 20,
+   "same_stake": 20,
+   "same_price": 20,
+   "same_all": 20
+  },
+  "wf_f02_s2": {
+   "mine": 20,
+   "recorded": 20,
+   "same_entry": 20,
+   "same_exit": 20,
+   "same_stake": 20,
+   "same_price": 20,
+   "same_all": 20
+  },
+  "wf_f03_s1": {
+   "mine": 30,
+   "recorded": 30,
+   "same_entry": 30,
+   "same_exit": 30,
+   "same_stake": 30,
+   "same_price": 30,
+   "same_all": 30
+  },
+  "wf_f03_s2": {
+   "mine": 30,
+   "recorded": 30,
+   "same_entry": 30,
+   "same_exit": 30,
+   "same_stake": 30,
+   "same_price": 30,
+   "same_all": 30
+  },
+  "wf_f04_s1": {
+   "mine": 164,
+   "recorded": 164,
+   "same_entry": 164,
+   "same_exit": 164,
+   "same_stake": 164,
+   "same_price": 164,
+   "same_all": 164
+  },
+  "wf_f04_s2": {
+   "mine": 162,
+   "recorded": 162,
+   "same_entry": 162,
+   "same_exit": 162,
+   "same_stake": 162,
+   "same_price": 162,
+   "same_all": 162
+  },
+  "wf_f05_s1": {
+   "mine": 82,
+   "recorded": 82,
+   "same_entry": 82,
+   "same_exit": 82,
+   "same_stake": 82,
+   "same_price": 82,
+   "same_all": 82
+  },
+  "wf_f05_s2": {
+   "mine": 82,
+   "recorded": 82,
+   "same_entry": 82,
+   "same_exit": 82,
+   "same_stake": 82,
+   "same_price": 82,
+   "same_all": 82
+  },
+  "wf_f06_s1": {
+   "mine": 52,
+   "recorded": 52,
+   "same_entry": 52,
+   "same_exit": 52,
+   "same_stake": 52,
+   "same_price": 52,
+   "same_all": 52
+  },
+  "wf_f06_s2": {
+   "mine": 52,
+   "recorded": 52,
+   "same_entry": 52,
+   "same_exit": 52,
+   "same_stake": 52,
+   "same_price": 52,
+   "same_all": 52
+  },
+  "wf_f07_s1": {
+   "mine": 114,
+   "recorded": 114,
+   "same_entry": 114,
+   "same_exit": 114,
+   "same_stake": 114,
+   "same_price": 114,
+   "same_all": 114
+  },
+  "wf_f07_s2": {
+   "mine": 114,
+   "recorded": 114,
+   "same_entry": 114,
+   "same_exit": 114,
+   "same_stake": 114,
+   "same_price": 114,
+   "same_all": 114
+  },
+  "wf_f08_s1": {
+   "mine": 186,
+   "recorded": 186,
+   "same_entry": 186,
+   "same_exit": 186,
+   "same_stake": 186,
+   "same_price": 186,
+   "same_all": 186
+  },
+  "wf_f08_s2": {
+   "mine": 185,
+   "recorded": 185,
+   "same_entry": 185,
+   "same_exit": 185,
+   "same_stake": 185,
+   "same_price": 185,
+   "same_all": 185
+  },
+  "wf_f09_s1": {
+   "mine": 77,
+   "recorded": 77,
+   "same_entry": 77,
+   "same_exit": 77,
+   "same_stake": 77,
+   "same_price": 77,
+   "same_all": 77
+  },
+  "wf_f09_s2": {
+   "mine": 77,
+   "recorded": 77,
+   "same_entry": 77,
+   "same_exit": 77,
+   "same_stake": 77,
+   "same_price": 77,
+   "same_all": 77
+  },
+  "wf_f10_s1": {
+   "mine": 4,
+   "recorded": 4,
+   "same_entry": 4,
+   "same_exit": 4,
+   "same_stake": 4,
+   "same_price": 4,
+   "same_all": 4
+  },
+  "wf_f10_s2": {
+   "mine": 4,
+   "recorded": 4,
+   "same_entry": 4,
+   "same_exit": 4,
+   "same_stake": 4,
+   "same_price": 4,
+   "same_all": 4
+  },
+  "wf_f11_s1": {
+   "mine": 241,
+   "recorded": 241,
+   "same_entry": 241,
+   "same_exit": 241,
+   "same_stake": 241,
+   "same_price": 241,
+   "same_all": 241
+  },
+  "wf_f11_s2": {
+   "mine": 244,
+   "recorded": 244,
+   "same_entry": 244,
+   "same_exit": 244,
+   "same_stake": 244,
+   "same_price": 244,
+   "same_all": 244
+  },
+  "wf_f12_s1": {
+   "mine": 48,
+   "recorded": 48,
+   "same_entry": 48,
+   "same_exit": 48,
+   "same_stake": 48,
+   "same_price": 48,
+   "same_all": 48
+  },
+  "wf_f12_s2": {
+   "mine": 48,
+   "recorded": 48,
+   "same_entry": 48,
+   "same_exit": 48,
+   "same_stake": 48,
+   "same_price": 48,
+   "same_all": 48
+  },
+  "wf_f13_s1": {
+   "mine": 44,
+   "recorded": 44,
+   "same_entry": 44,
+   "same_exit": 44,
+   "same_stake": 44,
+   "same_price": 44,
+   "same_all": 44
+  },
+  "wf_f13_s2": {
+   "mine": 44,
+   "recorded": 44,
+   "same_entry": 44,
+   "same_exit": 44,
+   "same_stake": 44,
+   "same_price": 44,
+   "same_all": 44
+  },
+  "wf_f14_s1": {
+   "mine": 61,
+   "recorded": 61,
+   "same_entry": 61,
+   "same_exit": 61,
+   "same_stake": 61,
+   "same_price": 61,
+   "same_all": 61
+  },
+  "wf_f14_s2": {
+   "mine": 63,
+   "recorded": 63,
+   "same_entry": 63,
+   "same_exit": 63,
+   "same_stake": 63,
+   "same_price": 63,
+   "same_all": 63
+  },
+  "y22_f00_s1": {
+   "mine": 146,
+   "recorded": 144,
+   "same_entry": 144,
+   "same_exit": 142,
+   "same_stake": 144,
+   "same_price": 142,
+   "same_all": 142
+  },
+  "y22_f00_s2": {
+   "mine": 146,
+   "recorded": 144,
+   "same_entry": 144,
+   "same_exit": 142,
+   "same_stake": 144,
+   "same_price": 142,
+   "same_all": 142
+  },
+  "y22_f01_s1": {
+   "mine": 267,
+   "recorded": 267,
+   "same_entry": 267,
+   "same_exit": 267,
+   "same_stake": 267,
+   "same_price": 267,
+   "same_all": 267
+  },
+  "y22_f01_s2": {
+   "mine": 267,
+   "recorded": 267,
+   "same_entry": 267,
+   "same_exit": 267,
+   "same_stake": 267,
+   "same_price": 267,
+   "same_all": 267
+  },
+  "y22_f02_s1": {
+   "mine": 93,
+   "recorded": 93,
+   "same_entry": 93,
+   "same_exit": 92,
+   "same_stake": 93,
+   "same_price": 92,
+   "same_all": 92
+  },
+  "y22_f02_s2": {
+   "mine": 93,
+   "recorded": 93,
+   "same_entry": 93,
+   "same_exit": 92,
+   "same_stake": 93,
+   "same_price": 92,
+   "same_all": 92
+  },
+  "y22_f03_s1": {
+   "mine": 90,
+   "recorded": 90,
+   "same_entry": 90,
+   "same_exit": 90,
+   "same_stake": 90,
+   "same_price": 90,
+   "same_all": 90
+  },
+  "y22_f03_s2": {
+   "mine": 90,
+   "recorded": 90,
+   "same_entry": 90,
+   "same_exit": 90,
+   "same_stake": 90,
+   "same_price": 90,
+   "same_all": 90
+  }
+ }
+}
