@@ -1,0 +1,86 @@
+{
+ "title": "123 forward test: the combined long/short strategy of study 122, frozen (backlog B50)",
+ "date": "2026-12-29",
+ "user": "2026-12-29, asked whether to accept B50 and freeze the combined strategy as a paper forward test: 'yes, but can we get some preliminary results earlier than July 2027?'",
+ "why": "122 passed its pre-set test, but on years that had all been studied before, and October 2025 gives about two thirds of its late gain. Only new days can add evidence.",
+ "strategy": "NNNC_LongShort as committed in e3d67533. Judged version: VOL_TILT off (122's judged long side). Reported: the default version (VOL_TILT on), longs alone, shorts alone. Seeds 1 and 2, four check hours, 10,000 wallet, all other settings at their defaults",
+ "numbers": "the ones the class learns in its own training run (LongShort/_calibration.py). 122's hand-set numbers exist only for its old test periods. With learned numbers 122's default long side made less late (20.7 against 30.4 %/yr)",
+ "code_sha256_16": {
+  "LongShort/NNNC_LongShort.py": "6850f8f8090680be",
+  "LongShort/_calibration.py": "85d7a5ea24c15cc5",
+  "LongShort/_history.py": "5068ee3c96afddae",
+  "LongShort/_long_book.py": "c3aec043b025805f",
+  "LongShort/_short_side.py": "dfa3d3c5d6b415f9",
+  "LongShort/NNNC_LongShort.json": "cf16c619b0d685be",
+  "research/long_short/run.py": "5d6d86851a8e8895",
+  "research/long_short/verdict.py": "75931320dea1277a",
+  "research/long_short/lists.py": "0766df7e5e6d8827",
+  "research/long_short/data.py": "04f4ff310e94c1a4",
+  "research/short_unseen/su.py": "888a7c7827af472c",
+  "research/rv_unseen/rv.py": "5cb0fa1483cc9f83",
+  "research/short_side/ss.py": "762d8ee0a9bbb9b3"
+ },
+ "code_rule": "a later change to the shared code must reproduce 122's results on the same periods; only the list of months to download and of periods may be extended",
+ "periods": [
+  [
+   "2026-12-28",
+   "2027-03-24"
+  ],
+  [
+   "2027-03-24",
+   "2027-06-24"
+  ],
+  [
+   "2027-06-24",
+   "2027-09-24"
+  ],
+  [
+   "2027-09-24",
+   "2027-12-24"
+  ]
+ ],
+ "per_period": "new models for each period, trained on Binance USD-M candles from 2021-01-01 to the day before it starts, as LongShort/README.md step 4; the short list of the month in which the period starts, by 122's rule; 10,000 and no open positions at the start; open positions closed at the last price at the end, as in 122",
+ "data": "Binance USD-M candles, 1-minute for the longs, and funding, from the public archive; days before 2026-12-28 are for training and warm-up only",
+ "no_trading": "paper only: backtests on later downloaded candles, no bot, no orders",
+ "costs": "as 122",
+ "readings": {
+  "first": "on or after 2027-07-05, periods 1 and 2; decides nothing",
+  "final": "on or after 2028-01-05, all four periods"
+ },
+ "not_before": "no profit or loss of this strategy, or of either side of it, on trades opened from 2026-12-28 on is computed before the first reading",
+ "early_reading": "none agreed yet. One needs an amendment here and in 120, whose rule covers shorts inside the combined class, written before any such day is read",
+ "rule": {
+  "HOLDS": "final reading, judged version: beats cash of the same days by at least 3 points a year; largest fall at most 25 % (closed trades, worst seed and hour); better than longs alone; shorts beat at least 90 % of the copies with moved signals (122's method)",
+  "FADED": "net at or below 0",
+  "UNCLEAR": "otherwise"
+ },
+ "how_noisy": {
+  "source": "122's judged book, rolling windows over 2022 to 2026-11, % of the wallet: 10th / 50th / 90th percentile and share of losing windows",
+  "4 weeks": [
+   -4.5,
+   1.4,
+   15.0,
+   "42 % lose"
+  ],
+  "14 weeks": [
+   -3.9,
+   9.4,
+   25.6,
+   "18 % lose"
+  ],
+  "26 weeks": [
+   1.3,
+   19.3,
+   37.1,
+   "9 % lose"
+  ],
+  "14 weeks, late half only": [
+   -3.9,
+   5.7,
+   22.5,
+   "23 % lose"
+  ]
+ },
+ "limits": "a year holds few independent market episodes, so UNCLEAR is a likely outcome",
+ "errata": []
+}
