@@ -25,5 +25,13 @@
   "first_reading": "the same numbers, decides nothing"
  },
  "limits": "shorts win and lose together, so a year holds few independent episodes; UNCLEAR is likely",
- "errata": []
+ "errata": [],
+ "amendment_1": {
+  "date": "2026-12-29",
+  "user": "2026-12-29, asked 'Do you want me to add a 5 April 2027 preliminary reading that decides nothing to the combined forward test, and change the shorts-only test (B47) to allow it?': 'yes'",
+  "written": "before any candle after 2026-12-27 was used for this strategy or its short rule, and before any result on such days",
+  "changes": "'not_before' only: the shorts inside the combined class of study 123 (its own list of 30 coins) may be read on or after 2027-04-05, for trades opened up to 2027-03-23",
+  "unchanged": "this study's own numbers (its panels, random timings and verdict) are not computed before the first reading on 2027-07-05; rule, periods and verdicts stay as they are",
+  "disclosure": "the two short lists share most of their coins, so the first reading here is no longer fully unseen; the April reading decides nothing in either study"
+ }
 }

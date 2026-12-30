@@ -33,7 +33,7 @@ were back-filled from the working notes; check the linked verdict file before qu
 
 | Study | State | Where |
 |---|---|---|
-| 123 forward test: 122's combined long/short strategy, frozen 2026-12-29 (backlog B50) | WAITING: scored on trades opened from 2026-12-28; first reading 2027-07-05, final 2028-01-05. Paper only | `research/long_short_forward/` |
+| 123 forward test: 122's combined long/short strategy, frozen 2026-12-29 (backlog B50) | WAITING: scored on trades opened from 2026-12-28; preliminary reading 2027-04-05 (decides nothing), first 2027-07-05, final 2028-01-05. Paper only | `research/long_short_forward/` |
 | 114 forward test: 112's coin-type-by-regime rule (volatile coins while BTC is up over 90 days, calm while down), frozen 2026-12-27 (backlog B42) | WAITING: scored on days from 2026-12-28; first reading 2027-07-05, final 2028-01-05. Paper only | `research/regime_forward/` |
 | 110 forward test: 108's 30-day relative-value rule on the book's 10 coins, frozen 2026-12-27 (backlog B40) | WAITING: scored on days from 2026-12-28; first reading 2027-07-05, final 2028-01-05. Paper only | `research/rv_forward/` |
 | Kraken candidate stack: all3k + run-level tree veto | Part A DROPPED (veto adds nothing on all3k late); **all3k alone stays the Kraken candidate**; part B forward fold f15 runs after the GPU queue | `research/calib_sizer/` (`preregistration_stack.json`, `stack_verdict.json`) |

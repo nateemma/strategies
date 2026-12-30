@@ -82,5 +82,15 @@
   ]
  },
  "limits": "a year holds few independent market episodes, so UNCLEAR is a likely outcome",
- "errata": []
+ "errata": [],
+ "amendment_1": {
+  "date": "2026-12-29",
+  "user": "2026-12-29, asked 'Do you want me to add a 5 April 2027 preliminary reading that decides nothing to the combined forward test, and change the shorts-only test (B47) to allow it?': 'yes'",
+  "written": "before any candle after 2026-12-27 was used for this strategy or its short rule, and before any result on such days",
+  "adds": "a preliminary reading on or after 2027-04-05 of period 1 (trades opened 2026-12-28 to 2027-03-23): both versions, longs alone and shorts alone, with the same numbers as the other readings",
+  "decides": "nothing. The strategy, the periods, the final rule and the dates of the first and final readings do not change, whatever it shows",
+  "replaces": "'not_before' and 'early_reading': nothing on trades opened from 2026-12-28 on is computed before 2027-04-05, and nothing on trades opened from 2027-03-24 on before 2027-07-05",
+  "how_to_read_it": "about 18 % of past 14-week windows lost money and one in ten lost more than 3.9 %, so only a much larger loss is a warning; a gain proves little",
+  "other_blind_tests": "the long side overlaps the Kraken blind fold f16 (2026-12-07 to 2027-02-14), which is readable from 2027-02-15, so April does not spoil it"
+ }
 }
