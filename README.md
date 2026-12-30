@@ -23,7 +23,11 @@ Do not backtest only in bull markets (e.g., 2020). Include periods of poor perfo
 
 Having said that, the better strategies here are actually fairly good, just not great. In backtests after costs, the best one for a US exchange (Kraken) makes about 25 % a year in 2023-24 and 11 % a year in 2025-26, where cash paid 4 to 5 %. It lost about 11 % in 2022, when Bitcoin lost 64 %. These figures are provisional until new data confirms them.
 
-Don't expect to beat simply holding coins in a bull market: Bitcoin rose almost sixfold from January 2023 to December 2024. The advantage shows when the market falls. Many of the other strategies here are experiments, and some of them lose money, so check a family's status notes before using it.
+Don't expect to beat simply holding coins in a bull market: Bitcoin rose almost sixfold from January 2023 to December 2024. The advantage shows when the market falls.
+
+"The market" is also a slippery yardstick, because it depends on which coins you happened to hold. Buying the ten coins these strategies trade in equal amounts in December 2024, and holding them to September 2026, would have gained about 155 %. But all of that came from one coin, ZEC, which rose about twentyfold. The other nine each lost between 38 % and 85 %, and Bitcoin lost 19 %.
+
+Many of the other strategies here are experiments, and some of them lose money, so check a family's status notes before using it.
 
 
 All strategies share a common framework for entry/exit processing, custom exits, and stop-loss logic. There is also a consistent approach to normalization of data. The base framework lives in the _Framework_ directory.
