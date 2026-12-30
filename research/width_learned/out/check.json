@@ -1,0 +1,990 @@
+[
+ {
+  "book": "nnnc",
+  "run": "f00_s1",
+  "trades": [
+   27,
+   27
+  ],
+  "wallet_pct": [
+   9.573,
+   9.573
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f01_s1",
+  "trades": [
+   25,
+   25
+  ],
+  "wallet_pct": [
+   6.881,
+   6.881
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f02_s1",
+  "trades": [
+   10,
+   10
+  ],
+  "wallet_pct": [
+   1.127,
+   1.127
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f03_s1",
+  "trades": [
+   16,
+   16
+  ],
+  "wallet_pct": [
+   0.833,
+   0.833
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f04_s1",
+  "trades": [
+   120,
+   120
+  ],
+  "wallet_pct": [
+   20.914,
+   20.914
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f05_s1",
+  "trades": [
+   61,
+   61
+  ],
+  "wallet_pct": [
+   8.704,
+   8.704
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f06_s1",
+  "trades": [
+   46,
+   46
+  ],
+  "wallet_pct": [
+   4.264,
+   4.264
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f07_s1",
+  "trades": [
+   94,
+   94
+  ],
+  "wallet_pct": [
+   28.065,
+   28.065
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f08_s1",
+  "trades": [
+   140,
+   140
+  ],
+  "wallet_pct": [
+   10.391,
+   10.391
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f09_s1",
+  "trades": [
+   39,
+   39
+  ],
+  "wallet_pct": [
+   4.419,
+   4.419
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f10_s1",
+  "trades": [
+   3,
+   3
+  ],
+  "wallet_pct": [
+   0.301,
+   0.301
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f11_s1",
+  "trades": [
+   208,
+   208
+  ],
+  "wallet_pct": [
+   2.618,
+   2.618
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f12_s1",
+  "trades": [
+   39,
+   39
+  ],
+  "wallet_pct": [
+   3.419,
+   3.419
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f13_s1",
+  "trades": [
+   37,
+   37
+  ],
+  "wallet_pct": [
+   7.919,
+   7.919
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f14_s1",
+  "trades": [
+   46,
+   46
+  ],
+  "wallet_pct": [
+   4.747,
+   4.747
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f00_s2",
+  "trades": [
+   27,
+   27
+  ],
+  "wallet_pct": [
+   9.124,
+   9.124
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f01_s2",
+  "trades": [
+   25,
+   25
+  ],
+  "wallet_pct": [
+   6.881,
+   6.881
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f02_s2",
+  "trades": [
+   10,
+   10
+  ],
+  "wallet_pct": [
+   1.127,
+   1.127
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f03_s2",
+  "trades": [
+   16,
+   16
+  ],
+  "wallet_pct": [
+   0.833,
+   0.833
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f04_s2",
+  "trades": [
+   119,
+   119
+  ],
+  "wallet_pct": [
+   21.472,
+   21.472
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f05_s2",
+  "trades": [
+   61,
+   61
+  ],
+  "wallet_pct": [
+   9.269,
+   9.269
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f06_s2",
+  "trades": [
+   46,
+   46
+  ],
+  "wallet_pct": [
+   4.264,
+   4.264
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f07_s2",
+  "trades": [
+   90,
+   90
+  ],
+  "wallet_pct": [
+   24.131,
+   24.131
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f08_s2",
+  "trades": [
+   140,
+   140
+  ],
+  "wallet_pct": [
+   10.391,
+   10.391
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f09_s2",
+  "trades": [
+   39,
+   39
+  ],
+  "wallet_pct": [
+   4.801,
+   4.801
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f10_s2",
+  "trades": [
+   3,
+   3
+  ],
+  "wallet_pct": [
+   0.301,
+   0.301
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f11_s2",
+  "trades": [
+   208,
+   208
+  ],
+  "wallet_pct": [
+   2.297,
+   2.297
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f12_s2",
+  "trades": [
+   39,
+   39
+  ],
+  "wallet_pct": [
+   3.998,
+   3.998
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f13_s2",
+  "trades": [
+   37,
+   37
+  ],
+  "wallet_pct": [
+   9.582,
+   9.582
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f14_s2",
+  "trades": [
+   46,
+   46
+  ],
+  "wallet_pct": [
+   5.363,
+   5.363
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f15_s1",
+  "trades": [
+   86,
+   86
+  ],
+  "wallet_pct": [
+   11.313,
+   11.313
+  ],
+  "same": true
+ },
+ {
+  "book": "nnnc",
+  "run": "f15_s2",
+  "trades": [
+   85,
+   85
+  ],
+  "wallet_pct": [
+   8.666,
+   8.666
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f00_s1",
+  "trades": [
+   27,
+   27
+  ],
+  "wallet_pct": [
+   3.374,
+   3.374
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f01_s1",
+  "trades": [
+   25,
+   25
+  ],
+  "wallet_pct": [
+   3.812,
+   3.812
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f02_s1",
+  "trades": [
+   10,
+   10
+  ],
+  "wallet_pct": [
+   0.96,
+   0.96
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f03_s1",
+  "trades": [
+   16,
+   16
+  ],
+  "wallet_pct": [
+   0.817,
+   0.817
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f04_s1",
+  "trades": [
+   128,
+   128
+  ],
+  "wallet_pct": [
+   10.626,
+   10.626
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f05_s1",
+  "trades": [
+   60,
+   60
+  ],
+  "wallet_pct": [
+   1.921,
+   1.921
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f06_s1",
+  "trades": [
+   46,
+   46
+  ],
+  "wallet_pct": [
+   3.936,
+   3.936
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f07_s1",
+  "trades": [
+   99,
+   99
+  ],
+  "wallet_pct": [
+   11.61,
+   11.61
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f08_s1",
+  "trades": [
+   147,
+   147
+  ],
+  "wallet_pct": [
+   4.329,
+   4.329
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f09_s1",
+  "trades": [
+   39,
+   39
+  ],
+  "wallet_pct": [
+   2.823,
+   2.823
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f10_s1",
+  "trades": [
+   3,
+   3
+  ],
+  "wallet_pct": [
+   -0.009,
+   -0.009
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f11_s1",
+  "trades": [
+   208,
+   208
+  ],
+  "wallet_pct": [
+   7.415,
+   7.415
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f12_s1",
+  "trades": [
+   39,
+   39
+  ],
+  "wallet_pct": [
+   2.654,
+   2.654
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f13_s1",
+  "trades": [
+   37,
+   37
+  ],
+  "wallet_pct": [
+   2.93,
+   2.93
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f14_s1",
+  "trades": [
+   46,
+   46
+  ],
+  "wallet_pct": [
+   2.08,
+   2.08
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f00_s2",
+  "trades": [
+   27,
+   27
+  ],
+  "wallet_pct": [
+   3.68,
+   3.68
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f01_s2",
+  "trades": [
+   25,
+   25
+  ],
+  "wallet_pct": [
+   3.691,
+   3.691
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f02_s2",
+  "trades": [
+   10,
+   10
+  ],
+  "wallet_pct": [
+   0.948,
+   0.948
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f03_s2",
+  "trades": [
+   16,
+   16
+  ],
+  "wallet_pct": [
+   0.817,
+   0.817
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f04_s2",
+  "trades": [
+   128,
+   128
+  ],
+  "wallet_pct": [
+   9.878,
+   9.878
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f05_s2",
+  "trades": [
+   60,
+   60
+  ],
+  "wallet_pct": [
+   1.409,
+   1.409
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f06_s2",
+  "trades": [
+   46,
+   46
+  ],
+  "wallet_pct": [
+   3.685,
+   3.685
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f07_s2",
+  "trades": [
+   99,
+   99
+  ],
+  "wallet_pct": [
+   11.467,
+   11.467
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f08_s2",
+  "trades": [
+   147,
+   147
+  ],
+  "wallet_pct": [
+   3.521,
+   3.521
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f09_s2",
+  "trades": [
+   39,
+   39
+  ],
+  "wallet_pct": [
+   2.499,
+   2.499
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f10_s2",
+  "trades": [
+   3,
+   3
+  ],
+  "wallet_pct": [
+   -0.009,
+   -0.009
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f11_s2",
+  "trades": [
+   208,
+   208
+  ],
+  "wallet_pct": [
+   5.364,
+   5.364
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f12_s2",
+  "trades": [
+   39,
+   39
+  ],
+  "wallet_pct": [
+   2.566,
+   2.566
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f13_s2",
+  "trades": [
+   37,
+   37
+  ],
+  "wallet_pct": [
+   2.54,
+   2.54
+  ],
+  "same": true
+ },
+ {
+  "book": "nnmt",
+  "run": "f14_s2",
+  "trades": [
+   46,
+   46
+  ],
+  "wallet_pct": [
+   2.377,
+   2.377
+  ],
+  "same": true
+ },
+ {
+  "book": "nnpredict",
+  "run": "f02_s1",
+  "trades": [
+   78,
+   78
+  ],
+  "wallet_pct": [
+   1.33,
+   1.33
+  ],
+  "same": true
+ },
+ {
+  "book": "nnpredict",
+  "run": "f03_s1",
+  "trades": [
+   218,
+   218
+  ],
+  "wallet_pct": [
+   6.048,
+   6.048
+  ],
+  "same": true
+ },
+ {
+  "book": "nnpredict",
+  "run": "f04_s1",
+  "trades": [
+   460,
+   460
+  ],
+  "wallet_pct": [
+   10.311,
+   10.311
+  ],
+  "same": true
+ },
+ {
+  "book": "nnpredict",
+  "run": "f05_s1",
+  "trades": [
+   257,
+   257
+  ],
+  "wallet_pct": [
+   -1.945,
+   -1.945
+  ],
+  "same": true
+ },
+ {
+  "book": "nnpredict",
+  "run": "f06_s1",
+  "trades": [
+   223,
+   223
+  ],
+  "wallet_pct": [
+   -0.028,
+   -0.028
+  ],
+  "same": true
+ },
+ {
+  "book": "nnpredict",
+  "run": "f07_s1",
+  "trades": [
+   453,
+   453
+  ],
+  "wallet_pct": [
+   10.018,
+   10.018
+  ],
+  "same": true
+ },
+ {
+  "book": "nnpredict",
+  "run": "f08_s1",
+  "trades": [
+   440,
+   440
+  ],
+  "wallet_pct": [
+   -3.017,
+   -3.017
+  ],
+  "same": true
+ },
+ {
+  "book": "nnpredict",
+  "run": "f09_s1",
+  "trades": [
+   163,
+   163
+  ],
+  "wallet_pct": [
+   4.132,
+   4.132
+  ],
+  "same": true
+ },
+ {
+  "book": "nnpredict",
+  "run": "f10_s1",
+  "trades": [
+   152,
+   152
+  ],
+  "wallet_pct": [
+   2.715,
+   2.715
+  ],
+  "same": true
+ },
+ {
+  "book": "nnpredict",
+  "run": "f11_s1",
+  "trades": [
+   419,
+   419
+  ],
+  "wallet_pct": [
+   -6.446,
+   -6.446
+  ],
+  "same": true
+ },
+ {
+  "book": "nnpredict",
+  "run": "f12_s1",
+  "trades": [
+   163,
+   163
+  ],
+  "wallet_pct": [
+   5.488,
+   5.488
+  ],
+  "same": true
+ },
+ {
+  "book": "nnpredict",
+  "run": "f13_s1",
+  "trades": [
+   135,
+   135
+  ],
+  "wallet_pct": [
+   4.029,
+   4.029
+  ],
+  "same": true
+ },
+ {
+  "book": "nnpredict",
+  "run": "f14_s1",
+  "trades": [
+   100,
+   100
+  ],
+  "wallet_pct": [
+   5.812,
+   5.812
+  ],
+  "same": true
+ },
+ {
+  "book": "nnpredict",
+  "run": "f15_s1",
+  "trades": [
+   206,
+   206
+  ],
+  "wallet_pct": [
+   -0.69,
+   -0.69
+  ],
+  "same": true
+ }
+]

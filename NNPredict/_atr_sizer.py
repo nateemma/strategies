@@ -2,12 +2,13 @@
 
 stake = proposed x ATR_WEIGHTS[0] when the signal bar's atr_pct_roll (20-bar mean of ATR(14)/close) is above
 ATR_CUTS[MODEL_TRAIN_TIMERANGE], else x ATR_WEIGHTS[1]. The cut is the median over the fold's training
-candidates, so the 1.5 / 0.5 default is capital-neutral at the training share. A fold with no cut stakes x 1.
+candidates, so the 1.5 / 0.5 default is capital-neutral at the training share. A fold with no cut stakes x 1 (with a warning if its dates are not listed).
 ATR_SOURCE "placebo" replaces the flag with a seeded hash of (pair, bar) below ATR_PLACEBO_SHARE. Post-model only:
 nothing here shapes the weights, so the model key is unchanged.
 """
 
 import json
+import logging
 import sys
 from pathlib import Path
 
@@ -18,6 +19,7 @@ import talib.abstract as ta
 sys.path.append(str(Path(__file__).resolve().parents[1] / "NNNC"))
 from _burst_sizer import placebo_u  # noqa: E402
 
+log = logging.getLogger(__name__)
 TAIL = 1200
 
 
@@ -79,6 +81,7 @@ class AtrSizerMixin:
                          "CASCADE_W", "CASCADE_PLACEBO_SHARE", "CASCADE_PLACEBO_SEED", "R_SOURCE", "R_TABLE", "R_WEIGHTS", "R_PLACEBO_SEED")
     MODEL_KEY_METHODS_IGNORED = ("custom_stake_amount", "atr_weight", "r_weight")
 
+    _warned = False
     _r_hi = None
     _volreg = None
 
@@ -138,8 +141,13 @@ class AtrSizerMixin:
         return float(self.R_WEIGHTS[0] if hi else self.R_WEIGHTS[1]), hi
 
     def atr_weight(self, pair: str, current_time=None) -> float:
-        cut = self.ATR_CUTS.get(getattr(self, "MODEL_TRAIN_TIMERANGE", None))
+        key = getattr(self, "MODEL_TRAIN_TIMERANGE", None)
+        cut = self.ATR_CUTS.get(key)
         if cut is None:
+            if key not in self.ATR_CUTS and not self._warned:
+                self._warned = True
+                log.warning("%s has no cut for the training dates %s: it does not size or filter, every stake is the plain stake",
+                            type(self).__name__, key)
             return 1.0
         df, _ = self.dp.get_analyzed_dataframe(pair, self.timeframe)
         if df is None or len(df) < 40:
