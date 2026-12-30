@@ -3,6 +3,7 @@ import json
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from research.live_path.producers import (bear_days, btc_fresh, crash_flags, crash_fresh, live_bars)
 
@@ -227,3 +228,19 @@ def test_maker_exit_live_post_and_fallback(monkeypatch, tmp_path):
     assert s.adjust_order_price(current_time=now + pd.Timedelta(minutes=15), **kw) == 100.0    # taker fallback
     kw["current_order_rate"] = 100.0
     assert s.adjust_order_price(current_time=now + pd.Timedelta(minutes=30), **kw) == 100.0    # at the bid: left
+
+
+@pytest.mark.parametrize("last_close, bear", [(50.0, True), (150.0, False)])
+@pytest.mark.parametrize("age", [1, 2])
+def test_todays_regime_comes_from_the_last_completed_day(monkeypatch, tmp_path, last_close, bear, age):
+    """the daily file never holds today: until 2026-12-30 every live day was therefore read as NOT bear"""
+    import _live_inputs as li
+    monkeypatch.setattr(li, "LIVE_DIR", tmp_path)
+    monkeypatch.setattr(li, "STATUS", tmp_path / "status.json")
+    monkeypatch.setattr(li, "BTC_DAILY", tmp_path / "btc.feather")
+    monkeypatch.setattr(li, "_BTC", {})
+    today = pd.Timestamp("2026-12-23", tz="UTC")
+    t = pd.date_range(end=today - pd.Timedelta(days=age), periods=260, freq="1D")
+    pd.DataFrame({"date": t, "close": [100.0] * 259 + [last_close]}).to_feather(tmp_path / "btc.feather")
+    got, rec = li.bear_on(today.date(), today.date())
+    assert got is bear and rec["fresh"] and not rec["default_applied"]

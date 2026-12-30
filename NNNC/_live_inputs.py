@@ -21,8 +21,6 @@ import pandas as pd
 STRAT = Path(__file__).resolve().parents[1]
 if str(STRAT) not in sys.path:
     sys.path.insert(0, str(STRAT))
-from research.live_path.producers import (bear_days, btc_fresh, crash_flags, crash_fresh,  # noqa: E402
-                                          live_bars)
 
 LIVE_DIR = STRAT.parent / "data" / "kraken_live"
 BTC_DAILY = LIVE_DIR / "BTC_USD-1d.feather"
@@ -48,6 +46,8 @@ def _status(key: str, rec: dict) -> None:
 
 def crash_flag_at(strategy, sig: pd.Timestamp, now: pd.Timestamp) -> tuple[bool, dict]:
     """(flagged, record) for the signal bar sig; stale or missing data -> (False, record with default_applied)"""
+    from research.live_path.producers import crash_flags, crash_fresh, live_bars   # here, so that _mk_exit.py works without research/
+
     closes, last = {}, {}
     quote = strategy.config.get("stake_currency", "USD")
     for s in TRADED:
@@ -72,6 +72,8 @@ def crash_flag_at(strategy, sig: pd.Timestamp, now: pd.Timestamp) -> tuple[bool,
 
 def bear_on(day, today) -> tuple[bool, dict]:
     """(bear, record) for UTC day `day`; stale or missing file -> (True, record with default_applied)"""
+    from research.live_path.producers import SMA_DAYS, bear_days, btc_fresh
+
     try:
         mtime = BTC_DAILY.stat().st_mtime
         if _BTC.get("mtime") != mtime:
@@ -81,7 +83,12 @@ def bear_on(day, today) -> tuple[bool, dict]:
         fresh, why = btc_fresh(_BTC["close"], today)
     except (OSError, KeyError, ValueError) as e:
         fresh, why = False, f"BTC daily file unreadable: {e}"
-    bear = (day in _BTC["bear"]) if fresh else True
+    if not fresh:
+        bear = True
+    elif day <= (c := _BTC["close"].dropna()).index[-1].date():
+        bear = day in _BTC["bear"]
+    else:                                 # today is never in the file: the last completed day decides
+        bear = bool(c.iloc[-1] < c.iloc[-SMA_DAYS:].mean())
     rec = {"input": "btc_regime", "day": str(day), "fresh": fresh, "why": why, "bear": bear,
            "default_applied": not fresh}
     _status("btc_regime", rec)

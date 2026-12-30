@@ -142,6 +142,7 @@
         ],
         "short_list_month": "2026-11"
     },
+    "initial_state": "running",
     "internals": {
         "process_throttle_secs": 5
     }
