@@ -12,6 +12,17 @@ A coin belongs to one side only. Both sides share one wallet; whoever comes firs
 > The short side's weak points: its gain in 2025-26 rests on a few days of sharp falls, it earned little in the 2020-21 rise, and it loses
 > when stops fill much worse than assumed. Start with a dry run, and do not trade money you cannot lose.
 
+Backtests after costs, on a 10,000 wallet, mean of the four check hours (study 122):
+
+| | 2022 | 2023-24, per year | Dec 2024 to Sep 2026, per year |
+|---|---|---|---|
+| Both sides, the version that was judged (without volatility sizing) | +46.5 % | +57.0 % | +19.5 % |
+| Both sides, default settings with our own hand-chosen numbers | +52.2 % | +71.2 % | +40.0 % |
+
+About two thirds of the judged version's last column comes from one month, October 2025; without it that column is +6.8 %.
+Your own training run learns its own numbers. In our test of the long side alone, learned numbers made 20.7 % a year in
+the last column where ours made 30.4 %, so expect less than the second row.
+
 You need a Binance global account that may trade futures (not Binance.US) and an Apple Silicon Mac (the model uses MLX). Run everything from the
 freqtrade folder, with this repository in `user_data/strategies`, and once per terminal:
 

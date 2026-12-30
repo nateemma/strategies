@@ -1,0 +1,314 @@
+{
+ "copies_beaten_pct_by_period": {
+  "y22": 96.5,
+  "early": 100.0,
+  "late": 66.0,
+  "f15": 3.5
+ },
+ "default_long_side_vs_recorded": {
+  "mine": 4039,
+  "recorded": 4045,
+  "same_entry": 4035,
+  "same_exit_time_and_reason": 4035,
+  "same_price": 4035,
+  "same_stake": 3815,
+  "profit_mine": 28024.3,
+  "profit_recorded": 28027.6
+ },
+ "learned_vs_frozen": {
+  "long_l": {
+   "net": {
+    "y22": 6.23,
+    "early": 42.25,
+    "late": 20.67,
+    "f15": 2.68
+   },
+   "largest_fall": 11.55,
+   "trades": 4396
+  },
+  "long_d": {
+   "net": {
+    "y22": 3.08,
+    "early": 46.57,
+    "late": 30.44,
+    "f15": 2.08
+   },
+   "largest_fall": 11.8,
+   "trades": 4046
+  }
+ },
+ "learned_numbers": {
+  "cut": {
+   "learned_mean": 0.0975,
+   "frozen_mean": 0.1033,
+   "largest_gap": 0.0443
+  },
+  "threshold": {
+   "learned_mean": 0.758,
+   "frozen_mean": 0.7465,
+   "largest_gap": 0.0598
+  }
+ },
+ "spot_vs_futures_long": {
+  "parity": {
+   "y22": -5.74,
+   "early": 34.98,
+   "late": 14.35,
+   "f15": 1.78
+  },
+  "long": {
+   "y22": -3.02,
+   "early": 33.26,
+   "late": 12.27,
+   "f15": 2.01
+  }
+ },
+ "switches": {
+  "base": {
+   "longs": 322,
+   "shorts": 720,
+   "same_trades_as_base": 1042,
+   "profit": 3990.7,
+   "stakes": 330964.0,
+   "exits": {
+    "stop_loss": 383,
+    "roi": 342,
+    "take_profit": 216,
+    "unclog_12h": 39,
+    "trailing_stop_loss": 19,
+    "unclog_1d": 17
+   }
+  },
+  "crash": {
+   "longs": 335,
+   "shorts": 720,
+   "same_trades_as_base": 990,
+   "profit": 3866.3,
+   "stakes": 333289.0,
+   "exits": {
+    "stop_loss": 370,
+    "roi": 343,
+    "take_profit": 217,
+    "trailing_stop_loss": 53,
+    "unclog_12h": 42,
+    "force_exit": 12
+   }
+  },
+  "bear": {
+   "longs": 289,
+   "shorts": 610,
+   "same_trades_as_base": 845,
+   "profit": 2527.1,
+   "stakes": 557957.0,
+   "exits": {
+    "stop_loss": 322,
+    "roi": 290,
+    "take_profit": 189,
+    "unclog_12h": 37,
+    "trailing_stop_loss": 21,
+    "unclog_1d": 16
+   }
+  },
+  "vol": {
+   "longs": 325,
+   "shorts": 720,
+   "same_trades_as_base": 1036,
+   "profit": 3488.5,
+   "stakes": 297300.0,
+   "exits": {
+    "stop_loss": 384,
+    "roi": 342,
+    "take_profit": 217,
+    "unclog_12h": 40,
+    "trailing_stop_loss": 19,
+    "unclog_1d": 17
+   }
+  },
+  "maker": {
+   "longs": 323,
+   "shorts": 720,
+   "same_trades_as_base": 1011,
+   "profit": 4057.9,
+   "stakes": 331212.0,
+   "exits": {
+    "stop_loss": 383,
+    "roi": 342,
+    "take_profit": 217,
+    "unclog_12h": 39,
+    "trailing_stop_loss": 19,
+    "unclog_1d": 17
+   }
+  },
+  "long_stake": {
+   "longs": 322,
+   "shorts": 720,
+   "same_trades_as_base": 1042,
+   "profit": 3859.5,
+   "stakes": 273827.0,
+   "exits": {
+    "stop_loss": 383,
+    "roi": 342,
+    "take_profit": 216,
+    "unclog_12h": 39,
+    "trailing_stop_loss": 19,
+    "unclog_1d": 17
+   }
+  },
+  "short_stake": {
+   "longs": 322,
+   "shorts": 720,
+   "same_trades_as_base": 1042,
+   "profit": 2154.5,
+   "stakes": 223637.0,
+   "exits": {
+    "stop_loss": 383,
+    "roi": 342,
+    "take_profit": 216,
+    "unclog_12h": 39,
+    "trailing_stop_loss": 19,
+    "unclog_1d": 17
+   }
+  },
+  "low": {
+   "longs": 322,
+   "shorts": 521,
+   "same_trades_as_base": 694,
+   "profit": 2732.2,
+   "stakes": 270845.0,
+   "exits": {
+    "stop_loss": 290,
+    "roi": 243,
+    "take_profit": 216,
+    "unclog_12h": 39,
+    "trailing_stop_loss": 19,
+    "unclog_1d": 17
+   }
+  },
+  "target": {
+   "longs": 322,
+   "shorts": 833,
+   "same_trades_as_base": 680,
+   "profit": 3699.4,
+   "stakes": 365409.0,
+   "exits": {
+    "roi": 453,
+    "stop_loss": 397,
+    "take_profit": 216,
+    "unclog_12h": 39,
+    "trailing_stop_loss": 19,
+    "unclog_1d": 17
+   }
+  },
+  "stop": {
+   "longs": 322,
+   "shorts": 770,
+   "same_trades_as_base": 718,
+   "profit": 3802.0,
+   "stakes": 346480.0,
+   "exits": {
+    "stop_loss": 462,
+    "roi": 318,
+    "take_profit": 216,
+    "unclog_12h": 39,
+    "trailing_stop_loss": 19,
+    "unclog_1d": 17
+   }
+  },
+  "hours": {
+   "longs": 322,
+   "shorts": 755,
+   "same_trades_as_base": 922,
+   "profit": 3600.9,
+   "stakes": 341273.0,
+   "exits": {
+    "stop_loss": 368,
+    "roi": 310,
+    "take_profit": 216,
+    "short_time": 92,
+    "unclog_12h": 39,
+    "trailing_stop_loss": 19
+   }
+  },
+  "clock": {
+   "longs": 322,
+   "shorts": 709,
+   "same_trades_as_base": 322,
+   "profit": 3155.9,
+   "stakes": 328337.0,
+   "exits": {
+    "stop_loss": 400,
+    "roi": 312,
+    "take_profit": 216,
+    "unclog_12h": 39,
+    "trailing_stop_loss": 19,
+    "unclog_1d": 17
+   }
+  },
+  "sell": {
+   "longs": 394,
+   "shorts": 720,
+   "same_trades_as_base": 985,
+   "profit": 4322.2,
+   "stakes": 355134.0,
+   "exits": {
+    "stop_loss": 368,
+    "roi": 342,
+    "take_profit": 246,
+    "short_signal": 72,
+    "unclog_12h": 38,
+    "unclog_1d": 14
+   }
+  },
+  "no_long": {
+   "longs": 0,
+   "shorts": 720,
+   "same_trades_as_base": 720,
+   "profit": 3711.7,
+   "stakes": 216000.0,
+   "exits": {
+    "stop_loss": 356,
+    "roi": 342,
+    "force_exit": 12,
+    "short_time": 10
+   }
+  },
+  "no_short": {
+   "longs": 322,
+   "shorts": 0,
+   "same_trades_as_base": 322,
+   "profit": 298.7,
+   "stakes": 115637.0,
+   "exits": {
+    "take_profit": 216,
+    "unclog_12h": 39,
+    "stop_loss": 27,
+    "trailing_stop_loss": 19,
+    "unclog_1d": 17,
+    "max_hold": 2
+   }
+  }
+ },
+ "refused_signals_per_book": {
+  "both": 0,
+  "both_d": 0,
+  "both_x": 0
+ },
+ "money_in_use": {
+  "long": {
+   "mean_pct": 3.9,
+   "most_pct": 108.0
+  },
+  "long_d": {
+   "mean_pct": 3.1,
+   "most_pct": 118.1
+  },
+  "both": {
+   "mean_pct": 25.2,
+   "most_pct": 126.0
+  },
+  "both_d": {
+   "mean_pct": 24.5,
+   "most_pct": 131.7
+  }
+ }
+}

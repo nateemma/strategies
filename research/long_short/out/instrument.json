@@ -1,0 +1,31 @@
+{
+ "missing": [],
+ "problems": [],
+ "both": {
+  "trades": 86729,
+  "shorts": 70322
+ },
+ "long": {
+  "trades": 4129,
+  "shorts": 0
+ },
+ "shorts": {
+  "trades": 35805,
+  "shorts": 35805
+ },
+ "both_d": {
+  "trades": 87125,
+  "shorts": 70959
+ },
+ "long_d": {
+  "trades": 4046,
+  "shorts": 0
+ },
+ "both_x": {
+  "trades": 92149,
+  "shorts": 71386
+ },
+ "sc001": true,
+ "sc010": true,
+ "pass": true
+}

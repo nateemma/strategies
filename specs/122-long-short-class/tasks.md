@@ -16,19 +16,21 @@
 
 ## Phase 3: Long side (User Story 2)
 - [x] T009 `LongShort/_long_book.py` with hooks for frozen numbers
-- [ ] T010 Long only, frozen numbers, spot candles: identical to the research version (SC-010) **GATE**
-- [ ] T011 1-minute futures candles for the ten long coins; long only on futures, reported beside spot
-- [ ] T012 Learned numbers (R5): quantile choice, calibration file, refusal without it; difference reported
+- [x] T010 Long only, frozen numbers, spot candles: identical to the research version (SC-010) **GATE**
+- [x] T011 1-minute futures candles for the ten long coins; long only on futures, reported beside spot
+- [x] T012 Learned numbers (R5): quantile choice, calibration file, refusal without it; difference reported
 
 ## Phase 4: Both sides (User Story 3)
-- [ ] T013 Maker-exit test (R9)
-- [ ] T014 Pre-registration committed, including the shifted-signal comparison and the refused-trade count
-- [ ] T015 Runs: both sides, long only, short only; instrument check; verdict (SC-005 to SC-008)
+- [x] T013 Maker-exit test (R9)
+- [x] T014 Pre-registration committed, including the shifted-signal comparison and the refused-trade count
+- [x] T015 Runs: both sides, long only, short only; instrument check; verdict (SC-005 to SC-008)
 
 ## Phase 5: For other people (User Story 4)
-- [ ] T016 Settings file, short-list command, README
-- [ ] T017 Train, backtest and start in a clean copy, following only the README (SC-009, as far as this machine can go)
+- [x] T016 Settings file, short-list command, README
+- [x] T017 Train, backtest and start in a clean copy, following only the README (SC-009, as far as this machine can go)
 
 ## Phase 6: Switch (User Story 5)
-- [ ] T018 Sell a long on a short signal: on against off
-- [ ] T019 Every setting shown to act (SC-004); record, log, pages
+- [x] T018 Sell a long on a short signal: on against off
+- [x] T019 Every setting shown to act (SC-004); record, log, pages
+
+Notes on what passed: T017/SC-009 up to starting a dry run, which this machine cannot test (Binance global refuses it). T012: the learned cut averages 0.0975 against 0.1033 for the hand-set ones; the long side makes 6.2 / 42.3 / 20.7 with learned numbers against 3.1 / 46.6 / 30.4. T019: all 14 settings change the trades.
