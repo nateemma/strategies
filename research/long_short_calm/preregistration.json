@@ -1,0 +1,39 @@
+{
+ "title": "129: the combined long/short strategy with a short side that skips the most volatile coins, full freqtrade backtest (backlog B55)",
+ "date": "2026-12-31",
+ "user": "2026-12-31, asked whether to accept B55, build that separate version and run the backtest: 'yes'",
+ "label": "PROVISIONAL whatever the outcome: every period has been studied before, and 128 has already shown the filter's result on them by replay. Only new days can confirm it",
+ "question": "Does 128's gain survive in the real strategy: one wallet shared with the longs, one short list per test period, freqtrade's own order handling?",
+ "arm": "LongShort/NNNC_LongShort_Calm.py: NNNC_LongShort, but no new short on a coin whose 7-day volatility (daily closes, 00:00 UTC) is above the line, or cannot be worked out. Line: set each month at the top fifth of all listed short coins' values over the 365 days before. One version, nothing searched",
+ "differences_from_128": "stake 300 on up to 30 shorts beside the longs; the list of the period's first month is kept for the whole period (as 122), so the line is worked out from that list; a coin without a reading is skipped (128 let it trade); Bitcoin's daily candles start earlier than the other coins'",
+ "books": {
+  "calm": "judged: 122's judged book (HE2+S25 longs, our frozen numbers, existing models) with the filter; compared with 122's stored runs 'both'",
+  "calm_d": "reported: the default long side with the filter, against 'both_d'",
+  "calm_shorts": "short side alone with the filter, against 'shorts'; also the build check",
+  "again": "two of 122's runs repeated unchanged, to show that its stored runs are still comparable"
+ },
+ "runs": "as 122: 20 periods, model seeds 1 and 2 (shorts alone: 1), four check hours",
+ "metric": "as 122: profit in % of 10,000, per year for early (2023-01-01 to 2024-12-21) and late (to 2026-09-07), total for 2022 and 2026-09-07 to 11-25; mean of seeds and check hours; 122's costs",
+ "instrument_before_any_result": [
+  "all runs present, both sides trade in every period, no short above 300, nothing opened from 2026-11-25 on",
+  "the files frozen for forward test 123 are unchanged, and the two repeated runs give the same trades as 122's stored ones",
+  "the class's skipped coin-days equal 128's own code on at least 99 % of coin-days; no short opened on a skipped one",
+  "shorts alone against the replay: at least 99 % the same entries, 95 % the same exits, at most 1 point a year apart in any period (trades cut at a period's end left out). Only differences are shown"
+ ],
+ "rule": {
+  "better in both halves": "calm earns more than both in early and in late",
+  "cash floor": "calm beats cash by at least 3 points a year in each half",
+  "risk": "at most 15 % lost in 2022 and a largest fall of at most 25 % (122's measure, worst seed and hour)",
+  "better than longs alone": "122's SC-007",
+  "copies": "the gain beats at least 90 % of 200 copies in which the skips are handed to other coins of the list (drawn anew each month), and at least 90 % of 200 in which they are moved by whole days inside each period; early and late together, by replay as 122's SC-008",
+  "verdict": "KEPT if all five hold, otherwise DROPPED with the failing ones named",
+  "then": "KEPT: propose a second paper forward test beside 123, frozen only if the owner agrees. 123 itself is not changed"
+ },
+ "reported": ["2022 and autumn 2026", "largest fall per period", "by check hour and seed", "late without October 2025"],
+ "seen_before": [
+  "128, by replay with monthly lists and 900 a short: early 20.97 -> 23.51, late 9.38 -> 9.92, 2022 49.3 -> 45.91, autumn 2026 1.07 -> 2.6; copies beaten in both kinds together 95 to 97 %, in late alone 66 % (moved) and 92.5 % (handed)",
+  "122: both 46.54 / 57.02 / 19.52 (2022 / early / late), largest fall 12.15; long alone -3.02 / 33.26 / 12.27; shorts alone 49.64 / 23.05 / 6.1",
+  "so the likely outcome is a gain of about 2 points early, less than 1 late, and a loss of a few points in 2022. A late gain this small can turn either way on the list and wallet differences"
+ ],
+ "not_allowed": "no day from 2026-11-25 on is used, so no result of 110, 114, 120 or 123 is touched"
+}
