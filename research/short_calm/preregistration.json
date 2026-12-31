@@ -1,0 +1,35 @@
+{
+ "title": "128 should the short rule skip the most volatile coins? (backlog B53)",
+ "date": "2026-12-31",
+ "user": "2026-12-31: 'yes' to accepting B53 and running it",
+ "label": "SCREEN by offline replay on Binance USD-M 15-minute candles, one fixed version, no model. Binance global only",
+ "written": "before the short rule is replayed with any volatility filter; 126 showed the split by its squeeze flag for 2023 to 2026 only",
+ "book": "117's short rule unchanged on 118's coin lists (2022 to 2026-11-25) and 119's (June 2020 to 2021): same entries, exits, costs, stakes, four clock times and ten-coin panels",
+ "filter": "no new short in a coin whose 7-day volatility (standard deviation of daily returns, candles closed before 00:00 UTC of the day) is above a line. The line is set each month: the top fifth of all daily readings, over the 365 days before the month, of the coins listed that month. A skipped coin stays free for a later signal",
+ "why_volatility_alone": "126: 7-day volatility gives most of the squeeze warning, and needs only prices",
+ "periods": {
+  "2020-21": "judged; the only period in which this split has not been seen",
+  "early": "judged; the split by 126's flag is known",
+  "late": "judged; the split by 126's flag is known",
+  "2022 and 2026-09-07 to 11-25": "reported"
+ },
+ "rule": {
+  "gain": "%/yr of the book with the filter less without it",
+  "copies": "200 with the filter's skips moved in time by whole days inside each period (all list places together), and 200 with the skips handed to other list places, drawn anew each month",
+  "KEPT_STRONG": "gain above 0 in all three judged periods, and at least 90 % of both kinds of copies beaten on the three together and in 2020-21 alone",
+  "KEPT": "gain above 0 in all three, and at least 90 % of both kinds beaten on the three together",
+  "DROPPED": "otherwise",
+  "outcome": "KEPT or KEPT_STRONG: propose it for a later version of the short rule. The frozen forward tests 120 and 123 stay as they are either way"
+ },
+ "reported_not_judged": "trades and mean result of skipped and kept shorts, net and cash floor, drawdown, clocks, lines at the top tenth and top three tenths, 117's own ten coins, costs of 15 bp per side",
+ "instrument": [
+  "without the filter the replay gives 118's and 119's recorded figures to 0.02 points",
+  "flags at three dates are the same from data cut there; at least 99 % of listed coin-days have a reading",
+  "outcomes moved in time against signals and filter (30 random moves of whole days, all list places together): KEPT at most 3 times with nothing planted",
+  "with shorts in flagged coins made 1.5 points worse, KEPT at least 15 times of 30, or the test is called UNRESOLVED; 0.7 points, about the size 126 saw early, is reported",
+  "no real result read on failure"
+ ],
+ "seen_before": ["117, 118, 119: the book's results in every period", "126: shorts flagged by its score against the rest, a trade: early -0.15 / +0.58, late +0.01 / +0.21, autumn 2026 -0.25 / +0.20 %"],
+ "limits": "all prices have been used before; one fixed filter, so no search; fewer trades also mean less risk, so a gain in %/yr is asked for, not only a better average trade",
+ "errata": []
+}
