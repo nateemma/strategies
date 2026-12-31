@@ -1,0 +1,32 @@
+{
+ "title": "127 can the short-squeeze warning help the long trades of the Kraken book? (backlog B52)",
+ "date": "2026-12-31",
+ "user": "2026-12-31: 'If this works, I guess a follow up question is: can we use the short information to help long trades (for US markets)'; 'oh, so the information isn't available for kraken? Add it to backlog as B52'",
+ "label": "SCREEN on recorded trades: no training of trading models, no backtest, no wallet, CPU only",
+ "written": "before any warning is paired with a long trade's result",
+ "trades": "HE2+S25+MXVS on Kraken (103's loader), seeds 1 and 2, each entry counted once; result = return on stake before costs. Halves as in the backlog; 2022 and 2026-09-07 to 11-30 are reported only",
+ "warnings": {
+  "how": "126's DAILY squeeze model (worst 2 % of 24-hour shorts in 30 other coins, none of them in this book), refitted each quarter on the past as in 126, scored at 00:00 UTC every day for the book's ten coins. A coin-day is flagged when its score is in the top fifth of the ten coins' own scores over the year before the quarter, under the same fit. A trade gets the flag of its coin at the last midnight",
+  "ALL": "all of 126's facts",
+  "NEW": "only the twelve facts from open interest and long/short ratios: the short information on its own",
+  "2022": "from April only, because the futures table starts in January 2022"
+ },
+ "questions": {
+  "ENTRY": "do longs opened on a flagged coin do better? Mean return of flagged less unflagged entries",
+  "EXIT": "does the price rise further after a long is closed on a flagged coin? Kraken price change over the 24 hours after the exit, flagged less unflagged"
+ },
+ "rule": "for each warning and question, HELPS when in both halves the difference is above 0 and above at least 90 % of 500 copies of the warning moved in time by whole days (all coins together, at least 7 days, within the half) and above at least 90 % of 500 draws that hand the same number of flags to trades of similar volatility (groups of 8 within a fold); EXIT also needs the flagged mean itself above 0. Four chances. Any HELPS: propose a backtest and ask the owner; NO_HELP otherwise",
+ "why_volatility_matched": "126 found that the squeeze score is mostly recent volatility, and the book already sizes its stakes by volatility (096, 104)",
+ "reported_not_judged": "how often flags fall on entries, open trades and exits; means; rank correlation of the score with the result; 72 hours after the exit; 2022 and autumn 2026",
+ "instrument": [
+  "126's check passed",
+  "warnings do not change when all data after the day are removed (10 days)",
+  "at least 95 % of entries in both halves have a warning; at least 40 flagged and 40 unflagged entries in each half",
+  "results shuffled within folds, 100 shuffles: each of the four tests passes at most 10 times",
+  "a planted gain of 2 points per flagged trade or exit is found at least 50 times in 100, or that test is called UNRESOLVED",
+  "real results not read on failure"
+ ],
+ "seen_before": ["the book's results in every period", "035: these readings do not rank the long trades of the binance.us width book", "121: the short rule's signal as an exit is crash insurance, not a gain", "111 and 112 used funding and coin type on the same dates", "104: volatile entries earn more"],
+ "limits": "all dates seen before; trades cluster in crashes; Binance readings, while the trades are on Kraken; Binance's live feed is not reachable from the US, so a live rule would need Kraken Futures' own readings, whose history starts in 2023",
+ "errata": []
+}

@@ -1,0 +1,87 @@
+{
+ "126_instrument": true,
+ "missing_facts_pct_2023_on": {},
+ "facts_compared": 3260,
+ "facts_using_later_data": 0,
+ "tests": {
+  "ALL ENTRY": {
+   "early": {
+    "rows": 535,
+    "with_warning": 535,
+    "flagged": 253
+   },
+   "late": {
+    "rows": 685,
+    "with_warning": 685,
+    "flagged": 348
+   },
+   "passes_with_nothing_planted": 0,
+   "finds_1_point": 35,
+   "finds_2_points": 98,
+   "resolved": true
+  },
+  "ALL EXIT": {
+   "early": {
+    "rows": 535,
+    "with_warning": 535,
+    "flagged": 279
+   },
+   "late": {
+    "rows": 685,
+    "with_warning": 685,
+    "flagged": 401
+   },
+   "passes_with_nothing_planted": 0,
+   "finds_1_point": 15,
+   "finds_2_points": 79,
+   "resolved": true
+  },
+  "NEW ENTRY": {
+   "early": {
+    "rows": 535,
+    "with_warning": 535,
+    "flagged": 141
+   },
+   "late": {
+    "rows": 685,
+    "with_warning": 685,
+    "flagged": 264
+   },
+   "passes_with_nothing_planted": 0,
+   "finds_1_point": 24,
+   "finds_2_points": 96,
+   "resolved": true
+  },
+  "NEW EXIT": {
+   "early": {
+    "rows": 535,
+    "with_warning": 535,
+    "flagged": 144
+   },
+   "late": {
+    "rows": 685,
+    "with_warning": 685,
+    "flagged": 280
+   },
+   "passes_with_nothing_planted": 0,
+   "finds_1_point": 22,
+   "finds_2_points": 78,
+   "resolved": true
+  }
+ },
+ "flagged_share_of_coin_days_ALL": {
+  "2022": 0.159,
+  "2023": 0.113,
+  "2024": 0.245,
+  "2025": 0.155,
+  "2026": 0.192
+ },
+ "flagged_share_of_coin_days_NEW": {
+  "2022": 0.258,
+  "2023": 0.099,
+  "2024": 0.181,
+  "2025": 0.197,
+  "2026": 0.126
+ },
+ "pass": true
+}
