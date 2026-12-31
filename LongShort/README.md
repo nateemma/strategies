@@ -23,6 +23,12 @@ About two thirds of the judged version's last column comes from one month, Octob
 Your own training run learns its own numbers. In our test of the long side alone, learned numbers made 20.7 % a year in
 the last column where ours made 30.4 %, so expect less than the second row.
 
+**Variant: `NNNC_LongShort_Calm`.** The same strategy, but it opens no new short on a coin whose 7-day volatility is in the top fifth
+of all short coins' values over the past year. Shorts in such coins hit their stop more often. In the backtest of the judged version it made +42.4 % in
+2022 and 57.9 % / 19.9 % a year after that (study 129): slightly more than the table's first row in the later years, and 4 points less
+in 2022. With the default settings it was slightly worse in the last column (39.3 %). The difference is too small to call it better;
+`NNNC_LongShort` stays the main version. It also needs the daily candles of the short coins, which step 2 downloads.
+
 You need a Binance global account that may trade futures (not Binance.US) and an Apple Silicon Mac (the model uses MLX). Run everything from the
 freqtrade folder, with this repository in `user_data/strategies`, and once per terminal:
 

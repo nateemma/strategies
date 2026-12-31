@@ -74,7 +74,8 @@ candidates) and `docs/BACKLOG.md` (what is next and what is waiting).** Figures 
 - **Long and short in one strategy (122, `LongShort/`, `NNNC_LongShort`):** Binance global futures, ten coins bought with the NNNC
   book, thirty others shorted by a fixed rule. CANDIDATE, provisional: 57.0 / 19.5, 2022 +46.5 %; without October 2025 the late half
   is 6.8. The short rule came from 117 to 119; other shorting ideas (106, 108 to 113, 115) failed or were not confirmed. Shorts
-  only ever on Binance global.
+  only ever on Binance global. Variant `NNNC_LongShort_Calm` (129), no new short in the most volatile fifth of coins: KEPT, provisional,
+  by a small margin (57.9 / 19.9, 2022 +42.4 %); 122 stays the main version. Do not edit the files 123 froze.
 - **Blind tests. Do not compute any profit or loss on these days before the date given:**
   - Kraken fold f16 (2026-12-07 to 2027-02-14): not before 2027-02-15 (`research/kraken_hold/preregistration.json`, amendments 6 to 13).
   - Paper forward tests on days from 2026-12-28: 110, 114 and 120 not before 2027-07-05; 123 (the long/short strategy) has a

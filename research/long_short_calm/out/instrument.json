@@ -1,0 +1,44 @@
+{
+ "frozen_files_changed": [],
+ "missing": [],
+ "same_as_122_when_run_again": true,
+ "coin_days": 53670,
+ "coin_days_unlike_128": 246,
+ "wrong_shorts": {
+  "calm": 0,
+  "calm_d": 0,
+  "calm_shorts": 0
+ },
+ "calm": {
+  "trades": 78720,
+  "shorts": 62252,
+  "periods_without_a_side": 0,
+  "runs": 160,
+  "late_or_big": 0
+ },
+ "calm_d": {
+  "trades": 78805,
+  "shorts": 62618,
+  "periods_without_a_side": 0,
+  "runs": 160,
+  "late_or_big": 0
+ },
+ "calm_shorts": {
+  "trades": 31423,
+  "shorts": 31423,
+  "periods_without_a_side": 0,
+  "runs": 80,
+  "late_or_big": 0
+ },
+ "gate": {
+  "share_same_entry": 0.9945,
+  "share_same_exit": 0.9988,
+  "points_a_year_apart": {
+   "early": -0.2,
+   "f15": 0.05,
+   "late": -0.24,
+   "y22": -0.54
+  }
+ },
+ "pass": true
+}

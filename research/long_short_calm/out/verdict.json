@@ -1,0 +1,568 @@
+{
+ "basis": "profit in % of 10,000: per year for early (2023-01-01 to 2024-12-21) and late (to 2026-09-07), total for 2022 and f15; mean of the seeds and check hours",
+ "books": {
+  "calm": {
+   "net": {
+    "y22": 42.36,
+    "early": 57.9,
+    "late": 19.93,
+    "f15": 6.33
+   },
+   "largest_fall": 12.11,
+   "largest_fall_by_period": {
+    "early": 10.64,
+    "f15": 8.86,
+    "late": 17.97,
+    "y22": 12.11
+   },
+   "trades_per_book": 9840,
+   "longs": {
+    "y22": -3.03,
+    "early": 33.65,
+    "late": 13.73,
+    "f15": 1.86
+   },
+   "shorts": {
+    "y22": 45.39,
+    "early": 24.25,
+    "late": 6.2,
+    "f15": 4.47
+   },
+   "without_october_2025": 8.99,
+   "by_clock": {
+    "0": {
+     "y22": 40.95,
+     "early": 57.92,
+     "late": 23.97,
+     "f15": 3.96
+    },
+    "1": {
+     "y22": 40.17,
+     "early": 60.8,
+     "late": 20.44,
+     "f15": 5.16
+    },
+    "2": {
+     "y22": 37.59,
+     "early": 59.82,
+     "late": 20.05,
+     "f15": 8.64
+    },
+    "3": {
+     "y22": 50.74,
+     "early": 53.09,
+     "late": 15.28,
+     "f15": 7.54
+    }
+   },
+   "by_seed": {
+    "1": {
+     "y22": 42.76,
+     "early": 58.35,
+     "late": 20.36,
+     "f15": 6.25
+    },
+    "2": {
+     "y22": 41.97,
+     "early": 57.46,
+     "late": 19.5,
+     "f15": 6.4
+    }
+   }
+  },
+  "both": {
+   "net": {
+    "y22": 46.54,
+    "early": 57.02,
+    "late": 19.52,
+    "f15": 5.09
+   },
+   "largest_fall": 12.15,
+   "largest_fall_by_period": {
+    "early": 10.89,
+    "f15": 11.34,
+    "late": 18.01,
+    "y22": 12.15
+   },
+   "trades_per_book": 10841,
+   "longs": {
+    "y22": -3.2,
+    "early": 33.63,
+    "late": 13.25,
+    "f15": 1.88
+   },
+   "shorts": {
+    "y22": 49.74,
+    "early": 23.39,
+    "late": 6.27,
+    "f15": 3.22
+   },
+   "without_october_2025": 8.71,
+   "by_clock": {
+    "0": {
+     "y22": 50.98,
+     "early": 58.2,
+     "late": 24.23,
+     "f15": 2.63
+    },
+    "1": {
+     "y22": 41.49,
+     "early": 60.32,
+     "late": 18.44,
+     "f15": 4.25
+    },
+    "2": {
+     "y22": 40.35,
+     "early": 58.74,
+     "late": 21.26,
+     "f15": 5.7
+    },
+    "3": {
+     "y22": 53.33,
+     "early": 50.81,
+     "late": 14.14,
+     "f15": 7.78
+    }
+   },
+   "by_seed": {
+    "1": {
+     "y22": 46.93,
+     "early": 57.61,
+     "late": 19.92,
+     "f15": 5.02
+    },
+    "2": {
+     "y22": 46.14,
+     "early": 56.42,
+     "late": 19.11,
+     "f15": 5.16
+    }
+   }
+  },
+  "calm_d": {
+   "net": {
+    "y22": 48.54,
+    "early": 71.92,
+    "late": 39.32,
+    "f15": 6.44
+   },
+   "largest_fall": 13.05,
+   "largest_fall_by_period": {
+    "early": 10.78,
+    "f15": 8.75,
+    "late": 13.82,
+    "y22": 13.05
+   },
+   "trades_per_book": 9851,
+   "longs": {
+    "y22": 3.08,
+    "early": 46.92,
+    "late": 32.04,
+    "f15": 2.08
+   },
+   "shorts": {
+    "y22": 45.45,
+    "early": 25.0,
+    "late": 7.28,
+    "f15": 4.36
+   },
+   "without_october_2025": 18.07,
+   "by_clock": {
+    "0": {
+     "y22": 47.51,
+     "early": 71.72,
+     "late": 42.74,
+     "f15": 4.49
+    },
+    "1": {
+     "y22": 46.17,
+     "early": 74.7,
+     "late": 39.84,
+     "f15": 5.61
+    },
+    "2": {
+     "y22": 44.1,
+     "early": 74.69,
+     "late": 39.16,
+     "f15": 7.82
+    },
+    "3": {
+     "y22": 56.36,
+     "early": 66.57,
+     "late": 35.53,
+     "f15": 7.84
+    }
+   },
+   "by_seed": {
+    "1": {
+     "y22": 49.01,
+     "early": 72.56,
+     "late": 38.57,
+     "f15": 6.39
+    },
+    "2": {
+     "y22": 48.07,
+     "early": 71.27,
+     "late": 40.07,
+     "f15": 6.49
+    }
+   }
+  },
+  "both_d": {
+   "net": {
+    "y22": 52.18,
+    "early": 71.21,
+    "late": 39.96,
+    "f15": 5.09
+   },
+   "largest_fall": 12.15,
+   "largest_fall_by_period": {
+    "early": 11.14,
+    "f15": 11.41,
+    "late": 15.7,
+    "y22": 12.15
+   },
+   "trades_per_book": 10891,
+   "longs": {
+    "y22": 2.65,
+    "early": 46.64,
+    "late": 32.07,
+    "f15": 2.07
+   },
+   "shorts": {
+    "y22": 49.54,
+    "early": 24.57,
+    "late": 7.89,
+    "f15": 3.01
+   },
+   "without_october_2025": 18.86,
+   "by_clock": {
+    "0": {
+     "y22": 57.34,
+     "early": 72.73,
+     "late": 43.07,
+     "f15": 2.79
+    },
+    "1": {
+     "y22": 46.57,
+     "early": 73.1,
+     "late": 40.63,
+     "f15": 4.62
+    },
+    "2": {
+     "y22": 46.55,
+     "early": 73.78,
+     "late": 42.28,
+     "f15": 4.84
+    },
+    "3": {
+     "y22": 58.26,
+     "early": 65.22,
+     "late": 33.87,
+     "f15": 8.09
+    }
+   },
+   "by_seed": {
+    "1": {
+     "y22": 52.66,
+     "early": 71.77,
+     "late": 39.08,
+     "f15": 5.04
+    },
+    "2": {
+     "y22": 51.71,
+     "early": 70.64,
+     "late": 40.85,
+     "f15": 5.14
+    }
+   }
+  },
+  "calm_shorts": {
+   "net": {
+    "y22": 45.47,
+    "early": 24.27,
+    "late": 6.86,
+    "f15": 4.36
+   },
+   "largest_fall": 13.59,
+   "largest_fall_by_period": {
+    "early": 15.82,
+    "f15": 11.63,
+    "late": 16.21,
+    "y22": 13.59
+   },
+   "trades_per_book": 7856,
+   "longs": {
+    "y22": 0.0,
+    "early": 0.0,
+    "late": 0.0,
+    "f15": 0.0
+   },
+   "shorts": {
+    "y22": 45.47,
+    "early": 24.27,
+    "late": 6.86,
+    "f15": 4.36
+   },
+   "without_october_2025": 2.71,
+   "by_clock": {
+    "0": {
+     "y22": 44.16,
+     "early": 23.62,
+     "late": 10.81,
+     "f15": 2.41
+    },
+    "1": {
+     "y22": 43.09,
+     "early": 26.92,
+     "late": 7.09,
+     "f15": 3.53
+    },
+    "2": {
+     "y22": 40.9,
+     "early": 28.08,
+     "late": 7.15,
+     "f15": 5.73
+    },
+    "3": {
+     "y22": 53.74,
+     "early": 18.46,
+     "late": 2.38,
+     "f15": 5.76
+    }
+   },
+   "by_seed": {
+    "1": {
+     "y22": 45.47,
+     "early": 24.27,
+     "late": 6.86,
+     "f15": 4.36
+    }
+   }
+  },
+  "shorts": {
+   "net": {
+    "y22": 49.64,
+    "early": 23.05,
+    "late": 6.1,
+    "f15": 3.04
+   },
+   "largest_fall": 14.21,
+   "largest_fall_by_period": {
+    "early": 18.65,
+    "f15": 14.21,
+    "late": 20.56,
+    "y22": 14.21
+   },
+   "trades_per_book": 8951,
+   "longs": {
+    "y22": 0.0,
+    "early": 0.0,
+    "late": 0.0,
+    "f15": 0.0
+   },
+   "shorts": {
+    "y22": 49.64,
+    "early": 23.05,
+    "late": 6.1,
+    "f15": 3.04
+   },
+   "without_october_2025": 2.09,
+   "by_clock": {
+    "0": {
+     "y22": 54.18,
+     "early": 25.4,
+     "late": 10.43,
+     "f15": 0.95
+    },
+    "1": {
+     "y22": 44.39,
+     "early": 25.02,
+     "late": 5.79,
+     "f15": 2.54
+    },
+    "2": {
+     "y22": 43.66,
+     "early": 26.05,
+     "late": 9.35,
+     "f15": 2.66
+    },
+    "3": {
+     "y22": 56.32,
+     "early": 15.73,
+     "late": -1.18,
+     "f15": 6.01
+    }
+   },
+   "by_seed": {
+    "1": {
+     "y22": 49.64,
+     "early": 23.05,
+     "late": 6.1,
+     "f15": 3.04
+    }
+   }
+  },
+  "long": {
+   "net": {
+    "y22": -3.02,
+    "early": 33.26,
+    "late": 12.27,
+    "f15": 2.01
+   },
+   "largest_fall": 11.12,
+   "largest_fall_by_period": {
+    "early": 3.66,
+    "f15": 3.01,
+    "late": 17.7,
+    "y22": 7.35
+   },
+   "trades_per_book": 2064,
+   "longs": {
+    "y22": -3.02,
+    "early": 33.26,
+    "late": 12.27,
+    "f15": 2.01
+   },
+   "shorts": {
+    "y22": 0.0,
+    "early": 0.0,
+    "late": 0.0,
+    "f15": 0.0
+   },
+   "without_october_2025": 5.43,
+   "by_clock": {
+    "0": {
+     "y22": -3.02,
+     "early": 33.26,
+     "late": 12.27,
+     "f15": 2.01
+    }
+   },
+   "by_seed": {
+    "1": {
+     "y22": -2.63,
+     "early": 33.75,
+     "late": 12.28,
+     "f15": 1.94
+    },
+    "2": {
+     "y22": -3.42,
+     "early": 32.77,
+     "late": 12.27,
+     "f15": 2.09
+    }
+   }
+  }
+ },
+ "gain": {
+  "calm": {
+   "y22": -4.18,
+   "early": 0.88,
+   "late": 0.41,
+   "f15": 1.24
+  },
+  "calm_d": {
+   "y22": -3.64,
+   "early": 0.71,
+   "late": -0.64,
+   "f15": 1.35
+  },
+  "calm_shorts": {
+   "y22": -4.17,
+   "early": 1.22,
+   "late": 0.76,
+   "f15": 1.32
+  }
+ },
+ "cash_floor": {
+  "calm": {
+   "margin_pts": 3.0,
+   "basis": "calm",
+   "halves": {
+    "early": {
+     "book_pct": 57.9,
+     "cash_pct": 5.03,
+     "excess_pts": 52.87,
+     "met": true
+    },
+    "late": {
+     "book_pct": 19.93,
+     "cash_pct": 3.9,
+     "excess_pts": 16.03,
+     "met": true
+    }
+   },
+   "met": true,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  },
+  "calm_d": {
+   "margin_pts": 3.0,
+   "basis": "calm_d",
+   "halves": {
+    "early": {
+     "book_pct": 71.92,
+     "cash_pct": 5.03,
+     "excess_pts": 66.89,
+     "met": true
+    },
+    "late": {
+     "book_pct": 39.32,
+     "cash_pct": 3.9,
+     "excess_pts": 35.42,
+     "met": true
+    }
+   },
+   "met": true,
+   "provisional": null,
+   "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+  }
+ },
+ "replay": {
+  "gain": {
+   "y22": -4.15,
+   "early": 1.13,
+   "late": 0.85,
+   "f15": 1.33
+  },
+  "copies_beaten_pct": {
+   "handed": {
+    "y22": 97.5,
+    "early": 85.0,
+    "late": 92.0,
+    "f15": 70.5,
+    "both_halves": 95.0
+   },
+   "moved": {
+    "y22": 77.0,
+    "early": 96.0,
+    "late": 68.0,
+    "f15": 83.0,
+    "both_halves": 95.0
+   }
+  },
+  "median_gain_of_copies": {
+   "handed": {
+    "y22": -7.22,
+    "early": -0.04,
+    "late": -0.38,
+    "f15": 0.86
+   },
+   "moved": {
+    "y22": -8.0,
+    "early": -3.62,
+    "late": -1.05,
+    "f15": 0.38
+   }
+  }
+ },
+ "rules": {
+  "better in both halves": true,
+  "cash floor": true,
+  "risk": true,
+  "better than longs alone": true,
+  "copies": true
+ },
+ "verdict": "KEPT (provisional)"
+}

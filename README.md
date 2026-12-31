@@ -249,7 +249,8 @@ Many of the strategies use Neural Networks (Machine Learning), which requires tr
 
 ### LongShort Family
 
-`LongShort/` holds one strategy, `NNNC_LongShort`, built on the NNNC reference book. It trades **Binance global USDT
+`LongShort/` holds `NNNC_LongShort`, built on the NNNC reference book, and a variant that skips shorts in the most
+volatile coins (`NNNC_LongShort_Calm`; about the same results so far). It trades **Binance global USDT
 futures** without leverage, so it can't be used from the US.
 
 - **Longs:** ten coins, with the NNNC entry rules, model and exits, using the best settings found so far.
