@@ -33,6 +33,7 @@
  "seen_before": [
   "128, by replay with monthly lists and 900 a short: early 20.97 -> 23.51, late 9.38 -> 9.92, 2022 49.3 -> 45.91, autumn 2026 1.07 -> 2.6; copies beaten in both kinds together 95 to 97 %, in late alone 66 % (moved) and 92.5 % (handed)",
   "122: both 46.54 / 57.02 / 19.52 (2022 / early / late), largest fall 12.15; long alone -3.02 / 33.26 / 12.27; shorts alone 49.64 / 23.05 / 6.1",
+  "added 2026-12-31 before the full run: a trial run of one of the 160 judged runs (second quarter of 2022, seed 1, hour 0) printed freqtrade's own summary, +26.97 % before our costs, 886 trades. 2022 is not part of 'better in both halves'; nothing was changed after it",
   "so the likely outcome is a gain of about 2 points early, less than 1 late, and a loss of a few points in 2022. A late gain this small can turn either way on the list and wallet differences"
  ],
  "not_allowed": "no day from 2026-11-25 on is used, so no result of 110, 114, 120 or 123 is touched"
