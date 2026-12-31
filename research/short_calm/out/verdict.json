@@ -1,0 +1,297 @@
+{
+ "basis": "%/yr of a 10,000 wallet, 900 a short (totals for 2022 and 2026-09-07 to 11-25); mean of the ten-coin panels and four clocks; costs as 117",
+ "verdict": "KEPT",
+ "without": {
+  "y22": 49.3,
+  "early": 20.97,
+  "late": 9.38,
+  "f15": 1.07,
+  "2020-21": 2.25
+ },
+ "with": {
+  "y22": 45.91,
+  "early": 23.51,
+  "late": 9.92,
+  "f15": 2.6,
+  "2020-21": 6.4
+ },
+ "gain": {
+  "2020-21": 4.15,
+  "y22": -3.39,
+  "early": 2.54,
+  "late": 0.54,
+  "f15": 1.53
+ },
+ "gain_together": 2.37,
+ "copies_beaten_pct": {
+  "moved": {
+   "2020-21": 79.0,
+   "y22": 69.5,
+   "early": 99.0,
+   "late": 66.0,
+   "f15": 78.0,
+   "together": 97.0
+  },
+  "handed": {
+   "2020-21": 50.0,
+   "y22": 94.5,
+   "early": 90.0,
+   "late": 92.5,
+   "f15": 72.0,
+   "together": 95.0
+  }
+ },
+ "median_gain_of_copies": {
+  "moved": {
+   "2020-21": 0.39,
+   "y22": -6.41,
+   "early": -3.38,
+   "late": -0.67,
+   "f15": 0.2
+  },
+  "handed": {
+   "2020-21": 4.13,
+   "y22": -5.68,
+   "early": 0.9,
+   "late": -1.14,
+   "f15": 0.87
+  }
+ },
+ "cash_floor_with": {
+  "margin_pts": 3.0,
+  "basis": "%/yr of a 10,000 wallet, 900 a short (totals for 2022 and 2026-09-07 to 11-25); mean of the ten-coin panels and four clocks; costs as 117",
+  "halves": {
+   "early": {
+    "book_pct": 23.51,
+    "cash_pct": 5.03,
+    "excess_pts": 18.48,
+    "met": true
+   },
+   "late": {
+    "book_pct": 9.92,
+    "cash_pct": 3.9,
+    "excess_pts": 6.02,
+    "met": true
+   }
+  },
+  "met": true,
+  "provisional": null,
+  "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+ },
+ "ten_coins_of_117": {
+  "without": {
+   "y22": 49.26125574158945,
+   "early": 25.4256788035617,
+   "late": 7.520262406614553,
+   "f15": 2.756376175891316
+  },
+  "with": {
+   "y22": 45.705487588213806,
+   "early": 24.142384724861714,
+   "late": 7.451770137406035,
+   "f15": 4.215255192129859
+  }
+ },
+ "other_lines": {
+  "0.1": {
+   "y22": 46.93323795190096,
+   "early": 21.242325328939216,
+   "late": 8.457069218908417,
+   "f15": 1.7397646314526614,
+   "2020-21": 2.991158907833781
+  },
+  "0.3": {
+   "y22": 47.45108565543628,
+   "early": 25.984027359057315,
+   "late": 10.042906515794629,
+   "f15": 3.5972101548254134,
+   "2020-21": 8.507925244048916
+  }
+ },
+ "books": {
+  "without": {
+   "2020-21": {
+    "trades_per_clock": 3066,
+    "mean_pct": 0.073,
+    "stopped_share": 0.633,
+    "drawdown_pts": 29.5,
+    "by_clock": [
+     2.0,
+     -15.8,
+     16.6,
+     6.3
+    ],
+    "at_15bp_per_side": -6.89,
+    "flagged": {
+     "trades_per_clock": 493,
+     "mean_pct": -0.252,
+     "stopped_share": 0.669
+    },
+    "not_flagged": {
+     "trades_per_clock": 2572,
+     "mean_pct": 0.135,
+     "stopped_share": 0.626
+    }
+   },
+   "early": {
+    "trades_per_clock": 3298,
+    "mean_pct": 0.418,
+    "stopped_share": 0.566,
+    "drawdown_pts": 21.4,
+    "by_clock": [
+     23.9,
+     22.5,
+     23.1,
+     14.4
+    ],
+    "at_15bp_per_side": 13.94,
+    "flagged": {
+     "trades_per_clock": 561,
+     "mean_pct": -0.182,
+     "stopped_share": 0.658
+    },
+    "not_flagged": {
+     "trades_per_clock": 2737,
+     "mean_pct": 0.541,
+     "stopped_share": 0.547
+    }
+   },
+   "f15": {
+    "trades_per_clock": 476,
+    "mean_pct": 0.075,
+    "stopped_share": 0.584,
+    "drawdown_pts": 13.4,
+    "by_clock": [
+     -1.0,
+     -1.0,
+     0.9,
+     5.4
+    ],
+    "at_15bp_per_side": -0.93,
+    "flagged": {
+     "trades_per_clock": 113,
+     "mean_pct": -0.615,
+     "stopped_share": 0.692
+    },
+    "not_flagged": {
+     "trades_per_clock": 363,
+     "mean_pct": 0.291,
+     "stopped_share": 0.55
+    }
+   },
+   "late": {
+    "trades_per_clock": 3294,
+    "mean_pct": 0.164,
+    "stopped_share": 0.582,
+    "drawdown_pts": 15.7,
+    "by_clock": [
+     14.1,
+     8.2,
+     12.5,
+     2.7
+    ],
+    "at_15bp_per_side": 1.36,
+    "flagged": {
+     "trades_per_clock": 512,
+     "mean_pct": -0.158,
+     "stopped_share": 0.645
+    },
+    "not_flagged": {
+     "trades_per_clock": 2781,
+     "mean_pct": 0.223,
+     "stopped_share": 0.57
+    }
+   },
+   "y22": {
+    "trades_per_clock": 2298,
+    "mean_pct": 0.715,
+    "stopped_share": 0.562,
+    "drawdown_pts": 13.2,
+    "by_clock": [
+     53.0,
+     43.6,
+     43.9,
+     56.6
+    ],
+    "at_15bp_per_side": 39.64,
+    "flagged": {
+     "trades_per_clock": 310,
+     "mean_pct": 0.341,
+     "stopped_share": 0.615
+    },
+    "not_flagged": {
+     "trades_per_clock": 1987,
+     "mean_pct": 0.773,
+     "stopped_share": 0.554
+    }
+   }
+  },
+  "with": {
+   "2020-21": {
+    "trades_per_clock": 2600,
+    "mean_pct": 0.137,
+    "stopped_share": 0.626,
+    "drawdown_pts": 23.1,
+    "by_clock": [
+     4.3,
+     -4.3,
+     17.5,
+     8.1
+    ],
+    "at_15bp_per_side": -1.39
+   },
+   "early": {
+    "trades_per_clock": 2795,
+    "mean_pct": 0.553,
+    "stopped_share": 0.547,
+    "drawdown_pts": 15.7,
+    "by_clock": [
+     24.3,
+     24.6,
+     26.8,
+     18.3
+    ],
+    "at_15bp_per_side": 17.56
+   },
+   "f15": {
+    "trades_per_clock": 371,
+    "mean_pct": 0.233,
+    "stopped_share": 0.556,
+    "drawdown_pts": 9.8,
+    "by_clock": [
+     0.5,
+     0.2,
+     5.2,
+     4.6
+    ],
+    "at_15bp_per_side": 1.04
+   },
+   "late": {
+    "trades_per_clock": 2830,
+    "mean_pct": 0.202,
+    "stopped_share": 0.572,
+    "drawdown_pts": 15.5,
+    "by_clock": [
+     13.5,
+     9.6,
+     10.3,
+     6.3
+    ],
+    "at_15bp_per_side": 3.03
+   },
+   "y22": {
+    "trades_per_clock": 2008,
+    "mean_pct": 0.762,
+    "stopped_share": 0.556,
+    "drawdown_pts": 11.8,
+    "by_clock": [
+     43.5,
+     44.6,
+     42.3,
+     53.2
+    ],
+    "at_15bp_per_side": 37.47
+   }
+  }
+ }
+}
