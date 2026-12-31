@@ -1,0 +1,13 @@
+{
+ "source": "https://data.binance.vision/data/futures/um/daily/metrics/",
+ "files": 86192,
+ "absent_days_by_coin": {
+  "LUNA": 19,
+  "MATIC": 17,
+  "ICP": 151,
+  "RUNE": 1,
+  "STX": 1,
+  "WLD": 1
+ },
+ "manifest_sha256": "a9b508cea95175f84bb8e1579521db1536c1c6ca97bbb7be72edcd6e724add30"
+}

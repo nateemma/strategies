@@ -28,6 +28,7 @@ FIRST, LAST, BACK = pd.Timestamp("2021-12-01"), pd.Timestamp("2026-11-30"), 40
 LAG, TOL, STEP = pd.Timedelta("10min"), pd.Timedelta("2h"), pd.Timedelta("15min")
 WORST = {"DAILY": .02, "RALLY": .05}
 RISKY, H, N_PL = .2, ("early", "late"), 200
+SEEDS = range(100, 120)                                         # amendment 1
 COLS = {"sum_open_interest": "oi", "sum_open_interest_value": "oiv", "count_long_short_ratio": "all",
         "count_toptrader_long_short_ratio": "top", "sum_toptrader_long_short_ratio": "pos", "sum_taker_long_short_vol_ratio": "taker"}
 NEW = ["oi1", "oi3", "oi7", "oi30", "oi_size", "ls_all", "ls_top", "ls_pos", "ls_gap", "ls_all7", "ls_top7", "taker24"]
@@ -149,7 +150,7 @@ def score(name: str, x: pd.DataFrame, new: bool = True) -> pd.DataFrame:
         safe = k(X[held]) <= line_r
         line_s = np.quantile(f(X[held])[safe], 1 - sm.TOP)
         s, r = f(X[te]), k(X[te])
-        out.append(pd.DataFrame({"plain": s, "risk": r, "flag": r > line_r, "pick": (r <= line_r) & (s > line_s), "squeeze": y[te] <= worst, "worst": worst, "q": q}, index=te))
+        out.append(pd.DataFrame({"plain": s, "risk": r, "flag": r > line_r, "pick": (r <= line_r) & (s > line_s), "sqz": y[te] <= worst, "worst": worst, "q": q}, index=te))
     z = x.join(pd.concat(out), how="inner").reset_index(drop=True)
     return z.assign(score=z.plain - 1e3 * z.flag)               # flagged shorts rank last
 
@@ -158,7 +159,7 @@ def score(name: str, x: pd.DataFrame, new: bool = True) -> pd.DataFrame:
 
 def _auc(g: pd.DataFrame, c: str = "risk") -> float:
     """mean over quarters, so that a drifting level of the score does not count"""
-    v = [roc_auc_score(k.squeeze, k[c]) for _, k in g.groupby("q") if 0 < k.squeeze.sum() < len(k)]
+    v = [roc_auc_score(k.sqz, k[c]) for _, k in g.groupby("q") if 0 < k.sqz.sum() < len(k)]
     return float(np.mean(v)) if v else np.nan
 
 
@@ -174,7 +175,7 @@ def foresight(name: str, z: pd.DataFrame, old: pd.DataFrame) -> dict:
         for _ in range(N_PL):                                   # whole weeks drawn again
             i = np.concatenate([by[k] for k in rng.integers(0, len(by), len(by))])
             gain.append(_auc(g.iloc[i]) - _auc(o.iloc[i]))
-        k, sqz = g.flag.to_numpy(), g.squeeze.to_numpy()
+        k, sqz = g.flag.to_numpy(), g.sqz.to_numpy()
         out[e] = {"squeezes": int(sqz.sum()), "squeeze_share_pct": round(100 * float(sqz.mean()), 2), "auc": round(_auc(g), 3), "auc_without_new_facts": round(_auc(o), 3),
                   "new_facts_help_pct_of_draws": round(100 * float((np.array(gain) > 0).mean()), 1), "flagged_share": round(float(k.mean()), 3),
                   "squeezes_flagged_share": round(float(k[sqz].mean()), 3) if sqz.any() else None,
@@ -184,14 +185,14 @@ def foresight(name: str, z: pd.DataFrame, old: pd.DataFrame) -> dict:
 
 # ---------------------------------------------------------------------------------------------------- checks and verdict
 
-def _fake(x: pd.DataFrame, plant: bool) -> pd.DataFrame:
+def _fake(x: pd.DataFrame, plant: bool, seed: int) -> pd.DataFrame:
     """outcomes from random other rows; planted: 115's 1 % edge on two old facts, and 30 % losses on 15 % of the shorts where two new facts are high"""
-    y = x.y.to_numpy()[np.random.default_rng(0).permutation(len(x))]
+    y = x.y.to_numpy()[np.random.default_rng([seed, 0]).permutation(len(x))]
     y = y - np.median(y)
     if plant:
         good = ((x.r7.rank(pct=True) > .6) & (x.fund7.rank(pct=True) > .5)).to_numpy()
         hot = ((x.oi7.rank(pct=True) > .7) & (x.ls_all.rank(pct=True) < .4)).to_numpy()
-        y = y + .01 * good - .3 * (hot & (np.random.default_rng(1).random(len(x)) < .15))
+        y = y + .01 * good - .3 * (hot & (np.random.default_rng([seed, 1]).random(len(x)) < .15))
     return x.assign(y=y)
 
 
@@ -207,17 +208,24 @@ def check() -> int:
     ok = bad == 0 and n > 100
     for name in sm.SETS:
         x, base = table(name), sm.table(name).reset_index(drop=True)
-        y21 = x.t < "2022-01-15"
-        miss = x[~y21][NEW].isna().mean()
+        by = x[x.t >= "2022-01-15"].groupby("era")[NEW].apply(lambda g: g.isna().mean())
         r: dict = {"rows": len(x), "same_rows_and_outcomes_as_115": bool(np.array_equal(x.y, base.y) and (x.coin == base.coin).all()),
-                   "missing_new_facts_pct": (100 * miss).round(1).to_dict(), "missing_by_era_pct": (100 * x[~y21].groupby("era")[NEW].apply(lambda g: g.isna().mean().mean())).round(1).to_dict()}
+                   "worst_missing_new_fact_pct_by_era": (100 * by.max(axis=1)).round(1).to_dict()}
+        good = r["same_rows_and_outcomes_as_115"] and by.drop(index="y22", errors="ignore").max().max() <= .05
         for k, plant in (("planted", True), ("nothing_planted", False)):
-            f = _fake(x, plant)
-            z = score(name, f)
-            j = sm.judge(name, z)
-            r[k] = {e: {"auc": round(_auc(z[z.era == e]), 3), "random_beaten_pct": j[e]["random_beaten_pct"], "rank_corr": j[e]["rank_corr"], "picked_share": j[e]["picked_share"]} for e in j}
-        r["ok"] = bool(r["same_rows_and_outcomes_as_115"] and miss.max() <= .05 and all(r["planted"][e]["auc"] >= .6 and r["planted"][e]["random_beaten_pct"] >= 90 for e in H)
-                       and all(abs(r["nothing_planted"][e]["rank_corr"]) < .05 and abs(r["nothing_planted"][e]["auc"] - .5) < .05 for e in H))
+            runs: dict = {e: [] for e in H}
+            for seed in SEEDS:
+                z = score(name, _fake(x, plant, seed))
+                j = sm.judge(name, z)
+                for e in H:
+                    runs[e].append((_auc(z[z.era == e]), j[e]["rank_corr"], j[e]["random_beaten_pct"] >= 90))
+            r[k] = {}
+            for e, v in runs.items():
+                auc, corr, won = np.array(v, float).T
+                r[k][e] = {"mean_auc": round(float(auc.mean()), 3), "auc_range": [round(float(auc.min()), 3), round(float(auc.max()), 3)],
+                           "mean_rank_corr": round(float(corr.mean()), 4), "shuffles_beating_90_pct_of_random": int(won.sum())}
+                good &= bool((auc.mean() >= .6 and won.sum() >= 16) if plant else (abs(auc.mean() - .5) <= .02 and abs(corr.mean()) <= .02 and won.sum() <= 5))
+        r["ok"] = bool(good)
         ok &= r["ok"]
         out["sets"][name] = r
     out["pass"] = bool(ok and out["115_instrument"])

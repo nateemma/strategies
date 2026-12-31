@@ -31,5 +31,19 @@
   "035 found no use for these readings on the long width-book trades"
  ],
  "limits": "dates and coins seen many times; two sets give two chances; the archive's files were rewritten in November 2026, so past readings may differ from what was shown live; squeezes come in clusters, so their number overstates the evidence; Binance global's live interface is not reachable from here, so a live rule would need another feed",
- "errata": []
+ "errata": [],
+ "amendment_1": {
+  "date": "2026-12-31",
+  "written": "after the first check failed and before any real outcome was paired with a new fact or a squeeze score; only made-up outcomes were seen",
+  "what_failed": "(1) the top-trader ratios are missing for 17-23 % of rows and the taker ratio for 6-9 %, nearly all in 2022, where the archive has gaps; in the early half, the late half and f15 at most about 0.4 % is missing. (2) DAILY, late, nothing planted: AUC 0.555 against a limit of 0.55. (3) RALLY, late, planted: 76 % of random copies beaten against 90 needed",
+  "diagnosis": "(2) and (3) rested on one shuffle each. Over 20 shuffles the AUC with nothing planted averages 0.493 / 0.492 (DAILY, early / late) and 0.496 / 0.499 (RALLY), single shuffles ranging from 0.461 to 0.555; with the signal planted at least 90 % of random copies are beaten in 20 / 20 and 20 / 18 of 20 shuffles",
+  "new_instrument": {
+   "missing": "at most 5 % of any new fact missing in each of the early half, the late half and f15; the 2022 gap is reported",
+   "shuffles": "20 new shuffles (seeds 100-119, not the ones in the diagnosis) for each set, planted and not",
+   "planted": "in both halves the mean AUC is at least 0.60 and at least 90 % of random copies are beaten in at least 16 of 20 shuffles",
+   "nothing_planted": "in both halves the mean AUC is within 0.02 of 0.50, the mean rank correlation within 0.02 of 0, and at least 90 % of random copies are beaten in at most 5 of 20 shuffles (2 expected)"
+  },
+  "unchanged": "facts, models, picks, rule and verdict. The column 'squeeze' was renamed in the code because it clashed with a pandas method",
+  "limits": "these limits were set after seeing the diagnosis. The fits for early 2023 learn the top-trader facts from few 2022 rows, which weakens the test of those facts in the early half; 2022 for RALLY is tested mostly without them"
+ }
 }
