@@ -1,0 +1,110 @@
+{
+ "115_instrument": true,
+ "sets": {
+  "DAILY": {
+   "rows": 53773,
+   "same_rows_and_outcomes_as_115": true,
+   "worst_missing_new_fact_pct_by_era": {
+    "early": 0.3,
+    "f15": 0.0,
+    "late": 0.4,
+    "y22": 89.5
+   },
+   "planted": {
+    "early": {
+     "mean_auc": 0.816,
+     "auc_range": [
+      0.792,
+      0.861
+     ],
+     "mean_rank_corr": 0.0465,
+     "shuffles_beating_90_pct_of_random": 20
+    },
+    "late": {
+     "mean_auc": 0.792,
+     "auc_range": [
+      0.746,
+      0.856
+     ],
+     "mean_rank_corr": 0.0701,
+     "shuffles_beating_90_pct_of_random": 20
+    }
+   },
+   "nothing_planted": {
+    "early": {
+     "mean_auc": 0.501,
+     "auc_range": [
+      0.478,
+      0.531
+     ],
+     "mean_rank_corr": -0.0011,
+     "shuffles_beating_90_pct_of_random": 2
+    },
+    "late": {
+     "mean_auc": 0.496,
+     "auc_range": [
+      0.446,
+      0.528
+     ],
+     "mean_rank_corr": -0.0018,
+     "shuffles_beating_90_pct_of_random": 1
+    }
+   },
+   "ok": true
+  },
+  "RALLY": {
+   "rows": 30895,
+   "same_rows_and_outcomes_as_115": true,
+   "worst_missing_new_fact_pct_by_era": {
+    "early": 0.2,
+    "f15": 0.0,
+    "late": 0.1,
+    "y22": 88.4
+   },
+   "planted": {
+    "early": {
+     "mean_auc": 0.639,
+     "auc_range": [
+      0.605,
+      0.666
+     ],
+     "mean_rank_corr": 0.0784,
+     "shuffles_beating_90_pct_of_random": 20
+    },
+    "late": {
+     "mean_auc": 0.653,
+     "auc_range": [
+      0.616,
+      0.694
+     ],
+     "mean_rank_corr": 0.0724,
+     "shuffles_beating_90_pct_of_random": 20
+    }
+   },
+   "nothing_planted": {
+    "early": {
+     "mean_auc": 0.496,
+     "auc_range": [
+      0.457,
+      0.525
+     ],
+     "mean_rank_corr": -0.003,
+     "shuffles_beating_90_pct_of_random": 2
+    },
+    "late": {
+     "mean_auc": 0.501,
+     "auc_range": [
+      0.471,
+      0.543
+     ],
+     "mean_rank_corr": -0.0019,
+     "shuffles_beating_90_pct_of_random": 1
+    }
+   },
+   "ok": true
+  }
+ },
+ "facts_compared_with_cut_data": 156,
+ "facts_using_later_data": 0,
+ "pass": true
+}

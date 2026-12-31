@@ -137,7 +137,7 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
 </div>
 
 <script id="plan-data" type="application/json">{
- "asOf": "30 Dec 2026",
+ "asOf": "31 Dec 2026",
  "commit": "352b9178",
  "lede": "Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.",
  "draft": "DRAFT PLAN, 16 Dec. The history, status and candidates are from the research log. The plan itself is a proposal until the owner settles three questions: (1) the end state (the cash floor, spec 077, is now the minimum): live trading with real money on Kraken, at what size and by when? (2) which track is the main line and which are side bets? (3) what result would stop or switch a track?",
@@ -421,6 +421,10 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
   }
  ],
  "recent": [
+  {
+   "date": "31 Dec",
+   "text": "Can short squeezes be seen coming? (126) Yes, partly: the riskiest fifth of days holds about half of them. But recent volatility already tells us that; open interest and long/short ratios add nothing. Skipping those days is not enough to make the simple shorts earn after costs (-0.26 / +0.11 % and -0.18 / -0.06 % a trade early / late), so no model is trained on shorts. Next: can the same warning help the long trades (B52)?"
+  },
   {
    "date": "30 Dec",
    "text": "The Binance.US, NNMT and NNPredict width books are now one strategy each that anyone can train and run (125). They repeat all 76 recorded runs. With the numbers they learn themselves they make 51.3 / 20.0, 22.8 / 11.1 and 17.2 / 6.8 %/yr early / late at 0.1 % a side. That is too optimistic from 15 January 2027, when Binance.US raises its fees: the hand-set NNNC book then makes 24.6 / 6.7, just under the cash floor. It also lost 29.4 % in 2022, twice our limit. Kraken stays the main line."
