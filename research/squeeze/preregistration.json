@@ -1,0 +1,35 @@
+{
+ "title": "126 can short squeezes be seen coming from open interest and long/short ratios? (backlog B43)",
+ "date": "2026-12-31",
+ "user": "2026-12-31: 'yes, accept B43 and run it'",
+ "label": "SCREEN: small models on tables, CPU only. No neural training, no freqtrade backtest, no wallet. Binance global only.",
+ "written": "before any real outcome is paired with a new fact or a squeeze score",
+ "sets": "115's two sets, same rows, outcomes, costs and dates (research/short_model/preregistration.json). DAILY: a 24-hour short from 00:15 UTC on every day in each of 109's 30 listed coins, 2022 is training only. RALLY: 106's mirrored entries and exits on the book's 10 coins, tested from 2022",
+ "new_facts": "twelve per coin, from the 5-minute readings in Binance's free archive (starts 2021-12-01), using only readings at least 10 minutes old when the trade is decided: change in open interest over 1, 3 and 7 days and against its 30-day mean; open interest in dollars against average daily volume; long/short ratio of all accounts, of top traders by account and by position; position ratio less account ratio; 7-day change of the first two ratios; 24-hour mean of the taker buy/sell ratio",
+ "squeeze": "a short whose result is among the worst 2 % (DAILY) or worst 5 % (RALLY, which has fewer rows) of the trades that quarter's fit was trained on",
+ "model": "two scores, both on 115's facts plus the new ones, refitted every quarter on trades closed before the quarter: 115's return score unchanged, and a squeeze score (ridge plus small boosted trees on 'was this a squeeze', same settings). A short is flagged when its squeeze score is above the top-20 % line, and picked when it is not flagged and its return score is above the top-20 % line of the unflagged; both lines come from the newest fifth of the past, which the fits did not see",
+ "why_two_scores": "115's score trims the best and worst 2 % of outcomes before fitting, so it cannot learn about squeezes",
+ "rule": {
+  "same_as_115": "LEARNABLE: in both halves (a) picks earn more than 0 after costs, (b) beat at least 90 % of 200 copies shifted in time by whole days, (c) still earn without the best coin, (d) score and outcome have positive rank correlation (flagged shorts ranked last). WEAK: (b) and (d) only. NOT_LEARNABLE otherwise. GO if either set is LEARNABLE",
+  "squeezes_foreseen": "AUC of the squeeze score, mean over quarters, at least 0.60 in both halves",
+  "new_facts_add": "the AUC is higher with the new facts than without them in at least 90 % of 200 redraws of whole weeks, in both halves",
+  "outcome": "GO: propose a rule or model for that set as its own pre-registered study. NO_GO: no training on shorts. Nothing frozen (120, 123) changes either way"
+ },
+ "reported_not_judged": "the same rule without the new facts; 115's model given the new facts; each fact's own AUC; share of squeezes flagged and mean result of flagged and unflagged shorts; f15; 2022 for RALLY; 117's shorts on the same coin lists (118) split by the flag their coin had at 00:00 of the opening day",
+ "instrument": [
+  "115's check passed; rows and outcomes identical to 115's",
+  "new facts equal those computed from data cut at the decision time",
+  "at most 5 % of any new fact missing from 2022-01-15 on",
+  "outcomes shuffled, with a 1 % edge on old facts and 30 % losses planted on 15 % of the shorts where two new facts are high: AUC at least 0.60 and at least 90 % of random copies beaten in both halves of both sets",
+  "nothing planted: rank correlation under 0.05 and AUC within 0.05 of 0.50 in both halves",
+  "real results not read on failure"
+ ],
+ "seen_before": [
+  "115 on the same rows: picks -0.33 / +0.10 % (DAILY) and -0.12 / -0.38 % (RALLY); about 1 % of DAILY shorts lose around 30 %; without them the early mean is about 0; height above the recent low ranks shorts in every period",
+  "116: high volatility marks the worse rally shorts, so squeezes are probably partly foreseen by volatility alone; that is why the gain over 115's facts is tested separately",
+  "109, 111, 112, 113 and 118 used the same coins and dates; 118's result is known, its split by flag is not",
+  "035 found no use for these readings on the long width-book trades"
+ ],
+ "limits": "dates and coins seen many times; two sets give two chances; the archive's files were rewritten in November 2026, so past readings may differ from what was shown live; squeezes come in clusters, so their number overstates the evidence; Binance global's live interface is not reachable from here, so a live rule would need another feed",
+ "errata": []
+}
