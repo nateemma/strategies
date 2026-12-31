@@ -45,5 +45,13 @@
   },
   "unchanged": "facts, models, picks, rule and verdict. The column 'squeeze' was renamed in the code because it clashed with a pandas method",
   "limits": "these limits were set after seeing the diagnosis. The fits for early 2023 learn the top-trader facts from few 2022 rows, which weakens the test of those facts in the early half; 2022 for RALLY is tested mostly without them"
+ },
+ "amendment_2": {
+  "date": "2026-12-31",
+  "written": "after the check passed and the first verdict run crashed; the crash came before any result was printed or saved, so no real result has been seen",
+  "fault": "115's fact 'volume' (log of the day's dollar volume over its 30-day mean) is minus infinity on 80 of 53,773 DAILY rows (FTM, VANRY, BNX, DEGO, TON, MATIC; 2024-09-06 to 2026-08-31), days with no trading. The unjudged single-fact table stopped on it. It also removed that fact from the ridge half of every fit whose training rows held such a day, in 115 as well as here; the trees were not affected",
+  "fix": "infinite facts are treated as missing. The check is run again in full before the verdict",
+  "also_reported": "115's own model and facts, rerun with this fix, against 115's recorded result. Not judged here",
+  "unchanged": "everything else"
  }
 }

@@ -118,7 +118,10 @@ def table(name: str) -> pd.DataFrame:
     """115's table with the new facts; both kinds of entry are decided one bar before the trade opens or at its open"""
     x = sm.table(name).reset_index(drop=True)
     parts = [facts(s, pd.DatetimeIndex(sorted(g.t.unique()))).reindex(pd.DatetimeIndex(g.t)).set_axis(g.index) for s, g in x.groupby("coin")]
-    return x.join(pd.concat(parts))
+    x = x.join(pd.concat(parts))
+    c = sm._cols(x)
+    x[c] = x[c].replace([np.inf, -np.inf], np.nan)              # days without trading, amendment 2
+    return x
 
 
 # ---------------------------------------------------------------------------------------------------- model
@@ -265,7 +268,8 @@ def verdict() -> int:
                              "worst_loss_line_pct": {str(q.date()): round(100 * float(g.worst.iloc[0]), 1) for q, g in z.groupby("q")},
                              "single_facts_squeeze_auc": {k: {e: round(_auc(z[(z.era == e) & z[k].notna()], k), 3) for e in sm.SETS[name]} for k in sm._cols(x)},
                              "same_rule_without_new_facts": only(sm.judge(name, old)),
-                             "115_model_given_new_facts": only(sm.judge(name, sm.score(name, x)))}
+                             "115_model_given_new_facts": only(sm.judge(name, sm.score(name, x))),
+                             "115_rerun_with_volume_fix": only(sm.judge(name, sm.score(name, x.drop(columns=NEW))))}
         if name == "DAILY":
             res["117_rule_by_flag"] = _rule_117(z)
         print(name, json.dumps(res["sets"][name], default=str), flush=True)
