@@ -1,0 +1,186 @@
+{
+ "ENTRY early": {
+  "flagged_days": 101,
+  "median_flagged_pct": 2.47,
+  "median_not_flagged_pct": 2.29,
+  "per_day_mean_flagged_pct": 1.0,
+  "best_days": [
+   "2024-12-10",
+   "2024-04-13",
+   "2024-04-19"
+  ],
+  "without_best_1_days": {
+   "flagged": 1.21,
+   "not_flagged": 0.99
+  },
+  "without_best_3_days": {
+   "flagged": 1.06,
+   "not_flagged": 0.97
+  },
+  "without_best_5_days": {
+   "flagged": 0.96,
+   "not_flagged": 0.95
+  }
+ },
+ "ENTRY f15": {
+  "flagged_days": 24,
+  "median_flagged_pct": 2.43,
+  "median_not_flagged_pct": 2.42,
+  "per_day_mean_flagged_pct": 0.37,
+  "best_days": [
+   "2026-11-21",
+   "2026-09-20",
+   "2026-09-23"
+  ],
+  "without_best_1_days": {
+   "flagged": 0.24,
+   "not_flagged": -0.51
+  },
+  "without_best_3_days": {
+   "flagged": -0.33,
+   "not_flagged": -0.51
+  },
+  "without_best_5_days": {
+   "flagged": -0.78,
+   "not_flagged": -0.58
+  }
+ },
+ "ENTRY late": {
+  "flagged_days": 136,
+  "median_flagged_pct": 2.46,
+  "median_not_flagged_pct": 1.12,
+  "per_day_mean_flagged_pct": 0.43,
+  "best_days": [
+   "2025-10-11",
+   "2025-02-03",
+   "2025-02-04"
+  ],
+  "without_best_1_days": {
+   "flagged": 1.02,
+   "not_flagged": -0.14
+  },
+  "without_best_3_days": {
+   "flagged": 0.87,
+   "not_flagged": -0.2
+  },
+  "without_best_5_days": {
+   "flagged": 0.74,
+   "not_flagged": -0.19
+  }
+ },
+ "ENTRY y22": {
+  "flagged_days": 50,
+  "median_flagged_pct": 2.51,
+  "median_not_flagged_pct": 1.02,
+  "per_day_mean_flagged_pct": -0.21,
+  "best_days": [
+   "2022-05-12",
+   "2022-11-10",
+   "2022-06-18"
+  ],
+  "without_best_1_days": {
+   "flagged": -0.16,
+   "not_flagged": -1.64
+  },
+  "without_best_3_days": {
+   "flagged": -0.55,
+   "not_flagged": -1.8
+  },
+  "without_best_5_days": {
+   "flagged": -0.81,
+   "not_flagged": -1.82
+  }
+ },
+ "EXIT early": {
+  "flagged_days": 115,
+  "median_flagged_pct": 1.87,
+  "median_not_flagged_pct": 0.46,
+  "per_day_mean_flagged_pct": 0.91,
+  "best_days": [
+   "2024-12-10",
+   "2024-03-05",
+   "2024-11-15"
+  ],
+  "without_best_1_days": {
+   "flagged": 1.96,
+   "not_flagged": 0.34
+  },
+  "without_best_3_days": {
+   "flagged": 1.43,
+   "not_flagged": 0.24
+  },
+  "without_best_5_days": {
+   "flagged": 1.05,
+   "not_flagged": -0.03
+  }
+ },
+ "EXIT f15": {
+  "flagged_days": 26,
+  "median_flagged_pct": 1.01,
+  "median_not_flagged_pct": 0.3,
+  "per_day_mean_flagged_pct": 0.92,
+  "best_days": [
+   "2026-09-17",
+   "2026-11-21",
+   "2026-09-20"
+  ],
+  "without_best_1_days": {
+   "flagged": 1.32,
+   "not_flagged": 1.24
+  },
+  "without_best_3_days": {
+   "flagged": 0.73,
+   "not_flagged": 1.09
+  },
+  "without_best_5_days": {
+   "flagged": 0.05,
+   "not_flagged": 1.09
+  }
+ },
+ "EXIT late": {
+  "flagged_days": 154,
+  "median_flagged_pct": 0.94,
+  "median_not_flagged_pct": 0.15,
+  "per_day_mean_flagged_pct": 1.72,
+  "best_days": [
+   "2025-02-03",
+   "2025-10-10",
+   "2025-10-09"
+  ],
+  "without_best_1_days": {
+   "flagged": 2.19,
+   "not_flagged": 0.29
+  },
+  "without_best_3_days": {
+   "flagged": 1.59,
+   "not_flagged": 0.5
+  },
+  "without_best_5_days": {
+   "flagged": 1.12,
+   "not_flagged": 0.5
+  }
+ },
+ "EXIT y22": {
+  "flagged_days": 54,
+  "median_flagged_pct": 2.57,
+  "median_not_flagged_pct": 0.46,
+  "per_day_mean_flagged_pct": 0.09,
+  "best_days": [
+   "2022-05-12",
+   "2022-11-10",
+   "2022-06-19"
+  ],
+  "without_best_1_days": {
+   "flagged": -0.12,
+   "not_flagged": -0.99
+  },
+  "without_best_3_days": {
+   "flagged": -1.29,
+   "not_flagged": -1.08
+  },
+  "without_best_5_days": {
+   "flagged": -2.02,
+   "not_flagged": -1.55
+  }
+ }
+}

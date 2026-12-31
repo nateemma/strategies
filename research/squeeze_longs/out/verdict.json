@@ -1,0 +1,306 @@
+{
+ "basis": "% of stake per trade before costs (ENTRY); Kraken price change in the 24 hours after the exit (EXIT)",
+ "tests": {
+  "ALL ENTRY": {
+   "helps": false,
+   "early": {
+    "flagged": 253,
+    "not_flagged": 282,
+    "mean_pct_flagged": 1.306,
+    "mean_pct_not_flagged": 0.992,
+    "difference_points": 0.314,
+    "beats_moved_in_time_pct": 78.0,
+    "beats_same_volatility_pct": 98.6
+   },
+   "late": {
+    "flagged": 348,
+    "not_flagged": 337,
+    "mean_pct_flagged": 1.103,
+    "mean_pct_not_flagged": -0.14,
+    "difference_points": 1.243,
+    "beats_moved_in_time_pct": 99.6,
+    "beats_same_volatility_pct": 99.4
+   },
+   "verdict": "NO_HELP",
+   "other": {
+    "early": {
+     "rows": 535,
+     "flagged_share": 0.473,
+     "score_result_rank_corr": 0.144,
+     "score_volatility_rank_corr": 0.064,
+     "y": {
+      "flagged": 1.31,
+      "not_flagged": 0.99
+     }
+    },
+    "f15": {
+     "rows": 90,
+     "flagged_share": 0.478,
+     "score_result_rank_corr": 0.223,
+     "score_volatility_rank_corr": 0.489,
+     "y": {
+      "flagged": 0.47,
+      "not_flagged": -0.17
+     }
+    },
+    "late": {
+     "rows": 685,
+     "flagged_share": 0.508,
+     "score_result_rank_corr": 0.271,
+     "score_volatility_rank_corr": 0.613,
+     "y": {
+      "flagged": 1.1,
+      "not_flagged": -0.14
+     }
+    },
+    "y22": {
+     "rows": 454,
+     "flagged_share": 0.425,
+     "score_result_rank_corr": 0.287,
+     "score_volatility_rank_corr": 0.484,
+     "y": {
+      "flagged": 0.48,
+      "not_flagged": -1.64
+     }
+    }
+   }
+  },
+  "ALL EXIT": {
+   "helps": false,
+   "early": {
+    "flagged": 279,
+    "not_flagged": 256,
+    "mean_pct_flagged": 2.171,
+    "mean_pct_not_flagged": 0.339,
+    "difference_points": 1.832,
+    "beats_moved_in_time_pct": 96.6,
+    "beats_same_volatility_pct": 98.0
+   },
+   "late": {
+    "flagged": 401,
+    "not_flagged": 284,
+    "mean_pct_flagged": 2.492,
+    "mean_pct_not_flagged": 0.368,
+    "difference_points": 2.124,
+    "beats_moved_in_time_pct": 77.2,
+    "beats_same_volatility_pct": 85.8
+   },
+   "verdict": "NO_HELP",
+   "other": {
+    "early": {
+     "rows": 535,
+     "flagged_share": 0.521,
+     "score_result_rank_corr": 0.124,
+     "score_volatility_rank_corr": 0.174,
+     "y24": {
+      "flagged": 2.17,
+      "not_flagged": 0.34
+     },
+     "y72": {
+      "flagged": 4.72,
+      "not_flagged": 1.18
+     }
+    },
+    "f15": {
+     "rows": 90,
+     "flagged_share": 0.544,
+     "score_result_rank_corr": 0.148,
+     "score_volatility_rank_corr": 0.508,
+     "y24": {
+      "flagged": 1.88,
+      "not_flagged": 1.24
+     },
+     "y72": {
+      "flagged": 3.49,
+      "not_flagged": 1.94
+     }
+    },
+    "late": {
+     "rows": 685,
+     "flagged_share": 0.585,
+     "score_result_rank_corr": 0.067,
+     "score_volatility_rank_corr": 0.588,
+     "y24": {
+      "flagged": 2.49,
+      "not_flagged": 0.37
+     },
+     "y72": {
+      "flagged": 4.8,
+      "not_flagged": 0.56
+     }
+    },
+    "y22": {
+     "rows": 459,
+     "flagged_share": 0.455,
+     "score_result_rank_corr": 0.187,
+     "score_volatility_rank_corr": 0.526,
+     "y24": {
+      "flagged": 3.28,
+      "not_flagged": -0.99
+     },
+     "y72": {
+      "flagged": 1.95,
+      "not_flagged": -0.25
+     }
+    }
+   }
+  },
+  "NEW ENTRY": {
+   "helps": false,
+   "early": {
+    "flagged": 141,
+    "not_flagged": 394,
+    "mean_pct_flagged": 1.307,
+    "mean_pct_not_flagged": 1.081,
+    "difference_points": 0.226,
+    "beats_moved_in_time_pct": 58.0,
+    "beats_same_volatility_pct": 91.2
+   },
+   "late": {
+    "flagged": 264,
+    "not_flagged": 421,
+    "mean_pct_flagged": 0.799,
+    "mean_pct_not_flagged": 0.299,
+    "difference_points": 0.5,
+    "beats_moved_in_time_pct": 69.0,
+    "beats_same_volatility_pct": 74.2
+   },
+   "verdict": "NO_HELP",
+   "other": {
+    "early": {
+     "rows": 535,
+     "flagged_share": 0.264,
+     "score_result_rank_corr": 0.147,
+     "score_volatility_rank_corr": -0.031,
+     "y": {
+      "flagged": 1.31,
+      "not_flagged": 1.08
+     }
+    },
+    "f15": {
+     "rows": 90,
+     "flagged_share": 0.378,
+     "score_result_rank_corr": 0.022,
+     "score_volatility_rank_corr": 0.348,
+     "y": {
+      "flagged": 0.55,
+      "not_flagged": -0.12
+     }
+    },
+    "late": {
+     "rows": 685,
+     "flagged_share": 0.385,
+     "score_result_rank_corr": 0.096,
+     "score_volatility_rank_corr": 0.385,
+     "y": {
+      "flagged": 0.8,
+      "not_flagged": 0.3
+     }
+    },
+    "y22": {
+     "rows": 454,
+     "flagged_share": 0.493,
+     "score_result_rank_corr": 0.167,
+     "score_volatility_rank_corr": 0.288,
+     "y": {
+      "flagged": 0.08,
+      "not_flagged": -1.54
+     }
+    }
+   }
+  },
+  "NEW EXIT": {
+   "helps": false,
+   "early": {
+    "flagged": 144,
+    "not_flagged": 391,
+    "mean_pct_flagged": 2.411,
+    "mean_pct_not_flagged": 0.883,
+    "difference_points": 1.528,
+    "beats_moved_in_time_pct": 88.2,
+    "beats_same_volatility_pct": 89.8
+   },
+   "late": {
+    "flagged": 280,
+    "not_flagged": 405,
+    "mean_pct_flagged": 2.013,
+    "mean_pct_not_flagged": 1.333,
+    "difference_points": 0.68,
+    "beats_moved_in_time_pct": 48.0,
+    "beats_same_volatility_pct": 25.8
+   },
+   "verdict": "NO_HELP",
+   "other": {
+    "early": {
+     "rows": 535,
+     "flagged_share": 0.269,
+     "score_result_rank_corr": 0.079,
+     "score_volatility_rank_corr": 0.058,
+     "y24": {
+      "flagged": 2.41,
+      "not_flagged": 0.88
+     },
+     "y72": {
+      "flagged": 5.22,
+      "not_flagged": 2.21
+     }
+    },
+    "f15": {
+     "rows": 90,
+     "flagged_share": 0.422,
+     "score_result_rank_corr": 0.129,
+     "score_volatility_rank_corr": 0.283,
+     "y24": {
+      "flagged": 2.42,
+      "not_flagged": 0.98
+     },
+     "y72": {
+      "flagged": 1.84,
+      "not_flagged": 3.47
+     }
+    },
+    "late": {
+     "rows": 685,
+     "flagged_share": 0.409,
+     "score_result_rank_corr": -0.02,
+     "score_volatility_rank_corr": 0.363,
+     "y24": {
+      "flagged": 2.01,
+      "not_flagged": 1.33
+     },
+     "y72": {
+      "flagged": 2.95,
+      "not_flagged": 3.11
+     }
+    },
+    "y22": {
+     "rows": 459,
+     "flagged_share": 0.497,
+     "score_result_rank_corr": 0.126,
+     "score_volatility_rank_corr": 0.361,
+     "y24": {
+      "flagged": 2.48,
+      "not_flagged": -0.55
+     },
+     "y72": {
+      "flagged": 3.14,
+      "not_flagged": -1.61
+     }
+    }
+   }
+  }
+ },
+ "flagged_share_of_midnights_in_open_trades_ALL": {
+  "early": 0.415,
+  "f15": 0.542,
+  "late": 0.43,
+  "y22": 0.273
+ },
+ "flagged_share_of_midnights_in_open_trades_NEW": {
+  "early": 0.172,
+  "f15": 0.373,
+  "late": 0.341,
+  "y22": 0.321
+ },
+ "verdict": "NO_HELP"
+}
