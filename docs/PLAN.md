@@ -1,6 +1,6 @@
 # Strategies Research Plan
 
-_Updated 31 Dec 2026. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
+_Updated 1 Jan 2027. Generated from [plan-page.html](plan-page.html) by `scripts/plan_md.py`; do not edit by hand._ [Full page](https://claude.ai/artifact/9YrA5xvamRP6o2gkH3dY7V).
 
 Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.
 
@@ -96,7 +96,7 @@ Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The r
 
 ## Recent results
 
-- **31 Dec:** The same filter inside the combined long/short strategy (129): KEPT, provisional, but only just. It makes 57.9 / 19.9 %/yr early / late against 57.0 / 19.5 without it, and 42.4 % against 46.5 % in 2022. With the default long settings the late half gets slightly worse (39.3 against 40.0). The current version stays the main one and its paper forward test (123) is unchanged. Next, if accepted: a second paper forward test for the filtered version (B56).
+- **31 Dec:** The same filter inside the combined long/short strategy (129): KEPT, provisional, but only just. It makes 57.9 / 19.9 %/yr early / late against 57.0 / 19.5 without it, and 42.4 % against 46.5 % in 2022. With the default long settings the late half gets slightly worse (39.3 against 40.0). The current version stays the main one and its paper forward test (123) is unchanged. The long/short study is now parked: no new work on it, and the paper forward tests already frozen keep their dates.
 - **31 Dec:** The short rule does better when it skips the most volatile fifth of coins (128): KEPT, provisional. It makes 6.4 / 23.5 / 9.9 %/yr in 2020-21, early and late, against 2.3 / 21.0 / 9.4 without the filter, with smaller falls. The weak points: it gives up 3.4 points in 2022, the late gain is small, and in 2020-21 skipping random coins did as well. The paper forward tests stay as they are.
 - **31 Dec:** Can the squeeze warning help the Kraken long trades? (127) Not proven: longs on squeeze-prone coins earn +0.31 / +1.24 points more a trade early / late, and prices rise about 2 points more in the day after such a coin is sold, but neither clearly beats chance in both halves. Open interest and long/short ratios on their own do worse than recent price movement. No backtest follows.
 - **31 Dec:** Can short squeezes be seen coming? (126) Yes, partly: the riskiest fifth of days holds about half of them. But recent volatility already tells us that; open interest and long/short ratios add nothing. Skipping those days is not enough to make the simple shorts earn after costs (-0.26 / +0.11 % and -0.18 / -0.06 % a trade early / late), so no model is trained on shorts. 

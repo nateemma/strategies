@@ -137,7 +137,7 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
 </div>
 
 <script id="plan-data" type="application/json">{
- "asOf": "31 Dec 2026",
+ "asOf": "1 Jan 2027",
  "commit": "352b9178",
  "lede": "Long-only crypto spot strategies on 15-minute candles, built on freqtrade. The reference book (cs_aro) trades a Bollinger-band-width rule and uses a neural model to size the stakes. US spot venues proved too thin for it to pay after costs, so the main line now moves the book to Kraken: candidate g03 runs in a dry-run bot, and execution with maker orders (E2) is the newest kept improvement. Every change is pre-registered, walk-forward tested on 2023-26 in two halves against random placebos, then confirmed on a blind fold of fresh data.",
  "draft": "DRAFT PLAN, 16 Dec. The history, status and candidates are from the research log. The plan itself is a proposal until the owner settles three questions: (1) the end state (the cash floor, spec 077, is now the minimum): live trading with real money on Kraken, at what size and by when? (2) which track is the main line and which are side bets? (3) what result would stop or switch a track?",
@@ -423,7 +423,7 @@ footer { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line);
  "recent": [
   {
    "date": "31 Dec",
-   "text": "The same filter inside the combined long/short strategy (129): KEPT, provisional, but only just. It makes 57.9 / 19.9 %/yr early / late against 57.0 / 19.5 without it, and 42.4 % against 46.5 % in 2022. With the default long settings the late half gets slightly worse (39.3 against 40.0). The current version stays the main one and its paper forward test (123) is unchanged. Next, if accepted: a second paper forward test for the filtered version (B56)."
+   "text": "The same filter inside the combined long/short strategy (129): KEPT, provisional, but only just. It makes 57.9 / 19.9 %/yr early / late against 57.0 / 19.5 without it, and 42.4 % against 46.5 % in 2022. With the default long settings the late half gets slightly worse (39.3 against 40.0). The current version stays the main one and its paper forward test (123) is unchanged. The long/short study is now parked: no new work on it, and the paper forward tests already frozen keep their dates."
   },
   {
    "date": "31 Dec",
