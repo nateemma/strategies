@@ -1,0 +1,322 @@
+{
+ "basis": "% of 10,000: 2022 and f15 total, early and late per year; mean of two seeds; replay on 104's recorded trades",
+ "arms": {
+  "LATER": {
+   "gain": {
+    "y22": 2.87,
+    "early": -9.33,
+    "late": -2.24,
+    "f15": 2.91
+   },
+   "gain_by_seed": {
+    "1": {
+     "y22": 3.43,
+     "early": -9.37,
+     "late": -0.41,
+     "f15": 3.03
+    },
+    "2": {
+     "y22": 2.32,
+     "early": -9.28,
+     "late": -4.08,
+     "f15": 2.8
+    }
+   },
+   "without_best_5_days_of_each_half": {
+    "early": -12.07,
+    "late": -6.32
+   },
+   "copies_beaten_pct": {
+    "handed": {
+     "both_halves": 0.5,
+     "y22": 23.0,
+     "early": 7.000000000000001,
+     "late": 1.5,
+     "f15": 37.5,
+     "median_gain": {
+      "y22": 4.17,
+      "early": -5.6,
+      "late": 3.68,
+      "f15": 3.3
+     }
+    },
+    "moved": {
+     "both_halves": 3.0,
+     "y22": 83.5,
+     "early": 2.5,
+     "late": 15.5,
+     "f15": 57.99999999999999,
+     "median_gain": {
+      "y22": 0.97,
+      "early": -3.22,
+      "late": 0.7,
+      "f15": 2.51
+     }
+    }
+   },
+   "rules": {
+    "worth it": false,
+    "both seeds": false,
+    "not a few days": false,
+    "copies": false,
+    "risk": true
+   },
+   "net": {
+    "y22": -8.54,
+    "early": 15.78,
+    "late": 8.96,
+    "f15": 3.01
+   },
+   "largest_fall": {
+    "y22": 9.4,
+    "early": 5.91,
+    "late": 8.59,
+    "f15": 4.1
+   },
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "LATER",
+    "halves": {
+     "early": {
+      "book_pct": 15.78,
+      "cash_pct": 5.03,
+      "excess_pts": 10.75,
+      "met": true
+     },
+     "late": {
+      "book_pct": 8.96,
+      "cash_pct": 3.9,
+      "excess_pts": 5.06,
+      "met": true
+     }
+    },
+    "met": true,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   },
+   "put_off_sales": {
+    "early": {
+     "n_per_seed": 156,
+     "mean_later_price_change_pct": 0.22,
+     "median_pct": -0.09,
+     "share_better_pct": 49.2,
+     "median_hours": 24.0
+    },
+    "f15": {
+     "n_per_seed": 32,
+     "mean_later_price_change_pct": 2.44,
+     "median_pct": 1.19,
+     "share_better_pct": 65.6,
+     "median_hours": 24.0
+    },
+    "late": {
+     "n_per_seed": 180,
+     "mean_later_price_change_pct": 0.37,
+     "median_pct": -0.47,
+     "share_better_pct": 46.1,
+     "median_hours": 24.0
+    },
+    "y22": {
+     "n_per_seed": 110,
+     "mean_later_price_change_pct": -1.31,
+     "median_pct": -0.9,
+     "share_better_pct": 47.3,
+     "median_hours": 24.0
+    }
+   },
+   "trades_given_up": {
+    "early": {
+     "n_per_seed": 111,
+     "their_profit_points": 8.02
+    },
+    "f15": {
+     "n_per_seed": 16,
+     "their_profit_points": 2.39
+    },
+    "late": {
+     "n_per_seed": 160,
+     "their_profit_points": 7.14
+    },
+    "y22": {
+     "n_per_seed": 146,
+     "their_profit_points": -9.28
+    }
+   },
+   "reported_hold_every_sale": {
+    "y22": 7.43,
+    "early": -15.18,
+    "late": 0.56,
+    "f15": 5.75
+   },
+   "reported_hold_only_calm_coins": {
+    "y22": 4.46,
+    "early": -6.46,
+    "late": -1.16,
+    "f15": 2.67
+   },
+   "verdict": "NO_GO"
+  },
+  "TRAIL": {
+   "gain": {
+    "y22": 5.46,
+    "early": -18.72,
+    "late": -6.72,
+    "f15": 1.01
+   },
+   "gain_by_seed": {
+    "1": {
+     "y22": 5.59,
+     "early": -19.02,
+     "late": -7.26,
+     "f15": 1.04
+    },
+    "2": {
+     "y22": 5.32,
+     "early": -18.43,
+     "late": -6.19,
+     "f15": 0.98
+    }
+   },
+   "without_best_5_days_of_each_half": {
+    "early": -21.08,
+    "late": -12.57
+   },
+   "copies_beaten_pct": {
+    "handed": {
+     "both_halves": 3.5000000000000004,
+     "y22": 93.5,
+     "early": 3.0,
+     "late": 23.5,
+     "f15": 51.5,
+     "median_gain": {
+      "y22": 2.83,
+      "early": -15.73,
+      "late": -5.58,
+      "f15": 0.95
+     }
+    },
+    "moved": {
+     "both_halves": 0.0,
+     "y22": 94.0,
+     "early": 0.0,
+     "late": 3.5000000000000004,
+     "f15": 65.5,
+     "median_gain": {
+      "y22": -0.46,
+      "early": -6.21,
+      "late": -2.39,
+      "f15": 0.39
+     }
+    }
+   },
+   "rules": {
+    "worth it": false,
+    "both seeds": false,
+    "not a few days": false,
+    "copies": false,
+    "risk": true
+   },
+   "net": {
+    "y22": -5.95,
+    "early": 6.39,
+    "late": 4.48,
+    "f15": 1.11
+   },
+   "largest_fall": {
+    "y22": 9.34,
+    "early": 10.41,
+    "late": 14.62,
+    "f15": 3.57
+   },
+   "cash_floor": {
+    "margin_pts": 3.0,
+    "basis": "TRAIL",
+    "halves": {
+     "early": {
+      "book_pct": 6.39,
+      "cash_pct": 5.03,
+      "excess_pts": 1.36,
+      "met": false
+     },
+     "late": {
+      "book_pct": 4.48,
+      "cash_pct": 3.9,
+      "excess_pts": 0.58,
+      "met": false
+     }
+    },
+    "met": false,
+    "provisional": null,
+    "rates": "FRED DTB3 (3-month T-bill, discount basis) fetched 2026-12-16"
+   },
+   "put_off_sales": {
+    "early": {
+     "n_per_seed": 195,
+     "mean_later_price_change_pct": -0.81,
+     "median_pct": -1.9,
+     "share_better_pct": 31.3,
+     "median_hours": 6.1
+    },
+    "f15": {
+     "n_per_seed": 36,
+     "mean_later_price_change_pct": 1.34,
+     "median_pct": -0.91,
+     "share_better_pct": 41.7,
+     "median_hours": 13.0
+    },
+    "late": {
+     "n_per_seed": 262,
+     "mean_later_price_change_pct": -0.01,
+     "median_pct": -1.34,
+     "share_better_pct": 35.4,
+     "median_hours": 7.2
+    },
+    "y22": {
+     "n_per_seed": 177,
+     "mean_later_price_change_pct": -0.76,
+     "median_pct": -2.11,
+     "share_better_pct": 33.3,
+     "median_hours": 4.0
+    }
+   },
+   "trades_given_up": {
+    "early": {
+     "n_per_seed": 64,
+     "their_profit_points": 4.48
+    },
+    "f15": {
+     "n_per_seed": 12,
+     "their_profit_points": 1.76
+    },
+    "late": {
+     "n_per_seed": 71,
+     "their_profit_points": 5.32
+    },
+    "y22": {
+     "n_per_seed": 65,
+     "their_profit_points": -8.59
+    }
+   },
+   "reported_hold_every_sale": {
+    "y22": 4.45,
+    "early": -27.37,
+    "late": -5.33,
+    "f15": 2.72
+   },
+   "reported_hold_only_calm_coins": {
+    "y22": -0.95,
+    "early": -10.01,
+    "late": -0.48,
+    "f15": 1.43
+   },
+   "verdict": "NO_GO"
+  }
+ },
+ "book": {
+  "y22": -11.41,
+  "early": 25.11,
+  "late": 11.2,
+  "f15": 0.1
+ },
+ "verdict": "NO_GO"
+}

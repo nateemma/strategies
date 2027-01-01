@@ -1,0 +1,116 @@
+{
+ "early": {
+  "squeeze_flag_of_127": {
+   "all": {
+    "sales": 279,
+    "rise_24h_pct": 2.17
+   },
+   "after_stops": {
+    "sales": 31,
+    "rise_24h_pct": 0.39
+   },
+   "after_own_sales": {
+    "sales": 248,
+    "rise_24h_pct": 2.39
+   },
+   "own_sales_no_overlap_within_24h": {
+    "sales": 149,
+    "rise_24h_pct": 1.25
+   }
+  },
+  "volatile_130": {
+   "all": {
+    "sales": 279,
+    "rise_24h_pct": 1.85
+   },
+   "after_stops": {
+    "sales": 32,
+    "rise_24h_pct": 1.11
+   },
+   "after_own_sales": {
+    "sales": 247,
+    "rise_24h_pct": 1.94
+   },
+   "own_sales_no_overlap_within_24h": {
+    "sales": 150,
+    "rise_24h_pct": 0.66
+   }
+  },
+  "every_sale": {
+   "all": {
+    "sales": 535,
+    "rise_24h_pct": 1.29
+   },
+   "after_stops": {
+    "sales": 46,
+    "rise_24h_pct": 0.04
+   },
+   "after_own_sales": {
+    "sales": 489,
+    "rise_24h_pct": 1.41
+   },
+   "own_sales_no_overlap_within_24h": {
+    "sales": 338,
+    "rise_24h_pct": 0.63
+   }
+  },
+  "squeeze_flags_that_are_volatile_pct": 78.1
+ },
+ "late": {
+  "squeeze_flag_of_127": {
+   "all": {
+    "sales": 401,
+    "rise_24h_pct": 2.49
+   },
+   "after_stops": {
+    "sales": 51,
+    "rise_24h_pct": 2.52
+   },
+   "after_own_sales": {
+    "sales": 350,
+    "rise_24h_pct": 2.49
+   },
+   "own_sales_no_overlap_within_24h": {
+    "sales": 191,
+    "rise_24h_pct": 1.18
+   }
+  },
+  "volatile_130": {
+   "all": {
+    "sales": 378,
+    "rise_24h_pct": 2.18
+   },
+   "after_stops": {
+    "sales": 47,
+    "rise_24h_pct": 1.88
+   },
+   "after_own_sales": {
+    "sales": 331,
+    "rise_24h_pct": 2.22
+   },
+   "own_sales_no_overlap_within_24h": {
+    "sales": 185,
+    "rise_24h_pct": 0.63
+   }
+  },
+  "every_sale": {
+   "all": {
+    "sales": 685,
+    "rise_24h_pct": 1.61
+   },
+   "after_stops": {
+    "sales": 93,
+    "rise_24h_pct": 0.93
+   },
+   "after_own_sales": {
+    "sales": 592,
+    "rise_24h_pct": 1.72
+   },
+   "own_sales_no_overlap_within_24h": {
+    "sales": 390,
+    "rise_24h_pct": 0.92
+   }
+  },
+  "squeeze_flags_that_are_volatile_pct": 84.3
+ }
+}

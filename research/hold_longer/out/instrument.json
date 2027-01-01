@@ -1,0 +1,83 @@
+{
+ "volatile_days_using_later_data": 0,
+ "volatile_share_of_coin_days": {
+  "2022": 0.135,
+  "2023": 0.138,
+  "2024": 0.276,
+  "2025": 0.184,
+  "2026": 0.182
+ },
+ "seed_1": {
+  "trades": 1894,
+  "unchanged_book_differs_usd": 0.0,
+  "may_wait": 1643,
+  "volatile_and_may_wait": {
+   "y22": 229,
+   "early": 243,
+   "late": 313,
+   "f15": 46
+  },
+  "sale_price_off_the_candle_median_bp": 12.8,
+  "off_by_over_1_pct": 0.0401,
+  "LATER": {
+   "dropped": 417,
+   "cut_for_cash": 13,
+   "most_above_the_wallet_usd": 0.0,
+   "last_sale": "2026-12-06 22:06:00",
+   "hours_held_longer_median": 24.0
+  },
+  "TRAIL": {
+   "dropped": 195,
+   "cut_for_cash": 18,
+   "most_above_the_wallet_usd": 0.0,
+   "last_sale": "2026-12-07 00:00:00",
+   "hours_held_longer_median": 5.8
+  }
+ },
+ "seed_2": {
+  "trades": 1896,
+  "unchanged_book_differs_usd": 0.0,
+  "may_wait": 1645,
+  "volatile_and_may_wait": {
+   "y22": 229,
+   "early": 241,
+   "late": 317,
+   "f15": 46
+  },
+  "sale_price_off_the_candle_median_bp": 12.6,
+  "off_by_over_1_pct": 0.0401,
+  "LATER": {
+   "dropped": 419,
+   "cut_for_cash": 17,
+   "most_above_the_wallet_usd": 0.0,
+   "last_sale": "2026-12-06 22:06:00",
+   "hours_held_longer_median": 24.0
+  },
+  "TRAIL": {
+   "dropped": 195,
+   "cut_for_cash": 16,
+   "most_above_the_wallet_usd": 0.0,
+   "last_sale": "2026-12-07 00:00:00",
+   "hours_held_longer_median": 5.8
+  }
+ },
+ "passes_in_60_shuffles": {
+  "LATER": {
+   "0 % planted": 0,
+   "1 % planted": 0,
+   "2 % planted": 1,
+   "4 % planted": 52
+  },
+  "TRAIL": {
+   "0 % planted": 0,
+   "1 % planted": 0,
+   "2 % planted": 57,
+   "4 % planted": 60
+  }
+ },
+ "smallest_planted_size_found": {
+  "LATER": "4 % planted",
+  "TRAIL": "2 % planted"
+ },
+ "pass": true
+}
