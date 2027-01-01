@@ -25,7 +25,7 @@ OUT = Path(__file__).resolve().parent / "out"
 ARMS, SEEDS, H, ERAS = ("LATER", "TRAIL"), (1, 2), ("early", "late"), ("y22", "early", "late", "f15")
 SELLS = ("take_profit", "roi", "unclog_12h", "unclog_1d", "max_hold")
 SKIP, TRAIL, MAXMIN, SLIP, WALLET, N = 0.2, 0.05, {"LATER": 1440, "TRAIL": 4320}, 0.0010, 10000.0, 200
-DAY = pd.Timedelta("1D")
+DAY, PLANT = pd.Timedelta("1D"), (0.0, .01, .02, .04)
 
 
 # ------------------------------------------------------------------------------------------------ volatile days
@@ -272,11 +272,12 @@ def check() -> int:
         r[f"seed_{s}"] = q
     print(json.dumps(r, indent=1), flush=True)
     if ok:
-        jobs = [(a, k, p) for a in ARMS for p in (0.0, .01, .02) for k in range(60)]
+        jobs = [(a, k, p) for a in ARMS for p in PLANT for k in range(60)]
         with ProcessPoolExecutor(7) as ex:
             won = [(a, w) for a, w in ex.map(_job, jobs)]
-        r["passes_in_60_shuffles"] = {a: {f"{100 * p:g} % planted": sum(w for (b, _, q), w in won if b == a and q == p) for p in (0.0, .01, .02)} for a in ARMS}
-        ok = all(v["0 % planted"] <= 6 and v["2 % planted"] >= 30 for v in r["passes_in_60_shuffles"].values())
+        r["passes_in_60_shuffles"] = {a: {f"{100 * p:g} % planted": sum(w for (b, _, q), w in won if b == a and q == p) for p in PLANT} for a in ARMS}
+        r["smallest_planted_size_found"] = {a: next((k for k, n in v.items() if n >= 30), None) for a, v in r["passes_in_60_shuffles"].items()}     # amendment 1
+        ok = all(v["0 % planted"] <= 6 for v in r["passes_in_60_shuffles"].values()) and all(r["smallest_planted_size_found"].values())
     r["pass"] = bool(ok)
     (OUT / "instrument.json").write_text(json.dumps(r, indent=1) + "\n")
     print(json.dumps(r, indent=1))

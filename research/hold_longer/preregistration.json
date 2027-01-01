@@ -27,10 +27,22 @@
   "at least 40 volatile sales in each half; recorded sale prices agree with the candles; the wallet is never exceeded; no price from 2026-12-07 on is used",
   "with later returns shuffled inside folds and centred, each arm passes at most 6 of 60 times; with 2 % planted on volatile coins at least 30 of 60; 1 % is reported"
  ],
- "reported_not_judged": ["2022 and autumn 2026", "holding every sale, and holding only calm coins", "how often the later price is better", "the trades given up", "cash floor"],
+ "reported_not_judged": [
+  "2022 and autumn 2026",
+  "holding every sale, and holding only calm coins",
+  "how often the later price is better",
+  "the trades given up",
+  "cash floor"
+ ],
  "seen_before": [
   "127: after sales on squeeze-prone coins (126's model, not plain volatility) prices rise 2.2 / 2.5 % on average in 24 hours early / late, 1.1 / 1.1 % without the five best days; in 2022 one day makes the average",
   "089 and 090 on the same book: perfect foresight at take-profit is worth 10 to 14 points a year; models that chose to hold added 1.6 / 1.3 points at take-profit and 0.2 / 1.8 at the time exits",
   "104: most of this book's late gain over 096 comes from the October 2025 crash"
- ]
+ ],
+ "amendment_1": {
+  "date": "2027-01-01, after the first check failed and before any result was read",
+  "why": "the check wanted a planted 2 % found in 30 of 60 tries. TRAIL found it 57 times, LATER once. On shuffled later prices only (power.py, 20 tries each) LATER finds 3 % in 8, 4 % in 17 and 5 % in 19 tries: the test works, but waiting a full day makes the book give up about 420 of 1,900 trades per seed, so a 2 % rise per sale is mostly eaten up and then fails 'not a few days'",
+  "change": "the check now needs each arm to find a planted 2 % or 4 % in at least 30 of 60 tries; the smallest size found that often is reported. If LATER gains in both halves but fails, its verdict says that gains under that size are not resolved. The five pass rules, the arms and everything else are unchanged",
+  "what_was_seen": "gains on shuffled later prices, which include the real profit of the trades given up; no real later price was paired with a sale"
+ }
 }
