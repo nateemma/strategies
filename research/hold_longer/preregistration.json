@@ -1,0 +1,36 @@
+{
+ "title": "130: hold volatile coins longer before selling, a replay on the Kraken book (backlog B54)",
+ "date": "2027-01-01",
+ "user": "2027-01-01: 'yes, accept B54 and run the replay'",
+ "label": "REPLAY on recorded trades, a cheap first step: no freqtrade backtest, no training. PROVISIONAL whatever the outcome, all dates have been seen",
+ "written": "before any later sale is paired with a trade's result in this study",
+ "book": "HE2+S25+MX with 104's stronger volatility sizing on Kraken (best current book), seeds 1 and 2, 10,000 wallet, recorded 1-minute backtests: 2022, f00 to f14, f15",
+ "volatile": "129's rule on Kraken's own prices: standard deviation of a coin's last seven daily returns at 00:00 UTC, above a line set each month at the top fifth of the book's ten coins' values over the year before. It needs nothing that is missing in a live run. At least 180 days of history; no reading = not volatile",
+ "sales_that_may_wait": "the book's own choices to sell: take-profit, ROI, the 12-hour and 1-day exits, and the 10-day limit. Stops are never put off",
+ "arms": {
+  "LATER": "sell 24 hours after the recorded sale, whatever happens (what 127 measured)",
+  "TRAIL": "sell when the price is 5 % below its highest since the recorded sale, at most 72 hours later; filled at that level, or at the minute's open if it is already lower"
+ },
+ "costs": "the later sale pays the taker fee and 10 bp (102's measured cost), also where the recorded sale was a cheaper maker sale",
+ "tied_up_money": "while a coin is kept, the book's next trades in it do not happen; a new trade gets only the cash that is free in the 10,000 wallet (or the book's own recorded use, if higher). The coin is free again once it is sold; a signal that is still on then is ignored, which is slightly pessimistic",
+ "rule": {
+  "worth it": "gain of at least 1 point a year in each half, mean of the seeds, because full backtests have delivered about half of what exit replays promised (027)",
+  "both seeds": "gain above 0 in each half on each seed",
+  "not a few days": "gain still above 0 in each half when nothing is put off on the five best days of that half",
+  "copies": "early and late together, the gain beats at least 90 % of 200 copies that put off the same number of randomly chosen sales in each 90-day fold, and at least 90 % of 200 copies with the volatile days moved in time inside each period",
+  "risk": "at most 15 % lost in 2022, largest fall in any period at most 25 %",
+  "verdict": "GO for an arm if all five hold: propose a full freqtrade backtest to the owner. Otherwise NO_GO. Two arms, two chances, nothing else is tried"
+ },
+ "check_before_any_result": [
+  "with nothing put off, the replay gives the recorded book exactly",
+  "volatile days do not change when later prices are removed (15 days)",
+  "at least 40 volatile sales in each half; recorded sale prices agree with the candles; the wallet is never exceeded; no price from 2026-12-07 on is used",
+  "with later returns shuffled inside folds and centred, each arm passes at most 6 of 60 times; with 2 % planted on volatile coins at least 30 of 60; 1 % is reported"
+ ],
+ "reported_not_judged": ["2022 and autumn 2026", "holding every sale, and holding only calm coins", "how often the later price is better", "the trades given up", "cash floor"],
+ "seen_before": [
+  "127: after sales on squeeze-prone coins (126's model, not plain volatility) prices rise 2.2 / 2.5 % on average in 24 hours early / late, 1.1 / 1.1 % without the five best days; in 2022 one day makes the average",
+  "089 and 090 on the same book: perfect foresight at take-profit is worth 10 to 14 points a year; models that chose to hold added 1.6 / 1.3 points at take-profit and 0.2 / 1.8 at the time exits",
+  "104: most of this book's late gain over 096 comes from the October 2025 crash"
+ ]
+}
